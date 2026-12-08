@@ -1,0 +1,1258 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Metadata for this Lean project, in the Mathlib Initiative format (v0.4). Paths are relative to this directory.
+version: "v0.4"
+
+project:
+  name: "Edge-spin resonances: the classical selection rule and the order"
+  description: |
+    Lean 4 proofs for the theorem "Selection rule and order" of the manuscript and for the
+    counting arguments behind it. Chain of L Ising spins with nearest-neighbour coupling J and
+    next-nearest-neighbour coupling J_2, J != 0, x = J_2/J. A process alpha is a multi-index of
+    spin flips; it reverses the set F of sites flipped an odd number of times. (a) If x is
+    irrational, or x = p/q in lowest terms with p even, no reversal of a set F with 1 in F and
+    L not in F preserves the energy. (b) For x = p/q with p odd, a connected local process with
+    equal energy has degree at least K = max{q, ceil((|p| + q)/2)}. (c) For every L >= 2K + 1
+    there is an equal-energy reversal of K sites on a path, so the bound is attained. The quantum
+    part of the manuscript (canonical perturbation theory, the pole of the dressed spin, the
+    finite-field results and the later sections) is not formalized. No statement is taken as a
+    hypothesis.
+  authors: ["The authors"]
+
+sources:
+  - title: "Which couplings let the first Ising spin flip resonantly?"
+    id: ../manuscript/edge-spin-resonances.tex
+    type: article
+    location: "Section \"The classical selection rule and the order\" (thm:classical and the statements of that section). Line numbers below refer to the version with sha256 d013e1909d6f15460114d46685fe1216c71d4fb610e6e9889a48ce58207e86d2."
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Unpublished manuscript from the same project. The formalization was written against it."
+
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+    note: "Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842."
+
+status:
+  scope: |
+    Formalized: the classical part of the manuscript, that is the statements of Section "The
+    classical selection rule and the order": the bond-change identity, the parity of the change
+    of nearest-neighbour bonds, the selection rule and lower bound (thm:classical (a), (b)), and the
+    witness at the bound (thm:classical (c), prop:construction). The count of cut bonds
+    (lem:cuts) is replaced by a scan argument that gives the two inequalities the lower bound
+    uses, and the relation between the changes of the bond counts (eq:mpq) and the visit count
+    (eq:visits) are proved in the weaker forms listed under `alignment`. Not formalized: every
+    statement of the other sections, namely canonical perturbation theory and the pole of the
+    dressed spin, the finite-field resonance, the weak-field constant, the memory and loss laws
+    at the resonances, the widths, the certified numerical bounds, and the protected boundary
+    observables. The table under `alignment` has one entry for every numbered statement of the
+    manuscript.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: EdgeSpin.selection_and_lower_bound
+      file: EdgeSpin/LowerBound.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:classical (b), with the buffer on the net flip set: for J != 0, J_2/J = p/q in lowest terms, a connected local left-edge reversal of equal energy has p odd and degree at least K."
+    - declaration: EdgeSpin.existence_at_bound
+      file: EdgeSpin/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:classical (c) and prop:construction: for odd p and L >= 2K + 1 there are a configuration and a process with entries 0 or 1, connected, local, of degree K, with equal energy, net flips at most 2K - 1 and no three net flips within three consecutive sites."
+    - declaration: EdgeSpin.no_degeneracy_irrational_or_zero
+      file: EdgeSpin/LowerBound.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:classical (a) for an irrational ratio or J_2 = 0: no local left-edge reversal preserves the energy; connectivity is not assumed."
+    - declaration: EdgeSpin.least_degree
+      file: EdgeSpin/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "K is the least degree of a connected local left-edge reversal with equal energy, for p odd and L >= 2K + 1."
+    - declaration: EdgeSpin.resonance_iff_odd
+      file: EdgeSpin/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For x = p/q in lowest terms and L >= 2K + 1, an equal-energy local reversal exists if and only if p is odd."
+    - declaration: EdgeSpin.K_eq_ceil
+      file: EdgeSpin/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The natural-number definition of K equals max{q, ceil((|p| + q)/2)} with the real ceiling."
+    - declaration: EdgeSpin.parity_selection
+      file: EdgeSpin/LowerBound.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:classical (a), rational part: an equal-energy reversal of a set F with 1 in F and L not in F forces p odd."
+    - declaration: EdgeSpin.no_degeneracy_irrational_or_even
+      file: EdgeSpin/LowerBound.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:classical (a) as written: irrational x, or x = p/q with p even, gives E(s^F) != E(s) for every configuration and every F with 1 in F and L not in F."
+    - declaration: EdgeSpin.order_bound
+      file: EdgeSpin/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:classical (b) as written, with the manuscript buffer max supp alpha <= L - 2."
+    - declaration: EdgeSpin.witness_induced_path
+      file: EdgeSpin/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:classical (c) as written: F = {v_1 < ... < v_K} with v_1 = 1, v_K <= 2K - 1, equal energy, and the induced subgraph on F is the path v_1 - ... - v_K."
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: |
+        The Lean code was written by AI coding agents.
+
+fidelity:
+  divergences: |
+    The per-statement notes are under `alignment`. The differences that affect how a statement reads:
+
+    1. Bond counts. Delta n_d is defined directly as the sum of s_a s_b over the cut bonds of
+       length d (EdgeSpin.bondChange); the broken-bond counts n_d themselves do not appear.
+    2. Parity. The manuscript uses (-1)^{n_1} = s_1 s_L. Lean uses Delta n_1 = C_1 (mod 2) and
+       C_1 = [1 in F] + [L in F] (mod 2) by telescoping; only 1 in F and L not in F are needed.
+    3. Cut counts. The run decomposition (C_1 = 2h - 1, C_2 = 2(t + z) + 1 - u and |alpha| >= h + t + 2z)
+       is replaced by a left-to-right scan over the chain with two integer potentials on the nine
+       admissible states, checked by decide over finitely many cases, which gives C_2 <= |alpha| and
+       C_1 + C_2 <= 2|alpha| for every chain length.
+    4. Buffer. The Lean definition IsLocalLeftEdgeReversal puts the buffer on the net flip set
+       (max F <= L - 2); the manuscript puts it on the touched set A. The manuscript buffer implies
+       the Lean one, and the theorems with the manuscript buffer (IsLocalLeftEdgeReversalTouched) are
+       order_bound and the witness statements. The proofs of the selection rule use only L not in F.
+    5. Connectedness. IsConnected requires consecutive touched sites to differ by 1 or 2 for every
+       coupling; the manuscript requires gaps of 1 for J_2 = 0. No statement is lost: for J_2 = 0 the
+       selection rule excludes every equal-energy reversal without connectivity.
+    6. Witness. The ordering of the runs is fixed (after the first run the double runs come first), and
+       the manuscript subset-sum choice of the signs y_j is replaced by an inductive choice.
+    7. Window. L >= 2K + 1 is stated for each L; the identification as "uniform in all sufficiently
+       large L" is not a separate statement.
+
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: |
+    `./verify.sh` rebuilds everything and checks every declaration for axioms outside the three
+    standard ones.
+
+# One entry per numbered statement of the manuscript (theorems, propositions, lemmas, corollaries), and
+# one for each numbered equation that Lean proves (or proves in a weaker form). thm:classical has one entry per part.
+# status: proved = the statement as written (the note records any restatement);
+# partial = part of it, or a restricted form; other-route = Lean reaches the same use by different
+# objects, listed under lean; not-formalized. `lean` lists declarations separated by "; ".
+alignment:
+  namespace: EdgeSpin
+  source: ../manuscript/edge-spin-resonances.tex
+  source_sha256: d013e1909d6f15460114d46685fe1216c71d4fb610e6e9889a48ce58207e86d2
+  statements:
+    - source: "lem:sym"
+      line: 140
+      kind: lemma
+      title: "Symmetries"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:classical (a)"
+      line: 171
+      kind: theorem
+      title: "Selection rule and order"
+      lean: "EdgeSpin.no_degeneracy_irrational_or_even; EdgeSpin.parity_selection; EdgeSpin.no_degeneracy_irrational_or_zero"
+      module: "EdgeSpin/LowerBound.lean"
+      status: proved
+      note: "Stated for every finite set F ⊆ {1..L} with 1 ∈ F and L ∉ F. The case x = 0 is p = 0, q = 1 (no_degeneracy_irrational_or_zero is the form with J₂ = 0 or irrational ratio)."
+    - source: "thm:classical (b)"
+      line: 171
+      kind: theorem
+      title: "Selection rule and order"
+      lean: "EdgeSpin.order_bound; EdgeSpin.selection_and_lower_bound"
+      module: "EdgeSpin/Main.lean; EdgeSpin/LowerBound.lean"
+      status: proved
+      note: "order_bound has the manuscript buffer max supp α ≤ L - 2 (IsLocalLeftEdgeReversalTouched) and concludes Odd p ∧ K ≤ |α|, so oddness of p is a conclusion. selection_and_lower_bound has the buffer on the net flip set F (implied by the manuscript buffer, isLocalLeftEdgeReversal_of_touched). Connectedness (IsConnected) means consecutive touched sites differ by 1 or 2 for every coupling; for J₂ = 0 the manuscript notion (gaps of 1) is stricter, and nothing is lost because the case p = 0 gives no equal-energy pair. K_eq_ceil shows that the definition of K agrees with the real ceiling."
+    - source: "thm:classical (c)"
+      line: 171
+      kind: theorem
+      title: "Selection rule and order"
+      lean: "EdgeSpin.witness_induced_path; EdgeSpin.existence_at_bound"
+      module: "EdgeSpin/Main.lean"
+      status: proved
+      note: "witness_induced_path is the statement as written (F with K elements, 1 ∈ F, max F ≤ 2K - 1, induced edges exactly the pairs of consecutive elements, equal energy). existence_at_bound is the version with a process α ∈ {0,1}^L (so A = F), its degree K, and the extra window property that no three net flips lie within three consecutive sites. Coprimality of p and q is not assumed."
+    - source: "thm:amplitude"
+      line: 180
+      kind: theorem
+      title: "The leading amplitude"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:pole"
+      line: 196
+      kind: theorem
+      title: "Pole of the dressed edge spin"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:finite"
+      line: 209
+      kind: theorem
+      title: "First-order resonance at finite field"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:constant"
+      line: 218
+      kind: theorem
+      title: "Weak-field constant"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:pairing"
+      line: 229
+      kind: theorem
+      title: "The pairing statistic at the first resonance"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:allorders"
+      line: 243
+      kind: theorem
+      title: "Memory at every resonance"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:longmemory"
+      line: 253
+      kind: theorem
+      title: "Memory beyond order K"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:losslaw"
+      line: 264
+      kind: theorem
+      title: "Loss rate at the second-order resonances"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:protect"
+      line: 278
+      kind: theorem
+      title: "A protected boundary observable at every rational ratio"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "eq:deltas"
+      line: 316
+      kind: equation
+      lean: "EdgeSpin.bondChange; EdgeSpin.energy_flip_sub; EdgeSpin.abs_bondChange_le"
+      module: "EdgeSpin/BondChange.lean"
+      status: proved
+      note: "Δn_d is defined directly as the sum of s_a s_b over the cut bonds of length d (bondChange); the broken-bond counts n_d are not introduced. The three claims are the definition-level sum, |Δn_d| ≤ C_d (cutZ) and E(s^F) - E(s) = 2JΔn₁ + 2J₂Δn₂."
+    - source: "lem:parity"
+      line: 321
+      kind: lemma
+      lean: "EdgeSpin.bondChange_one_odd"
+      module: "EdgeSpin/BondChange.lean"
+      status: proved
+      note: "Proved from Δn₁ ≡ C₁ (mod 2) (two_dvd_bondChange_sub) and C₁ ≡ [1 ∈ F] + [L ∈ F] (mod 2) by telescoping (cutZ_one_odd), not from (-1)^{n₁} = s₁ s_L. Needs 1 ≤ L, 1 ∈ F, L ∉ F."
+    - source: "eq:mpq"
+      line: 334
+      kind: equation
+      lean: "EdgeSpin.ratio_arith"
+      module: "EdgeSpin/BondChange.lean"
+      status: partial
+      note: "Lean states the consequences used: from q·Δn₁ + p·Δn₂ = 0 with Δn₁ odd and gcd(|p|, q) = 1 it proves Odd p, q ≤ |Δn₂| and |p| ≤ |Δn₁|. The formula (Δn₁, Δn₂) = m(p, -q) with m odd is not stated."
+    - source: "lem:cuts"
+      line: 341
+      kind: lemma
+      lean: "EdgeSpin.cut_bounds; EdgeSpin.scan_bound; EdgeSpin.cutZ"
+      module: "EdgeSpin/CutBound.lean"
+      status: other-route
+      note: "The run counts h, t, z, u and the equalities C₁ = 2h - 1, C₂ = 2(t + z) + 1 - u are not stated. Lean proves the two inequalities the lower bound uses, C₂ ≤ |α| and C₁ + C₂ ≤ 2|α| for a connected process with 1 ∈ F, by a left-to-right scan over the chain with two integer potentials on the admissible states (checked by decide over finitely many cases, for every chain length)."
+    - source: "eq:visits"
+      line: 355
+      kind: equation
+      lean: "EdgeSpin.wB_le_alpha; EdgeSpin.cut_bounds"
+      module: "EdgeSpin/CutBound.lean"
+      status: partial
+      note: "Lean proves the per-site form of |α| ≥ |F| + 2|A \\ F| (each site costs at least 1 if in F and 2 if in A \\ F, wB_le_alpha), which is summed inside cut_bounds. The comparison with h + t + 2z is not stated."
+    - source: "prop:construction"
+      line: 370
+      kind: proposition
+      lean: "EdgeSpin.existence_at_bound; EdgeSpin.witness_induced_path; EdgeSpin.Witness.witness_bond1; EdgeSpin.Witness.witness_bond2; EdgeSpin.Witness.exists_blocks"
+      module: "EdgeSpin/Main.lean; EdgeSpin/WitnessChain.lean"
+      status: proved
+      note: "The witness is the manuscript word (runs separated by single unflipped sites, t = floor(q/2) of them double), with one ordering fixed: after the first run the double runs come first, then the single runs. The manuscript choice of the signs y_j by a subset-sum argument is replaced by an inductive choice (exists_blocks). Lean proves |F| = K, max F ≤ 2K - 1, the induced path, Δn₁ = p and Δn₂ = -q (witness_bond1, witness_bond2) and the equal energy. The values h and t of the statement are not separate declarations. Coprimality is not assumed."
+    - source: "lem:canonical"
+      line: 402
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:flip"
+      line: 420
+      kind: lemma
+      title: "Flip parity"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:connected"
+      line: 428
+      kind: lemma
+      title: "Connected support"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:convention"
+      line: 499
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:dyn"
+      line: 561
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:spectral"
+      line: 572
+      kind: lemma
+      title: "Spectral measure"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:cos"
+      line: 580
+      kind: lemma
+      title: "Bounds on the cosine"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:twobounds"
+      line: 596
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:Qidentities"
+      line: 633
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:moments"
+      line: 647
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:LR"
+      line: 704
+      kind: lemma
+      title: "Lieb-Robinson bound"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:circuit"
+      line: 735
+      kind: lemma
+      title: "A local rotation"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:averaging"
+      line: 760
+      kind: proposition
+      title: "Averaging"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:rotW"
+      line: 777
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:detuned"
+      line: 789
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:muR"
+      line: 819
+      kind: lemma
+      title: "Moments of the zero-cost dynamics"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:volume"
+      line: 862
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:crossL"
+      line: 881
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:limit"
+      line: 916
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:ustar"
+      line: 944
+      kind: proposition
+      title: "The weak-field constant"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:detuned"
+      line: 978
+      kind: corollary
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:offres"
+      line: 996
+      kind: proposition
+      title: "Away from the first resonance"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:rowvariance"
+      line: 1018
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:witness"
+      line: 1047
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:duhamel"
+      line: 1059
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:refmemory"
+      line: 1128
+      kind: proposition
+      title: "Memory of the reference"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:perfect"
+      line: 1162
+      kind: lemma
+      title: "Perfect pairing"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:fourpoint"
+      line: 1177
+      kind: lemma
+      title: "Four-point bound"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:longmean"
+      line: 1196
+      kind: lemma
+      title: "The long-time mean"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:fourvolume"
+      line: 1231
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:depth"
+      line: 1247
+      kind: proposition
+      title: "Pairing on long chains"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:canonK"
+      line: 1308
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:circuitK"
+      line: 1345
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:zerocost"
+      line: 1371
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:freesectors"
+      line: 1396
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:occupation"
+      line: 1433
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:wick"
+      line: 1481
+      kind: lemma
+      title: "A Wick bound"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:canontrace"
+      line: 1509
+      kind: lemma
+      title: "Canonical traces"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:kernel"
+      line: 1544
+      kind: lemma
+      title: "The kernel"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:hslower"
+      line: 1576
+      kind: lemma
+      title: "A lower bound"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:pair"
+      line: 1611
+      kind: proposition
+      title: "One pair of sectors"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:Lp"
+      line: 1660
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:typical"
+      line: 1695
+      kind: lemma
+      title: "Typical sectors"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:force"
+      line: 1713
+      kind: proposition
+      title: "Force correlation"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:half"
+      line: 1762
+      kind: corollary
+      title: "Exponential decay at x_0=1/2"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:Y"
+      line: 1780
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:fourier"
+      line: 1901
+      kind: lemma
+      title: "Fourier inversion"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:infcorr"
+      line: 1924
+      kind: lemma
+      title: "Force correlation in infinite volume"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:losslaw"
+      line: 1971
+      kind: proposition
+      title: "Loss law"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:duhamel"
+      line: 1983
+      kind: lemma
+      title: "Duhamel comparison"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:passage"
+      line: 2055
+      kind: corollary
+      title: "First passage"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:pairdeficit"
+      line: 2082
+      kind: corollary
+      title: "Pairing deficit"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:detuning"
+      line: 2125
+      kind: proposition
+      title: "Detuning law"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:reverse"
+      line: 2175
+      kind: lemma
+      title: "Reversing the ratio"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:even"
+      line: 2191
+      kind: lemma
+      title: "Evenness"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:secondmoment"
+      line: 2205
+      kind: lemma
+      title: "Second moment"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:firstmoment"
+      line: 2226
+      kind: lemma
+      title: "First moment"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:moments"
+      line: 2238
+      kind: proposition
+      title: "Mean and width of the detuning profile"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:filling"
+      line: 2258
+      kind: lemma
+      title: "Typical filling"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:absorption"
+      line: 2274
+      kind: proposition
+      title: "Absorption at x_0=±3"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:transfer"
+      line: 2346
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:bernoulli"
+      line: 2384
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:local"
+      line: 2403
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tauinf"
+      line: 2449
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:localkappa"
+      line: 2465
+      kind: lemma
+      title: "Truncation with a free weight"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:det"
+      line: 2481
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:taueven"
+      line: 2508
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:junction"
+      line: 2531
+      kind: lemma
+      title: "Junction form"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:halfmoments"
+      line: 2552
+      kind: lemma
+      title: "Moments"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tautail"
+      line: 2581
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tailint"
+      line: 2607
+      kind: lemma
+      title: "The tail"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:halfbound"
+      line: 2628
+      kind: proposition
+      title: "The Fourier integral"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:leadgreen"
+      line: 2654
+      kind: lemma
+      title: "The leads"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:timedomain"
+      line: 2679
+      kind: lemma
+      title: "Time-domain form"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:halfsymbol"
+      line: 2710
+      kind: lemma
+      title: "The symbol"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:wienertraces"
+      line: 2726
+      kind: lemma
+      title: "Traces"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:halfrate"
+      line: 2741
+      kind: proposition
+      title: "Exponential decay"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "wh:prop:rate"
+      line: 2779
+      kind: proposition
+      title: "Exact rate"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "wh:lem:reduction"
+      line: 2796
+      kind: lemma
+      title: "Reduction"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "wh:lem:factor"
+      line: 2815
+      kind: lemma
+      title: "Factorization"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "wh:lem:limits"
+      line: 2841
+      kind: lemma
+      title: "The two ends"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "wh:lem:tails"
+      line: 2860
+      kind: lemma
+      title: "Tails"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "wh:prop:stable"
+      line: 2878
+      kind: proposition
+      title: "Stability"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:certificate"
+      line: 2924
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:halfcheck"
+      line: 2956
+      kind: corollary
+      title: "A bound in exact integer arithmetic"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:quadrature"
+      line: 2986
+      kind: lemma
+      title: "Quadrature"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:halfprofile"
+      line: 3014
+      kind: proposition
+      title: "Certified detuning profile"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:halfratio"
+      line: 3061
+      kind: corollary
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:caseB"
+      line: 3094
+      kind: lemma
+      title: "The resonant processes for p>q"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:smallratios"
+      line: 3135
+      kind: lemma
+      title: "The resonant processes at 13, 14 and 34"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:oddtransfer"
+      line: 3161
+      kind: lemma
+      title: "Transfer on the class S_p"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:oddbern"
+      line: 3190
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:oddlocal"
+      line: 3203
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:oddident"
+      line: 3224
+      kind: lemma
+      title: "The class S_p in infinite volume"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:oddmodes"
+      line: 3248
+      kind: lemma
+      title: "Spectral measure on the path"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:oddriemann"
+      line: 3284
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:odddensity"
+      line: 3296
+      kind: lemma
+      title: "Local density"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:oddpos"
+      line: 3310
+      kind: proposition
+      title: "Absorption at the odd-integer resonances"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:oddrest"
+      line: 3339
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:oddzeros"
+      line: 3356
+      kind: proposition
+      title: "Zeros at the odd-integer resonances"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:windows"
+      line: 3372
+      kind: corollary
+      title: "Positivity windows at x_0=±3 and x_0=± p"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:holes"
+      line: 3389
+      kind: lemma
+      title: "Path length from the gaps"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:shift"
+      line: 3400
+      kind: lemma
+      title: "No unshifted sector for q >= 2"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:discrete"
+      line: 3422
+      kind: proposition
+      title: "Discrete zero sets"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:boundarycount"
+      line: 3450
+      kind: lemma
+      title: "Boundary count"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:count34"
+      line: 3464
+      kind: lemma
+      title: "The count at 34"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:widthB"
+      line: 3472
+      kind: proposition
+      title: "Widths at every resonance with |p|>q"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:width34"
+      line: 3513
+      kind: proposition
+      title: "Widths at the ratios ± p3 and ± p4"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:widths"
+      line: 3533
+      kind: proposition
+      title: "Widths at the resonances of order at most four"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:ampgeneral"
+      line: 3560
+      kind: lemma
+      title: "Amplitude of a general multi-index"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:caseA"
+      line: 3608
+      kind: lemma
+      title: "The resonant processes for 0<p<q"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:bridge"
+      line: 3639
+      kind: lemma
+      title: "Bridges"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:countgeneral"
+      line: 3674
+      kind: lemma
+      title: "Counting"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:phiA"
+      line: 3702
+      kind: lemma
+      title: "Phi_+ at 15,35,16,56"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:widths56"
+      line: 3750
+      kind: proposition
+      title: "Widths at ±15,±35,±16,±56"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:pathfactor"
+      line: 3794
+      kind: lemma
+      title: "Processes without doubly visited sites"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:widthA"
+      line: 3818
+      kind: proposition
+      title: "The width at every resonance with 0<|p|<q"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:widthfamily"
+      line: 3882
+      kind: corollary
+      title: "The ratios q-1q"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:widths78"
+      line: 3890
+      kind: corollary
+      title: "Widths at q=7,8"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:widthsorder8"
+      line: 3933
+      kind: corollary
+      title: "Widths at every resonance of order at most eight"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:identity"
+      line: 3947
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:solve"
+      line: 3955
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:twirl"
+      line: 4021
+      kind: lemma
+      title: "The twirl"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:support"
+      line: 4036
+      kind: lemma
+      title: "Support"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:general"
+      line: 4044
+      kind: theorem
+      title: "Local protection"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:single"
+      line: 4106
+      kind: lemma
+      title: "Solving at one time"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:gap"
+      line: 4114
+      kind: lemma
+      title: "Solving across a gap"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:poly"
+      line: 4130
+      kind: corollary
+      title: "Polynomial solution bounds on the chain"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:sectors"
+      line: 4145
+      kind: corollary
+      title: "Pairing of symmetry sectors"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:qubit"
+      line: 4158
+      kind: corollary
+      title: "Protected qubits"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:conj"
+      line: 4189
+      kind: lemma
+      title: "Conjugation rule"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:lattice"
+      line: 4201
+      kind: lemma
+      title: "The parity lattice"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:arith"
+      line: 4212
+      kind: proposition
+      title: "The arithmetic test"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:rank"
+      line: 4226
+      kind: corollary
+      title: "Counting protected qubits"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:cluster"
+      line: 4246
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:cluster"
+      line: 4258
+      kind: proposition
+      title: "The single cluster chain"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:obstruction"
+      line: 4284
+      kind: lemma
+      title: "A resonant exchange for each relation"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:exact"
+      line: 4304
+      kind: theorem
+      title: "The exact stable algebra of coupled cluster chains"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:single"
+      line: 4318
+      kind: corollary
+      title: "The single cluster chain"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:x1x2"
+      line: 4331
+      kind: proposition
+      title: "The coupling X_1X_2"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:clock"
+      line: 4371
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:defect"
+      line: 4400
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:bulk2d"
+      line: 4414
+      kind: proposition
+      title: "An ordinary spin of the two-dimensional lattice"
+      lean: ""
+      module: ""
+      status: not-formalized
+
+acknowledgements: "Mathlib."

@@ -1,0 +1,431 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Metadata for this Lean project, in the Mathlib Initiative format (v0.4). Paths are relative to this directory.
+version: "v0.4"
+
+project:
+  name: "Gács's one-dimensional non-ergodicity theorem (stated) and Toom's theorem for NEC majority (proved)"
+  description: |
+    Lean 4 statements of Gács's theorems on reliable one-dimensional cellular automata (the
+    remembering theorem of the two arXiv versions, the 1986 stability theorem), of the positive
+    rates conjecture and of a Peierls bound for NEC majority; these are definitions of
+    propositions and are not proved. Proved: Toom's stability theorem for NEC majority on Z^2
+    under product-bounded noise (every site is wrong with probability at most 4 eps for
+    eps < 1/(2*26^8)), its version for a random field dominated off a product-bounded set, its
+    version on the finite torus (Z/m)^2 with an error term exponentially small in m, bridging
+    lemmas between the noise models of Gács and of Toom, and the sparsity lemma of the 1986
+    paper under the product bound. No statement is taken as a hypothesis, and the stated
+    propositions are never assumed.
+  authors: ["The authors"]
+
+sources:
+  - title: "Reliable cellular automata with self-organization (version 1)"
+    id: arXiv:math/0003117v1
+    type: article
+    location: "Section 2.4 and Theorem 2.5."
+    relationship: formalizes
+    note: "Preprint by P. Gács (2000); the journal version is J. Stat. Phys. 103 (2001), 45-267. Cited below as arXiv v1."
+  - title: "Reliable cellular automata with self-organization (version 2)"
+    id: arXiv:math/0003117v2
+    type: article
+    location: "Definitions 2.14 and 2.19, Definition 6.4, Theorems 3.1 to 3.3."
+    relationship: formalizes
+    note: "Revised arXiv version of the same paper by P. Gács. Cited below as arXiv v2."
+  - title: "Reliable computation with cellular automata"
+    id: "J. Comput. System Sci. 32 (1986), 15-78"
+    type: article
+    location: "Section 2 (perturbations, stable trajectories), Theorem 1, Section 4 (Lemma 4.1, the sparsity lemma)."
+    relationship: formalizes
+    note: "Journal paper by P. Gács. Cited below as Gács 1986."
+  - title: "A new version of Toom's proof"
+    id: arXiv:2105.05968v1
+    type: article
+    location: "Section 3 (two-dimensional case) and its lemmas on explanation trees."
+    relationship: formalizes
+    note: "Preprint by P. Gács. The proof of Toom's theorem formalized here. Cited below as Gács-Toom."
+  - title: "Majority-vote memory at positive temperature: driven and time-independent, classical and quantum"
+    id: ../../pca-langevin/manuscript/majority-vote-memory.tex
+    type: article
+    location: "Section la:sec:sparsity (the sparsity lemma: la:lem:twotiles, la:thm:sparsity) and Proposition la:prop:torus-reduction."
+    relationship: formalizes
+    note: "The manuscript on majority-vote memory in this repository. Its section on the sparsity lemma gives a corrected proof of Gács 1986, Lemma 4.1. Cited below as MVM."
+  - title: "Peierls bounds from Toom contours"
+    id: arXiv:2202.10999v3
+    type: article
+    location: "The bound for NEC majority (constants at line 1543 of the source file SST_revision2.tex)."
+    relationship: formalizes
+    note: "Swart, Szabó, Toninelli. Only the statement of a bound with their constants is written."
+
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+    note: "Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842."
+
+status:
+  scope: |
+    Stated, not proved (each is a `def ... : Prop`, built without extra axioms and never assumed):
+    Gács's remembering theorem in its two wordings (arXiv v1 Theorem 2.5), Gács 1986 Theorem 1, the
+    positive rates conjecture, the statement that Gács's theorem refutes it, and a Peierls bound for NEC
+    majority with the constants of Swart, Szabó and Toninelli.
+    Proved: Toom's theorem for NEC majority on Z^2 under product-bounded noise (with the flipped
+    and period-two versions), the same for a random field dominated off a product-bounded set,
+    the same on the finite torus (Z/m)^2, the pi-gauge lemma and monotonicity of NEC majority, the
+    implications between Gács's perturbation conditions and the product bound (and the failure of the
+    converse), and the sparsity lemma of Gács 1986 (Lemma 4.1) in the form needed for
+    product-bounded noise. Not formalized: the proofs of Gács's theorems (the sections of the 1986
+    paper after the sparsity lemma, and arXiv v2 Theorems 3.1 to 3.3), the SST form of the NEC
+    bound, the range eps < 1/(32*12^8) of Gács-Toom, three-dimensional and other rules,
+    existence of trajectories of probabilistic cellular automata and invariant measures, continuous time.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Gacs.toom_nec_productBounded
+      file: Gacs/Toom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Toom's theorem for NEC majority on Z^2: there are C and eps0 > 0 such that for 0 <= eps < eps0, every probability law on histories that starts all-true and has product-bounded violations (probability at most eps^|A| that every update of a finite set A is violated) gives probability at most C eps that a site is false, at every site and time."
+    - declaration: Gacs.toom_nec_productBounded_explicit
+      file: Gacs/Toom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The same with C = 4 and eps0 = 1/(2*26^8)."
+    - declaration: Gacs.toom_nec_flip_productBounded_explicit
+      file: Gacs/Toom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "NEC majority followed by negation at selected steps: probability at most 4 eps that the site differs from the fault-free value."
+    - declaration: Gacs.toom_nec_periodTwo_explicit
+      file: Gacs/Toom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The case of negation at every step (fault-free history of period two)."
+    - declaration: Gacs.Toom.nec_exists_violated_set
+      file: Gacs/Toom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Deterministic core: a false site at time t + 1 from an all-true start yields a set of n >= 1 violated updates in the candidate family Cand n (t, i), of at most 2*26^(8(n-1)) elements."
+    - declaration: Gacs.toom_nec_defects_dominated
+      file: Gacs/ToomDomination.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For eps < 1/(2*26^8): a random good/defect field that starts all-good and is written good off a product-bounded random set wherever two NEC inputs are good has defect probability at most 4 eps at every site and time; no measurability assumed."
+    - declaration: Gacs.toom_nec_torus_defects_dominated
+      file: Gacs/ToomTorus.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The same on the torus (Z/m)^2, m >= 2, with defect probability at most 4 eps + 2(t + m - 1) m^2 26^(m-1) eps^ceil(m/12)."
+    - declaration: Gacs.toom_nec_torus_defects_dominated_rpow
+      file: Gacs/ToomTorus.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The torus bound in the form 4 eps + 2(t + m - 1) m^2 (26 eps^(1/12))^(m-1)."
+    - declaration: Gacs.toom_nec_torus_manuscript_form
+      file: Gacs/ToomTorus.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For m >= 4, t >= 1 and eps < 1/(2*26^8): the bound 50 eps + 48*288^3 t m^2 (288 eps^(1/12))^(m-4)."
+    - declaration: Gacs.violSet_gauge
+      file: Gacs/Gauge.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "pi-gauge lemma: for a step commuting with global negation, the violation set of the gauge-transformed history is the violation set of the flipped step."
+    - declaration: Gacs.necStep_monotone
+      file: Gacs/Monotone.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Monotonicity of NEC majority (used for the domination of a noisy history by the history that writes false on the error set)."
+    - declaration: Gacs.GacsPerturbation.productBounded
+      file: Gacs/ProductBound.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A history law satisfying Gács's perturbation condition (arXiv v2 elementary form) is product-bounded, for a finite alphabet and a probability measure."
+    - declaration: Gacs.Converse.productBounded_not_imp_gacsPerturbation
+      file: Gacs/Converse.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For 0 < eps < 1 there is a law from a deterministic start that is product-bounded and not a perturbation in Gács's sense."
+    - declaration: Gacs.StableTrajectory.gacsPerturbation
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A trajectory stable against product-bounded noise is stable against Gács-perturbation noise."
+    - declaration: Gacs.exists_disjoint_bad_tiles
+      file: Gacs/Sparse.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "If a set is not (k+1)-sparse, two disjoint k-tiles contain non-k-sparse parts of it."
+    - declaration: Gacs.measure_not_sparse_le_closed
+      file: Gacs/SparseProb.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Under the product bound with parameter rho, the probability that the error set restricted to a set inside a k-tile is not k-sparse is at most (2/m^2)(2 w^2 m^2 rho)^(2^k), m = (2T+1)(2P+1)."
+    - declaration: Gacs.measure_not_sparse_le_windows
+      file: Gacs/SparseProb.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The same for a set covered by N k-windows, with the factor 9N."
+    - declaration: Gacs.GacsTheoremV1
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Stated as a proposition, not proved: arXiv v1 Theorem 2.5, literal v1 wording (a rule on Fin n and a one-bit field remembered under perturbations with the v1 conditioning)."
+    - declaration: Gacs.GacsTheorem
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Stated as a proposition, not proved: the same with the v2 elementary perturbation condition. GacsTheorem.toV1 proves that it implies GacsTheoremV1."
+    - declaration: Gacs.Gacs1986Theorem
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Stated as a proposition, not proved: Gács 1986 Theorem 1 (two stable trajectories of a radius-1 rule on Fin n that differ everywhere, with product-bounded noise)."
+    - declaration: Gacs.PositiveRatesConjecture
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Stated as a proposition, not proved: every noisy nearest-neighbour probabilistic cellular automaton on Z with a finite alphabet is ergodic."
+    - declaration: Gacs.GacsRefutesPositiveRates
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Stated as a proposition, not proved: GacsTheorem implies the negation of PositiveRatesConjecture."
+    - declaration: Gacs.ToomNECProductBounded
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Stated as a proposition, not proved: for eps < 3^-21, NEC violations product-bounded with eps and an all-true start give P(false) <= eps (1 + sum_n n 3^(7n) eps^(n/3)); the constants are those of SST and it is not literally a theorem of that paper."
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: |
+        The Lean code was written by AI coding agents.
+
+fidelity:
+  divergences: |
+    The per-statement notes are under `alignment`. The differences that affect how a statement reads:
+
+    1. Perturbation conditions. The v1 and v2 conditions are formalized as printed, with the index
+       range 0 < i_1 < ... < i_k < n for the window x_0, ..., x_{n+1}, the natural filtration, and
+       multiplicative form instead of conditional probabilities. past 0 is the trivial sigma-algebra,
+       where A_{<0} is empty as printed. See the discrepancies in STATEMENT.md.
+    2. Indexing. An update (t, x) carries its input time and computes the state at time t + 1. Time is
+       indexed by N, with the configuration pinned at time 0.
+    3. Random histories. A random history is represented by its law on histories; the domination and
+       torus theorems are stated on an arbitrary measure space, with no measurability assumed.
+    4. Toom's theorem. The range eps < 1/(2*26^8) and the constant 4 replace eps < 1/(32*12^8) and
+       4r, because the tree counting is replaced by walk counting. The explanation is a connected
+       system of edges rather than a tree, the separator is a block of a closed walk, and the span
+       accounting is an inequality.
+    5. Torus. The error term is 2(t + m - 1) m^2 26^(m-1) eps^ceil(m/12). The source's own statement
+       follows for eps < 1/(2*26^8) by an elementary estimate that is not formalized.
+    6. Sparsity. The probability bound has the form (2/m^2)(2 w^2 m^2 rho)^(2^k), not the exponent
+       form of the printed lemma.
+    7. NEC bound of Swart, Szabó and Toninelli. ToomNECProductBounded keeps their constants for
+       product-bounded noise; it is a proposition that is not proved and is not literally their theorem.
+
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: |
+    `./verify.sh` rebuilds everything and checks every declaration for axioms outside the three
+    standard ones. The axiom check of a stated proposition shows only that the statement is built
+    without extra axioms; it says nothing about its truth.
+
+# One entry per statement of the sources that is stated or used in the Lean files: the theorems of
+# Gács, the conjecture, the Peierls bound, Toom's theorem and the lemmas of its proof, and the steps of the
+# sparsity lemma. Proofs of Gács's theorems are not formalized; a theorem stated as a proposition
+# has status not-formalized. The own lemmas of the formalization (the gauge lemma, monotonicity, domination
+# of a random field, the torus separator) are listed under main_results and described in STATEMENT.md.
+# status: proved = the statement as written (the note records any restatement);
+# partial = part of it, or a restricted form; other-route = Lean reaches the same use by different
+# objects, listed under lean; not-formalized. `lean` lists declarations separated by "; ".
+alignment:
+  namespace: Gacs
+  statements:
+    - source: "Gács arXiv v1, Theorem 2.5"
+      kind: theorem
+      title: "Remembering a bit"
+      lean: "Gacs.GacsTheoremV1; Gacs.GacsTheorem; Gacs.GacsTheorem.toV1"
+      module: "Gacs/Statements.lean"
+      status: not-formalized
+      note: "Stated as a proposition, not proved. GacsTheoremV1 is the literal v1 statement (conditioning event in A_{t-1}); GacsTheorem is the v1 wording with the v2 elementary perturbation condition, and GacsTheorem.toV1 (proved) shows that it implies GacsTheoremV1. No proof of either is given."
+    - source: "Gács arXiv v2, Theorem 3.1"
+      kind: theorem
+      title: "Self-organizing remembering"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Not stated. The v2 form of remembering (error f(t) + O(eps), self-organizing, error t^{-c1} + O(eps)) is not defined; GacsTheorem uses the v1 wording."
+    - source: "Gács arXiv v2, Theorem 3.2"
+      kind: theorem
+      title: "Continuous time"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Not stated."
+    - source: "Gács arXiv v2, Theorem 3.3"
+      kind: theorem
+      title: "Remembering a long string"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Not stated."
+    - source: "Gács arXiv v1 Section 2.4 and arXiv v2 Definition 2.19"
+      kind: definition
+      title: "The eps-perturbation conditions"
+      lean: "Gacs.GacsPerturbationV1.toV2; Gacs.GacsPerturbation.sameTime; Gacs.GacsPerturbation.productBounded; Gacs.gacsPerturbationV1_dirac_detHistory"
+      module: "Gacs/ProductBound.lean"
+      status: partial
+      note: "Defined as printed, with the natural filtration. Proved: the v1 condition implies the v2 elementary condition; the v2 condition implies the same-time product bound and ProductBounded (finite alphabet, probability measure); the fault-free history is a trajectory of every perturbation (non-vacuity). Not formalized: the converse of the first implication for a finite alphabet, the variant with the index range i <= n, filtrations larger than the natural one."
+    - source: "Gács 1986 Section 2 (condition (b)) and Gács arXiv v2 Definition 2.19"
+      kind: remark
+      title: "Product bound versus perturbation"
+      lean: "Gacs.Converse.productBounded_not_imp_gacsPerturbation; Gacs.StableTrajectory.gacsPerturbation"
+      module: "Gacs/Converse.lean; Gacs/Statements.lean"
+      status: proved
+      note: "Product-bounded noise (Gács 1986 condition (b), finite sets of updates) does not imply the arXiv perturbation condition: counterexample on the alphabet Bool with the identity rule. A trajectory stable against product-bounded noise is stable against perturbation noise, so Gács 1986 Theorem 1 yields the 1986 conclusion for perturbation trajectories."
+    - source: "Gács 1986, Theorem 1"
+      kind: theorem
+      title: "Two stable trajectories"
+      lean: "Gacs.Gacs1986Theorem"
+      module: "Gacs/Statements.lean"
+      status: not-formalized
+      note: "Stated as a proposition, not proved. Time is indexed by N and the configuration is pinned at time 0, where Gács indexes by Z and pins for all t <= 0; his trajectories restrict to ours."
+    - source: "Gács 1986, Lemma 4.1"
+      kind: lemma
+      title: "The sparsity lemma"
+      lean: "Gacs.measure_not_sparse_le_closed; Gacs.measure_not_sparse_le_windows; Gacs.ProductBounded.measure_not_sparse_le"
+      module: "Gacs/SparseProb.lean"
+      status: partial
+      note: "Proved under the product bound: for B inside a k-tile the probability that the error set restricted to B is not k-sparse is at most (2/m^2)(2 w^2 m^2 rho)^(2^k), and at most 9N times that for B covered by N k-windows. The exponent form N rho^(2^(k-1) + 1/2) for rho <= (2 w^2 m^2)^(-4) is not stated, and neither is two-sided time."
+    - source: "MVM, la:lem:twotiles"
+      kind: lemma
+      title: "Two disjoint bad tiles"
+      lean: "Gacs.exists_disjoint_bad_tiles"
+      module: "Gacs/Sparse.lean"
+      status: proved
+      note: "Replaces step 4 of the printed proof, which takes one bad tile and loses the second."
+    - source: "MVM, la:sec:sparsity, facts (S1) to (S3)"
+      kind: lemma
+      title: "Sparse sets and tiles"
+      lean: "Gacs.Sparse.mono; Gacs.sparse_empty; Gacs.Sparse.succ; Gacs.exists_tile_of_window; Gacs.tile_disjoint_of_fst; Gacs.tile_disjoint_of_snd; Gacs.tile_index_mem; Gacs.tile_index_of_window; Gacs.sparse_of_tiles"
+      module: "Gacs/Sparse.lean; Gacs/SparseProb.lean"
+      status: partial
+      note: "(S1) monotonicity, (S2)(a) every k-window lies in a k-tile, (S2)(b) tiles whose indices differ by at least 2 are disjoint (one direction only), (S2)(c), (S2)(d) as index-range statements, (S3) local sparseness gives global sparseness. The translation invariance (S2)(e) is not stated; the witness bound does not use it."
+    - source: "MVM, la:sec:sparsity, witness families"
+      kind: lemma
+      title: "Witness families and the recursion for the witness sums"
+      lean: "Gacs.exists_witness; Gacs.sparseBound_eq; Gacs.witnessCount_mul_le; Gacs.measure_not_sparse_le"
+      module: "Gacs/SparseProb.lean"
+      status: proved
+      note: "exists_witness bounds the size of a witness family for any set inside any k-tile by witnessCount k (pair count C(m,2)); sparseBound is the majorant defined by the recursion with equality."
+    - source: "MVM, la:thm:sparsity"
+      kind: theorem
+      title: "Sparsity under the product bound"
+      lean: "Gacs.measure_not_sparse_le_windows"
+      module: "Gacs/SparseProb.lean"
+      status: proved
+      note: "Proved for B covered by N k-windows, which includes unions. No measurability is assumed (outer measure)."
+    - source: "Toom 1980, and Gács-Toom (arXiv:2105.05968v1), main theorem for NEC majority in two dimensions"
+      kind: theorem
+      title: "Stability of NEC majority"
+      lean: "Gacs.toom_nec_productBounded; Gacs.toom_nec_productBounded_explicit; Gacs.toom_nec_ennreal; Gacs.toom_hypotheses_dirac; Gacs.toom_nec_flip_productBounded_explicit; Gacs.toom_nec_periodTwo_explicit"
+      module: "Gacs/Toom.lean"
+      status: partial
+      note: "Proved with explicit constants C = 4 and eps0 = 1/(2*26^8) in place of C = 4r and eps0 = 1/(32 r^8) with r = 12: the range of eps is about 30 times smaller. The noise is the product bound (arbitrary faults, nothing assumed about the values written by violated updates). Also the version with global negations at selected steps and its period-two case, and non-vacuity of the hypotheses. In the source the eps-perturbation is defined with = where not-equal is meant."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Lemma l.connSlice"
+      kind: lemma
+      title: "Connectedness of the cause graph"
+      lean: "Gacs.Toom.cause"
+      module: "Gacs/ToomDet.lean"
+      status: proved
+      note: "Clusters are defined in the whole arrow graph, not in the part reachable from the root, and an excuse is any wrong input maximizing the functional."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Spanning Lemma"
+      kind: lemma
+      title: "Spanning Lemma"
+      lean: "Gacs.Toom.exists_Y; Gacs.Toom.leg_expl; Gacs.Toom.expl_of_cluster"
+      module: "Gacs/ToomTree.lean; Gacs/ToomDet.lean"
+      status: other-route
+      note: "Lean uses three connected points span a centre cluster and three legs through distinct clusters (exists_Y), with legs alternating fork, cluster, fork, so that every fork endpoint is a pole of a spanned cluster. The invariant proved for the span is the inequality sum_j L_j(v_j) + R <= f, since a refinement raises the span by at most 1."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Explanation Tree Lemma"
+      kind: lemma
+      title: "Explanation Tree Lemma"
+      lean: "Gacs.Toom.exists_noise_set; Gacs.Toom.nec_exists_violated_set"
+      module: "Gacs/ToomDet.lean; Gacs/Toom.lean"
+      status: other-route
+      note: "Counted form: every wrong point has, for some n >= 1, a set of n noise points in Cand n. The explanation is a connected multiset of edges (Web), not a tree, and the number of noise points f + 1 is proved from the disjointness of the point sets below distinct clusters."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Tree Counting Lemma"
+      kind: lemma
+      title: "Tree Counting Lemma"
+      lean: "Gacs.Toom.card_Cand_le"
+      module: "Gacs/ToomWalk.lean"
+      status: other-route
+      note: "Replaced by counting walks: 13^(8(n-1)) walks of 8(n-1) steps times 2^(8(n-1)+1) subsets of the visited points, which gives at most 2*26^(8(n-1)) candidate sets."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Tree Separator Theorem"
+      kind: theorem
+      title: "Tree Separator Theorem"
+      lean: "Gacs.Toom.exists_block; Gacs.Toom.block_size_arith; Gacs.Toom.card_blockFamily_le"
+      module: "Gacs/ToomTorus.lean"
+      status: other-route
+      note: "Blocks of m - 1 steps of the closed walk that tours the explanation replace subtrees; a block has coordinate spread at most m - 1, which is all that the injectivity of the projection to the torus needs."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Theorem t.toomOrig (finite torus)"
+      kind: theorem
+      title: "Toom's theorem on the finite torus"
+      lean: "Gacs.toom_nec_torus_defects_dominated; Gacs.toom_nec_torus_defects_dominated_rpow"
+      module: "Gacs/ToomTorus.lean"
+      status: partial
+      note: "The source states 4 r eps + t N 2 r m^2 (2 r^2 eps^(1/12))^m for eps < 1/(32 r^8); in two dimensions it reads 48 eps + 24 t m^2 (288 eps^(1/12))^m. Lean proves the bound 4 eps + 2 (t + m - 1) m^2 26^(m-1) eps^ceil(m/12) for eps < 1/(2*26^8) and every m >= 2, for a random field dominated off a product-bounded set. For eps in that range it implies the source form, because eps^ceil(m/12) <= eps^(m/12), t + m - 1 <= t m and 2 m 26^(m-1) <= 24*288^m; this elementary implication is not formalized. The range 1/(32*12^8) is not covered."
+    - source: "MVM, la:prop:torus-reduction"
+      kind: proposition
+      title: "Toom's rule on the torus with product-bounded errors"
+      lean: "Gacs.toom_nec_torus_manuscript_form"
+      module: "Gacs/ToomTorus.lean"
+      status: partial
+      note: "The bound 50 eps + 48*288^3 t m^2 (288 eps^(1/12))^(m-4) is proved for eps < 1/(2*26^8), every m >= 4 and t >= 1, for a random field dominated off a product-bounded set. The manuscript states it for eps < 1/(32*12^8) and m >= 13; 1/(32*12^8) is about 30.4 times larger than 1/(2*26^8), and that part of the range is not covered (it needs the sharper count of the Tree Counting Lemma for the small explanations)."
+    - source: "Swart, Szabó, Toninelli, arXiv:2202.10999v3, Peierls bound for NEC majority"
+      kind: theorem
+      title: "NEC bound with Toom contours"
+      lean: "Gacs.ToomNECProductBounded"
+      module: "Gacs/Statements.lean"
+      status: not-formalized
+      note: "Stated as a proposition, not proved. It keeps their constants (eps < 3^-21, bound eps(1 + sum n 3^(7n) eps^(n/3))) with the product-bounded noise of Toom's theorem; it is not literally a theorem of that paper (they treat independent zero-writing noise and the upper invariant law), and the summand 1 for the one-vertex contour, which is missing from their display, is added. The proved theorem toom_nec_productBounded has a smaller range of eps (1/(2*26^8) against 3^-21) and a different right-hand side, so neither statement implies the other."
+    - source: "Gács arXiv v2, line 615 (Liggett 1985), positive rates conjecture"
+      kind: conjecture
+      title: "Positive rates"
+      lean: "Gacs.PositiveRatesConjecture"
+      module: "Gacs/Statements.lean"
+      status: not-formalized
+      note: "Stated as a proposition, not proved: every noisy nearest-neighbour probabilistic cellular automaton on Z with a finite alphabet is ergodic (ergodicity in trajectory form)."
+    - source: "Gács arXiv v2, Theorem 3.1 as a refutation of the positive rates conjecture"
+      kind: corollary
+      title: "Gács's theorem refutes positive rates"
+      lean: "Gacs.GacsRefutesPositiveRates"
+      module: "Gacs/Statements.lean"
+      status: not-formalized
+      note: "Stated as a proposition, not proved: GacsTheorem implies not PositiveRatesConjecture. A proof needs the existence of trajectory laws of the noisy automaton from each initial configuration and the fact that they satisfy the perturbation condition."
+
+acknowledgements: "Mathlib."

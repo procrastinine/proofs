@@ -1,0 +1,690 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{example}[proposition]{Example}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ta}{\tilde\alpha}
+\newcommand{\Conv}{\operatorname{Conv}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\one}{\mathbb 1}
+\newcommand{\inp}[1]{\textup{[#1]}}
+
+\title{The smallest level spacing in the Quantum Sun model}
+\author{}
+\date{}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Rigorous proofs of many-body localization in spin chains, Imbrie's in particular, assume that the levels do not attract each other too strongly: a gap below $\delta$ among the levels of $n$ spins should have probability at most $\delta^\nu C^n$ (limited level attraction). The Quantum Sun model, a toy model of the avalanche instability of localization, couples a small ergodic dot to spins $n_B+1,\dots,n$, the $n$-th one with strength $\alpha^n$, each spin also feeling a random field. For small $\alpha$, De Roeck and Hannani proved localization in Fock space, Poisson local statistics, and that almost all levels lie in resonant patches (clusters with consecutive gaps at most $\alpha^{\theta n}$) of size one. They asked whether all patches eventually become singletons, and noted that their bounds give no control of the smallest level spacing. Under their assumption on the dot and for $\alpha$ small enough, we prove that almost surely all patches are singletons for all large $n$, i.e.\ the smallest gap eventually exceeds $\alpha^{\theta n}$. This fails at some scale beyond $n$ with probability at most $C(\ln n/n)^{7.78}$, the exponent growing linearly in $|\ln\alpha|$, and for $e^{-4^n}\le\delta\le\alpha^{\theta n}$, under a condition on $\delta$, the probability of a gap below $\delta$ is at most $C(n^{0.585}\log_4\ln\frac1\delta/\ln\frac1\delta)^{18.7}$; for every $\delta$ it is at most $C_n\delta^{2/4^n}$. Beyond a random scale with a polynomial tail, every eigenprojector is close to an eigenprojector at that scale tensored with a product projector. Finally, for every Hermitian family $A+hT$, the set of $h$ at which two levels lie within $\delta$ while their eigenvectors differ by $\eta$ in $\langle T\rangle$ has measure at most $2N^2\delta/\eta$. This yields limited level attraction with exponent one, for every $\delta$, for the Quantum Sun levels whose labels differ beyond the localization scale and for the levels of Imbrie's chain that a one- or two-site expectation tells apart; for that chain we also prove simple spectrum and an explicit bound on small gaps.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{Level statistics in proofs of many-body localization.}
+A disordered interacting spin chain is many-body localized if its eigenstates, at every energy density, are close to product states up to a quasi-local dressing; local observables then keep a memory of their initial values forever. Imbrie's proof \cite{Imbrie} treats the chain
+\begin{equation}\label{eq:imbrie}
+H=\sum_{i=-K}^{K'}h_iS^z_i+\gamma\sum_{i=-K}^{K'}\Gamma_iS^x_i+\sum_{i=-K-1}^{K'}J_iS^z_iS^z_{i+1}
+\end{equation}
+on $\Lambda=[-K,K']\cap\mathbb Z$, $n=|\Lambda|$, with independent $h_i,\Gamma_i,J_i$ bounded by one and with densities bounded by $\rho_0$. It diagonalizes $H$ by a sequence of quasi-local rotations. Resonant regions are diagonalized exactly, and the rotations at the next scale need the energy differences inside a resonant region to be not too small. Imbrie therefore assumes \emph{limited level attraction}:
+\begin{equation}\label{eq:LLA}
+\mathrm{LLA}(\nu,C):\qquad \PP\Big(\min_{\alpha\ne\beta}|E_\alpha-E_\beta|<\delta\Big)\le\delta^\nu C^n\qquad\text{for all }\delta>0\text{ and all }n,
+\end{equation}
+\cite[(1.3)]{Imbrie}, and proves localization for small $\gamma$ under $\mathrm{LLA}(\nu,C)$ for some fixed $\nu,C$ \cite[Theorem 1.1, Corollary 5.2]{Imbrie}. He shows that the weaker statement $\mathrm{A2}(\nu,\varepsilon_0)$, $\PP(\min_{\alpha\ne\beta}|E_\alpha-E_\beta|<\tilde\varepsilon^n)\le\tilde\varepsilon^{\nu n}$ for $\tilde\varepsilon\le\varepsilon_0$ \cite[(5.1)]{Imbrie}, suffices, and that a decay in $n$ faster than any power would also do \cite[(5.5)]{Imbrie}. Poisson statistics corresponds to $\nu=1$. The difficulty in proving such bounds is that the $3n+1$ random variables are few compared with the $2^n$ levels: a Wegner-type argument in one field variable sees $4^n$ pairs of levels, and once the eigenvectors are entangled the independence of distant spins is hard to use.
+
+\paragraph{The Quantum Sun model.}
+The avalanche picture of De Roeck and Huveneers \cite{DRHu} predicts that a small ergodic region can thermalize a long localized chain when the coupling of distant spins to the region decays too slowly. The Quantum Sun model \cite{LHDR,SV} is the simplest model of this mechanism: an ergodic dot of $n_B$ spins with Hamiltonian $H_B$, coupled to the spin $i>n_B$ with strength $\alpha^{i-n_B}$,
+\begin{equation}\label{eq:model}
+H_n=H_B+\sum_{i=n_B+1}^{n}\big(h_iZ_i+\alpha^{i-n_B}g_iX_1X_i\big),
+\end{equation}
+with $h_i,g_i$ independent and uniform on $[-\frac12,\frac12]$. It is believed to be localized for $\alpha<1/\sqrt2$ and ergodic for $\alpha>1/\sqrt2$ \cite[Sec.~1.2]{DRH}. The threshold reflects a competition: adding spin $n$ doubles the number of levels, so the level spacing near the band centre is of order $2^{-n}$, while the new coupling has strength $\alpha^n$.
+
+\paragraph{What was known.}
+De Roeck and Hannani \cite{DRH} proved three theorems for small $\alpha$. Localization in Fock space \cite[Theorem 1]{DRH}: there is a random scale $\ell_*$ with $\PP(\ell_*\ge\ell)\le C(4\alpha^\theta)^\ell$ such that every eigenvector is close to a single configuration of the spins $i\ge\ell$ for every $\ell>\ell_*$. Poisson local statistics at the band centre \cite[Theorem 2]{DRH}. Dissolution of resonances \cite[Theorem 3]{DRH}: fix $\theta\in(2/3,1)$ and partition $\spec(H_n)$ into \emph{resonant patches}, two consecutive levels belonging to the same patch if and only if their gap is at most $\alpha^{\theta n}$; then the fraction of levels in patches of size one tends to one almost surely. They wrote that the most complete understanding of the model is obtained when all patches are singletons, ``and we suspect that this becomes true almost surely as $n\to\infty$'' \cite[Sec.~1.5]{DRH}. They also explained \cite[Sec.~1.7.6]{DRH} that their bounds on the dissolution of the descendants of a patch along one branch are polynomial in the number $m$ of added spins, while there are $2^m$ branches, and that ``this is ultimately also the reason that we cannot derive any bound on the smallest level spacing in our system. For example, we cannot prove the limited level attraction principle for our model.'' All patches of scale $n$ are singletons exactly when $\Delta_n:=\min_i(E_{i+1}-E_i)>\alpha^{\theta n}$, so both questions concern the smallest level spacing.
+
+\paragraph{Main results.}
+Theorems~\ref{thm:B}--\ref{thm:E} hold under the standing hypothesis (H) of Section~\ref{sec:H}: De Roeck and Hannani's non-degeneracy assumption on $H_B$, $\theta\in(2/3,1)$, and $a:=-\ln(4\alpha^{1-\theta})\ge400$. The precise statements are in Section~\ref{sec:statements}.
+\begin{enumerate}
+\item[(a)] \emph{All patches are eventually singletons} (Theorem~\ref{thm:B}). Almost surely there is $n_*$ such that every resonant patch of scale $n\ge n_*$ is a singleton, i.e.\ $\min_i(E_{i+1}-E_i)>\alpha^{\theta n}$ for all $n\ge n_*$.
+\item[(b)] \emph{A rate and small gaps} (Theorems~\ref{thm:C} and \ref{thm:D}). $\PP(\exists\,n'\ge n:\Delta_{n'}\le\alpha^{\theta n'})\le C(\ln n/n)^{7.78}$; the exponent grows linearly in $a$, so any power of $n$ is reached for $\alpha$ small enough. For $e^{-4^n}\le\delta\le\alpha^{\theta n}$ with $n^{0.585}\log_4\ln\frac1\delta\le c\ln\frac1\delta$, where $c>0$ is a constant, $\PP(\Delta_n<\delta)\le C\big(n^{0.585}\log_4\ln\frac1\delta\big/\ln\frac1\delta\big)^{18.7}$, and $\PP(\Delta_n<\delta)\le C_n\delta^{2/4^n}$ with explicit $C_n$ for every $\delta\in(0,1)$.
+\item[(c)] \emph{Eigenvectors} (Theorem~\ref{thm:E}). Beyond a random scale $m_*$ with $\PP(m_*>m)\le Cm^{-7}$, every eigenprojector of $H_n$ is within $C(2\alpha^{1-\theta})^{m+1}$ in norm of an eigenprojector of $H_m$ tensored with a product projector on the spins $m+1,\dots,n$.
+\item[(d)] \emph{A pair-Wegner bound} (Theorem~\ref{thm:A}). For Hermitian $N\times N$ matrices $A,T$, the set of $h\in\mathbb R$ at which $A+hT$ has two levels within $\delta$ whose eigenvectors differ by at least $\eta$ in $\avg{T}$ has measure at most $2N^2\delta/\eta$. In the Quantum Sun model this gives, for every $\alpha\in(0,1)$ and every $H_B$, a bound $2n4^n\delta/\eta$ for pairs that differ by $\eta$ in some $\avg{Z_i}$ (Corollary~\ref{cor:QSpair}), and with Theorem~1 of \cite{DRH}, the bound $C(4\alpha^\theta)^\ell+2n4^n\delta$ for every $\delta>0$ on pairs whose labels differ at a site beyond $\ell$ (Corollary~\ref{cor:noncore}). For Imbrie's chain \eqref{eq:imbrie}, at every $|\gamma|\le1$, it gives the bound $2\rho_0(3n+1)4^n\delta/\eta$ for pairs that differ by $\eta$ in some $\avg{S^z_i}$, $\gamma\avg{S^x_i}$ or $\avg{S^z_iS^z_{i+1}}$; we also prove that the spectrum of the chain is almost surely simple, with an explicit bound on $\PP(\min\text{gap}<\delta)$ (Theorem~\ref{thm:F}).
+\end{enumerate}
+
+\paragraph{The questions answered.}
+Result (a) is the statement De Roeck and Hannani suspected. Results (b) are bounds on the smallest level spacing of the Quantum Sun model: Theorem~\ref{thm:C} at the scale $\alpha^{\theta n}$, Theorem~\ref{thm:D} below it, in power form for $e^{-4^n}\le\delta\le\alpha^{\theta n}$ and as $C_n\delta^{2/4^n}$ for every $\delta$. Corollary~\ref{cor:noncore} has the form of \eqref{eq:LLA} with $\nu=1$, for every $\delta>0$, restricted to pairs of levels whose labels differ beyond the localization scale. Theorem~\ref{thm:F}(a) has the same form for the pairs of levels of Imbrie's chain that a local expectation tells apart. Section~\ref{sec:scope} compares these statements with $\mathrm{LLA}$ and $\mathrm{A2}$.
+
+\paragraph{Ideas of the proofs.}
+Three ideas carry the proofs.
+\begin{enumerate}
+\item \emph{A moment of order proportional to the scale.} De Roeck and Hannani's one-step bound for the width of a patch (their Lemma~8) has a rate $an$ linear in the scale $n$. Over a dyadic range of scales $(n',2n']$ a moment of order $an'/4$ of the product of the width ratios along one branch is at most $2^{32n'}$, so a growth of the logarithmic width by a factor $3/2$ along some branch has probability at most $2^{34n'}(3/2)^{-an'/4}$, which beats the $2^{2n'}$ branches. Their bound used a moment of fixed order, which gives only a power of $n$. Since the logarithmic width of a patch that survives to scale $n$ must be at least $\tau n$, this forces every branch to dissolve (Proposition~\ref{prop:C}). Restarting at deterministic scales gives (a).
+\item \emph{The discriminant of a patch.} The width of a patch with $k\ge3$ levels says nothing about its interior gaps, so the sub-patches born when a patch splits are not controlled by the width bound. We track instead $\Phi(q)=-\ln\disc(q)$, minus the logarithm of the discriminant $\prod_{a<b}(E_a-E_b)^2$. The discriminant of De Roeck and Hannani's effective patch Hamiltonian is analytic in the new coupling $g_n$ and bounded by $4^{k(k-1)}$ on a disc of radius $\ta^{-n}/2$; truncating its Taylor series and applying the Remez inequality gives a tail bound with rate $(a-1)n$, independent of $k$ (Proposition~\ref{prop:R}). Since $\Phi$ does not increase when a patch splits, one round from a base scale $\ell$ controls all patches at all later scales (Proposition~\ref{prop:E}). The only quantitative input at the base scale is a small-ball bound for the discriminant of $H_\ell$, a polynomial of degree at most $4^\ell$ in the disorder; this gives the polynomial rate (b).
+\item \emph{Feynman--Hellmann and a resultant count.} For $H(h)=A+hT$ the derivative of a level difference is the difference of the expectations of $T$, and the number of solutions of $E_k(h)-E_l(h)=c$, summed over all pairs, is at most $N^2$, by the degree of a determinant. The one-dimensional area formula then gives (d).
+\end{enumerate}
+
+\paragraph{Organization.}
+Section~\ref{sec:inputs} lists the inputs: every result of \cite{DRH} that is used, with its label, number and TeX line, its hypotheses and why they hold where it is applied, and the textbook facts used. Section~\ref{sec:setting} recalls the setting and the framework of \cite{DRH}, fixes the standing hypothesis and states Theorems~\ref{thm:A}--\ref{thm:F}. Section~\ref{sec:pair} proves the pair-Wegner bound, Section~\ref{sec:dissolve} the dissolution of every branch and Theorem~\ref{thm:B}, Section~\ref{sec:disc} the tail bound for the discriminant, Section~\ref{sec:rate} the rate and the small-gap bounds, Section~\ref{sec:eigvec} the eigenvector structure, and Section~\ref{sec:imbrie} the results for Imbrie's chain. Section~\ref{sec:scope} delimits the results and Section~\ref{sec:open} lists open questions. Appendix~\ref{app:checks} describes two scripts that check the explicit numerical inequalities used.
+
+\section{Inputs}\label{sec:inputs}
+
+\paragraph{How the results of De Roeck and Hannani are used.}
+The proofs of Theorems~\ref{thm:B}--\ref{thm:E} and of Corollary~\ref{cor:noncore} use the results of \cite{DRH} listed below. Each is used as stated in \cite{DRH} and within the hypotheses stated there; for each we record these hypotheses and why they hold where the result is applied. Numbers (Theorem~1, Lemma~5, eq.~(27), \dots) are those of the arXiv v2 PDF of \cite{DRH}; ``L$n$'' is line $n$ of its TeX source \texttt{MBLQSM.tex} (SHA-256 \texttt{244f5812d07d0d7863add80cc87dace3d0a6ae649a3c546ada1b49f35bfffe66}, in the source files that arXiv distributes with v2). The precise statements, in our notation, are recalled in Section~\ref{sec:setting} under the tags given here. Theorem~\ref{thm:A}, Corollary~\ref{cor:QSpair} and Theorem~\ref{thm:F}(a),(b) use no result of \cite{DRH}; Lemma~\ref{lem:P}, Proposition~\ref{prop:Q} and Theorem~\ref{thm:F}(c) use only the Remez inequality \inp{Rz}, which \cite{DRH} quote from \cite{Lubinsky}.
+
+Two features make the checks uniform. First, the standing hypothesis (H) implies every smallness condition that \cite{DRH} impose on $\alpha$ in the results below (Lemma~\ref{lem:Hsmall}). Second, every application of \inp{L6}, \inp{L8} and \inp{E} is made at a scale $n>n_0$, on the event $\cA_{n-1,n}$, to a patch of $\cP_{n-1}$ selected by an $\cF_{n-1}$-measurable rule. \cite{DRH} state these results for every patch of $\cP_{n-1}$ (L1905) or of $\cP_{n-1,k}$ with $k>1$ (L2058), on $\cA_{n-1,n}$. This includes the patches created when a patch splits, which are elements of $\cP_{n-1}$ like any other. No patch created on the complement of $\cA_{n-1,n}$ is ever used.
+
+\begin{itemize}
+\item[\inp{A1}] \emph{Assumption~1} (\texttt{ass: nondegeneracy}, L395--400): the spectrum of $H_B$ is simple, and no two eigenvalues of $H_B$ sum to zero. It is part of (H), and it is assumed in Corollary~\ref{cor:noncore}. Proposition~\ref{prop:Q} uses only its first half.
+\item[\inp{LA}] \emph{Lemma~46} (\texttt{lemma: minimal gap antigap}, Appendix~A, L5290--5295): under Assumption~1, for every $n>n_B$, $\PP(\Delta_n>0)=1$. Hypotheses: Assumption~1 and $n>n_B$. It is used at scales $n\ge n_0>n_B$: for the almost sure simplicity of $\spec(H_n)$, for the positivity of widths and the finiteness of $\Phi$, for $\PP(\Delta_{\ell}<e^{-W})\to0$ as $W\to\infty$ in the proof of Theorem~\ref{thm:B}, and in Corollary~\ref{cor:noncore}.
+\item[\inp{T1}] \emph{Theorem~1} (\texttt{thm: fock space localization}, L354--361). Hypotheses: $0\le\alpha<1/8$, $\theta\in(2/3,1)$, $\alpha^\theta<1/4$, $\alpha^{1-\theta}<1/2$; the conclusion holds for $n>\ell>\ell_*$. It is used only in Corollary~\ref{cor:noncore}, which assumes exactly these hypotheses, at $\ell'=\min(i,n-1)$ with $i>\ell$ and $n\ge\ell+2$; on $\{\ell_*<\ell\}$ this gives $n>\ell'>\ell_*$.
+\item[\inp{L5}] \emph{Lemma~5} (\texttt{lem: prob event caa}, L1880--1883), stated in the setting of Sec.~2.2.2 of \cite{DRH} (L1842: $\theta\in(2/3,1)$ and $\alpha$ satisfying the hypotheses of Theorem~1), for $n\ge n_B$ and $m\le\infty$. Under (H) these hypotheses hold (Lemma~\ref{lem:Hsmall}). It is used with $n=\ell\ge n_0$ in Propositions~\ref{prop:C} and \ref{prop:E} and Theorems~\ref{thm:B} and \ref{thm:E}.
+\item[\inp{L6}] \emph{Lemma~6} (\texttt{lem: projectors PT theory}, L1904--1916). Hypotheses: $n>C(B,\alpha,\theta)$, the event $\cA_{n-1,n}$, any $p\in\cP_{n-1}$ and $\mu=\pm1$. It is used at scales $n>n_0\ge C(B,\alpha,\theta)$ on $\cA_{n-1,n}$ (Lemmas~\ref{lem:conseq} and \ref{lem:lineage}, Section~\ref{sec:levlin}, Theorem~\ref{thm:E}).
+\item[\inp{27}] \emph{Eq.~(27)} (\texttt{eq: condition on sn}, L2074--2076), in the setting of Sec.~3.2 of \cite{DRH} (L2058--2059: $n>n_B$, $\cA_{n-1,n}$, $p\in\cP_{n-1,k}$ with $k>1$). It is used in Lemma~\ref{lem:conseq}(d), in this setting.
+\item[\inp{L8}] \emph{Lemma~8} (\texttt{cor: main p}, L2102--2107), in the recast form (42) (\texttt{eq: main bound s}, L2232--2235), which \cite{DRH} state is identical to (30) (L2236). Setting: Sec.~3 of \cite{DRH} ($\alpha>0$ and Assumption~1, L2020), Sec.~3.2 ($n>n_B$, $\cA_{n-1,n}$, $p\in\cP_{n-1,k}$ with $k>1$, $\mu=\pm1$) and the bound (28) (\texttt{eq: patch bound}, L2078--2082), for which $\alpha^{1-\theta}<1/16$ suffices (L2082); the threshold $n(\alpha,\theta,B)$ does not depend on $\lambda$ or on $k$. Under (H), $\alpha^{1-\theta}<1/16$ (Lemma~\ref{lem:Hsmall}). Only the first branch of the minimum in (42) is used, in Lemma~\ref{lem:width}, at $n>n_0$ on $\cA_{n-1,n}$ for $\cF_{n-1}$-measurable non-singleton patches. In Step~3 of their proof, \cite{DRH} assert that the truncation order $\lfloor v_0+\nu\rfloor$ is at least one ``thanks to'' (28) (L2313); in our setting this also follows directly from $v_0\ge2(n-1)/n\ge1$ (Lemma~\ref{lem:conseq}(e)).
+\item[\inp{E}] \emph{The effective patch Hamiltonian} of Sec.~3.4.2 of \cite{DRH}: the definition (38) (\texttt{eq: effective patch}, L2187--2189); the identity of its spectrum with the patch (L2198); the expansion (40) (\texttt{eq:expansion}, L2205--2208) with the coefficient bound (41) (\texttt{eq:boundexpansion}, L2210--2212), valid ``for $n$ sufficiently large''; convergence of the series on the disc of radius $\ta^{-n}$, unitarity of $U_g$ and self-adjointness of the coefficients for real $g$ (L2214). These are derived in Appendix~D of \cite{DRH} for $g$ in the unit disc (L5604), with the bound (213) (\texttt{eq:boundPT}, L5640--5642) and $B_k=\ta^{-nk}\tilde B_k$ (L5643). Setting: $\cA_{n-1,n}$, $p\in\cP_{n-1,k}$ with $k>1$, $\mu=\pm1$, $n$ large. The threshold is uniform in $k\le2^n$: $k$ enters Appendix~D only through the length $(\pi+2(k-1))\alpha^{\theta(n-1)}$ of the contour (L5598), bounded there using $k\le2^n$ (L5619). It is used only in Proposition~\ref{prop:R}, at $n>n_0$ on $\cA_{n-1,n}$. Three facts are used: for real $g\in[-\frac12,\frac12]$, which lies in the unit disc, $H_P(g)$ is Hermitian with spectrum $S_{p,\mu}(g)$; and $\nn{B_j}\le1$. The series then defines $H_P(z)$ as an analytic matrix function on $|z|<\ta^{-n}$, and Proposition~\ref{prop:R} uses $H_P(z)$ for complex $z$ only through the norm bound $\nn{H_P(z)-c}\le2$, which needs no spectral interpretation.
+\item[\inp{Rz}] \emph{Lemma~9} (Remez, \texttt{lemma:Remez}, L2156--2164), quoted by \cite{DRH} from \cite[Corollary~5.2]{Lubinsky}: if $P$ is a real polynomial of degree at most $d$ with $\sup_{[-1,1]}|P|=1$ and $\varepsilon\in(0,1]$, then $|\{x\in[-1,1]:|P(x)|\le\varepsilon\}|<8\varepsilon^{1/d}$. For $\varepsilon>1$ the bound holds trivially, since the right side exceeds $2$ (cf.\ L2165). It is used in Proposition~\ref{prop:R} and Lemma~\ref{lem:P}.
+\end{itemize}
+The following parts of \cite{DRH} are cited only for comparison and are not used in any proof: Theorems~2 and 3 (L419--426, L547--550), Sec.~1.5 (L528--530), Sec.~1.7.6 (L1438--1447), Lemma~4 (\texttt{lemma : labeling lemma}, L1766--1778), Proposition~11 (\texttt{prop: dissolution single patch}, L2663--2670) with the bound (56), Proposition~7, the Cartan branch of Lemma~8, and the quantitative bound in the proof of Lemma~46 (L5370).
+
+\paragraph{Imbrie's paper.}
+\cite{Imbrie} is cited from arXiv:1403.7837v4, TeX source \texttt{MBL\_JSP2.tex} (SHA-256 \texttt{417d763f1d5ec470\ldots}): the model (1.1) (L122--125), the boundary convention $S^z_i=1$ for $i\notin\Lambda$ (L143), the disorder (L144), $\mathrm{LLA}$ (1.3) (L175) and its restatement (5.2) (L1281), $\mathrm{A2}$ (5.1) (L1263--1268), the weakest sufficient form (5.5) (L1340), and the homogeneity relations (5.2b)--(5.3) (L1310--1314). No result of \cite{Imbrie} is an input to a proof.
+
+\paragraph{Standard facts.}
+The proofs also use the following standard facts.
+\begin{itemize}
+\item Rellich's theorem \cite[Ch.~II, Sec.~6]{Kato}: for Hermitian $A,T$ the eigenvalues of $A+hT$, $h\in\mathbb R$, can be enumerated, with multiplicity, as real-analytic functions $\lambda_1(h),\dots,\lambda_N(h)$ with real-analytic orthonormal eigenvectors $\psi_k(h)$. Then $\lambda_k'=\avg{\psi_k,T\psi_k}$ (Feynman--Hellmann: differentiate $\lambda_k=\avg{\psi_k,(A+hT)\psi_k}$ and use $\nn{\psi_k}=1$).
+\item Linear algebra: the eigenvalues of $X\otimes\one-\one\otimes Y^{T}$ for Hermitian $X,Y$ are the differences of eigenvalues of $X$ and $Y$; the determinant of an $M\times M$ matrix whose entries are affine in $h$ is a polynomial in $h$ of degree at most $M$; the discriminant $\prod_{a<b}(\lambda_a-\lambda_b)^2$ of the characteristic polynomial of an $N\times N$ matrix is a polynomial in its entries, homogeneous of degree $N(N-1)$; every eigenvalue $\lambda$ of a matrix $A$ satisfies $|\lambda-c|\le\nn{A-c}$ for $c\in\mathbb C$; and $\nn{X\otimes Q}=\nn X$ for an orthogonal projection $Q\ne0$.
+\item The real-analytic functions on $\mathbb R$ form an integral domain, and the order of vanishing of a product at a point is the sum of the orders of the factors.
+\item The area formula in one dimension \cite[Sec.~3.3]{EG}: for $f\in C^1(\mathbb R)$ and a Borel set $S\subset\mathbb R$, $\int_S|f'|\,dh=\int_{\mathbb R}\#(S\cap f^{-1}(c))\,dc$.
+\item Cauchy's estimate for the Taylor coefficients of an analytic function on a disc, and the convergence of the Taylor series on every disc of analyticity; integration in polar coordinates in $\mathbb R^D$.
+\item Fubini's theorem, Markov's inequality, the tower property of conditional expectation, and the union bound.
+\end{itemize}
+
+\section{Setting and the framework of De Roeck and Hannani}\label{sec:setting}
+
+\subsection{The model}
+Let $n_B\ge1$, let $H_B$ be a self-adjoint matrix acting on the first $n_B$ spins with $\nn{H_B}\le C_B$, let $\alpha\in(0,1)$, and let $h_i,g_i$, $i>n_B$, be independent and uniform on $[-\frac12,\frac12]$. $H_n$ is given by \eqref{eq:model} on $\bigotimes_{i=1}^n\mathbb C^2$, $N=2^n$, with eigenvalues $E_1\le\dots\le E_N$, and
+\[
+\Delta_n:=\min_{1\le i<N}(E_{i+1}-E_i)
+\]
+is the smallest gap ($\Delta_-(n)$ in \cite[Appendix~A]{DRH}). Write $E^B_a$ for the eigenvalues of $H_B$ and $\Delta^B:=\min_{a\ne b}|E^B_a-E^B_b|$.
+
+\begin{itemize}
+\item[\inp{A1}] (\cite[Assumption~1]{DRH}) $\Delta^B>0$ and $\min_{a,b}|E^B_a+E^B_b|>0$.
+\end{itemize}
+
+\subsection{Filtration, patches and resonance events}
+Following \cite[Sec.~2.2]{DRH}, let $\cF_n$ be the $\sigma$-algebra generated by $g_{\le n},h_{\le n}$ and $\cF_{n+1/2}$ the one generated by $g_{\le n},h_{\le n+1}$. Put $H_{n+1/2}:=H_n+h_{n+1}Z_{n+1}$, so that $H_{n+1}=H_{n+1/2}+\alpha^{n+1-n_B}g_{n+1}X_1X_{n+1}$ and
+\[
+\spec(H_{n+1/2})=(\spec H_n+h_{n+1})\sqcup(\spec H_n-h_{n+1})
+\]
+(multiset union). Fix $\theta\in(2/3,1)$. The partition $\cP_n$ of $\spec(H_n)$ into \emph{resonant patches} puts two consecutive levels in the same patch if and only if their gap is at most $\alpha^{\theta n}$; $\cP_{n,k}$ is the set of patches with $k$ levels, and $K(n)$ the largest patch size. Thus
+\[
+\{\cP_n\text{ consists of singletons}\}=\{\Delta_n>\alpha^{\theta n}\}.
+\]
+For a finite set $q\subset\mathbb R$ with $|q|\ge2$, $|\Conv(q)|$ is its width,
+\[
+w(q):=-\ln|\Conv(q)|,\qquad \Phi(q):=-\sum_{\{E,E'\}\subset q,\,E\ne E'}\ln(E-E')^2 ,
+\]
+and $\Phi(q):=0$ if $|q|=1$; thus $e^{-\Phi(q)}=\prod_{\{E,E'\}\subset q}(E-E')^2$ is the discriminant of $q$. For $(p,\mu)\in\cP_n\times\{\pm1\}$ write $p+\mu h_{n+1}=\{E+\mu h_{n+1}:E\in p\}$. The event $\cA_{n,n+1}$ is
+\[
+\dist(p+\mu h_{n+1},p'+\mu'h_{n+1})>\alpha^{\theta n}\qquad\text{for all }(p,\mu)\ne(p',\mu')\text{ in }\cP_n\times\{\pm1\},
+\]
+and $\cA_{n_0,n_1}:=\bigcap_{n_0\le j<n_1}\cA_{j,j+1}$ for $n_0<n_1\le\infty$. Note $\cA_{n,n+1}\in\cF_{n+1/2}$ (L1874--1877). Finally
+\[
+\ta:=4\alpha^{1-\theta},\qquad a:=-\ln\ta,\qquad \tau:=\theta|\ln\alpha|-\ln2 .
+\]
+
+\subsection{The structure results}
+\begin{itemize}
+\item[\inp{L5}] (\cite[Lemma~5]{DRH}) If $\theta\in(2/3,1)$, $\alpha<1/8$, $\alpha^\theta<1/4$ and $\alpha^{1-\theta}<1/2$, then for $n\ge n_B$ and every $m\le\infty$, almost surely, $\PP(\cA_{n,n+m}\mid\cF_n)\ge1-C_{\alpha,\theta}(4\alpha^\theta)^n$, where $C_{\alpha,\theta}=1/(1-4\alpha^\theta)$.
+\item[\inp{L6}] (\cite[Lemma~6]{DRH}) For $n>C$, where $C$ depends on $H_B,\alpha,\theta$, on the event $\cA_{n-1,n}$, for every $p\in\cP_{n-1}$ and $\mu=\pm1$ there is a multiset $S_{p,\mu}$ of eigenvalues of $H_n$, emanating from $p+\mu h_n$, such that: (1) $|S_{p,\mu}|=|p|$; (2) the intervals $\Conv(S_{p,\mu})$ are disjoint for different $(p,\mu)$, and $\dist(S_{p,\mu},S_{p',\mu'})>\alpha^{\theta n}$ for $(p,\mu)\ne(p',\mu')$; (3) the endpoints of $\Conv(S_{p,\mu})$ and of $\Conv(p+\mu h_n)$ coincide up to $\alpha^{n-n_B}$; (4) the spectral projector of $H_n$ on $S_{p,\mu}$ satisfies $\nn{P_{S_{p,\mu}}-P_p\otimes\delta_{Z_n-\mu}}\le C(2\alpha^{1-\theta})^n$, where $P_p$ is the spectral projector of $H_{n-1}$ on $p$.
+\item[\inp{LA}] (\cite[Lemma~46]{DRH}) Under Assumption~1, $\PP(\Delta_n>0)=1$ for every $n>n_B$.
+\end{itemize}
+By \inp{L6}(1),(2) the multisets $S_{p,\mu}$, $(p,\mu)\in\cP_{n-1}\times\{\pm1\}$, are disjoint and have total cardinality $2\cdot2^{n-1}$, so on $\cA_{n-1,n}$ they partition $\spec(H_n)$.
+
+\subsection{The effective Hamiltonian of a patch}\label{sec:E}
+Let $n>n_B$, assume $\cA_{n-1,n}$, let $p\in\cP_{n-1,k}$ with $k>1$ and $\mu=\pm1$, and write $g=g_n$ and $S_{p,\mu}(g)$ for the patch of \inp{L6} as a function of $g$. Let $P_0=P_p\otimes\delta_{Z_n-\mu}$ be the spectral projector of $H_{n-1/2}$ on $p+\mu h_n$, $P_g$ the spectral projector of $H_n$ on $S_{p,\mu}(g)$, $U_g$ Kato's transformation function with $U_gP_0U_g^{-1}=P_g$, and $H_P(g):=U_g^{-1}P_gH_nP_gU_g=P_0U_g^{-1}H_nU_gP_0$ \cite[(38)]{DRH}. Then:
+\begin{itemize}
+\item[\inp{E}] (\cite[L2198, (40), (41), L2214, Appendix~D]{DRH}) For $n$ sufficiently large: the spectrum of $H_P(g)$ on $\Ran P_0$ is $S_{p,\mu}(g)$; for $g$ in the unit disc,
+\begin{equation}\label{eq:expansion}
+H_P(g)=H_P(0)+\sum_{j\ge1}g^j\ta^{nj}B_j,\qquad\nn{B_j}\le1 ;
+\end{equation}
+the series converges for $|g|<\ta^{-n}$; and for real $g$, $U_g$ is unitary, $H_P(g)$ is Hermitian and the $B_j$ are self-adjoint.
+\end{itemize}
+$H_P(0)=P_0H_{n-1/2}P_0$ has spectrum $p+\mu h_n$ on $\Ran P_0$, and $B_j=P_0B_jP_0$. For complex $|z|<\ta^{-n}$ we write $H_P(z)$ for the $k\times k$ matrix on $\Ran P_0$ defined by the series \eqref{eq:expansion}; on the unit disc it coincides with the operator of \cite{DRH}.
+
+\subsection{The one-step bound for the width}
+In the setting of Section~\ref{sec:E} let $s_n(g):=|\Conv(S_{p,\mu}(g))|$, so that $s_n(0)=|\Conv(p)|$, and $v_0:=\ln s_n(0)/(n\ln\ta)$.
+\begin{itemize}
+\item[\inp{27}] (\cite[(27)]{DRH}) If $S_{p,\mu}(g)\in\cP_{n,k}$, then $s_n(g)\le2^{n-1}\alpha^{\theta n}$.
+\item[\inp{L8}] (\cite[Lemma~8 in the form (42)]{DRH}) If moreover Assumption~1 holds and $\alpha^{1-\theta}<1/16$, then for $n>n(\alpha,\theta,B)$, every $\lambda\in(0,1)$ and $\nu>0$ defined by $\lambda=\ta^{n\nu}$, almost surely,
+\[
+\chi(\cA_{n-1,n})\,\PP\big(s_n(g)\le\lambda s_n(0)\,\big|\,\cF_{n-1/2}\big)\le\min\big\{32\lambda^{1/(v_0+\nu)},\,C\lambda^{c/(nv_0a)}\big\}.
+\]
+\end{itemize}
+
+\subsection{The standing hypothesis}\label{sec:H}
+\begin{itemize}
+\item[(H)] Assumption~1 holds, $\theta\in(2/3,1)$, and $a=-\ln(4\alpha^{1-\theta})\ge400$.
+\end{itemize}
+
+\begin{lemma}\label{lem:Hsmall}
+Under (H): $\alpha^{1-\theta}\le e^{-400}/4<1/16$, $\alpha<1/8$ and $\alpha^\theta<1/4$. Hence the hypotheses of \inp{T1}, \inp{L5}, (28) of \cite{DRH} and \inp{L8} on $\alpha$ hold, and $\tau\ge2a$.
+\end{lemma}
+
+\begin{proof}
+$\alpha^{1-\theta}=e^{-a}/4$. Since $1/(1-\theta)>3$, $\alpha<(e^{-400}/4)^3<1/8$, and $\alpha^\theta<\alpha^{2/3}<1/4$. Finally $(1-\theta)|\ln\alpha|=a+\ln4$, so $\tau=\frac{\theta}{1-\theta}(a+\ln4)-\ln2\ge2(a+\ln4)-\ln2\ge2a$, because $\theta/(1-\theta)\ge2$.
+\end{proof}
+
+Fix $n_0=n_0(\alpha,\theta,H_B)$ with $n_0\ge5$, $n_0>n_B$, and such that for every $n>n_0$: \inp{L6} holds; \inp{L8} holds; \eqref{eq:expansion} holds; and $2^{n-1}\alpha^{\theta(n-1)}+2\alpha^{n-n_B}<1$. For a non-singleton patch $p$ write $\kappa:=|p|(|p|-1)$.
+
+\begin{lemma}[elementary consequences]\label{lem:conseq}
+Assume (H), let $n>n_0$, assume $\cA_{n-1,n}$, and let $p\in\cP_{n-1}$ be non-singleton.
+\begin{enumerate}
+\item[(a)] $\tau\ge2a\ge800$.
+\item[(b)] $s_0:=|\Conv(p)|\le2^{n-1}\alpha^{\theta(n-1)}\le\ta^n\le\frac14$. Every pair of levels of $p$ satisfies $-\ln(E-E')^2\ge2(n-1)\tau$; hence $\Phi(p)\ge\kappa(n-1)\tau$ and $w(p)\ge(n-1)\tau$.
+\item[(c)] $|\Conv(S_{p,\mu})|\le s_0+2\alpha^{n-n_B}<1$. Consequently, for every subset $q'\subset S_{p,\mu}$: $\Phi(q')\le\Phi(S_{p,\mu})$; every gap in $q'$ is at least $e^{-\Phi(q')/2}$; and if two levels of $q'$ are within $\delta<1$, then $\Phi(q')\ge2\ln(1/\delta)$. The same holds for every patch of $\cP_m$, $m\ge n_0$, and its subsets, since such a patch has width less than $2^m\alpha^{\theta m}<1$.
+\item[(d)] If $S_{p,\mu}\in\cP_n$, then $w(S_{p,\mu})\ge\tau n$.
+\item[(e)] $v_0=w(p)/(na)\ge2(n-1)/n\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is Lemma~\ref{lem:Hsmall}. (b) $p$ has at most $2^{n-1}$ levels, hence at most $2^{n-1}-1$ consecutive gaps, each at most $\alpha^{\theta(n-1)}$; and $2^{n-1}\alpha^{\theta(n-1)}\le4^n\alpha^{(1-\theta)n}=\ta^n$ because $\alpha^{\theta(n-1)-(1-\theta)n}=\alpha^{(2\theta-1)n-\theta}\le1$ for $n\ge2$; finally $\ta<\frac14$. Every pairwise distance in $p$ is at most $s_0$, so $-\ln(E-E')^2\ge2[(n-1)\theta|\ln\alpha|-(n-1)\ln2]=2(n-1)\tau$, and there are $\kappa/2$ pairs. (c) The first bound is \inp{L6}(3) and the choice of $n_0$. All pairwise distances in $S_{p,\mu}$ are then less than $1$, so every term of $\Phi$ is positive; removing levels removes terms, and a single term is at most the sum. For a patch of $\cP_m$: at most $2^m-1$ gaps of size at most $\alpha^{\theta m}$, and $2^m\alpha^{\theta m}<1$ by the choice of $n_0$. (d) By \inp{27}, $w(S_{p,\mu})\ge n\theta|\ln\alpha|-(n-1)\ln2\ge\tau n$. (e) By (b) and (a), $w(p)/(na)\ge(n-1)\tau/(na)\ge2(n-1)/n$.
+\end{proof}
+
+\begin{lemma}[the width bound in logarithmic form]\label{lem:width}
+Assume (H) and $n>n_0$. Let $p$ be a non-singleton patch of $\cP_{n-1}$ selected by an $\cF_{n-1}$-measurable rule, and $\mu=\pm1$. On $\cA_{n-1,n}$, almost surely, for every $r>0$,
+\begin{equation}\label{eq:width}
+\PP\big(w(S_{p,\mu})\ge(1+r)\,w(p)\,\big|\,\cF_{n-1/2}\big)\le32\exp\Big(-an\frac{r}{1+r}\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Enumerate the non-singleton patches of $\cP_{n-1}$ from the left; this is an $\cF_{n-1}$-measurable enumeration, and on the $\cF_{n-1}$-measurable event that the rule selects the $m$-th patch, \inp{L8} applies to that patch. Put $W:=w(p)=-\ln s_n(0)$, which is positive and finite almost surely (Lemma~\ref{lem:conseq}(b) and \inp{LA}), and $\lambda:=e^{-rW}\in(0,1)$. Then $v_0=W/(na)$, $\nu=rW/(na)$, and $\lambda^{1/(v_0+\nu)}=\exp(-rW\cdot na/(W+rW))=\exp(-anr/(1+r))$. The event $s_n(g)\le\lambda s_n(0)$ is the event $w(S_{p,\mu})\ge(1+r)W$. Apply the first branch of \inp{L8}.
+\end{proof}
+
+\subsection{Lineages}
+\begin{lemma}\label{lem:lineage}
+Assume (H), let $n_0\le\ell<n$ and assume $\cA_{\ell,n}$.
+\begin{enumerate}
+\item[(i)] For $\ell<j\le n$, every $q'\in\cP_j$ is contained in exactly one $S_{q,\mu}$, $(q,\mu)\in\cP_{j-1}\times\{\pm1\}$ ($q$ is the \emph{parent} of $q'$). Moreover $|q'|\le|q|$, with equality if and only if $q'=S_{q,\mu}$, i.e.\ if and only if $S_{q,\mu}\in\cP_j$.
+\item[(ii)] $K(j)$ is non-increasing in $j\in[\ell,n]$.
+\item[(iii)] Every $q'\in\cP_n$ has a unique chain of ancestors $q_\ell,q_{\ell+1},\dots,q_n=q'$ with $q_j\in\cP_j$ and signs $\mu_j$ such that $q_j\subset S_{q_{j-1},\mu_j}$; and $|q'|=|q_\ell|$ if and only if $q_j=S_{q_{j-1},\mu_j}$ for all $\ell<j\le n$.
+\end{enumerate}
+\end{lemma}
+A chain as in (iii) with $|q_\ell|\ge2$ and $q_j=S_{q_{j-1},\mu_j}$ for all $\ell<j\le n$ is an \emph{undissolved lineage from $\ell$ to $n$}; this is the event $S_{p,\underline\mu}\in\cP_n$ of \cite[Sec.~3.1]{DRH}.
+
+\begin{proof}
+(i) The sets $S_{q,\mu}$ partition $\spec(H_j)$ and are mutually more than $\alpha^{\theta j}$ apart (\inp{L6}(2)). If $q'$ contained levels of two of them, two consecutive levels of $q'$ would lie in different sets and within $\alpha^{\theta j}$ of each other. So $q'\subset S_{q,\mu}$ for one $(q,\mu)$, and $S_{q,\mu}$ is a union of patches of $\cP_j$; $|q'|\le|S_{q,\mu}|=|q|$ by \inp{L6}(1), with equality if and only if $q'=S_{q,\mu}$. (ii) and (iii) follow by iterating (i).
+\end{proof}
+
+\subsection{Statements}\label{sec:statements}
+
+\begin{theorem}[pair-Wegner bound]\label{thm:A}
+Let $A,T$ be Hermitian $N\times N$ matrices and $H(h)=A+hT$, $h\in\mathbb R$. For $\delta,\eta>0$ let $\mathcal B(\delta,\eta)$ be the set of $h$ at which $H(h)$ has simple spectrum and has normalized eigenvectors $\psi,\psi'$ with eigenvalues $E\ne E'$, $|E-E'|<\delta$, and $|\avg{\psi,T\psi}-\avg{\psi',T\psi'}|\ge\eta$. Then $\mathcal B(\delta,\eta)$ is a Borel set and
+\[
+|\mathcal B(\delta,\eta)|\le\frac{2N^2\delta}{\eta}.
+\]
+Consequently, if $A$ and $T$ are random and $h$ is a real random variable independent of $(A,T)$ with a density bounded by $\rho$, then $\PP(h\in\mathcal B(\delta,\eta))\le2\rho N^2\delta/\eta$.
+\end{theorem}
+
+\begin{theorem}[all patches are eventually singletons]\label{thm:B}
+Assume (H). Then
+\[
+\PP\big(\exists\,n_*:\ \forall n\ge n_*,\ \cP_n\text{ consists of singletons}\big)=1 ,
+\]
+i.e.\ almost surely $\min_i(E_{i+1}-E_i)>\alpha^{\theta n}$ for all large $n$. In particular $\PP(\Delta_n\le\alpha^{\Theta n})\to0$ for every $\Theta\ge\theta$. Quantitatively, for every $\ell_1\ge n_0$ there is a deterministic $N(\ell_1)<\infty$ with
+\begin{equation}\label{eq:B}
+\PP\big(\exists\,n\ge N(\ell_1):\Delta_n\le\alpha^{\theta n}\big)\le C_{\alpha,\theta}(4\alpha^\theta)^{\ell_1}+4^{-\ell_1}+3\cdot2^{\ell_1}e^{-16\ell_1}.
+\end{equation}
+\end{theorem}
+
+Let $\gamma:=\log_2\frac32=0.58496\ldots$ and $\beta:=\ln4/(1-\gamma)=2(\ln2)^2/\ln\frac43=3.34016\ldots$. Let $c_B:=\min(1,\Delta^B)/4$ and $\Lambda_\ell:=2C_B+\ell$; let $\ell_2$ be such that $\ln(8\ell2^\ell\Lambda_\ell/c_B)\le\ell$ for all $\ell\ge\ell_2$, and $\ell_3:=\max(n_0,\ell_2)$. Let $C_F:=C_{\alpha,\theta}+4$.
+
+\begin{theorem}[a rate]\label{thm:C}
+Assume (H). For every $\ell\ge\ell_3$ and $n\ge\ell e^{\beta\ell}$,
+\[
+\PP\big(\exists\,n'\ge n:\Delta_{n'}\le\alpha^{\theta n'}\big)\le C_Fe^{-26\ell}.
+\]
+Consequently there are $n_3$ and $C$, depending on $\alpha,\theta,H_B$, such that for $n\ge n_3$
+\[
+\PP\big(\exists\,n'\ge n:\ \min_i(E_{i+1}-E_i)\le\alpha^{\theta n'}\text{ for }H_{n'}\big)\le C\Big(\frac{\ln n}{n}\Big)^{26/\beta}\le Cn^{-7},\qquad\frac{26}\beta=7.784\ldots .
+\]
+\end{theorem}
+
+\begin{theorem}[small gaps]\label{thm:D}
+Assume (H). For all integers $\ell_3\le\ell\le n$,
+\begin{equation}\label{eq:D1}
+\PP\Big(\Delta_n<\min\big\{\alpha^{\theta n},\exp(-21\,n^\gamma\ell\,4^\ell)\big\}\Big)\le C_Fe^{-26\ell}.
+\end{equation}
+Consequently, for $n\ge\ell_3$ and $e^{-4^n}\le\delta\le\alpha^{\theta n}$, with $L:=\ln(1/\delta)$,
+\begin{equation}\label{eq:D2}
+\PP(\Delta_n<\delta)\le C_D\Big(\frac{n^\gamma\log_4L}{L}\Big)^{26/\ln4}\qquad\text{whenever}\quad\frac{n^\gamma\log_4L}{L}\le\frac{4^{-\ell_3-1}}{21},
+\end{equation}
+with $C_D:=C_Fe^{26}21^{26/\ln4}$ and $26/\ln4=18.755\ldots$. For every $n>n_B$ and $\delta\in(0,1)$, $\PP(\Delta_n<\delta)\le8n2^n\Lambda_nc_B^{-1}\delta^{2/4^n}$.
+\end{theorem}
+In particular, for $n\ge\ell_3$, $\varepsilon\le\alpha^\theta$ with $n\ln\frac1\varepsilon\le4^n$ and $\delta=\varepsilon^n$, when the condition in \eqref{eq:D2} holds, $\PP(\Delta_n<\varepsilon^n)\le C_D\big(\log_4(n\ln\frac1\varepsilon)\big/(n^{1-\gamma}\ln\frac1\varepsilon)\big)^{26/\ln4}$.
+
+\begin{theorem}[eigenvectors]\label{thm:E}
+Assume (H). Let
+\[
+m_*:=\min\{m\ge n_0:\ \cA_{m,\infty}\text{ holds and }\cP_m\text{ consists of singletons}\}.
+\]
+Then $\PP(m_*>m)\le Cm^{-7}$ for $m\ge n_3$. On $\{m_*\le m\}$, for every $n>m$, the spectrum of $H_n$ is simple, its eigenvalues are labelled bijectively by $(\sigma,\underline\mu)$, where $\sigma$ is an eigenvalue of $H_m$ and $\underline\mu\in\{\pm1\}^{n-m}$, and the eigenprojector $P^{(n)}_{\sigma,\underline\mu}$ satisfies
+\[
+\Big\|P^{(n)}_{\sigma,\underline\mu}-P^{(m)}_\sigma\otimes\prod_{i=m+1}^n\delta_{Z_i-\mu_i}\Big\|\le\sum_{j=m+1}^nC(2\alpha^{1-\theta})^j\le2C(2\alpha^{1-\theta})^{m+1},
+\]
+where $P^{(m)}_\sigma$ is the eigenprojector of $H_m$ for $\sigma$ and $C$ is the constant of \inp{L6}(4).
+\end{theorem}
+
+For Imbrie's chain \eqref{eq:imbrie} we assume, as in \cite{Imbrie}, that $h_i,\Gamma_i$ ($i\in\Lambda$) and $J_i$ ($-K-1\le i\le K'$) are independent, bounded by $1$, with densities bounded by $\rho_0$, and that $S^z_i=1$ for $i\notin\Lambda$; we also assume $|\gamma|\le1$. Write the $D:=3n+1$ parameters as $\vartheta=(\vartheta_j)$ and $H=\sum_{j=1}^D\vartheta_jT_j$ with $T_j\in\{S^z_i,\gamma S^x_i,S^z_iS^z_{i+1}\}$; the two boundary terms are $J_{-K-1}S^z_{-K}$ and $J_{K'}S^z_{K'}$. Each $T_j$ is Hermitian with $\nn{T_j}\le1$, and $H$ is linear in $\vartheta$.
+
+\begin{theorem}[Imbrie's chain]\label{thm:F}
+In this setting:
+\begin{enumerate}
+\item[(a)] for $\delta>0$ and $\eta\in(0,2]$, the probability that $H$ has simple spectrum and has normalized eigenvectors $\psi,\psi'$ with eigenvalues $0<|E-E'|<\delta$ and $\max_j|\avg{\psi,T_j\psi}-\avg{\psi',T_j\psi'}|\ge\eta$ is at most $2\rho_0(3n+1)4^n\delta/\eta$;
+\item[(b)] for normalized eigenvectors $\psi_\alpha,\psi_\beta$ with eigenvalues $E_\alpha,E_\beta$, $E_\alpha-E_\beta=\sum_j\vartheta_j(\avg{T_j}_\alpha-\avg{T_j}_\beta)$, hence $\max_j|\avg{T_j}_\alpha-\avg{T_j}_\beta|\ge|E_\alpha-E_\beta|/(3n+1)$;
+\item[(c)] for every $\delta\in(0,1)$,
+\[
+\PP\Big(\min_{\alpha\ne\beta}|E_\alpha-E_\beta|<\delta\Big)\le(2\rho_0)^{3n+1}\cdot4(3n+1)^2\cdot2^n\cdot\delta^{2/4^n};
+\]
+in particular the spectrum is simple for almost every $(h,\Gamma,J)$.
+\end{enumerate}
+\end{theorem}
+
+\section{The pair-Wegner bound}\label{sec:pair}
+
+\begin{lemma}\label{lem:A0}
+Let $A,T$ be Hermitian $N\times N$ matrices, $H(h)=A+hT$, and let $\lambda_k(h)$, $\psi_k(h)$ be Rellich branches. For $k\ne l$ put $f_{kl}:=\lambda_k-\lambda_l$ and $S_{kl}:=\{h\in\mathbb R:|f_{kl}(h)|<\delta,\ |f_{kl}'(h)|\ge\eta\}$. Then for all $\delta,\eta>0$,
+\[
+\Big|\bigcup_{k<l}S_{kl}\Big|\le\sum_{k<l}|S_{kl}|\le\frac{2N^2\delta}{\eta}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Counting.} $R(h,c):=\det\big((H(h)-c)\otimes\one-\one\otimes H(h)^T\big)$ is the determinant of an $N^2\times N^2$ matrix with entries affine in $h$, so for fixed $c$ it is a polynomial in $h$ of degree at most $N^2$. The eigenvalues of $H(h)\otimes\one-\one\otimes H(h)^T$ are the differences $\lambda_k(h)-\lambda_l(h)$, so for all real $h$
+\[
+R(h,c)=\prod_{k,l}\big(\lambda_k(h)-\lambda_l(h)-c\big)=(-c)^N\prod_{k\ne l}\big(f_{kl}(h)-c\big).
+\]
+Let $\mathcal C$ be the finite set consisting of $0$ and of the constants $c$ with $f_{kl}\equiv c$ for some $k\ne l$. For $c\notin\mathcal C$ every factor is a real-analytic function of $h$ that is not identically zero, so $R(\cdot,c)\not\equiv0$, and it has at most $N^2$ real zeros counted with multiplicity. The order of vanishing of the product at a point is the sum of the orders of the factors, so
+\[
+\sum_{k\ne l}\#\{h\in\mathbb R:f_{kl}(h)=c\}\le N^2\qquad(c\notin\mathcal C).
+\]
+\emph{Area formula.} $S_{kl}$ is a Borel set because $f_{kl}$ and $f_{kl}'$ are continuous. By the area formula,
+\[
+\eta\sum_{k<l}|S_{kl}|\le\sum_{k<l}\int_{S_{kl}}|f_{kl}'|\,dh=\int_{-\delta}^{\delta}\sum_{k<l}\#\big(S_{kl}\cap f_{kl}^{-1}(c)\big)\,dc\le2\delta N^2. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $\mathrm{Simp}$ be the open set of $h$ at which $H(h)$ has simple spectrum. At $h\in\mathrm{Simp}$ the normalized eigenvectors are the $\psi_k(h)$ up to phases, and $\avg{\psi_k,T\psi_k}=\lambda_k'(h)$, so $\avg{\psi_k,T\psi_k}-\avg{\psi_l,T\psi_l}=f_{kl}'(h)$. Hence $\mathcal B(\delta,\eta)=\mathrm{Simp}\cap\bigcup_{k\ne l}S_{kl}$, a Borel set, and Lemma~\ref{lem:A0} gives the bound (with $S_{lk}=S_{kl}$). For the probabilistic statement, the event $\{h\in\mathcal B(\delta,\eta)\}$ is described by continuous functions of $(A,T,h)$ on the open set where the spectrum is simple, so it is measurable; condition on $(A,T)$ and use Fubini.
+\end{proof}
+
+\begin{corollary}[pair-Wegner bound for the Quantum Sun]\label{cor:QSpair}
+Let $H_B$ be any self-adjoint matrix and $\alpha\in(0,1)$. For $n>n_B$, $\delta>0$ and $\eta\in(0,2]$ let $\cE_n(\delta,\eta)$ be the event that $H_n$ has simple spectrum and has normalized eigenvectors $\psi,\psi'$ with eigenvalues $0<|E-E'|<\delta$ and $\max_{n_B<i\le n}|\avg{\psi,Z_i\psi}-\avg{\psi',Z_i\psi'}|\ge\eta$. Then $\PP(\cE_n(\delta,\eta))\le2(n-n_B)4^n\delta/\eta$. The same bound holds with $Z_i$ replaced by $\alpha^{i-n_B}X_1X_i$.
+\end{corollary}
+
+\begin{proof}
+For each $i$, $H_n=A+h_iZ_i$ with $A$ independent of $h_i$, and $h_i$ has density at most $1$. Theorem~\ref{thm:A} with $N^2=4^n$ bounds the probability of the $i$-th part of the event by $2\cdot4^n\delta/\eta$; take the union over $n_B<i\le n$. For the second statement write $H_n=A'+g_i\,\alpha^{i-n_B}X_1X_i$.
+\end{proof}
+
+\begin{corollary}[exponent one for pairs that differ beyond the localization scale]\label{cor:noncore}
+Assume Assumption~1, $\theta\in(2/3,1)$, $\alpha<1/8$, $\alpha^\theta<1/4$ and $\alpha^{1-\theta}<1/2$. Let $C_1:=C_{\alpha,\theta,B}$ be the constant of \inp{T1}, choose $\ell_0'$ with $4C_1(2\alpha^{1-\theta})^{\ell_0'}\le1$, and label the eigenvalues $E_\sigma$, $\sigma\in\{\pm1\}^n$, by the bijection of \inp{T1}. For $\ell\ge\max(\ell_0',n_B)$, $n\ge\ell+2$ and every $\delta>0$,
+\[
+\PP\big(\exists\,\sigma,\sigma':\ \sigma(i)\ne\sigma'(i)\text{ for some }i>\ell,\ |E_\sigma-E_{\sigma'}|<\delta\big)\le C_1(4\alpha^\theta)^\ell+2n4^n\delta .
+\]
+\end{corollary}
+
+\begin{proof}
+By \inp{LA} the spectrum of $H_n$ is simple almost surely. Work on $\{\ell_*<\ell\}$. For $i>\ell$ put $\ell':=\min(i,n-1)$; then $n>\ell'>\ell_*$ and $P_{\sigma_{\ge\ell'}}\le\delta_{Z_i-\sigma(i)}$, so \inp{T1} gives $\avg{\psi_\sigma,\delta_{Z_i-\sigma(i)}\psi_\sigma}\ge1-C_1(2\alpha^{1-\theta})^{\ell'}\ge1-C_1(2\alpha^{1-\theta})^{\ell_0'}$, that is, $\sigma(i)\avg{Z_i}_\sigma\ge1-2C_1(2\alpha^{1-\theta})^{\ell_0'}$. If $\sigma(i)\ne\sigma'(i)$, then $|\avg{Z_i}_\sigma-\avg{Z_i}_{\sigma'}|\ge2-4C_1(2\alpha^{1-\theta})^{\ell_0'}\ge1$. Hence the event is contained, up to a null set, in $\{\ell_*\ge\ell\}\cup\cE_n(\delta,1)$; use \inp{T1} and Corollary~\ref{cor:QSpair} with $n-n_B\le n$.
+\end{proof}
+
+\begin{remark}
+Corollary~\ref{cor:noncore} holds for all $\delta$, including $\delta\ll\alpha^n$: the Feynman--Hellmann slope $\avg{Z_i}_\sigma-\avg{Z_i}_{\sigma'}$, of modulus at least $1$, is used on the fully interacting $H_n$, and the non-monotonicity of the level differences away from the event is paid for by the resultant count, which bounds the number of level crossings of all pairs together by $N^2$.
+\end{remark}
+
+\section{Dissolution of every branch, and Theorem~\ref{thm:B}}\label{sec:dissolve}
+
+\begin{proposition}\label{prop:C}
+Assume (H). Let $\ell\ge n_0$, $W_0>0$, and let $M\ge1$ be an integer with $(4/3)^M\ge W_0/(\tau\ell)$. Then for every $n\ge2^M\ell$,
+\[
+\PP\big(\cA_{\ell,n}\cap\{\exists\text{ an undissolved lineage from }\ell\text{ to }n\}\big)\le\PP(\Delta_\ell<e^{-W_0})+3e^{-16\ell}.
+\]
+In particular $\PP\big(\exists\,p\in\cP_\ell,\ |p|\ge2,\ \underline\mu:\ S_{p,\underline\mu}\in\cP_n\big)\le C_{\alpha,\theta}(4\alpha^\theta)^\ell+\PP(\Delta_\ell<e^{-W_0})+3e^{-16\ell}$.
+\end{proposition}
+
+\begin{proof}
+An undissolved lineage from $\ell$ to $n$ restricts to one from $\ell$ to $2^M\ell$, and $\cA_{\ell,n}\subset\cA_{\ell,2^M\ell}$; so we may take $n=n_M$, where $n_m:=2^m\ell$. By Lemma~\ref{lem:conseq}(c) and \inp{LA}, the widths of non-singleton patches at scales $j\ge n_0$ lie in $(0,1)$ almost surely, so $w\in(0,\infty)$.
+
+\emph{Step 1 (jumps, counted per node).} For $j>\ell$ let
+\[
+J_j:=\cA_{j-1,j}\cap\big\{\exists\,q\in\cP_{j-1},\ |q|\ge2,\ \mu=\pm1:\ w(S_{q,\mu})\ge2w(q)\big\}.
+\]
+$\cP_{j-1}$ has at most $2^{j-2}$ non-singleton patches, hence there are at most $2^{j-1}$ pairs $(q,\mu)$; enumerate the patches from the left. By Lemma~\ref{lem:width} with $r=1$ and a union bound, $\PP(J_j\mid\cF_{j-1/2})\le2^{j-1}\cdot32e^{-aj/2}$, so
+\begin{equation}\label{eq:Jj}
+\PP(J_j)\le16(2e^{-a/2})^j .
+\end{equation}
+
+\emph{Step 2 (one lineage, one dyadic stage).} Index lineages by $(i,\underline\mu)$, with $i\in\{1,\dots,2^\ell\}$ and $\underline\mu=(\mu_{\ell+1},\mu_{\ell+2},\dots)$: $q_\ell$ is the patch of $\cP_\ell$ containing the $i$-th eigenvalue of $H_\ell$, and recursively $q_j:=S_{q_{j-1},\mu_j}$ as long as this is defined. For $j>\ell$ let
+\[
+G_j:=\cA_{\ell,j}\cap\{|q_\ell|\ge2\}\cap\{q_{j'}\in\cP_{j'}\text{ for all }\ell<j'<j\}\in\cF_{j-1/2}.
+\]
+On $G_j$, $q_{j-1}$ is a non-singleton patch of $\cP_{j-1}$, selected $\cF_{j-1}$-measurably, and $S_{q_{j-1},\mu_j}$ is defined. Put
+\[
+X_j:=\frac{w(S_{q_{j-1},\mu_j})}{w(q_{j-1})}\ \text{ and }\ Y_j:=\min(X_j,2)\ \text{ on }G_j,\qquad Y_j:=1\ \text{ off }G_j .
+\]
+$Y_j$ is $\cF_j$-measurable. For $b\ge1$, on $G_j$, by \eqref{eq:width}, $(1+r)^{b-1}\le e^{(b-1)r}$ and $r/(1+r)\ge r/2$ on $[0,1]$,
+\begin{align*}
+\EE[Y_j^b\mid\cF_{j-1/2}]&\le1+\int_0^1b(1+r)^{b-1}\PP(X_j\ge1+r\mid\cF_{j-1/2})\,dr\\
+&\le1+32b\int_0^\infty e^{(b-1)r-ajr/2}dr\le1+\frac{32b}{aj/2-b}
+\end{align*}
+if $b<aj/2$; off $G_j$ the left side equals $1$. Fix a stage $m\ge1$, let $n':=n_{m-1}$ and $b:=an'/4$ ($\ge100$). For $n'<j\le2n'$ we have $aj/2-b\ge aj/4$, so $\EE[Y_j^b\mid\cF_{j-1}]\le1+32n'/j\le e^{32n'/j}$. By the tower property over $j=2n',2n'-1,\dots,n'+1$ and $\sum_{j=n'+1}^{2n'}1/j\le\ln2$,
+\[
+\EE\Big[\prod_{j=n'+1}^{2n'}Y_j^b\Big]\le2^{32n'},\qquad\PP\Big(\prod_{j=n'+1}^{2n'}Y_j\ge\frac32\Big)\le2^{32n'}\Big(\frac32\Big)^{-an'/4}.
+\]
+The product over stage $m$ depends only on $(i,\mu_{\ell+1},\dots,\mu_{2n'})$, so there are at most $2^{2n'}$ choices. Let $B_m$ be the event that the product is at least $3/2$ for some choice. Since $a\ge400$, $34\ln2-\frac a4\ln\frac32\le-16.97<-16$ (Appendix~\ref{app:checks}), and
+\begin{equation}\label{eq:Bm}
+\PP(B_m)\le\exp\Big(n'\big(34\ln2-\tfrac a4\ln\tfrac32\big)\Big)\le e^{-16n_{m-1}} .
+\end{equation}
+
+\emph{Step 3 (deterministic conclusion).} Let $\Omega^*:=\{\Delta_\ell\ge e^{-W_0}\}\setminus\big(\bigcup_{\ell<j\le n_M}J_j\cup\bigcup_{m=1}^MB_m\big)$. Suppose that $\omega\in\Omega^*\cap\cA_{\ell,n_M}$ carries an undissolved lineage from $\ell$ to $n_M$, and let $(i,\underline\mu)$ index it. Then $G_j$ holds for all $\ell<j\le n_M$ and $q_j=S_{q_{j-1},\mu_j}$, so $X_j=w(q_j)/w(q_{j-1})$. Since $J_j$ fails, $X_j<2$ and $Y_j=X_j$. Since $B_m$ fails, $w(q_{n_m})/w(q_{n_{m-1}})=\prod_{j=n_{m-1}+1}^{n_m}Y_j<\frac32$ for $m=1,\dots,M$. Hence
+\[
+w(q_{n_M})<(3/2)^Mw(q_\ell)\le(3/2)^MW_0,
+\]
+using $|\Conv(q_\ell)|\ge\Delta_\ell\ge e^{-W_0}$. On the other hand Lemma~\ref{lem:conseq}(d) at $j=n_M$ gives $w(q_{n_M})\ge\tau2^M\ell$. Together, $(4/3)^M<W_0/(\tau\ell)$, which contradicts the choice of $M$. So there is no undissolved lineage on $\Omega^*\cap\cA_{\ell,n_M}$.
+
+\emph{Step 4 (probabilities).} By \eqref{eq:Jj}, \eqref{eq:Bm} and $a\ge400$,
+\[
+\sum_{j>\ell}16(2e^{-200})^j\le e^{-16\ell},\qquad\sum_{m\ge1}e^{-16\cdot2^{m-1}\ell}\le2e^{-16\ell}
+\]
+(Appendix~\ref{app:checks}). The last sentence of the proposition follows from \inp{L5}.
+\end{proof}
+
+\begin{remark}
+The rate of \eqref{eq:width} is linear in the scale. Over a stage $(n',2n']$ a growth of $w$ by the factor $3/2$ costs $e^{-(a\ln1.5/4)n'}$, up to the entropy factor $2^{32n'}$ that comes from the constant $32$ in \inp{L8}, while the number of branches at the end of the stage is $2^{2n'}$, and the survival threshold $\tau j$ of Lemma~\ref{lem:conseq}(d) doubles during the stage. The single-branch bound of \cite[Proposition~11 and (56)]{DRH} uses a moment of fixed order $\mathsf b>4$ and gives $(n/n_1)^{-(\mathsf b/2-1)}$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Fix $\ell_1\ge n_0$, $\varepsilon:=8^{-\ell_1}$ and $R:=2^{\ell_1}$. Define deterministic scales $L_1:=\ell_1<L_2<\dots<L_{R+1}$ recursively. Given $L_r$, by \inp{LA} $\Delta_{L_r}>0$ almost surely, so there is a deterministic $W_r<\infty$ with $\PP(\Delta_{L_r}<e^{-W_r})\le\varepsilon$; pick an integer $M_r\ge1$ with $(4/3)^{M_r}\ge W_r/(\tau L_r)$ and set $L_{r+1}:=2^{M_r}L_r$. Let
+\[
+U_r:=\cA_{L_r,L_{r+1}}\cap\{\exists\text{ an undissolved lineage from }L_r\text{ to }L_{r+1}\},\qquad\mathcal G:=\cA_{\ell_1,\infty}\setminus\bigcup_{r=1}^RU_r .
+\]
+By Proposition~\ref{prop:C}, $\PP(U_r)\le\varepsilon+3e^{-16L_r}\le\varepsilon+3e^{-16\ell_1}$, and by \inp{L5}, $\PP(\cA_{\ell_1,\infty}^c)\le C_{\alpha,\theta}(4\alpha^\theta)^{\ell_1}$. So $\PP(\mathcal G^c)$ is at most the right side of \eqref{eq:B}.
+
+On $\mathcal G$, fix $r$ and a patch $q'\in\cP_{L_{r+1}}$ with $|q'|\ge2$. Since $\cA_{L_r,L_{r+1}}\supset\cA_{\ell_1,\infty}$ holds, Lemma~\ref{lem:lineage}(iii) gives an ancestor $q_{L_r}\in\cP_{L_r}$ with $|q'|\le|q_{L_r}|$, and equality would make the chain an undissolved lineage from $L_r$ to $L_{r+1}$, which is excluded on $\mathcal G$. Hence $|q'|\le|q_{L_r}|-1$, and
+\[
+K(L_{r+1})\le\max\{1,K(L_r)-1\}.
+\]
+Since $K(L_1)\le2^{\ell_1}=R$, $K(L_{R+1})=1$, and by Lemma~\ref{lem:lineage}(ii), $K(n)=1$ for all $n\ge N(\ell_1):=L_{R+1}$. This proves \eqref{eq:B}. As $\ell_1\to\infty$ the right side of \eqref{eq:B} tends to $0$, because $4\alpha^\theta<1$, and each event $\{K(n)=1\ \forall n\ge N(\ell_1)\}$ is contained in the event of the theorem. Finally $\alpha^{\Theta n}\le\alpha^{\theta n}$ for $\Theta\ge\theta$.
+\end{proof}
+
+Theorem~\ref{thm:C} gives a second proof of Theorem~\ref{thm:B}, since its bound tends to zero and the events $\{\exists\,n'\ge n:\Delta_{n'}\le\alpha^{\theta n'}\}$ decrease in $n$. The proof above uses \cite{DRH} only through \inp{L5}, \inp{L6}, \inp{27}, \inp{L8} and \inp{LA}; the proof of Theorem~\ref{thm:C} also uses \inp{E}.
+
+\section{The discriminant of a patch}\label{sec:disc}
+
+\begin{proposition}[discriminant tail]\label{prop:R}
+Assume (H) and $n>n_0$. Let $p\in\cP_{n-1}$ be a patch with $k\ge2$ levels selected by an $\cF_{n-1}$-measurable rule, $\mu=\pm1$, and $\kappa=k(k-1)$. On $\cA_{n-1,n}$, almost surely, for every $u>0$,
+\begin{equation}\label{eq:R1}
+\PP\big(\Phi(S_{p,\mu})\ge\Phi(p)+u\,\big|\,\cF_{n-1/2}\big)\le16\exp\Big(-\frac{u\,(na-\ln2)}{\Phi(p)+u+\kappa\ln4+1}\Big),
+\end{equation}
+and for every $r>0$,
+\begin{equation}\label{eq:R2}
+\PP\big(\Phi(S_{p,\mu})\ge(1+r)\Phi(p)\,\big|\,\cF_{n-1/2}\big)\le16\exp\Big(-(a-1)\,n\,\frac{r}{1+r}\Big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+As in Lemma~\ref{lem:width}, enumerate the patches from the left; it suffices to treat a fixed $p\in\cP_{n-1,k}$. Work on $\cA_{n-1,n}$, conditionally on $\cF_{n-1/2}$; only $g=g_n$, uniform on $[-\frac12,\frac12]$, is random. By \inp{LA}, $\Phi(p)<\infty$ almost surely.
+
+\emph{(i) The function.} For $|z|<\ta^{-n}$ let $\mathfrak D(z)$ be the discriminant of the characteristic polynomial of the $k\times k$ matrix $H_P(z)$ of Section~\ref{sec:E}. It is a polynomial in the entries of $H_P(z)$, hence analytic in $z$ by \inp{E}. If $\lambda_1,\dots,\lambda_k$ are the eigenvalues of a $k\times k$ matrix $M$, counted with algebraic multiplicity, then $\disc(M)=\prod_{a<b}(\lambda_a-\lambda_b)^2$, and $|\lambda_a-c|\le\nn{M-c}$ for every $c\in\mathbb C$, so
+\begin{equation}\label{eq:discbound}
+|\disc(M)|\le(2\nn{M-c})^{\kappa}.
+\end{equation}
+For real $g\in[-\frac12,\frac12]$, $H_P(g)$ is Hermitian with spectrum $S_{p,\mu}(g)$ by \inp{E}, so $\mathfrak D(g)=e^{-\Phi(S_{p,\mu}(g))}\ge0$, and $\mathfrak D(0)=e^{-\Phi(p)}>0$ because $p+\mu h_n$ has the same gaps as $p$. Since $\mathfrak D$ is real on a real interval, its Taylor coefficients $c_j$ at $0$ are real.
+
+\emph{(ii) Cauchy bound.} Let $c:=\min(p+\mu h_n)$. Then $\nn{H_P(0)-c}=s_0\le\frac14$ by Lemma~\ref{lem:conseq}(b), and for $|z|\le R:=\ta^{-n}/2$, $\nn{H_P(z)-H_P(0)}\le\sum_{j\ge1}2^{-j}=1$ by \eqref{eq:expansion}. So $\nn{H_P(z)-c}\le2$ and, by \eqref{eq:discbound}, $|\mathfrak D(z)|\le4^\kappa$ on $|z|\le R$. Cauchy's estimate gives $|c_j|\le4^\kappa R^{-j}=4^\kappa(2\ta^n)^j$. Since $2\ta^n\le\frac12$ and the Taylor series converges to $\mathfrak D$ on $|z|<\ta^{-n}$, for every $d\ge0$ and real $|g|\le1$, with $T_d(g):=\sum_{j\le d}c_jg^j$,
+\begin{equation}\label{eq:trunc}
+|\mathfrak D(g)-T_d(g)|\le4^\kappa\sum_{j>d}(2\ta^n)^j\le2\cdot4^\kappa(2\ta^n)^{d+1}=2\cdot4^\kappa e^{-(d+1)(na-\ln2)}.
+\end{equation}
+
+\emph{(iii) Choice of the degree.} Put $\lambda:=e^{-u}$ and $d:=\lfloor(\Phi(p)+u+\kappa\ln4+1)/(na-\ln2)\rfloor$. By Lemma~\ref{lem:conseq}(a),(b), $\Phi(p)\ge\kappa(n-1)\tau\ge4(n-1)a\ge na$, so $d\ge1$. Since $(d+1)(na-\ln2)>\Phi(p)+u+\kappa\ln4+1$, \eqref{eq:trunc} gives $|\mathfrak D-T_d|\le(2/e)\lambda\mathfrak D(0)<\lambda\mathfrak D(0)$ on $[-1,1]$.
+
+\emph{(iv) Remez.} If $g\in[-\frac12,\frac12]$ and $\Phi(S_{p,\mu}(g))\ge\Phi(p)+u$, then $\mathfrak D(g)\le\lambda\mathfrak D(0)$, hence $|T_d(g)|\le2\lambda\mathfrak D(0)$. $T_d$ is a real polynomial of degree at most $d$ with $\sup_{[-1,1]}|T_d|\ge|T_d(0)|=\mathfrak D(0)$. By \inp{Rz} applied to $T_d/\sup_{[-1,1]}|T_d|$ with $\varepsilon=2\lambda$, the set of such $g$ has measure less than $8(2\lambda)^{1/d}\le16\lambda^{1/d}$; $g$ has density $1$ on $[-\frac12,\frac12]\subset[-1,1]$; and $1/d\ge(na-\ln2)/(\Phi(p)+u+\kappa\ln4+1)$. This is \eqref{eq:R1}.
+
+\emph{(v) Proof of \eqref{eq:R2}.} Put $u=r\Phi(p)$ and $\epsilon:=(\kappa\ln4+1)/\Phi(p)$. Since $1\le\kappa/2$, Lemma~\ref{lem:conseq}(a),(b) give $\epsilon\le(\ln4+\frac12)/((n-1)\tau)\le0.9435/((n-1)a)$. The exponent in \eqref{eq:R1} is
+\[
+\frac{r(na-\ln2)}{1+r+\epsilon}\ge\frac r{1+r}\cdot\frac{n(a-\ln2)}{1+\epsilon}\ge\frac r{1+r}\,n\,(a-1),
+\]
+where the first step uses $na-\ln2\ge n(a-\ln2)$ and $1+r+\epsilon\le(1+r)(1+\epsilon)$, and the second holds because $(a-\ln2)\ge(a-1)(1+\epsilon)$ if and only if $\epsilon\le(1-\ln2)/(a-1)$, and $0.9435/(4a)<0.3068/(a-1)$ for $n\ge5$ (Appendix~\ref{app:checks}).
+\end{proof}
+
+\begin{remark}
+(a) For $k=2$, $\Phi=2w$, and \eqref{eq:R2} is \eqref{eq:width} with $a-1$ in place of $a$ and $16$ in place of $32$. (b) The rate $(a-1)n$ does not depend on $k$. The point is to truncate the Taylor series of the discriminant itself, using its bound $4^\kappa$ on the disc of radius $\ta^{-n}/2$: the factor $4^\kappa$ costs $\kappa\ln4$ in the numerator of the degree, which is negligible against $\Phi(p)\ge\kappa(n-1)\tau$. Truncating the matrix $H_P$ first and taking the discriminant afterwards would multiply the degree by $\kappa$ and lose the factor $\kappa$ in the rate. (c) $\Phi$ bounds every gap of a patch (Lemma~\ref{lem:conseq}(c)), and it does not increase on passing to a sub-patch; this monotonicity is what Section~\ref{sec:rate} uses.
+\end{remark}
+
+\begin{corollary}[interior gaps]\label{cor:R2}
+In the setting of Proposition~\ref{prop:R}, for $0<\delta<1$ with $2\ln(1/\delta)>\Phi(p)$,
+\[
+\PP\big(\text{two levels of }S_{p,\mu}\text{ are within }\delta\,\big|\,\cF_{n-1/2}\big)\le16\exp\Big\{-(a-1)\,n\Big(1-\frac{\Phi(p)}{2\ln(1/\delta)}\Big)\Big\}.
+\]
+If $\Delta_p$ is the smallest gap of $p$, then $\Phi(p)\le\kappa\ln(1/\Delta_p)$, and the right side is at most
+\[
+16\big(\delta^2/\Delta_p^\kappa\big)^{(a-1)n/(2\ln(1/\delta))}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:conseq}(c) the event implies $\Phi(S_{p,\mu})\ge2\ln(1/\delta)=(1+r)\Phi(p)$ with $r/(1+r)=1-\Phi(p)/(2\ln(1/\delta))$; apply \eqref{eq:R2}. Each of the $\kappa/2$ pairs of $p$ satisfies $-\ln(E-E')^2\le2\ln(1/\Delta_p)$.
+\end{proof}
+
+\section{One round for all patch sizes: the rate and small gaps}\label{sec:rate}
+
+\subsection{A polynomial small-ball bound and the discriminant of \texorpdfstring{$H_\ell$}{H(l)}}
+
+\begin{lemma}\label{lem:P}
+Let $P$ be a real polynomial of total degree at most $d\ge1$ on $\mathbb R^D$, $Q\subset\mathbb R^D$ a convex body, and $x_0\in Q$ with $P(x_0)\ne0$. Then for every $\varepsilon>0$,
+\[
+\big|\{x\in Q:|P(x)|\le\varepsilon|P(x_0)|\}\big|\le4D\,\varepsilon^{1/d}\,|Q|.
+\]
+\end{lemma}
+
+\begin{proof}
+Use polar coordinates centred at $x_0$. For $\omega\in S^{D-1}$ let $L(\omega):=\sup\{t\ge0:x_0+t\omega\in Q\}$; by convexity, up to a null set, $x_0+t\omega\in Q$ if and only if $t\le L(\omega)$. For $E\subset Q$, $|E|=\int_{S^{D-1}}\int_0^{L(\omega)}\one_E(x_0+t\omega)\,t^{D-1}dt\,d\sigma(\omega)$; in particular $|Q|=\frac1D\int L^Dd\sigma$. Fix $\omega$ with $L>0$. Then $p(t):=P(x_0+t\omega)$ is a real polynomial of degree at most $d$, and $M:=\sup_{[0,L]}|p|\ge|p(0)|=|P(x_0)|$. Rescaling $[0,L]$ to $[-1,1]$, \inp{Rz} gives $|\{t\in[0,L]:|p(t)|\le\varepsilon M\}|\le\frac L2\cdot8\varepsilon^{1/d}$. Since $\varepsilon|P(x_0)|\le\varepsilon M$, the bad set $B$ satisfies $\int_0^L\one_B(x_0+t\omega)t^{D-1}dt\le L^{D-1}\cdot4L\varepsilon^{1/d}$. Integrating over $\omega$, $|B|\le4\varepsilon^{1/d}\int L^Dd\sigma=4D\varepsilon^{1/d}|Q|$.
+\end{proof}
+
+\begin{proposition}\label{prop:Q}
+Let $\ell>n_B$, $N=2^\ell$, assume $\Delta^B>0$ and $\alpha\le\frac12$, and let $\Disc_\ell:=\prod_{a<b}(E_a-E_b)^2$ for the eigenvalues of $H_\ell$. Let $\Phi^*_\ell:=\max\{\Phi(q):q\subset\spec(H_\ell),\ |\Conv(q)|<1\}$. Then for all $\varepsilon>0$, $\delta\in(0,1)$ and $X>0$,
+\begin{align}
+\PP\big(\Disc_\ell\le\varepsilon\,(c_B2^{-\ell})^{N(N-1)}\big)&\le8\ell\,\varepsilon^{1/(N(N-1))},\label{eq:Q1}\\
+\PP(\Delta_\ell<\delta)&\le\frac{8\ell\,2^\ell\Lambda_\ell}{c_B}\,\delta^{2/4^\ell},\label{eq:Q2}\\
+\PP(\Phi^*_\ell>X)&\le\frac{8\ell\,2^\ell\Lambda_\ell}{c_B}\,e^{-X/4^\ell}.\label{eq:Q3}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+$H_\ell$ is affine in $x=(h_i,g_i)_{n_B<i\le\ell}\in Q:=[-\frac12,\frac12]^D$, $D=2(\ell-n_B)\le2\ell$, and $x$ is uniform on $Q$, $|Q|=1$. $\Disc_\ell$ is the discriminant of the characteristic polynomial of $H_\ell$, a polynomial of degree $N(N-1)$ in the matrix entries, hence a real polynomial of degree at most $N(N-1)$ in $x$.
+
+\emph{Witness.} Let $x_0$ be given by $g_i=0$ and $h_i=c_B2^{-(i-n_B)}$; then $x_0\in Q$. The eigenvalues of $H_\ell(x_0)$ are $E^B_a+\sum_i\sigma_ih_i$. For $a\ne b$ two of them differ by at least $\Delta^B-2\sum_ih_i\ge\Delta^B-2c_B\ge2c_B$. For $a=b$ and $\sigma\ne\sigma'$ they differ by $2c_B|\sum_i\epsilon_i2^{-(i-n_B)}|$ with $\epsilon_i\in\{0,\pm1\}$ not all zero; if $m$ is the largest index with $\epsilon_m\ne0$, then $2^{m-n_B}\sum_{i\le m}\epsilon_i2^{-(i-n_B)}$ is an odd integer, so the difference is at least $2c_B2^{-(\ell-n_B)}$. Hence all gaps at $x_0$ are at least $c_B2^{-\ell}$, and $\Disc_\ell(x_0)\ge(c_B2^{-\ell})^{N(N-1)}$. Lemma~\ref{lem:P} gives \eqref{eq:Q1}.
+
+\emph{\eqref{eq:Q2} and \eqref{eq:Q3}.} On $Q$, $\nn{H_\ell}\le C_B+\frac12\sum_{n_B<i\le\ell}(1+\alpha^{i-n_B})\le\Lambda_\ell/2$, using $\alpha\le\frac12$ and $n_B\ge1$, so all gaps are at most $\Lambda_\ell$, and $\Lambda_\ell\ge1$. If $\Delta_\ell<\delta$, then $\Disc_\ell\le\delta^2\Lambda_\ell^{N(N-1)}$; apply \eqref{eq:Q1} with $\varepsilon=\delta^2(\Lambda_\ell2^\ell/c_B)^{N(N-1)}$ and use $\delta^{2/(N(N-1))}\le\delta^{2/4^\ell}$. If $q$ is as in the definition of $\Phi^*_\ell$, then $\Disc_\ell=e^{-\Phi(q)}\prod_{\text{other pairs}}(E-E')^2\le e^{-\Phi(q)}\Lambda_\ell^{N(N-1)}$, so $\Phi^*_\ell>X$ implies $\Disc_\ell<e^{-X}\Lambda_\ell^{N(N-1)}$; apply \eqref{eq:Q1} and use $e^{-X/(N(N-1))}\le e^{-X/4^\ell}$.
+\end{proof}
+
+Proposition~\ref{prop:Q} is a version of the quantitative bound in the proof of \cite[Lemma~46]{DRH} (L5370) with the Cartan lemma replaced by the Remez inequality, which makes the constants explicit.
+
+\subsection{Level lineages}\label{sec:levlin}
+Fix $\ell\ge n_0$. Index lineages by $(i,\underline\mu)$, $i\in\{1,\dots,2^\ell\}$, $\underline\mu=(\mu_{\ell+1},\mu_{\ell+2},\dots)$. Let $\lambda_\ell$ be the $i$-th eigenvalue of $H_\ell$ and $q_\ell\in\cP_\ell$ its patch. For $j>\ell$, on $\cA_{\ell,j}$: by \inp{L6}(1) and \inp{LA}, $S_{q_{j-1},\mu_j}$ has $|q_{j-1}|$ distinct elements; let $\lambda_j$ be its element with the same rank as $\lambda_{j-1}$ has in $q_{j-1}$, and $q_j\in\cP_j$ the patch containing $\lambda_j$. By Lemma~\ref{lem:lineage}(i), $q_j\subset S_{q_{j-1},\mu_j}$. Since the sets $S_{q,\mu}$ partition $\spec(H_j)$ and rank matching is a bijection from $q$ onto $S_{q,\mu}$, the map $(i,\mu_{\ell+1},\dots,\mu_n)\mapsto\lambda_n$ is a bijection onto $\spec(H_n)$ on $\cA_{\ell,n}$; in particular every patch of $\cP_n$ is $q_n$ for some lineage. Each $q_j$ is $\cF_j$-measurable. By Lemma~\ref{lem:conseq}(c), on $\cA_{\ell,j}$,
+\begin{equation}\label{eq:Phimono}
+|q_{j-1}|=1\ \Rightarrow\ \Phi(q_j)=0;\qquad|q_{j-1}|\ge2\ \Rightarrow\ \Phi(q_j)\le\Phi(S_{q_{j-1},\mu_j}).
+\end{equation}
+
+\subsection{One round}
+
+\begin{proposition}\label{prop:E}
+Assume (H) and $\ell\ge n_0$. There is an event $\Omega_\ell$ with
+\[
+\PP(\Omega_\ell^c)\le C_{\alpha,\theta}(4\alpha^\theta)^\ell+3e^{-26\ell}
+\]
+on which, for every $n\ge\ell$ and every patch $q\in\cP_n$,
+\begin{equation}\label{eq:E}
+\Phi(q)\le\tfrac32\,(n/\ell)^\gamma\,\Phi^*_\ell .
+\end{equation}
+Consequently, on $\Omega_\ell$, for every $n\ge\ell$:
+\begin{enumerate}
+\item[(E1)] $\Delta_n\ge\min\big\{\alpha^{\theta n},\ \exp\big(-\tfrac34(n/\ell)^\gamma\Phi^*_\ell\big)\big\}$;
+\item[(E2)] if $(n/\ell)^{1-\gamma}>3\Phi^*_\ell/(4\tau\ell)$, then $\cP_n$ consists of singletons, i.e.\ $\Delta_n>\alpha^{\theta n}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (jumps).} For $j>\ell$ let $J_j:=\cA_{j-1,j}\cap\{\exists\,q\in\cP_{j-1},|q|\ge2,\mu:\Phi(S_{q,\mu})\ge2\Phi(q)\}$. By \eqref{eq:R2} with $r=1$ and at most $2^{j-1}$ pairs $(q,\mu)$, $\PP(J_j)\le8(2e^{-(a-1)/2})^j$.
+
+\emph{Step 2 (stages).} For a lineage and $j>\ell$ let $G_j:=\cA_{\ell,j}\cap\{|q_{j-1}|\ge2\}\in\cF_{j-1/2}$; on $G_j$ put $X_j:=\Phi(S_{q_{j-1},\mu_j})/\Phi(q_{j-1})$, the denominator being positive by Lemma~\ref{lem:conseq}(b), and $Y_j:=\min(X_j,2)$; off $G_j$ put $Y_j:=1$. As in Step~2 of Proposition~\ref{prop:C}, \eqref{eq:R2} gives, for $1\le b<(a-1)j/2$,
+\[
+\EE[Y_j^b\mid\cF_{j-1/2}]\le1+16b\int_0^\infty e^{(b-1)r-(a-1)jr/2}dr\le1+\frac{16b}{(a-1)j/2-b}.
+\]
+Fix $m\ge1$, $n'=n_{m-1}$ and $b=(a-1)n'/4$. For $n'<j\le2n'$ this is at most $1+16n'/j\le e^{16n'/j}$, so for every $t\in(n',2n']$, by the tower property, $\EE\prod_{j=n'+1}^tY_j^b\le2^{16n'}$. Let $B_m$ be the event that $\prod_{j=n'+1}^tY_j\ge\frac32$ for some $t\in(n',2n']$ and some lineage. The product depends only on $(i,\mu_{\ell+1},\dots,\mu_t)$, so there are at most $2^{2n'}$ choices for each of the $n'$ values of $t$. By Markov's inequality and $a-1\ge399$,
+\[
+\PP(B_m)\le n'\exp\Big(n'\big(18\ln2-\tfrac{a-1}4\ln\tfrac32\big)\Big)\le n'e^{-27.9n'}\le e^{-26n_{m-1}}
+\]
+(Appendix~\ref{app:checks}; the last step uses $\ln n'\le n'/e$).
+
+\emph{Step 3.} Let $\Omega_\ell:=\cA_{\ell,\infty}\setminus\big(\bigcup_{j>\ell}J_j\cup\bigcup_{m\ge1}B_m\big)$. By \inp{L5} and Steps~1--2, $\PP(\Omega_\ell^c)\le C_{\alpha,\theta}(4\alpha^\theta)^\ell+e^{-26\ell}+2e^{-26\ell}$ (Appendix~\ref{app:checks}). On $\Omega_\ell$ fix a lineage and $n'<t\le2n'$, $n'=n_{m-1}$. If $|q_j|=1$ for some $n'\le j<t$, then $\Phi(q_t)=0$ by \eqref{eq:Phimono}. Otherwise $G_j$ holds for $n'<j\le t$; $J_j$ fails, so $X_j<2$ and $Y_j=X_j$; by \eqref{eq:Phimono}, $\Phi(q_j)\le X_j\Phi(q_{j-1})$; and $B_m$ fails. Hence
+\[
+\Phi(q_t)\le\Phi(q_{n'})\prod_{j=n'+1}^tY_j\le\tfrac32\,\Phi(q_{n_{m-1}})\qquad(n_{m-1}<t\le n_m).
+\]
+For $n\ge\ell$ let $M=\lfloor\log_2(n/\ell)\rfloor$. Iterating, $\Phi(q_n)\le(\frac32)^{M+1}\Phi(q_\ell)\le\frac32(n/\ell)^\gamma\Phi(q_\ell)$, and $\Phi(q_\ell)\le\Phi^*_\ell$ because a patch of $\cP_\ell$ has width less than $1$ (Lemma~\ref{lem:conseq}(c)). Every patch of $\cP_n$ is some $q_n$ (Section~\ref{sec:levlin}). This is \eqref{eq:E}.
+
+\emph{Step 4.} (E1): two consecutive levels of $H_n$ in different patches are more than $\alpha^{\theta n}$ apart; two consecutive levels in the same patch $q$ are at least $e^{-\Phi(q)/2}$ apart (Lemma~\ref{lem:conseq}(c)). (E2): a non-singleton $q\in\cP_n$ contains two levels within $\alpha^{\theta n}$, so $\Phi(q)\ge2\theta|\ln\alpha|n\ge2\tau n$ by Lemma~\ref{lem:conseq}(c), while under the stated condition \eqref{eq:E} gives $\Phi(q)<\frac32(n/\ell)^\gamma\cdot\frac{4\tau\ell}3(n/\ell)^{1-\gamma}=2\tau n$.
+\end{proof}
+
+Proposition~\ref{prop:E} replaces the restarts in the proof of Theorem~\ref{thm:B}: $\Phi$ only decreases when a patch dissolves, by \eqref{eq:Phimono}, so one bound at scale $\ell$ controls all sub-patches at all later scales.
+
+\subsection{Proofs of Theorems~\ref{thm:C} and \ref{thm:D}}
+Let $X_\ell:=27\,\ell\,4^\ell$. By \eqref{eq:Q3} (Lemma~\ref{lem:Hsmall} gives $\alpha\le\frac12$), for $\ell\ge\ell_2$, $\PP(\Phi^*_\ell>X_\ell)\le e^\ell e^{-27\ell}=e^{-26\ell}$. Also $4\alpha^\theta=e^{-(\tau-\ln2)}\le e^{-26}$ by Lemma~\ref{lem:conseq}(a). So with $\Omega'_\ell:=\Omega_\ell\cap\{\Phi^*_\ell\le X_\ell\}$,
+\begin{equation}\label{eq:Omegaprime}
+\PP(\Omega_\ell'^c)\le C_Fe^{-26\ell}\qquad(\ell\ge\ell_3).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+On $\Omega'_\ell$, for $n'\ge n\ge\ell e^{\beta\ell}$: $(n'/\ell)^{1-\gamma}\ge e^{\beta(1-\gamma)\ell}=4^\ell>\frac{81}{4\tau}4^\ell=3X_\ell/(4\tau\ell)$, since $\tau\ge800$. (E2) gives $\Delta_{n'}>\alpha^{\theta n'}$; use \eqref{eq:Omegaprime}. For the second statement take $\ell=\ell(n):=\lfloor(\ln n-\ln\ln n)/\beta\rfloor$. Then $\ell e^{\beta\ell}\le\frac{\ln n}\beta\cdot\frac n{\ln n}\le n$ and $e^{-26\ell(n)}\le e^{26}(\ln n/n)^{26/\beta}$. Let $C:=C_Fe^{26}$ and let $n_3$ be such that, for $n\ge n_3$, $\ell(n)\ge\ell_3$ and $(\ln n)^{26/\beta}\le n^{26/\beta-7}$.
+\end{proof}
+
+\begin{remark}
+The exponent $26$ comes from the stage bound of Proposition~\ref{prop:E}, whose exponent per unit $n'$ is $s(a):=\frac{a-1}4\ln\frac32-18\ln2$, equal to $27.97$ at $a=400$; the other contributions (Step~1, the factor $(4\alpha^\theta)^\ell=e^{-(\tau-\ln2)\ell}$ with $\tau\ge2a$, and \eqref{eq:Q3}) have exponents that are larger or adjustable through $X_\ell$. Running the same proof with $26$ replaced by $s(a)-2$ and $X_\ell:=(s(a)-1)\ell4^\ell$ (the condition $3(s(a)-1)<4\tau$ holds because $\tau\ge2a$) gives the exponent $(s(a)-2)/\beta$ in Theorem~\ref{thm:C}. This exponent grows linearly in $a$, so any power of $n$ is reached for $\alpha$ small enough. At $a=400$ it equals $7.7746\ldots$, slightly below the exponent $26/\beta=7.784\ldots$ that Theorem~\ref{thm:C} obtains with the margin $s(400)-26=1.97>1.9$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+On $\Omega'_\ell$, (E1) gives $\Delta_n\ge\min\{\alpha^{\theta n},\exp(-\frac34(n/\ell)^\gamma X_\ell)\}$, and $\frac34(n/\ell)^\gamma\cdot27\ell4^\ell=\frac{81}4n^\gamma\ell^{1-\gamma}4^\ell\le21n^\gamma\ell4^\ell$; use \eqref{eq:Omegaprime}. This is \eqref{eq:D1}.
+
+For \eqref{eq:D2} let $\ell:=\lfloor\log_4\big(L/(21n^\gamma\log_4L)\big)\rfloor$. Since $L\ge\theta n|\ln\alpha|\ge4$, $21n^\gamma\log_4L\ge1$, so $4^\ell\le L$ and $\ell\le\log_4L\le n$ (as $L\le4^n$). Moreover $21n^\gamma\ell4^\ell\le21n^\gamma\log_4L\cdot4^\ell\le L$, so $\delta\le\exp(-21n^\gamma\ell4^\ell)$; together with $\delta\le\alpha^{\theta n}$, $\{\Delta_n<\delta\}$ is contained in the event of \eqref{eq:D1}. The condition on the bracket gives $\ell\ge\ell_3$. Finally $e^{-26\ell}=e^{26}(4^{-(\ell+1)})^{26/\ln4}$, and $4^{-(\ell+1)}<21n^\gamma\log_4L/L$ by the definition of $\ell$; this gives \eqref{eq:D2} with $C_D=C_Fe^{26}21^{26/\ln4}$. The last statement is \eqref{eq:Q2} with $\ell=n$. The ``in particular'' after the theorem is \eqref{eq:D2} with $L=n\ln\frac1\varepsilon$, which lies in $[\theta n|\ln\alpha|,4^n]$.
+\end{proof}
+
+\section{Eigenvectors}\label{sec:eigvec}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+\emph{Tail.} If $m\ge n_0$, $\cA_{m,\infty}$ holds and $\Delta_m>\alpha^{\theta m}$, then $m_*\le m$. So $\{m_*>m\}\subset\cA_{m,\infty}^c\cup\{\Delta_m\le\alpha^{\theta m}\}$; use \inp{L5}, with $C_{\alpha,\theta}(4\alpha^\theta)^m\le Cm^{-7}$, and Theorem~\ref{thm:C} with $n=m$.
+
+\emph{Structure.} On $\{m_*\le m\}$, $\cA_{m_*,\infty}$ holds and $K(m_*)=1$, so $K(j)=1$ for all $j\ge m_*$ by Lemma~\ref{lem:lineage}(ii). Let $j>m$. Each patch of $\cP_{j-1}$ is a single simple level $\{E\}$ with rank-one eigenprojector $P$; by \inp{L6}(1),(4), $S_{\{E\},\mu}$ is a single level of $H_j$ whose eigenprojector is within $C(2\alpha^{1-\theta})^j$ of $P\otimes\delta_{Z_j-\mu}$; by \inp{L6}(2) these $2^j$ levels are distinct and exhaust $\spec(H_j)$. This defines the labelling $(\sigma,\underline\mu)$ recursively and shows simplicity. Induct on $j$ from $m+1$ to $n$, using $\nn{X\otimes\delta_{Z_j-\mu}}=\nn X$ and the triangle inequality:
+\[
+\Big\|P^{(j)}_{\sigma,\underline\mu_{\le j}}-P^{(m)}_\sigma\otimes\prod_{i=m+1}^j\delta_{Z_i-\mu_i}\Big\|\le C(2\alpha^{1-\theta})^j+\Big\|P^{(j-1)}_{\sigma,\underline\mu_{<j}}-P^{(m)}_\sigma\otimes\prod_{i=m+1}^{j-1}\delta_{Z_i-\mu_i}\Big\| .
+\]
+Finally $\sum_{j>m}C(2\alpha^{1-\theta})^j\le2C(2\alpha^{1-\theta})^{m+1}$ since $2\alpha^{1-\theta}<\frac12$.
+\end{proof}
+
+Theorem~1 of \cite{DRH} controls $\avg{\psi,P_{\sigma_{\ge\ell}}\psi}$, i.e.\ the spins beyond $\ell_*$, and leaves the factor on the first $\ell_*$ spins unspecified. Theorem~\ref{thm:E} identifies that factor beyond $m_*$: each eigenprojector of $H_n$ is, up to $2C(2\alpha^{1-\theta})^{m+1}$ in norm, an eigenprojector of $H_m$ tensored with a product projector. The bound is per projector. The price is the tail: $\ell_*$ has an exponential tail, $m_*$ a polynomial one.
+
+\section{Imbrie's chain}\label{sec:imbrie}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+(a) Fix $j$ and all parameters except $\vartheta_j$: $H=A+\vartheta_jT_j$ with $A$ independent of $\vartheta_j$. Theorem~\ref{thm:A} with $N^2=4^n$ and density at most $\rho_0$ bounds the probability of the $j$-th part of the event by $2\rho_04^n\delta/\eta$; take the union over the $3n+1$ values of $j$.
+
+(b) $E_\alpha=\avg{\psi_\alpha,H\psi_\alpha}=\sum_j\vartheta_j\avg{T_j}_\alpha$, and $|\vartheta_j|\le1$.
+
+(c) $\Disc(\vartheta):=\prod_{\alpha<\beta}(E_\alpha-E_\beta)^2$ is the discriminant of the characteristic polynomial of $H(\vartheta)$, a real polynomial of degree at most $d:=N(N-1)$ in $\vartheta\in Q:=[-1,1]^D$. \emph{Witness:} let $\vartheta_0$ have $\Gamma=0$, $J=0$ and $h_i=2^{-m(i)}$, where $m:\Lambda\to\{1,\dots,n\}$ is a bijection. The eigenvalues are $\sum_i\sigma_ih_i$; for $\sigma\ne\sigma'$ two of them differ by $2|\sum_m\epsilon_m2^{-m}|$ with $\epsilon_m\in\{0,\pm1\}$ not all zero, and $2^{m_0}\sum_{m\le m_0}\epsilon_m2^{-m}$ is an odd integer for the largest $m_0$ with $\epsilon_{m_0}\ne0$. So all gaps are at least $2^{1-n}$, and $\Disc(\vartheta_0)\ge(2^{1-n})^d$. \emph{Upper bound:} $\nn H\le\sum_j|\vartheta_j|\le3n+1$, so all gaps are at most $\Lambda:=2(3n+1)$, and a gap below $\delta$ implies $\Disc\le\delta^2\Lambda^{d-2}\le\varepsilon\Disc(\vartheta_0)$ with $\varepsilon:=\delta^2(\Lambda2^{n-1})^d$. \emph{Small ball:} by Lemma~\ref{lem:P}, $|\{\vartheta\in Q:\Disc\le\varepsilon\Disc(\vartheta_0)\}|\le4D\varepsilon^{1/d}|Q|=4D\,2^D\Lambda2^{n-1}\delta^{2/d}$. The law of $\vartheta$ has density at most $\rho_0^D$ on $Q$, and $\delta^{2/d}\le\delta^{2/4^n}$. Collecting, the probability is at most $\rho_0^D2^D\cdot4(3n+1)\cdot2(3n+1)2^{n-1}\delta^{2/4^n}$, which is the claim. Letting $\delta\to0$ gives simple spectrum almost surely.
+\end{proof}
+
+Part (b) says that two eigenvectors with the same expectations of every $S^z_i$, $S^x_i$ (if $\gamma\ne0$) and $S^z_iS^z_{i+1}$ have the same energy; on simple spectrum there are no such pairs. Parts (a)--(c) use neither that $\gamma$ is small nor any structure of the eigenvectors.
+
+\section{Scope}\label{sec:scope}
+
+\paragraph{Hypotheses and constants.}
+Theorems~\ref{thm:B}--\ref{thm:E} assume (H). The condition $a\ge400$ means $\alpha\le(e^{-400}/4)^{1/(1-\theta)}$; no attempt was made to optimize it (De Roeck and Hannani take $a>384$ in the proof of their Proposition~7, L2146). The constants $C$, $n_0$, $n_3$ and $C_F$ depend on the constants and thresholds of \cite{DRH}, which are not explicit, and on $\Delta^B$ through $\ell_2$. The results rest on the inputs of Section~\ref{sec:inputs} as stated in \cite{DRH}; in particular the perturbative bound behind \inp{E} and the statements \inp{L6}, \inp{T1}, \inp{LA} are taken from \cite{DRH}.
+
+\paragraph{What the Quantum Sun results do not give.}
+Theorem~\ref{thm:B} controls $\Delta_n$ at the threshold $\alpha^{\theta n}$, and its proof gives no rate. Theorem~\ref{thm:C} gives a polynomial rate; an exponential rate $\PP(\Delta_n\le\alpha^{\theta n})\le Ce^{-cn}$ is not proved. Theorem~\ref{thm:D} is polynomial in $n$ and in $1/\ln(1/\delta)$, and only for $e^{-4^n}\le\delta\le\alpha^{\theta n}$ under the condition in \eqref{eq:D2}; for smaller $\delta$ it gives only $C_n\delta^{2/4^n}$, whose exponent depends on $n$: $\mathrm{LLA}(\nu,C)$ asks for a power of $\delta$ times $C^n$, and $\mathrm{A2}$ and Imbrie's weakest form (5.5) ask, at $\delta=\tilde\varepsilon^n$, for a power of $\tilde\varepsilon$ and a decay in $n$ faster than every power. At $\delta=\varepsilon^n$ Theorem~\ref{thm:D} decays like $n^{-7.7}$ and like $(\ln\frac1\varepsilon)^{-18.7}$ up to logarithms, which is weaker in both variables. $\mathrm{LLA}$, $\mathrm{A2}$ and (5.5) for the Quantum Sun model are not proved here.
+
+Corollary~\ref{cor:noncore} has exponent one for every $\delta$, but only for pairs whose labels differ at a site beyond $\ell$. For the remaining \emph{core pairs}, $\sigma_{>\ell}=\sigma'_{>\ell}$, the only general lower bound on the gap is Weyl's, $\Delta_\ell-C\alpha^\ell$ \cite[Lemma~4]{DRH}, which says nothing at $\delta\le\alpha^\ell$. Hybridized pairs such as $(|a\!\uparrow\rangle\pm|b\!\downarrow\rangle)/\sqrt2$ have equal $\avg{Z_i}$ for all $i$; their gap is controlled by the couplings $g$, with slope $\partial_g(\text{gap})$ of the order of $\text{gap}/g$, so Corollary~\ref{cor:QSpair} with $X_1X_i$ does not cover them with $\eta$ bounded below.
+
+The tail bound for the smallest gap of $S_{p,\mu}$ relative to the smallest gap of $p$, the natural analogue of \inp{L8} for interior gaps, is not proved. Proposition~\ref{prop:R} controls the discriminant instead, which suffices for Theorems~\ref{thm:C}--\ref{thm:E}. All quantitative statements are proved on the events $\cA_{\ell,\infty}$, on which no new resonance occurs after scale $\ell$; the complement enters only through \inp{L5}. Patches born when $\cA_{j-1,j}$ fails are not treated, because \inp{L6} and \inp{E} are stated in \cite{DRH} only on $\cA_{j-1,j}$ (L1905, L2186).
+
+Theorem~\ref{thm:E} bounds each eigenprojector separately. A per-projector error $\epsilon$ does not by itself give an operator-norm bound $\epsilon$ for a single unitary that diagonalizes $H_n$, and no such bound is claimed.
+
+\paragraph{What the results for Imbrie's chain do not give.}
+Theorem~\ref{thm:F} holds at every $|\gamma|\le1$, but part (c) has the exponent $2/4^n$, which depends on $n$; so it is neither $\mathrm{LLA}$ nor $\mathrm{A2}$, and at $\delta=\tilde\varepsilon^n$ its right side tends to infinity with $n$. Part (a) covers only the pairs that some one- or two-site expectation separates by a fixed $\eta$. $\mathrm{A2}$ and $\mathrm{LLA}$ for the chain are not proved. Inserting the lower bound $\eta\ge d/(3n+1)$ of part (b) into part (a) on the shell of gaps $d\in[\delta/2,\delta)$ gives
+\[
+\PP(\exists\text{ a pair with gap in }[\delta/2,\delta))\le2\rho_0(3n+1)4^n\frac{\delta}{\delta/(2(3n+1))}=4\rho_0(3n+1)^24^n,
+\]
+which does not decay in $\delta$ and exceeds $1$. This is not an artefact of the method: $H$ is homogeneous of degree one in $\vartheta$, so $\vartheta\cdot\nabla_\vartheta(E_\alpha-E_\beta)=E_\alpha-E_\beta$, and the bound ``slope at least gap$/(3n+1)$'' is exactly the radial derivative of Imbrie's (5.2b)--(5.3) \cite{Imbrie}. A slope proportional to the gap gives a bound per dyadic shell of gaps that is constant in the shell.
+
+\section{Open questions}\label{sec:open}
+
+\paragraph{An exponential rate and limited level attraction for all $\delta$ in the Quantum Sun model.}
+Proposition~\ref{prop:E} reduces everything to $\PP(\Phi^*_\ell>X)$ at one base scale, and (E2) needs $n\ge\ell(3X/(4\tau\ell))^{1/(1-\gamma)}$. An exponential rate needs $\ell\ge cn$, hence $\Phi^*_\ell\le C\tau\ell$ with probability $1-e^{-c\ell}$: every patch at scale $\ell$ should have few levels, all with gaps at least $\alpha^{C\ell}$. The only available bound, \eqref{eq:Q3}, has the scale $4^\ell$, because it treats $H_\ell$ as a generic polynomial family; the inequality that does not close is
+\[
+\PP(\Phi^*_\ell>C\tau\ell)\le\frac{8\ell2^\ell\Lambda_\ell}{c_B}e^{-C\tau\ell/4^\ell},
+\]
+whose right side does not tend to zero. Running Proposition~\ref{prop:E} from every scale does not help by itself: the event $\cA_{\ell,\infty}$ excludes new resonances after $\ell$, and its failure probability $(4\alpha^\theta)^\ell$ sets the rate, so $\ell\propto n$ requires admitting patches born at scales in $(\ell_3,cn)$. What is missing is a version of \inp{L6}, \inp{E} and Proposition~\ref{prop:R} for a patch of $H_{j-1/2}$ created at step $j$ when $\cA_{j-1,j}$ fails, together with a bound on $\Phi$ at birth. The cross pairs of a new patch are controlled by the density of $h_j$ ($\Phi$ increases by at most $2\ln(4^j/\eta)$ per cross pair with probability $1-\eta$), but the number of levels of a new patch is not bounded a priori. Independently, a power $\delta^\nu$ for $\delta\ll e^{-n}$ would need a Remez-type bound that keeps improving as the target decreases, whereas \eqref{eq:R1} saturates at $16e^{-(na-\ln2)}$ as $u\to\infty$; already at the level of widths, the Remez branch of \inp{L8} tends to $32\ta^n\ne0$ as $\lambda\to0$, and the Cartan branch, which does tend to zero, has an exponent with no factor $n$.
+
+\paragraph{A2 for Imbrie's chain, and hybridized pairs.}
+Theorem~\ref{thm:F}(a) gives the form of \eqref{eq:LLA} with $\nu=1$ for every pair of levels that some local expectation separates by a fixed $\eta$. The remaining pairs are those with the same one- and two-site expectations to within $\eta$, such as the two combinations $(|a\rangle\pm|b\rangle)/\sqrt2$ of a resonant pair. For such a pair the slopes in all $h_i$ vanish at the symmetric point and the slopes in $\Gamma_i,J_i$ are of the order of the gap, so by Section~\ref{sec:scope} the measure bound per shell of gaps does not decay. A proof of $\mathrm{A2}$ needs, for near-degenerate pairs, a slope in some direction bounded below by a quantity that does not vanish with the gap. One route is to combine Theorem~\ref{thm:F}(a) with Imbrie's quasi-local rotations on blocks without resonances, where every eigenstate has a magnetization profile, and to treat a resonant block as a patch whose internal gaps depend analytically on the couplings, in the spirit of Proposition~\ref{prop:R}.
+
+\paragraph{Localization and memory without a level hypothesis.}
+For Imbrie's chain at small $\gamma$, two problems remain beyond level statistics. (B) Prove Imbrie's two conclusions without a hypothesis on the levels: $\EE\,\mathrm{Av}_\alpha|\avg{S^z_0}_\alpha|=1-O(\gamma^\kappa)$, where $\mathrm{Av}_\alpha$ is the average over the $2^n$ eigenstates, and $\max_\alpha|\avg{\mathcal O_i;\mathcal O_j}_\alpha|\le\gamma^{|i-j|/3}$ with probability $1-(\gamma^\kappa)^{1+c_3(\log(|i-j|/8\vee1))^2}$, uniformly in $\Lambda$ \cite[Theorem~1.1]{Imbrie}. (C) Prove that the time-averaged infinite-temperature autocorrelation satisfies $\liminf_{\tau\to\infty}\frac1\tau\int_0^\tau2^{-n}\operatorname{tr}(S^z_0(t)S^z_0)\,dt\ge1-O(\gamma^\kappa)$ in expectation, uniformly in $\Lambda$. (C) follows from the first conclusion of (B), since the time average is at least $\mathrm{Av}_\alpha\avg{S^z_0}_\alpha^2\ge(\mathrm{Av}_\alpha|\avg{S^z_0}_\alpha|)^2$. By Imbrie's theorem, both would follow from $\mathrm{A2}$.
+
+\appendix
+\section{Numerical checks}\label{app:checks}
+Two scripts, which accompany this paper, check the explicit numerical inequalities used in Sections~\ref{sec:dissolve}--\ref{sec:rate}. Each inequality is also verified by hand in the text; the scripts guard against arithmetic slips. All the inequalities are monotone in $a$ in the favourable direction, so it suffices to check them at $a=400$. The scripts were run with Python~3.10.22 and NumPy~2.2.0 as \texttt{python3.10 -I -B} and exit with status $0$.
+
+\begin{itemize}
+\item \texttt{check\_constants\_gaps.py}\\ SHA-256 \texttt{77acf1820293e926c7161c2cedbb2465abf1f8e00bdc7e4f346a7cf27003da22}.\\ It checks $34\ln2-\frac a4\ln\frac32<-16$ at $a=400$ (Proposition~\ref{prop:C}, Step~2; the value is $-16.9795\ldots$), the elementary inequalities of Step~2 at two values of $n'$, and the two tail sums of Step~4. Output: \texttt{constants ok; stage exponent per unit n' = -16.979506671778296}.
+\item \texttt{check\_constants\_rate.py}\\ SHA-256 \texttt{79c74e1551a335479cd8820e8cf8d5a9d167941f08bd023ed0703818a5f16402}.\\ It checks $\tau\ge2a$ at three values of $\theta$ (Lemma~\ref{lem:Hsmall}); $\epsilon\le0.9435/(4a)$ and $a-\ln2\ge(a-1)(1+\epsilon)$ (Proposition~\ref{prop:R}(v)); $18\ln2-\frac{a-1}4\ln\frac32\le-27.9$ and $\ln n'-27.9n'\le-26n'$, and the tail sums of Steps~1--3 of Proposition~\ref{prop:E}; and $\beta$, $26/\beta$, $26/\ln4$, $81/(8a)<1$ and $\frac34\cdot27\le21$ (Section~\ref{sec:rate}). Output: \texttt{constants ok: gamma=0.58496 beta=3.34017 26/beta=7.784 26/ln4=18.755}. The script also prints two illustrations, a loose Monte Carlo instance of Lemma~\ref{lem:P} in degree two and the Cauchy bound of Proposition~\ref{prop:R}(ii) on one $3\times3$ example. They verify nothing, and no proof uses them; the coefficient bound used in Proposition~\ref{prop:R}(ii) is derived from \inp{E} in its proof.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{DRH} W.~De Roeck and A.~Hannani, Many-body localization and Poisson statistics in the Quantum Sun model, arXiv:2506.13511v2 (2026).
+\bibitem{Imbrie} J.~Z.~Imbrie, On many-body localization for quantum spin chains, J.\ Stat.\ Phys.\ \textbf{163}, 998--1048 (2016); arXiv:1403.7837v4.
+\bibitem{DRHu} W.~De Roeck and F.~Huveneers, Stability and instability towards delocalization in many-body localization systems, Phys.\ Rev.\ B \textbf{95}, 155129 (2017).
+\bibitem{LHDR} D.~J.~Luitz, F.~Huveneers and W.~De Roeck, How a small quantum bath can thermalize long localized chains, Phys.\ Rev.\ Lett.\ \textbf{119}, 150602 (2017).
+\bibitem{SV} J.~\v{S}untajs and L.~Vidmar, Ergodicity breaking transition in zero dimensions, Phys.\ Rev.\ Lett.\ \textbf{129}, 060602 (2022).
+\bibitem{Kato} T.~Kato, \emph{Perturbation Theory for Linear Operators}, 2nd ed., Classics in Mathematics, Springer, Berlin (1995).
+\bibitem{Lubinsky} D.~S.~Lubinsky, Small values of polynomials: Cartan, P\'olya and others, J.\ Inequal.\ Appl.\ \textbf{1997}, 104605 (1997).
+\bibitem{EG} L.~C.~Evans and R.~F.~Gariepy, \emph{Measure Theory and Fine Properties of Functions}, CRC Press, Boca Raton (1992).
+\end{thebibliography}
+
+\end{document}

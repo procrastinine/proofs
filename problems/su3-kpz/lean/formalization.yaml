@@ -1,0 +1,2988 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Metadata for this Lean project, in the Mathlib Initiative format (v0.4). Paths are relative to this directory.
+version: "v0.4"
+
+project:
+  name: "SU(d) permutation chain: transport with dynamical exponent 3/2"
+  description: |
+    Lean 4 proofs for Part I of the manuscript, for the dissipative and singlet-projector sections
+    of Part II, and for the two-eigenvalue Lax families of Part III. Part I: the infinite
+    SU(d) permutation chain at infinite temperature, every integer d >= 2 and every nonzero traceless
+    Hermitian one-site charge. Spatial moments of the charge correlation of order 0 < p <= 2 grow as
+    t^(2p/3 + o(1)), the charge transferred through one bond has variance t^(2/3 + o(1)) and absolute
+    moments t^(p/3 + o(1)), and the second moment divided by time diverges. Part II: the
+    singlet-projector chain has transfer variance of order sqrt(t), and coherent exchange with random
+    swaps diffuses with constant r + J^2/r. Part III: the definition of two-eigenvalue Lax families,
+    with the proof that the permutation chain and the exterior-power chains are such families, and
+    the conclusions of Part I for every chain with such a family. No statement is taken as a
+    hypothesis.
+  authors: ["The authors"]
+
+sources:
+  - title: "Superdiffusive colour transport with dynamical exponent 3/2 in the SU(d) permutation chain at infinite temperature, and integrable chains with non-Abelian symmetry that diffuse"
+    id: ../manuscript/su3-kpz.tex
+    type: article
+    location: "Every numbered statement of the manuscript (Parts I-III) has an entry under alignment, formalized or not. The formalized statements are in Part I, in sections sec:singlet, sec:noise and sec:limits of Part II, in sections sec:groups-axioms and sec:wedge of Part III, and a few in sec:extensions, sec:integrable and kzf:sec. Line numbers below refer to the version with sha256 e30719960d126ac4c9b122ab6dc9b4968b96bc9ac9bcd83b84635d4bf583f1f8."
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Unpublished manuscript from the same project. The formalization was written against it."
+
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+    note: "Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842."
+  - id: https://github.com/TauCetiProject/TauCeti
+    relationship: builds-on
+    note: "Pinned at aa3cfad1274c06cff25f2b58848498b3c3f68d0f. Supplies the finite-measure Bochner theorem used by Kpz.Inputs.bochner, and the highest-weight theory of GL(n, C) (unitary trick, classification of irreducible rational representations, torus characters, bialternant formula) used by Kpz.Mixture.exists_label."
+  - id: https://github.com/leanprover-community/physlib
+    relationship: builds-on
+    note: "Pinned at 1b49d81f276190985bdbfa272af364e2db43965d. Supplies the Stone reconstruction used by Kpz.Inputs.spectral."
+
+classification:
+  arxiv: ["cond-mat.stat-mech", "math-ph", "quant-ph"]
+  msc2020: ["82C10", "82C23", "82C70"]
+
+status:
+  scope: |
+    Part I of the manuscript (equilibrium correlations, bond transfer, frequency and spatial moments,
+    relaxation clocks, the measured transfer and its moments, weak and finite-strength domain walls)
+    is formalized; the table under `alignment` gives the status of every numbered statement. Not
+    formalized in Part I: the Baik-Rains and Tracy-Widom tail facts. From Part II: the diffusive transfer variance of the
+    singlet-projector chain (thm:singlet-bond, for long open chains and for the infinite chain, with
+    X_1(t) and the linear response to a weak polarization step) with part of its
+    transfer law; for coherent exchange with random swaps, the resolvent identity, the Cauchy limit
+    of the frequency law and the Gaussian limit of the infinite-volume correlation
+    (thm:noise-diffusion), the positive
+    definiteness of the correlation (lem:noise-pd) and the classification of colour-conserving
+    two-site generators (thm:noise-class); the random-walk theorem for classical colour updates
+    (thm:classical); the scalar model and the positive-fraction reduction.
+    From Part III: the definition of two-eigenvalue Lax families, the proof that the permutation
+    chain and the exterior-power chains (sites wedge^a C^d) are such families, with the
+    construction of their settings, the one-site, current and fresh-register lemmas, and the
+    analytic part of thm:lax-family (the conclusions of Part I for every chain with the
+    generalized row estimates), with the dynamics, fibres and spectral measures of the chain of
+    any setting, and the rows of such a chain with their window and overlap estimates, their
+    commutation on the fibres, the one-row bound and the bound for the localized vector
+    (cor:mixed), hence the conclusions of Part I for the chain of every Lax family and for the
+    exterior-power chains with every nonzero charge (reduced to a diagonal one by SU(d)
+    invariance), and the case a = d - 1 as the permutation chain (lem:wedge-dual). The
+    orthogonal, symplectic and rational chains are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Kpz.Headline.swap_chain_three_halves
+      file: Kpz/Headline/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ComparatorChallenges/SwapChain.json
+      literature_dependencies: []
+      note: "Stated with finite matrices only (Kpz/Headline/Defs.lean, Mathlib imports only): the trace correlations of the open chain on 2N+1 sites converge to c_t(x); its spatial moments of order 0<p<=2 have exponent 2p/3; the second moment divided by t diverges."
+    - declaration: Kpz.Singlet.singletBondDiffusive
+      file: Kpz/Singlet/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ComparatorChallenges/SingletChain.json
+      literature_dependencies: []
+      note: "thm:singlet-bond, stated with finite matrices only (Kpz/Singlet/Defs.lean, Mathlib imports only): for d >= 3, every unitary J and every Hermitian X with X^T J = -J X, the variance of the charge transferred through the middle bond of the open singlet-projector chain of 2n sites lies between c chi sqrt|t| (for |t| >= t0) and C chi sqrt(1+|t|) once n >= A(1+|t|), and its limit as n grows obeys the same bounds."
+    - declaration: Kpz.Noise.noiseDiffusion
+      file: Kpz/Noise/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ComparatorChallenges/NoiseRing.json
+      literature_dependencies: []
+      note: "thm:noise-diffusion, stated with finite matrices only (Kpz/Noise/Defs.lean, Mathlib imports only): for coherent exchange J with random swaps at rate r > 0 on a ring, D kappa^2 <e_k, (s D kappa^2 - L)^{-1} e_k> = 1/(1+s-Delta) with D = r + J^2/r and 0 <= Delta <= min(a^2/(1+a^2), C(1+s) a^2 kappa), a = J/r, uniformly in the ring length."
+    - declaration: Kpz.Noise.noiseGaussianLimit
+      file: Kpz/Noise/GaussianLimit.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:noise-diffusion (ii), stated with finite matrices (Kpz/Noise/GaussianDefs.lean, which imports only Mathlib and Kpz/Noise/Defs.lean): the ring correlations tau(q_0 e^{tL} q_x)/chi converge as L grows to a function c_t(x) that is absolutely summable in x, and sum_x phi(eps x) c_t(x) with t = tau0/eps^2 tends as eps -> 0 to the integral of phi against the Gaussian density of variance 2 D tau0, for every continuous integrable phi with integrable Fourier transform."
+    - declaration: Kpz.Experiment.transfer_moments
+      file: Kpz/Experiment/TransferMoments.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:transfer-moments: the absolute moments of order 0 < p <= 4 of the charge transferred through one bond in the two-measurement experiment are t^{p/3} up to the subpolynomial factor."
+    - declaration: Kpz.Experiment.wall_strength
+      file: Kpz/Experiment/WallStrength.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:wall (ii): for a product domain wall of strength 0 < |mu| <= C/sqrt(t), the transferred charge divided by mu chi X_1(t) lies between exp(-C' sqrt(log t)) and exp(C' sqrt(log t))."
+    - declaration: Kpz.Main.transport_exponents
+      file: Kpz/Transport/Equilibrium.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Spatial exponents 2p/3 (0<p<=2), bond-transfer variance exponent 2/3, charge-frequency exponents min(3p/2,2)."
+    - declaration: Kpz.Main.infinite_diffusion
+      file: Kpz/Transport/Equilibrium.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:superlinear: X_2(t)/t tends to infinity."
+    - declaration: Kpz.Main.current
+      file: Kpz/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:current: low-frequency current bound, uniform in wavevector and charge."
+    - declaration: Kpz.Main.floor
+      file: Kpz/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:floor: first-moment floor b_d|k|^{3/2} - C_d k^2."
+    - declaration: Kpz.Main.bond
+      file: Kpz/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:bond: one-bond transfer variance t^{2/3+o(1)}."
+    - declaration: Kpz.Main.second_moment
+      file: Kpz/Main.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "cor:second-moment: X_2(t) = t^{4/3+o(1)} (upper bound; lower bound is Kpz.Main.second_moment_lower)."
+    - declaration: Kpz.Main.weak_domain_wall
+      file: Kpz/Experiment/Wall.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:wall (i): zero-bias derivative of the product-wall transfer equals the two-measurement variance, both chi X_1(t)."
+    - declaration: Kpz.Experiment.measured_record_sign_symmetry
+      file: Kpz/Experiment/MeasurementReflection.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "thm:sign-symmetry: the measured transfer record is invariant under joint sign reversal."
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: |
+        The Lean code was written by AI coding agents.
+
+fidelity:
+  divergences: |
+    The per-statement notes are under `alignment`. The differences that affect how a statement reads:
+
+    1. Dynamics. The manuscript closes the Liouvillian K with Nelson's theorem and uses the C*-dynamics
+       tau_t with a Lieb-Robinson bound. Lean builds the unitary group U_t from the exponential series on
+       local vectors (the series is stated for |t| < 1/4; the manuscript has 1/2). It
+       proves quasi-locality of U_t in the Hilbert-space norm, and strong convergence of the
+       finite-volume groups to U_t. tau_t, the closure of K and operator-norm locality bounds do not appear.
+    2. Momentum fibres. The fibre generator and its essential self-adjointness are not constructed; Lean
+       works with the fibre unitary groups. Statements the manuscript makes for almost every k are
+       proved for every k.
+    3. Lax algebra. lem:lax-algebra, lem:onesite, lem:create and lem:interchange are proved for any
+       generators satisfying the gl(d) relations. The basis t^a is never used; the Casimir is basis-free.
+    4. Coherent-state channel (lem:coherent-channel, lem:adjoint-scalar). The channel M_I is not
+       defined. For every two-eigenvalue Lax family Lean proves the composite bound
+       ||T_S Y - c_adj Y|| <= 2|S| delta ||Y|| on the adjoint component, with the Haar average replaced
+       by the orthogonal projection onto the matrices fixed by the group generated by the exponentials
+       of the represented Lie algebra, and a convexity argument. The proof of prop:block for the
+       permutation chain uses an ideal channel with Gaussian moduli and root-of-unity phases, for
+       2|S| < s.
+    5. lem:reality and prop:localize-products are proved for a larger operator set, with q real
+       diagonal as a hypothesis at that step. The public theorems hold for every nonzero traceless
+       Hermitian q.
+    6. lem:seed and lem:improve are statements about an abstract fibre structure, which the concrete
+       chain is then shown to satisfy.
+    7. thm:superlinear is derived from kz:thm:two-sided (ii), not by the manuscript's ring argument.
+    8. Published inputs are proved in the form the argument uses: Pieri's rule as two polynomial
+       identities for the Casimir, and the decomposition of End(Sym^t) as a statement about Casimir
+       eigenspaces. The decompositions themselves are not stated.
+    9. Measured transfer is formalized for the permutation Hamiltonian and the volumes [1-N, N]. The
+       Baik-Rains and Tracy-Widom laws are not defined; the exclusion statement takes the two tail
+       bounds as hypotheses. cor:small-transfer is derived from the principal su(2) inside the charge
+       diag((d+1)/2 - i), not from the mixture identity (eq:mixture, proved for every d).
+    10. Constants are explicit and sometimes differ from the manuscript's (for example lem:reduction (i)).
+    11. The headline theorem takes the infinite-volume limit along the intervals [-N, N]. The general
+        statement for arbitrary two-sided exhaustions is Kpz.Experiment.tendsto_open_trace_swap_chain.
+    12. Singlet-projector chain. thm:singlet-bond is stated for open chains of 2n sites, uniformly in
+        n >= A(1+|t|), and for the limit of these variances as n grows, which is then identified with the
+        infinite-chain V(t) of the manuscript (Kpz.Singlet.tendsto_transferVariance); its closing
+        sentence is Kpz.Singlet.singlet_bond_closing. The hypotheses
+        are those of the remark after def:singlet: J is any unitary matrix, and the charge is any
+        Hermitian X with X^T J = -J X. The proof uses the depth of the path where the manuscript uses the Busemann
+        function, recolouring bijections where it uses conditional laws, and elementary moment
+        inequalities where it uses the Paley-Zygmund and Azuma-Hoeffding inequalities. The
+        Lieb-Robinson comparison is proved directly in the Hilbert-Schmidt norm.
+    13. Dissipative dynamics. thm:noise-diffusion is stated without an operator inverse: w - L is
+        bijective and the identity holds for the solution Y of (w - L)Y = e_k. The wavevector is
+        k = 2 pi n/L with L not dividing n. The reality of the resolvent element comes from a
+        symmetry of the generator, not from Bochner's theorem. For consequence (ii) the locality
+        bound uses the Hilbert-Schmidt norm (constant 1), and the scaling limit applies (i) on the
+        rings to cos(s0 y) and min(2, delta |y|); the resolvent identity and positive definiteness
+        are not carried to the infinite volume.
+
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: |
+    `./verify.sh` rebuilds everything, checks every declaration for axioms outside the three
+    standard ones, and compares the three Mathlib-only challenge statements with the proved
+    theorems (CheckChallenges.lean). It does not run leanprover/comparator, which needs Linux.
+
+# One entry per numbered statement of the manuscript (Parts I-III), formalized or not.
+# status: proved = the statement as written (the note records any restatement);
+# partial = part of it, or a restricted form; other-route = Lean reaches the same use by different
+# objects, listed under lean; not-formalized. `lean` lists declarations separated by "; ".
+alignment:
+  namespace: Kpz
+  source: ../manuscript/su3-kpz.tex
+  source_sha256: e30719960d126ac4c9b122ab6dc9b4968b96bc9ac9bcd83b84635d4bf583f1f8
+  statements:
+    - source: "lem:K (i)"
+      line: 236
+      kind: lemma
+      lean: "Kpz.Setting.Bond.Kloc_symm"
+      module: "Kpz/Setting/Dynamics.lean"
+      status: proved
+    - source: "lem:K (ii)"
+      line: 236
+      kind: lemma
+      lean: "Kpz.Setting.norm_Kloc_pow_le"
+      module: "Kpz/Setting/Swap.lean"
+      status: partial
+      note: "Same bound in the Hilbert-space norm of ℋ; the operator-norm bound is not stated."
+    - source: "lem:K (iii)"
+      line: 236
+      kind: lemma
+      lean: "Kpz.Setting.U; Kpz.Setting.Bond.U_hasSum; Kpz.Setting.Bond.U_unitary"
+      module: "Kpz/Setting/Swap.lean"
+      status: other-route
+      note: "No closure of K, no Nelson theorem. Lean builds U_t from the exponential series on local vectors; series stated for |t|<1/4 (ms: 1/2)."
+    - source: "lem:K (iv)"
+      line: 236
+      kind: lemma
+      lean: "Kpz.Setting.Bond.Kfun_Sh; Kpz.Setting.Bond.U_Sh"
+      module: "Kpz/Setting/Dynamics.lean"
+      status: proved
+      note: "Kfun_Sh is for vectors supported in a finite interval."
+    - source: "ext:LR"
+      line: 258
+      kind: external
+      title: "Lieb–Robinson bound"
+      lean: "Kpz.Setting.tail_U_exp; Kpz.Setting.Bond.corr_decay"
+      module: "Kpz/Setting/Swap.lean"
+      status: other-route
+      note: "Operator-norm bound and τ_t are not stated. Lean uses quasi-locality of U_t in the ℋ norm (rate 32|t|) instead."
+    - source: "lem:U-tau"
+      line: 272
+      kind: lemma
+      lean: "Kpz.Setting.Bond.tendsto_UΛ; Kpz.Experiment.UΛ_emb_heisenberg; Kpz.Experiment.tendsto_open_trace_swap_chain"
+      module: "Kpz/Setting/Dynamics.lean"
+      status: other-route
+      note: "τ_t is not defined. Lean uses strong convergence of the finite-volume groups to U_t and their identification with matrix Heisenberg evolution."
+    - source: "lem:charge-current (i)"
+      line: 288
+      kind: lemma
+      lean: "Kpz.Setting.Bond.Kfun_qv; Kpz.Setting.hasDerivAt_U_qv"
+      module: "Kpz/Setting/Charge.lean"
+      status: proved
+    - source: "lem:charge-current (ii)"
+      line: 288
+      kind: lemma
+      lean: "Kpz.Rows.inner_qv_qv; Kpz.Rows.inner_qv_jv; Kpz.Rows.inner_jv_jv"
+      module: "Kpz/Rows/SwapCharge.lean"
+      status: proved
+    - source: "lem:charge-current (iii)"
+      line: 288
+      kind: lemma
+      lean: "Kpz.Rows.jv_support; Kpz.Rows.jv_noOneSite"
+      module: "Kpz/Rows/SwapCharge.lean"
+      status: proved
+      note: "Stated as: words of j_x have support exactly {x,x+1}, and no one-site part at any site. The partial-trace form is not separate."
+    - source: "lem:charge-current (iv)"
+      line: 288
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "name not located: no standalone [P,q_x+q_{x+1}]=0 (the swap relations are Kpz.Lax.swap_E1, Kpz.Lax.swap_E2)."
+    - source: "lem:symmetries"
+      line: 307
+      kind: lemma
+      lean: "Kpz.Setting.ct_even; Kpz.Setting.ct_sum; Kpz.Setting.Bond.ct_decay; Kpz.Setting.Bond.ct_even; Kpz.Setting.Bond.ct_neg; Kpz.LaxFamily.setting_symmetries"
+      module: "Kpz/Setting/Reflect.lean"
+      status: proved
+      note: "Also Kpz.Setting.ct_eq (reality) and Kpz.Setting.ct_neg (t to -t). c_t is defined as Re⟨q_x,U_t q_0⟩/χ; decay constant C·e^{32|t|}. The reflection argument runs for every reflection-symmetric bond, rv h = h (Kpz.Setting.Bond.Rf_U, Kpz.Setting.Bond.ct_even, Kpz.Setting.Bond.ct_neg); the permutation chain is the instance with the swap bond (Kpz.Setting.swapBond_rv_h), and Kpz.LaxFamily.setting_symmetries states the lemma for every setting."
+    - source: "lem:charge-indep"
+      line: 315
+      kind: lemma
+      title: "Independence of the charge"
+      lean: "Kpz.Main.charge_independence; Kpz.LaxFamily.charge_indep"
+      module: "Kpz/Transport/ChargeIndependence.lean"
+      status: proved
+      note: "Hypothesis 2 ≤ d. Also Kpz.Main.spectral_charge_independence for S_k and I_k. For every setting, with q = π_V(y): Kpz.LaxFamily.charge_indep, by Schur's lemma for the adjoint representation of the group generated by the e^{iπ_V(θ)} (Kpz.LaxFamily.corrMat_scalar) and the rotation invariance of the dynamics of every bond commuting with g ⊗ g (Kpz.Setting.Bond.Gam_U, of which Kpz.Setting.Gam_U is the instance for the swap bond); S_k and I_k are then also independent of y (Kpz.LaxFamily.Sk_charge_indep, Kpz.LaxFamily.Ik_charge_indep)."
+    - source: "lem:measures-everywhere"
+      line: 347
+      kind: lemma
+      lean: "Kpz.Setting.Bond.charFun_muB; Kpz.Setting.continuous_IkP; Kpz.Setting.Bond.Ik_extend"
+      module: "Kpz/Fibre/Measures.lean"
+      status: partial
+      note: "Fourier transform for local B; weak continuity and open-set clause only for S_k, I_k; a.e. clause replaced by Kpz.Setting.Bond.Ik_eq, Kpz.Setting.Bond.Sk_eq."
+    - source: "def:SI"
+      line: 359
+      kind: definition
+      lean: "Kpz.Setting.Sk; Kpz.Setting.Ik; Kpz.Fibre.ek; Kpz.Fibre.xk; Kpz.Dk; Kpz.Setting.Bond.Sk; Kpz.Setting.Bond.Ik"
+      module: "Kpz/Fibre/Measures.lean"
+      status: proved
+      note: "S_k and I_k are the measures of lem:measures-everywhere for B = e and B = 𝗑, defined for every k (Kpz.Setting.Bond.Sk, Kpz.Setting.Bond.Ik for every Hermitian nearest-neighbour bond; Kpz.Setting.Sk, Kpz.Setting.Ik for the permutation chain). x_k and e_k are the fibres of 𝗑 and e at k; D_k = 2|sin(k/2)|."
+    - source: "lem:ward"
+      line: 363
+      kind: lemma
+      title: "Normalization and Ward identity"
+      lean: "Kpz.Setting.Sk_ward; Kpz.Setting.Bond.Sk_prob; Kpz.Setting.Ik_univ; Kpz.Fibre.hasDerivAt_Uf_ek; Kpz.Setting.Bond.hasDerivAt_Uf_ek"
+      module: "Kpz/Setting/Swap.lean"
+      status: proved
+      note: "Also Kpz.Fibre.Sk_symm, Kpz.Fibre.charFun_Sk_eq, Kpz.Fibre.Sk_zero and Kpz.Fibre.Ik_singleton_zero, instances of Kpz.Setting.Bond.Sk_symm, Kpz.Setting.Bond.charFun_Sk_eq (for a reflection-symmetric bond), Kpz.Setting.Bond.Sk_zero and Kpz.Setting.Bond.Ik_singleton_zero. The fibre identity K(k)e_k = c_k x_k holds for every k, stated as the derivative at t = 0, in norm, of t ↦ U_t(k)e_k, which is (e^{-ik} - 1)x_k = i c_k x_k (Kpz.Fibre.hasDerivAt_Uf_ek, from the weak form Kpz.Fibre.tendsto_weak_deriv_ek and the convergence of the norms ‖(U_t(k)e_k - e_k)/t‖² = ∫ (2 - 2cos ωt)/t² dS_k → ∫ ω² dS_k = D_k²ι). Since U_t(k) = e^{itK(k)}, this says that e_k lies in the domain of K(k) and K(k)e_k = c_k x_k; the generator K(k) itself is not defined in Lean."
+    - source: "lem:lax-algebra (i)"
+      line: 397
+      kind: lemma
+      lean: "Kpz.Lax.X_mul_X; Kpz.Lax.star_R_mul_R; Kpz.Lax.star_R0"
+      module: "Kpz/Lax/Lax.lean"
+      status: proved
+      note: "For any generators with the gl(d) relations (Kpz.Lax.GlRel) and site units (Kpz.Lax.MU). Also Kpz.Lax.star_X, Kpz.Lax.Z_mul_Z, Kpz.Lax.R_mul_star_R."
+    - source: "lem:lax-algebra (ii)"
+      line: 397
+      kind: lemma
+      lean: ""
+      module: ""
+      status: other-route
+      note: "Not stated. Lean never uses the basis t^a; the Casimir is the basis-free Kpz.Lax.GlRel.cas."
+    - source: "lem:lax-algebra (iii)"
+      line: 397
+      kind: lemma
+      lean: "Kpz.Lax.X_comm_Q_add_site"
+      module: "Kpz/Lax/Lax.lean"
+      status: proved
+      note: "Abstract GlRel/MU form."
+    - source: "lem:lax-algebra (iv)"
+      line: 397
+      kind: lemma
+      lean: "Kpz.Lax.lax_iv"
+      module: "Kpz/Lax/TwoSite.lean"
+      status: proved
+      note: "Abstract GlRel/MU form."
+    - source: "lem:lax-algebra (v)"
+      line: 397
+      kind: lemma
+      lean: "Kpz.Lax.sutherland"
+      module: "Kpz/Lax/TwoSite.lean"
+      status: proved
+      note: "Abstract GlRel/MU form."
+    - source: "lem:lax-algebra (vi)"
+      line: 397
+      kind: lemma
+      lean: "Kpz.Lax.telescoping"
+      module: "Kpz/Lax/TwoSite.lean"
+      status: proved
+      note: "Abstract GlRel/MU form, for any pairwise commuting sites σ 0..σ n."
+    - source: "lem:onesite (i)"
+      line: 431
+      kind: lemma
+      lean: "Kpz.Lax.onesite_i; Kpz.Lax.R0_conj"
+      module: "Kpz/Lax/Lax.lean"
+      status: proved
+      note: "Abstract GlRel/MU form. The Casimir is the basis-free Kpz.Lax.GlRel.cas (its equality with Σ_a[T^a,[T^a,·]] is only a docstring remark)."
+    - source: "lem:onesite (ii)"
+      line: 431
+      kind: lemma
+      lean: "Kpz.Lax.onesite_ii"
+      module: "Kpz/Lax/Lax.lean"
+      status: proved
+      note: "Abstract GlRel/MU form."
+    - source: "lem:onesite (iii)"
+      line: 431
+      kind: lemma
+      lean: "Kpz.Lax.onesite_iii; Kpz.Lax.onesite_iii'"
+      module: "Kpz/Lax/Lax.lean"
+      status: proved
+      note: "Abstract GlRel/MU form."
+    - source: "lem:onesite (iv)"
+      line: 431
+      kind: lemma
+      lean: "Kpz.Lax.tau_QQ"
+      module: "Kpz/Lax/Moments.lean"
+      status: proved
+      note: "For any normalized trace on the auxiliary algebra with the relations; hypothesis 2 ≤ d."
+    - source: "lem:onesite (v)"
+      line: 431
+      kind: lemma
+      lean: "Kpz.Lax.onesite_v"
+      module: "Kpz/Lax/TwoSite.lean"
+      status: proved
+      note: "Abstract GlRel/MU form."
+    - source: "lem:coherent"
+      line: 464
+      kind: lemma
+      lean: "Kpz.Lax.Dz_conj_mul; Kpz.Lax.gate_defect"
+      module: "Kpz/Lax/CohAlg.lean"
+      status: partial
+      note: "The equality is stated as the operator identity D*D = 4/(s+1)·|z|^{2(s-1)}(|z|²-P_z) for unnormalized z; gate_defect is the bound with ‖ψ‖."
+    - source: "lem:coherent-channel"
+      line: 478
+      kind: lemma
+      title: "Coherent comparison"
+      lean: "Kpz.LaxFamily.coh_adj; Kpz.LaxFamily.pair_trick; Kpz.LaxFamily.chan_adj; Kpz.Lax.coh_channel"
+      module: "Kpz/LaxFamily/Coherent.lean"
+      status: other-route
+      note: "The channel M_I is not defined. For every two-eigenvalue Lax family (proof of thm:lax-family) Lean proves the composite of this lemma with lem:adjoint-scalar: ‖𝒯_T Y - c_adj Y‖ ≤ 2|T|δ‖Y‖ for Y in the adjoint component acting trivially off T, where δ is the coherent error of one gate, δ = C_coh/√s from (R4) (coh_adj; on 1 ⊗ Alg_I: chan_adj, with IsCoh and isCoh_of_nsq). The Haar average is replaced by the orthogonal projection conjProj onto the matrices fixed by conjugation with π_s(γ) ⊕ Ad(γ), γ in the free group on the exponentials e^{iπ(θ)} (Kpz.LaxFamily.Group), and a convexity argument on the orbit (pair_trick); the telescoping over the gates is coh_tele_gate. For the permutation chain, the proof of prop:block below uses Kpz.Lax.coh_channel (only for 2|S| < s, with the ideal channel Kpz.Lax.Mc built from Gaussian moduli and root-of-unity phases)."
+    - source: "lem:adjoint-scalar"
+      line: 490
+      kind: lemma
+      title: "Ideal channel on the adjoint component"
+      lean: "Kpz.LaxFamily.coh_adj; Kpz.LaxFamily.adjC; Kpz.LaxFamily.cadj; Kpz.LaxFamily.trace_adGrp_of_star; Kpz.LaxFamily.abs_cadj_lt; Kpz.Lax.Mc_adj"
+      module: "Kpz/LaxFamily/Coherent.lean"
+      status: other-route
+      note: "M_I is not defined (see lem:coherent-channel). For every two-eigenvalue Lax family: the adjoint component is adjC, the images of the linear maps from finite sums of copies of the adjoint representation that intertwine Ad(γ) with conjugation by π_V(γ)^{⊗r}; the scalar is c_adj = Re Σ_b τ_V(D^b g_0 D^b g_0^*)/(N c_V) (cadj), real and equal to Tr Ad(g_0)^*/N (trace_adGrp_of_star), with |c_adj| < 1 from (R4) (abs_cadj_lt); coh_adj gives ‖𝒯_T Y - c_adj Y‖ ≤ 2|T|δ‖Y‖ directly. Schur's lemma for the free group on the exponentials: Rep.grp_fixed, adGrp_fixed. For the permutation chain, the proof of prop:block below uses Kpz.Lax.Mc_adj (only for 2|S| < s and the Gaussian ideal channel; adjoint component Kpz.CurrentBound.Ac)."
+    - source: "lem:row-basic (i)"
+      line: 511
+      kind: lemma
+      lean: "Kpz.Rows.Gate.row_def; Kpz.Rows.Gate.norm_Trow_le; Kpz.Rows.Gate.coef_eq"
+      module: "Kpz/Rows/Row.lean"
+      status: proved
+      note: "T is defined on ℓ²(words) by matrix elements; row_def recovers eq:row-def on local operators."
+    - source: "lem:row-basic (ii)"
+      line: 511
+      kind: lemma
+      lean: "Kpz.Rows.Gate.Trow_Sh; Kpz.Rows.Gate.Trow_one; Kpz.Rows.Gate.inner_TrowA_emb"
+      module: "Kpz/Rows/Row.lean"
+      status: proved
+      note: "Also Kpz.Rows.Gate.TrowA_one. TrowA is defined as the adjoint of Trow."
+    - source: "lem:row-basic (iii)"
+      line: 511
+      kind: lemma
+      lean: "Kpz.Rows.Gate.Trow_mem_Iic"
+      module: "Kpz/Rows/Row.lean"
+      status: proved
+    - source: "lem:row-basic (iv)"
+      line: 511
+      kind: lemma
+      lean: "Kpz.Rows.Gate.EL_Trow; Kpz.Rows.Gate.EL_Trow_pow"
+      module: "Kpz/Rows/Row.lean"
+      status: proved
+    - source: "lem:row-basic (v)"
+      line: 511
+      kind: lemma
+      lean: "Kpz.Rows.Gate.TrowA_mem_Ici; Kpz.Rows.Gate.EL_TrowA"
+      module: "Kpz/Rows/Row.lean"
+      status: proved
+    - source: "lem:row-powers"
+      line: 527
+      kind: lemma
+      title: "Powers of a row"
+      lean: "Kpz.Rows.Gate.TcU_pow; Kpz.Rows.Gate.inner_Trow_pow_emb; Kpz.Rows.Gate.EL_Trow_pow; Kpz.Rows.Finite.row_powers"
+      module: "Kpz/Rows/Stack.lean"
+      status: proved
+      note: "For every gate R on Aux ⊗ ℂ^d and every rapidity: Kpz.Rows.Gate.pow is the gate R^{(n-1)}⋯R^{(0)} on n registers (Kpz.Rows.Regs), and the finite channel of G.pow n is the n-th power of the finite channel of G (TcU_pow, from TcU_stack for two stacked gates); with inner_Trow_pow_emb, ⟨F, T^n O⟩ = d^{-r} Tr(F^* 𝒯_I^{G.pow n}(O)) for F, O ∈ Alg_I, which is the stated formula after the partial trace over the registers. Kpz.Rows.Finite.row_powers is the same statement for the permutation chain on its own register model."
+    - source: "lem:row-K"
+      line: 537
+      kind: lemma
+      lean: "Kpz.Rows.inner_K_Trow; Kpz.Rows.Trow_U; Kpz.Rows.TrowA_U"
+      module: "Kpz/Rows/SwapRowK.lean"
+      status: partial
+      note: "Domain claims (T maps into D(K), KTO=TKO) and commutation with spectral projections of K are not stated; fibre version Kpz.Fibre.Tf_Pk."
+    - source: "lem:charge-row (i)"
+      line: 559
+      kind: lemma
+      lean: "Kpz.Rows.Trow_qv; Kpz.Rows.norm_bvec_le; Kpz.Rows.bvec_mem"
+      module: "Kpz/Rows/SwapCharge.lean"
+      status: proved
+      note: "Includes the preamble (norm and support of b_n). b_n is Kpz.Rows.bvec, defined by its word coefficients."
+    - source: "lem:charge-row (ii)"
+      line: 559
+      kind: lemma
+      lean: "Kpz.Rows.inner_qv_bvec"
+      module: "Kpz/Rows/SwapCharge.lean"
+      status: proved
+      note: "Right side written χ·ovq n (Kpz.Rows.ovq)."
+    - source: "lem:charge-row (iii)"
+      line: 559
+      kind: lemma
+      lean: "Kpz.Rows.inner_jv_bvec"
+      module: "Kpz/Rows/SwapCharge.lean"
+      status: proved
+      note: "Right side written χ·ovj n (Kpz.ovj)."
+    - source: "prop:window"
+      line: 577
+      kind: proposition
+      lean: "Kpz.Fibre.window_e; Kpz.Fibre.ward_fib; Kpz.Fibre.window_fib"
+      module: "Kpz/Fibre/Overlap.lean"
+      status: partial
+      note: "First bound at every k. Second bound is split (ward_fib + window_fib; D_k ≠ 0; projections from the spectral input). n-step claim only as abstract Kpz.LaxChain.LFibre.telescope."
+    - source: "ext:pieri"
+      line: 592
+      kind: external
+      title: "Pieri's rule"
+      lean: "Kpz.Inputs.pieri; Kpz.Inputs.PieriRule"
+      module: "Kpz/Inputs/Pieri.lean"
+      status: partial
+      note: "Proved in the form used: two polynomial identities for the total Casimir on Sym^s⊗Sym^t and Sym^s⊗Sym^t⊗C^d. The decompositions are not stated as such."
+    - source: "lem:interchange"
+      line: 596
+      kind: lemma
+      lean: "Kpz.Rows.Finite.PieriPair.rll; Kpz.Rows.Finite.PieriPair.RdI_unitary; Kpz.Rows.Finite.PieriPair.RdI_zero"
+      module: "Kpz/Rows/Finite/Interchange.lean"
+      status: proved
+      note: "For the abstract hypothesis Kpz.Rows.Finite.PieriPair (from PieriRule by Kpz.Rows.Finite.pieriPair3); P_j are spectral projections of Ω. Concrete form: Kpz.Rows.Finite.rll3, Kpz.Rows.Finite.Rd3_unitary."
+    - source: "prop:rows-commute"
+      line: 616
+      kind: proposition
+      lean: "Kpz.Rows.rows_commute"
+      module: "Kpz/Rows/SwapCommute.lean"
+      status: proved
+      note: "Adjoints: Kpz.Rows.rowsA_commute; fibres: Kpz.Rows.Tf_comm."
+    - source: "ext:endsym"
+      line: 626
+      kind: external
+      title: "Decomposition of End(Sym^t C^d)"
+      lean: "Kpz.Inputs.endSym; Kpz.Inputs.EndSym"
+      module: "Kpz/Inputs/EndSym.lean"
+      status: partial
+      note: "Form used: the Casimir eigenspaces ℋ_j (j ≤ t) span End(Sym^t), are irreducible under ad G_ab, and have dimension h_j. Orthogonality and inequivalence not in it."
+    - source: "lem:degree"
+      line: 632
+      kind: lemma
+      lean: "Kpz.Rows.Finite.deg_eq_iSup; Kpz.Inputs.hw_mem_Hs; Kpz.Rows.Finite.Pj_acg_tri"
+      module: "Kpz/Rows/Finite/Sector.lean"
+      status: proved
+      note: "With G_ab in place of T^a. Also Kpz.Rows.Finite.adg_mem_Hs, Kpz.Rows.Finite.ip_acg, Kpz.Rows.Finite.hw_raise."
+    - source: "lem:sector-chain (i)"
+      line: 646
+      kind: lemma
+      title: "Sector chain"
+      lean: "Kpz.Rows.Finite.secW_Phi; Kpz.Rows.Finite.pkl_row"
+      module: "Kpz/Rows/Finite/Lift.lean"
+      status: proved
+      note: "On the concrete frame Kpz.CurrentBound.Fc. p_00=1 is Kpz.Rows.Finite.Chain.p00, for the abstract chain structure."
+    - source: "lem:sector-chain (ii)"
+      line: 646
+      kind: lemma
+      title: "Sector chain"
+      lean: "Kpz.Rows.Finite.pkl_tri; Kpz.Rows.Finite.pkl_db"
+      module: "Kpz/Rows/Finite/Sector.lean"
+      status: proved
+      note: "Detailed balance in cross-multiplied form, for j+1 ≤ t."
+    - source: "lem:sector-chain (iii)"
+      line: 646
+      kind: lemma
+      title: "Sector chain"
+      lean: "Kpz.Rows.Finite.pkl_lower"
+      module: "Kpz/Rows/Finite/Sector.lean"
+      status: proved
+      note: "Explicit constant c_d = 1/(12 d (d-1)²)."
+    - source: "prop:absorption"
+      line: 666
+      kind: proposition
+      title: "Absorption"
+      lean: "Kpz.Rows.Finite.absorbBound_form; Kpz.Rows.Finite.absorb_conjL; Kpz.Rows.absorption; Kpz.LaxFamily.absorbs_of_supersolution; Kpz.LaxFamily.lax_absorbs"
+      module: "Kpz/Rows/Finite/RowK.lean"
+      status: proved
+      note: "For any duplicate-free list of fresh sites, Hilbert–Schmidt norms; L_t is Kpz.Rows.Lsec. For every Lax family (proof of thm:lax-family): from the hitting-time bound in (R5), with L_t = (t+1)² log(2+t) (lax_absorbs, via absorbs_of_supersolution)."
+    - source: "cor:localize-step"
+      line: 676
+      kind: corollary
+      title: "Localization of one row step"
+      lean: "Kpz.Rows.Gate.localize_step; Kpz.Rows.Gate.EL_localize; Kpz.Rows.Gate.localize_step_adj"
+      module: "Kpz/Rows/Absorb.lean"
+      status: partial
+      note: "ℋ-norm statements for a gate with absorption (Kpz.Rows.Gate.Absorbs; for the permutation chain from Kpz.Rows.absorption, for a Lax family from Kpz.LaxFamily.lax_absorbs). The a.e.-k fibre bound is not a separate statement."
+    - source: "cor:row-unitary"
+      line: 684
+      kind: corollary
+      title: "Unitarity at zero rapidity"
+      lean: "Kpz.Rows.Gate.Trow_unitary; Kpz.Rows.Gate.Tf_unitary"
+      module: "Kpz/Rows/Absorb.lean"
+      status: proved
+      note: "Fibre unitarity at every k."
+    - source: "lem:reality"
+      line: 692
+      kind: lemma
+      title: "Symmetry of the localized vectors"
+      lean: "Kpz.Rows.lem_reality; Kpz.LaxFamily.lax_reality; Kpz.Rows.rowStable_SymSet; Kpz.Rows.symSet_noOneSite"
+      module: "Kpz/Rows/Reality.lean"
+      status: partial
+      note: "For a larger set (Kpz.Rows.Rset): invariance only under the clock matrix Z, and the adjoint-isotypic clause is dropped. q real diagonal is a hypothesis. For every Lax family (proof of thm:lax-family, from (R6)): lax_reality, with ℛ the set Kpz.Rows.SymSet of Hermitian Y with κ(Y) = -Y (κ = conjugation by θ^{⊗ℤ} after complex conjugation, θ = u^*ū) invariant under the torus e^{iτπ_V(H_k)}; again without the adjoint-isotypic clause."
+    - source: "prop:localize-products"
+      line: 700
+      kind: proposition
+      title: "Localization of products of rows"
+      lean: "Kpz.Rows.localize_fib; Kpz.Rows.localize_products_R; Kpz.Rows.localize_mixed_fib; Kpz.LaxFamily.lax_localize"
+      module: "Kpz/Rows/Localize.lean"
+      status: partial
+      note: "β, Υ natural, Υ ≥ 3; every k; O in the larger set Rset (no adjoint-type clause); span and norm claims for O[k] not separate. localize_mixed_fib bundles cor:mixed. localize_fib holds for any family of gates with absorption and a row-stable closed real set; for every Lax family (proof of thm:lax-family): lax_localize, with O ∈ ℋ_0 without one-site part; with cor:mixed (Kpz.LaxFamily.lax_mixed) it gives the field localize_mixed of the chain of every Lax family (Kpz.LaxFamily.lax_chain)."
+    - source: "thm:current"
+      line: 718
+      kind: theorem
+      title: "Uniform current bound"
+      lean: "Kpz.Main.current; Kpz.Main.endpoint"
+      module: "Kpz/Main.lean"
+      status: proved
+      note: "k real (periodic lift); constants uniform in q."
+    - source: "lem:fejer"
+      line: 729
+      kind: lemma
+      lean: "Kpz.CurrentBound.fejer_bound"
+      module: "Kpz/CurrentBound/Fejer.lean"
+      status: proved
+    - source: "lem:fresh"
+      line: 738
+      kind: lemma
+      title: "Fresh registers"
+      lean: "Kpz.CurrentBound.fresh; Kpz.CurrentBound.fresh'; Kpz.Rows.Gate.pow_fresh"
+      module: "Kpz/CurrentBound/Fresh.lean"
+      status: proved
+      note: "Gram identity for the normalized Hilbert–Schmidt products; hypothesis 2 ≤ d. The weak form used in the proof of thm:lax-family, for every gate: if the maps Y ↦ τ_site(R^*(1⊗Y)R) and Y ↦ τ_site(R(1⊗Y)R^*) have squared norm at most p ≤ 1 on traceless Y (Kpz.Rows.FreshC), the two maps of the stacked gate of n registers have squared norm at most α_n = 1-(1-p)^n (Kpz.Rows.Gate.pow_fresh; one register at a time, Kpz.Rows.FreshC.stack and Kpz.Rows.fresh_core, by the orthogonal splitting of the proof). For the zero-rapidity gate of a Lax family, p_s = min(1, C_fr/s²) from (R7) (Kpz.Rows.lax_freshC)."
+    - source: "lem:column"
+      line: 748
+      kind: lemma
+      title: "Column bound"
+      lean: "Kpz.CurrentBound.column_fib; Kpz.CurrentBound.inner_column_local; Kpz.Rows.Gate.column_pow; Kpz.Rows.Gate.norm_inner_pow_anchor_le"
+      module: "Kpz/CurrentBound/OneRow.lean"
+      status: proved
+      note: "Every k; support [-R,0] with R=R_0-1 and bound 2√(2R)·α_n; only no one-site part at site 0 is assumed. For one row of an arbitrary gate whose two fresh maps have squared norm at most a (as in the proof of thm:lax-family): the disc bound |Σ_{m≥1} a_m ζ^m| ≤ 2a√R ‖O‖ ‖X‖ for every bond operator X with vanishing partial traces over both sites, in finite volume (Kpz.Rows.Gate.column; the representation a_m = ⟨w, CA^{m-1}Bv⟩ is Kpz.Rows.Gate.pairing_eq, the bounds on w and v are Kpz.Rows.Gate.lam_bound and Kpz.Rows.Gate.hn_vOf_sq), and on ℋ for the coefficients a_m = ⟨O, Tⁿ𝖲^m X⟩ of any bond vector X with vanishing partial traces, with the stacked gate of n registers (Kpz.Rows.Gate.column_pow). The passage from the disc to the fibre at every k (the Abel formula with a_m = 0 for m ≤ -2) is Kpz.Rows.Gate.norm_inner_pow_anchor_le, for the row of any gate."
+    - source: "prop:one-row"
+      line: 772
+      kind: proposition
+      lean: "Kpz.CurrentBound.one_row_fib; Kpz.Main.current; Kpz.LaxFamily.lax_one_row"
+      module: "Kpz/CurrentBound/OneRow.lean"
+      status: partial
+      note: "The v^{2/7} bound is not stated separately (it is the case α=2/7 of Kpz.Main.current). Lean states the one-row overlap bound 4ρ^n+8α_n used in its proof. For every two-eigenvalue Lax family: 𝒯_I maps the adjoint component into itself with ‖𝒯_I^m z‖ ≤ (|c_adj| + 2rδ)^m‖z‖ (Kpz.LaxFamily.chan_iter_adj, adjA_chan), which is |c_adj| + 6C_coh s^{-1/2} for I = [-1,1]; the currents lie in the adjoint component (Kpz.LaxFamily.cur_mem_adjC), and the one-row overlap bound is Kpz.LaxFamily.lax_one_row (2ιρⁿ + 2ια_n with ρ = (1+|c_adj|)/2, at every k)."
+    - source: "lem:create"
+      line: 784
+      kind: lemma
+      title: "Creation and erasure"
+      lean: "Kpz.CurrentBound.create_a; Kpz.CurrentBound.Frame.erase; Kpz.CurrentBound.create_c; Kpz.LaxFamily.lax_create; Kpz.LaxFamily.lax_idb"
+      module: "Kpz/CurrentBound/Create.lean"
+      status: proved
+      note: "The frame of prop:block (Kpz.CurrentBound.Frame) carries (a) and (c) as fields, and (b) follows for every frame from (a) and R* = -R (Frame.erase). For the permutation chain (frame Kpz.CurrentBound.Fc) the fields are create_a (squared form) and create_c in the abstract GlRel/MU form, with the degree claim create_deg. For every two-eigenvalue Lax family they follow from (R1) and (R5), with κ(D) = κ_X√(c_V C_deg)(D+3)/√W_s and the identity-block constant κ_X²c_V C_deg(D+1)²/(2W_s), as in the proof of thm:lax-family (Kpz/LaxFamily/Create.lean: lax_create, lax_idb, ptr_conj_lax, frame Kpz.LaxFamily.laxFrame)."
+    - source: "lem:schur"
+      line: 792
+      kind: lemma
+      title: "Schur test"
+      lean: "Kpz.CurrentBound.schur_test"
+      module: "Kpz/CurrentBound/Schur.lean"
+      status: proved
+      note: "Linear-map form with finite index sets; Hilbert–Schmidt variant Kpz.CurrentBound.schur_hn."
+    - source: "prop:block"
+      line: 800
+      kind: proposition
+      title: "Block estimate"
+      lean: "Kpz.CurrentBound.prop_block; Kpz.LaxFamily.block_lax; Kpz.LaxFamily.block_consts"
+      module: "Kpz/CurrentBound/BondCurrent.lean"
+      status: proved
+      note: "Explicit constants Kpz.CurrentBound.Cst, Kpz.CurrentBound.eps0B, C = √2·Kpz.CurrentBound.CblkB; S^y x is Kpz.CurrentBound.xcur. General form: Kpz.CurrentBound.block_Fc. Steps 3-5 for every frame: Kpz.CurrentBound.Frame.block_abstract. For every two-eigenvalue Lax family (proof of thm:lax-family): Kpz.LaxFamily.block_lax, on the adjoint component Kpz.LaxFamily.adjA of the frame Kpz.LaxFamily.laxFrame, with Step 2 Kpz.LaxFamily.hH2_lax (ε₂ = 2Jδ, δ the coherent error of (R4)) and c_d, ρ_d replaced by c_adj and ρ; it is stated with μ = √λ and the explicit conditions κ(4(J+1))√((J+1)r) ≤ μ², κ(D) = κ_X√(c_V C_deg)(D+3)/√W_s, and |c_adj| + r κ_X²c_V C_deg(2J+1)²/(2W_s) + 2Jδ + 8μ ≤ ρ < 1. For a Lax family the constants C_⋆, ε₀ with μ = √λ, λ = C_⋆(J+1)^{3/2}√(R₀+1)/s, ρ = (1+|c_adj|)/2 and r ≤ R₀+1: Kpz.LaxFamily.block_consts."
+    - source: "cor:mixed"
+      line: 834
+      kind: corollary
+      title: "Mixed overlaps"
+      lean: "Kpz.CurrentBound.mixed_fib; Kpz.LaxFamily.lax_mixed; Kpz.LaxFamily.lax_mixed_fib; Kpz.LaxFamily.lax_near_block; Kpz.LaxFamily.isStd_Pi_two_bondOp; Kpz.LaxFamily.block_consts"
+      module: "Kpz/CurrentBound/OneRow.lean"
+      status: proved
+      note: "Every k; C is 2√2·Kpz.CurrentBound.CblkB; support [-R,0], r=R+2. Finite-volume form: Kpz.Rows.mixed_disc. For every two-eigenvalue Lax family (proof of thm:lax-family): Kpz.LaxFamily.lax_mixed, at every k, for o ∈ 𝒦_f supported in [-R₀+1,0] without one-site part at 0: |⟨o, T_s(k)ⁿx_k⟩| ≤ ‖o‖(Aρⁿ + C_blk√(R₀+1)λ^{J/2} + A√R₀ α_n) with ρ = (1+|c_adj|)/2, A ≥ 2√ι, α_n = 1-(1-p_s)ⁿ, min(1, C_fr/s²) ≤ p_s ≤ 1 and s ≥ s₁, under the hypotheses on λ and J of the statement. The near coefficients m ∈ {-1, 0} come from prop:block (lax_near_block; the currents lie in Ran P_2, isStd_Pi_two_bondOp), the others from lem:column (lax_mixed_fib); the constants C_⋆ and ε₀ of prop:block come from W_s ≥ σ²s²/2 ((R8)), the coherent error δ_s = C_coh/√s ((R4)) and C_deg ((R5)) (block_consts)."
+    - source: "def:attainable"
+      line: 856
+      kind: definition
+      lean: "Kpz.LaxChain.Attainable"
+      module: "Kpz/LaxChain/Attainable.lean"
+      status: partial
+      note: "Only for abstract fibres: Kpz.LaxChain.Attainable quantifies over every fibre Kpz.LaxChain.LFibre with constants c (every Kpz.Fibre through Kpz.Fibre.toL), with W_0 uniform over the fibres; the product G may depend on the fibre, which the definition of the manuscript does not allow, and its factors have s ≥ s_0. No definition for the concrete chain at almost every k."
+    - source: "lem:seed"
+      line: 860
+      kind: lemma
+      lean: "Kpz.LaxChain.seed"
+      module: "Kpz/LaxChain/Attainable.lean"
+      status: partial
+      note: "Only for abstract fibres: Kpz.LaxChain.Attainable quantifies over every fibre Kpz.LaxChain.LFibre with constants c (every Kpz.Fibre through Kpz.Fibre.toL), and the product may depend on the fibre. No concrete-chain statement."
+    - source: "lem:improve"
+      line: 868
+      kind: lemma
+      title: "Improvement step"
+      lean: "Kpz.LaxChain.improve"
+      module: "Kpz/LaxChain/Improve.lean"
+      status: partial
+      note: "Only for abstract fibres: Kpz.LaxChain.Attainable quantifies over every fibre Kpz.LaxChain.LFibre with constants c (every Kpz.Fibre through Kpz.Fibre.toL). No concrete-chain statement."
+    - source: "thm:floor"
+      line: 932
+      kind: theorem
+      title: "First-moment floor"
+      lean: "Kpz.Main.floor_exact; Kpz.Main.floor"
+      module: "Kpz/Main.lean"
+      status: proved
+      note: "k real; explicit C_d = 20 b_d + 10√2/(d+1)."
+    - source: "lem:current-moments (i)"
+      line: 966
+      kind: lemma
+      lean: "Kpz.Transport.current_even_moment_bound; Kpz.Setting.Bond.current_even_moment_bound; Kpz.Setting.Bond.regular"
+      module: "Kpz/Transport/CurrentMoments.lean"
+      status: proved
+      note: "Uniform in k and q; also asserts integrability. Proved for every nearest-neighbour bond with the constant Kpz.Setting.Bond.momentConst (Kpz.Setting.Bond.current_even_moment_bound); with the weak continuity of k ↦ I_k it makes the chain of every bond a regular chain (Kpz.LaxChain.LChain.Regular, Kpz.Setting.Bond.regular, and Kpz.Transport.swap_regular for the permutation chain)."
+    - source: "lem:current-moments (ii)"
+      line: 966
+      kind: lemma
+      lean: "Kpz.Transport.current_zero_null; Kpz.LaxChain.current_zero_null"
+      module: "Kpz/Transport/MomentsHigh.lean"
+      status: proved
+      note: "Instance of Kpz.LaxChain.current_zero_null, which holds for every chain with the interface Kpz.LaxChain.LChain."
+    - source: "lem:current-moments (iii)"
+      line: 966
+      kind: lemma
+      lean: "Kpz.Transport.current_annulus; Kpz.LaxChain.current_annulus"
+      module: "Kpz/Transport/MomentsHigh.lean"
+      status: proved
+      note: "Stronger: mass ≥ 1 (not 1/2) and every k. Instance of Kpz.LaxChain.current_annulus, which holds for every regular chain (mass ≥ ι/2)."
+    - source: "lem:current-moments (iv)"
+      line: 966
+      kind: lemma
+      lean: "Kpz.Main.current_inverse_tails; Kpz.LaxChain.current_inverse_tails"
+      module: "Kpz/Transport/MomentsCurrentTails.lean"
+      status: proved
+      note: "Covers all h > 0. Instance of Kpz.LaxChain.current_inverse_tails, which holds for every chain with the interface Kpz.LaxChain.LChain."
+    - source: "lem:current-moments (v)"
+      line: 966
+      kind: lemma
+      lean: "Kpz.Main.current_departure_power; Kpz.LaxChain.current_departure_power"
+      module: "Kpz/Transport/MomentsCurrentTails.lean"
+      status: proved
+      note: "Instance of Kpz.LaxChain.current_departure_power, which holds for every chain with the interface Kpz.LaxChain.LChain."
+    - source: "lem:current-moments (vi)"
+      line: 966
+      kind: lemma
+      lean: "Kpz.Main.current_inverse_endpoint; Kpz.LaxChain.current_inverse_endpoint"
+      module: "Kpz/Transport/MomentsCurrentTails.lean"
+      status: proved
+      note: "All three bounds with one constant. Instance of Kpz.LaxChain.current_inverse_endpoint, which holds for every chain with the interface Kpz.LaxChain.LChain."
+    - source: "thm:freq-moments (i)"
+      line: 974
+      kind: theorem
+      title: "Frequency moments"
+      lean: "Kpz.Main.frequency_first_window_liminf; Kpz.Main.frequency_first_liminf"
+      module: "Kpz/Transport/MomentsStatements.lean"
+      status: proved
+      note: "EReal liminf along k → 0, k ≠ 0; any δ > 0."
+    - source: "thm:freq-moments (ii)"
+      line: 974
+      kind: theorem
+      title: "Frequency moments"
+      lean: "Kpz.Main.frequency_moment_log_limit; Kpz.LaxChain.freq_moment_log_limit"
+      module: "Kpz/Transport/MomentsExponent.lean"
+      status: proved
+      note: "Every p > 0. Instance of Kpz.LaxChain.freq_moment_log_limit, which holds for every regular chain (Kpz.LaxChain.LChain.Regular)."
+    - source: "thm:freq-moments (iii)"
+      line: 974
+      kind: theorem
+      title: "Frequency moments"
+      lean: "Kpz.Main.frequency_moment_limit; Kpz.LaxChain.freq_moment_limit"
+      module: "Kpz/Transport/MomentsLimit.lean"
+      status: proved
+      note: "Instance of Kpz.LaxChain.freq_moment_limit, which holds for every regular chain (Kpz.LaxChain.LChain.Regular)."
+    - source: "thm:freq-moments (iv)"
+      line: 974
+      kind: theorem
+      title: "Frequency moments"
+      lean: "Kpz.Main.frequency_sharp_window"
+      module: "Kpz/Transport/MomentsStatements.lean"
+      status: proved
+      note: "Both claims with one A."
+    - source: "thm:freq-moments (v)"
+      line: 974
+      kind: theorem
+      title: "Frequency moments"
+      lean: "Kpz.Main.frequency_moment_regimes; Kpz.Main.frequency_window_and_moment_regimes; Kpz.LaxChain.freq_moment_regimes"
+      module: "Kpz/Transport/MomentsStatements.lean"
+      status: proved
+      note: "The second packages (iv)+(v) with the same A (structure Kpz.Main.FrequencyWindowAndBounds). Instance of Kpz.LaxChain.freq_moment_regimes, which holds for every regular chain (Kpz.LaxChain.LChain.Regular)."
+    - source: "cor:freq-tail (i)"
+      line: 1011
+      kind: corollary
+      title: "Upper frequency tail and the frequency exponent"
+      lean: "Kpz.Main.frequency_tail"
+      module: "Kpz/Transport/MomentsTail.lean"
+      status: proved
+    - source: "cor:freq-tail (ii)"
+      line: 1011
+      kind: corollary
+      title: "Upper frequency tail and the frequency exponent"
+      lean: "Kpz.Main.frequency_tail_decay; Kpz.Main.frequency_quantile"
+      module: "Kpz/Transport/MomentsTail.lean"
+      status: proved
+    - source: "cor:freq-tail (iii)"
+      line: 1011
+      kind: corollary
+      title: "Upper frequency tail and the frequency exponent"
+      lean: "Kpz.Main.frequency_window_growth"
+      module: "Kpz/Transport/MomentsTail.lean"
+      status: proved
+      note: "Any δ > 0."
+    - source: "cor:freq-tail (iv)"
+      line: 1011
+      kind: corollary
+      title: "Upper frequency tail and the frequency exponent"
+      lean: "Kpz.Main.frequency_scaling_rigidity; Kpz.LaxChain.freq_scaling_rigidity"
+      module: "Kpz/Transport/MomentsRigidity.lean"
+      status: proved
+      note: "ν is a ProbabilityMeasure on ℝ; moment hypothesis as a uniform bound on ∫|y|^p for some p > 0. Instance of Kpz.LaxChain.freq_scaling_rigidity, which holds for every regular chain (Kpz.LaxChain.LChain.Regular)."
+    - source: "lem:Xp-formula"
+      line: 1048
+      kind: lemma
+      lean: "Kpz.Main.spatial_moment_fourier; Kpz.Main.spatial_moment_nonneg"
+      module: "Kpz/Transport/MomentsCurrentTails.lean"
+      status: proved
+      note: "Includes absolute summability and integrability; hypothesis 2 ≤ d."
+    - source: "thm:spatial"
+      line: 1056
+      kind: theorem
+      title: "Spatial moments"
+      lean: "Kpz.Main.spatial_moments; Kpz.Main.spatial_moment_log_limit"
+      module: "Kpz/Transport/MomentsSpatial.lean"
+      status: proved
+      note: "One loss constant for all p. Positivity of X_p for large t is not a separate statement."
+    - source: "cor:second-moment"
+      line: 1087
+      kind: corollary
+      title: "Second moment"
+      lean: "Kpz.Main.second_moment"
+      module: "Kpz/Main.lean"
+      status: proved
+    - source: "prop:log-average"
+      line: 1097
+      kind: proposition
+      title: "Logarithmic time averages"
+      lean: "Kpz.Main.spatial_log_average; Kpz.Main.spatial_log_average_constant_pos; Kpz.LaxChain.spatial_log_average"
+      module: "Kpz/Transport/LogAverage.lean"
+      status: proved
+      note: "Along an arbitrary filter with S, T → ∞, S < T eventually; EReal liminf. Instance of Kpz.LaxChain.spatial_log_average, which holds for every chain with the interface Kpz.LaxChain.LChain, with b its floor constant."
+    - source: "thm:bond"
+      line: 1138
+      kind: theorem
+      title: "Charge transferred through one bond"
+      lean: "Kpz.Main.physical_cut_identity; Kpz.Main.bond; Kpz.Main.bond_variance"
+      module: "Kpz/Transport/BondSpectralMeasure.lean"
+      status: proved
+      note: "eq:cut-identity (all four members; dk/2π on (-π,π]) and the X_1 bounds. Also Kpz.Main.cut_identity, Kpz.Main.bond_variance_log_limit."
+    - source: "thm:bond (i)"
+      line: 1138
+      kind: theorem
+      title: "Charge transferred through one bond"
+      lean: "Kpz.Main.bond_current_window; Kpz.Main.bond_current_window_log_limit"
+      module: "Kpz/Transport/BondSpectrum.lean"
+      status: proved
+      note: "I_loc is Kpz.Transport.localCurrent."
+    - source: "thm:bond (ii)"
+      line: 1138
+      kind: theorem
+      title: "Charge transferred through one bond"
+      lean: "Kpz.Main.bond_concentration; Kpz.Main.bond_power_concentration"
+      module: "Kpz/Transport/BondConcentration.lean"
+      status: proved
+      note: "M_t is Kpz.Transport.bondLaw; any δ > 0."
+    - source: "lem:two-cuts (i)"
+      line: 1192
+      kind: lemma
+      title: "Two cuts"
+      lean: "Kpz.Main.two_cuts_absolute; Kpz.Transport.cut_covariance_formula; Kpz.Transport.cutCov_even"
+      module: "Kpz/Transport/RapidityEndpoints.lean"
+      status: proved
+      note: "g_t(0)=X_1(t) is the case m=0, not a separate statement."
+    - source: "lem:two-cuts (ii)"
+      line: 1192
+      kind: lemma
+      title: "Two cuts"
+      lean: "Kpz.Transport.sum_cut_covariances; Kpz.Main.two_cuts_absolute"
+      module: "Kpz/Transport/CutSum.lean"
+      status: proved
+    - source: "lem:two-cuts (iii)"
+      line: 1192
+      kind: lemma
+      title: "Two cuts"
+      lean: "Kpz.Transport.cut_covariance_bounds"
+      module: "Kpz/Transport/TwoCuts.lean"
+      status: proved
+    - source: "lem:two-cuts (iv)"
+      line: 1192
+      kind: lemma
+      title: "Two cuts"
+      lean: "Kpz.Transport.cutCov_symmetric_kernel; Kpz.Transport.currentCorrelation_real; Kpz.Transport.continuous_currentCorrelation"
+      module: "Kpz/Transport/CurrentIntegral.lean"
+      status: proved
+      note: "Also Kpz.Transport.currentCorrelation_time, Kpz.Transport.currentCorrelation_space."
+    - source: "cor:truncated-moment (i)"
+      line: 1220
+      kind: corollary
+      title: "Truncated second moment"
+      lean: "Kpz.Transport.truncated_bounds; Kpz.Transport.truncated_weight_formula"
+      module: "Kpz/Transport/TruncatedMoment.lean"
+      status: proved
+      note: "X_2^{(M)} is defined as the sum of g_t(m) over |m| ≤ M and proved equal to Σ w_M(x) c_t(x)."
+    - source: "cor:truncated-moment (ii)"
+      line: 1220
+      kind: corollary
+      title: "Truncated second moment"
+      lean: "Kpz.Transport.truncated_at_half; Kpz.Main.truncated_second_moment_bounds"
+      module: "Kpz/Transport/TruncatedMoment.lean"
+      status: proved
+    - source: "cor:truncated-moment (iii)"
+      line: 1220
+      kind: corollary
+      title: "Truncated second moment"
+      lean: "Kpz.Transport.truncated_remainder; Kpz.Transport.cut_tail_decomposition; Kpz.Transport.cut_negative_tail"
+      module: "Kpz/Transport/TruncatedGrowth.lean"
+      status: proved
+    - source: "cor:current-sign"
+      line: 1244
+      kind: corollary
+      title: "Current correlations change sign at late times"
+      lean: "Kpz.Main.late_current_sign"
+      module: "Kpz/Transport/CurrentSign.lean"
+      status: proved
+      note: "Any real T."
+    - source: "thm:wall (i)"
+      line: 1262
+      kind: theorem
+      title: "Domain walls"
+      lean: "Kpz.Main.weak_domain_wall; Kpz.Main.weak_domain_wall_bounds; Kpz.Main.weak_domain_wall_finite_trace; Kpz.LaxFamily.setting_wall; Kpz.LaxFamily.lax_wall_i"
+      module: "Kpz/Experiment/Wall.lean"
+      status: proved
+      note: "P_μ(t) is a word series (Kpz.Experiment.wallTransfer), proved to be the limit of finite-chain traces on [1-n,n]. No infinite-volume state in Lean. For every setting the limit and the derivative χX_1(t) hold (Kpz.LaxFamily.setting_wall), and for every two-eigenvalue Lax family also the bounds (Kpz.LaxFamily.lax_wall_i)."
+    - source: "thm:wall (ii)"
+      line: 1262
+      kind: theorem
+      title: "Domain walls"
+      lean: "Kpz.Experiment.wall_strength; Kpz.Experiment.wall_strength_ratio; Kpz.Experiment.wall_strength_scaling; Kpz.Experiment.wall_strength_exponent"
+      module: "Kpz/Experiment/WallStrength.lean"
+      status: proved
+      note: "The finite-volume step uses Hilbert–Schmidt norms with explicit constants instead of an operator-norm Lieb–Robinson bound."
+    - source: "lem:twomeas-limit (i)"
+      line: 1309
+      kind: lemma
+      title: "Thermodynamic limit of the two-measurement law"
+      lean: "Kpz.Experiment.countingCocycle_charFun; Kpz.Experiment.finiteTransferLaw_cexp_eq; Kpz.Experiment.finiteTransferLaw_cexp_le; Kpz.Experiment.norm_cutC_le"
+      module: "Kpz/Experiment/CountingComplex.lean"
+      status: partial
+      note: "Permutation chain h = P and the volumes [1-N, N] only; for these, all claims are stated, for complex λ."
+    - source: "lem:twomeas-limit (ii)"
+      line: 1309
+      kind: lemma
+      title: "Thermodynamic limit of the two-measurement law"
+      lean: "Kpz.Experiment.twomeas_rate; Kpz.Experiment.twomeas_rate_real"
+      module: "Kpz/Experiment/CountingRate.lean"
+      status: partial
+      note: "Permutation chain h = P and the volumes [1-N, N] only; for these, all claims are stated, for complex λ. W_λ(t) is defined as the Hilbert–Schmidt limit of the finite-volume cocycles; the rate has C_LR = 1, v_LR = 32."
+    - source: "lem:twomeas-limit (iii)"
+      line: 1309
+      kind: lemma
+      title: "Thermodynamic limit of the two-measurement law"
+      lean: "Kpz.Experiment.transfer_law_exists; Kpz.Experiment.finiteTransfer_tendsto; Kpz.Experiment.transferLaw_cexp; Kpz.Experiment.twomeas_moments; Kpz.Experiment.twomeas_moment_rate"
+      module: "Kpz/Experiment/TwoMeasLimit.lean"
+      status: partial
+      note: "Permutation chain h = P and the volumes [1-N, N] only; for these, all claims are stated, for complex λ."
+    - source: "thm:sign-symmetry"
+      line: 1345
+      kind: theorem
+      title: "Sign symmetry of the transfer record"
+      lean: "Kpz.Experiment.measured_record_sign_symmetry; Kpz.Experiment.measured_record_probability_and_sign"
+      module: "Kpz/Experiment/MeasurementReflection.lean"
+      status: proved
+      note: "The first is slightly more general (V_i need not be unitary, ρ need not have trace 1)."
+    - source: "cor:sign-chains"
+      line: 1357
+      kind: corollary
+      lean: "Kpz.Experiment.finiteTransferRecord_symmetric; Kpz.Experiment.finiteTransferRecord_marginal; Kpz.Experiment.transferLaw_symmetric"
+      module: "Kpz/Experiment/MeasurementRecordChain.lean"
+      status: partial
+      note: "Permutation chain h = P only; for h = P all claims are stated."
+    - source: "ext:BR"
+      line: 1367
+      kind: external
+      title: "Baik–Rains and Tracy–Widom distributions"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "No Baik–Rains, Tracy–Widom, Airy or Painlevé object is defined in Lean."
+    - source: "lem:BR-tails"
+      line: 1375
+      kind: lemma
+      lean: "Kpz.Experiment.no_center_of_asymmetric_tails; Kpz.Experiment.no_affine_center_of_asymmetric_tails"
+      module: "Kpz/Experiment/AsymmetricTails.lean"
+      status: partial
+      note: "Only the “Consequently” step, with the two tail bounds as hypotheses; no tail bound is proved for a named law."
+    - source: "cor:no-BR"
+      line: 1395
+      kind: corollary
+      title: "No Baik–Rains or Tracy–Widom limit"
+      lean: "Kpz.Main.rescaled_measurement_limit; Kpz.Main.measured_transfer_excludes_tails"
+      module: "Kpz/Experiment/Observables.lean"
+      status: partial
+      note: "h = P only. Symmetry of the limit is unconditional; the exclusion of Baik–Rains/Tracy–Widom is conditional on the two tail hypotheses."
+    - source: "thm:mixture"
+      line: 1405
+      kind: theorem
+      title: "SU(d) mixture structure"
+      lean: "Kpz.Mixture.mixture_identity; Kpz.Mixture.mixture_law; Kpz.Mixture.mixture_identity_three; Kpz.Mixture.mixture_law_three; Kpz.Mixture.mixture_two; Kpz.Mixture.transfer_pmf_antitone"
+      module: "Kpz/Mixture/MixtureD.lean"
+      status: proved
+      note: "eq:mixture and the identity in law for every d (mixture_identity; mixture_law in Kpz/Mixture/MixtureLaw.lean, with the random label written as a mixture of convolutions), and (i) in both forms (mixture_identity_three, mixture_law_three); (ii) is mixture_two and transfer_pmf_antitone, by a ladder argument. W is unitary as Wᴴ W = 1, J has law twoLaw W (prinZ A), and labels are ℕ-valued with λ_d = 0. The proof works with U(d), which W also commutes with. The characters of the irreducible constituents come from the highest-weight theory of GL(d, C) in TauCeti (unitary trick, classification of irreducible rational representations, torus characters, Jacobi's bialternant formula); Haar averaging is replaced by a fixed vector of the conjugation action (Kpz.Rep.class_expansion), and Weyl's dimension formula is not used (Σ w_λ = 1 from θ = 0)."
+    - source: "cor:mixture-limits"
+      line: 1445
+      kind: corollary
+      title: "Rescaled limits for the permutation chains"
+      lean: "Kpz.Experiment.principal_rescaled_limit; Kpz.Experiment.principal_rescaled_shape; Kpz.Experiment.principal_rescaled_kurtosis; Kpz.Experiment.finite_rescaled_limit"
+      module: "Kpz/Experiment/RescaledLimits.lean"
+      status: partial
+      note: "Every rescaled limit is a scale mixture of uniform laws, hence symmetric and unimodal with kurtosis at least 9/5. This is the whole statement for d = 2; the finer structure for d ≥ 3 is not formalized."
+    - source: "thm:transfer-moments (i)"
+      line: 1469
+      kind: theorem
+      title: "Size of the transferred charge"
+      lean: "Kpz.Experiment.transfer_moments; Kpz.Experiment.transferLaw_fourth_sharp"
+      module: "Kpz/Experiment/TransferMoments.lean"
+      status: proved
+    - source: "thm:transfer-moments (ii)"
+      line: 1469
+      kind: theorem
+      title: "Size of the transferred charge"
+      lean: "Kpz.Experiment.transfer_moments; Kpz.Experiment.transfer_moment_exponent"
+      module: "Kpz/Experiment/TransferMoments.lean"
+      status: proved
+      note: "The constants are uniform in 0 < p ≤ 4."
+    - source: "thm:transfer-moments (iii)"
+      line: 1469
+      kind: theorem
+      title: "Size of the transferred charge"
+      lean: "Kpz.Experiment.transfer_moments; Kpz.Experiment.transfer_window_carries_variance; Kpz.Experiment.transfer_window_prob_superpolynomial; Kpz.Experiment.transfer_moments_finite"
+      module: "Kpz/Experiment/TransferMoments.lean"
+      status: proved
+      note: "The finite-volume clause is transfer_moments_finite, on [1-N, N] with 32t + 5 log(2+t) ≤ N."
+    - source: "cor:small-transfer"
+      line: 1533
+      kind: corollary
+      title: "Small transfers"
+      lean: "Kpz.Experiment.small_transfer; Kpz.Experiment.small_transfer_scaling; Kpz.Experiment.zero_transfer_sharp"
+      module: "Kpz/Experiment/SmallTransfer.lean"
+      status: proved
+      note: "Derived from the principal su(2) ladder, not from eq:mixture."
+    - source: "prop:fsim"
+      line: 1551
+      kind: proposition
+      title: "Brickwork circuits of fSim(θ,2θ) gates"
+      lean: "Kpz.Experiment.fsim_eq; Kpz.Experiment.brickwork_fsim_law; Kpz.Experiment.brickwork_fsim_mixture; Kpz.Experiment.brickwork_fsim_even; Kpz.Experiment.brickwork_fsim_antitone"
+      module: "Kpz/Experiment/FsimBrickwork.lean"
+      status: proved
+    - source: "thm:clocks (i)"
+      line: 1578
+      kind: theorem
+      lean: "Kpz.Transport.momentum_clock_all_times; Kpz.LaxChain.momentum_clock_all_times"
+      module: "Kpz/Transport/MomentumClocks.lean"
+      status: proved
+      note: "Uniform in q and in T > 0. Instance of Kpz.LaxChain.momentum_clock_all_times, which holds for every chain with the interface Kpz.LaxChain.LChain."
+    - source: "thm:clocks (ii)"
+      line: 1578
+      kind: theorem
+      lean: "Kpz.Transport.momentum_clock_superdiffusive; Kpz.LaxChain.momentum_clock_superdiffusive"
+      module: "Kpz/Transport/MomentumClocks.lean"
+      status: proved
+      note: "Instance of Kpz.LaxChain.momentum_clock_superdiffusive, which holds for every chain with the interface Kpz.LaxChain.LChain."
+    - source: "thm:clocks (iii)"
+      line: 1578
+      kind: theorem
+      lean: "Kpz.Transport.momentum_clock_critical; Kpz.Transport.named_critical_clocks; Kpz.Transport.momentum_clock_critical_growth; Kpz.LaxChain.momentum_clock_critical; Kpz.LaxChain.momentum_clock_critical_growth"
+      module: "Kpz/Transport/MomentumClocks.lean"
+      status: proved
+      note: "Covers every T with T·D_k^{3/2} ≥ θ_0 for any fixed θ_0 > 0. Instances of Kpz.LaxChain.momentum_clock_critical and Kpz.LaxChain.momentum_clock_critical_growth, which hold for every chain with the interface Kpz.LaxChain.LChain."
+    - source: "lem:fibers-every-k"
+      line: 1592
+      kind: lemma
+      title: "Fibers at every wavevector"
+      lean: "Kpz.Fibre.xa_mem; Kpz.Rows.norm_xv"
+      module: "Kpz/Fibre/Overlap.lean"
+      status: partial
+      note: "Preamble: ξ is in the closed space Kf (not the algebraic span K_loc); ‖ξ‖²=2 only via ‖x‖=√2 and the shift isometry."
+    - source: "lem:fibers-every-k (i)"
+      line: 1592
+      kind: lemma
+      title: "Fibers at every wavevector"
+      lean: "Kpz.Transport.siteConj_generator; Kpz.Transport.raisePart_norm"
+      module: "Kpz/Transport/MomentumGauge.lean"
+      status: other-route
+      note: "No maps V_-, V_0, V_+ on K_loc. Lean uses a finite-volume analogue for the bounded finite-volume generators."
+    - source: "lem:fibers-every-k (ii)"
+      line: 1592
+      kind: lemma
+      title: "Fibers at every wavevector"
+      lean: "Kpz.Transport.fiber_momentum_lipschitz; Kpz.Transport.siteConj_generator_norm; Kpz.Setting.Bond.uGroup_Uf"
+      module: "Kpz/Transport/MomentumFiberContinuity.lean"
+      status: other-route
+      note: "K~(k) and its essential self-adjointness are not constructed. Lean uses the fibre unitary group Uf and ‖U_t(k)-U_t(k′)‖ ≤ 4|t|·D_{k-k′}."
+    - source: "lem:fibers-every-k (iii)"
+      line: 1592
+      kind: lemma
+      title: "Fibers at every wavevector"
+      lean: "Kpz.Transport.current_charFun_anchored"
+      module: "Kpz/Transport/MomentumFiberContinuity.lean"
+      status: partial
+      note: "States ∫e^{iωt}dI_k = ⟨ξ,U_t(k)ξ⟩ for every k, t; not phrased as the spectral measure of the closure of K~(k)."
+    - source: "thm:clocks-single (i)"
+      line: 1659
+      kind: theorem
+      title: "Single times up to |k|^{-2/3}"
+      lean: "Kpz.Transport.physical_single_clock_error"
+      module: "Kpz/Transport/MomentumFiber.lean"
+      status: proved
+    - source: "thm:clocks-single (ii)"
+      line: 1659
+      kind: theorem
+      title: "Single times up to |k|^{-2/3}"
+      lean: "Kpz.Transport.physical_single_clock"
+      module: "Kpz/Transport/MomentumFiber.lean"
+      status: proved
+      note: "First conjunct; c, t_1 depend only on d."
+    - source: "thm:clocks-single (iii)"
+      line: 1659
+      kind: theorem
+      title: "Single times up to |k|^{-2/3}"
+      lean: "Kpz.Transport.physical_single_clock; Kpz.Transport.SingleClockRay"
+      module: "Kpz/Transport/MomentumFiber.lean"
+      status: proved
+      note: "Second conjunct, through the structure SingleClockRay; same c as in (ii)."
+    - source: "thm:clocks-average"
+      line: 1722
+      kind: theorem
+      title: "Time averages up to |k|^{-1}"
+      lean: "Kpz.Transport.momentum_clock_log; Kpz.Transport.average_clock_log_rays"
+      module: "Kpz/Transport/MomentumClockLog.lean"
+      status: proved
+      note: "In the ray statement the constant is its own existential, not the c_1 of the first sentence."
+    - source: "kz:lem:split"
+      line: 1797
+      kind: lemma
+      title: "Split inequality"
+      lean: "Kpz.Fibre.split"
+      module: "Kpz/ZeroMomentum/Split.lean"
+      status: partial
+      note: "For the structure Kpz.Fibre, not a general self-adjoint K; hypotheses are the Ward identity for measures and ⟨1_{[-h,h]}x,e⟩=0 (Kpz.Inputs.SpecRes.inner_proj_eq_zero)."
+    - source: "kz:lem:row"
+      line: 1812
+      kind: lemma
+      title: "Rapidity-row inequality"
+      lean: "Kpz.Transport.momentum_row"
+      module: "Kpz/Transport/MomentumRow.lean"
+      status: proved
+      note: "Every real k (including D_k = 0)."
+    - source: "t2:prop:two-param"
+      line: 1843
+      kind: proposition
+      title: "Two-parameter row inequality"
+      lean: "Kpz.Transport.momentum_two_parameter; Kpz.Transport.momentum_smooth_row"
+      module: "Kpz/Transport/MomentumTwoParam.lean"
+      status: proved
+    - source: "kz:prop:dichotomy (i)"
+      line: 1866
+      kind: proposition
+      title: "Dichotomy"
+      lean: "Kpz.Transport.momentum_dichotomy"
+      module: "Kpz/Transport/MomentumDichotomy.lean"
+      status: proved
+      note: "Stated as a disjunction (1 ≤ 4(d+1)√(2D_k)·R̄ or c♯ ≤ √Ψ·R̄) under D_k ≤ 1/2 and Ψ ≤ 2c♯; equivalence with the min form to be checked by hand."
+    - source: "kz:prop:dichotomy (ii)"
+      line: 1866
+      kind: proposition
+      title: "Dichotomy"
+      lean: "Kpz.Main.zero_momentum_current_mass_pos"
+      module: "Kpz/Transport/RapidityEndpoints.lean"
+      status: proved
+    - source: "kz:thm:const (i)"
+      line: 1887
+      kind: theorem
+      title: "Current weight at the three-halves scale"
+      lean: "Kpz.Transport.momentum_clipped_lower; Kpz.Transport.momentum_clipped_charge"
+      module: "Kpz/Transport/MomentumClipped.lean"
+      status: proved
+    - source: "kz:thm:const (ii)"
+      line: 1887
+      kind: theorem
+      title: "Current weight at the three-halves scale"
+      lean: "Kpz.Main.second_moment_time_average"
+      module: "Kpz/Transport/ConstantLevel.lean"
+      status: proved
+    - source: "kz:thm:const (iii)"
+      line: 1887
+      kind: theorem
+      title: "Current weight at the three-halves scale"
+      lean: "Kpz.Main.transport_limsups; Kpz.Main.second_moment_constant_level; Kpz.Transport.momentum_spectral_limsup"
+      module: "Kpz/Transport/Limsup.lean"
+      status: proved
+      note: "ENNReal limsup of ofReal of the ratios."
+    - source: "kz:thm:const (iv)"
+      line: 1887
+      kind: theorem
+      title: "Current weight at the three-halves scale"
+      lean: "Kpz.Transport.momentum_spectral_sup"
+      module: "Kpz/Transport/MomentumSpectral.lean"
+      status: proved
+      note: "sSup of the image over an interval; k ≠ 0 written as 0 < D_k."
+    - source: "t2:prop:windows"
+      line: 1917
+      kind: corollary
+      title: "Constant level in every window"
+      lean: "Kpz.Main.explicit_rapidity_windows"
+      module: "Kpz/Transport/RapidityEndpoints.lean"
+      status: proved
+      note: "Both parts with the ms prefactors. C is existential (≥ 1), the constant of Kpz.Transport.SharpEstimates; not matched item by item with the ms list defining C♯."
+    - source: "t2:cor:const"
+      line: 1936
+      kind: corollary
+      title: "A larger constant at zero wavevector"
+      lean: "Kpz.Transport.momentum_improved_constant; Kpz.Transport.momentum_improved_time_limsup; Kpz.Main.explicit_rapidity_windows"
+      module: "Kpz/Transport/MomentumImproved.lean"
+      status: proved
+      note: "limsup claims in “frequently” form. Also Kpz.Transport.momentum_improved_time_average, momentum_improved_frequently, improvedConstant_gt_seven."
+    - source: "kz:thm:two-sided (i)"
+      line: 1944
+      kind: theorem
+      title: "The current measure above the three-halves scale"
+      lean: "Kpz.Transport.momentum_sharp_estimates; Kpz.Transport.momentum_current_two_sided"
+      module: "Kpz/Transport/MomentumSharp.lean"
+      status: proved
+      note: "Field current of Kpz.Transport.SharpEstimates; the range is written with Kpz.Transport.Window (Kpz.Transport.sharp_window_iff)."
+    - source: "kz:thm:two-sided (ii)"
+      line: 1944
+      kind: theorem
+      title: "The current measure above the three-halves scale"
+      lean: "Kpz.Transport.momentum_sharp_estimates; Kpz.Main.second_moment_lower"
+      module: "Kpz/Transport/MomentumSharp.lean"
+      status: proved
+      note: "Field second of SharpEstimates; Kpz.Main.second_moment_lower has existential constants."
+    - source: "kz:thm:two-sided (iii)"
+      line: 1944
+      kind: theorem
+      title: "The current measure above the three-halves scale"
+      lean: "Kpz.Transport.momentum_sharp_estimates; Kpz.Transport.momentum_charge_two_sided"
+      module: "Kpz/Transport/MomentumSharp.lean"
+      status: proved
+      note: "Field charge of SharpEstimates; h♯ written as L ≥ L_0."
+    - source: "kz:cor:early"
+      line: 1969
+      kind: corollary
+      title: "Relaxation below the three-halves time"
+      lean: "Kpz.Transport.momentum_sharp_estimates; Kpz.Transport.momentum_early_relaxation; Kpz.Transport.momentum_ray_exponents"
+      module: "Kpz/Transport/MomentumSharp.lean"
+      status: proved
+      note: "Field departure of SharpEstimates; T ≥ 2e written as 1 + log 2 ≤ L."
+    - source: "def:singlet"
+      line: 1998
+      kind: definition
+      title: "Singlet-projector chains"
+      lean: "Kpz.Singlet.singletBond; Kpz.Singlet.hamiltonian; Kpz.Singlet.noether_of_curve; Kpz.Singlet.noether_orthogonal"
+      module: "Kpz/Singlet/Defs.lean"
+      status: partial
+      note: "Open chains of 2n sites, any unitary J. A charge is a Hermitian X with XᵀJ = -JX; noether_of_curve derives this property for the generator of any curve of unitaries preserving the form, which covers cases (A)-(C). The spin-S matrices of case (A) are not written out."
+    - source: "lem:alternating"
+      line: 2010
+      kind: lemma
+      title: "Alternating basis"
+      lean: "Kpz.Singlet.transferVariance_eq"
+      module: "Kpz/Singlet/Gauge.lean"
+      status: partial
+      note: "Form used: the transfer variance of the physical chain equals that of the Temperley–Lieb chain with staggered diagonal charge q, Σq = 0, same χ. The gauge is built site by site, as in the manuscript, for every unitary J; the automorphism α is not a separate object."
+    - source: "lem:TL"
+      line: 2023
+      kind: lemma
+      title: "Temperley–Lieb relations"
+      lean: "Kpz.Singlet.tl_mul_self; Kpz.Singlet.tl_mul_tl_mul_tl; Kpz.Singlet.tl_commute_tl; Kpz.Singlet.trace_bond; Kpz.Singlet.trace_bond_mul_succ; Kpz.Singlet.ptr_bond_left; Kpz.Singlet.ptr_bond_right"
+      module: "Kpz/Singlet/TL.lean"
+      status: proved
+      note: "The three relations for the generators tl i j on any pair of distinct sites (module Kpz/Singlet/TL.lean). On the open chain of L sites (e_l = bond l): tr e_l = d^{L-1} and tr(e_l e_{l+1}) = d^{L-2}, that is τ(e_x) = 1/d and τ(e_xe_{x+1}) = d^{-2} for the normalized trace τ = d^{-L} tr (trace_bond, trace_bond_mul_succ, module Kpz/Singlet/Current.lean), and the normalized partial traces of e_l over its sites l and l+1 are d⁻¹·1 (ptr_bond_left, ptr_bond_right, module Kpz/Singlet/CurrentTrace.lean)."
+    - source: "ext:TL-integrable"
+      line: 2031
+      kind: external
+      title: "Integrability"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "No proof of the manuscript uses it; the transfer matrices are not defined in Lean."
+    - source: "lem:path-action"
+      line: 2048
+      kind: lemma
+      title: "Action of a bond"
+      lean: "Kpz.Singlet.stk_eq_of_tl; Kpz.Singlet.bond_commute_diagonal_stk; Kpz.Singlet.tlH_commute_diagonal_last"
+      module: "Kpz/Singlet/Chain.lean"
+      status: partial
+      note: "(i) is proved. In place of (ii), explicit recolouring bijections are used (Kpz/Singlet/Recolour.lean)."
+    - source: "lem:staggered"
+      line: 2060
+      kind: lemma
+      title: "Staggered charge"
+      lean: "Kpz.Singlet.stagCharge_eq_diagonal"
+      module: "Kpz/Singlet/Chain.lean"
+      status: proved
+    - source: "lem:walk"
+      line: 2068
+      kind: lemma
+      title: "Walk estimates"
+      lean: "Kpz.Singlet.avg_dep_sq; Kpz.Singlet.avg_dep_four; Kpz.Singlet.avg_dep_succ_ge; Kpz.Singlet.avg_dip_tail"
+      module: "Kpz/Singlet/Walk.lean"
+      status: other-route
+      note: "Moment bounds for the depth |x_n| from one-step recursions. The coupling with independent signs and the conditional uniformity of the reduced word are not stated."
+    - source: "lem:halves"
+      line: 2085
+      kind: lemma
+      title: "Two halves"
+      lean: "Kpz.Singlet.Branch.seg_sq_le; Kpz.Singlet.Branch.seg_sq_ge; Kpz.Singlet.Branch.seg_sub_sq_ge"
+      module: "Kpz/Singlet/Branch.lean"
+      status: other-route
+      note: "The colour statistics come from recolouring bijections in an abstract branch structure, not from conditional laws."
+    - source: "thm:singlet-bond"
+      line: 2101
+      kind: theorem
+      title: "Diffusive scaling of the transfer variance"
+      lean: "Kpz.Singlet.singletBondDiffusive; Kpz.Singlet.tlVar_le; Kpz.Singlet.tlVar_ge; Kpz.Singlet.lieb_robinson; Kpz.Singlet.tendsto_transferVariance; Kpz.Singlet.Vt_bounds; Kpz.Singlet.vt_eq_chi_mul_bondX1; Kpz.Singlet.singlet_vt_eq; Kpz.Singlet.singlet_X1_bounds; Kpz.Singlet.singlet_bond_closing"
+      module: "Kpz/Singlet/Main.lean"
+      status: proved
+      note: "Stated with finite matrices (Kpz/Singlet/Defs.lean): the bounds hold on every open chain of 2n sites with n ≥ A(1+|t|), A = 200d², and for the limit n → ∞ of these variances. This limit is the V(t) = ‖∫_0^t τ_u(j_0) du‖² of the infinite chain (tendsto_transferVariance, with the infinite-volume dynamics built for every Hermitian nearest-neighbour bond), so the bounds hold for V(t) (Vt_bounds); this identification does not need J to be unitary. The closing sentence: X_1(t) = Σ_x |x| c_t(x) satisfies V(t) = χ X_1(t) for every conserving bond (vt_eq_chi_mul_bondX1, eq:cut-identity), hence c√|t| ≤ X_1(t) ≤ C√|t| for |t| ≥ t_0 and X_1(t) ≤ C√(1+|t|) (singlet_X1_bounds), and the response R(t) of lem:singlet-response obeys cχ√|t| ≤ R(t) ≤ Cχ√|t| for |t| ≥ t_0 (singlet_bond_closing). The lower bound uses the depth of the path instead of the Busemann function."
+    - source: "lem:energy-current"
+      line: 2132
+      kind: lemma
+      title: "Energy current"
+      lean: "Kpz.Singlet.lie_bond_add_cm; Kpz.Singlet.lie_bond_cm; Kpz.Singlet.lie_tlH_energyCurrent; Kpz.Singlet.lie_tlH_cm; Kpz.Singlet.hs_cm; Kpz.Singlet.hs_cc; Kpz.Singlet.hs_bond_sub; Kpz.Singlet.hs_cur; Kpz.Singlet.ptr_bond_left; Kpz.Singlet.ptr_bond_right; Kpz.Singlet.ptr_energyCurrent_left; Kpz.Singlet.ptr_energyCurrent_right; Kpz.Singlet.ptr_cc_left; Kpz.Singlet.ptr_cc_right; Kpz.Singlet.ptr_bond_sub_left; Kpz.Singlet.ptr_bond_sub_right; Kpz.Singlet.trace_cm_orth; Kpz.Singlet.cm_orth_of_lt; Kpz.Singlet.bond_sub_orth; Kpz.Singlet.cc_orth; Kpz.Singlet.bond_sub_cc_orth; Kpz.Singlet.Kfun_enV; Kpz.Singlet.bondVec; Kpz.Singlet.enV; Kpz.Singlet.ccV; Kpz.Singlet.ebV; Kpz.Singlet.gV; Kpz.Singlet.enV_frame; Kpz.Singlet.ccV_frame; Kpz.Singlet.ebV_frame; Kpz.Singlet.enV_mem_Kf; Kpz.Singlet.ccV_mem_Kf; Kpz.Singlet.ebV_mem_Kf; Kpz.Singlet.norm_enK_sq; Kpz.Singlet.norm_two_ebK_sub_ccK_sq"
+      module: "Kpz/Singlet/Current.lean"
+      status: proved
+      note: "On the open chain, with e_l = bond l on the sites l, l+1, 𝓔_l = i·cm l and C_{l+1} = cc l. (i): [e_l + e_{l+1}, [e_l, e_{l+1}]] = 2(e_{l+1} - e_l) (lie_bond_add_cm), [e_{l+2}, [e_l, e_{l+1}]] = -C_{l+1} (lie_bond_cm) and [H_N, 𝓔] = 2i(e_{N-1} - e_1) (lie_tlH_energyCurrent). (ii), module Kpz/Singlet/CurrentTrace.lean: the normalized partial trace over a site is (Kpz.Lax.siteMU k).ptr; that of e_l over either of its sites is d⁻¹ (ptr_bond_left, ptr_bond_right), and those of 𝓔_l, C_l and ē_l = e_l - d⁻¹ over the leftmost and the rightmost site of their supports vanish (ptr_energyCurrent_left/right, ptr_cc_left/right, ptr_bond_sub_left/right). (iii): the three norms (hs_cm, hs_cc, hs_bond_sub); distinct translates of 𝓔_l are orthogonal (trace_cm_orth), and so are distinct translates of ē_l (bond_sub_orth) and of C_l (cc_orth), and ē_m ⊥ C_l (bond_sub_cc_orth); the proofs use tr(XY) = tr(ptr_k(X)Y) for Y commuting with site k, as in the manuscript. On the infinite chain (module Kpz/Singlet/EnergyAnchored.lean), for the Temperley–Lieb chain Kpz.Singlet.tlB on the word space, e_x the vector of the bond (x, x+1) (bondVec): 𝓔_l (enV), C_l (ccV), ē_l (ebV) and g_l = 2ē_l - C_l (gV) are, in a frame containing their supports, the open-chain operators above (enV_frame, ccV_frame, ebV_frame), and K𝓔_l = i(g_{l+1} - g_l) (Kfun_enV), K the Liouvillian of the infinite chain on local elements; the constant in ē_l drops out of the difference, so this is the identity with g_l = 2e_l - C_l. By (ii), 𝓔_{-2}, C_{-2} and ē_{-1} lie in 𝒦_f (enV_mem_Kf, ccV_mem_Kf, ebV_mem_Kf), and by (iii) ‖𝓔_{-2}‖² = 2(1 - d⁻²) and ‖2ē_{-1} - C_{-2}‖² = 8(1 - d⁻²) (norm_enK_sq, norm_two_ebK_sub_ccK_sq)."
+    - source: "lem:overlap"
+      line: 2149
+      kind: lemma
+      title: "Overlap"
+      lean: "Kpz.Singlet.overlap_left; Kpz.Singlet.overlap_right; Kpz.Singlet.overlap_eq_zero; Kpz.Singlet.busemann; Kpz.Singlet.busemann_push; Kpz.Singlet.avg_busemann; Kpz.Singlet.busOp; Kpz.Singlet.overlap_busemann_left; Kpz.Singlet.overlap_busemann_right; Kpz.Singlet.overlap_busemann_cur; Kpz.Singlet.inner_adB_dvec_enV; Kpz.Singlet.inner_jHid_enV; Kpz.Singlet.inner_I_adB; Kpz.Singlet.lie_bond_succ_cm; Kpz.Singlet.lie_bond_cm_self; Kpz.Singlet.inner_adB_enV_left; Kpz.Singlet.inner_adB_enV_right; Kpz.Singlet.inner_adB_enV_far; Kpz.Singlet.inner_adB_dvec_enV_eq_zero; Kpz.Singlet.inner_adB_enV_eq_zero_of_tendsto"
+      module: "Kpz/Singlet/Current.lean"
+      status: proved
+      note: "On the open chain (sites 0, …, L-1, e_l = bond l, J_B = i[e_j, B], 𝓔_l = i·cm l). The two trace formulas, for every B (overlap_left, overlap_right, module Kpz/Singlet/Current.lean). The vanishing τ(J_B 𝓔_l) = 0 for l ∉ {j-1, j}, for every diagonal B (overlap_eq_zero, module Kpz/Singlet/Overlap.lean). The Busemann function of the end given by an infinite reduced word ζ is 𝔟(u) = |u| - 2p(u), p(u) the length of the longest common prefix of u and ζ (busemann); at every vertex exactly one neighbour has the smaller value (busemann_push), and E𝔟(x_l) = vl under the uniform law (avg_busemann). For B = 𝔟(x_j) (busOp), 2 ≤ j ≤ N - 2: τ(J_B 𝓔_{j-1}) = 4v/d (overlap_busemann_left), τ(J_B 𝓔_j) = 0 (overlap_busemann_right) and τ(J_B 𝓔) = 4v/d (overlap_busemann_cur). On the infinite chain (module Kpz/Singlet/HiddenLower.lean), with ⟨X, Y⟩ = τ(X*Y) the inner product of ℋ (for self-adjoint B, ⟨i[e_j, B], 𝓔_l⟩ = τ(J_B 𝓔_l) and ⟨B, Y⟩ = τ(BY)): both formulas for every vector B of ℋ, in a frame containing the sites j-1, j, j+1 (resp. j, j+1, j+2), ⟨i[e_j, B], 𝓔_{j-1}⟩ = 2⟨B, e_j⟩ - d⟨B, e_{j-1}e_j + e_je_{j-1}⟩ (inner_adB_enV_left) and ⟨i[e_j, B], 𝓔_j⟩ = d⟨B, e_je_{j+1} + e_{j+1}e_j⟩ - 2⟨B, e_j⟩ (inner_adB_enV_right), from the antisymmetry ⟨i[e_j, B], Z⟩ = ⟨B, -i[e_j, Z]⟩ (inner_I_adB) and the Temperley–Lieb identities [e_j, [e_{j-1}, e_j]] = 2e_j - d(e_{j-1}e_j + e_je_{j-1}) and [e_j, [e_j, e_{j+1}]] = d(e_je_{j+1} + e_{j+1}e_j) - 2e_j (lie_bond_succ_cm, lie_bond_cm_self); both sides are continuous on ℋ, so no locality or bound on B is needed. For a real diagonal B in a frame containing j-1, j, j+1 the first formula reads ⟨i[e_j, B], 𝓔_{j-1}⟩ = 2E[B 1{w_j = w_{j+1}}] - 2dE[B 1{w_{j-1} = w_j = w_{j+1}}] (inner_adB_dvec_enV). The vanishing for l ∉ {j-1, j}: for every B when the supports are disjoint (inner_adB_enV_far), for every real diagonal B depending on finitely many letters (inner_adB_dvec_enV_eq_zero, from overlap_eq_zero in a common frame), and for every ‖·‖-limit of these (inner_adB_enV_eq_zero_of_tendsto). Through local approximants, ⟨j^σ_0, 𝓔_{-1}⟩ = -4v/d for B = σ_1 (inner_jHid_enV), which is what thm:hidden uses."
+    - source: "lem:colour-chain"
+      line: 2163
+      kind: lemma
+      title: "Colours on the two-measurement law"
+      lean: "Kpz.Singlet.Branch.seg_sq_le; Kpz.Singlet.Branch.seg_sq_ge; Kpz.Singlet.Branch.seg_four_le; Kpz.Singlet.Branch.pairW_eq; Kpz.Singlet.statW; Kpz.Singlet.statW_eq; Kpz.Singlet.Branch.word; Kpz.Singlet.Branch.sum_word; Kpz.Singlet.Branch.altSum; Kpz.Singlet.Branch.seg_sq_eq; Kpz.Singlet.sum_pow_dist_eq; Kpz.Singlet.le_sum_pow_dist; Kpz.Singlet.sum_pow_dist_le; Kpz.Singlet.Branch.seg_sq_bounds"
+      module: "Kpz/Singlet/ColourChain.lean"
+      status: partial
+      note: "Stated for the library's weighted families of branches with their recolouring symmetries (Kpz.Singlet.Branch, which takes the place of the automorphisms of lem:path-action (ii)), given coarse data T (invariant under all recolourings) and M consecutive depths s, …, s+M-1 between kk and ll (module Kpz/Singlet/ColourChain.lean). The conditional law: the colours at these depths have the law of the stationary chain P, an admissible sequence having the weight d⁻¹(d-1)^{-(M-1)} (sum_word, statW_eq; the one-step symmetry is pairW_eq). eq:colour-variance: E[𝒥²; T] = χ Σ_{i,i'<M} r^{|i-i'|} E[T] for 𝒥 = Σ_{i<M} (-1)^i q(η_i) (seg_sq_eq), Σ_{i,i'<M} r^{|i-i'|} = M + 2Σ_{h=1}^{M-1}(M-h)r^h (sum_pow_dist_eq), and χM E[T] ≤ E[𝒥²; T] ≤ χM/v E[T] (seg_sq_bounds). For segments with coarse random ends: the second-moment bounds χM and 3χM (Kpz.Singlet.Branch.seg_sq_le, seg_sq_ge) and a fourth-moment bound (seg_four_le, module Kpz/Singlet/Fourth.lean). Not formalized: the statement for the geodesic from x_j to x'_{j'} under p_t (two branches joined at a turn, conditioning on the orbit of the pair of paths), and the bound E[|𝒥|^s | M] ≤ C(χM)^{s/2} for s ∉ {2, 4}."
+    - source: "thm:singlet-transfer"
+      line: 2191
+      kind: theorem
+      title: "Transfer law in finite volume"
+      lean: "Kpz.Singlet.singlet_transfer; Kpz.Singlet.singlet_transfer_rpow; Kpz.Singlet.pairAvg_rpow_le"
+      module: "Kpz/Singlet/Transfer.lean"
+      status: partial
+      note: "Moments of order 1, 2 and 4 and the probability bound (singlet_transfer). For every s > 0 the lower bound E|𝒥|^s ≥ δ(cχ√|t|)^{s/2}, and for 0 < s ≤ 4 the upper bound E|𝒥|^s ≤ (C(χ√|t|)²)^{s/4} (singlet_transfer_rpow: the probability bound, and Lyapunov's inequality pairAvg_rpow_le applied to the fourth moment). Not formalized: the upper bound for s > 4, which needs the conditional moment bound of lem:colour-chain for every order and E M^p ≤ C_p N^{p/2} for every p."
+    - source: "lem:singlet-response"
+      line: 2204
+      kind: lemma
+      title: "Weak polarization step"
+      lean: "Kpz.Singlet.response_identity; Kpz.Experiment.frame_response; Kpz.Singlet.singlet_response_finite; Kpz.Experiment.hasDerivAt_polarization; Kpz.Experiment.wall_response; Kpz.Singlet.singlet_response"
+      module: "Kpz/Singlet/Closing.lean"
+      status: proved
+      note: "For every Hermitian nearest-neighbour bond conserving a traceless Hermitian charge q: on Λ_n = [1-n, n], the derivative of the product state at μ = 0 and the finite-chain identity give ‖A_n‖² (frame_response); on the infinite chain, 𝒫_μ(t) = ω_μ(∫_0^t τ_u(j_0) du) is differentiable at μ = 0 with derivative V(t) (hasDerivAt_polarization), the product state being evaluated on the word expansion of ∫_0^t τ_u(j_0) du, as in thm:wall (i): on local vectors this is the finite-volume product state (productState_local), and 𝒫_μ(t) is the limit of the finite-volume values. For the singlet-projector chain also in matrices on the open chain of 2n sites (singlet_response_finite) and with V(t) = χ X_1(t) (singlet_response)."
+    - source: "lem:hidden"
+      line: 2222
+      kind: lemma
+      title: "Properties of the hidden density"
+      lean: "Kpz.Singlet.hiddenDensity; Kpz.Singlet.sigma; Kpz.Singlet.sigmaR; Kpz.Singlet.tau_evtLoc; Kpz.Singlet.sigmaR_sub_sigma_sq_le; Kpz.Singlet.EL_aDen; Kpz.Singlet.norm_aDen_sq; Kpz.Singlet.aHid_mem_Kf; Kpz.Singlet.EL_sigmaR; Kpz.Singlet.adB_sigma_eq_zero; Kpz.Singlet.adB_sigma_pair; Kpz.Singlet.graphK_aHid; Kpz.Singlet.jR_entries; Kpz.Singlet.EL_jHid; Kpz.Singlet.jHat_mem_Kf; Kpz.Singlet.norm_jHid_sq; Kpz.Singlet.inner_jHid"
+      module: "Kpz/Singlet/HiddenCurrent.lean"
+      status: partial
+      note: "For d ≥ 3, for the Temperley–Lieb chain on the word space (Kpz.Singlet.tlB, the bond sBond 1). σ_m is represented as a vector of ℋ: the limit of the diagonal vectors of the approximants σ^{(r)}_m of (ii) (sigmaR; sigLoc r m ω = -1 iff ω_m is the last letter of the reduced word of ω_{m-r}⋯ω_{m-1}, the first letter if that word is empty), with 𝖲^n σ_m = σ_{m+n} and σ_m ∈ ℋ_{(-∞,m]}; the end of the backward walk and the Busemann function are not formalized; the manuscript's (ii) is what identifies this definition with the Busemann one. The law in (i) is stated for the approximants: for every r, σ^{(r)}_j, …, σ^{(r)}_{j+n-1} are independent with P(σ^{(r)} = -1) = 1/d (tau_evtLoc), and only the closeness of σ^{(r)} to σ passes to σ through (ii): ‖σ^{(r)}_m - σ_m‖² ≤ C(17/18)^r, a quarter of which is the probability that they differ; the exponential bound comes from E(2/3)^{R_n} ≤ (17/18)^n (avg_pow_dep_le) instead of Hoeffding's inequality. The commutators [e_l, ·] are bounded operators on ℋ (adB); a ∈ D(K) is GraphK: (a, Ka) lies in the closure of the graph of K on local vectors. The boundedness of j^σ_0 as an operator and its matrix elements are stated for its approximants i[e_0, σ^{(r)}_1] (jR_entries); the partial trace, ĵ ∈ 𝒦_f, the norm and the orthogonality of translates are stated for j^σ_0 itself. Missing: the i.i.d. law of (i) for σ itself, and the boundedness of j^σ_0 as an operator and its matrix elements (stated only for the approximants)."
+    - source: "lem:anchored"
+      line: 2241
+      kind: lemma
+      title: "Anchored generator"
+      lean: "Kpz.Singlet.Kp; Kpz.Singlet.Km; Kpz.Singlet.norm_Kp_le; Kpz.Singlet.norm_Km_le; Kpz.Singlet.Kfib; Kpz.Singlet.isSelfAdjoint_Kfib; Kpz.Singlet.isGen_fibK; Kpz.Singlet.isGen_fib_iff; Kpz.Singlet.hasSum_Uf; Kpz.Singlet.isGen_aHid; Kpz.Singlet.Kd; Kpz.Singlet.isSelfAdjoint_Kd; Kpz.Singlet.norm_Bk_sub_le; Kpz.Singlet.PE; Kpz.Singlet.VE; Kpz.Singlet.aK_mem_kerK0; Kpz.Singlet.Kd_aHid; Kpz.Singlet.VE_aHid; Kpz.Singlet.enK; Kpz.Singlet.ebK; Kpz.Singlet.ccK; Kpz.Singlet.isGen_enK; Kpz.Singlet.enK_mem_kerK0; Kpz.Singlet.Kp_Km_enK; Kpz.Singlet.Kd_enK"
+      module: "Kpz/Singlet/Anchored.lean"
+      status: proved
+      note: "For every Hermitian nearest-neighbour bond on the word space, the bound M of the bond playing the role of ‖h‖. K_+B = 𝖲^{-1}(1 - E_{(-∞,0]})[h_{01}, B] and K_-B = 𝖲E_{(-∞,-1]}[h_{-1,0}, B] are bounded on 𝒦_f with norm at most 2M (Kp, Km). K(k) (Kfib) is the generator of the unitary group t ↦ U_t[k], the fiber of U_t = e^{itK} at k: (x, y) is in its graph iff t ↦ U_t[k]x has derivative iy at t = 0. It is self-adjoint (isSelfAdjoint_Kfib); the local elements of 𝒦_f are analytic vectors with a common radius (hasSum_Uf) and form a core. It is a version of the fiber of K: for local B ∈ ℋ_0, B[k] ∈ D(K(k)) and K(k)B[k] = (KB)[k] (isGen_fibK). D(K(k)) = D(K(0)) and K(k) = K(0) + (e^{ik}-1)K_+ + (e^{-ik}-1)K_- on it (isGen_fib_iff). For d ≥ 3 and the Temperley–Lieb chain (Kpz.Singlet.tlB): a ∈ D(K(k)) and K(k)a = i(e^{ik}-1)ĵ for every k (isGen_aHid). The part of eq:VE that concerns a is also proved: K' = i(K_+ - K_-) (Kd) is bounded and self-adjoint, ‖K(k)x - K(0)x - kK'x‖ ≤ 12Mk²‖x‖ (norm_Bk_sub_le), P (PE) is the orthogonal projection onto ker K(0) = {x : U_t[0]x = x for all t} and V_E = PK'P (VE); a ∈ Ran P, K'a = -ĵ and V_E a = -Pĵ. Ẽ = 𝖲^{-2}𝓔_0 = 𝓔_{-2}, ẽ = 𝖲^{-1}ē_0 = ē_{-1} and C̃ = 𝖲^{-2}C_0 = C_{-2} (enK, ebK, ccK, module Kpz/Singlet/EnergyAnchored.lean) lie in 𝒦_f by lem:energy-current (ii), and K(k)Ẽ = i(e^{ik}-1)(2e^{-ik}ẽ - C̃) for every k (isGen_enK), from K𝓔_{-2} = i(g_{-1} - g_{-2}) (lem:energy-current (i) on the infinite chain, Kfun_enV) and isGen_fibK. Hence Ẽ ∈ Ran P (enK_mem_kerK0); comparing the identity with K(k) = K(0) + (e^{ik}-1)K_+ + (e^{-ik}-1)K_- at k = π and k = π/2 gives K_+Ẽ = -iC̃ and K_-Ẽ = -2iẽ (Kp_Km_enK), so K'Ẽ = -(2ẽ - C̃) (Kd_enK), which completes eq:VE."
+    - source: "lem:euler"
+      line: 2256
+      kind: lemma
+      title: "Euler limit"
+      lean: "Kpz.Singlet.euler_limit; Kpz.Singlet.tendsto_euler_abstract; Kpz.Singlet.expOp"
+      module: "Kpz/Singlet/Euler.lean"
+      status: proved
+      note: "For every Hermitian nearest-neighbour bond on the word space. e^{iLK(k)} is the fibre dynamics U_L(k) (Kpz.Setting.Bond.Uf), whose generator is K(k) (Kpz.Singlet.Kfib); P and V_E are as in lem:anchored (Kpz.Singlet.PE, Kpz.Singlet.VE), and e^{iξV_E} is the exponential series of the bounded operator iξV_E (expOp). The proof differs from the manuscript's: no Dyson series and no mean ergodic theorem. Along χ(σ) = e^{iσξV_E}ψ the defect of the equation d/dσ x = iLK(ξ/L)x is -iξ(1-P)K'χ(σ) + O(1/L). Since K(0) is self-adjoint, ker K(0)^⊥ is the closure of the range of K(0), so a polynomial corrector L^{-1}c(σ) with K(0)c(σ) close to -ξ(1-P)K'χ(σ) makes the defect small. The mean value inequality for σ ↦ U_{-Lσ}(ξ/L)(χ(σ) + L^{-1}c(σ)) then gives the limit. The argument is stated for an abstract Hilbert space (tendsto_euler_abstract): unitary groups W_L whose generators are T + B_L on D(T), with ‖L B_L - A‖ = O(1/L)."
+    - source: "thm:hidden"
+      line: 2273
+      kind: theorem
+      title: "Hidden transfer and the coefficient"
+      lean: "Kpz.Singlet.tendsto_hidV; Kpz.Singlet.dB_le; Kpz.Singlet.diffCoef_le; Kpz.Singlet.hidV; Kpz.Singlet.hidV_eq; Kpz.Singlet.hidV_neg; Kpz.Singlet.tendsto_hidV_atTop; Kpz.Singlet.muA; Kpz.Singlet.charFun_muA; Kpz.Singlet.muA_real_univ; Kpz.Singlet.dB; Kpz.Singlet.diffCoef; Kpz.Singlet.isSelfAdjoint_VE; Kpz.Singlet.uGroup_expOp; Kpz.Singlet.integral_euler_eq; Kpz.Singlet.integrable_abs_muA; Kpz.Singlet.integral_sq_muA_le; Kpz.Singlet.integral_sq_le_of_norm_sub_le; Kpz.Singlet.tendsto_window_Dk; Kpz.Singlet.integral_brillouin_scale; Kpz.Singlet.integral_ker_eq; Kpz.Singlet.integral_two_sub_two_cos_div_sq; Kpz.Singlet.fibL2_U_Kf; Kpz.Singlet.le_dB; Kpz.Singlet.le_diffCoef; Kpz.Singlet.inner_VE_aK_enK; Kpz.Singlet.inner_jHid_enV; Kpz.Singlet.norm_inner_self_le; Kpz.Singlet.two_re_inner_le; Kpz.Singlet.integral_abs_sm_le"
+      module: "Kpz/Singlet/HiddenTransfer.lean"
+      status: proved
+      note: "For d ≥ 3 and the Temperley–Lieb chain (Kpz.Singlet.tlB). V_σ(t) = ‖∫_0^t τ_u(j^σ_0) du‖² (hidV), the integral being the Bochner integral in ℋ of u ↦ U_u j^σ_0. eq:dB: V_E is self-adjoint (isSelfAdjoint_VE), so s ↦ e^{isV_E} is a unitary group (uGroup_expOp); μ_a (muA) is its spectral measure at a (Stone's theorem and the spectral theorem, Kpz.Inputs.spectral), i.e. the finite measure with ∫ e^{isw} dμ_a(w) = ⟨a, e^{isV_E}a⟩ (charFun_muA), of mass 4(d-1)/d² = 1 - v² (muA_real_univ); d_B = ∫ |w| dμ_a (dB) and 𝒟 = d_B/(2v²) (diffCoef). Proved: the Plancherel formula V_σ(t) = ∫ ‖(U_t(k) - 1)a‖²/D_k² dk/2π (hidV_eq, via the fibre of U_t on 𝒦_f, fibL2_U_Kf); V_σ(-t) = V_σ(t); V_σ(t)/|t| → d_B as |t| → ∞ (tendsto_hidV): dominated convergence on |ξ| ≤ πt with the bound min(π²‖a‖²/ξ², ‖ĵ‖²) (tendsto_window_Dk), lem:euler for the pointwise limit, Fubini and ∫ (2 - 2cos ξw)/ξ² dξ = 2π|w| (integral_two_sub_two_cos_div_sq), the constant ∫ (1 - cos y)/y² dy = π being derived from the Fejér identity (integral_ker_eq); the upper bounds d_B ≤ 4√2(d-1)/d² (dB_le) and 𝒟 ≤ 2√2(d-1)/(d-2)² (diffCoef_le), from ∫ w² dμ_a ≤ ‖V_E a‖² ≤ ‖ĵ‖² (Fatou's lemma, integral_sq_muA_le) and |w| ≤ (λw² + λ⁻¹)/2 with λ = ‖a‖/‖ĵ‖. The lower bounds d_B ≥ 4v²/(d²-1) (le_dB) and 𝒟 ≥ 2/(d²-1) (le_diffCoef), module Kpz/Singlet/HiddenLower.lean: ⟨V_E a, Ẽ⟩ = -⟨ĵ, Ẽ⟩ = 4v/d (inner_VE_aK_enK, by eq:VE and Ẽ ∈ Ran P), where ⟨j^σ_0, 𝓔_{-1}⟩ = -4v/d (inner_jHid_enV) comes from the first formula of lem:overlap on the infinite chain (inner_adB_dvec_enV) with B = σ_1 instead of σ_{-1} + σ_0: i[e_0, σ_1] = j^σ_0 by definition, and for the approximants σ^{(r)}_1, τ(σ^{(r)}_1 e_{-1}e_0) = v/d² exactly (on {w_{-1} = w_0} the steps -1, 0 backtrack) while τ(σ^{(r)}_1 e_0) = -v/d up to the probability that the walk of the past is within distance one of the root. The Cauchy–Schwarz step is proved for a bounded self-adjoint operator A with spectral measures μ_x: |⟨x, Ax⟩| ≤ ∫ |w| dμ_x (norm_inner_self_le, from |e^{iθ} - 1| ≤ |θ|); the parallelogram law for μ_x and μ_{tx} = t²μ_x give 2 Re⟨x, Ay⟩ ≤ s ∫ |w| dμ_x + s⁻¹ ∫ |w| dμ_y for s > 0 (two_re_inner_le); and ∫ |w| dμ_x ≤ ‖x‖ ‖Ax‖ (integral_abs_sm_le). With ‖Ẽ‖² = 2(1 - d⁻²) and ‖V_E Ẽ‖ ≤ ‖2ẽ - C̃‖ = (8(1 - d⁻²))^{1/2} (lem:energy-current (iii)) this gives the bound."
+    - source: "lem:height"
+      line: 2306
+      kind: lemma
+      title: "Height function"
+      lean: "Kpz.Singlet.height; Kpz.Singlet.cutCharge; Kpz.Singlet.height_second_diff; Kpz.Singlet.height_zero; Kpz.Singlet.chi_mul_height_zero; Kpz.Singlet.height_neg; Kpz.Singlet.singlet_height_neg; Kpz.Singlet.singlet_ct_neg; Kpz.Singlet.re_inner_qv_Nt; Kpz.Singlet.tendsto_inner_qv; Kpz.Singlet.norm_Nt_add_cutCharge_sq; Kpz.Singlet.singlet_norm_Nt_add_cutCharge_sq; Kpz.Singlet.pairAvg_sq_sub_diagonal; Kpz.Singlet.hs_gauge_cut; Kpz.Singlet.qL_toNat_eq; Kpz.Singlet.tendsto_pairAvg_cut_sq; Kpz.Singlet.tlH_submatrix_revCfg; Kpz.Singlet.pairAvg_cut_neg; Kpz.Singlet.abs_sqrt_cutVar_succ_sub_le; Kpz.Singlet.abs_sqrt_height_sub_le"
+      module: "Kpz/Singlet/Height.lean"
+      status: proved
+      note: "For every Hermitian nearest-neighbour bond conserving a Hermitian, traceless one-site charge q, with c_t = Kpz.Setting.Bond.ct, h_t(r) = Σ_x |r - x| c_t(x) (height), Q_r (cutCharge) and 𝒜 = ∫_0^t τ_u(j_0) du (Kpz.Setting.Bond.Nt). (i): h_t(r+1) - 2h_t(r) + h_t(r-1) = 2c_t(r) (height_second_diff), h_t(0) = X_1(t) and χh_t(0) = V(t) (height_zero, chi_mul_height_zero), and h_t(-r) = h_t(r) whenever c_t is even (height_neg). For the singlet-projector chain c_t(-x) = c_t(x) and h_t(-r) = h_t(r) are proved (singlet_ct_neg, singlet_height_neg) by another route than the manuscript's: the reflection of the open Temperley–Lieb chain preserves p_t (tlH_submatrix_revCfg) and, with the conservation of the total staggered charge, exchanges the cuts n + r and n - r (pairAvg_cut_neg), so the limit form of (iii) gives h_t(r) = h_t(-r). (ii): ‖𝒜 + Q_r‖² = χh_t(r) for every r ∈ ℤ (norm_Nt_add_cutCharge_sq; singlet_norm_Nt_add_cutCharge_sq for the singlet-projector chain). The proof compares the increments in r of both sides (Q_r = Q_{r-1} + q_r) and uses no reflection symmetry; in Re⟨q_y, 𝒜⟩ = χ(Σ_{u<y} c_t(u) - 1{y ≥ 1}) (re_inner_qv_Nt) the boundary term of the telescoped continuity equation vanishes by Bessel's inequality for the orthogonal family (q_x) (tendsto_inner_qv) instead of eq:LR-local. (iii) is proved in the limit form E_{p_t}[(F(x'_n) - F(x_{n+r}))²] → χh_t(r) as n → ∞, for every r ∈ ℤ (tendsto_pairAvg_cut_sq, module Kpz/Singlet/HeightOpen.lean), through the two-function form of eq:singlet-twomeas (pairAvg_sq_sub_diagonal), the gauge of lem:alternating at two cuts (hs_gauge_cut) and Kpz.Setting.Bond.tendsto_frameTransfer. The rate of (iii) is proved with v_LR = 40d and C = 64d/3: |(χh_t(r))^{1/2} - (E_{p_t}[(F(x'_n) - F(x_{n+r}))²])^{1/2}| ≤ (64/3) d √χ |t| e^{40d|t|} 4^{-n} for |r| ≤ n - 1 and every real t (abs_sqrt_height_sub_le, module Kpz/Singlet/Gauss/HeightRate.lean). Instead of comparing the open chain with the infinite chain through eq:LR-local, the chain of 2n sites is placed in the middle of the chain of 2n + 2 sites, where the open-chain Lieb–Robinson comparison (Kpz.Singlet.window_compare) changes the square root of the expectation by at most 16 d √χ |t| e^{40d|t|} 4^{-n} (abs_sqrt_cutVar_succ_sub_le); the sum of these steps passes to the limit form."
+    - source: "lem:projection"
+      line: 2344
+      kind: lemma
+      title: "Projection onto the endpoint geodesic"
+      lean: "Kpz.Singlet.projP_add_projB; Kpz.Singlet.tdist_sub_projP; Kpz.Singlet.avg_projB_tail; Kpz.Singlet.avg_projB_pow_le"
+      module: "Kpz/Singlet/Gauss/Tree.lean"
+      status: partial
+      note: "Vertices of the tree are reduced words (List (Fin d)), |x| is the length, dist = tdist (|u| + |u'| - 2 cpl u u'), p(x) = projP y x = cpl x y and β(x) = projB y x = |x| - cpl x y. (i) is proved for all words x, x', y (projP_add_projB, tdist_sub_projP). (ii) is proved for d ≥ 3 (the setting of the singlet-projector chain) with the weaker bound P(β(x_j) ≥ k) ≤ (d-1)^{-k} instead of [d(d-1)^{k-1}]^{-1} (avg_projB_tail, from the dip bound Kpz.Singlet.avg_dip_tail and β(x_j) ≤ |x_j| - min_{j≤l≤N} |x_l|); the consequence used later, E β(x_j)^m ≤ C_m for every m, is proved (avg_projB_pow_le, C_m = Σ_k (k+1)^m 2^{-k-1}). Not formalized: the constant [d(d-1)^{k-1}]^{-1} of (ii)."
+    - source: "lem:profile-comparison"
+      line: 2363
+      kind: lemma
+      title: "Profile and depth difference"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:chf"
+      line: 2405
+      kind: lemma
+      lean: "Kpz.TraceState.n2_expI_sub_le; Kpz.TraceState.norm_tau_expI_sub_le; Kpz.TraceState.norm_tau_twist_sub_le; Kpz.TraceState.norm_tau_expI_pair_sub_le; Kpz.TraceState.cocycle_unitary; Kpz.TraceState.norm_sub_le_of_cocycle"
+      module: "Kpz/TraceState/Chf.lean"
+      status: partial
+      note: "In finite volume: elements of 𝔄_{[1,N]} are matrices Op d N on Config d N, τ = tr/d^N (Kpz.TraceState.tau), ‖Z‖₂ = (τ(Z*Z))^{1/2} (Kpz.TraceState.n2), e^{isX} = expI X s and τ^N_t = evo H t. (i) n2_expI_sub_le, norm_tau_expI_sub_le; (ii) for τ^N_t, i.e. for the conjugation by e^{itH} with any Hermitian H (norm_tau_twist_sub_le); (iii) norm_tau_expI_pair_sub_le; (iv) for solutions W, W♭ of W' = iWA(s) given as differentiable matrix functions: unitarity (cocycle_unitary) and ‖W(t) - W♭(t)‖ ≤ |∫_0^t ‖A(s) - B(s)‖ ds| in the Hilbert–Schmidt norm (norm_sub_le_of_cocycle). Not formalized: the infinite-chain form of (ii) (τ_t on 𝔄), the existence of the solutions in (iv), and (iv) in the operator norm."
+    - source: "lem:block-clt"
+      line: 2419
+      kind: lemma
+      title: "Block central limit theorem in the trace state"
+      lean: "Kpz.TraceState.block_clt; Kpz.TraceState.block_clt_bound; Kpz.TraceState.hs_sum_le"
+      module: "Kpz/TraceState/BlockCLT.lean"
+      status: proved
+      note: "For each L of the sequence the finitely many α_l, β_l lie in the algebra of a finite chain, identified with Op d N_L (N_L arbitrary; sites Fin N_L, I_L = [lo, lo + n), 𝔄_{[l-R,l]} = matrices local on win R l, IsLoc), with τ = tr/d^{N_L} and ‖·‖ the operator norm of the matrix (opN, the C*-norm of 𝔄_Λ). block_clt is the statement along any sequence L_j → ∞. eq:finite-range-l2 is hs_sum_le. The proof bounds the error explicitly for a fixed block length ℓ (block_clt_bound: |τ(e^{-iθA}e^{iθY}) - e^{-θ²‖Y-A‖₂²/2}| ≤ blockErr R κ θ ℓ L, a term O(ℓ^{-1/2}) plus terms O(ℓ²L^{-1/2}) and O(ℓL^{-1})) and lets L → ∞ and then ℓ → ∞, instead of ℓ = ⌈L^{1/5}⌉."
+    - source: "prop:euler-clt"
+      line: 2448
+      kind: proposition
+      title: "Gaussian fluctuations on the Euler scale"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:twist"
+      line: 2504
+      kind: lemma
+      title: "Twists at one bond"
+      lean: "Kpz.Singlet.conj_tlH_two; Kpz.Singlet.conj_tlH_one; Kpz.Singlet.pairE_twist_two; Kpz.Singlet.pairE_twist_one; Kpz.Singlet.pairE_eq_tau; Kpz.Singlet.sigN; Kpz.Singlet.twistR; Kpz.Singlet.twEv; Kpz.Singlet.twEv_congr; Kpz.Singlet.stepS_eq_sigN; Kpz.Singlet.avg_not_twEv; Kpz.Singlet.n2_stepS_sub_sigN_sq; Kpz.Singlet.n2_twistD_sub_twistR_sq"
+      module: "Kpz/Singlet/Gauss/Twist.lean"
+      status: proved
+      note: "(i) is proved on the open chain of L sites, for distinct 1 ≤ j, j' ≤ L (the manuscript takes j, j' ∈ [2, N-1]): e_j = bond (j - 1) (0-indexed sites), R_j = dep w j, ς_j = stepS j, Δ_j(θ) = twistD j θ, e^{if} = dexp f; E_{p_t} is the sum over pairs with the two-measurement weight tw divided by d^L, τ = TraceState.tau. pairE_eq_tau is the identity E_{p_t} e^{i(f(w') - f(w))} = τ(e^{it e^{-if}H e^{if}} e^{-itH}) for real diagonal f. (ii) is proved for d ≥ 3 and r + 2 ≤ j ≤ L (module Kpz/Singlet/Gauss/TwistLocal.lean): σ^{(r)}_j = sigN r j is -1 iff w_j is the last letter of red(w_{j-r} ⋯ w_{j-1}) (iff w_j is the first letter 0 when this word is empty), Δ^{(r)}_j(θ) = twistR r j θ, and G_j = twEv r j is the event that R_{j-1} ≠ 0 and red(w_{j-r'} ⋯ w_{j-1}) has length at least 2 for r ≤ r' ≤ j - 2. G_j depends only on w_1, …, w_{j-1} (twEv_congr), ς_j = σ^{(r)}_j on G_j (stepS_eq_sigN), P(G_j^c) ≤ 28(17/18)^r (avg_not_twEv), ‖ς_j - σ^{(r)}_j‖₂² ≤ 4 · 28(17/18)^r (n2_stepS_sub_sigN_sq) and, for j + 1 ≤ L, ‖Δ_j(θ) - Δ^{(r)}_j(θ)‖₂² ≤ 4d · 28(17/18)^r (n2_twistD_sub_twistR_sq). The bound on P(G_j^c) is proved by another route than the manuscript's: prepending a letter to a reduced word of length at least two does not change its last letter, so on G_j the last letter of red(w_{j-r'} ⋯ w_{j-1}) is the same for r ≤ r' ≤ j - 1, and P(G_j^c) ≤ P(R_{j-1} = 0) + Σ_{r' ≥ r} P(R_{r'} ≤ 1) is bounded with Kpz.Singlet.avg_dep_le_le; the probability that the walk revisits x_{j-1} is not used."
+    - source: "lem:factorize"
+      line: 2521
+      kind: lemma
+      title: "Factorization and translation"
+      lean: "Kpz.Singlet.factorize; Kpz.Singlet.translate; Kpz.Singlet.sites; Kpz.Singlet.coc; Kpz.Singlet.hasDerivAt_coc; Kpz.Singlet.norm_coc_sub_le; Kpz.Singlet.lieb_robinson_core; Kpz.Singlet.lr_window_core; Kpz.Singlet.norm_evo_tlH_sub_win_le; Kpz.Singlet.norm_coc_tlH_sub_win_le; Kpz.Singlet.relabel; Kpz.Singlet.relabel_expI; Kpz.Singlet.tau_relabel; Kpz.Singlet.relabel_win"
+      module: "Kpz/Singlet/Gauss/Factorize.lean"
+      status: proved
+      note: "On the open chain of L sites (sites 0, …, L-1), for Hermitian Δ_i acting on intervals X_i = {p_i, …, q_i} of sites (Kpz.TraceState.IsLoc (sites p_i q_i) Δ_i), W(t) = expI (tlH d L + Δ₁ + Δ₂) t * expI (tlH d L) (-t) and W_i(t) likewise. First part (factorize): if the 𝔯-neighbourhoods of X₁ and X₂ are disjoint (q₁ + 2𝔯 < p₂, 𝔯 ≥ 1), then |τ(W(t)) - τ(W₁(t))τ(W₂(t))| ≤ 2|t|(|X₁| ‖Δ₁‖₂ + |X₂| ‖Δ₂‖₂) e^{16d|t|} 4^{-𝔯}: C_LR = 1 and v_LR = 16d, the factor e^{-𝔯} is 4^{-𝔯}, and the norm of Δ_i is the normalized Hilbert–Schmidt norm Kpz.TraceState.n2, which is at most the operator norm (Kpz.TraceState.n2_le_opN). Second part (translate): for Hermitian Δ acting on p, …, q and Δ' acting on p + s, …, q + s with relabel π Δ' = Δ, where the permutation π of the sites maps k to k - s on the 𝔯-neighbourhood of p + s, …, q + s and both 𝔯-neighbourhoods lie in the chain (𝔯 ≤ p, q + s + 𝔯 < L), the traces of the two cocycles differ by at most 2|t|(q + 1 - p) ‖Δ‖₂ e^{16d|t|} 4^{-𝔯}. relabel π A is the matrix with entries A(w ∘ π, w' ∘ π), the finite-volume form of the translation 𝖲. The proof follows the manuscript with the window Hamiltonian of the bonds acting on the 𝔯-neighbourhood in place of the partial trace: the cocycle coc H B s = e^{is(H+B)}e^{-isH} solves W' = iWτ^H_s(B) (hasDerivAt_coc), lem:chf (iv) bounds the difference of two cocycles (norm_coc_sub_le), and the Lieb–Robinson bound with the length of the support as a prefactor (lieb_robinson_core for an interaction split into shells, lr_window_core for the Temperley–Lieb chain, module Kpz/Singlet/Gauss/LRCore.lean) gives ‖τ^N_s(Δ) - τ^{H_𝔯}_s(Δ)‖ ≤ |X| ‖Δ‖ e^{16d|s|} 4^{-𝔯} (norm_evo_tlH_sub_win_le) and the bound on the cocycles (norm_coc_tlH_sub_win_le). In the translation part the infinite-volume dynamics is not used: relabelling the sites preserves τ, commutes with the exponential (tau_relabel, relabel_expI) and maps the window Hamiltonian of Δ' to that of Δ (relabel_win)."
+    - source: "thm:depth-clt"
+      line: 2541
+      kind: theorem
+      title: "Central limit theorem for the depth difference"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:singlet-gauss"
+      line: 2581
+      kind: theorem
+      title: "Gaussian profile"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:profile-tail"
+      line: 2602
+      kind: lemma
+      title: "Tails of the height function"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:singlet-spectral"
+      line: 2648
+      kind: theorem
+      title: "Spectral consequences of the Gaussian profile"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:markov-clt"
+      line: 2711
+      kind: lemma
+      title: "Central limit theorem for the colour chain"
+      lean: "Kpz.Singlet.Colour.tendsto_lawS; Kpz.Singlet.Colour.charFun_lawS; Kpz.Singlet.Colour.tendsto_chf; Kpz.Singlet.Colour.chf_err_le; Kpz.Singlet.Colour.norm_chf_sub_le; Kpz.Singlet.Colour.norm_block_chf_sub_le; Kpz.Singlet.Colour.norm_avg_decouple_le; Kpz.Singlet.Colour.cE_qq"
+      module: "Kpz/Singlet/Gauss/MarkovCLT.lean"
+      status: proved
+      note: "The stationary chain (η_1, …, η_M) is the word c : Fin M → Fin d under chainPMF, the law of (a, c) with weight d⁻¹ Π_i P(c_{i-1}, c_i), c_{-1} = a uniform, P(a, b) = 1{a ≠ b}/(d - 1); S_M = Sm q M with the signs (-1)^{i+1} of the 0-indexed letters. Hypotheses d ≥ 3 (v = 0 for d = 2), Σ_a q_a = 0 and χ > 0 (q nonzero). lawS is the law of S_M/√(χM/v) as a probability measure on ℝ and tendsto_lawS its weak convergence to gaussianReal 0 1, from tendsto_chf (characteristic functions) by Lévy's continuity theorem. The proof is the block argument with blocks of ℓ = 2m² letters and gaps of g = 2m letters, m = ⌊M^{1/16}⌋, instead of ℓ = ⌈M^{1/5}⌉ and ϱ = ⌈M^{1/10}⌉; decoupling the blocks costs 2K r_0^g in the ℓ∞ operator norm (norm_avg_decouple_le) and chf_err_le is an explicit error bound O(m^{-1/2})."
+    - source: "cor:transfer-law"
+      line: 2723
+      kind: corollary
+      title: "Law of the transferred charge"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:transfer-law-infinite"
+      line: 2751
+      kind: corollary
+      title: "Transfer law on the infinite chain"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "def:tl-poly"
+      line: 2790
+      kind: definition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tl-framework"
+      line: 2802
+      kind: lemma
+      title: "Framework"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tl-paths"
+      line: 2810
+      kind: lemma
+      title: "Paths and the hidden density"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tl-anchored"
+      line: 2823
+      kind: lemma
+      title: "Anchored generator of H^f"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:tl-poly"
+      line: 2875
+      kind: theorem
+      title: "Gaussian profile for Temperley–Lieb polynomials"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tl-height"
+      line: 2892
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tl-twist"
+      line: 2929
+      kind: lemma
+      title: "Twists for H^f"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:tl-depth-clt"
+      line: 2953
+      kind: proposition
+      title: "Depth difference for H^f"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tl-omega"
+      line: 2986
+      kind: lemma
+      title: "The pairing Ω"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:noise-class"
+      line: 3059
+      kind: theorem
+      title: "Two-site colour-conserving generators"
+      lean: "Kpz.Noise.noiseClass"
+      module: "Kpz/Noise/Class.lean"
+      status: proved
+      note: "Stated with finite matrices (Kpz/Noise/Defs.lean, NoiseClass) for rings of L ≥ 3 sites. A one-site jump operator is covered as the two-site operator m ⊗ 1. The stationary state may be any positive definite ρ with tr(ρ 𝓛X) = 0."
+    - source: "lem:noise-pd"
+      line: 3085
+      kind: lemma
+      lean: "Kpz.Noise.noisePD; Kpz.Noise.ip_waveD_resolvent_im"
+      module: "Kpz/Noise/Frequency.lean"
+      status: proved
+      note: "Stated with finite matrices (Kpz/Noise/Defs.lean, NoisePD), for every wave number k = 2πn/L including L | n. Positive definiteness is proved by an induction on contraction semigroups instead of an average of Gram matrices over noise paths; the measure comes from Bochner's theorem (Kpz.Inputs.bochner)."
+    - source: "thm:noise-diffusion"
+      line: 3093
+      kind: theorem
+      title: "Gaussian diffusion with D = r + J²/r"
+      lean: "Kpz.Noise.noiseDiffusion; Kpz.Noise.noise_diffusion_explicit; Kpz.Noise.noiseDiffusionLimit; Kpz.Noise.noiseCauchyLimit; Kpz.Noise.window_of_three_le; Kpz.Noise.noiseDiffusion_of_three_le; Kpz.Noise.noiseDiffusionLimit_of_three_le; Kpz.Noise.noiseCauchyLimit_of_three_le; Kpz.Noise.noiseGaussianLimit; Kpz.Noise.norm_infCorr_le; Kpz.Noise.tendsto_infF"
+      module: "Kpz/Noise/Main.lean"
+      status: proved
+      note: "Stated with finite matrices (Kpz/Noise/Defs.lean and Kpz/Noise/GaussianDefs.lean), with C = 8. The displayed identity, the uniform limit 1/(1+s) and consequence (i) are proved; (i) is stated for bounded continuous test functions, uniformly in L, d and q, and proved by a quantitative Stone–Weierstrass argument instead of tightness. Consequence (ii) is noiseGaussianLimit (Kpz/Noise/GaussianLimit.lean), for t >= 0 and x read modulo L, as in the manuscript; it also states that c_t is absolutely summable (with the bound norm_infCorr_le, in Hilbert-Schmidt norms) and that the sums over x converge. The limit F_infinity(eps p, tau0/eps^2) -> exp(-D p^2 tau0) (tendsto_infF, for p != 0) is proved as in the manuscript's proof, by applying (i) on the rings to cos(s0 y) and min(2, delta |y|). The wavevector is k = 2πn/L with L not dividing n, and the ring length enters the main statements through the hypothesis 2⌊1/κ⌋ + 2 < L; window_of_three_le proves it for every L ≥ 3, and the three *_of_three_le theorems restate the identity, the limit and (i) with L ≥ 3, as in the manuscript. The resolvent is expressed by the bijectivity of w - 𝓛 and the solution Y of (w - 𝓛)Y = e_k."
+    - source: "thm:classical"
+      line: 3161
+      kind: theorem
+      title: "Diagonal derivative forces a random walk"
+      lean: "Kpz.Noise.classicalWalk; Kpz.Noise.classicalWalkLift"
+      module: "Kpz/Noise/Classical.lean"
+      status: proved
+      note: "Stated with finite matrices (Kpz/Noise/Defs.lean, ClassicalWalk and ClassicalWalkLift). As in the manuscript, the ring statement needs no range assumption (the rates are indexed by the ring), and the lift to ℤ needs only that 𝓛q_{x₀} acts on a window of radius R with 2R < L; the diagonal hypothesis may be at any site x₀; the walk on ℤ is tied to the operator dynamics by its projection to the ring, has mean t Σ y c_y and variance t Σ y² c_y, and, if some c_y > 0, a Gaussian limit for bounded continuous test functions. The proof replaces the exact-support decomposition and Schur's lemma by the diagonal entries of the Casimir identity and by commutators."
+    - source: "thm:directed"
+      line: 3185
+      kind: theorem
+      title: "Covariance decomposition"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ext:BFP"
+      line: 3197
+      kind: external
+      title: "Stationary TASEP two-point function"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tagged"
+      line: 3207
+      kind: lemma
+      title: "Tagged particle"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:directed"
+      line: 3225
+      kind: corollary
+      title: "KPZ fraction"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:directed-states"
+      line: 3237
+      kind: proposition
+      title: "Same symmetry, same dynamics, different stationary states"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:directed-groups"
+      line: 3248
+      kind: proposition
+      title: "Other compact groups"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:coherent"
+      line: 3262
+      kind: proposition
+      title: "Coherent exchange of the two types"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:magnon"
+      line: 3317
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:contact"
+      line: 3331
+      kind: lemma
+      title: "Contact identity"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:centred-fiber"
+      line: 3347
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:corrector"
+      line: 3361
+      kind: lemma
+      title: "Corrector estimate"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:transverse"
+      line: 3395
+      kind: proposition
+      title: "Transverse charges"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:E-conserved"
+      line: 3415
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:Hb"
+      line: 3453
+      kind: theorem
+      title: "Frequency moments of the reflection-breaking flows"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "def:flow"
+      line: 3486
+      kind: definition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:F-framework"
+      line: 3490
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "The dynamics of Lean (Kpz.Setting.Bond) is built for nearest-neighbour bonds only."
+    - source: "lem:exact-support"
+      line: 3504
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "def:exchange"
+      line: 3518
+      kind: definition
+      title: "Exchange coefficient"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:F-current"
+      line: 3539
+      kind: lemma
+      title: "Currents of a flow"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:channel-u"
+      line: 3557
+      kind: lemma
+      lean: "Kpz.Lax.onesite_i"
+      module: "Kpz/Lax/Lax.lean"
+      status: partial
+      note: "Only u = 0 and the first of the two orders: τ_site(R(0)^*(M ⊗ 1)R(0)) = M - 𝒞M/(dW_0) is lem:onesite (i). The formula at u ≠ 0, the order R(u)(M ⊗ 1)R(u)^*, the spectrum of 𝒩_u and eq:emission are not stated."
+    - source: "lem:emission-chain"
+      line: 3570
+      kind: lemma
+      title: "Emission chain"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:exchange-contact"
+      line: 3591
+      kind: lemma
+      title: "Contacts"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:exchange-contact"
+      line: 3610
+      kind: proposition
+      title: "Contact identity"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:exchange-floor"
+      line: 3630
+      kind: theorem
+      title: "First-moment floor for flows"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:boost"
+      line: 3669
+      kind: lemma
+      title: "Boost identity"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:E-rows"
+      line: 3689
+      kind: corollary
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:F4"
+      line: 3705
+      kind: lemma
+      title: "The boost of the energy current"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:exchange-examples"
+      line: 3721
+      kind: corollary
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:defects"
+      line: 3744
+      kind: theorem
+      title: "Matching any fixed number of defects"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:model"
+      line: 3782
+      kind: proposition
+      title: "Positive model with a misplaced fraction"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:krylov"
+      line: 3808
+      kind: lemma
+      title: "The zero-momentum current spectrum has infinite support"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:moments"
+      line: 3837
+      kind: theorem
+      title: "Moments do not determine the profile"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:reduction (i)"
+      line: 3863
+      kind: lemma
+      title: "Reduction"
+      lean: "Kpz.Transport.fraction_of_first_tail"
+      module: "Kpz/Transport/PositiveFraction.lean"
+      status: partial
+      note: "Abstract-measure version with other constants: assumes the floor (3b/4)ε and concludes (b/4-θ)/A, not the ms (b_d/2-θ)/(2A)."
+    - source: "lem:reduction (ii)"
+      line: 3863
+      kind: lemma
+      title: "Reduction"
+      lean: "Kpz.Transport.positive_fraction_of_critical_current"
+      module: "Kpz/Transport/PositiveFraction.lean"
+      status: partial
+      note: "Only the first “Consequently” (positive fraction in a fixed window for small k ≠ 0). Items (a)-(d), explicit constants and tightness are not stated."
+    - source: "lem:reduction (iii)"
+      line: 3863
+      kind: lemma
+      title: "Reduction"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "name not located."
+    - source: "t2:lem:suff"
+      line: 3916
+      kind: lemma
+      title: "Sufficient conditions for the row inequalities"
+      lean: "Kpz.Transport.Scalar.amplitude_upper; Kpz.Transport.Scalar.tilt_of_clipped; Kpz.Transport.Scalar.row_of_mass_or_product; Kpz.Transport.Scalar.row_of_large_tail; Kpz.Transport.Scalar.two_of_tilt; Kpz.Transport.Scalar.two_of_large_clipped; Kpz.Transport.Scalar.two_parameter_of_scaled"
+      module: "Kpz/Transport/ScalarRows.lean"
+      status: partial
+      note: "For every measure μ on ℝ, with rowAmplitude = 𝒜_{s,u}(h), tiltedCurrent = Λ̃(h) and clippedCurrent = Λ(h); oneRow is kz:eq:row and twoRow is t2:eq:two-param at b = ±1/h (two_parameter_of_scaled passes from all h > 0 to all b). As stated: (ii) (tilt_of_clipped), (iii) with the constants 3/5 and 11/5 (row_of_mass_or_product), and the first sentence of (v) (two_of_tilt, for 0 ≤ D_k ≤ 1/5). With weaker constants: (i) with 6/5 and 3/5 in place of 1.191 and 16/27 (amplitude_upper); (iv) with 16 D_k^{-1/2} in place of 4√2 D_k^{-1/2} and the extra hypothesis D_k ≤ 1/5 (row_of_large_tail); the last sentence of (v) with 16 D_k^{-1/2} in place of 6.6 D_k^{-1/2} (two_of_large_clipped)."
+    - source: "prop:scalar-model"
+      line: 3951
+      kind: proposition
+      title: "Scalar data allow a vanishing fraction"
+      lean: "Kpz.Transport.Scalar.scalar_model; Kpz.Transport.Scalar.Countermodel; Kpz.Transport.Scalar.ScalarData"
+      module: "Kpz/Transport/Scalar.lean"
+      status: partial
+      note: "(a)-(g) are fields of Countermodel/ScalarData for |k| ≤ r. The closing list of inherited conclusions is only partly stated (X_2 growth, resolvent comparison)."
+    - source: "def:chain"
+      line: 4018
+      kind: definition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:scheme-limit"
+      line: 4027
+      kind: proposition
+      title: "Limit of the multiscale recursion"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "t2:thm:models"
+      line: 4057
+      kind: proposition
+      title: "The rapidity-row inequalities at zero wavevector"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:lem:unitary"
+      line: 4105
+      kind: lemma
+      title: "Rows are unitary at every rapidity"
+      lean: "Kpz.Rows.Gate.Trow_unitary; Kpz.Rows.Gate.Tf_unitary"
+      module: "Kpz/Rows/Absorb.lean"
+      status: partial
+      note: "Only u = 0, which is cor:row-unitary (gates with R^* = -R that satisfy the absorption hypothesis; the fibres are unitary at every k). Unitarity at u ≠ 0 and the relation T_aT_b^* = T_b^*T_a are not stated."
+    - source: "mr:lem:sym"
+      line: 4113
+      kind: lemma
+      title: "Reflection"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:lem:current"
+      line: 4128
+      kind: lemma
+      title: "The current under a row"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:thm:one-row"
+      line: 4140
+      kind: theorem
+      title: "Current overlap of one row"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:cor:one-row"
+      line: 4160
+      kind: corollary
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mrp:lem:X"
+      line: 4189
+      kind: lemma
+      title: "Current-reversal inequality"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:prop:collapse"
+      line: 4213
+      kind: proposition
+      title: "Collapse of two rows"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:cor:two-row-charge"
+      line: 4244
+      kind: corollary
+      title: "Two-row charge overlap"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:prop:two-row-current"
+      line: 4255
+      kind: proposition
+      title: "Two-row current overlap"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:cor:multirow"
+      line: 4268
+      kind: corollary
+      title: "Several rows at once"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:prop:pair"
+      line: 4287
+      kind: proposition
+      title: "Paired rows"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:thm:obstruction"
+      line: 4315
+      kind: theorem
+      title: "The multi-row inequalities at zero wavevector"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mrp:thm:tradeoff"
+      line: 4339
+      kind: theorem
+      title: "Trade-off between current reversal and charge cost"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mrp:thm:closure"
+      line: 4362
+      kind: theorem
+      title: "A class that does not nearly reverse the current gives nothing at low frequency"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mrp:cor:rows"
+      line: 4406
+      kind: corollary
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mrp:prop:two-row"
+      line: 4424
+      kind: proposition
+      title: "Products of two rows"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mrp:prop:one-row-inf"
+      line: 4443
+      kind: proposition
+      title: "Exact single-row constant"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:prop:dual-limit"
+      line: 4455
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "mr:lem:nosign"
+      line: 4480
+      kind: lemma
+      title: "No exact sign structure"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "def:simrow"
+      line: 4494
+      kind: definition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:simrow"
+      line: 4502
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:fusion"
+      line: 4524
+      kind: proposition
+      title: "Fusion of two fundamental rows"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:noncontractive"
+      line: 4550
+      kind: lemma
+      title: "The two factors of the fusion are not contractions"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:norm-block-limit"
+      line: 4570
+      kind: proposition
+      title: "Single-row channels on long blocks"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "sc:lem:gate"
+      line: 4606
+      kind: lemma
+      title: "The gate at general rapidity"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "sc:thm:S1"
+      line: 4627
+      kind: theorem
+      title: "Semiclassical limit of rows"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "sc:prop:bond-d2"
+      line: 4671
+      kind: proposition
+      title: "The bond eigenvalue for d = 2"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "sc:prop:sector-exact"
+      line: 4697
+      kind: proposition
+      title: "Exact sector chain"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Tridiagonality, detailed balance and the lower bound on the off-diagonal entries of (p_jl) are lem:sector-chain (ii), (iii) (Kpz.Rows.Finite.pkl_tri, Kpz.Rows.Finite.pkl_db, Kpz.Rows.Finite.pkl_lower). The coefficients A^±_j, the explicit formulas and the limits in (v) are not stated."
+    - source: "sc:lem:symbols"
+      line: 4775
+      kind: lemma
+      title: "Lower symbols"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "sc:thm:comparable"
+      line: 4800
+      kind: theorem
+      title: "Comparable-scale limit of the one-row block norm"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "sc:prop:converse"
+      line: 4851
+      kind: proposition
+      title: "Chains without logarithmic losses"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "sc:prop:cs-chain"
+      line: 4880
+      kind: proposition
+      title: "Chains with logarithmic losses"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ma:prop:bond-d2"
+      line: 4941
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ma:lem:bond-d3"
+      line: 4957
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ma:lem:layers"
+      line: 4969
+      kind: lemma
+      title: "Exit layers"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ma:lem:hierarchy"
+      line: 4987
+      kind: lemma
+      title: "Registers"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ma:lem:depth"
+      line: 4999
+      kind: lemma
+      title: "Depth"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ma:lem:velocity"
+      line: 5024
+      kind: lemma
+      title: "Velocity bound"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ma:prop:first"
+      line: 5040
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ma:prop:normform"
+      line: 5067
+      kind: proposition
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ma:thm:steps"
+      line: 5084
+      kind: theorem
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ext:reps"
+      line: 5118
+      kind: external
+      title: "Representations of compact simple groups"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "No general theory of representations of compact simple groups is stated. The highest-weight theory of GL(n, ℂ) from TauCeti is used only for thm:mixture."
+    - source: "def:lax-family"
+      line: 5129
+      kind: definition
+      title: "Two-eigenvalue Lax family"
+      lean: "Kpz.LaxFamily.IsLaxFamily; Kpz.LaxFamily.LaxData; Kpz.LaxFamily.Setting; Kpz.LaxFamily.permLaxFamily; Kpz.LaxFamily.permLaxFamilyExists; Kpz.LaxFamily.lfFreshR7"
+      module: "Kpz/LaxFamily/Defs.lean"
+      status: proved
+      note: "Stated with finite matrices (Mathlib-only file). The group enters through its represented Lie algebra (structure constants of an orthonormal basis, irreducibility as a trivial commutant, invariance in infinitesimal form); for a simply connected group such as SU(d) this is the same as the manuscript's. Equivalent reformulations: (R4) with g_0 = exp(iΣθ_b D^b); (R5) through a nonnegative supersolution of the first-step equations instead of the expected hitting times; (R6) through symmetric unitaries. permLaxFamily: the permutation chain (Aux_s = Sym^s, h = P, every nonzero real charge) is a Lax family with the constants listed after def:lax-family, including C_coh = 2 and C_fr = 16; g_0 differs from the manuscript's by a central element; (R6) is checked for a diagonal charge and carried to every charge by SU(d) invariance (exists_conj_diag, IsLaxFamily.of_conj, as for thm:wedge). permLaxFamilyExists: for every d ≥ 2 the setting exists (su(d) from an orthonormal basis of traceless Hermitian matrices, with its simplicity, the defining representation and its irreducibility), it has a nonzero real diagonal charge, and every nonzero real charge gives the family. lfFreshR7: (R7) follows from (R1) and (R8) for every Lax data, as the manuscript notes after the definition (lem:lf-fresh)."
+    - source: "lem:lf-onesite"
+      line: 5150
+      kind: lemma
+      title: "General one-site formulas"
+      lean: "Kpz.LaxFamily.lfOnesite; Kpz.LaxFamily.lfOnesiteIII"
+      module: "Kpz/LaxFamily/OneSite.lean"
+      status: proved
+      note: "(i), (ii), (iv) from (R1); (iii) from (R1) and (R2). (iv) in infinitesimal form: R commutes with T^b ⊗ 1 + 1 ⊗ D^b."
+    - source: "lem:lf-current"
+      line: 5170
+      kind: lemma
+      title: "Current"
+      lean: "Kpz.LaxFamily.lfCurrent; Kpz.LaxFamily.bondOf_conserves; Kpz.Setting.Bond.Kfun_qv; Kpz.Setting.Bond.corr_zero; Kpz.Setting.Bond.inner_qv_jv; Kpz.Setting.Bond.inner_jv_jv; Kpz.LaxFamily.iota_bondOf_pos"
+      module: "Kpz/LaxFamily/OneSite.lean"
+      status: proved
+      note: "The two-site facts (lfCurrent): h commutes with q ⊗ 1 + 1 ⊗ q, j is Hermitian, both partial traces of j vanish, χ > 0 and ι > 0. The statements on the infinite chain are proved for every Hermitian nearest-neighbour bond that conserves q (Kpz/Setting/Charge.lean: Kq_x = i(j_x - j_{x-1}), ⟨q_x, q_y⟩ = χδ_xy, ⟨q_x, j_y⟩ = 0, ⟨j_x, j_y⟩ = ιχδ_xy) and applied to the bond of a setting through bondOf_conserves. The swap symmetry PhP = h is not used."
+    - source: "thm:lax-family"
+      line: 5178
+      kind: theorem
+      title: "Part I for two-eigenvalue Lax families"
+      lean: "Kpz.LaxChain.current; Kpz.LaxChain.endpoint; Kpz.LaxChain.floor_exact; Kpz.LaxChain.floor; Kpz.LaxFamily.lfFloorLower; Kpz.LaxChain.freq_moments_iv; Kpz.LaxChain.freq_tail_iii; Kpz.LaxChain.spatial_bounds; Kpz.LaxChain.second_moment; Kpz.LaxChain.bond; Kpz.LaxChain.kappa_le_two_W; Kpz.LaxChain.toLConsts; Kpz.LaxChain.perm_constants; Kpz.LaxFamily.chainData_of_setting; Kpz.Setting.Bond.fibreData; Kpz.Setting.Bond.ward_fib; Kpz.LaxFamily.laxFibreCore; Kpz.Rows.lax_overlap; Kpz.Rows.lax_window; Kpz.LaxFamily.ae_Dk_ne_zero; Kpz.Rows.lax_Trow_comm; Kpz.LaxFamily.lax_rows; Kpz.LaxFamily.laxRow_comm; Kpz.LaxFamily.lax_reality; Kpz.LaxFamily.lax_localize; Kpz.LaxFamily.lax_one_row; Kpz.LaxFamily.lax_mixed; Kpz.LaxFamily.lax_chain; Kpz.LaxFamily.lax_current; Kpz.LaxFamily.lax_endpoint; Kpz.LaxFamily.lax_floor_exact; Kpz.LaxFamily.lax_floor; Kpz.LaxFamily.lfB; Kpz.LaxFamily.lax_freq_moments_iv; Kpz.LaxFamily.lax_freq_tail_iii; Kpz.LaxFamily.lax_spatial; Kpz.LaxFamily.lax_second_moment; Kpz.LaxFamily.lax_bond; Kpz.LaxFamily.perm_partOne; Kpz.LaxChain.LChain.Regular; Kpz.Setting.Bond.regular; Kpz.Transport.swap_regular; Kpz.LaxFamily.lax_regular; Kpz.LaxFamily.lax_current_moments_i; Kpz.LaxFamily.lax_current_zero_null; Kpz.LaxFamily.lax_current_annulus; Kpz.LaxFamily.lax_current_inverse_tails; Kpz.LaxFamily.lax_current_departure_power; Kpz.LaxFamily.lax_current_inverse_endpoint; Kpz.LaxFamily.lax_freq_moments_i; Kpz.LaxFamily.lax_freq_moment_log_limit; Kpz.LaxFamily.lax_freq_moment_limit; Kpz.LaxFamily.lax_freq_moment_regimes; Kpz.LaxFamily.lax_freq_tail_i; Kpz.LaxFamily.lax_freq_tail_ii; Kpz.LaxFamily.lax_freq_scaling_rigidity; Kpz.LaxFamily.lax_log_average; Kpz.LaxFamily.lax_clocks_i; Kpz.LaxFamily.lax_clocks_ii; Kpz.LaxFamily.lax_clocks_iii; Kpz.LaxFamily.lax_clocks_iii_growth; Kpz.LaxFamily.lax_wall_i; Kpz.LaxFamily.rv_bondOf; Kpz.LaxFamily.setting_symmetries; Kpz.LaxFamily.charge_indep; Kpz.LaxFamily.corrMat_scalar; Kpz.LaxFamily.Sk_charge_indep; Kpz.LaxFamily.Ik_charge_indep; Kpz.LaxFamily.setting_ward; Kpz.LaxFamily.setting_wall"
+      module: "Kpz/LaxFamily/PartOne.lean"
+      status: proved
+      note: "The analytic part. Kpz.LaxChain.LChain is the interface of Part I (Kpz.Chain) with I_k(R) = ι instead of 2 and the row estimates in the form the proof of thm:lax-family gives (window C_W s² v, one-row bound Aρⁿ + Aα_n with the fresh-register term, overlap g λ^{|n|-1} with λ = 1 - κ/W, g = 2uκγ_s/W²). For every such chain: thm:current, eq:endpoint, both inequalities of eq:lf-floor, thm:freq-moments (i) and (iv), cor:freq-tail, thm:spatial, cor:second-moment and the bounds of thm:bond. toLConsts takes κ, W_s, γ_s, σ, Γ from a Lax family and proves κ ≤ 2W_s from (R1); for the permutation chain the constants and the floor are those of Part I (perm_constants, floorRHS_toL). Toward an LChain from a Lax family: for every setting and charge the infinite-volume dynamics, the fibres and every measure-level field of LChain and LFibre (normalization, I_k(ℝ) = ι, the Ward identity, the extension property, summability and sum of c_t, the Fourier identity, the spectral projections) are constructed (chainData_of_setting, fibreData), together with the Ward step of prop:window (ward_fib). The rows T_{s,u}(k) of a Lax family are constructed from its gates R_s(u), with the fields T, Tu, their commutation with U_t(k) and the spectral projections, overlap (λ = 1 - κ/W, g = 2uκγ_sχ/W²) and window (C_W from κ and (R8)), at every k with D_k ≠ 0, hence for almost every k (laxFibreCore, ae_Dk_ne_zero); the rows commute on ℋ (lax_Trow_comm, from (R3)). From (R5), prop:absorption holds for the zero-rapidity gates (lax_absorbs), so the rows and their adjoints are fibred at every k and unitary (lax_rows) and the rows commute on the fibres (laxRow_comm, the field T_comm). From (R6), lem:reality holds (lax_reality), and prop:localize-products holds in the fibre at every k with O ∈ ℋ_0 without one-site part (lax_localize, the localization half of the field localize_mixed). For every family, lem:create (Kpz.LaxFamily.laxFrame), the composite of lem:coherent-channel and lem:adjoint-scalar (Kpz.LaxFamily.coh_adj, with the Haar average over G replaced by the projection onto the fixed matrices of the group generated by the exponentials of the represented Lie algebra) and prop:block (Kpz.LaxFamily.block_lax) are proved. lem:fresh in the weak form of the proof (Kpz.Rows.Gate.pow_fresh, Kpz.Rows.lax_freshC) and lem:column for the row of any gate (Kpz.Rows.Gate.column_pow) are proved, and with them the one-row bound (the field one_row) at every k: |⟨x_k, T_s(k)ⁿx_k⟩| ≤ Aρⁿ + Aα_n with ρ = (1+|c_adj|)/2, A ≥ 2ι, min(1, C_fr/s²) ≤ p_s ≤ 1 and s ≥ s₁ (Kpz.LaxFamily.lax_one_row; the currents lie in the adjoint component, cur_mem_adjC). With cor:mixed for every family (Kpz.LaxFamily.lax_mixed, the bound half of the field localize_mixed), the chain of every two-eigenvalue Lax family with nonzero charge is an LChain with the constants of the family and I_k(ℝ) = ι (Kpz.LaxFamily.lax_chain), and the conclusions hold for it, stated with its measures I_k, S_k and correlations c_t(x): thm:current (lax_current), eq:endpoint (lax_endpoint), both inequalities of eq:lf-floor (lax_floor_exact; lax_floor with b = lfB κ σ Γ for every σ, Γ as in (R8)), thm:freq-moments (iv) (lax_freq_moments_iv), cor:freq-tail (iii) (lax_freq_tail_iii), thm:spatial (lax_spatial), cor:second-moment (lax_second_moment) and the bounds of thm:bond (lax_bond). For the permutation chain as a Lax family (permLaxFamily) they hold with b = b_d (perm_partOne). The results of sec:spreading and sec:clocks hold for every chain with the interface LChain whose measures I_k satisfy lem:current-moments (i) and depend weakly continuously on k (Kpz.LaxChain.LChain.Regular); the permutation chain's theorems are instances (Kpz.Transport.swap_regular), and the chain of every nearest-neighbour bond is regular (Kpz.Setting.Bond.regular). For every Lax family this gives lem:current-moments (lax_regular, lax_current_moments_i, lax_current_zero_null, lax_current_annulus with I_k mass at least ι/2 on the annulus, lax_current_inverse_tails, lax_current_departure_power, lax_current_inverse_endpoint), the remaining items of thm:freq-moments (lax_freq_moments_i, with the window bound for 0 < D_k ≤ D_0; lax_freq_moment_log_limit; lax_freq_moment_limit; lax_freq_moment_regimes) and of cor:freq-tail (lax_freq_tail_i; lax_freq_tail_ii, with the quantile bound for 0 < D_k ≤ D_0; lax_freq_scaling_rigidity), prop:log-average (lax_log_average, with b = lfB κ σ Γ) and thm:clocks (lax_clocks_i, lax_clocks_ii, lax_clocks_iii for every T with T D_k^{3/2} ≥ θ_0, which contains the times of (iii), and lax_clocks_iii_growth). For every setting, without a Lax family: lem:symmetries (setting_symmetries; the bond is reflection symmetric, rv_bondOf, and the reflection argument runs for every such bond, Kpz.Setting.Bond.ct_even, Kpz.Setting.Bond.ct_neg), lem:charge-indep and the last sentence of the theorem, that c_t is the same for every nonzero y (charge_indep: Schur's lemma for the adjoint representation of the group generated by the e^{iπ_V(θ)}, corrMat_scalar, and the rotation invariance of the dynamics, Kpz.Setting.Bond.Gam_U; S_k and I_k are then also independent of y, Sk_charge_indep, Ik_charge_indep), lem:ward with I_k(ℝ) = ι and the fibre identity for every k (setting_ward), and thm:wall (i) (setting_wall: the finite-volume limits and ∂_μ𝒫_μ(t)|_{μ=0} = χX_1(t); with the bounds of thm:bond, lax_wall_i). The constants depend on the setting, the family and the charge, as in def:lax-family, whose (R6) concerns the charge."
+    - source: "lem:lf-fresh"
+      line: 5207
+      kind: lemma
+      title: "Fresh registers for every family"
+      lean: "Kpz.LaxFamily.lfFresh; Kpz.LaxFamily.lfFresh_attained; Kpz.LaxFamily.lfFresh_spectators; Kpz.LaxFamily.lfFresh_spectators_attained; Kpz.LaxFamily.lfFreshR7"
+      module: "Kpz/LaxFamily/Fresh.lean"
+      status: proved
+      note: "lfFresh: for every family with Z² = W_s > 0, the formula for Φ_s(Y) (as κ_X² C_adj/(2W_s) Σ_e τ_V(D^e Y) T^e, which is κ/(W_s c_V) Σ_e τ_V(D^e Y) T^e) and the bound κ²γ_s/W_s² on its squared norm. lfFresh_attained: equality at Y = D^e. lfFresh_spectators: for a finite spectator space 𝒮, Φ_s ⊗ id (the normalized site trace of (R_s(0) ⊗ 1)^*(1 ⊗ Y)(R_s(0) ⊗ 1)) obeys the same bound on the operators Y on V ⊗ 𝒮 with vanishing partial trace over V, block by block; lfFresh_spectators_attained: equality at Y = D^e ⊗ 1. lfFreshR7: (R1) and (R8) imply (R7)."
+    - source: "ext:pieri-strips"
+      line: 5216
+      kind: external
+      title: "Pieri's rule for strips"
+      lean: "Kpz.LaxFamily.wedge_spec; Kpz.LaxFamily.wedge_double_comm; Kpz.LaxFamily.wsq; Kpz.Inputs.pieri"
+      module: "Kpz/LaxFamily/WedgeFock2.lean"
+      status: other-route
+      note: "The decompositions are not stated. Lean proves what the exterior-power family uses from them by fermionic algebra on two copies of ∧ℂ^d: the eigenvalues a - j(j+1) of X_VV on ∧^a ⊗ ∧^a, j ≤ m_a, which stand for eq:wedge-square (wedge_spec), and the double-commutator identity behind (R2) (wedge_double_comm); X^gl² = (s-a)X^gl + sa (wsq) stands for the decomposition of Sym^s ⊗ ∧^a. lem:wedge-interchange uses Pieri's rule for symmetric powers (Kpz.Inputs.pieri, ext:pieri) instead of vertical strips."
+    - source: "lem:wedge-basic"
+      line: 5230
+      kind: lemma
+      title: "One-site algebra for exterior powers"
+      lean: "Kpz.LaxFamily.wsq; Kpz.LaxFamily.WRel.wcas; Kpz.LaxFamily.wedge_R1; Kpz.LaxFamily.wedge_cV; Kpz.LaxFamily.wedge_κ; Kpz.LaxFamily.wedge_spec; Kpz.LaxFamily.wedge_γ"
+      module: "Kpz/LaxFamily/WedgeAux.lean"
+      status: partial
+      note: "(i) in algebraic form: X^gl satisfies X² = (s-a)X + sa (wsq), so Z_s² = W_s and Z_s = 2X_s + c_s (wedge_R1); (ii) c_V = κ_a/(2d) and κ = κ_a; (iii) X_VV has the eigenvalues a - j(j+1) (wedge_spec) and the bond h^{(a)} is defined as a polynomial in X_VV with real coefficients; (iv) γ_s = s(s+d)/((d+1)κ_a). Not stated: the decompositions into irreducible representations and the Casimir values C_j; the proofs use the eigenvalues of X^gl and X_VV instead."
+    - source: "lem:sutherland-criterion"
+      line: 5254
+      kind: lemma
+      title: "Sutherland criterion"
+      lean: "Kpz.LaxFamily.block_key; Kpz.LaxFamily.sutherland_of_comm"
+      module: "Kpz/LaxFamily/WedgeSutherland.lean"
+      status: partial
+      note: "The two steps of the proof for an operator Y with a spectral decomposition in place of the Casimir: sutherland_of_comm (if h commutes with Z_1 + Z_2, Z_k² = W and [h,[Z_2,Z_1]] = 2(Z_2 - Z_1), the Sutherland relation holds) and block_key (the block argument: [h,[Y,M]] = 4M when every allowed block satisfies (θ_j - θ_l)(η_j - η_l) = 4). The criterion for a general multiplicity-free V ⊗ V with Casimir values is not stated; it is applied only to exterior powers (lem:wedge-sutherland)."
+    - source: "lem:wedge-sutherland"
+      line: 5277
+      kind: lemma
+      title: "Sutherland relation for exterior powers"
+      lean: "Kpz.LaxFamily.wedge_R1; Kpz.LaxFamily.wedge_R2"
+      module: "Kpz/LaxFamily/WedgeSutherland.lean"
+      status: proved
+      note: "(R1) and (R2) for Aux_s = Sym^s ℂ^d, κ_X = 2, c_s = sa/d - (s-a)/2, W_s = (s+a)²/4 and the bond h^{(a)}."
+    - source: "lem:wedge-interchange"
+      line: 5285
+      kind: lemma
+      title: "Interchange"
+      lean: "Kpz.LaxFamily.wedge_R3"
+      module: "Kpz/LaxFamily/WedgeInterchange.lean"
+      status: proved
+      note: "𝖱 Z_s Z_t 𝖱 = Z_t Z_s with 𝖱 = Σ_j (-1)^j P_j, P_j the spectral projections of Ω = Σ G^A_pq G^B_qp (Part I's 𝖱(0)). The selection rule P_j X_A P_l = 0 for |j - l| ≥ 2 is transferred from Part I's (Pieri's rule, Kpz.Inputs.pieri) through the matrix units, not rederived from vertical strips."
+    - source: "lem:wedge-coherent"
+      line: 5293
+      kind: lemma
+      title: "Coherent limit"
+      lean: "Kpz.LaxFamily.wedge_R4; Kpz.LaxFamily.wedge_cadj"
+      module: "Kpz/LaxFamily/WedgeCoherent.lean"
+      status: proved
+      note: "(R4) with C_coh = 2√a, ξ_s = e_1^{⊗s} and g_0 = π(exp iπ(e_11 - 1/d)), which differs from the manuscript's g_0 by a central element (the phase ω changes accordingly). wedge_cadj: Σ_b τ_V(D^b g D^b g^*) = a(d-a)(d-3)/(2d), which is N c_V c_adj with c_adj = (d-3)/(d+1), of modulus < N c_V."
+    - source: "lem:wedge-sector"
+      line: 5319
+      kind: lemma
+      title: "Sector chain"
+      lean: "Kpz.LaxFamily.wedge_pjl; Kpz.LaxFamily.pjl_offdiag; Kpz.LaxFamily.pjl_row_sum; Kpz.LaxFamily.wedge_R5"
+      module: "Kpz/LaxFamily/WedgeSectors.lean"
+      status: proved
+      note: "p_jl = c_{s,a} p^{(1)}_jl for j ≠ l with c_{s,a} = κ_a((s+1)/(s+a))⁴ ≥ κ_a(2/(a+1))⁴, and the rows sum to one. (R5) with C_deg = d; as in def:lax-family the hitting times enter through a supersolution of the first-step equations (Part I's divided by c_{s,a})."
+    - source: "lem:wedge-fresh"
+      line: 5349
+      kind: lemma
+      title: "Fresh registers"
+      lean: "Kpz.LaxFamily.lfFresh; Kpz.LaxFamily.lfFreshR7; Kpz.LaxFamily.wedge_R7"
+      module: "Kpz/LaxFamily/Fresh.lean"
+      status: proved
+      note: "Proved for every family with Z² = W_s > 0 (lfFresh): the formula for τ_site(R(0)^*(1 ⊗ Y)R(0)) and the bound κ²γ_s/W_s² on its squared norm (an upper bound, which is what (R7) uses). lfFreshR7 derives (R7) from (R1) and (R8) in general; wedge_R7 applies it to exterior powers."
+    - source: "thm:wedge"
+      line: 5357
+      kind: theorem
+      title: "Exterior-power sites"
+      lean: "Kpz.LaxFamily.wedgeLaxFamily; Kpz.LaxFamily.wedgeLaxFamilyExists; Kpz.LaxFamily.wedge_R6; Kpz.LaxFamily.R6_conj; Kpz.LaxFamily.IsLaxFamily.of_conj; Kpz.LaxFamily.exists_grp_diag; Kpz.LaxFamily.exists_conj_diag; Kpz.Rep.exists_log_unitary; Kpz.LaxFamily.lfFloorLowerK; Kpz.LaxFamily.wedge_partOne; Kpz.LaxFamily.wedge_partOne_exists; Kpz.LaxFamily.partOne_of_consts; Kpz.LaxFamily.lfB_explicit; Kpz.LaxFamily.PartOneConclusions; Kpz.LaxFamily.charge_indep; Kpz.LaxFamily.Sk_charge_indep; Kpz.LaxFamily.Ik_charge_indep"
+      module: "Kpz/LaxFamily/Wedge.lean"
+      status: proved
+      note: "The first sentence: for 1 ≤ a ≤ d - 1 and every nonzero real charge, Sym^s ℂ^d with Z_s is a two-eigenvalue Lax family with κ = κ_a, σ = 1/2, Γ = 1/((d+1)κ_a) and dim Aux_s = C(s+d-1, d-1) (wedgeLaxFamily, (R1)-(R8) from the lemmas above, wedge_R6 for a charge diagonal on ℂ^d). The reduction of a general charge to a diagonal one by SU(d) invariance: (R6) is the only condition that depends on the charge, and it holds for y if it holds for y' with π_V(γ)π_V(y)π_V(γ)^* = π_V(y'), γ in the group generated by the e^{iπ(θ)} (R6_conj, IsLaxFamily.of_conj); a unitary that diagonalizes π_D(y) is e^{iH} with H Hermitian (Kpz.Rep.exists_log_unitary, continuous functional calculus), and H minus its trace part is some π_D(θ), so a conjugate of y is diagonal and nonzero (exists_grp_diag, exists_conj_diag). wedgeLaxFamilyExists constructs the setting (su(d), the representation on ∧^a ℂ^d and its irreducibility, the bond) and a nonzero diagonal charge. lfFloorLowerK gives the right side of eq:lf-floor at least b|k|^{3/2} - Ck² with b = (2/3)^{3/2}Γ√κ/σ², which is b_d/√κ_a here. For every nonzero real charge the conclusions of Part I hold for the chain with b = (2/3)^{3/2}Γ√κ/σ² = b_d/√κ_a (wedge_partOne, through thm:lax-family; lfB_explicit computes b; PartOneConclusions collects eq:endpoint, eq:lf-floor, thm:spatial, cor:second-moment, the bounds of thm:bond, thm:freq-moments (v) and the bounds of thm:wall (i)), and wedge_partOne_exists gives them with the constructed setting, together with the independence of c_t, S_k and I_k of the nonzero charge (charge_indep, Sk_charge_indep, Ik_charge_indep), so that the constants do not depend on the charge. Since the chain has a two-eigenvalue Lax family (wedgeLaxFamily), every statement of thm:lax-family holds for it: the theorems listed in that entry apply."
+    - source: "lem:wedge-dual"
+      line: 5371
+      kind: lemma
+      title: "The case a = d - 1"
+      lean: "Kpz.LaxFamily.wedge_dual; Kpz.LaxFamily.bondOf_dual; Kpz.LaxFamily.wedgeBond_dual; Kpz.LaxFamily.wedgeXX_dual; Kpz.LaxFamily.wedge_dual_unitary; Kpz.LaxFamily.wedgeGrp; Kpz.LaxFamily.wedgeGrp_dual_apply; Kpz.LaxFamily.adjugate_transpose_of_SU; Kpz.LaxFamily.wedge_dual_SU; Kpz.LaxFamily.expI_neg_map_star; Kpz.LaxFamily.grp_conj_bar; Kpz.LaxFamily.wedge_dual_gauge; Kpz.LaxFamily.wedge_dual_colour; Kpz.LaxFamily.wedge_dual_transport_exponents; Kpz.LaxFamily.wedge_dual_superlinear; Kpz.LaxFamily.wedge_dual_current_zero; Kpz.LaxFamily.wedge_dual_transfer_law; Kpz.LaxFamily.wedge_dual_wall_strength; Kpz.Setting.Bond.U_eq_of_shift; Kpz.Setting.Bond.Ik_eq_of_shift; Kpz.Setting.Bond.Sk_eq_of_shift; Kpz.Setting.Bond.ct_eq_of_shift; Kpz.Setting.Bond.HZ_eq_of_real_shift; Kpz.Setting.Bond.UΛ_eq_of_shift; Kpz.Setting.Bond.Nt_eq_of_shift; Kpz.Setting.Bond.frameTransfer_eq_of_shift; Kpz.Experiment.bondTransferLaw; Kpz.Experiment.bondTransferLaw_swap; Kpz.Experiment.chargeLaw_phase; Kpz.Experiment.bondTransferLaw_eq_of_shift"
+      module: "Kpz/LaxFamily/WedgeDual.lean"
+      status: proved
+      note: "For d ≥ 2 (the manuscript states d ≥ 3; for d = 2 the chain is the permutation chain). In the basis e_I, X_VV = P + d - 2 (Kpz.LaxFamily.wedgeXX_dual, from the entries of e^∧_pq), so h^{(d-1)} = P - 1 (Kpz.LaxFamily.wedgeBond_dual, Kpz.LaxFamily.bondOf_dual). The unitary U e_{[d]∖{i}} = (-1)^i e_i satisfies U π_V(Y) U^* = Tr Y - Yᵀ for Y ∈ gl(d) and U (∧^{d-1} g) U^* = adj(g)ᵀ for every g ∈ M_d(ℂ) (Kpz.LaxFamily.wedge_dual_unitary). Here ∧^{d-1} g is the action of g on V, whose entries in the basis e_I are the minors of g (Kpz.LaxFamily.wedgeGrp; for a = d - 1 they are cofactors, Kpz.LaxFamily.wedgeGrp_dual_apply). For g ∈ SU(d), adj(g)ᵀ = ḡ (Kpz.LaxFamily.adjugate_transpose_of_SU), which is the group form U π_V(g) U^* = ḡ (Kpz.LaxFamily.wedge_dual_SU); the Lie-algebra form gives U π_V(y) U^* = -ȳ. For the group of the setting, generated by the e^{iπ_V(θ)}, U π_V(γ) U^* is the complex conjugate of π_D(γ) (Kpz.LaxFamily.grp_conj_bar). The automorphism γ that acts as Ad U on every site is Kpz.Setting.Gam: it preserves the inner product of ℋ (hence τ), maps every local algebra onto itself, commutes with the translations, maps the bond P - 1 to itself under Ad(U ⊗ U), commutes with the dynamics, and maps the charge π_V(y) and its current to the colour charge -ȳ of the permutation chain and its current (Kpz.LaxFamily.wedge_dual_gauge). The correspondence of the objects is proved by comparing the chain with the permutation chain on the same sites: a bond h + c has the same Liouvillian, dynamics and current as h (Kpz/Setting/Shift.lean), so for every charge the chain has the normalized current, c_t, I_k and S_k of the permutation chain (Kpz.LaxFamily.wedge_dual), and with the U(d) invariance of the permutation chain these and χ are those of the permutation chain with the colour charge -ȳ (Kpz.LaxFamily.wedge_dual_colour); C(k,t) and X_2 are functions of c_t. In finite volume the interval Hamiltonians differ by a real scalar (Kpz.Setting.Bond.HZ_eq_of_real_shift), so the interval dynamics and the transferred charges agree (Kpz.Setting.Bond.UΛ_eq_of_shift, Kpz.Setting.Bond.frameTransfer_eq_of_shift, Kpz.Setting.Bond.Nt_eq_of_shift), and the law of the measured transfer in the open chain [1-N, N], defined for every bond (Kpz.Experiment.bondTransferLaw), is that of the permutation chain (Kpz.Experiment.bondTransferLaw_eq_of_shift, Kpz.Experiment.bondTransferLaw_swap). A field π_V(B) corresponds to -B̄ by the same identity as the charge. Every result of Part I, thm:superlinear and cor:current-zero is a statement about these objects and holds for the chain after rewriting with these equalities. Written out: the transport exponents (Kpz.LaxFamily.wedge_dual_transport_exponents), thm:superlinear (Kpz.LaxFamily.wedge_dual_superlinear), cor:current-zero (Kpz.LaxFamily.wedge_dual_current_zero), thm:transfer-moments (Kpz.LaxFamily.wedge_dual_transfer_law: the finite-volume laws of the chain are those of the permutation chain and converge weakly to the law of Kpz.Experiment.transfer_moments) and thm:wall (ii) (Kpz.LaxFamily.wedge_dual_wall_strength). The results listed in thm:lax-family also hold through thm:wedge, since the chain is an exterior-power chain."
+    - source: "def:tpg"
+      line: 5389
+      kind: definition
+      title: "Regular rational bond"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tpg-J"
+      line: 5395
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:tpg-forest"
+      line: 5406
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ex:tpg-families"
+      line: 5414
+      kind: lemma
+      title: "Families with a regular rational bond"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:contact-general"
+      line: 5450
+      kind: lemma
+      title: "Contact identity"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:transverse-general"
+      line: 5465
+      kind: theorem
+      title: "Transverse charges"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:transverse-families"
+      line: 5477
+      kind: corollary
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:row-density"
+      line: 5497
+      kind: lemma
+      title: "Quasi-local densities"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:aux-channel"
+      line: 5513
+      kind: lemma
+      title: "Auxiliary channel"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:overlap"
+      line: 5525
+      kind: proposition
+      title: "Conservation and current overlap"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:ballistic"
+      line: 5568
+      kind: theorem
+      title: "Ballistic fraction"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "ext:FKG"
+      line: 5588
+      kind: external
+      title: "FKG inequality"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:fkg-wedge"
+      line: 5592
+      kind: lemma
+      title: "Chamber positivity for exterior powers"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:ballistic-wedge"
+      line: 5612
+      kind: corollary
+      title: "Ballistic probes for exterior-power sites"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:pos-odd-orth"
+      line: 5622
+      kind: lemma
+      title: "Chamber positivity for odd orthogonal vector sites"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:ballistic-odd-orth"
+      line: 5632
+      kind: corollary
+      title: "Ballistic probes for odd orthogonal vector sites"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:ballistic-blocks"
+      line: 5642
+      kind: corollary
+      title: "Ballistic charges of the permutation chain at a field"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:graph-connected"
+      line: 5660
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:ratio-intertwine"
+      line: 5674
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:ybe-forest"
+      line: 5685
+      kind: proposition
+      title: "Yang–Baxter equation"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:reshetikhin"
+      line: 5704
+      kind: corollary
+      title: "Reshetikhin condition with an explicit right side"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:energy-ring"
+      line: 5742
+      kind: lemma
+      title: "Conserved energy current on rings"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:overlap-ring"
+      line: 5758
+      kind: lemma
+      title: "Overlap of the current with Q_L 𝓔_L"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:X2-current"
+      line: 5785
+      kind: lemma
+      title: "Second moment and the current correlation"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:ring-line"
+      line: 5800
+      kind: lemma
+      title: "Rings and the infinite chain"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:linear-floor"
+      line: 5822
+      kind: theorem
+      title: "Linear floor of the signed second moment"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "For the permutation chain the conclusion follows from thm:superlinear; see cor:linear-floor."
+    - source: "lem:nu-path"
+      line: 5843
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:linear-floor"
+      line: 5851
+      kind: corollary
+      title: "Families with a linear floor"
+      lean: "Kpz.Main.superlinear"
+      module: "Kpz/Main.lean"
+      status: partial
+      note: "Only the permutation chain: X_2(t) ≥ c|t| log|t| for |t| ≥ t_0 (thm:superlinear), which gives the conclusion for |t| ≥ max(t_0, e). The other families, and the route through thm:linear-floor, are not formalized."
+    - source: "thm:superlinear"
+      line: 5877
+      kind: theorem
+      title: "Infinite diffusion constant"
+      lean: "Kpz.Main.superlinear; Kpz.Main.infinite_diffusion"
+      module: "Kpz/Main.lean"
+      status: proved
+      note: "Constants uniform in q; proved from kz:thm:two-sided(ii), not by the ms ring argument."
+    - source: "lem:zero-field-rows"
+      line: 5905
+      kind: lemma
+      title: "Rows at zero field"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:weight-rates"
+      line: 5942
+      kind: lemma
+      title: "Transition rates"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:weight-drift"
+      line: 5996
+      kind: lemma
+      title: "Drift"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:weight-decay"
+      line: 6010
+      kind: lemma
+      title: "Decay of the weight"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:gram"
+      line: 6023
+      kind: corollary
+      title: "Gram bounds"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:QJ-overlap"
+      line: 6044
+      kind: lemma
+      title: "Overlap with Q J"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:finite-time-ring"
+      line: 6093
+      kind: proposition
+      title: "Finite-time inequality"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:current-zero"
+      line: 6139
+      kind: corollary
+      title: "Zero-momentum current measure"
+      lean: "Kpz.Main.current_zero"
+      module: "Kpz/Transport/Limsup.lean"
+      status: proved
+      note: "For every nonzero traceless Hermitian charge q, with I_0 = Kpz.Setting.Ik q 0 and I_0([-v,v]) = Kpz.Transport.psi (Ik q 0) v; the limsup is taken in [0, ∞] and equals ∞. The proof is not the manuscript's (lem:X2-current and the linear floor): it uses the lower bound of kz:thm:const (iii), I_0([-v,v]) ≥ a v^{2/3} for arbitrarily small v and every a < c♯/3 (Kpz.Transport.momentum_spectral_limsup), and v^{-1/3} → ∞."
+    - source: "prop:ring-drude"
+      line: 6165
+      kind: proposition
+      title: "Drude weights of rings"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:gram-kernel"
+      line: 6191
+      kind: theorem
+      title: "Gram kernel of zero-field rows"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:log-projection"
+      line: 6319
+      kind: theorem
+      title: "Charge times zero-field rows: a logarithmic projection"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:weyl-H2"
+      line: 6333
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:penta"
+      line: 6358
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:compare-3"
+      line: 6404
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:phys-gate"
+      line: 6494
+      kind: lemma
+      title: "The physical gate"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:phys-row-K"
+      line: 6513
+      kind: lemma
+      title: "The physical row commutes with the dynamics"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:phys-onesite"
+      line: 6525
+      kind: lemma
+      title: "One-site formulas"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:phys-block"
+      line: 6542
+      kind: lemma
+      title: "Contraction on a block"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:two-ninths"
+      line: 6550
+      kind: theorem
+      title: "Current bound from one physical row"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:two-ninths"
+      line: 6575
+      kind: corollary
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "def:graded"
+      line: 6589
+      kind: definition
+      title: "Graded row family"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:graded-gates"
+      line: 6605
+      kind: lemma
+      title: "Graded gates"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:graded-floor"
+      line: 6640
+      kind: theorem
+      title: "First-moment floor from graded rows"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:minuscule-tensor"
+      line: 6668
+      kind: lemma
+      title: "Tensor products with a minuscule representation"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:adjoint-mult"
+      line: 6676
+      kind: lemma
+      title: "The adjoint in End(V_ν)"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:graded-floor"
+      line: 6684
+      kind: corollary
+      title: "Floors for orthogonal, symplectic, exceptional and higher-spin chains"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "kzf:lem:odd-orth"
+      line: 6711
+      kind: lemma
+      title: "Odd orthogonal sites"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:sp-so-interchange"
+      line: 6744
+      kind: lemma
+      title: "Interchange from the edge structure"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:sp-so-amplitude"
+      line: 6758
+      kind: lemma
+      title: "Sector-chain amplitudes"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:sp-so-drift"
+      line: 6778
+      kind: lemma
+      title: "Casimir drift"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:sp-so-lyapunov"
+      line: 6789
+      kind: lemma
+      title: "Lyapunov bound for hitting times"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:sp-so-real"
+      line: 6803
+      kind: lemma
+      title: "Real bases"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:sp-so-coherent"
+      line: 6821
+      kind: lemma
+      title: "Coherent states detect operators"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:sp-so-block"
+      line: 6835
+      kind: lemma
+      title: "Two-sector blocks"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:sp-cayley"
+      line: 6858
+      kind: lemma
+      title: "Cayley lemma for Sp(2r)"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:sp-sectors"
+      line: 6868
+      kind: proposition
+      title: "Sectors"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:sp-rates"
+      line: 6878
+      kind: proposition
+      title: "Sector chain of the symplectic family"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:sp-hitting"
+      line: 6898
+      kind: corollary
+      title: "Absorption for the symplectic family"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:sp-coherent"
+      line: 6910
+      kind: proposition
+      title: "Coherent limit"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:symplectic"
+      line: 6926
+      kind: theorem
+      title: "Symplectic sites"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:so-cayley"
+      line: 6946
+      kind: lemma
+      title: "Cayley lemma for Spin(2r)"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:so-rates"
+      line: 6956
+      kind: proposition
+      title: "Sectors and rates of the even orthogonal family"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:so-drift"
+      line: 6976
+      kind: lemma
+      title: "Drift of the even orthogonal family"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "cor:so-hitting"
+      line: 6998
+      kind: corollary
+      title: "Absorption for the even orthogonal family"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "prop:so-interchange"
+      line: 7010
+      kind: proposition
+      title: "Interchange for the even orthogonal family"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:even-orth"
+      line: 7018
+      kind: theorem
+      title: "Even orthogonal sites"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:pg-involution"
+      line: 7044
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "def:pg-family"
+      line: 7054
+      kind: definition
+      title: "Parity-gate Lax family"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:pg-onesite"
+      line: 7066
+      kind: lemma
+      title: "One-site bounds"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:pg-window"
+      line: 7079
+      kind: lemma
+      title: "Charge overlaps and window"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:pg-coherent"
+      line: 7087
+      kind: lemma
+      title: "Coherent limit"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:pg-fresh"
+      line: 7095
+      kind: lemma
+      title: "Fresh registers"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:pg-family"
+      line: 7103
+      kind: theorem
+      title: "Part I for parity-gate Lax families"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:su2-facts"
+      line: 7133
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "thm:spin-S"
+      line: 7153
+      kind: theorem
+      title: "Rational chains on spin-S sites"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:su2-graded"
+      line: 7161
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:su2-identities"
+      line: 7169
+      kind: lemma
+      title: "Exact identities"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "lem:su2-absorption"
+      line: 7199
+      kind: lemma
+      title: "Absorption"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "kzf:lem:setting"
+      line: 7224
+      kind: lemma
+      lean: "Kpz.LaxFamily.chainData_of_setting; Kpz.Setting.Bond.chainData; Kpz.LaxFamily.iota_bondOf_pos; Kpz.Setting.Bond.charFun_Ik; Kpz.Setting.Bond.continuous_SkP; Kpz.Setting.Bond.continuous_IkP; Kpz.Setting.Bond.corr_real; Kpz.Setting.Bond.ct_decay"
+      module: "Kpz/LaxFamily/Chain.lean"
+      status: partial
+      note: "For every setting of sec:groups-axioms and every nonzero y, the chain with bond h and charge π_V(y) has (chainData_of_setting, from Bond.chainData for every Hermitian nearest-neighbour bond that conserves q): S_k(ℝ) = 1 and I_k(ℝ) = ι > 0 for every k, eq:ward for every k, the last sentence of lem:measures-everywhere for B = 𝗑, the continuity of m_1(k), Σ_x (1 + x²)|c_t(x)| < ∞, Σ_x c_t(x) = 1 and ∫ cos(ωt) dS_k = Σ_x cos(kx) c_t(x). For every such bond the Fourier transform of I_k (charFun_Ik), the weak continuity of S_k and I_k in k (continuous_SkP, continuous_IkP), the reality of ⟨q_x, U_t q_0⟩ (corr_real) and the decay of c_t(x) (ct_decay) are proved. Not stated for these chains: the symmetries c_t(x) = c_t(-x) = c_{-t}(x), the symmetry of S_k, the identity 1 - C(k,t) = (D_k²/2) ∫ κ_t dI_k and X_2(t) = ∫ κ_t dI_0 (Lean proves the last two for the interface of Part I, where I_k(ℝ) = 2: Kpz.Chain.one_sub_Ckt_eq_kern, Kpz.Chain.X2_eq_of_tendsto)."
+    - source: "kzf:lem:row"
+      line: 7232
+      kind: lemma
+      title: "Rapidity-row inequality for Lax and graded families"
+      lean: "Kpz.Transport.momentum_row"
+      module: "Kpz/Transport/MomentumRow.lean"
+      status: partial
+      note: "Only case (A) for the permutation chain (Aux_s = Sym^s ℂ^d, κ = 1), which is kz:lem:row. Case (A) for other two-eigenvalue Lax families and case (B) are not formalized."
+    - source: "kzf:def:scale"
+      line: 7250
+      kind: definition
+      title: "Scale condition"
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "kzf:lem:scale-lax"
+      line: 7257
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "kzf:lem:scale-graded"
+      line: 7269
+      kind: lemma
+      lean: ""
+      module: ""
+      status: not-formalized
+    - source: "kzf:prop:dichotomy"
+      line: 7287
+      kind: proposition
+      title: "Dichotomy"
+      lean: "Kpz.Transport.momentum_dichotomy; Kpz.Main.zero_momentum_current_mass_pos"
+      module: "Kpz/Transport/MomentumDichotomy.lean"
+      status: partial
+      note: "Only the permutation chain, which is kz:prop:dichotomy with the constants of kz:sec. The scale condition and the other chains are not formalized."
+    - source: "kzf:thm:const"
+      line: 7303
+      kind: theorem
+      title: "Current weight at the three-halves scale"
+      lean: "Kpz.Transport.momentum_clipped_lower; Kpz.Main.second_moment_time_average; Kpz.Main.transport_limsups; Kpz.Transport.momentum_spectral_sup"
+      module: "Kpz/Transport/MomentumClipped.lean"
+      status: partial
+      note: "Only the permutation chain, which is kz:thm:const (i)-(iv) with the constants of kz:sec. Other two-eigenvalue Lax families and graded row families are not formalized."
+    - source: "kzf:thm:two-sided"
+      line: 7319
+      kind: theorem
+      title: "The current measure above the three-halves scale"
+      lean: "Kpz.Transport.momentum_sharp_estimates; Kpz.Main.second_moment_lower"
+      module: "Kpz/Transport/MomentumSharp.lean"
+      status: partial
+      note: "Only the permutation chain, which is kz:thm:two-sided with the constants of kz:sec. Other two-eigenvalue Lax families and parity-gate Lax families are not formalized."
+    - source: "kzf:cor:early"
+      line: 7340
+      kind: corollary
+      title: "Relaxation below the three-halves time"
+      lean: "Kpz.Transport.momentum_sharp_estimates; Kpz.Transport.momentum_early_relaxation"
+      module: "Kpz/Transport/MomentumSharp.lean"
+      status: partial
+      note: "Only the permutation chain, which is kz:cor:early. Other families are not formalized."
+    - source: "kzf:cor:families"
+      line: 7348
+      kind: corollary
+      title: "The families"
+      lean: "Kpz.Transport.momentum_sharp_estimates; Kpz.Main.second_moment_lower; Kpz.Main.second_moment"
+      module: "Kpz/Transport/MomentumSharp.lean"
+      status: partial
+      note: "Only the permutation chain (a = 1 in (i), with the bond P itself): kz:thm:const, kz:thm:two-sided and kz:cor:early, and the two-sided bound on X_2(t) from kz:thm:two-sided (ii) and cor:second-moment. The bonds θP + μ other than P, the chains ∧^a ℂ^d with a ≥ 2 and the other chains of (i) and (ii) are not formalized."
+    - source: "kzf:cor:sixteen-ninths"
+      line: 7359
+      kind: corollary
+      lean: ""
+      module: ""
+      status: not-formalized
+
+acknowledgements: "Mathlib, TauCeti and Physlib."
