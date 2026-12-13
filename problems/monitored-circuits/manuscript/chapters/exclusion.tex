@@ -1,0 +1,1569 @@
+\chapter{Conserving particles and changing connections}\label{sec:exclusion}
+
+The simplest change to a schedule exchanges two flags.
+Before putting back the fixed counts we can ask how much an
+exchange changes an ordinary percolation configuration.
+The same comparison controls a connection to a distant circle,
+a crossing of a square and the existence of times with an
+infinite cluster.
+
+\section{How much motion does a crossing require?}\label{sec:crossing-experiment}
+
+Colour the sites of the triangular lattice independently with
+probability $1/2$ of being open. Pair up the sites in any deterministic
+way. Ring an independent clock of rate one at each pair and exchange
+the colours whenever it rings. Half the pairs on average have equal colours and never change.
+On every other pair the colour of one member determines the other.
+Does this motion suffice to produce an infinite open cluster at
+exceptional times?
+
+Here is the more general process we study. The coordinates $I$ are
+either the sites of the triangular lattice $\T$ or the bonds of
+the square lattice $\Z^2$. For each ordered pair $i\ne j$ an arrow
+from $i$ to $j$ rings at rate $a_{ij}\ge0$, independently across
+ordered pairs. Move a particle from $i$ to $j$ if $i$ is occupied
+and $j$ vacant. Occupied coordinates are open. Start with the
+product measure $\mu$ of density $1/2$, independently of the clocks.
+We assume that for fixed $b,B$,
+\begin{equation}\label{eq:balance}
+ 0<b\le \sum_{j\ne i} a_{ij}=\sum_{j\ne i} a_{ji}\le B<\infty
+ \quad(i\in I).
+\end{equation}
+For symmetric rates this is equivalently an exchange clock of
+rate $a_{ij}$ on each unordered pair. No spatial homogeneity
+or irreducibility is required. For example, the arrows can all
+point to the right along horizontal lines. We also consider
+independent dynamics, in which each bit is replaced at rate one by
+a fresh fair bit. All these processes are stationary.
+
+Let $\pi(R)$ be the probability that the origin has an open path
+to distance $R$, and $A(R)$ the probability of four alternating
+arms from a fixed small neighbourhood to distance $R$. Put
+\begin{equation}\label{eq:scales}
+ H(R)=R^2 A(R),\qquad
+ \ell(t)=\min\{r\ge 1:H(r)\ge 1/t\},\qquad
+ r_R(t)=\min(R,\ell(t)).
+\end{equation}
+Radii in this definition are integers. We may adjust $A$ at
+bounded arguments to be positive, with $A(1)=1$. Put $\ell(0)=\infty$.
+For the radial event $F_R$ of a connection from the origin to
+distance $R$ use graph distance on $\T$ and maximum distance on
+$\Z^2$. All estimates below allow fixed changes in scale. We
+write $F_R(t)$ for the event in the configuration at time $t$.
+
+\begin{theorem}[Radial connections]\label{thm:radial}
+Assume \eqref{eq:balance}. For $0<t\le1$,
+\begin{align}
+ \frac1t\int_0^t \PP(F_R(0),F_R(s))\,\dd s
+    &\asymp \frac{\pi(R)^2}{\pi(r_R(t))},\label{eq:timeavg}\\
+ \PP(\exists\,s\in[0,t]: F_R(s))&\asymp \pi(r_R(t)).
+ \label{eq:hitting}
+\end{align}
+For all the rates in \eqref{eq:balance} the first estimate holds pointwise,
+\begin{equation}\label{eq:radial}
+ \PP(F_R(0),F_R(t))\asymp\frac{\pi(R)^2}{\pi(r_R(t))}.
+\end{equation}
+All constants can be chosen in terms of $b,B$ and the lattice.
+\end{theorem}
+
+At any deterministic time there is almost surely no infinite
+cluster. Write $\calE$ for the random set of times in $[0,1]$
+when at least one infinite open cluster exists.
+
+\begin{theorem}[Exceptional times]\label{thm:exceptional}
+Under \eqref{eq:balance}, almost surely
+\begin{equation}\label{eq:dimension}
+ \dim_{\mathrm H}\calE =
+ 1-\limsup_{R\to\infty}
+        \frac{\log(1/\pi(R))}{\log H(R)} \ \in (0,1).
+\end{equation}
+The same formula holds under independent dynamics. On $\T$ the
+dimension equals $31/36$. On $\Z^2$ the dimension is strictly
+larger than $3/4$, without assuming the existence of critical exponents. For a specified vertex
+the probability that its cluster is infinite at some time in
+$[0,t]$ is comparable to $\pi(\ell(t))$ for $0<t\le1$.
+\end{theorem}
+
+The numerical lower bound on the square lattice follows from
+\eqref{eq:dimension} and \cref{thm:wind:arms}. Indeed the ratio in the
+limsup is at most $(1/6-\delta/2)/(2/3+\delta)<1/4$ in the limit.
+
+For a macroscopic crossing let $g_N$ be the indicator of a
+left--right open crossing of a square of side $N$, with the
+boundary convention of \cite[Theorem~1.1]{gps-noise}. Write $C_N(t)$
+for the covariance of $g_N$ at times $0,t$.
+
+\begin{theorem}[Crossing noise]\label{thm:crossing}
+Under \eqref{eq:balance}, let
+\[
+ V_N(t)=\Var\big(\PP(g_N(t)=1\mid \omega(0))\big)
+\]
+measure how much of the variance of the crossing can be
+predicted from the entire initial configuration $\omega(0)$.
+On both lattices, for $0<t\le1$,
+\begin{equation}\label{eq:tri-cross}
+ C_N(t)\asymp V_N(t)\asymp
+ \left(\frac{N A(N)}{r_N(t)A(r_N(t))}\right)^2 .
+\end{equation}
+In particular
+\begin{equation}\label{eq:cross}
+ \begin{split}
+ t_N H(N)\longrightarrow0&\ \Longrightarrow\
+        \PP(g_N(0)\ne g_N(t_N))\longrightarrow0,\\
+ \sup_N t_N H(N)<\infty&\ \Longrightarrow\
+        \liminf_{N\to\infty} C_N(t_N)>0,\\
+ t_N H(N)\longrightarrow\infty&\ \Longrightarrow\
+        C_N(t_N)\longrightarrow0 .
+ \end{split}
+\end{equation}
+These estimates are uniform over the kernels. The last
+conclusion holds for $V_N(t_N)$ as well.
+
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Schramm and Steif \cite{ss} proved existence of exceptional times
+for independent dynamics on $\T$. Garban, Pete and Schramm
+\cite{gps-noise} obtained the sharp crossing scale, the dimension
+$31/36$ and existence for square bonds. Tassion and Vanneuville
+\cite{tv-noise} derived sharp estimates for dynamical arm probabilities
+from differential inequalities.
+Broman, Garban and Steif \cite{bgs-noise} introduced exclusion sensitivity
+and proved it for several long-range dynamics.
+Garban and Vanneuville \cite{gv-noise} proved existence of exceptional
+times for sufficiently heavy tails, with the dimension $31/36$
+on $\T$ for logarithmic tails. Their Conjecture~1.7 asks for
+existence and the value $31/36$ for all symmetric transition
+kernels with zero diagonal. \Cref{thm:exceptional} proves both
+claims on $\T$ and existence and equality with independent dynamics
+on $\Z^2$. The numerical evaluation on $\Z^2$ would follow from
+the corresponding one- and four-arm exponents. In particular a
+rate bounded below on nearest neighbours is unnecessary for any
+of the assertions.
+
+\paragraph{Why conservation is compatible with these estimates.}
+A connection can require a particular member of a pair, even if
+the two members are adjacent. We first force this dependence by
+changing a bounded set of nearby bits. One member then decides
+the connection, while the other has no effect on \emph{any}
+completion outside that set. For distant pairs a monotonicity
+argument determines which end should decide the connection.
+The uniformity over completions lets us compare the two sources
+of noise even when the two outside configurations are different.
+We can use this argument on a matching, where disjoint pairs
+evolve independently. To pass to general rates we look at pairs
+isolated in the Poisson process of proposed jumps. The effect
+of a current can be bounded separately, by expanding successive
+commutators of the symmetric and antisymmetric parts of the
+generator. In the other direction, a single arrow can be compared
+with a refresh of its two ends by passing through an intermediate
+configuration with both bits equal. This gives a comparison valid
+at any number of times.
+
+\section{A finite comparison}\label{sec:comparison}
+
+We start on a finite set $I$ with independent bits. In this
+section their probabilities may be unequal, in $[p_0,1-p_0]$
+for some $p_0>0$, provided exchanges are only between coordinates
+of equal density. Inner products and expectations use this product
+law. For $e=\{i,j\}$ write $\tau_e$ for the exchange operator,
+$P_e$ for averaging both bits independently of their old values,
+and $P_i$ for averaging bit $i$. A matching is a set of disjoint
+unordered pairs. We use the sign convention that $-L$ is the
+generator of a continuous-time chain and $P_t=e^{-tL}$ is its
+transition operator. The operator $P_e$ above uses a pair as
+subscript, as distinct from a real time.
+
+\subsection{A comparison for increasing observations}\label{sec:order}
+
+Write $r_i$ for the common total rate in \eqref{eq:balance}.
+For now we need only $0\le r_i\le B$. Let $P_t$ denote the
+transition operator for arrows and $T_t$ that of independent
+refreshes at rates $r_i$. The processes start in the same
+product law $\mu$, with coordinates of the same density along
+any arrow of positive rate. In particular the densities can
+vary between components. Write $\ip{f}{g}=\E_\mu[fg]$.
+
+\begin{theorem}[Comparison at several times]\label{thm:order}
+For increasing real functions $f,g$ and all $t\ge0$,
+\begin{equation}\label{eq:order}
+ \ip{f}{P_t g}\ge \ip{f}{T_t g}.
+\end{equation}
+More generally, observe the configurations at any finite number
+of times, and let $H$ be a real function of these observations.
+Suppose that changing any bit at one time from zero to one
+can only increase, in the weak sense, the gain in $H$ from doing
+the same to any bit at a different time. Then
+\[
+ \E_{\rm arrows}H\ge \E_{\rm refresh}H .
+\]
+The comparison allows deterministic changes of the rates in
+successive intervals, with the corresponding refresh rates
+in each interval. It applies also to replacing just part of
+the arrows by refreshes, provided the part replaced is balanced.
+\end{theorem}
+
+\begin{proof}
+First consider two observations and write $H(x,y)$ for the
+function. For the negative generators $L$ of the arrows and
+$D$ of the refreshes we will prove
+\begin{equation}\label{eq:mono-gen}
+  \E_\mu[(L_y H)(x,x)]\le \E_\mu[(D_y H)(x,x)].
+\end{equation}
+The subscript means that the operator acts on the second
+argument before setting the arguments equal. Write $x^{i,b}$
+for forcing bit $i$ to $b$, and $\partial_i^y H$ for the change
+in the second argument from zero to one there.
+
+Condition on all bits except $i,j$ and use subscripts to specify
+those two in that order. Suppress the common exterior. For an
+arrow $i\to j$ of rate one and common density $p$, the term on
+the left of \eqref{eq:mono-gen} is
+\[
+ p(1-p)\big[H(x_{10},x_{10})-H(x_{10},x_{01})\big].
+\]
+The bracket can be evaluated using either $x_{00}$ or $x_{11}$
+as an intermediate configuration in the second argument. Taking
+these routes with probabilities $1-p,p$ gives exactly
+\[
+ \E_{i,j}\big[\partial_i^y H(x_{10},x)-
+                         \partial_j^y H(x_{10},x)\big].
+\]
+For every $x$ we have $x^{j,0}\le x_{10}\le x^{i,1}$. By the
+assumption on $H$ we can bound the last expression above by
+\[
+ \E_{i,j}\big[\partial_i^y H(x^{i,1},x)-
+                         \partial_j^y H(x^{j,0},x)\big].
+\]
+Sum with the rates $a_{ij}$ and use balance. At coordinate $i$
+the result is $r_i p_i(1-p_i)$ times the expectation of
+$\partial_i^y H(x^{i,1},x)-\partial_i^y H(x^{i,0},x)$.
+This is exactly the contribution of refreshing $i$, proving
+\eqref{eq:mono-gen}. For $H(x,y)=f(x)g(y)$ the assumption is
+satisfied if both functions are increasing. Testing on a single
+bit in both arguments gives equality in \eqref{eq:mono-gen},
+so the refresh rates are sharp at time zero.
+
+In the product law the reversed arrows are obtained by reversing
+all directions. Indeed exchanging the two bits preserves their
+mass, and the difference between total exit and entrance rates
+is $\sum_{ij}a_{ij}(x_i-x_j)=0$. Both forward and reversed
+transitions preserve order under the same clocks since each
+arrow sorts two bits. Common fresh bits do the same for
+refreshes.
+
+Now vary the length $s$ of arrow dynamics followed by $t-s$
+of refreshes. To differentiate the expectation of $H$ at the
+two ends, generate the past from the junction by reversed
+arrows of length $s$, and the future by refreshes of length
+$t-s$. Allow two inputs $x,y$ at this junction, one for each
+direction, using independent randomness on the two sides.
+Averaging $H$ over these transitions gives a function $H_s(x,y)$
+with the same mixed difference property. Indeed increases of
+the inputs produce coordinatewise increases on the respective
+sides, and one can telescope over the changed coordinates.
+The derivative is
+\[
+ \E_\mu[((D_y-L_y)H_s)(x,x)]\ge0 .
+\]
+This follows by differentiating the two transition matrices,
+moving the reversed generator from the first argument to its
+adjoint on the second under the diagonal average. Integration
+proves the claim. Any common arrows or refreshes cancel in
+this derivative. For multiple observations replace one interval
+at a time. Attach all earlier observations by the reversed
+updates and all later ones by the forward updates. The same
+telescoping argument applies since the two groups of times
+are disjoint.
+\end{proof}
+
+\begin{corollary}[Occupation and prediction]\label{cor:order}
+Let $f$ be increasing and let $\Phi$ be convex on $\R$. Then
+\begin{align*}
+ \E_{\rm arrows}\Phi\left(\int_0^t f(\omega(s))\,\dd s\right)
+ &\ge \E_{\rm refresh}\Phi\left(\int_0^t f(\omega(s))\,\dd s\right),\\
+ \E_\mu\Phi(P_t f)&\ge \E_\mu\Phi(T_t f).
+\end{align*}
+In particular the probability of ever visiting an increasing event
+in $[0,t]$ is at most the probability under independent refreshes.
+The probability of remaining in the event throughout is at least
+that under independent refreshes.
+\end{corollary}
+
+\begin{proof}
+Use convexity of $\Phi$ to check the mixed differences of a
+function of a Riemann sum, then pass to the limit. For hitting
+and persistence, products of indicators which are all increasing
+or all decreasing satisfy the same condition. Use finite time
+grids increasing to a dense set and including the endpoints.
+For prediction take an increasing choice of subgradient $\phi$
+of $\Phi$. Then
+\[
+  \E_\mu[\Phi(P_t f)-\Phi(T_t f)]\ge
+   \ip{\phi(T_t f)}{P_t f-T_t f}\ge0
+\]
+by \eqref{eq:order}.
+\end{proof}
+
+\subsection{Forcing a sign}\label{sec:sign}
+
+Fix a Boolean function $f$ and a pair $e=\{i,j\}$. For a set
+$U\supseteq e$, specify an assignment $u$ on $U\setminus e$ and
+write $x$ for the configuration off $U$. Define the signed change
+\[
+  d_u(x)=f(1,0,u,x)-f(0,1,u,x).
+\]
+Say the pair \emph{admits a local test of size $m$} if $|U|\le m$
+for some such set and the following holds for every $x$. If
+$f(\,\cdot\,,u,x)$ is nonconstant on the four states of the pair
+for at least one $u$, there is a possibly different assignment $v$
+and a sign $\sigma$ with
+\begin{equation}\label{eq:local}
+  \sigma d_v(x)=1,\qquad \sigma d_v(y)\ge0\quad\text{for all }y .
+\end{equation}
+The sign and the filling may depend on $x$. This property persists
+upon enlarging $U$, with the new size bound. Indeed, one can
+keep the additional coordinates at their specified values.
+An affine change of $f$ by subtraction of a constant affects
+none of the differences used below.
+
+\begin{lemma}[An exchange on a matching]\label{lem:matching}\leanmark{step}{lem:matching}
+Suppose each pair of a matching $M$ admits a local test of size
+$m$. For $0\le z_e\le1/4$ there is a constant $c=c(p_0,m)>0$,
+which can be taken at most one, such that
+\begin{equation}\label{eq:matching}
+ \ip{f}{\prod_{e\in M}[(1-z_e)I+z_e\tau_e] f}
+ \le
+ \ip{f}{\prod_{e\in M}[(1-cz_e)I+cz_e P_e] f}.
+\end{equation}
+The inequality also holds for $f-\E f$.
+\end{lemma}
+
+\begin{proof}
+Replace one pair at a time. All other factors, in either form, are
+positive semidefinite Markov operators with eigenvalues at least
+$1/2$. Enlarge $U$ to include the mates of its elements in $M$.
+The new set has at most $2m$ elements. The other factors now act
+as $Q\otimes K$ on $u,x$ separately, where $Q\ge 2^{-2m} I$ in
+quadratic forms. Denote the law of $u$ by $\nu$.
+If the common bit probability in $e$ is $p$, the decrease in the
+quadratic form per unit exchange probability is
+\[
+ D_{\rm sw}=\ip{f}{[(I-\tau_e)\otimes Q\otimes K] f}
+  =p(1-p)\ip{d}{(Q\otimes K)d}
+  \ \ge\ p(1-p)2^{-2m}\sum_v\nu(v)\ip{d_v}{K d_v}.
+\]
+For replacement the corresponding decrease $D_{\rm rep}$ is the
+same first expression with $P_e$ in place of $\tau_e$. Write
+$h(x)$ for the indicator that some filling at $x$ makes the
+function depend on the pair. Conditional on both outside
+configurations $x,y$ and both fillings, the contribution is the
+covariance over the four states of the pair of the two resulting
+functions. Its absolute value is bounded by $h(x)h(y)$. Hence
+$D_{\rm rep}\le\ip{h}{K h}$.
+
+Let $V$ be the set of fillings for which $d_v$ has constant weak
+sign. By \eqref{eq:local}, $h\le\sum_{v\in V}|d_v|$. As $K$ has
+nonnegative entries and is positive semidefinite,
+\[
+ \ip{h}{K h}\le
+ |V|\sum_{v\in V}\ip{|d_v|}{K|d_v|}
+ =|V|\sum_{v\in V}\ip{d_v}{K d_v}.
+\]
+Here we used Cauchy--Schwarz for the seminorm induced by $K$.
+All $\nu(v)$ are at least $p_0^{2m}$ and $|V|\le 2^{2m}$.
+This gives $D_{\rm sw}\ge cD_{\rm rep}$ as needed.
+\end{proof}
+
+The weak sign in \eqref{eq:local} matters. Even for an increasing
+function, interchanging two bits can have opposite effects on
+different outside configurations. An estimate based only on
+the number of pivotal exchanges in one configuration would miss
+this cancellation.
+
+\subsection{Choosing disjoint pairs}\label{sec:random}
+
+Suppose we have weights $w_e\ge0$ with
+$\sum_{e\ni i}w_e\le B$. Let $J$ be a set on which these sums
+are at least $a>0$. We will only require coverage of $J$.
+
+\begin{lemma}\label{lem:random}\leanmark{step}{lem:random}
+There is a random matching $M$ using pairs of positive weight
+such that $\PP(e\in M)\le w_e$ and, for every $S\subseteq I$,
+$0\le t\le1$,
+\begin{equation}\label{eq:match-transform}
+ \E\frac1{1+t|S\cap V(M)|}\le\frac{C}{1+t|S\cap J|},
+ \qquad V(M)=\bigcup_{e\in M}e .
+\end{equation}
+Here $C$ depends only on $a,B$.
+\end{lemma}
+
+\begin{proof}
+Propose each pair independently with probability
+$q_e=w_e/(4+4B)$. Retain a proposed pair if no other proposal
+touches it. Each retention probability $p_e$ lies in $[q_e/2,q_e]$
+by the union bound. In fact for any weights $0\le d_e\le1$ and
+$X=\sum_{e\in M}d_e$ we have
+\begin{equation}\label{eq:fractional}
+ \E\frac1{1+tX}\le\frac{6}{1+t\sum_e q_e d_e}.
+\end{equation}
+To see this, force $e$ into the matching by proposing it and
+withdrawing every other proposal touching it. Let $X'$ be the
+new weight, and $K$ the original number of proposals touching
+$e$, including $e$ itself if proposed. We have $\E K\le1/2$.
+Besides $e$, any newly retained pair must have touched a withdrawn
+proposal. Each withdrawal can account for at most two such
+pairs because the new matching is disjoint. Therefore
+$X'\le X+1+2K$.
+
+Write $g(x)=(1+tx)^{-1}$. Since $t\le1$, we have
+$g(X)\le(2+2K)g(X')$. The forced configuration is independent of
+$K$ and, when $p_e>0$, has the conditional law given $e\in M$.
+It follows that
+\[
+ q_e\E g(X) \le 6\E[\one_{\{e\in M\}}g(X)].
+\]
+Multiply by $t d_e$ and sum. The right side becomes
+$6(1-\E g(X))$, proving \eqref{eq:fractional}. Now use
+$d_e=|e\cap S\cap J|/2$. Then $X\le |S\cap V(M)|$ and
+$\sum_e q_e d_e\ge a|S\cap J|/(8+8B)$.
+\end{proof}
+
+\subsection{Time averages and resolvents}\label{sec:resolvent}
+
+For a stationary Markov chain write $-L$ for its generator,
+$S_L=(L+L^*)/2$ and
+\[
+ \calR_L(t;f)=\ip{f}{(I+tL)^{-1}f}
+      =\int_0^\infty e^{-u}\ip{f}{e^{-utL}f}\,\dd u .
+\]
+This is the correlation at an independent exponential time
+of mean $t$. If $S_L\ge D\ge0$, then
+\begin{equation}\label{eq:inverse}
+ \calR_L(t;f)\le\calR_D(t;f),\qquad
+ \calR_{\E D_M}(t;f)\le\E\calR_{D_M}(t;f)
+\end{equation}
+for random self-adjoint $D_M\ge0$. In fact, with
+$y=(I+tL)^{-1}f$, the left side of the first inequality equals
+$2\ip{f}{y}-\ip{y}{(I+tS_L)y}$. Replacing $S_L$ by $D$ and
+maximizing over $y$ gives the first bound. Taking the expectation
+inside the same variational formula proves the second.
+Both estimates concern quadratic forms. The exponential of
+a negative operator need not preserve the corresponding order.
+
+Write $\widehat f(A)$ for the coefficients in the orthonormal
+product basis, with one normalized centred bit for each coordinate
+in $A$. Define the independent refresh generator with its sign
+reversed by $D_J=\sum_{i\in J}(I-P_i)$. In this basis its
+eigenvalue on $A$ is $|A\cap J|$.
+
+\begin{theorem}[Comparison at an exponential time]\label{thm:comparison}\leanmark{step}{thm:comparison}
+Suppose
+\[
+ S_L\ \ge\ \sum_e w_e (I-\tau_e),
+\]
+with the weights and $J$ as in \cref{lem:random}, and all pairs
+of positive weight admit local tests of size $m$ for $f$. For
+$0<t\le1$,
+\begin{equation}\label{eq:res}
+ \calR_L(t;f)\le C\calR_{D_J}(t;f)
+     = C\sum_A \frac{\widehat f(A)^2}{1+t|A\cap J|}.
+\end{equation}
+The same holds with $f$ centred. For symmetric exchanges of
+total rate at most $B$ per bit one also has, for all $t\ge0$,
+\begin{equation}\label{eq:lower}
+ \ip{f}{e^{-tL} f}\ge \sum_A \widehat f(A)^2 e^{-2Bt|A|}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:inverse} we can upper bound by the expected resolvent
+for $L_M=\sum_{e\in M}(I-\tau_e)$ in \cref{lem:random}.
+For $0\le s\le1/4$ the semigroup of this operator is the
+left product in \eqref{eq:matching}, with
+$z_e=(1-e^{-2s})/2\asymp s$. In the right product, a basis
+element supported on $A$ acquires a factor $1-cz_e$ for each
+pair meeting $A$, hence at most $\exp(-c' s |A\cap V(M)|)$
+in all. For $s>1/4$ use monotonicity of the matching correlation
+and the bound at $1/4$. Integration at $s=ut$ gives
+\[
+ \calR_{L_M}(t;f)\le C\sum_A
+       \frac{\widehat f(A)^2}{1+t|A\cap V(M)|}.
+\]
+Indeed the uncapped integral gives the reciprocal and the capped
+tail is bounded by $e^{-c'|A\cap V(M)|/4}$. Now use
+\cref{lem:random}.
+
+For the lower bound, every swap preserves the degree $|A|$
+because the two densities agree. Moreover,
+$I-\tau_e\le2(I-P_e)\le 2\sum_{i\in e}(I-P_i)$ in quadratic
+forms. On degree $k$ all eigenvalues of $L$ are therefore at
+most $2Bk$. Spectral decomposition gives \eqref{eq:lower}.
+\end{proof}
+
+\subsection{The effect of a current on prediction}\label{sec:tilt}
+
+The preceding theorem gives a lower bound for increasing functions.
+To obtain an upper bound we first separate the effect of the
+current from that of the symmetric exchanges. This step needs
+neither monotonicity nor a product law. In particular it applies
+on slices with fixed numbers of particles.
+
+Let $S=(L+L^*)/2$ and $A=(L-L^*)/2$. The stationary measure
+can be any one invariant under every exchange of positive rate.
+Reversal again transposes the rates, so
+\[
+ S=\tfrac12\sum_e a_e\Delta_e,\qquad
+ \mathcal D(v)=\ip{v}{Sv}=\tfrac14\sum_e a_e\|\Delta_e v\|^2.
+\]
+Here $e$ runs through directed arrows, $\Delta_e=I-\tau_e$.
+We work on the support of the stationary measure.
+
+\begin{theorem}[Comparison to the symmetric process]\label{thm:current}
+There are absolute constants $c_0,C_0>0$ such that if $Bt\le c_0$
+and $t_\pm=t(1\pm C_0 Bt)$, then for every real $f$,
+\begin{equation}\label{eq:current}
+ \ip{f}{e^{-2t_+S} f}\ \le\ \|P_t f\|^2\
+        \le\ \ip{f}{e^{-2t_-S} f}.
+\end{equation}
+The same holds for $P_t^*$. Thus the comparison changes the
+time by at most $C_0 Bt^2$, uniformly in the number of particles,
+the number of possible jumps and the observable.
+\end{theorem}
+
+\begin{proof}
+We first prove for $B|s|$ sufficiently small that
+\begin{equation}\label{eq:tilt}
+ |\ip{v}{e^{sS} A e^{-sS} v}|
+      \le C B |s|\,\mathcal D(v).
+\end{equation}
+For an arrow $d=i\to j$ put $M_d=x_i(1-x_j)-1/2$ as a
+multiplication operator and $U_d=M_d\Delta_d$.
+Then $A=\sum_d a_d U_d$ and $U_d+U_d^*=b_d$ is multiplication
+by $x_i-x_j$. In particular $\sum_d a_d b_d=0$. With $e\sim d$
+denoting a common endpoint, we have the local identity
+\begin{equation}\label{eq:local-comm}
+ [S,A]=\tfrac12\sum_{e\sim d} a_e a_d
+ \left(\Delta_e U_d+U_d^*\Delta_e-
+                     \tfrac12\Delta_e b_d\Delta_e\right).
+\end{equation}
+Indeed $A^*=-A$ gives the first two terms with unrestricted
+summation. The last term sums to zero, and for disjoint arrows
+the bracket vanishes since $\Delta_e^2=2\Delta_e$.
+Crucially every term has a difference at \emph{both} ends.
+
+Here are bounds on the successive commutators. Write a sum as
+terms $\lambda\Delta_i Z\Delta_j$, with $\|Z\|\le1$ and $i,j$
+arrows in a set $W$ of at most $m$ arrows. The operator $Z$ is
+a product of local operators on $W$, so each term commutes with
+$\Delta_g$ if $g$ misses all of $W$. Use the bound
+\[
+ \sum_{\text{terms with }e\in W}|\lambda|\le K a_e
+ \quad\text{for every arrow }e.
+\]
+It implies an absolute bound $4K\mathcal D(v)$ on the quadratic
+form by $2xy\le x^2+y^2$. For \eqref{eq:local-comm} we can take
+$m=2$, $K=CB$ since $\sum_{d\sim e}a_d\le4B$.
+In commuting this sum with $S$, append one arrow $g$ meeting
+$W$, at the left or the right. The displaced difference moves
+into the middle at a norm cost of at most two. Thus each new
+coefficient has size at most $a_g|\lambda|$. The new $m$ is
+$m+1$ and one can take the new $K$ to be $C m B K$. For terms
+already containing $e$ use $\sum_{g\sim W}a_g\le4mB$. For
+$g=e$ sum first over an old arrow $d\sim e$, then over old
+terms containing $d$, at cost at most $4BK$ before multiplication
+by $a_e$ and the two choices of side.
+
+It follows that the $k$-fold commutator with $S$, starting
+from $A$, has quadratic form bounded in absolute value by
+$k!(CB)^k\mathcal D(v)$ for $k\ge1$. Indeed the support size
+starts at two after the first commutator and increases by at
+most one at each step. Expand the conjugation in
+\eqref{eq:tilt} in its Taylor series, whose constant term is
+skew-adjoint. The geometric sum proves \eqref{eq:tilt}.
+
+For $u\in[0,t]$ let $s_\pm(u)=u(1\pm C_0 Bu)$. Apply
+\eqref{eq:tilt} to $v=e^{s_-(u)S}P_u^* h$. Differentiation
+gives
+\[
+ \tfrac12\frac{\dd}{\dd u}\|v\|^2
+ \le (s_-'(u)-1+CBs_-(u))\mathcal D(v)\le0 .
+\]
+For $v=e^{-s_+(u)S}P_u^{-1} h$ the same calculation gives
+the coefficient $1-s_+'(u)+CBs_+(u)\le0$. Choose $C_0$
+large, then $c_0$ small so that both estimates hold and
+$t_-\ge t/2$. Hence $P_t e^{t_-S}$ is a contraction by
+taking the adjoint in the first bound, and
+$e^{-t_+S}P_t^{-1}$ is a contraction by the second. Applying
+these to $e^{-t_-S}f$ and $P_t f$ respectively proves
+\eqref{eq:current}. Reversing all arrows proves the assertion
+for $P_t^*$.
+\end{proof}
+
+\subsection{Prediction at a deterministic time}\label{sec:smooth}
+
+The next comparison can resolve arbitrarily small correlations.
+The constant in front of the independent quadratic form is one.
+
+\begin{theorem}[Exponential comparison]\label{thm:norm}
+Consider balanced arrows with $r_i\le B$ under the product law.
+Let $f$ be an indicator or such an indicator minus a constant.
+Retain any set of unordered pairs of the symmetric process which
+admit local tests of size at most $m$ for the indicator. Write
+$w_{\{i,j\}}=(a_{ij}+a_{ji})/2$ and
+$d_i=\sum_{e\ni i,\ \text{retained}}w_e$. There exists
+$c=c(p_0,B,m)>0$ such that for $0\le t\le1$,
+\begin{equation}\label{eq:norm}
+ \max\big\{\|P_t f\|^2,\|P_t^* f\|^2,|\ip{f}{P_{2t} f}|\big\}
+ \le \sum_A \widehat f(A)^2\exp\left(-ct\sum_{i\in A}d_i\right).
+\end{equation}
+If $f$ is increasing then the corresponding minimum is at least
+$\sum_A \widehat f(A)^2\exp(-2t\sum_{i\in A}r_i)$, for all $t$.
+\end{theorem}
+
+\begin{proof}
+The lower bound follows from \cref{thm:order}, using successive
+intervals with reversed and forward rates to represent
+$\ip{f}{P_t^*P_t f}$ and similarly for the other norm.
+
+For the upper bound, \cref{thm:current} and contraction reduce
+both norms to $\|e^{-u S}f\|^2$ with $u=\kappa t$ for sufficiently
+small $\kappa=\kappa(B)>0$. Splitting the time interval in half
+then handles the remaining product by Cauchy--Schwarz.
+
+Realize symmetric exchanges by independent Poisson proposals
+at rate $8w_e$ per unordered pair, each accepted independently
+with probability $1/8$. Condition on all proposal times, leaving
+the decisions hidden. Use a pair in $M$ if it is retained for
+the theorem, receives at least one proposal, and no other proposed
+pair shares either endpoint with it. With fixed proposal times
+the product of the conditional transition operators on $M$
+commutes with all the others. Each of those other factors is a
+contraction. Jensen's inequality for the squared norm therefore
+gives
+\[
+ \|e^{-uS}f\|^2\le
+ \E\left\|\prod_{e\in M}(I-\tfrac18\Delta_e)^{n_e} f\right\|^2
+ \le \E\ip{f}{\prod_{e\in M}(I-\tfrac7{32}\Delta_e) f},
+\]
+where $n_e\ge1$ counts the proposals. We kept just one per
+pair before squaring, using $\Delta_e^2=2\Delta_e$.
+\Cref{lem:matching} bounds this last expression by
+\[
+ \sum_A \widehat f(A)^2\,\E e^{-\gamma X_A},\qquad
+ X_A=\sum_{e\in M}|A\cap e|/2
+\]
+with $0<\gamma\le1$ depending only on $m,p_0$.
+
+For clarity we give the exponential estimate for this random
+matching. Proposals are present independently with probabilities
+$q_e=1-e^{-8uw_e}\asymp uw_e$ on \emph{all} pairs.
+Take $\kappa$ small so that $\sum_{e\ni i}q_e\le1/4$.
+In the forcing argument of \cref{lem:random} set the weight
+of a discarded pair to zero and that of a retained pair to
+$|A\cap e|/2$. Denote these weights by $h_e$ and put $X=X_A$.
+For $0\le z\le1$ and a retained pair, the bound $X'\le X+1+2K$
+there gives
+\[
+ q_e \E e^{-zX} \le q_e \E e^{z(1+2K)}\,\E e^{-zX'}
+                \le C\E[\one_{\{e\in M\}}e^{-zX}].
+\]
+Indeed the two random variables on the middle right are
+independent, and $\E e^{2K}\le\exp((e^2-1)/2)$ by independence
+of the proposals meeting the forced pair. Thus
+$G(z)=\E e^{-zX}$ satisfies
+\[
+ -G'(z)\ge C^{-1}\Big(\sum_e q_e h_e\Big)G(z)
+         \ge c' u\Big(\sum_{i\in A}d_i\Big)G(z).
+\]
+Integrate from zero to $\gamma$ to obtain \eqref{eq:norm}.
+\end{proof}
+
+Consequently, when all bits on which an increasing event depends
+have $d_i$ bounded away from zero, its two-time covariance is
+between two independent covariances at constant multiples of
+the time. The same holds for the variance predicted from the
+initial state. For example, at a time tending to zero the two
+noise models lose all correlation under exactly the same
+condition on the distribution of the Fourier mass. No power-law
+assumption on that distribution is needed.
+
+\subsection{Passage to countably many coordinates}
+In a bounded time interval the backwards dependency set of finitely
+many bits is almost surely finite. Exploring an incident arrow
+adds at most one new coordinate at total rate at most $2B$ per
+current coordinate. The same argument bounds all forward
+descendants of a finite perturbation. This constructs the process
+by finite explorations, also in the directed case.
+For a finite exhaustion, keep all internal rates. At each vertex
+replace its missing outgoing and incoming rates by arrows to and
+from a private extra coordinate. The total missing outgoing and
+incoming masses coincide. Balance the extra coordinates by
+sending their surpluses to their deficits, leaving all rates
+incident to original coordinates unchanged. The total rates per
+extra coordinate remain bounded by $B$. All finite chains are
+stationary. Their finite observations converge by the exploration
+argument, by coupling the arrows up to the first encounter with
+a missing edge. The missing mass can use the same clocks until
+then. For a fixed local function we may treat extra coordinates
+as bits outside its support. Dominated convergence transfers all
+the comparisons, including \eqref{eq:lower}, to the infinite system.
+For a squared conditional expectation, use two independent families
+of arrows starting from the same product sample. The finite
+approximations converge for these joint observations by the same
+exploration. All functions of finitely many bits at finitely many times in
+\cref{thm:order,cor:order} pass to the limit in the same way.
+Local configurations make only finitely many jumps in a bounded
+interval, so the occupation and hitting statements follow by
+approximation with time grids.
+
+\section{Making an exchange decisive}\label{sec:geometry}
+
+We give the geometric part of the proof in detail. It uses no
+estimate for a critical exponent. A connection event asks for an
+open path from a source set to a target set. A patch called
+interior below is contained in the graph used for the connection
+and contains neither sources nor targets. For sites we use the
+coordinates in which the steps are
+$\pm(1,0),\pm(0,1),\pm(1,-1)$. For bonds we use ordinary square
+coordinates and take one endpoint as the location of a bond.
+All choices of large integers in this section are for convenience.
+
+\subsection{Two paths through a patch}
+
+The following operation will be used when changing a few bits near
+the centre can change the connection. Inside a larger patch we
+make two paths which meet only when the prescribed bit $i$ is open.
+We may also require that a specified second bit $j$ nearby be
+irrelevant for every outside configuration.
+
+\begin{lemma}[Interior patch]\label{lem:inside}
+Take a ball of radius $R$ centred at $i$, a square in the bond
+case and a lattice hexagon in the site case. Let $D\ge 5$ and
+$R\ge D+80$. Assume the ball and its two-step neighbourhood are
+interior. Suppose two fillings differing only within radius $D$
+give different answers to the connection question. Keeping the
+outside fixed, we can make $i$ pivotal by prescribing bits in the
+ball and its incident bonds. If $j\ne i$ is within radius $D$,
+we can do so with $j$ irrelevant for all possible completions
+outside the patch.
+\end{lemma}
+
+\begin{proof}
+By monotonicity we may take the fillings to be all open and all
+closed in the small region. In a simple successful path retain
+the initial and final portions up to its first and last visits to
+the ball of radius $R$, at vertices $x,y$. The path has to reach
+the small region. Thus $x,y$ are distinct, and they are
+disconnected from one another after closing the small region.
+If they were connected, the retained paths would give a successful
+connection even then.
+
+\emph{Bonds.}
+Keep the two entrance bonds and close all other bonds entering
+the ball. If a second bit is specified, delete an endpoint of $j$
+different from both endpoints of $i$. Such an endpoint exists
+since the grid is simple. Close its incident bonds other than $j$.
+The remaining square is 2-vertex-connected. In fact, after removal
+of at most one more vertex its perimeter is still connected, and
+from every remaining interior vertex the four straight rays to
+the perimeter have disjoint interiors, so one reaches that perimeter.
+By the two-path case of Menger's theorem there are vertex-disjoint
+paths from $\{x,y\}$ to the two endpoints of $i$, in some order.
+Neither uses $i$. Keep just these paths inside, leaving $i$ to
+join them. Opening $j$ can add at most a leaf, whatever the
+configuration outside. There can be no new connection when $i$
+is closed, as the two paths attach only to $x,y$.
+
+\emph{Sites.}
+Now $x,y$ are nonadjacent, since they are open also in the
+unsuccessful filling. Keep only $x,y$ on the outer ring.
+We construct two paths from them to neighbours of $i$, with
+no adjacency between the paths. All other sites in the ball,
+apart from $i,j$, are closed. With $i$ closed the paths then
+give no new connection between any two outside components.
+We require $j$, if specified, to have no open neighbour other
+than possibly $i$.
+
+Write $C_s$ for the hexagon of sites at graph distance $s$
+from $i$. It is an induced cycle of length $6s$ for $s\ge2$.
+Number its sites clockwise from a corner, using the same starting
+direction on all rings. The inward neighbours of site $ks+a$
+on $C_s$, $0\le a<s$, have numbers on $C_{s-1}$
+\begin{equation}\label{eq:inward}
+ k(s-1)+a,\qquad k(s-1)+a-1\ \text{ if }a>0 .
+\end{equation}
+This follows by subtracting either of the two bounding unit
+directions of the sector when possible.
+
+Choose the order $x,y$ so that the clockwise gap $d$ from $x$
+to $y$ lies in $[2,3R]$. Step from $x$ to its first inward
+neighbour and from $y$ to its last, in the lifted clockwise
+order. The two new sites have clockwise gap between $2$ and
+$3R+1$, and neither is a neighbour of the other starting site.
+Indeed if the first lifted index is $l$, the difference of the
+new indices is
+\[
+ d-\big(\lfloor(l+d)/R\rfloor-\lfloor l/R\rfloor\big)
+       +\one_{\{R\nmid l\}} .
+\]
+For $d=2$ it is at least two, and \eqref{eq:inward} gives
+the same conclusion for larger $d$. The reverse gap is at least
+$3R-7$. On this longer available arc extend the paths away from
+one another to the first corners encountered, stopping immediately
+if already at a corner. The two extensions use fewer than
+$2(R-1)$ edges in all, leaving a gap larger than two. They meet
+no inward neighbour of the opposite starting site.
+
+The two paths may now follow the two corner rays inward.
+We can move either ray by one sector to a vacant direction.
+On a fresh ring follow the intervening side to the next corner,
+then continue radially. Make the moves at radii $R-4,R-7,\ldots$
+so different turns have no adjacent sites. At a turn the fixed
+ray is at a third corner. It has no adjacency to that side on
+the turning ring or on either neighbouring ring, by
+\eqref{eq:inward}. Two indistinguishable tokens on the six
+corners can be moved to any desired pair by at most fourteen
+such moves. Indeed the graph of the fifteen pairs is connected
+even if one deletes the wrap-around edge of the six-cycle, by
+sliding both tokens to the first two positions. All turns are
+therefore completed outside radius $D+3$.
+
+If $j$ is specified, number the unit directions cyclically so
+$j-i$ lies in the closed sector spanned by directions $0,1$.
+Finish along rays $2,4$. Their positive parts are mutually
+nonadjacent. Neither approaches $j$ to distance one, except for
+the following endpoint convention. If $j$ is itself a neighbour
+of $i$, choose its direction as $0$. For a direct check, in the
+above coordinates let $j-i=(a,b)$ with $a,b\ge0$. The two rays
+are $(-s,s)$ and $(0,-s)$, $s\ge1$. For $a+b\ge2$ their distances
+to $j$ are at least $a+b$ by the sum coordinate. For $(a,b)=(1,0)$
+they are at least two by the first and the sum coordinate,
+respectively. Without $j$ take the same two rays. Opening $i$
+now joins both arms. This proves the claim in both lattices.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.43]
+\begin{scope}[x={(1cm,0cm)},y={(.5cm,.866025cm)}]
+\foreach \s in {1,...,6}{
+ \draw[ink!23] (\s,0)--(0,\s)--(-\s,\s)--(-\s,0)--(0,-\s)--(\s,-\s)--cycle;
+}
+\foreach \u/\v in {1/0,0/1,-1/1,-1/0,0/-1,1/-1}
+ \draw[ink!22] (0,0)--({6*\u},{6*\v});
+\draw[sea,very thick] (2,4)--(1,4)--(0,5)--(0,4)--(-1,4)--(-2,4)--(-3,4)--(-4,4)--(-1,1);
+\draw[clay,very thick] (4,2)--(4,1)--(5,0)--(4,0)--(3,0)--(3,-3)--(0,-3)--(0,-1);
+\draw[dashed,thick] (-1,1)--(0,0)--(0,-1);
+\fill[sea] (2,4) circle (3.1pt) node[above] {$x$};
+\fill[clay] (4,2) circle (3.1pt) node[right] {$y$};
+\fill[ink] (0,0) circle (3.4pt) node[left] {$i$};
+\draw[ink,thick,fill=white] (1,0) circle (3.4pt) node[right] {$j$};
+\end{scope}
+\begin{scope}[shift={(14,0)}]
+\draw[ink!35] (-5,-4) rectangle (5,4);
+\draw[ink,very thick] (-5,4)--(5,4) node[midway,above]{target};
+\draw[sea,very thick] (-5,3)--(-4,3)--(-4,-2)--(0,-2)--(0,.6);
+\draw[clay,very thick] (0,2)--(0,4);
+\draw[dashed,thick] (0,.6)--(0,2);
+\fill[sea] (-5,3) circle (3.1pt) node[left] {$x$};
+\fill[ink] (0,1.3) circle (3.4pt) node[right] {$j$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two local constructions, drawn schematically. At left two
+arms approach a pivotal site $i$ while its exchange partner $j$
+has no other open neighbour. At right a path approaches a pivotal
+site $j$ near the target from below, away from the final segment.}
+\label{fig:patch}
+\end{figure}
+
+\subsection{The outer rim}
+
+For the radial event there is one further possibility. A bit
+far from the origin may exchange with a bit right at the target.
+Discarding all these exchanges could lose access to order $R$
+arbitrary bits in the interior.
+
+\begin{lemma}[Flat target]\label{lem:flat}
+In $F_R$ let $j$ be a bit in the domain at distance at most
+$110$ from a straight side of the target, at distance more than
+$1000$ from every corner. If a change within distance $5$ of
+$j$ changes the answer, $j$ can be made pivotal by prescribing
+bits within distance $700$ of it. In the bond case we exclude a
+bond with both endpoints in the target, which is always irrelevant.
+\end{lemma}
+
+\begin{proof}
+Use coordinates $(u,v)$ with the side at $v=0$, $v$ increasing
+inward. For a site take $j=(0,h)$. For a bond choose the deeper
+endpoint $(0,h)$, and take the other to be $(0,h-1)$ or $(1,h)$,
+reflecting horizontally if necessary. Here $h\le111$.
+Take the part of the ball of radius $400$ about $(0,0)$ with
+$v\ge0$. It sees only this side. A successful path stopped on
+its first visit to the target must enter the patch through its
+outer ring at a vertex $x$ of positive depth. Indeed, it must
+reach the small region. Keep its initial portion up to $x$.
+Close all other sites in the patch or, for bonds, all other
+entrances and internal bonds, before drawing the paths below.
+
+For sites step inwards from $x$ to the ring of radius $399$,
+at positive depth. Such a step exists by \eqref{eq:inward}, or
+directly from $\max(|u|,v,|u+v|)=400$ with $v>0$. From there
+reach the line $v=200$. If the depth is less than $200$, its
+horizontal coordinate has absolute value at least $200$.
+Use steps $(-1,1)$ for positive $u$ and $(0,1)$ for negative $u$,
+staying in the smaller ball and at $|u|\ge199$. If the depth is
+greater than $200$, descend in the $v$ coordinate at fixed $u$.
+Now go along that line to $u=0$, then up the axis to $(0,h+1)$.
+The last segment to the target uses $j$. The segment beyond
+$j$ has no adjacency to the initial path, including when $h=0$
+and this segment is empty. Only $x$ among the newly used sites
+can see outside the patch. Thus closing $j$ leaves a failure,
+since the same initial portion was present in the unsuccessful
+filling and the detached final segment does not see outside.
+
+For bonds follow a side at positive depth to $v=200$ if necessary,
+or move there at fixed horizontal coordinate from the bottom.
+Proceed to $(0,200)$, then to $(0,h)$, use $j$ and go straight to
+the target. The two parts are disjoint, and no other entrance is
+open. The path again succeeds precisely when $j$ opens.
+\end{proof}
+
+\subsection{The two ends of a long exchange}
+
+\begin{proposition}\label{prop:tests}
+For a square crossing, any pair of bits both farther than $4000$
+from the sides admits a local test of bounded size. The same holds
+for a connection across a cylinder of sufficiently large circumference,
+using distance from the two rims. For $F_R$ it suffices that one
+end $i$ be farther than $4000$ from both origin and rim, and
+the other end $j$ be outside the domain or farther than $1000$
+from the origin and all corners. All size bounds are absolute.
+\end{proposition}
+
+\begin{proof}
+If the distance between the ends is at most $2000$, use
+\cref{lem:inside} centred at $i$ with $D=2002$ and radius $2100$.
+An assignment making the answer vary on the pair permits the
+operation of that lemma. The result has $i$ pivotal and $j$
+irrelevant for every outside completion. Thus the signed change
+with $i$ listed first is everywhere nonnegative and equals one
+at the specified outside configuration.
+
+Otherwise the following two patches are disjoint. At $i$ take
+the interior construction with $D=5$ and radius $100$. At $j$
+use the same construction, or \cref{lem:flat} in the radial case
+near a flat target. An irrelevant $j$ needs no patch.
+Include both patches and all required incident bits in $U$.
+
+Starting with any witness of dependence on the pair, close the
+two small regions of radius $5$ and then open both. By monotonicity
+the answers at these extremes are zero and one. Open the region
+of $i$ first. If this suffices, make $i$ pivotal in its patch.
+The closed neighbourhood of $j$ makes $j$ irrelevant. For a bond
+meeting the target only one endpoint needs to be isolated, namely
+its nontarget endpoint. If changing the first region did not
+suffice, the second region decides the connection. Make $j$
+pivotal, leaving the small region at $i$ open. A site there is
+redundant because its six neighbours form an open ring, and a
+bond is redundant by the three-step detour around a face.
+These statements hold for every completion, so this time the
+signed change is everywhere nonpositive. In case $j$ itself is
+irrelevant, we simply keep its entire neighbourhood as in the
+witness and use the interior construction at $i$. This proves
+\eqref{eq:local}.
+\end{proof}
+
+\section{Percolation inputs}\label{sec:exclusion-inputs}
+
+We record the published probability estimates used below. The
+inputs for two times concern only \emph{independent} refreshes.
+The operator and local tests in \cref{sec:comparison,sec:geometry}
+apply to the exclusion process at any product density.
+
+\paragraph{Static arms.}
+We use Russo--Seymour--Welsh crossing bounds, separation and
+quasi-multiplicativity of the one-arm and alternating four-arm
+probabilities \cite[Sections~2 and 4]{nolin-2008},
+\cite[Section~6]{dcmt-fractal}, \cite[Section~2]{gps-noise}. Thus for
+$1\le r\le R$ the probabilities across an annulus are comparable
+to $\pi(R)/\pi(r)$ and $A(R)/A(r)$, with a fixed cutoff at the
+inner end if necessary. Changing radii by bounded factors costs
+bounded factors, so inscribed and circumscribed squares allow the
+ball conventions of \cref{sec:crossing-experiment}. For some $c>0$,
+\begin{align}
+ \pi(R)/\pi(r)&\le C(r/R)^c,\qquad
+ A(R)/A(r)\le C(r/R)^{1+c},\label{eq:upperarms}\\
+ H(R)\pi(R)&\ge c(R/r)^c H(r)\pi(r).\label{eq:growth}
+\end{align}
+The first bound follows from dual circuits on disjoint scales.
+For the second on $\Z^2$ use Garban's estimate
+\cite[Appendix~B, Lemma~B.1]{ss-garban}. For \eqref{eq:growth}
+on $\Z^2$ use Beffara's inequality
+\cite[Proposition~A.1 with $k=2$]{gps-noise}. It gives an upper bound
+$C(r/R)^c$ times the product of the one- and four-arm probabilities
+for the five-arm probability, which is comparable to $(r/R)^2$
+by \cite[Proposition~6.6]{dcmt-fractal}. In a half-plane the alternating
+three- and two-arm probabilities are comparable to $(r/R)^2$
+and $r/R$, respectively \cite[Proposition~6.6]{dcmt-fractal},
+\cite[Section~4]{nolin-2008}, \cite[Sections~4 and 8]{tv-noise}.
+On $\T$ we use
+\begin{equation}\label{eq:exponents}
+ \pi(R)/\pi(r)=(r/R)^{5/48+o(1)},\qquad
+ A(R)/A(r)=(r/R)^{5/4+o(1)}
+\end{equation}
+as $R/r\to\infty$ \cite{lawler-schramm-werner-2002,sw-clock,nolin-2008,tv-noise}. These imply both
+\eqref{eq:upperarms} and \eqref{eq:growth} there.
+We require neither numerical exponent on the square lattice.
+
+\paragraph{Independent dynamics.}
+For any of the arms just described let $a(r,R)$ denote its
+probability. For two samples related by independent replacement
+of each bit with probability $u\in[0,1]$, the probability that
+the arm event occurs in both samples satisfies
+\begin{equation}\label{eq:iidarms}
+ a_u(r,R)\asymp a(r,l)\,a(l,R)^2,
+ \qquad l=\max(r,\min(R,\ell(u))).
+\end{equation}
+Here a factor for an empty annulus is one. This is
+\cite[Theorem~1.4, Proposition~4.1 and Section~10]{tv-noise},
+splitting at the sensitivity length. We use it for square annuli
+with the conventions of that paper, including the half-plane
+arm events used there for square crossings. For independent
+refreshes in continuous time $s$ the replacement probability
+is $u=1-e^{-s}$. The crossing covariance for $s\le1$ is
+\begin{equation}\label{eq:cid}
+  C^{\rm ind}_N(s)\asymp
+  \left(\frac{N A(N)}{r_N(s) A(r_N(s))}\right)^2 .
+\end{equation}
+For $\ell(u)\le N$ see \cite[Section~8, (32), and Section~10]{tv-noise},
+or \cite[Theorem~1.1 and Section~8]{gps-noise}. Below this noise level
+the covariance is of order one by monotonicity and the estimate
+at $u=1/H(N)$ for large $N$. Here and below we use the estimates
+as $N$ tends to infinity. At that value of $u$ the lengths
+$\ell(u)$ and $N$ are comparable by \eqref{eq:growth}. We use the
+square crossing convention of these estimates. Its variance is
+bounded above and away from zero, and its total pivotal
+probability is $O(H(N))$ \cite[Sections~5 and 8]{tv-noise}.
+The normalization of the replacement probability matters at
+$s$ large, where we only use monotonicity.
+
+\begin{lemma}[Changing the time scale]\label{lem:scale}
+For $0<u\le t\le1$,
+\[
+ H(\ell(t))\asymp 1/t,\qquad
+ \frac{\pi(r_R(t))}{\pi(r_R(u))}
+    \le C(t/u)^{1-\eta}
+\]
+for some $\eta>0$. In particular
+$\int_0^\infty e^{-v}/\pi(r_R(tv))\,\dd v\le C/\pi(r_R(t))$,
+using $\ell(s)=1$ above time one. Changing $R$ or $t$ by fixed
+factors costs only a bounded factor in all the estimates.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:upperarms} and the following four-arm lower bound,
+\begin{equation}\label{eq:H}
+ c(R/r)^{1/2+c}\le H(R)/H(r)\le C(R/r)^{1-c}.
+\end{equation}
+For the lower bound on $\T$ use \eqref{eq:exponents}. On
+$\Z^2$ use \cite[Propositions~6.8 and 6.12]{dcmt-fractal} at $q=1$.
+The four-arm probability from $r$ to $R$ is at least $c r/R$
+times the ratio of half-plane one-arm probabilities at $R,r$.
+This ratio is at least $c(r/R)^{1/2-c}$ by Proposition~6.12
+and half-plane quasi-multiplicativity (also \cite[Proposition~4.1
+at zero noise and Section~10]{tv-noise}).
+The first-passage definition and bounded ratios on successive
+integers give $H(\ell(t))\asymp1/t$. The lengths are comparable
+for comparable times. By \eqref{eq:growth} the uncapped ratio of
+the two one-arm probabilities is at most
+$C(t/u)(\ell(t)/\ell(u))^c$, and the upper bound in
+\eqref{eq:H} saves a power of $t/u$. Capping only decreases
+the ratio by monotonicity. Integration at zero is now possible.
+\end{proof}
+
+\begin{lemma}[Independent radial correlation]\label{lem:radind}
+For independent dynamics the two-time probability in
+\eqref{eq:radial} has the stated order. Its average at an
+exponential time of mean $t$ has this same order.
+\end{lemma}
+
+\begin{proof}
+For the upper bound take the necessary arm from a fixed inner
+square to an inscribed square of radius $cR$ and apply
+\eqref{eq:iidarms}. For the lower bound take the arm to a
+circumscribed square of radius $CR$ and additionally open a
+fixed ball containing its inner endpoints in both samples.
+This has uniformly positive probability and the two increasing
+events are positively associated. Indeed the pair of values at
+each bit has nonnegative covariance and the pairs are independent.
+Use \cref{lem:scale} and monotonicity of independent correlations
+to integrate, restricting for the lower bound to times in
+$[t/2,t]$.
+\end{proof}
+
+\section{Radial motion and exceptional times}\label{sec:radial}
+
+\subsection{Comparison to independent dynamics}
+
+\begin{lemma}\label{lem:exp-R}
+For every balanced process \eqref{eq:balance} and $0<t\le1$,
+\begin{equation}\label{eq:exp-R}
+ \calR_L(t;\one_{F_R})+\|P_t\one_{F_R}\|^2+
+  \|P_t^*\one_{F_R}\|^2\le C\frac{\pi(R)^2}{\pi(r_R(t))}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Call a bit deep if its location lies inside the ball and is
+farther than $4000$ from the origin and the rim. Keep the
+symmetric rates on pairs joining a deep bit to any bit allowed by
+\cref{prop:tests}. The disallowed partners for a deep bit are
+contained in a set of bounded cardinality, around the origin and
+the corners. By the total incoming rate bound at most $O_{b,B}(1)$
+deep bits have retained weight below $b/2$. Thus we may take
+for $J$ in \cref{thm:comparison,thm:norm} all deep bits except for these.
+This choice works uniformly in the finite approximations of the
+process.
+
+The two independent bounds are the resolvent in
+\eqref{eq:res} and the expectation of a product at a fixed time
+$ct$ under independent refreshes on $J$. For the second assertion
+use $d_i\ge b/2$ there in \eqref{eq:norm}, and discard all other
+refresh rates by the spectral expansion.
+For $R$ large, the event $F_R$ implies $F_{\lfloor R/2\rfloor}$.
+Use this inclusion in both factors \emph{after} comparison to
+$D_J$, whose semigroup has nonnegative entries. For the smaller
+event, at most $O_{b,B}(1)$ relevant bits are not refreshed.
+Freezing $k$ bits multiplies an upper bound for a nonnegative
+two-time product by at most $2^k$. Indeed, on the two equal
+states of a frozen fair bit the joint probabilities increase
+by a factor at most two, and on the other states they vanish.
+Now \cref{lem:radind,lem:scale} give \eqref{eq:exp-R}. Bounded
+radii are immediate.
+\end{proof}
+
+\subsection{How frequently can a radial event change?}
+
+\begin{lemma}\label{lem:pivotal}
+The sum of the pivotal probabilities for $F_R$ is at most
+$C\pi(R)H(R)$.
+\end{lemma}
+
+\begin{proof}
+A pivotal bit on opening belongs to a simple open path from
+the origin stopped on the rim. When it is closed there is a
+closed separating circuit through the bit, dual in the bond
+case. To obtain it, trace the outer boundary of the reachable
+component of the origin. Equivalently use the closed circuit
+separating that component from the rim and remove loops. Every
+such separator must use the bit, since opening it gives a path.
+In the site case use the triangular lattice, which is its own
+matching lattice for site percolation. The circuit and the path
+meet only at the pivotal location and the four branches alternate.
+The bounded set of sites at the origin, including the origin
+itself, can be treated separately at cost $O(\pi(R))$, by opening
+the specified bit.
+
+For distance $a$ from the origin between $r$ and $2r$, with
+$2r\le R/2$, take the four arms to $r/8$, a one-arm event from
+the origin to $r/4$ and one from $4r$ to $R$ when nonempty.
+These tests are disjoint up to harmless fixed margins. Their
+product is at most $C A(r)\pi(R)$ by quasi-multiplicativity.
+There are $O(r^2)$ locations. Dyadic summation uses \eqref{eq:H}.
+Locations macroscopically far from both ends cost at most
+$CR^2 A(R)\pi(R)$ by the same argument.
+
+For completeness consider a location within distance $k$ to $2k$
+of the rim, with $k\ll R$, grouping bounded distances with $k=1$.
+It costs $\pi(R)$ for the origin arm to $R/4$, and $A(k)$ for
+the local four arms. From a constant times $k$ to a small multiple
+of $R$, the remaining necessary tests cost at most
+$C(k/R)^{1+c'}$ for some $c'>0$. Here are details of this last
+bound. Use the supporting half-plane at a nearest side and
+concentric half-boxes centred at the projection of the bit.
+Both branches of the circuit must leave the larger box since
+the circuit encloses the origin. If the piece of the open path
+towards the rim reaches a tenth of the outer radius, we have
+four alternating arms up to that smaller radius in the full
+annulus. Otherwise, in the larger half-box cut the circuit at
+its first two exits. The piece going to the origin
+is on the opposite side of this arc from the piece going to
+the rim. The latter is on the side incident to the straight
+boundary, since its endpoint can be continued outwards without
+meeting the circuit. This continuation is also available near
+a corner. Take the supporting line one step outside the chosen
+side. From the endpoint step outside the side actually hit,
+then move parallel to that side towards the supporting line.
+For the square and regular hexagon the two neighbouring sides
+make angles of $90$ and $120$ degrees, respectively, so this
+uses less than half the outer radius and stays in the box.
+If the pivotal bit itself is on the rim the short piece starts
+directly into the exterior.
+Consequently the three arms in the half-annulus, restricted
+after their last exits from the small box, alternate. One can
+also see the order by extending the closed arc to a Jordan
+curve along the part of the box boundary away from the supporting
+line. The small outward shift keeps the arc strictly in the half-plane.
+The estimates \eqref{eq:upperarms} and the half-plane three-arm
+bound give probability at most $C L^{-1-c}$ for the alternative
+in each annulus of fixed large ratio $L$. Choosing $L$ sufficiently
+large and leaving fixed factor gaps between successive tests
+gives the asserted power by independence. Thus the contribution
+of this band of $O(Rk)$ locations is at most
+\[
+ C\pi(R)Rk A(k)(k/R)^{1+c'} =
+ C\pi(R) H(k)(k/R)^{c'}.
+\]
+Summation gives the result.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:radial}]
+For the upper bound in \eqref{eq:radial} use
+\cref{lem:exp-R} at $t/2$ and split the semigroup in half.
+For the lower bound use \cref{thm:order} and independent
+refreshes at rate $B$, which can only lower the independent
+two-time expectation by its spectral expansion. Apply
+\cref{lem:radind,lem:scale} at time $Bt$ if $Bt\le1$.
+Otherwise the square of the mean already suffices.
+The estimate \eqref{eq:timeavg} follows by
+integration using \cref{lem:scale}.
+
+For the hitting probability write $Z=\int_0^t \one_{F_R(s)}\,\dd s$.
+Stationarity gives
+\[
+ \E Z=t\pi(R),\qquad
+ \E Z^2=2\int_0^t(t-s)\PP(F_R(0),F_R(s))\,\dd s .
+\]
+By Cauchy--Schwarz, the upper bound on this second moment gives
+the lower bound in \eqref{eq:hitting}. For the converse take
+$r=r_R(t)$. The event at scale $r$ must hold initially or change
+at an arrow. In stationarity the expected number of changes per
+unit time is bounded by $C B$ times its total pivotal probability.
+Indeed, an exchange is at most two flips in succession, and for
+each flip we may bound the change without requiring the arrow
+to be active. A fair product sample remains fair after the
+first unconditional flip. Use the independent Poisson clocks
+and sum the rates at each bit. \Cref{lem:pivotal} now bounds
+the hitting probability by
+\[
+ \pi(r)+C B t\,\pi(r)H(r)\le C'\pi(r)
+\]
+by \eqref{eq:H}.
+\end{proof}
+
+\subsection{From finite radii to an infinite cluster}
+
+\begin{proof}[Proof of \cref{thm:exceptional}]
+We include the passage to exceptional times since directed motion
+and conserved counts need not give a mixing process. Put
+\[
+ d=1-\limsup_{R\to\infty}\frac{\log(1/\pi(R))}{\log H(R)} .
+\]
+The lower bound on $H\pi$ and the upper bound on $H$ show
+$d>0$. The upper bounds on $\pi,H$ give $d<1$.
+Equation~\eqref{eq:exponents} gives $d=1-(5/48)/(3/4)=31/36$
+on $\T$.
+
+For a vertex $z$ let $F_R^z$ denote the radial event centred at
+$z$. Almost surely, no infinite cluster is present immediately
+before or after any arrow in $[0,1]$. For each fixed ordered
+pair the expected number of rings with such a cluster immediately
+before the ring is zero, by stationarity and the intensity
+formula for a Poisson process. A change at two coordinates
+cannot create an infinite cluster from finite clusters in a
+locally finite graph. Take a countable union over ordered pairs.
+The same assertion holds at deterministic endpoints. Since
+each finite set of bits has only finitely many changes,
+\[
+ \bigcap_R \overline{\{s\in[0,t]:F_R^z(s)\}}
+   =\{s\in[0,t]:z\text{ is in an infinite cluster at }s\}
+ \quad\text{a.s.}
+\]
+Indeed at an accumulation time one can take a sequence of
+radii diverging to infinity with times converging from one side.
+The configuration or its left limit then has every finite
+connection. A left limit different from the configuration
+requires an arrow at that time. Compactness and
+\eqref{eq:hitting} give the asserted interval probability for
+a specified vertex, by decreasing the compact sets.
+
+To prove the upper bound on dimension, cover $[0,1]$ by at most
+$2H(R)$ intervals of length $1/H(R)$ for large $R$. For a fixed
+vertex the expected number meeting its infinite-cluster times
+is at most $C H(R)\pi(R)$ by \eqref{eq:hitting} and
+\cref{lem:scale}. For any $\gamma>d$ take a subsequence on
+which $H(R)^{1-\gamma}\pi(R)$ tends to zero. The expected
+$\gamma$-cost of the cover tends to zero, giving the upper
+bound by Fatou's lemma and a countable union over vertices.
+
+For $0<\gamma<d$ choose $\gamma<d'<d$. Then
+$1/\pi(\ell(s))\le C s^{-(1-d')}$ for $0<s\le1$. Consider
+the measures $\one_{F_R(s)}\dd s/\pi(R)$ on $[0,1]$.
+Their total mass has mean one, and their expected
+$\gamma$-energy, with kernel $|t-s|^{-\gamma}$, is bounded
+uniformly in $R$. Indeed the part with
+$2^{-j-1}<|t-s|\le2^{-j}$ is at most
+$C2^{j\gamma}2^{-j}/\pi(r_R(2^{-j}))$ by stationarity and
+\eqref{eq:timeavg}. The resulting series converges.
+This also bounds the second moment of the mass. With probability
+bounded away from zero the mass is at least $1/2$ and the energy
+is bounded by a common constant, by the second moment inequality
+and Markov's inequality. With positive probability this happens
+for infinitely many radii. Take a weakly convergent subsequence
+on that event. The energy controls the squared mass, and
+truncating its kernel shows lower semicontinuity, so the limit
+is nonzero with finite energy. It is supported by the nested
+closed sets above. The energy criterion for Hausdorff dimension
+now gives a lower bound $\gamma$ with positive probability,
+as in \cite{ss,gv-noise}. To see the criterion directly, restrict to a
+positive-mass subset where the potential of the measure is
+bounded by $M$. An interval of length $l$ meeting the subset
+has mass at most $M l^\gamma$.
+
+Finally the dimension for existence somewhere is almost surely
+constant. Changing finitely many initial bits and finitely many
+clock processes on $[0,1]$ only affects finitely many coordinates
+throughout that interval, by the forward exploration bound.
+At each time, existence of some infinite component is unchanged
+by finite modifications. Thus the dimension, measurable from
+the countable union of random compact sets just constructed,
+is invariant almost surely under resampling any finite set
+of the independent inputs. The zero--one law and a countable
+choice of $\gamma$ finish the proof. Independent refreshes
+obey the same argument with \cref{lem:radind} in place of
+\eqref{eq:exp-R}.
+\end{proof}
+
+\section{Crossing noise and information retained by counts}
+\label{sec:crossing}
+
+For a square crossing we can drop every pair touching a strip
+of bounded width along the boundary. This may leave order $N$
+uncovered coordinates \emph{anywhere} in the square. We estimate
+the effect of freezing them. Write $f=g_N-\E g_N$.
+
+\begin{theorem}[Information in a deterministic set]\label{lem:sparse}
+Let $D$ be any set of bits of the square. For either lattice,
+\begin{equation}\label{eq:sparse}
+ \sum_{A\ne\varnothing}
+    \left(\frac{|A\cap D|}{|A|}\right)^2\widehat f(A)^2
+       \le C\frac{|D|}{N^2}.
+\end{equation}
+In particular, the variance of the best prediction of the
+crossing from the values of the bits in $D$ is at most
+$C|D|/N^2$.
+\end{theorem}
+
+\begin{proof}
+The variance is the sum restricted to $A\subseteq D$ by
+conditional expectation. To prove the stronger bound, put
+$Q_i=(I-P_i)$ and use independent replacement at level $u$ for
+the two samples $X,Y$. For $i,j$ put
+\[
+ G_{ij}(u)=\E[(Q_i Q_j f)(X)(Q_i Q_j f)(Y)]
+ =\sum_{A\ni i,j}(1-u)^{|A|}\widehat f(A)^2.
+\]
+The formula includes $i=j$. Since
+$\int_0^1 u (1-u)^k\,\dd u=1/((k+1)(k+2))$, the left side
+of \eqref{eq:sparse} is at most
+$6\sum_{i,j\in D}\int_0^1 u G_{ij}(u)\,\dd u$.
+A first moment of the proportion $|A\cap D|/|A|$ would need
+more precise control near the corners.
+
+\paragraph{A bound on the mixed differences.}
+Let $k_i$ be one plus the distance from $i$ to the nearest
+side, and $r_i$ one plus the distance to the nearest corner
+capped at $N$. Rounding and changes by fixed factors are
+harmless. Write $A_u(r)$ for the two-sample four-arm probability
+to $r$ and $B_u(r,N)$ for the two-sample alternating two-arm
+probability in a half-plane. Put
+$d_{ij}=\min(1+\operatorname{dist}(i,j),r_j)$.
+We claim
+\begin{equation}\label{eq:pivotprofile}
+ 0\le G_{ij}(u)\le
+ C A_u(r_i) B_u(r_i,N) A_u(d_{ij}).
+\end{equation}
+
+For a pivotal bit $i$, the geometry in
+\cite[Lemma~5.1 and Section~8]{tv-noise} requires four arms to
+scale $k_i$, an alternating half-plane three-arm event from
+$k_i$ to $r_i$, and a half-plane two-arm event from $r_i$ to
+$N$. The centres are the bit, its projection to the nearest
+side and the corner, respectively. Each new centre is within
+a constant times the starting scale of the corresponding test
+from $i$. Restrict the tests to disjoint annuli by allowing
+constant gaps. The three-arm probability is at most a constant
+times the four-arm probability across the same scales since
+$(k_i/r_i)^2\le C A(r_i)/A(k_i)$. The inequality passes to
+two samples by \eqref{eq:iidarms}. Thus the probability of these
+tests in both samples is at most $C A_u(r_i)B_u(r_i,N)$.
+
+The function $Q_iQ_j f$ has absolute value at most one. When
+it is nonzero, $i$ can be made pivotal by choosing the value at
+$j$, and conversely. This follows by writing the mixed difference
+on the four states, with ordinary pivotality when $i=j$. For
+separated $i,j$, perform the tests at $i$ omitting scales between
+$\operatorname{dist}(i,j)/K$ and $K\operatorname{dist}(i,j)$,
+for a sufficiently large fixed $K$. In making this omission one
+can take the inner radius in each shifted family to be at least
+four times the shift. Every remaining annulus then avoids the
+ball of radius $\operatorname{dist}(i,j)/K$ about $j$. The
+omission costs a bounded factor by \eqref{eq:iidarms} and
+quasi-multiplicativity. Inside this ball take the four-arm
+and, when necessary, three-arm tests at $j$ up to a small
+fixed fraction of $d_{ij}$. These do not see $i$. This gives
+the additional factor $C A_u(d_{ij})$ by independence.
+For bounded separations simply omit a bounded neighbourhood
+and use $A_u(d_{ij})\asymp1$. This proves \eqref{eq:pivotprofile}.
+
+\paragraph{Summation.}
+Assume $D$ nonempty and put $m=\min(N,\sqrt{|D|})$, so
+$m^2\asymp |D|$. Group $u$ by dyadic size $l$ of
+$\min(\ell(u),N)$, including the last partial interval. On
+each group $\int u\,\dd u\le C/H(l)^2$ by \eqref{eq:H}.
+We have uniformly in $i$
+\begin{equation}\label{eq:sumjoint}
+ \sum_{j\in D} A_u(d_{ij}) \le C H(\min(l,m)).
+\end{equation}
+Indeed the number at distance $d_{ij}\le s$ is at most
+$C\min(s^2,m^2)$ since these bits are near $i$ or near one of
+four corners. For $s\le l$, $A_u(s)\le C A(s)$, and for $s>l$
+it is at most $C A(s)^2/A(l)$. Summing dyadically up to
+$\min(l,m)$ uses growth of $H$. If $m\le l$ the remainder
+is bounded using $C m^2 A(m)$. If $l<m$ the sum beyond $l$
+is bounded by $C H(l)$ by the power strictly larger than one
+in \eqref{eq:upperarms}.
+
+Fix $i$ and abbreviate $r=r_i$. For $l\le r$, by
+\cref{eq:iidarms,eq:pivotprofile,eq:sumjoint} the contribution
+after summing over $j$ is at most
+\[
+ C\frac{A(r)^2}{A(l)H(l)}\left(\frac rN\right)^2
+  = \frac{C}{N^2}\left(\frac{r A(r)}{l A(l)}\right)^2.
+\]
+By \eqref{eq:upperarms} these sum to at most $C/N^2$.
+For $l\ge r$ the bound is
+\begin{equation}\label{eq:corner}
+ C\frac{A(r)}{H(l)}\frac r l\left(\frac lN\right)^2
+       \frac{H(\min(l,m))}{H(l)}
+  =\frac{C}{N^2}\frac l r\frac{H(r)}{H(l)}
+        \frac{H(\min(l,m))}{H(l)} .
+\end{equation}
+When $l\le m$, summing the first two ratios $l/r$ and
+$H(r)/H(l)$ as a product over all $i$ with $r_i\le l$
+costs at most $C l^2$, since there are $O(s^2)$ locations
+with $r_i\le s$ and $H(r)/H(l)\le C$. These scales give at
+most $C m^2/N^2$ in total.
+
+For $l>m$,
+\[
+ \sum_{i\in D:\ r_i\le l}\frac{H(r_i)}{r_i}\le C m H(m).
+\]
+For $r_i\le m$ sum over all locations as before. For
+$r_i>m$ use $H(r_i)/r_i\le C H(m)/m$ and $|D|\le C m^2$.
+Thus the contribution of \eqref{eq:corner} summed over $i$
+is bounded by
+\[
+ \frac{C m^2}{N^2}\frac l m \left(\frac{H(m)}{H(l)}\right)^2 .
+\]
+The exponent strictly larger than $1/2$ in \eqref{eq:H} makes
+this last sum convergent. This proves \eqref{eq:sparse}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:crossing}]
+Keep exchanges between deep bits of the square, and between
+deep bits and coordinates outside the support. Exchanging with
+a bit outside the support admits the same interior construction
+with the second bit irrelevant. The discarded strip contains
+$O(N)$ bits, so by the rate bounds at most $O_{b,B}(N)$ deep
+bits have retained rate smaller than $b/2$. Use all remaining
+deep bits as $J$. Apply \cref{thm:norm} and \cref{lem:sparse}
+with $D$ the complement of $J$ within the square. Frequencies
+with at least half their bits in $D$ cost at most $C/N$.
+Write $D_f(t)=\sum_A e^{-t|A|}\widehat f(A)^2$ for the
+independent correlation. For $0<t\le1$ we obtain
+\begin{equation}\label{eq:crossres}
+ \max\{\|P_t f\|^2,\|P_t^*f\|^2,|\ip{f}{P_{2t} f}|\}
+ \le C/N+D_f(ct)\le C' D_f(t).
+\end{equation}
+Here $D_f(t)\ge D_f(1)\asymp (H(N)/N)^2\ge c/N$
+by \cref{eq:cid,eq:H}, and \cref{lem:scale} handles the
+constant change of time.
+
+For the converse use the lower bound of \cref{thm:norm}
+and \cref{eq:cid,lem:scale} when $2Bt\le1$. At later times
+the degree-one terms suffice. At least $c N^2$ bulk bits have
+pivotal probability at least $c A(N)$ by
+\cite[Lemma~4.2]{tv-noise} at zero noise. As the coefficient at
+one bit is half its pivotal probability, the squared sum
+at degree one is at least $c N^2 A(N)^2\ge c' D_f(1)$.
+This proves \eqref{eq:tri-cross} since $V_N(t)=\|P_t f\|^2$.
+
+When $tH(N)$ tends to zero the expected number of changes
+tends to zero by the pivotal bound and the argument for
+\eqref{eq:hitting}. The bounded regime follows by
+\cref{eq:H,eq:tri-cross}. If $tH(N)$ tends to infinity
+with $t\le1$, $N/r_N(t)$ tends to infinity and
+\eqref{eq:upperarms} gives the desired decay. At later times
+use contraction of $\|P_t f\|$ and Cauchy--Schwarz.
+\end{proof}
+
+\begin{corollary}[A conserved bit count in each pair]\label{cor:counts}
+Partition the entire lattice into arbitrary pairs and reveal
+the number of open bits in every pair. Write $\mathcal G$ for
+this information. Then
+\[
+ \Var(\PP(g_N=1\mid\mathcal G))=o(1),
+ \qquad
+ \E[\PP(F_R\mid\mathcal G)^2]\le C\pi(R)^2 .
+\]
+On both lattices the first variance is comparable to
+$(N A(N))^2$ uniformly over all pairings.
+The upper bounds hold also if one only reveals sums over
+unions of the pairs.
+\end{corollary}
+\begin{proof}
+Run rate-one exchanges on the pairs. Given their counts,
+the relevant pairs have independent uniform orientations at
+stationarity and forget their initial orientations at large
+time. Hence the limiting two-time product for any local
+indicator is the second moment of its conditional mean.
+The autocorrelation is decreasing, so we can use the upper
+bounds at time one. For the matching lower bound sum the counts
+on pairs meeting the square, obtaining a variable $Z$ of variance
+$O(N^2)$. Its covariance with $g_N$ is a quarter of the total
+pivotal probability, at least $c H(N)$ by the bulk lower bound
+in \cite[Lemma~4.2]{tv-noise} at zero noise. Cauchy--Schwarz applied
+to $Z$ and the conditional mean gives the lower bound.
+Conditional expectation onto less information only decreases
+the second moment.
+\end{proof}
+
+Thus all these microscopic conserved quantities together explain
+a vanishing fraction of the variance of a critical crossing. There are local functions for which no such
+statement is possible. A test of whether one specified pair
+contains a particle is unchanged forever, and fails
+\eqref{eq:local}.
+
+\begin{corollary}[Time averages]\label{cor:directed}
+Under \eqref{eq:balance}, the variance of
+$t^{-1}\int_0^t g_N(s)\,\dd s$ for $0<t\le1$ satisfies
+\[
+ \Var\left(\frac1t\int_0^t g_N(s)\,\dd s\right)
+   \asymp \frac1t\int_0^t C_N^{\rm ind}(s)\,\dd s .
+\]
+It tends to zero when $tH(N)\to\infty$. On $\T$ it is
+comparable to the right side of \eqref{eq:tri-cross}.
+\end{corollary}
+
+\begin{proof}
+The variance equals $2t^{-2}\int_0^t(t-s) C_N(s)\,\dd s$.
+Use \cref{thm:crossing} and restrict to the first half of
+the interval for the lower bound, since the independent
+covariance is decreasing. The limit follows by dominated
+convergence after scaling to $[0,1]$. On $\T$,
+\cref{eq:exponents,eq:cid} give
+$C_N^{\rm ind}(s)/C_N^{\rm ind}(t)\le C(t/s)^{2/3+o(1)}$
+as $t/s\to\infty$. This power is integrable.
+\end{proof}

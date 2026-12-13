@@ -1,0 +1,951 @@
+\begingroup
+
+\section{What changes if the perturbation sees the clocks?}\label{sec:cf}
+
+\subsection{What the controller sees}\label{cf:sec:main}
+
+Suppose that a spin is read at rate one. A superposition of two
+strings differing at $k$ spins can be distinguished as soon as
+one of those spins is read. One expects the time available for
+coherent addition of the transition amplitudes to be of order
+$1/k$. Here we study a memory for which this calculation has a
+measurable consequence. We will also see how it can fail when both
+sides of the transition are superpositions.
+
+The memory has one qubit per site of a $d$-dimensional square lattice,
+with $d\ge2$. At independent rate-one Poisson rings at $x$, measure
+the spins at $x,x+e_1,\ldots,x+e_d$ in their computational basis,
+then replace the spin at $x$ by
+\begin{equation}\label{cf:eq:rule}
+                  \ind\{a_x+\textstyle\sum_i a_{x+e_i}\ge2\}.
+\end{equation}
+This is north-east-centre majority voting in the plane. Initially
+the spins all have the same value, zero or one. For a collective
+readout we measure the whole array in this basis and take a
+majority, counting ties as failures.
+
+Between rings the spins and a common bath evolve under a sum of
+Hamiltonian terms $H_a(t)$. Each acts on some set $X_a$ of spins
+and possibly the bath. The sets need have no particular shape.
+Impose the pointwise bound, for every realization,
+\begin{equation}\label{cf:eq:tail}
+ \sup_{x,t}\ \sum_{a:\,x\in X_a,\ |X_a|\ge k}\norm{H_a(t)}
+                      \le\eps k^{-p}\qquad(k\ge1).
+\end{equation}
+As in~\cref{sec:cu}, controls diagonal in the computational basis
+can be left out of the support. In this convention a term has
+no matrix element changing a spin outside $X_a$. In particular,
+copying a basis letter to a blank auxiliary register can be done
+by an arbitrarily fast diagonal control. The bath may store this
+copy. The perturbation can use the previous ring times and
+locations. It has no access to the environment that implements
+the update, including any of its measurement records. There is
+no dependence on future rings. An equivalent way to supply the
+timing information is to give the bath a flag at each cell that
+is set at a ring. Only the positions of rings within specified
+time windows will be needed.
+
+We use finite systems with bounded, piecewise continuous
+Hamiltonians between events and finite auxiliary spaces.
+There is no uniform bound on their dimensions. In infinite
+volume a bound means the corresponding bound in local limits
+with the correct ordered exterior. Our lower examples on the
+lattice use finite experiments with finite spatial support.
+
+\begin{theorem}\label{cf:thm:result}
+For $p>d/2$ and sufficiently small $\eps$, a prescribed site
+on the infinite lattice is wrong with probability at most
+$C\eps^2$, uniformly in time. On a torus of side $m$ add
+\begin{equation}\label{cf:eq:upper}
+             C(1+H/m)(\eps^2m^{d-2p}+e^{-cm})
+\end{equation}
+for observations through time $H$. The term \eqref{cf:eq:upper}
+alone bounds the probability of a fixed positive fraction of
+wrong spins in any coordinate row or the entire array at any
+of a finite list of scheduled observations in one experiment.
+
+For every fixed $\eps>0$, $p\ge0$ and $\zeta>0$, there are
+perturbations for which, starting with zeros, the probability
+of \emph{all ones} at time
+\begin{equation}\label{cf:eq:lower}
+                       C m + m^{2p+1-d+\zeta}
+\end{equation}
+tends to one. The all-one preparation stays all one. For $p<d/2$
+one can also make the error probability at the origin on the
+infinite lattice arbitrarily close to one.
+\end{theorem}
+
+Thus for $p>d/2$ at sufficiently small fixed strength, the
+infimum of the times to majority failure probability at least
+$1/3$ has logarithm asymptotic to $(2p+1-d)\log m$. The same
+exponent applies to loss of distinguishability with the best
+measurement on the spins alone. Indeed a majority measurement
+succeeds up to the lower time bound, and in the example the spin
+state approaches the all-one state in trace norm. The bath and
+any history of previous readings are excluded from this last test.
+
+For comparison, when every term changes a prescribed set of
+spins in each of its nonzero matrix elements and the schedule
+is independent of the clocks, the corresponding critical power
+is $(d-1)/2$, and above it the lifetime is of order
+$\eps^{-2}m^{2p+2-d}$~\cref{sec:cu}. The lower example here changes
+both hypotheses. It does not settle the power for an arbitrary
+matrix with a schedule independent of the clocks. With only a
+bound on time integrals, pulses have a different effect~\cref{sec:ct}.
+
+\paragraph{Inputs.}
+For the upper bound we use the coherent circuit estimate and
+the Poisson application in~\cref{ct:sec:family,ct:sec:physical}.
+Condition on the clocks. On this schedule the chosen terms
+have the same norm bounds as deterministic terms. The proof
+there uses the schedule to bound the total duration of short
+segments at each location. Counting the exceptional schedules
+only uses the law of the clocks, unchanged here. Also a control
+diagonal in a spin preserves its discrepancy with the recorded
+prescription. It has no incidence on the segment of that spin
+in the comparison. This proves \eqref{cf:eq:upper} and the
+single-site bound. For the converse we give the details below.
+A construction of limited independence for percolation by
+Benjamini, Gurel-Gurevich and Peled~\cite{bgp} motivates one
+step. We prove the oriented crossing estimates we need, including
+the effects of deletion and the size of the separate regions
+on which independence is required.
+
+
+\subsection{Preserving a rotation during partial measurements}\label{cf:sec:rotate}
+
+Use a set $S$ of binary variables. Each variable is represented by
+a spin and a duplicate in the bath. For a probability law $P$ on
+strings of these bits, write
+\[
+                     [P]=\sum_b\sqrt{P(b)}\,\ket{b,b}.
+\]
+The duplicates will keep the original values even at an overwrite.
+Let $P$ be a product law, and let $Q_j$, $1\le j\le N$, agree
+with $P$ outside sets $S_j$ in the sense that
+$Q_j=Q_j^{S_j}\otimes P^{S\setminus S_j}$. Superscripts denote
+marginals. The sets may overlap. The bath has one more register
+with basis labels $0,1,\ldots,N$.
+
+Suppose a read reveals some variables, after which they are
+retired from this representation. The physical spins that have
+been read may be used in classical computations and overwritten.
+Other spins can also be read, but the only dependence of any
+such classical operation on the variables still in use must
+be through variables retired at that operation. These are
+exactly the circumstances of \eqref{cf:eq:rule} if every spin
+measured at a ring is retired on its first read. Fix the
+schedule of reads. Let $D$ be the set retired so far. Assume
+at every step, including the last, that
+\begin{equation}\label{cf:eq:equal}
+                   Q_j^D=P^D \qquad(1\le j\le N).
+\end{equation}
+Marginalization shows that the check at the last step suffices.
+
+\begin{lemma}\label{cf:lem:rotate}
+Starting from $\ket0[P]$, during time $\tau$ a sum of $N$
+Hamiltonians of norm at most $h$ each, changing spins only
+in their respective $S_j$, can produce the following final
+statistics, including the variables retired at earlier times.
+The probability of a nonzero label is $\sin^2(\sqrt N h\tau)$.
+Conditional on that event the label is uniform, and at label
+$j$ the original variables have law $Q_j$. At label zero they
+have law $P$. The choice of terms needs only the set of past
+reads, together with controls on bath registers.
+\end{lemma}
+\begin{proof}
+For a fixed record $b_D$ of positive probability the remaining
+normalized vectors at labels zero and $j$ have the same product
+factor off $S_j$. Within $S_j\setminus D$ write them as $g_j$
+and $f_j$, obtained by conditioning $P$ and $Q_j$ on the values
+in $S_j\cap D$. Put
+\[
+             V_j=\ket{j}\bra0\otimes\ket{f_j}\bra{g_j},
+             \qquad H_j=ih(V_j-V_j^*),
+\]
+with identities on the other factors. Take the direct sum over
+the values of the retired duplicates. Zero-probability sectors
+can have zero Hamiltonian. The two label spaces are orthogonal,
+so the norm of $H_j$ is at most $h$ even if the vectors
+$f_j,g_j$ are not orthogonal. The controller chooses which
+duplicates to use, independently of their contents.
+
+In the span of the $N+1$ labelled conditional vectors this
+Hamiltonian sum rotates the vector at label zero towards
+the normalized sum over the other labels, with
+angular speed $\sqrt N h$. In particular the amplitudes at
+time $u$ are $\cos(\sqrt N h u)$ and
+$\sin(\sqrt N h u)/\sqrt N$ at each nonzero label. To check
+continuation through a read, project each normalized vector
+onto the specified new values. Its norm is the square root of
+the conditional probability of those values, the same for
+all labels by \eqref{cf:eq:equal}. The normalized remainder is
+precisely the vector for the enlarged retired set. Read
+values, subsequent classical computations and the still
+available duplicates have identical states across the labels
+in this branch. Induction gives the amplitudes through the
+last read. Measuring the remaining variables gives the stated
+joint law by the chain rule. No operation on a record in the
+environment of a measurement is needed.
+\end{proof}
+
+In applying the lemma, switch off the large terms for the rest
+of a pulse if the enlarged read set ever exceeds a prescribed
+limit. On the schedules satisfying the limit the lemma applies
+without modification. The switch makes the prescription causal
+on every schedule.
+
+\subsubsection{One fixed interaction for all the read histories}
+
+In fact the pulse need not receive any timing information.
+There is a cost in the required order of independence. To
+see it, take a family $\mathcal D$ of possible retired sets
+containing the empty set. In place of \eqref{cf:eq:equal} require
+\begin{equation}\label{cf:eq:pair}
+               Q_j^{D\cup D'}=P^{D\cup D'}
+                  \quad(D,D'\in\mathcal D,\ 1\le j\le N).
+\end{equation}
+
+\begin{proposition}\label{cf:prop:fixed}
+A single time-independent sum of Hamiltonians implements
+the rotation of \cref{cf:lem:rotate} simultaneously for every
+schedule whose successive retired sets belong to
+$\mathcal D$. The norm bound and the spin support of each
+term are unchanged. The update is allowed to overwrite
+the spins it reads, including previously overwritten ones.
+\end{proposition}
+
+\begin{proof}
+Fix $j$ and work within $S_j$. For a snapshot let
+$A=D\cap S_j$, let $b_A$ be the original values there,
+and let $c_A$ be the current values. Use arbitrary choices
+of $b_A,c_A$ in the family, even if some are never produced
+by the update. For a law $R$ on $S_j$ the unnormalized
+vector at such a snapshot is
+\[
+       v_R(A,b,c)=
+       \sum_{x:\,x_A=b_A}\sqrt{R(x)}
+             \ket{x}\ket{c_A,x_{S_j\setminus A}} .
+\]
+Here the first factor is the duplicate, and the second
+consists of the physical spins in their original order.
+Consider the inner product at two snapshots. Each nonzero
+summand must have the same original string $x$ on both
+sides, by the duplicates. Its two restrictions must be the
+specified old values, and replacing the letters in $A$ or
+$A'$ by their respective new values must give the same
+physical string. These conditions concern only $A\cup A'$.
+Consequently the inner product is the probability of an
+event on that union, and \eqref{cf:eq:pair} makes the two
+Gram matrices identical for $R=P^{S_j}$ and $R=Q_j^{S_j}$.
+
+There is thus a single isometry of the two spans sending
+every first vector to its partner. Indeed the squared
+length of any linear combination agrees, including those
+of length zero. Extend to a unitary $U_j$ of the local
+space using orthonormal bases of the complements. Use
+$V_j=\ket{j}\bra0\otimes U_j$ in the preceding proof,
+with the identity outside $S_j$. On every read branch the
+exterior factor agrees at the two labels. The forward and
+reverse maps send the appropriate unnormalized vectors to
+one another at every snapshot. In particular the same
+rotation formula solves the equation between reads, even on
+branches of zero mass. At a read the projection and overwrite
+give exactly the new snapshot vector on each branch with
+no change to its scalar amplitude. This proves the claim.
+\end{proof}
+
+A schedule outside the prescribed family can simply run
+the same Hamiltonian. Bounds on such schedules must be made
+separately when estimating the overall failure probability.
+No switch in response to a read is needed.
+
+\subsection{Low density with directed crossings}\label{cf:sec:paths}
+
+In a coordinate plane put $u=x+y$, $v=x-y$. The lattice consists
+of the pairs with $u,v$ of the same parity. A directed path takes
+steps $(1,\pm1)$, that is, positive coordinate steps in the
+original variables. A path crossing a strip from its initial to
+its final time means a path covering the full range of $u$.
+This time coordinate is spatial in the memory.
+
+We will delete some vertices. Independently of the random field
+to be constructed, let the deletion law satisfy
+\begin{equation}\label{cf:eq:thin}
+       \PP(\text{all sites of }A\text{ are deleted})\le q^{|A|}
+\end{equation}
+for every set $A$, for a sufficiently small fixed $q>0$.
+The crossing will be required after deletion. No independence
+between deletions in different strips is needed.
+
+\begin{lemma}\label{cf:lem:strip}
+For $|\rho|\le1/2$, in the strip
+\[
+             0\le u\le n,\qquad |v-a-\rho u|\le w
+\]
+with $n$ integral, the probability of no directed crossing
+after deletion is at most $C(n+1)e^{-c w}$, uniformly in $a$.
+\end{lemma}
+\begin{proof}
+For bounded $w$ enlarge $C$. Otherwise declare each of the
+bottom vertices in the strip reachable if undeleted and
+continue by directed steps through undeleted sites in the
+strip. Add a full reachable layer at $u=-1$. If no crossing
+exists, all vertices at $u=n$ are unreachable. Extend the
+two colours to the whole plane, using reachable below $-1$
+and unreachable above $n$. Outside the strip at intermediate
+levels use an arbitrary extension, constant in each layer
+far away with just one transition from reachable to unreachable
+as the level increases.
+
+Join the dual edges through bonds of unlike colours into
+oriented contours, with the reachable side below a rightward
+step. Here $v$ increases to the right. At each dual vertex
+the incoming and outgoing counts agree by cyclic alternation
+of colour changes. Pair incoming with outgoing in any
+bijection. The unique interface entering from the far left
+therefore exits to the far right, since away from the two
+infinite ends there are only finitely many edges and the
+pairing does not repeat an edge. Dual vertices are the other
+parity class, and the dual steps change $v$ and $u$ by one in
+absolute value.
+
+Take a subpath crossing from $v-a-\rho u=-w+O(1)$ to
+$w-O(1)$ with both endpoints of every crossed bond inside
+the strip in the transverse direction. For instance use the
+last visit at or below $-w+5$ before first reaching $w-5$.
+Across every rightward step the upward primal bond leads
+from reachable to unreachable, so its head must have been
+deleted. This also applies to bonds starting at $u=-1$.
+For $\ell$ dual steps the displacement in $v$ is at least
+$2w-O(1)-\ell/2$, so $\ell\ge c w$ and at least $\ell/4$
+steps are rightward. Each deleted head can account for at
+most two steps. There are $O(n+1)$ possible initial vertices
+near the first boundary and at most $4^\ell$ continuations.
+Sum \eqref{cf:eq:thin} with at least $\ell/8$ specified deletions
+for each such path. This proves the assertion for small $q$.
+\end{proof}
+
+
+To hide a crossing from a few observations, we use random colours
+in a finite additive group. A field is $k$-wise uniform if the
+colours at any at most $k$ distinct sites have the product uniform
+law. We call a specified subset of colours open.
+
+\begin{lemma}[A repeated mask]\label{cf:lem:mask}
+Take independent $k$-wise uniform fields on disjoint pieces.
+Add random masks, jointly independent of the whole collection
+of fields. Each mask must itself be $(2k+1)$-wise
+uniform, but the different masks can be copies of the very
+same random vector, with separate injections of the pieces
+into its coordinates. The result is $(2k+1)$-wise uniform.
+For $B$ mask coordinates in a finite additive group $G$,
+a common mask can be chosen to vanish identically with
+probability at least $c B^{-C}$ for constants depending only
+on $G,k$.
+\end{lemma}
+\begin{proof}
+Among $2k+1$ requested coordinates at most one piece can
+have more than $k$. Conditional on the masks the colours on
+the other queried pieces are independent uniform and independent
+of that piece. On the exceptional piece uniformity follows
+by averaging over its mask. This is the addition argument
+of~\cite[Lemma 29]{bgp}. For the last assertion
+map each word to the vector of its zero-one answers to all
+queries prescribing at most $2k+1$ coordinates. There are at
+most $(B|G|+1)^{2k+1}$ queries, using ordered slots with blanks.
+By Carath\'eodory's theorem the mean under the uniform law is a
+convex combination of at most one more than this number of answer
+vectors. Put the weights on their words. The new law has the
+required marginals, and its largest atom has at least the
+reciprocal of this support bound as probability. Subtracting
+the corresponding word from every word moves this atom to
+zero and preserves uniformity on all the small marginals.
+\end{proof}
+
+Here is the geometry used to concatenate crossings. To follow
+a line of slope $\rho$, partition an integral time interval
+into pieces of integral lengths between $b$ and $2b$, for
+large $b$. Offset the line at successive division points
+alternately by $0$ and $\delta b$, where $\delta>0$ is fixed.
+Interpolate linearly and extend each piece at both ends by
+$\lfloor b/5\rfloor$ in $u$. The slopes differ from $\rho$
+by at most $\delta$. Consecutive extended pieces have slopes
+differing by at least $\delta$. Give each extended segment
+a strip of half-width equal to the square root of its extended
+length. Crossings of consecutive strips must meet. Indeed
+at the two ends of their overlap their transverse order is
+reversed because $\delta\lfloor b/5\rfloor$ exceeds the sum
+of the half-widths. Directed paths of the same parity class
+cannot reverse order without sharing a vertex. The successive
+overlaps are disjoint in $u$, so these crossings concatenate
+in order. The full path is within $C b$ of the original line,
+and pieces of the same parity of index are disjoint. One can
+use an even number of pieces for an interval of length at
+least $5b$, since the range of admissible counts then contains
+an even integer.
+
+\begin{proposition}\label{cf:prop:cross}
+Given any finite $k$ and $p_0>0$, there are $b_*>0$, $\eta>0$,
+a finite colour group, and a fixed subset of open colours of
+uniform probability in $(0,p_0]$ with the following property.
+For each sufficiently large integer $n$, real $a$ and
+$|\rho|\le b_*$ there is a $k$-wise uniform field on
+\begin{equation}\label{cf:eq:strip}
+           0\le u\le n,\qquad |v-a-\rho u|\le\sqrt n
+\end{equation}
+for which the probability of a directed open crossing after
+deletion is at least $1-\exp(-n^\eta)$. The construction is
+independent of the deletion law in \eqref{cf:eq:thin}.
+\end{proposition}
+\begin{proof}
+Use levels $k=1,3,7,\ldots$ until reaching the desired order.
+Start with the cyclic group $\Z/r\Z$ with zero open.
+At every subsequent level we double the number of components
+and declare the colour open if either half is open. Thus we
+can achieve the requested bound on the final density by
+choosing $r$ at the outset. At level one take parallel strips
+of half-width $n^{1/4}$ inside \eqref{cf:eq:strip}, at least
+$c n^{1/4}$ in number, with independent constant uniform
+colours. Fill the unused positions independently. Except
+with probability $e^{-c' n^{1/4}}$ there is an open strip,
+and \cref{cf:lem:strip} supplies its crossing. Here $b_*=1/2$
+and the exponent can be made slightly smaller than $1/4$.
+
+For the induction step halve the allowed slope and take
+$\delta$ in the concatenation to be half the previous slope
+bound. Put $b=\lfloor n^\beta\rfloor$, with $\beta>0$ small.
+Inside \eqref{cf:eq:strip} use at least $c\sqrt n/b$ disjoint
+parallel strips of half-width $C b$, allowing also for the
+extensions at the two ends by generating colours there and
+then restricting to the original interval. Use the concatenation
+in each of these parallel strips. On every extended piece
+generate an independent field from the preceding level. The
+initial time of a piece can be translated along with $v$ by
+a lattice vector. If deletions are only specified on the
+original strip, take no deletions on the extensions outside.
+
+In each parallel strip add one common random mask to all the
+even pieces, with a second independent mask for all the odd
+pieces, using independent pairs for different parallel strips.
+Each piece needs at most $C' b^2$ coordinates. Use the two
+parities as the two components of the new colour, filling
+unused positions with independent uniform colours. By
+\cref{cf:lem:mask} the result is $(2k+1)$-wise uniform.
+The probability that at least one parallel strip has both
+masks identically zero is at least
+\[
+                 1-\exp(-c\sqrt n\, b^{-C''})
+\]
+for a fixed finite $C''$. Choose $\beta$ so the exponent grows
+as a positive power. Before adding any masks, the probability
+of failure of any of the required shorter crossings is at
+most $C n^2 e^{-b^{\eta_{\rm old}}}$ by the induction hypothesis
+and a union bound. In a strip with zero masks all these crossings
+survive in the new open set. Concatenation completes the
+induction with some smaller positive exponent.
+\end{proof}
+
+The constants in \cref{cf:prop:cross} may be extremely poor.
+For the time exponent in \cref{cf:thm:result} it matters that
+$k$ can be chosen arbitrarily large \emph{before} sending
+$m$ to infinity.
+
+
+\subsection{Alternatives for a single rotation}\label{cf:sec:targets}
+
+Set $B=\lceil(\log m)^A\rceil$, with $A$ a sufficiently large
+constant. A useful consequence of \cref{cf:prop:cross} is that
+one can arrange crossings on a scale proportional to $m$
+using independent fields, each on at most $C B^2$ sites.
+Apply the concatenation with $b=B$ and slopes $|\rho|\le b_*/2$,
+$\delta=b_*/2$. Use independent fields of the proposition
+on its extended pieces. There are $O(m)$ pieces. For
+$A\eta>1$ the failure probability is smaller than any fixed
+inverse power of $m$, even after a further polynomial union
+bound. To combine a bounded number of fields meeting at each
+site, declare the site open if any one field makes it open.
+We can pad with independent single-site colours so each site
+has exactly $M$ colours, for any fixed upper bound $M$ on
+multiplicity. If $p_1$ is the density of an open colour, the
+bit density is
+\begin{equation}\label{cf:eq:prob}
+                         w=1-(1-p_1)^M.
+\end{equation}
+It can be made arbitrarily small and positive. On a set of
+sites meeting \emph{each separate piece} in at most $k$
+places, all the bits are independent Bernoulli variables
+of parameter $w$. This follows by taking the product over
+independent pieces and then operating separately at each site.
+
+\subsubsection{Two winding paths}
+Choose an integer $J$ large enough that
+$\rho=1/(2J+1)<b_*/2$. In a coordinate plane of the torus
+take a straight line through a centre with transverse slope
+$\rho$, and another of slope $-\rho$. For each take one
+period in the cover, of $u$-length $(2J+1)m$, subdivided
+into an even number of pieces in the concatenation above.
+The first line has period vector $m(J+1,J)$ in the original
+coordinates, the other $m(J,J+1)$. Use the extensions also
+at the periodic join. The last and first paths intersect
+there by the same order argument after translation by the
+period. Thus, with the probability just calculated, there
+is a directed occupied cycle of each winding. Concatenating
+the paths between selected intersections gives these windings
+even if other intersections occur.
+
+All pieces project injectively since each has diameter $O(B)$.
+At most two pieces from one family meet at a site for large
+$m$. Indeed the transverse coordinate
+\[
+       (2J+1)v-u=2Jx-(2J+2)y
+\]
+of a translated lift differs by a multiple of $2m$.
+Only one value fits in the $O(B)$ strip. Translations preserving
+the value are multiples of the primitive period vector,
+leaving just the overlap of adjacent pieces. The same argument
+with $u$ replaced by $-u$ works for the other slope.
+Consequently a constant $M$ suffices in \eqref{cf:eq:prob}.
+
+For dimension $d$ take as centres
+\[
+       Z_m=\{z\in(\Z/m\Z)^d:\ \textstyle\sum_i z_i=0\bmod m\}.
+\]
+For each centre use the two families in every plane through
+it spanned by coordinates $1,i$ for $i=2,\ldots,d$. Denote
+the union of the supports at $z$ by $T_z$. There are
+$N=m^{d-1}$ alternatives. They obey
+\begin{equation}\label{cf:eq:inc}
+         |T_z|\le C m B,\qquad
+         |\{z:x\in T_z\}|\le C B .
+\end{equation}
+For the second estimate fix $i$ and a site $x$. The other
+coordinates of $z$ are fixed and $z_1+z_i$ is fixed modulo
+$m$. Requiring the displayed transverse coordinate of $x-z$
+to be within $O(B)$ of zero modulo $m$ confines a fixed
+nonzero integer multiple of $z_1$ to $O(B)$ residues.
+The multiplicity of this multiplication is bounded by the
+absolute value of the multiplier. The other slope gives
+the same bound.
+
+\begin{lemma}\label{cf:lem:fill}
+Once these paths are occupied for a single centre, under
+\eqref{cf:eq:rule} the whole torus is one within $C m$ units of
+physical time except with probability $C e^{-cm}$. This remains
+true if further disturbances can only add ones to the classical
+evolution in the sense of pointwise domination.
+\end{lemma}
+\begin{proof}
+Each cycle persists, since each site has a positive successor.
+A directed path in one selected plane avoiding both cycles has
+length at most $C m$. Indeed the lifted copies of each cycle
+are graphs in $u$ within $O(B)$ of parallel straight lines
+spaced by $2m/(2J+1)$ in $v$. A path avoiding the graphs
+cannot change sides of one, by parity. Hence along this path
+the variation of each of $v-\rho u$ and $v+\rho u$ is
+$O(m)$, which bounds the increase of $u$.
+
+A site with both plane successors permanently occupied becomes
+permanently occupied at its next write. The graph in the plane
+outside the two cycles has no directed cycle and its directed
+paths have length at most $C m$. To see the time bound, assign
+each site a deadline at its first ring after the maximum of
+its two successor deadlines, using time zero on the cycles.
+In reverse topological order the waits are independent rate-one
+exponentials, since a new site's Poisson process has not been
+used in choosing its starting time. Each deadline is the
+maximum of sums along directed paths. There are at most
+$m^2\,2^{C m+1}$ paths in a plane. The exponential moment
+at $1/2$ and a union bound give the claim for all these planes.
+
+They contain every coordinate line through the centre. At
+any other site at least two positive coordinate distances to
+the centre modulo $m$ are nonzero. Choose two corresponding
+successors, reducing the sum of the distances at each step.
+The same argument from a fixed later time now has depth at
+most $dm$ and at most $m^d\,2^{dm+1}$ paths. This proves
+the claim. The rule is increasing, which gives the domination
+assertion.
+\end{proof}
+
+\subsubsection{A finite construction on the lattice}\label{cf:sec:finite}
+
+On $\Z^d$ use instead centres with coordinates in $[m,3m]$
+and a common sum $2dm$. There are between $c m^{d-1}$ and
+$C m^{d-1}$ such centres, by choosing $d-1$ coordinates in
+a small interval about $2m$. We describe paths ensuring
+a one at the origin at any prescribed remaining time in
+$[C_1m,C_2m]$, where $C_1$ is sufficiently large and then
+$C_2>C_1$ is fixed. The estimates \eqref{cf:eq:inc} still hold.
+
+In the same planes, use $u,v$ relative to $z$ and the lines
+$v=\pm\rho(u-Km)$, with $K$ a large fixed constant. Begin
+the paths at $u=-5m$ and extend them beyond $u=(K+1)m$
+by $D m$ steps. Integral rounding is harmless. The two
+paths, within $O(B)$ of their lines, have reversed order
+at $(K+1)m$ compared with $u\in[-3m,0]$. In the latter
+interval they enclose the portions of the coordinate lines
+through $z$ with the varying coordinate between $0$ and its
+value at $z$, because $K\rho>5$ suffices. Every directed
+plane path from those portions must hit one of the two
+occupied paths by level $(K+1)m$.
+
+To treat the endpoints, first regard the paths up to that
+level as permanently occupied. The deadline argument in
+\cref{cf:lem:fill}, restricted to the reachable region before
+hitting a path, fills the required line portions and then
+the box $\prod_i[0,z_i]$ by time $C_1m$ with failure probability
+$C e^{-c m}$. The depth bound here does not involve $D$.
+For the actual process a one on a path cannot be lost while
+its successor remains one. To lose any required path site by
+$C_2m$ needs at least $\lfloor D m\rfloor$ rings in a prescribed
+backward order on successive sites, starting from the end.
+The probability for each path is at most
+$e^{C_2m}2^{-\lfloor Dm\rfloor}$ by the negative exponential
+moment of the waits. Choose $D$ large. The process with
+permanent paths therefore gives the asserted conclusion
+up to the specified time except with exponentially small
+probability.
+
+
+\subsection{Preparing and using the alternatives}\label{cf:sec:proof}
+
+\begin{proof}[Proof of the converse in \cref{cf:thm:result}]
+Use repeated trials of bounded duration. We first describe
+ideal instantaneous copies of basis letters to the bath.
+They can be made by diagonal controls before and after a
+trial, using fresh registers, retaining all earlier copies.
+This permits the analysis at these times to condition on
+classical strings, since the copies can be kept isolated.
+Further copies for use as controls can be made at the same
+time. We will obtain uniform success bounds from every
+classical string.
+
+Fix a small number $\alpha>0$ with $2\alpha<\zeta$, also
+$2\alpha<d-2p$ for the infinite-lattice converse. A trial
+consists of a preparation of fixed duration $t_0$ and a pulse
+of duration $\tau=m^{-\alpha}$. Take $t_0$ sufficiently small
+depending on $d$. During the preparation, delete from the
+proposed paths every site measured by a ring, including
+as a neighbour. The deletion law satisfies \eqref{cf:eq:thin}
+for arbitrarily small fixed $q$ by choice of $t_0$. In
+fact a set of $s$ sites has at least $s/(d+1)^2$ members
+whose lists of reading clocks are disjoint, by greedy
+selection. Each has deletion probability at most $(d+1)t_0$.
+This deletion set is determined by the clocks alone.
+
+Select the independence order $k$ so large that
+$\alpha\lceil(k+1)/(d+1)\rceil>2d+4$. Choose the open
+probability in \cref{cf:prop:cross} small enough that
+$0<w<1$ in \eqref{cf:eq:prob} satisfies
+$\arcsin\sqrt w\le\eps t_0$. On each initially zero spin
+in the proposed supports rotate $\ket{0,0}$ of the spin
+and a blank duplicate towards $\ket{1,1}$ at rate
+$(\arcsin\sqrt w)/t_0$ until its first read or the end of
+preparation. The term is switched off upon a first read.
+Initially one spins are left alone. Condition on the
+preparation clocks and the resulting read history. The
+untouched initially zero spins in the supports, denoted by
+$S$, are in the product vector $[P]$ for $P$ the Bernoulli
+product law of parameter $w$. Indeed the measured spins and
+all overwrite computations during preparation were disjoint
+from these untouched spins. The touched spins have definite
+basis values in this history. The untouched initially one
+spins still have value one.
+
+For the large rotation at $z$, put $S_z=S\cap T_z$.
+Take the path field on $T_z$ constructed in
+\cref{cf:sec:targets}, restricted to $S_z$, and independent
+Bernoulli bits on $S\setminus S_z$. This defines $Q_z$.
+There is no conditioning of the field on having a crossing.
+On the contrary, its small marginals must have exactly the
+unconditioned product law. The restriction just omits
+variables, so it can be coupled to the full field by sampling
+the latter. In this coupling the occupied sites at the end
+of the pulse include the open undisturbed sites that were
+initially zero as well as the undisturbed initial ones.
+Here undisturbed means unmeasured throughout both intervals.
+Thus for the path test delete also the sites measured
+during the pulse. The deletion probability bound remains
+valid with $2t_0$ in place of $t_0$, for large $m$, using
+the same choice of small $q$.
+
+On the pulse interval use \cref{cf:lem:rotate}. Each piece has
+at most $C B^2$ sites so it meets the reading neighbourhoods
+of at most $C' B^2$ clocks. The probability that more than
+$k$ sites of this piece are measured in the pulse is at most
+\[
+           C_k(B^2\tau)^{\lceil(k+1)/(d+1)\rceil}
+\]
+by the factorial moment of the Poisson count. There are
+$O(m^d)$ pieces over all candidates. Except with probability
+$o(1)$ none exceeds its limit. Monitor this condition and
+stop at the first excess as described after \cref{cf:lem:rotate}.
+On every schedule without excess, \eqref{cf:eq:equal} follows
+from the product law on sparsely sampled sets established
+after \eqref{cf:eq:prob}. No future ring is used in choosing
+the terms. The sets $S_z$ can be determined by diagonal
+controls on the copies at the start together with the
+clock information. The term indexed by $z$ can be charged
+to all of $T_z$ regardless of these controls.
+
+Use the common coupling
+\begin{equation}\label{cf:eq:h}
+              h=\min\{c\eps m^{-p} B^{-p-1},
+                               1/(\sqrt N\,\tau)\}.
+\end{equation}
+Equations \eqref{cf:eq:inc} and \eqref{cf:eq:h} imply
+\eqref{cf:eq:tail} for small enough $c$, since even the
+incidence sum at the largest size $C m B$ is at most
+$C B h$. Single-site preparation acts in a separate interval.
+
+For each allowed clock schedule and each initial string,
+the chance of a particular nonzero label is exactly
+$N^{-1}\sin^2(\sqrt N h\tau)$. Conditional on that label,
+the joint law in \cref{cf:lem:rotate} applies, averaging over
+the pulse read outcomes. It is important here that the
+probability of that label is the same on every allowed
+schedule. For the selected candidate we can sample its full
+field independently of the clocks before restricting it.
+Under this independent coupling the probability of a crossing
+failure after both deletions is $o(1)$ uniformly in $z$.
+Subtract also the $o(1)$ probability of an excessive read
+count within this coupling. We obtain a probability of
+producing the required paths in one trial at least
+\begin{equation}\label{cf:eq:trial}
+  (1-o(1))\sin^2(\sqrt N h\tau)
+       \ \ge\ c'\min\{1,\eps^2 m^{d-1-2p-2\alpha} B^{-2p-2}\}.
+\end{equation}
+The exceptional probabilities here are relative errors,
+which is essential when the transition is rare.
+
+To justify repetition, on every history compare with the
+ideal process driven by the same clocks from a lower initial
+string. An initially one spin in a trial is left unchanged
+by the Hamiltonians, and after the first read of a spin it
+is never changed by them in that trial. If an unmeasured
+initially zero spin has a superposition of values, the ideal
+lower spin is still zero, since even its own clock has not
+rung. Thus every read dominates the lower string at the
+measured sites. Monotonicity propagates this comparison
+through overwrites, and it holds for the final string.
+This argument also works on an excessive-read schedule.
+Consequently whatever happens in later trials, a successful
+path configuration has at least its ideal descendants.
+
+On the torus take at least $\lceil\log m\rceil$ trials and
+otherwise of order $m^{2p+1-d+\zeta}$ trials, reducing their
+constant prefactor if necessary to fit the time in
+\eqref{cf:eq:lower}. By \eqref{cf:eq:trial} and $2\alpha<\zeta$
+the probability of no success tends to zero, by iterated
+conditioning. Allow an additional $C m$ for \cref{cf:lem:fill}.
+On the infinite lattice use order $m$ trials in the window
+of \cref{cf:sec:finite}. The product of the trial count and
+the lower bound in \eqref{cf:eq:trial} diverges for
+$2\alpha<d-2p$. After the first success the remaining
+Poisson processes are fresh, and \cref{cf:sec:finite} applies.
+
+Finally, finite-time copies suffice. For each finite
+experiment choose disjoint short copy intervals with sum
+of lengths so small that the probability of any relevant
+ring during any of them is $o(1)$. Their generators can
+act diagonally on the spins, and there is no bound on the
+strength of those controls. Conditional on no such ring
+the copies are exact. With an all-one start there are no
+spins to rotate in preparation and no unmeasured zeros in
+the large rotation. This start is unchanged even during
+the copy intervals.
+\end{proof}
+
+The timing signal used so far does not need the exact time
+of each ring. Separate flags indicating a first read in the preparation
+and a first read during the pulse suffice. At each site these
+can be produced by the clocks of its finitely many readers.
+Equivalently one can let the prescribed ring channel also set
+a local auxiliary bit, using fresh bits for successive intervals.
+The Hamiltonian schedule in this enlarged apparatus can then
+be specified before the experiment, with the flags as controls.
+Access to such flags is an additional physical assumption.
+The reduced update on the spins by itself supplies no such
+register.
+
+
+\subsection{How many clock reports are needed?}\label{cf:sec:reports}
+
+In a box of volume $O(m^d)$ one can give the controller far
+fewer than $m^d$ bits per unit time. No reports at all are
+needed during the pulse.
+
+\begin{theorem}\label{cf:thm:reports}
+For fixed $\eps,p,\zeta$ in \cref{cf:thm:result} there is a
+$\delta>0$ for which the converse there holds with a single
+report in each unit of time, at a deterministic instant, of
+at most $O(m^{d-\delta})$ bits. A report only lists sites read
+at least once during a preceding preparation interval, or
+indicates overflow of the list. The preparation uses fixed
+local rotations, and each collective pulse uses a constant
+Hamiltonian. The pulses may be suppressed by controls in the
+bath. No read outcome, order of reads, or other clock
+information is supplied.
+\end{theorem}
+
+The statement is for the finite experiments at parameter $m$,
+including those used to test the origin in the infinite
+lattice. The power saving can depend on the allowed loss
+$\zeta$ in the lifetime exponent.
+
+\begin{proof}
+We first check a uniform version of \cref{cf:prop:cross}.
+At any fixed order of independence, take the base colour
+group to be $\Z/r\Z$ with $r\ge2$. For some $\kappa>0$
+the estimates of that proposition hold for $r\le n^\kappa$,
+with $b_*,\eta$ independent of $r$. The final open
+probability is between $1/r$ and $C_k/r$. At the first
+level the chance of missing all open strips is at most
+$\exp(-c n^{1/4}/r)$, so we can take any $\kappa<1/4$
+there. At each further level the group in a mask has
+cardinality $r^l$ with $l$ fixed. On at most $C b^2$
+positions the probability of the zero mask is at least
+$c (br)^{-C'}$ by the support bound in \cref{cf:lem:mask}.
+Taking account of both masks, the exponent in the failure
+probability for finding a strip is at least
+$c\sqrt n\,b^{-C''} r^{-C''}$. Choose $\beta$ small so
+this grows as a power when $r$ is fixed. Then choose
+$\kappa$ small enough to retain a positive power and
+to have $r\le b^{\kappa_{\rm old}}$ even with the rounding
+of $b=\lfloor n^\beta\rfloor$. The previous estimates on
+crossings apply to the extended pieces. This proves
+uniformity by induction.
+
+Choose $\alpha$ as in the preceding proof, with both its
+strict upper bounds where applicable. Take $k$ so large
+that $\alpha\lceil(k+1)/(d+1)\rceil>2d+5$. Use fields
+of order at least $2k$, with the constants just obtained.
+Set $B=\lceil m^\omega\rceil$ in place of a power of the
+logarithm. Choose $\omega>0$ sufficiently small that
+\[
+   (\alpha-2\omega)\lceil(k+1)/(d+1)\rceil>2d+4,\qquad
+   2\alpha+(2p+2)\omega<\zeta ,
+\]
+also requiring $2\alpha+(2p+2)\omega<d-2p$ in the
+infinite-lattice case. We may take $\omega<1/4$.
+For fixed small $\theta>0$ with $3\theta<\omega\kappa$
+take $r=\lceil m^{3\theta}\rceil$. The uniform estimate
+applies at scale $B$, and the probability $w$ of
+\eqref{cf:eq:prob} is $O_k(m^{-3\theta})$. In a preparation
+interval of length $t_0=m^{-\theta}$ the rate
+$\arcsin(\sqrt w)/t_0$ is below $\eps$ for large $m$.
+
+At the start of a unit trial copy the basis string as
+before. Rotate each initially zero spin and its duplicate
+for the entire preparation, regardless of any measurements.
+At its end obtain the list of sites in the proposed regions
+read by one or more rings. We cap this list at
+$C m^{d-\theta}$ entries for sufficiently large $C$.
+There are $O(m^d)$ relevant clocks, each ring contributes
+at most $d+1$ entries, and the probability of overflow is
+at most $\exp(-c m^{d-\theta})$ by the Poisson exponential
+moment. Upon overflow omit the pulse. The report uses at
+most $O(m^{d-\theta}\log m)$ bits even in the worst case.
+Take, for example, $\delta=\theta/2$.
+
+Copy the listed spins in the basis at the end of preparation.
+Conditional on the clocks, the resulting values and any
+previous measurements, the unlisted initially zero spins
+are still in the exact product vector $[P]$. None of them
+has been used by a ring and their rotations were separate.
+The listed spins are now in basis states, and the unlisted
+initial ones are unchanged. There is no need to recover or
+reverse an interrupted rotation on a listed spin.
+
+Use \cref{cf:prop:fixed} with $\mathcal D$ the sets containing
+at most $k$ variables in each individual piece for every
+candidate. The union of two such sets meets each piece in
+at most $2k$ places, giving \eqref{cf:eq:pair}. The probability
+of exceeding the limit during a pulse is at most
+\[
+       C m^d(B^2 \tau)^{\lceil(k+1)/(d+1)\rceil}=o(1)
+\]
+uniformly, as before. No controller checks this event.
+On schedules within the limit and with no overflow the
+probability of a nonzero label is
+$u=\sin^2(\sqrt N h\tau)$, using \eqref{cf:eq:h}.
+On \emph{every} schedule that probability is at most
+$C u$. Indeed the sum of the maps from the blank label
+has operator norm at most $\sqrt N h$ by orthogonality
+of the outputs. Omit the coupling and telescope in time
+on the dilated apparatus, retaining all measurement records.
+The omitted evolution stays at the blank label, so the
+norm of the nonblank part is at most $\sqrt N h\tau$.
+This yields the bound since $\sqrt N h\tau\le1$.
+Consequently even schedules with excessive reads have cost
+$o(u)$ for observing a nonzero label.
+
+Copy the resulting label into an isolated register. Stop
+all perturbations after the first nonzero label, a control
+on the bath alone. On good schedules the coupling with
+the independent path field applies as before, deleting
+all sites touched in either interval. The failure cost
+on nonzero labels is $o(u)$, uniformly in the starting
+string. The probability of a nonzero label is at least
+$(1-o(1))u$ at each trial and
+\[
+             u\ge c\min\{1,\eps^2
+                        m^{d-1-2p-2\alpha-(2p+2)\omega}\}.
+\]
+These estimates apply given that the experiment is still
+running, by fresh clocks and the initial copies. Summing
+over the first nonzero label gives probability $o(1)$
+that it fails to produce the paths, since the conditional
+failure at such a stop is $o(1)$. The number of unit trials
+available in the preceding proof times $u$ diverges.
+Allow idle time in a trial after both intervals, using
+fresh labels and new copies if continuing. The ideal
+growth argument thus finishes the proof. It only requires
+the protection of ones \emph{after} the stopping label.
+The all-one preparation still has no selected spins.
+
+All auxiliary copies can again be made in intervals of
+positive length with total probability $o(1)$ of any ring
+there, uniformly over the full experiment. In particular
+the copy of the listed spins can use the report already
+received. The construction uses no precise times within
+either interval.
+\end{proof}
+
+\subsection{Finite results in Lean}\label{cf:sub:7}
+
+The accompanying Lean 4 project uses real amplitudes for
+\cref{cf:lem:rotate}. In the namespace \texttt{Gacs.Feedback},
+\texttt{Coupling.local\_read} constructs the two local
+maps on opposite sides of the generator, and
+\texttt{turn\_cost} and \texttt{skew} give the norm bound
+and skew symmetry. The solution between successive reads
+is given by \texttt{solves} and \texttt{continuation}.
+For a sequence of refining reads \texttt{branch} calculates
+the unnormalized vector on each outcome, and
+\texttt{total\_probability} and \texttt{tested} give the
+probabilities after summing the records. The description
+of physical updates by these partitions, keeping the old
+values in duplicates, is made here.
+
+For the fixed pulse, \texttt{Coupling.gram} constructs a
+simultaneous orthogonal map by successive reflections.
+Theorems \texttt{Snapshot.overlap} and \texttt{Snapshot.common}
+compute the Gram matrix with overwrites and show how equality
+of the laws on unions of read sets suffices.
+Theorem \texttt{Snapshot.fixed} gives the final vector for
+all schedules of refining snapshots on the full string
+space, with one generator. For different local supports
+of the alternatives, the factorization used in
+\cref{cf:prop:fixed} is given in this section.
+
+There are also finite proofs of the mask construction
+(\texttt{Mask.repeated} and \texttt{Mask.small\_source})
+and the directed path arguments (\texttt{Paths.crossing},
+\texttt{Paths.wedge} and \texttt{Paths.Barrier.forced}).
+The last theorem starts with the translated paths and
+their strip bounds. The crossing probabilities, selection
+of scales and estimates on Poisson clocks in
+\cref{cf:thm:result} use analytic arguments in this section.
+\endgroup

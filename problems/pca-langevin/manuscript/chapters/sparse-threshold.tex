@@ -1,0 +1,555 @@
+\begingroup
+\renewcommand{\bad}{\mathcal B}
+\newcommand{\capr}{\mathcal V}
+\newcommand{\ds}{\mathbin{\square}}
+\section{When can a dilute fault set defeat the hierarchy?}\label{sec:st}
+
+\subsection{A hierarchy of space-time windows}\label{st:sec:setup}
+
+Suppose a device corrects small patches of errors and uses many
+such patches to encode a larger cell. A few errors in the
+same patch may then be no worse than one. A useful way to
+specify tolerable errors is to allow the removal of one patch
+before testing the rest of a window at the next smaller scale.
+This is the sparsity condition in Section~4 of G\'acs's
+one-dimensional construction~\cite{gacs86}. Its two coordinates
+are space and time. We will allow any fixed number of coordinates,
+since their scale ratios can be quite different.
+
+Take integers $D,w\ge1$, $a_i\ge128$ for $1\le i\le D$.
+Set $M=\min_i a_i$, $Q=\prod_i a_i$ and put
+\[
+ L_{k,i}=w a_i^k,\qquad W_k=\bigg(\prod_i[0,L_{k,i})\bigg)\cap\Z^D .
+\]
+Here $cW_k$ denotes a box with
+sides $cL_{k,i}$. A window at level $k$ is an integer translate
+of $W_k$. A set $E$ of faults is $0$-sparse if empty. It is
+$(k+1)$-sparse if for every level-$(k+1)$ window $I$ one can
+choose a translate $J$ of $3W_k$ such that
+$(E\cap I)\setminus J$ is $k$-sparse. A subset of a sparse
+set at any specified level is sparse at that level, by induction.
+Write $\bad_k(B)$ for the event that $E\cap B$ fails
+$k$-sparsity. Failure is always witnessed within one level-$k$
+window. Indeed for $k>0$ keep just the offending window and
+for $k=0$ keep a single point.
+
+We consider two values of the probability of a failure event
+$A$ on a finite region. One is its independent Bernoulli
+probability at density $\rho$. The other, denoted $\capr_\rho(A)$,
+is its largest possible probability among laws satisfying
+\begin{align}
+   \PP(F\subset E)&\le \rho^{|F|}\qquad
+   \text{for all finite }F. \stepcounter{tageq}\tag{P}\label{st:eq:P}
+\end{align}
+There is no conditioning on past occurrences in \eqref{st:eq:P}.
+A law on a finite region extends by taking no faults outside,
+and independent products of such laws on disjoint regions
+satisfy the same bound. For either choice write
+$v_k(\rho)$ for the value on $\bad_k(2W_k)$.
+The doubled box avoids boundary conventions when counting
+all translates of a window. Constants in $O_D(\cdot)$ depend
+only on the dimension. All logarithms are natural.
+
+\begin{theorem}[Transition and rate]\label{st:thm:threshold}
+For each choice there is a unique $\rho_c\in(0,1)$ such that
+\begin{enumerate}
+\item for $0<\rho<\rho_c$ there is a positive rate
+$\lambda(\rho)$ with
+\begin{equation}\label{st:eq:rate}
+ C^{-1}e^{-\lambda 2^k}\le v_k\le e^{-\lambda 2^k},
+ \qquad C=\prod_i(2a_i+1)^2 ,
+\end{equation}
+\item at $\rho_c$, $v_k$ stays bounded away from both zero
+and one, uniformly in $k$ for fixed parameters,
+\item above $\rho_c$, $v_k\to1$. For the maximum under
+\eqref{st:eq:P} it equals one from some level on.
+\end{enumerate}
+With $\lambda=0$ at and above the transition,
+\eqref{st:eq:rate} holds throughout $0<\rho\le1$, and $\lambda$
+is continuous there. Uniformly in $w$, the individual scale
+ratios and $0<\rho\le1$, as $M\to\infty$,
+\begin{align}
+ \rho_c&=\frac{1+O_D(M^{-1/2})}{2^{D-1}w^D Q^2},
+ \label{st:eq:pc}\\
+ \lambda(\rho)&=
+ \left[\log\frac{1}{2^{D-1}w^D Q^2\rho}\right]_+
+       +O_D(M^{-1/2}).\label{st:eq:lambda}
+\end{align}
+\end{theorem}
+
+The adversarial critical rate is at most the independent one.
+Equation~\eqref{st:eq:pc} gives their ratio to leading order and
+does not assert equality for fixed scale ratios. The factor
+$2^{D-1}$ comes from counting \emph{unordered} pairs allowed
+to occur anywhere within a common window. A fixed partition
+into windows would give a different count.
+
+\subsection*{Assumptions and sources}
+For independent faults we use the transitive sharp threshold
+theorem of Friedgut and Kalai~\cite{fk}. We include the elementary
+case of the van den Berg--Kesten inequality~\cite{bk} that
+we need. Finite linear programming duality identifies the
+optimization in \eqref{st:eq:P} with the fractional covers used
+in expectation thresholds~\cite{fknp}. We give a direct
+threshold argument for this optimization. The probability
+estimates require no properties of a cellular automaton.
+In \cref{st:sec:memory} we use the deterministic correction
+statement specified there to interpret the estimates.
+
+\subsection{Disjoint causes of a failure}\label{st:sec:split}
+
+For increasing events $A,B$ on subsets of a finite set, write
+$A\ds B$ for the existence within the random set of disjoint
+subsets realizing $A$ and $B$. For both probability values,
+denoted here by $v$, one has
+\begin{equation}\label{st:eq:bk}
+               v(A\ds B)\le v(A)v(B).
+\end{equation}
+For independent faults of density at most $1/2$, condition on
+one bit and use subscripts $0,1$ for sections. The zero
+section is $A_0\ds B_0$. The one section is the union of
+$A_0\ds B_1$ and $A_1\ds B_0$, whose intersection contains
+$A_0\ds B_0$. Induction on the number of bits gives the upper
+bound
+\[
+ (1-2\rho)v(A_0)v(B_0)+
+ \rho\big(v(A_0)v(B_1)+v(A_1)v(B_0)\big).
+\]
+It is smaller than or equal to $v(A)v(B)$ by
+$\rho^2(v(A_1)-v(A_0))(v(B_1)-v(B_0))$. The case of no
+bits starts the induction. Larger densities below one follow
+by representing each bit as the OR of enough independent
+lower-density bits, since disjoint witnesses lift to disjoint
+witnesses. At density one the result is immediate.
+
+For the maximum, a fractional cover of $A$ assigns weights
+$r(F)\ge0$ to subsets, including the empty set, so that
+$\sum_{F\subset U}r(F)\ge1$ for every $U\in A$.
+Then
+\begin{equation}\label{st:eq:lp}
+          \capr_\rho(A)=\min_r\sum_F r(F)\rho^{|F|}.
+\end{equation}
+Indeed the dual maximizes mass on $A$ with the inclusion
+constraints \eqref{st:eq:P}. The empty-set constraint bounds total
+mass by one and any deficit can be put at the empty set.
+In particular this value is continuous in $\rho$, since
+weights can all be capped at one. Given covers $r,s$ of $A,B$,
+assign weight $r(F)s(G)$ to $F\cup G$ for every disjoint pair
+and add contributions. On disjoint witnesses the two sums
+multiply, and the cost is at most the product of costs.
+This proves \eqref{st:eq:bk} even for overlapping regions.
+It bounds the worst probability by the product of \emph{worst}
+probabilities. For two events under one specified correlated
+law, multiplying their actual probabilities can be invalid.
+
+\begin{lemma}[Splitting and assembly]\label{st:lem:basic}
+For either probability value,
+\begin{equation}\label{st:eq:rec}
+ v_k^2\le [1-(1-v_k)^b]^2\le v_{k+1}\le C v_k^2,
+ \qquad b=\lfloor a_1/6\rfloor\prod_{i=2}^D\lfloor a_i/2\rfloor .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use boxes $2W_k$ with lower corners on the grid of spacings
+$L_{k,i}$. Every level-$k$ window is inside one such box.
+Given failure on $2W_{k+1}$, intersect its faults with an
+offending level-$(k+1)$ window. If all grid boxes failing at level $k$ for this
+restriction intersect pairwise, their indices span at most one
+in each coordinate. Their union fits in a translate of $3W_k$.
+Removing it leaves a $k$-sparse set, since any failure would
+be in one of the grid boxes. This includes the case of no
+failing box. Thus two disjoint grid boxes must fail.
+There are at most $\prod_i(2a_i+1)$ boxes meeting
+$2W_{k+1}$. A union bound and \eqref{st:eq:bk} prove the upper
+estimate. We will use the stronger geometric conclusion that
+there are disjoint failing sets, each in a level-$k$ window,
+both inside the same level-$(k+1)$ window.
+
+For the lower estimate fit $b$ disjoint copies of $2W_k$
+in each outer third along the first coordinate of $W_{k+1}$.
+A translate of $3W_k$ can meet only one group. Put independent
+copies of a law attaining $v_k$ on all the boxes.
+One failure in each group suffices, giving the lower bound.
+\end{proof}
+
+For $0<\rho\le1$ set $d_k=2^{-k}\log(1/v_k)$. By
+\eqref{st:eq:rec},
+\[
+       0\le d_k-d_{k+1}\le 2^{-k-1}\log C .
+\]
+Thus $d_k$ converges uniformly to a continuous nonnegative
+function $\lambda$ with $0\le d_k-\lambda\le 2^{-k}\log C$.
+This proves \eqref{st:eq:rate} and supplies finite calculations
+with a certified error for both models.
+
+\subsubsection{How many faults are necessary?}
+
+Splitting shows that failure at level $k$ requires at least
+$2^k$ faults. One can attain this with all faults on a line.
+Start with one point in $W_0$. To pass from $W_j$ to $W_{j+1}$,
+take two copies of the construction separated by a translation
+of $4L_{j,1}$ along the first coordinate. Both fit, and
+removing a translate of $3W_j$ misses at least one of them.
+This argument works already for $a_1\ge5$ and the other
+ratios at least one. If we put mass $\rho^{2^k}$ on this
+configuration and the rest at the empty set, \eqref{st:eq:P}
+holds. In particular a strict bound by $\rho$ for one
+level-zero test with a possible fault would fail even on a
+single site. In applying the strict estimate of
+Lemma~4.1 of~\cite{gacs86} one must keep level zero separate.
+For the two-dimensional version, the minimum and its attainment
+are also proved in the Lean file \texttt{Gacs/SparseSharp.lean}.
+
+Let $A_k$ count subsets of $2W_k$ of size $2^k$ that fail the
+test. At fixed scale ratios, the two rate functions have the
+same additive correction at low noise,
+\begin{equation}\label{st:eq:entropy}
+ \lim_{\rho\downarrow0}\big[\log(1/\rho)-\lambda(\rho)\big]
+             =\lim_{k\to\infty}2^{-k}\log A_k.
+\end{equation}
+For fixed $k$, independent faults give
+$v_k=A_k\rho^{2^k}+O_k(\rho^{2^k+1})$, with parameters fixed.
+The same expansion holds for the maximum, since the union
+bound on all failing configurations by inclusion gives the
+same leading coefficient. The uniform error for $d_k$ proves
+existence and equality of the limits by the Cauchy criterion.
+
+\subsection{A single transition for each noise model}\label{st:sec:transition}
+
+The estimates so far give a low-rate and a high-rate region.
+To see that they meet, put
+\[
+              l=1/C,\qquad u=4/b^2 .
+\]
+If $v_k<l$ at any level then $\lambda>0$ by \eqref{st:eq:rate}.
+Conversely this occurs at some level if $\lambda>0$.
+If $v_k>u$ at any level then $v_j\to1$.
+Indeed up to $1/b$, $1-(1-x)^b\ge bx/2$, so $x/u>1$
+is at least squared at each iteration until that interval
+is left. At $x\ge1/b$ the lower bound in \eqref{st:eq:rec} is at
+least $(1-e^{-1})^2>1/3$. From $x\ge1/3$ the distance to
+one contracts by a factor at most $2(2/3)^{b-1}<1$.
+
+By continuity and monotonicity the two regions are disjoint
+nonempty open intervals relative to $[0,1]$. At any rate in
+the closed interval between them,
+\begin{equation}\label{st:eq:critical}
+                    l\le v_k\le u\qquad(k\ge0).
+\end{equation}
+We exclude two distinct such rates by different arguments
+for the two models.
+
+\subsubsection{Independent faults}
+
+Take the torus of sides $4L_{k,i}$ and test failure of
+$k$-sparsity in the periodic lift. This is an increasing event
+transitive under translations of the underlying bits. Its
+probability $p_k$ satisfies
+\[
+           v_k\le p_k\le1-(1-v_k)^{4^D}.
+\]
+For the first inequality restrict to $2W_k$. For the second,
+cover all possible offending windows by $4^D$ grid boxes as
+in \cref{st:lem:basic}, using the periodic copies. Each has
+injective projection. The events of success on these boxes
+are positively correlated, by conditioning inductively on
+one independent bit at a time and using that two decreasing
+functions of one bit have nonnegative covariance.
+
+At parameters satisfying \eqref{st:eq:critical}, $p_k$ stays in
+a compact subinterval of $(0,1)$. By the transitive sharp
+threshold theorem~\cite{fk} the width in density of that
+subinterval is $O(1/\log |4W_k|)$, which tends to zero.
+This proves uniqueness.
+
+\subsubsection{Correlated faults}
+
+Independent sharp threshold results do not directly apply to
+a maximum over noise laws. The following argument uses only
+the inclusion inequalities. It also explains how the maximum
+can reach one exactly.
+
+\begin{lemma}[Conditioning and translation]\label{st:lem:boost}
+Fix $0<\rho<\rho'<1$ and $\eta>0$. At every sufficiently large
+level with $\capr_\rho(\bad_k(2W_k))\ge\eta$ one has
+$\capr_{\rho'}(\bad_k(2W_k))=1$.
+\end{lemma}
+\begin{proof}
+Choose an attaining law. Cover all possible witnesses in
+$2W_k$ by a bounded number of subboxes with side lengths
+$\lceil3L_{k,i}/2\rceil$. Indeed clip each offending window
+to the region, extend to a window inside the region and
+cover its possible positions using the two end subintervals
+in each coordinate. In some subbox the probability $s$ of
+failure is at least $\eta/2^D$. Restrict to the subbox, condition
+on this failure and translate uniformly among all $H$ placements
+of the subbox in $2W_k$, putting no faults outside. Here
+$H\ge \prod_i L_{k,i}/2^D$. Failure is certain.
+
+For a specified set $F$ of $n\ge1$ points, the probability
+of inclusion is at most $\rho^n/s$. This suffices for all
+large $n$. To treat bounded $n$, before conditioning let
+$Y$ be the fraction of placements for which the configuration
+includes $F$. A placement that cannot cover $F$ contributes
+zero. For distinct placements the tests are translates of
+one pattern, so each test has at most $n^2$ overlapping
+tests, counting itself. For $r$ uniformly and independently
+sampled placements, the chance of any overlap is at most
+$\binom r2 n^2/H$. On disjoint tests \eqref{st:eq:P} bounds the
+probability by $\rho^{nr}$. Thus
+\[
+    \E Y^r\le \rho^{nr}+\binom r2 n^2/H,\qquad
+    \E(Y\mid\text{failure})\le
+        \left[(\rho^{nr}+\tbinom r2 n^2/H)/s\right]^{1/r}.
+\]
+First take $r$ large, then $H$ large. The last expression is
+at most $(\rho')^n$ uniformly over the finitely many remaining
+sizes, independently of the pattern. No union bound over
+patterns is required.
+\end{proof}
+
+Two distinct rates satisfying \eqref{st:eq:critical} now contradict
+\cref{st:lem:boost}. Applying the same lemma at the critical
+rate also proves the exact assertion above it. This completes
+the qualitative part of \cref{st:thm:threshold}.
+
+\subsection{The leading constant}\label{st:sec:constant}
+
+For the calculations in this section use intermediate boxes
+of side lengths $\ell L_{k,i}$ where $\ell=\lfloor\sqrt M\rfloor$.
+Let $u_k$ denote the corresponding failure value in either
+model. Covering the possible positions by grid boxes gives
+\begin{equation}\label{st:eq:comp}
+             v_k\le u_k\le \ell^D v_k .
+\end{equation}
+In particular for $\rho\le\rho_c$ we have, uniformly in $k$,
+\begin{equation}\label{st:eq:small}
+         u_k=O_D(\ell^D/Q^2),\qquad
+         Q u_k=O_D(M^{-1/2}).
+\end{equation}
+Indeed $v_k\le u$ there and $b\ge c_D Q$. We show that
+\begin{equation}\label{st:eq:sharp}
+       u_{k+1}=(1+O_D(M^{-1/2}))
+                    \frac{2^{D-1}Q^2}{\ell^D}\,u_k^2
+       \qquad(\rho\le\rho_c).
+\end{equation}
+
+Measure lengths in units $L_{k,i}$ along each coordinate.
+For the upper bound, by \cref{st:lem:basic}, two disjoint
+failing subsets of unit windows occur within a single
+window of sides $a_i$. Cover each unit window by a box of
+side $\ell$ on the grid of spacing $\ell-1$. The two boxes
+may coincide, which is why \eqref{st:eq:bk} is useful. The
+number of first boxes meeting the test region is at most
+\[
+     \prod_i\left(\frac{\ell a_i}{\ell-1}+3\right)
+                  \le Q(1+O_D(M^{-1/2})).
+\]
+The lower corners of the two boxes differ in coordinate $i$
+by at most $a_i+\ell$, since each box contains a point of
+the same offending window. Hence the number of second choices
+per first choice is at most
+\[
+     \prod_i\left(\frac{2(a_i+\ell)}{\ell-1}+1\right)
+                  \le \frac{2^D Q}{\ell^D}(1+O_D(M^{-1/2})).
+\]
+Divide the ordered count by two, adding back half the
+diagonal count, which is a relative $O_D(\ell^D/Q)$ in the
+upper estimate. Each pair costs at most $u_k^2$ even when
+the boxes overlap. This proves the upper bound.
+
+For the lower bound partition the test region into $Q$ disjoint
+boxes of side $\ell$. Use independent attaining laws.
+Count pairs of boxes whose index differences in absolute value
+are at most $\lfloor a_i/\ell\rfloor-1$ in every coordinate
+and at least two in the first coordinate. Such a pair fits
+inside one window of sides $a_i$, and a box of side three
+cannot meet both. Thus failure in both suffices.
+Discarding first boxes within $\lfloor a_i/\ell\rfloor$
+positions of an edge in any coordinate loses a fraction
+$O_D(1/\ell)$. For each remaining box the product of the
+numbers of choices for the second index is at least
+\[
+    (2\lfloor a_1/\ell\rfloor-4)
+           \prod_{i=2}^D(2\lfloor a_i/\ell\rfloor-1)
+       =\frac{2^D Q}{\ell^D}(1+O_D(M^{-1/2})).
+\]
+Again divide by two. For distinct unordered pairs the events
+that precisely the two chosen boxes fail are disjoint. Their
+individual probabilities are $u_k^2(1-u_k)^{Q-2}$, where the
+last factor is $1+O_D(M^{-1/2})$ by \eqref{st:eq:small}.
+This proves \eqref{st:eq:sharp}.
+
+Set $z_k=2^{D-1}Q^2u_k/\ell^D$. For sufficiently large $M$,
+\[
+              |\log z_{k+1}-2\log z_k|\le c_D M^{-1/2}.
+\]
+The limit of $2^{-k}\log z_k$ is $-\lambda$ by
+\eqref{st:eq:comp}. Summing the geometric errors,
+$|\lambda+\log z_0|\le c_D M^{-1/2}$.
+For $V=(w\ell)^D$, $u_0$ equals $1-(1-\rho)^V$ or
+$\min(1,V\rho)$, respectively. The latter value is attained
+by at most one uniformly located fault. In both cases
+\eqref{st:eq:small} gives $u_0=V\rho(1+O_D(M^{-1/2}))$, using
+$1-e^{-V\rho}\le u_0$. Set $\rho=\rho_c$ and use
+$\lambda(\rho_c)=0$ to get \eqref{st:eq:pc}. The same calculation
+gives \eqref{st:eq:lambda} up to criticality. Beyond it the
+positive part is bounded by its value at criticality. This
+proves \cref{st:thm:threshold}.
+
+\begin{remark}
+The choice of a removable box of side three in the rescaled
+units is inessential here. For any fixed real $r\ge3$,
+with removable side lengths $\lceil r L_{k,i}\rceil$,
+the same assertions hold for $M$ sufficiently large depending
+on $r,D$. The grid splitting is unchanged, the two groups
+in \cref{st:lem:basic} are still separated by more than $r+1$,
+and the lower estimate for \eqref{st:eq:sharp} works as soon as
+$\ell>r+1$. For the minimum witness translate the second
+copy by $(\lceil r\rceil+1)L_{j,1}$.
+\end{remark}
+
+\subsection{Finite volumes and the first failure}\label{st:sec:memory}
+
+For a box of sides $n_i\ge2L_{k,i}$ let $X=\prod_i(n_i/L_{k,i})$.
+We may identify opposite faces in any coordinates, testing
+the periodic lift in those directions and putting no faults
+beyond the physical box in the others. In both models the
+failure value satisfies
+\begin{equation}\label{st:eq:volume}
+ 1-\exp[-c X e^{-\lambda 2^k}]
+ \ \le\ v(\text{failure})\
+ \le\ \min\{1,C' X e^{-\lambda 2^k}\}
+\end{equation}
+for positive constants depending on the scale parameters.
+For the lower bound pack disjoint doubled windows with independent
+attaining laws and use \eqref{st:eq:rate}. For the upper bound,
+grid boxes as in \cref{st:lem:basic} cover all possible offending
+windows, clipping to the region at free boundaries. There are
+$O_D(X)$ boxes with injective projection, each contributing
+at most $v_k$. This also bounds the probability for any
+particular law obeying \eqref{st:eq:P}, using the maximum on the
+right.
+
+\subsubsection{A time scale with a limiting law}
+
+Let coordinate one be time. In the other coordinates take
+sides $n_i\ge 2L_{k,i}$, with the same boundary choices, and
+suppose $R=\prod_{i>1}(n_i/L_{k,i})$ stays bounded as $k\to\infty$.
+The empty product is one. Write $F_k(H)$ for the value of
+failure with faults confined to the first $H$ time slices,
+so that for a specified process it is the distribution function
+of the first failure time. In the correlated case this
+notation takes the maximum for each $H$.
+Fix $0<\rho<\rho_c$ and use the corresponding $\lambda$.
+Define
+\begin{equation}\label{st:eq:time}
+ b_k=\left\lfloor e^{\lambda 2^k/2}\right\rfloor,\qquad
+ h_k=b_k L_{k,1},\qquad
+ q_k=F_k(h_k),\qquad \tau_k=h_k/q_k .
+\end{equation}
+These definitions use only one finite probability or
+optimization per level once $\lambda$ is given. The particular
+choice of $b_k$ can be replaced by any integers tending to
+infinity with $b_k e^{-\lambda 2^k}\to0$, for instance $k+1$.
+
+\begin{theorem}[First violation of sparsity]\label{st:thm:wait}
+One has
+$\log\tau_k=\lambda 2^k+\log L_{k,1}-\log R+O(1)$,
+and for each $t\ge0$,
+\begin{equation}\label{st:eq:waiting}
+ \lim_{k\to\infty}F_k(\lfloor t\tau_k\rfloor)=
+ \begin{cases}
+   1-e^{-t},&\text{independent faults},\\
+   \min(1,t),&\text{maximum under \eqref{st:eq:P}}.
+ \end{cases}
+\end{equation}
+Under independent faults the largest number of pairwise
+disjoint subsets witnessing failure by that time converges
+in distribution to a Poisson variable of mean $t$. Under
+\eqref{st:eq:P} a single law per level attains the second limit
+simultaneously for all $t$. If every transverse ratio
+$n_i/L_{k,i}$ is at least $M$, then in either case
+\begin{equation}\label{st:eq:prefactor}
+ \tau_k=\frac{2^{D-1}Q^2 L_{k,1}}{R}e^{\lambda2^k}
+             (1+O_D(M^{-1/2})+o_k(1)).
+\end{equation}
+Here the limit in $k$ is taken at fixed scale parameters
+and fixed subcritical rate.
+\end{theorem}
+\begin{proof}
+By \eqref{st:eq:volume} $q_k$ is between constant multiples of
+$Rb_k e^{-\lambda 2^k}$ and tends to zero. Partition the
+time interval into $n=\lfloor\lfloor t\tau_k\rfloor/h_k\rfloor$
+full slabs and a remainder. Thus $n q_k\to t$. A witness
+in a single window crossing a slab division is contained in
+a strip of $2L_{k,1}$ time slices about the division.
+By \eqref{st:eq:volume} the total probability cost of these strips
+is $O((n+1)R e^{-\lambda 2^k})=o(1)$, and the remainder
+costs at most $q_k$. We can therefore test the full slabs
+separately.
+
+Under independent faults the number of failing slabs is
+binomial with parameters $n,q_k$. The probability that some
+slab has two disjoint witnesses is at most $nq_k^2$ by
+\eqref{st:eq:bk}. Any witness can be reduced to one in a window,
+so this proves both assertions for independent faults.
+For \eqref{st:eq:P} the union bound costs at most $\min(1,n q_k)$.
+To attain it, allocate probability $q_k$ to each of the
+first $\lfloor1/q_k\rfloor$ slabs and the residual probability
+to the next slab. Select just one slab with these probabilities.
+There sample an attaining law conditional on failure, leaving
+all other slabs empty. A nonempty specified set in a single
+slab obeys \eqref{st:eq:P} because the allocation cancels the
+conditioning factor. A set meeting different slabs has zero
+inclusion probability. This proves \eqref{st:eq:waiting}.
+
+For \eqref{st:eq:prefactor}, start the summation after
+\eqref{st:eq:sharp} at $k$ in place of zero to obtain
+\[
+ u_k=\frac{\ell^D}{2^{D-1}Q^2}
+         e^{-\lambda 2^k}(1+O_D(M^{-1/2})).
+\]
+Packing disjoint boxes of rescaled side $\ell$ into a full
+slab gives at least
+$(R b_k/\ell^D)(1-O_D(M^{-1/2})-o_k(1))$ choices, since
+the transverse ratios are at least $M$. Testing those boxes
+independently gives their number times $u_k$ up to a relative
+$o_k(1)$ by \eqref{st:eq:comp} and \eqref{st:eq:rate}. Covering with
+spacing $\ell-1$, including the seams of the periodic
+directions, gives the same upper estimate with the signs of
+the errors reversed. Taking the ratio in \eqref{st:eq:time}
+gives the assertion.
+\end{proof}
+
+\subsubsection{Interpreting the law on a ring}
+
+In the notation of \cref{ho:sec:ring}, take
+$(a_1,a_2)=(S,P)$ and a ring of length $m=B P^k$ with fixed
+admissible $B\ge 2w$. The deterministic input is the
+propagation lemma there, based on
+Lemmas~10.2 and 10.3 of~\cite{gacs86}. For the encoded preparation
+and its noiseless extension outside the experiment, $k$-sparsity
+of the lifted faults guarantees every aligned top-level
+reading up to the horizon, including the word and the counters.
+Here $R=B/w$. Thus the entire top-level conclusion holds
+with probability tending to one for
+\[
+            H=o(S^k e^{\lambda 2^k})
+\]
+using the rate for the appropriate noise bound. For example
+if faults are determined by violations of a proposed rule
+and satisfy only \eqref{st:eq:P}, one uses the optimized rate.
+An independent set of potential faults containing all
+violations allows the independent rate. At a fixed multiple
+of $\tau_k$ the corresponding upper bound on the probability
+of any incorrect top-level reading is given by
+\eqref{st:eq:waiting} up to $o(1)$.
+
+This identifies the time dependence of one sufficient condition
+sharply, including the factor $S^k$. The minimum construction
+and the waiting law refer to sets of faults. They do not
+show that a sparse set is necessary for correct decoding,
+or that a chosen microscopic noise process realizes the most
+adverse distribution of faults.
+\endgroup

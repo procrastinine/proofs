@@ -1,0 +1,573 @@
+\begingroup
+\linespread{1.065}\large
+\setlength{\parskip}{3pt plus 1pt}
+% The opening argument can be read independently of the model-specific proofs.
+\thispagestyle{plain}
+\hypertarget{start}{}
+\pdfbookmark[0]{Memory from local correction}{booktitle}
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+{\sffamily\bfseries\color{deepblue}\fontsize{29}{34}\selectfont
+Memory from local correction\par}
+{\large\sffamily\color{sea}Reliable bits, strings and clocks in noisy matter\par}
+\medskip
+Suppose that every cell can be overwritten by its environment.
+How can a collection of such cells keep a record, even when
+the noise favours one answer? Consider a chain whose cells each
+display two bits. At the end of every drive period one bit should
+still be where we put it. The other should have advanced by one
+cell.
+
+\begin{center}
+\begin{tikzpicture}[x=0.76cm,y=0.69cm,font=\small\sffamily]
+\foreach \x/\t in {0/0,6.2/1,12.4/2}{
+ \node[text=deepblue] at (\x+1.5,2.05) {Period \(\t\)};
+ \foreach \i/\b in {0/1,1/0,2/0,3/1}{
+   \fill[deepblue!9,rounded corners=2pt] (\x+\i-.45,.56) rectangle ++(.90,.85);
+   \node[text=deepblue] at (\x+\i,1) {\(\b\)};
+ }
+ \foreach \i in {0,1,2,3}{
+   \pgfmathtruncatemacro{\vbit}{mod(\i+\t,2)}
+   \fill[sea!11,rounded corners=2pt] (\x+\i-.45,-.44) rectangle ++(.90,.85);
+   \node[text=sea] at (\x+\i,0) {\(\vbit\)};
+ }
+ \draw[deepblue,thick,rounded corners=2.3pt]
+       (\x-.51,-.51) rectangle ++(1.02,1.99);
+}
+\foreach \x in {3.8,10.0}{
+ \draw[-{Stealth},deepblue,semithick] (\x,.5)--++(1.6,0);
+}
+\end{tikzpicture}
+
+\small The same cell reads \(1,1,1\) in the first field and
+\(0,1,0\) in the second. Only the desired outputs are shown.
+\end{center}
+
+A fixed local rule can do both jobs. We realize it with thermal
+oscillators and with driven open quantum spins. For
+any chosen accuracy, a fixed choice of parameters works at every
+requested site and period on the infinite chain, starting from an
+encoding of the two strings. In the spin example every stage
+destroys all entanglement with an external reference.
+
+Where, then, is the record? For a random stored string, a local
+measurement reveals correlations between \emph{every} sufficiently
+small region and its exterior at almost all times in a long
+storage experiment. Even if the cells can be reordered freely,
+a matrix product approximation at small fixed error requires
+a bond dimension growing faster than any power of the ring size.
+The proof measures what would be lost if a region were erased
+before its neighbours could read it.
+
+A different question is how reliably a large sample can report
+a \emph{single} bit. In a square of side \(m\) with periodic
+boundaries a directional majority rule makes the error of a
+majority readout exponentially small in \(m\) for exponentially
+long times. One faulty update can affect many readings, so this
+conclusion needs more than a bound at each site.
+
+\medskip
+{\small\sffamily
+\hyperref[sec:overview]{Short argument}\quad
+\hyperref[guide:clock]{Four registers}\quad
+\hyperref[guide:price]{Cost of storage}\quad
+\hyperref[guide:routes]{Guide to proofs}\quad
+\hyperlink{contents}{Contents}\par}
+\endgroup
+
+\clearpage
+\section{Which information can a noisy system keep?}\label{sec:overview}
+\subsection{A common test for a physical system}\label{guide:history}
+
+At a specified time read a symbol at each cell, for instance the
+sign of an oscillator or the outcome of a spin measurement.
+To compare several times we need to specify the experiment.
+A classical trajectory has a joint law of all its signs. A quantum
+experiment with only a final readout gives a distribution at that
+time. We will sometimes construct a classical history with exactly
+this terminal distribution. Its earlier symbols need not be the
+outcomes one would have obtained by inserting extra measurements.
+
+A cellular automaton prescribes the next symbol at each cell as a
+function of finitely many current symbols. We call the update at
+$(s,x)$ a \emph{violation} if the observed symbol at step $s$
+differs from this function of the actual preceding row. Write
+$V_s$ for the set of such cells. A correct update can copy an
+earlier mistake. Conversely a violation can accidentally restore the
+desired value. Keeping these events separate lets us use the same stability theorem in different physical systems.
+
+There are two useful estimates. With $H$ any finite set of
+space-time points, the first is the product bound
+\[
+       \Pr\{x\in V_s\ \text{for all }(s,x)\in H\}\le\rho^{|H|}.
+\]
+We call this \eqref{rc:P}. It allows correlations of arbitrary
+range. For a more demanding task we use a conditional bound,
+\eqref{rc:G}. For every set $B$ of cells in the next row,
+\[
+       \Pr\{B\subseteq V_s\mid\text{entire preceding symbol history}\}
+                   \le \rho^{|B|}\quad\text{almost surely}.
+\]
+Condition successively on the past of the latest row in $H$ to
+deduce the first estimate from the second. The converse fails.
+Let two successive updates at one cell fail together with probability
+$\rho^2$, with no other failures. Every specified set satisfies
+the product bound, but after observing the first failure the second
+is certain. The example can use a rule that always writes zero.
+
+\paragraph{Why the distinction matters.}
+A directional majority on a square and a clock made from two
+stable trajectories use only \eqref{rc:P}. The result
+we use for an arbitrary string requires the stronger control
+provided by \eqref{rc:G}. We prove each estimate from physical
+dynamics where we invoke it. On the square the argument also
+works with a larger marked set of possible faults if two correct
+inputs suffice off this set. This weaker comparison accommodates
+a finite response time in an autonomous system.
+
+\paragraph{What is held fixed.}
+First choose the desired accuracy, then the local rule and physical
+parameters. The bounds are uniform over the stated time range
+and system sizes. The noise thresholds can be very
+small. We make no estimate of an experimental critical temperature
+from them.
+
+\clearpage
+\subsection{Why the size of a square matters}\label{guide:square}
+
+Put a bit at each site of an $m$ by $m$ torus. Every site takes
+the majority of itself and its northern and eastern neighbours.
+Start with all bits equal. One can also apply a prescribed common
+flip after an update, counting errors relative to the resulting
+ordered trajectory.
+
+\begin{theorem}[Reading a single bit]\label{guide:vote}
+Suppose two correct inputs force a correct output except at
+points of a fault set satisfying \eqref{rc:P}. Fix a fraction
+$0<\theta<1$, and let $b=\log(1/\rho)$. At sufficiently small
+$\rho$ and $1\le t\le e^{c_1 b m}$,
+\[
+ \Pr\{\text{at least }\theta m^2\text{ wrong at step }t\}
+       \le \exp[-c_2 b\max(m,m^2/t)] .
+\]
+For a row or column the bound is $\exp(-c_2 b m)$ with a
+possibly different constant. With smaller constants these
+bounds also apply to a failure at any step through $t$, including
+inspection of every row. In particular a tie may count as failure.
+\end{theorem}
+
+\begin{proof}
+This is \cref{cr:thm:main}. We explain why a length appears in the
+exponent. Trace a wrong reading back to a
+connected explanation with $n$ marks. Before a walk can wrap
+around the torus it must have cost of order $m$. Shorter
+walks with the same mark in common have roots within $O(n)$ of
+one another if each costs at most $n$. At one time there are
+only $O(n^2)$ such roots. On a row there are $O(n)$.
+The graph construction and the separate estimate for wrapping
+are in \cref{cr:sec:sync,cr:lem:walk}.
+
+Select disjoint explanations in decreasing order of cost. Charge
+each rejected root to the first selected explanation that blocked
+it. For $N$ queries, one retained explanation costs $n$ and
+accounts for at most $g(n)=\min(N,Cn^2)$ queries. Its competitors
+at a specified root have total weight at most $Aq^n$, where
+$q$ is a small power of $\rho$ up to constants. Expanding the
+exponential moment of the number of wrong readings, the disjoint
+families give an exponent at most
+\[
+          NA\sum_{n\ge1}q^n(e^{h g(n)}-1).
+\]
+The subtraction of one allows many small, isolated errors.
+Since $g(n)\le\sqrt{CN}\,n$, a sufficiently small multiple of
+$b/\sqrt N$ for $h$ makes the exponent at most $Nh\theta/2$.
+Markov's inequality gives the desired $b\sqrt N$ scale.
+\Cref{cr:lem:pack,cr:sec:sync} give the short-time improvement
+and the row estimate. \Cref{cr:sec:sharp} gives matching
+obstructions to improving the scales in general.
+\end{proof}
+
+\clearpage
+\subsection{A clock without a symmetry of the rule}\label{guide:clock}
+
+On a line we use a different source of correction. In his
+1986 construction G\'acs gives a deterministic rule with two
+trajectories $y_0,y_1$ differing at every time and site
+\cite[Theorem~1]{gacs86}. With their prescribed starts, the
+probability of departing from the intended symbol at any one
+point is bounded by $d(\rho)\to0$ under \eqref{rc:P}.
+We need no operation on the alphabet that takes one trajectory
+to the other.
+
+\begin{center}
+\begin{tikzpicture}[x=1.16cm,y=.97cm,font=\small\sffamily]
+\node[anchor=east,text=deepblue] at (-.85,0) {Preparation};
+\node[anchor=east,text=deepblue] at (-.85,-1) {One period};
+\node[anchor=east,text=deepblue] at (-.85,-2) {Two periods};
+\foreach \i/\j/\v in {0/0/0,1/0/0,2/0/0,3/0/1,0/1/0,1/1/1,2/1/0,3/1/0,0/2/0,1/2/0,2/2/0,3/2/1}{
+  \ifnum\v=1
+    \fill[sea!18,rounded corners=2pt] (\i-.42,-\j-.30) rectangle ++(.84,.60);
+  \else
+    \fill[deepblue!7,rounded corners=2pt] (\i-.42,-\j-.30) rectangle ++(.84,.60);
+  \fi
+  \node at (\i,-\j) {\(y_{\v}\)};
+}
+\draw[deepblue,rounded corners=4pt,thick] (-.52,.42) rectangle (1.52,-2.42);
+\foreach \j/\r in {0/equal,1/different,2/equal}{
+ \draw[-{Stealth},sea] (3.6,-\j)--(4.15,-\j);
+ \node[anchor=west,text=sea] at (4.22,-\j) {\r};
+}
+\end{tikzpicture}
+
+\small Each subscript labels a trajectory whose symbols may change. Compare only the two outlined registers.
+\end{center}
+
+Run the rule on each register. After every step permute the
+registers cyclically by one place. A drive period consists of
+two steps, so the comparison alternates. Following one register
+through the permutation recovers the original rule on its path.
+A violation on this path requires a violation at the very same
+space-time point in the joint update. Its rate in \eqref{rc:P}
+is therefore unchanged. A wrong comparison needs at least one
+wrong symbol, giving error at most $2d(\rho)$ at each requested
+period. This argument permits noise coupling all four registers.
+
+For a word $w$ of length $p$, put $(y_0,y_{w_j})$ in pair $j$.
+After $n$ periods the comparison at pair $j$ reads $w_{j-n}$
+with the same bound. The proof and the cost of identifying the
+entire phase are in \cref{rc:thm:word,rc:cor:code}. A fixed
+smooth Langevin drive with a prescribed number of registers
+implements this comparison at all sufficiently low temperatures.
+For a word with a single marker the period map has a cycle of
+laws of least period $p$ under the periodic perturbations in
+\cref{sd:cor:clock}. For this smooth construction the probability
+of a wrong local comparison is even $O(e^{-c/T})$ at temperature
+$T$, by \cref{sd:thm:activate}.
+
+This preparation already contains a spatial pattern. Whether
+an oscillator chain can build the required pattern from a
+homogeneous start remains open.
+
+
+\clearpage
+\subsection{A chain that keeps two strings}\label{guide:joint}
+
+The clock above uses a prescribed number of registers. A chain that
+can store an arbitrary string offers another possibility. Put the
+sequence of desired answers in space and move it past the observer.
+
+\begin{theorem}[A fixed drive for storage and transport]\label{guide:two}
+Choose a target error $0<a<1/2$. There are one-dimensional realizations
+by a probabilistic cellular automaton with positive rates, by
+overdamped Langevin oscillators, and by a periodically driven local
+Lindblad generator. In each realization one fixed rule, with a
+bounded number of degrees of freedom per cell, has the following
+property. For any two binary strings $u,v$ one can prepare the
+chain so that after $n$ periods cell $x$ reads
+\[
+                            u_x,\qquad v_{x-n}
+\]
+with error at most $a$ per letter. On $\Z$ the bound holds for
+all $n$. On every sufficiently large ring of $N$ cells it holds
+through $L_N=\lfloor\exp(d^{\sqrt{\log N}})\rfloor$ periods for
+some $d>1$. In the quantum realization each half-period destroys
+all entanglement with an arbitrary reference, even with sufficiently
+weak local Hamiltonian perturbations acting throughout.
+\end{theorem}
+
+\begin{proof}
+Use the deterministic encoded-string theorem of
+G\'acs~\cite[Theorem~3.3 in the revised text]{gacs01} in the form
+\eqref{rc:long}. It gives a fixed rule with a field at each site
+whose error after $s$ updates is at most
+\[
+                 C\rho+s\rho^{c^{\sqrt{\log N}}},\qquad c>1,
+\]
+under \eqref{rc:G}. The second term is absent on the line. Apply
+the rule separately to the two fields, composing the second update
+of each period on the second field with a one-cell translation.
+This only changes the input offsets. In the moving frame the
+second field obeys the original rule. An error in either update
+implies an error of the joint update at the corresponding site.
+Conditioning on the smaller history preserves the inequality.
+
+Take $C\rho<a/2$ and $1<d<c$. Then the second term tends to
+zero even at $s=2L_N$. The physical estimates giving \eqref{rc:G}
+and the precise perturbation classes are in
+\cref{rc:thm:cusp,eb:thm:ca,sc:thm:joint}.
+\end{proof}
+
+The preparation $v_x=w_{-x\bmod p}$ reads $w_n$ at the origin.
+One drive now works for every $p$, at the price of the stronger
+hypotheses. The per-letter conclusion alone gives no guarantee for
+an entire string. With a separate encoding across folded rings
+\cref{rc:thm:code} stores a positive rate with whole-message failure
+at most $e^{-c_0N^{1-\beta}}$ for any fixed $0<\beta<1$.
+
+\clearpage
+\subsection{What erasure forces the system to share}\label{guide:price}
+
+Fix the transported string and draw the stored string $H$ as $N$
+independent fair bits. Take the law of a row of local observations
+$Y_t$ averaged over this choice and the noise. Is it simple because
+all its entanglement has disappeared? The answer can be tested
+on a classical joint distribution.
+
+\begin{theorem}[Correlations at a common time]\label{guide:all}
+For the observations specified in \cref{sc:thm:joint}, at a fraction
+tending to one of the first $L_N$ periods, every set $B$ of $k$
+cells, $1\le k\le c_1\log L_N$, satisfies
+\[
+ I(Y_{t,B}:Y_{t,B^c})\ \ge\ \tfrac12(\log 2-h(a))\,k ,
+\]
+where $h$ is binary entropy in nats. At those times even a signed
+matrix product representation at sufficiently small fixed error
+requires bond dimension at least $\exp(c_2 d^{\sqrt{\log N}})$,
+in any ordering of the sites. This also holds for approximating
+the unmeasured quantum state in trace norm.
+\end{theorem}
+
+\begin{proof}
+Write $F_t=I(H:Y_t)$ and $R=\log2-h(a)$. Local readability gives
+$I(H:Y_{t,B})\ge kR$ by adding the single-letter conditional
+entropy bounds. In the next step a branch of probability at least
+$b^k$ ignores these $k$ inputs, for some $b>0$ independent of $N$.
+The construction of the observations making this true is on
+\hyperref[guide:physical]{the next page}. Revealing the branch
+flag can only increase the information in the new row. Hence
+\begin{align*}
+ F_t-F_{t+1}
+  &\ge b^k\big(F_t-I(H:Y_{t,B^c})\big)\\
+  &\ge b^k\big(kR-I(Y_{t,B}:Y_{t,B^c})\big).
+\end{align*}
+At any time one may use the region with the largest deficit.
+If \emph{any} region of size at most $K$ fails the proposed bound,
+the loss that step is at least $b^K R/2$. The total available is
+only $N\log2$. Thus at most $2N\log2/(R b^K)$ times are exceptional.
+Taking $K$ a small multiple of $\log L_N$ proves the assertion.
+
+To control approximation error, keep only the $k$ decoded bits on
+one side. The same inequality holds with those bits in the spatial
+information term. \Cref{sc:thm:all,sc:lem:signed} turn this into an
+exponential lower bound on product rank across the cut. Take the
+first $K$ cells in any proposed ordering. Even for a periodic
+matrix product with bond dimension $D$, cutting the two bonds
+exhibits at most $D^2$ product terms. \Cref{sc:cor:tree} also
+allows arbitrary trees of bounded degree.
+\end{proof}
+
+\clearpage
+\subsection{Why the erasures are physical}\label{guide:physical}
+
+The signs of interacting oscillators need not form a Markov chain.
+Measuring a spin every period can change its evolution. We therefore specify both the observation
+and the time at which its law is used.
+
+\paragraph{A local measurement on the quantum chain.}
+Each cell has a current spin and a spin to be written. Poisson
+updates read the current symbols in a neighbourhood and write a
+new symbol on the other bank. There is strong local dephasing and
+weak replacement noise. After averaging over the clocks, this is
+a local Lindblad generator. For suitable fixed parameters the
+entire perturbed stage can be written exactly as
+\[
+   \Phi(\sigma)=\sum_{\alpha,\beta}
+     \Tr\!\left[\sigma\bigotimes_x M_{\alpha_x}\right]
+      P(\beta\mid\alpha)\bigotimes_x R_{\beta_x}.
+\]
+Here $M$ is a measurement, $P$ a stochastic kernel and each $R$
+a prepared state. The difficult point is positivity uniform in
+system size. A global perturbation bound would lose an exponential
+factor. \Cref{eb:lem:delete,eb:thm:channel} compare expansions
+differing at one spin, giving positivity and conditional error
+control even after a rare earlier record.
+
+Every local $M_j$ in this construction is positive definite. With
+$q$ outcomes choose $\lambda>0$ so that $M_j\ge\lambda I/q$ and
+$\lambda<1$. Measure $(M_j-\lambda I/q)/(1-\lambda)$ at each
+cell to obtain the row $Y$. Independently replace each answer
+by a uniform one with probability $\lambda$. This exactly
+reproduces $M$, including on entangled inputs, so replacing the
+answers on $B$ gives the required branch. These kernels relate
+the outcome laws of separate terminal measurements. No extra
+monitoring is required.
+
+\paragraph{A position measurement on the oscillator chain.}
+Take the positions just after writing, before the independent
+cooling intervals of \cref{rc:thm:cusp}. The first of these
+intervals has drift $-q^3$ plus a bounded local force. Even
+from arbitrarily far away, a quiet first half brings the
+coordinate into a common bounded interval. In the second half
+reflect its Brownian motion against that of a solution started
+at the lower endpoint until they meet. With uniformly positive
+probability the two solutions have merged by the end, whatever
+the starting point. This gives a common part of the transition
+law, independently on each coordinate (\cref{sc:lem:thermal}).
+One can finish the period locally to decode the sign.
+Here the rank bound concerns the positions. It makes no
+assertion about a joint law of signs alone.
+
+\clearpage
+\subsection{Three ways the noise model changes the answer}\label{guide:noise}
+
+For the square rule a single disturbance can have a disconnected
+support. A flip of one entire row and one entire column can seed a
+growing error. Its cost depends both on how terms with large
+supports are suppressed and on what the environment can observe.
+
+\paragraph{How many sites can one term reach?}
+Sum the strengths of all terms touching a given cell and acting on
+at least $k$ cells. Suppose this sum is at most $\varepsilon k^{-p}$
+for all $k$. For the specific square models below, the stability
+conditions are sharp. The last column gives the order of the
+worst time to a fixed small loss of reliability on an $m$ by $m$
+torus at fixed sufficiently small $\varepsilon$, above threshold.
+\begin{center}\small
+\begin{tabular}{@{}p{.57\linewidth}cc@{}}
+\toprule
+How strength is charged & Stability & Time scale\\
+\midrule
+Channel errors per stage in diamond norm
+\hfill\hyperref[ms:thm:main]{\(\longrightarrow\)} & $p>2$ & $m^{p-1}$\\[3pt]
+Coherent gate errors per stage in isometry norm
+\hfill\hyperref[ct:thm:main]{\(\longrightarrow\)} & $p>1$ & $m^{2p-1}$\\[3pt]
+Hamiltonian terms with specified flip sets, pointwise
+in time under independent Poisson updates
+\hfill\hyperref[cu:thm:main]{\(\longrightarrow\)} & $p>1/2$ & $m^{2p}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows concern circuits. In the last row the
+Hamiltonian is fixed independently of the clock record and
+the norms of different flip sets are charged separately.
+The clocks measure disagreements on $k$ sites after a time of
+order $1/k$. This limits the coherent addition of amplitudes.
+A controller told the past ring times can change the conclusion
+(\cref{cf:thm:result}). \Cref{fd:sec:setup} explains what can be
+shown for general supported matrices.
+
+\paragraph{Which records can an environment retain?}
+For a bath that persists between updates we bound the total weak
+coupling on each bath component during recording. Under the
+conditions of \cref{br:thm:drive,br:cor:chain} the string remains
+readable. Many probes of one shared system can invalidate a
+conditional estimate even though each probe is weak
+(\cref{br:thm:sharp,br:thm:return}).
+
+\paragraph{How long can a reference remain entangled?}
+Remove the vote, let every qubit depolarize at unit rate and
+allow Hamiltonian terms of size at most $k$ with integrated norm
+through each spin at most $\varepsilon$ per unit interval.
+The largest entanglement-breaking time is
+$\log 3+\Theta_k(\varepsilon^{2/k})$ for fixed $k\ge2$.
+A time-independent chain attains this order
+(\cref{cd:thm:time}). This is a separate channel experiment.
+
+\clearpage
+\subsection{A guide to the proofs}\label{guide:routes}
+
+For a first reading choose one observable below. The page numbers
+and theorem references are links. In the detailed proofs, each
+model introduces its parameters locally.
+
+\begingroup
+\newcommand{\guideentry}[3]{%
+  \par\medskip\noindent
+  \hyperref[#1]{\textsf{\textbf{#2}}}\hfill
+  {\small\hyperref[#1]{p.~\pageref*{#1}}}\par
+  \noindent #3\par}
+\guideentry{sec:autonomous}{One sign in a thermal lattice}
+{An oriented force protects either sign of an overdamped double
+well (\cref{thm:autonomous}). For the effect of inertia see
+\cref{sl:thm:crit-main,sl:part:small}. For the first passage to
+an error and the rate of entropy production see
+\cref{re:thm:pass,re:thm:ep}.}
+\guideentry{sec:cr}{A majority on a finite sample}
+{Start at \cref{cr:thm:main} for the discrete rule, or
+\cref{cr:thm:poisson} for a time-independent quantum generator.
+For disturbances of unbounded size use \cref{part:range}.}
+\guideentry{sec:rc}{A clock on a line}
+{The moving registers are in \cref{rc:thm:word}. The hierarchy
+of larger periods and its simultaneous readout are in
+\cref{ho:thm:ring,ho:thm:decode}. For a fixed smooth drive
+and its limitations see \cref{sd:thm:fixed,sd:thm:floor}.}
+\guideentry{sc:thm:joint}{A whole classical message}
+{For separate stored and moving fields use \cref{sc:thm:joint}.
+For decoding all bits together use \cref{rc:thm:code}. For a
+criterion forcing loss of information see \cref{ei:thm:main}.}
+\guideentry{eb:thm:ca}{A classical record in a quantum system}
+{The measure-and-prepare representation and trajectory bound are in
+\cref{eb:thm:channel,eb:thm:ca}. For an external reference at the
+depolarization threshold see \cref{cd:thm:time,cd:thm:amount}.}
+\guideentry{pr:thm:relax}{A stationary phase}
+{Compare local relaxation of spins in \cref{pr:thm:relax} with
+the possibility of several phases of the same sign for oscillators
+in \cref{lp:thm:above}. Finite-volume uniqueness and the remaining
+questions are in \cref{part:end}.}
+\guideentry{part:tq}{The two-step oscillator drive}
+{For the model of Machado and collaborators~\cite{machado} the
+continuation of the well matters. See \cref{tq:thm:fs-seven}
+for a capped potential and \cref{qh:thm:main} for heating.
+\Cref{app:checks} specifies the interval calculations.}
+\endgroup
+
+\paragraph{Formal scope.}
+The accompanying Lean project~\cite{lean} includes the square
+rule, the register argument, finite quantum and information
+estimates, and the integral sign test in \cref{cd:lem:nonzero}.
+The one-dimensional stability theorems are published inputs.
+The differential equations and limiting arguments are treated
+in the text. The statement index distinguishes these dependencies.
+
+
+\clearpage
+\subsection{Assumptions and cited inputs}\label{guide:inputs}
+
+Which facts have to be supplied before a physical error estimate
+becomes a memory theorem? The answer depends on the observable.
+
+\paragraph{A bit on a square.}
+The directional voting rule is due to Toom~\cite{toom80}.
+For \cref{guide:vote} the packing and graph arguments are proved
+in \cref{cr:sec:packing,cr:sec:sync}. Other quantitative bounds
+use the explanation trees of G\'acs~\cite{gacs21} in the form
+proved in Lean (\cref{qt:prop:lean}), the Peierls bound of
+Swart, Szab\'o and Toninelli~\cite{sst22}, or Toom's theorem
+for monotone eroders~\cite{toom80,gacs23}. Their hypotheses
+and uses are in \cref{la:sec:assumptions,tab:map}.
+
+\paragraph{A clock or a string on a line.}
+We state the two published inputs separately in
+\cref{rc:sec:inputs}. The register construction uses the two
+pointwise distinct stable trajectories of~\cite{gacs86}.
+The estimates involving larger organized blocks also use the
+deterministic propagation and correction in that construction,
+specified in \cref{ho:sec:ring,cr:sec:hierarchy}.
+For \cref{guide:two} we instead use the deterministic encoded
+string result of~\cite[Theorem~3.3]{gacs01}. Its noise condition
+is checked at the level of the symbol history. None of these
+applications needs the later construction of a probabilistic rule
+that organizes itself. The sharp transition for independent
+faults in \cref{st:thm:threshold} uses the symmetric threshold
+theorem of Friedgut and Kalai~\cite{fk}.
+
+\paragraph{Physical and information estimates.}
+The oscillator proofs use stochastic calculus as specified in
+\cref{la:sec:assumptions,rc:sec:cusp,sd:sec:result}. We give the
+dilation and local propagation estimates for quantum systems in
+\cref{qt:app:dilation,qt:app:LR}. For the rank estimate at fixed
+approximation error we use the conditional entropy continuity
+bound of Winter~\cite{Winter}. The argument for the sharp qubit
+delay in \cref{cd:thm:time} uses the local expansion of
+\cref{eb:lem:delete}. The more general entanglement bounds in
+\cref{sec:et} use the separable balls of Gurvits and Barnum
+\cite{gb1,gb2} and the hypercontractive estimate of King~\cite{king}.
+
+Computer-assisted inequalities for the oscillator models are
+identified in \cref{app:checks}. The numerical illustrations
+there have no role in the deductions. For the distinction between
+a proved implication and a construction in Lean see the statement
+guide accompanying \cite{lean}.
+\par
+\endgroup

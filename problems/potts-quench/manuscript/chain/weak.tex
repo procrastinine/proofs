@@ -1,0 +1,236 @@
+\section{Releasing a nonzero field}\label{sec:nonzero}
+
+A derivative describes a release in which one sends the applied
+field to zero at a fixed temperature and size. An experiment can
+instead cool the sample while reducing the field. To compare the
+two procedures, measure the field and the signal in units fixed by
+the unperturbed susceptibility $\chi_\beta$ of
+\cref{cor:susceptibility}. Put
+\begin{equation}\label{eq:weak-units}
+  R=\frac{\beta}{2\pi},\qquad n=vR,\qquad
+  b_\beta=\sqrt{\frac{\chi_\beta}{nR}},\qquad
+  \avg{f}{g}=\frac13\sum_{a=0}^2 f(a)g(a).
+\end{equation}
+The letter $n$ now denotes a length in lattice units and need not
+be integral. For example, a field $z/(nRb_\beta)$ at every site
+has a linear signal $z b_\beta$ at release on the infinite line
+when the field and detector are the same centred unit spin.
+We show below that this linear prediction is asymptotically
+correct for every nonzero $z$ tending to zero, however fast the
+volume grows. The argument for a local preparation is different
+from the one for a field filling the sample. We start with a bound
+used in both.
+
+\subsection{A thermal bound at one site}
+
+Write $A_M$ for the square spin scale of \cref{thm:spin-scale} and
+\[
+ P_L(\beta,s)=\tr\exp\{\beta(Le_\infty-H_L)+s F_0\},
+       \qquad Z_L(\beta)=P_L(\beta,0)
+\]
+for a fixed centred unit spin $F$. The derivative of order two in
+$s$ at zero measures its variance averaged in imaginary time. An
+estimate of that variance on squares suffices to control much
+larger fluctuations, uniformly on long rings.
+
+\begin{lemma}[Exponential moment of one thermal column]\label{lem:thermal-column}\leanmark{Lean}{lem:thermal-column}
+There are $s_0,C>0$ such that for all large integers $M$,
+$|v\beta-M|\le1$, $L\ge M$ and $|s|\le s_0$,
+\[
+      P_L(\beta,s/\sqrt{A_M})\le C Z_L(\beta).
+\]
+\end{lemma}
+\begin{proof}
+For $L\ge j\ge1$ we first compare the same field on two rings.
+At fixed $\beta$,
+\begin{equation}\label{eq:marked-short}
+ P_L(\beta,s) Z_{2j}(\beta)\le
+           P_j(\beta,s) Z_j(\beta) Z_L(\beta).
+\end{equation}
+On the time mesh used for the spatial transfer, the field
+multiplies every history of one column by the exponential of $s$
+times its average spin. In the rotated trace this is a positive
+diagonal insertion $D$ in $\tr D C^L$, where $C$ is the
+positive semidefinite unmarked transfer. If $\lambda$ is its
+largest eigenvalue, then $\tr D C^L\le\lambda^{L-j}\tr D C^j$
+and $\lambda^{L-j}\tr C^{2j}\le\tr C^j\tr C^L$. Taking the mesh
+limit proves \eqref{eq:marked-short}. Also $Z_{2j}\ge1$ by
+\eqref{eq:insert}.
+
+For $\tau>0$ put $Q_M(s)=P_M(M\tau,s/\sqrt{A_M})$ and require
+$1/2\le v\tau\le2$ and $|vM\tau-M|\le1$. These conditions persist
+on replacing $M$ by any smaller positive integer. By
+\eqref{eq:spin-comparison} with exponent one we can fix $K$
+so that for every $M\ge K$ there is $j<M$ satisfying
+\[
+     1\le j,\qquad M\le Kj,\qquad
+                    j\sqrt{A_j}\le M\sqrt{A_M}/2 .
+\]
+Indeed take $j=\lfloor M/k\rfloor$ for large fixed $k$ and $K=2k$.
+Let $U\ge1$ bound all $Z_l(j\tau)$ for $j\le l\le Kj$.
+Such a bound follows from the heat trace on compact aspect
+intervals and \eqref{eq:insert}. If
+$t=sj\sqrt{A_j}/(M\sqrt{A_M})$ and $Q_j(t)\le U+1$, then
+\eqref{eq:marked-short} gives
+\[
+       P_M(j\tau,js/(M\sqrt{A_M}))\le (U+1)U^2 .
+\]
+Raising the positive matrix inside this trace to the power
+$M/j$ gives the matrix defining $Q_M(s)$. Thus
+$Q_M(s)\le D_*:=((U+1)U^2)^{K+1}$ by the power sum inequality.
+
+It remains to fit a small value of $t$ to this bound. By
+differentiating the finite trace,
+\[
+ Q_j''(0)=Z_j(j\tau)c_{j,0}(0)/A_j .
+\]
+Here the time average is at inverse temperature $j\tau$.
+It is $O(A_j)$ by \eqref{eq:point-row} and
+\eqref{eq:row-harmonic} with exponent $\delta=1/80$,
+since $j^{-79/80}=o(A_j)$. Thus $Q_j''(0)$ is uniformly
+bounded by some $V$, including the finitely many small sizes.
+The functions $Q_j$ are limits of Laplace transforms of positive
+measures by the same mesh formula. For each fixed $j,\tau$ those
+measures have bounded mass and support in
+$[-\|F\|_\infty/\sqrt{A_j},\|F\|_\infty/\sqrt{A_j}]$.
+A subsequential limit represents $Q_j$ and its second moment
+is $Q_j''(0)$. The pointwise exponential inequality in the
+proof of \cref{lem:square-tail} now gives, for $|t|\le s_0/2$,
+\[
+ Q_j(t)\le U+|t|\big(V+Q_j(s_0)+Q_j(-s_0)\big).
+\]
+Choose $s_0>0$ so that $s_0(V+2D_*)\le1$ and
+$Q_M(\pm s_0)\le D_*$ for $M<K$ uniformly in the allowed
+$\tau$, by compactness. The preceding implications and
+$|t|\le |s|/2$ prove $Q_M(s)\le D_*$ for $|s|\le s_0$
+by induction. Finally take $\tau=\beta/M$ and apply
+\eqref{eq:marked-short} with $j=M$ to obtain the lemma.
+\end{proof}
+
+\subsection{Spatially varying fields}
+
+Take a centred unit spin $f$ as detector at site zero. At each
+site $j$ take a real colour function $g_j$, using the same
+symbol for the operator of multiplication by it at that site.
+Use the representative $-L\le 2j<L$ and put $r_j=j/n$.
+Write $D(g,T)$ for the derivative at $h=0$ of the reading of
+$f_0$ at time $RT$ after preparation with $H_L-h\sum_j g_j$,
+and $D_0=K_{\beta,L}(0,0)$.
+
+\begin{proposition}[Preparing a spatial profile]\label{prop:spot-ring}\leanmark{Lean}{prop:spot-ring}
+As $\beta,L/(v\beta)\to\infty$ and $T_\beta\to T$,
+\[
+ \left| n\frac{D(g,T_\beta)}{D_0}
+   -\sum_j\avg{f}{g_j}\,P_{2/15}(r_j,T)\right|
+ \le o(1)\sum_j|\avg{f}{g_j}| .
+\]
+The error is independent of $f$ and the $g_j$.
+\end{proposition}
+\begin{proof}
+Simultaneous permutation of the colours preserves the Gibbs
+trace and the evolution. The table of derivatives for two colour
+indicators at fixed sites is therefore constant on the diagonal
+and constant off it. By linearity the response of the centred
+detector to $g_j$ is $\avg{f}{g_j}$ times its response to $f$,
+and this last response is independent of the unit direction.
+This argument applies to any number of colours with the
+corresponding uniform scalar product. Now sum the uniform
+estimate of \cref{thm:point}.
+\end{proof}
+
+For a preparation of bounded total strength we can control the
+nonlinear correction on the full ring at once. The estimate does
+not deteriorate at large observation times. Take the field
+\begin{equation}\label{eq:pattern}
+  H_L(z)=H_L-\frac{z}{n R b_\beta}\sum_j g_j ,
+\end{equation}
+with centred $g_j$ and denote the expectation of $f_0/b_\beta$
+at time $RT$ after release by $\mathcal L_{\beta,L}(z,T)$.
+Its unperturbed value vanishes by colour symmetry.
+
+\begin{proposition}[A weak release with bounded total field]\label{prop:weak-ring}\leanmark{Lean}{prop:weak-ring}
+For every $K<\infty$ there are $r,J>0$ such that for large $\beta$
+and $L/(v\beta)$, if $\sum_{j,a}|g_j(a)|\le Kn$, then
+\[
+ \left|\frac{\mathcal L_{\beta,L}(z,T)}{z}
+                  -\frac{D(g,T)}{\chi_\beta}\right|
+       \le J|z|,\qquad 0<|z|<r,\quad T\in\mathbb R.
+\]
+For $\beta,L/(v\beta)\to\infty$, $T_\beta\to T$ and nonzero real
+$z_\beta\to0$, it follows that
+\[
+ \frac{\mathcal L_{\beta,L}(z_\beta,T_\beta)}{z_\beta}
+      =\frac1n\sum_j \avg{f}{g_j}P_{2/15}(r_j,T)+o(1)
+\]
+uniformly in the preparation and the centred unit detector.
+\end{proposition}
+
+\begin{proof}
+We first record a general estimate for noncommuting Hermitian
+matrices. For complex $u,w$ with nonnegative real parts summing
+to one, the product formula and trace H\"older give
+\[
+ \left|\operatorname{Tr}\exp(uA+wB)\right|
+   \le (\operatorname{Tr}e^A)^{\Re u}
+       (\operatorname{Tr}e^B)^{\Re w}.
+\]
+Indeed, in the product with $m$ slices the Schatten exponents are
+$m/\Re u,m/\Re w$, with the operator norm for a zero real part.
+Thus the Hermitian sublevel sets of the trace exponential are
+convex. Taking $u=1$, $w=i$ shows that adding $iB$ cannot increase
+the modulus above $\operatorname{Tr}e^A$.
+
+Put $A=\beta(Le_\infty-H)$ and $Z=\operatorname{Tr}e^A$. The
+magnetic lower bound and susceptibility asymptotic give
+$b_\beta\ge c\sqrt{A_N}$ with $N=\lfloor v\beta\rfloor$.
+By \cref{lem:thermal-column} the trace exponential for $A$ plus
+a small real multiple of $F_j/b_\beta$ is bounded by $MZ$,
+uniformly in $j$, for a fixed unit spin $F$. Take
+$F(a)=3(\one_{\{a=0\}}-1/3)/\sqrt2$ and its colour permutations
+$F_d(a)=3(\one_{\{a=d\}}-1/3)/\sqrt2$. Since
+$g_j=\sum_d(\sqrt2/3)g_j(d)F_d$ and $\sum_a|f(a)|\le6$,
+convexity gives the same bound on each of
+\[
+ A+yY,\qquad A+yD_T,\qquad
+ Y=\frac{2\pi}{n b_\beta}\sum_j g_j,\qquad
+ D_T=\frac1{b_\beta}e^{iRTH} f_0 e^{-iRTH}
+\]
+for all real $|y|\le s$ with $s>0$ independent of the sizes and
+the time. For $D_T$ we used invariance of $A$ under the evolution.
+
+Apply convexity once more to the real parts and the imaginary
+perturbation bound to the rest. Then
+$|\operatorname{Tr}\exp(A+zY+wD_T)|\le MZ$ for complex
+$|z|,|w|\le s/2$. Differentiation in $w$ at zero gives the
+numerator $\operatorname{Tr}D_T\exp(A+zY)$, bounded by $2MZ/s$
+by Cauchy's estimate. For the denominator
+$\operatorname{Tr}\exp(A+zY)$ the estimate $MZ$ holds on
+$|z|\le s$. Its difference from $Z$ is thus bounded by
+$(M+1)Z|z|/s$ by Schwarz's lemma. The quotient is holomorphic
+and bounded by $4M/s$ on $|z|<r=s/(2(M+1))$. Apply Schwarz's
+lemma to the difference from its value at zero, divide by $z$,
+and repeat for this divided difference. This proves the first
+claim with $J=16M/(sr^2)$, since $b_\beta^{-2}/(nR)=1/\chi_\beta$.
+Finally $D_0/\chi_\beta\to1$, and
+$\sum_j|\avg{f}{g_j}|\le2Kn$. Use \cref{prop:spot-ring} and the
+bound by $P_{2/15}(0,0)$ to conclude.
+\end{proof}
+
+For example, take $g_j=g(r_j)$ with $g$ continuous, centred and
+bounded by $C(1+|r|)^{-2}$ in each colour component. The actual
+weak release divided by $z_\beta$ then tends to
+$\int\avg{f}{g(r)}P_{2/15}(r,T)\dd r$. For a source at
+one site $j_\beta$ with $r_{j_\beta}\to r$, take
+$g_{j_\beta}=nG$ and all other $g_j=0$. The physical field on that
+site is $z_\beta G/(Rb_\beta)$ and the limit is
+$\avg{f}{G}P_{2/15}(r,T)$. Both experiments allow either
+sign of the field with no lower bound on its rate of decay.
+
+More generally, in \cref{prop:weak-ring} it suffices that the projected
+signed measures $n^{-1}\sum_j\avg{f}{g_j}\delta_{r_j}$ converge vaguely
+to a finite signed measure $\sigma$. The limit is then
+$\int P_{2/15}(r,T)\dd\sigma(r)$. In fact
+$(P_{2/15}(\cdot,T)-\epsilon)_+$ is a continuous test
+supported on $[-1/\epsilon,1/\epsilon]$ by the distance bound.
+Replacing the kernel by this test costs at most $2K\epsilon$
+on the ring and $\epsilon\|\sigma\|_{\rm TV}$ in the limit.

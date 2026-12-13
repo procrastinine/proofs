@@ -1,0 +1,553 @@
+\chapter{At the threshold of a fixed law}\label{sec:ac:critical}
+
+We have seen how a finite mean cluster size determines the last
+few surviving wires. At the critical rate $p=\pH(g)$ the mean
+size can diverge. Does a single infinite cluster take its place?
+We use a gluing argument to rule this out in the cases specified
+below, and then relate the tail of a critical cluster to the time
+required to purify a finite ring.
+
+\paragraph{Notation.}\label{not:ac:critical} In this chapter $\alpha>1$, $g>0$ ($g\in\{1,\tfrac12\}$ in the statements about circuits) and $v_c=v_c(g)$ is assumed to satisfy $0<v_c<1$; by \cref{lem:ac:interior} this holds for every $\alpha>2$, by \cref{lem:ac:half-budget} it holds for $g=\frac12$ and every $\alpha>1$, and by \cref{thm:ac:inverse-square} it holds for $g=1$ and $2-\delta_1<\alpha\le2$. We write $\Pr_{g,v}$ for the law of $\mathsf M(g,v)$, $\psi_{g,v}(z)=\Pr_{g,v}(0\conn z)$ for its two-point function, $K_0$ for the open cluster of the origin, and $\pi_c(n)=\Pr_{g,v_c}(\abs{K_0}\ge n)$. For a bond $b$ we write $J_b$ for its hazard in $\mathsf M(g,v_c)$, so $J_b=gw_r$ for a horizontal bond of span $r$ and $J_b=\eta_c:=\eta(v_c)$ for a vertical bond. For a set of vertices $S$ and a vertex $z$ put $J(S,z)=\sum_{y\in S}J_{\{y,z\}}$, and for disjoint sets $J(S,S')=\sum_{z\in S'}J(S,z)$. Every vertex has total hazard $K_c:=K(g,v_c)$. In a finite graph with independent bonds, a set of bonds is \emph{fixed} if we condition on its states; we say that the remaining bonds are \emph{fresh}.
+
+\section{A gluing inequality}
+
+Let $\mathsf G=(V,E)$ be a finite simple graph whose edges are open independently, $e$ with probability $p_e\in[0,1]$; write $\Pr$ for the product law. For $x\in V$ the \emph{cluster} $C_x$ is the subgraph formed by the vertices joined to $x$ by open paths and the open edges between them. In this subsection a \emph{cluster} also means any connected subgraph of $\mathsf G$, and a function $F$ of clusters is \emph{nondecreasing} if $F(C)\le F(C')$ whenever $C$ is a subgraph of $C'$. For $Y\subset V$ let $C_Y=\bigcup_{y\in Y}C_y$, and identify a cluster with its vertex set when we write $x\in C$ or $C\cap Y$.
+
+\begin{lemma}[Gluing inequality]\label{lem:ac:gluing}
+Let $A\subset V$ be nonempty, $s\in V$ and $T\subset V$ nonempty. Then
+\[
+ \Pr(s\conn A,\ s\conn T)\ \ge\ \Pr(s\conn A)\,\min_{a\in A}\Pr(a\conn T).
+\]
+\end{lemma}
+
+For a single target vertex, $T=\{t\}$, this is Conjecture~1 of Kozma and Nitzan~\cite{kozma-nitzan}. We follow the exposition of Gou\'er\'e~\cite{gouere-2026}, a preprint, whose Theorem~1 is the case of a single target vertex and which presents a proof given by OpenAI, with a formal version by Leder. The same argument, run with the function $F$ of the last step below, gives the version for a target set. We write it out completely, so that the lemma rests on no preprint.
+
+\emph{Reductions.} If $s\in A$ the claim is trivial, since then $\Pr(s\conn A,\ s\conn T)=\Pr(s\conn T)\ge\min_{a\in A}\Pr(a\conn T)$. Both sides of the claim are continuous functions of $(p_e)\in[0,1]^E$, since probabilities of events are polynomials in $(p_e)$ and a minimum of finitely many continuous functions is continuous. Hence it suffices to treat $0<p_e<1$ for all $e$, which we assume until the end of the proof of \cref{lem:ac:gluing}.
+
+\emph{Set-up.} Let $x_1,\dots,x_n$ be distinct vertices, $X_r=\{x_1,\dots,x_r\}$ and $X_0=\emptyset$. Put $D_r=\{x_r\not\conn X_{r-1}\}$; since every $p_e<1$, $\Pr(D_r)>0$. Write $\Pr_{D_r}$, $\E_{D_r}$, $\mathrm{Cov}_{D_r}$ for the conditional law, expectation and covariance. Let $H$ be the $n\times n$ matrix $H_{ij}=\Pr_{D_j}(x_i\conn x_j)$. It is lower triangular with unit diagonal, because $x_i\in X_{j-1}$ for $i<j$. Put $\Gamma=I-H^{-1}$, which is lower triangular with zero diagonal. For a function $F$ of clusters and $1\le r\le n$, let $h_r^F\in\R^n$ be the vector with entries $h^F_r(i)=\E_{D_r}[F(C_{x_r});x_i\conn x_r]$, and write $h_r=h_r^1$, the $r$-th column of $H$. The first $r-1$ entries of $h_r^F$ vanish.
+
+For a set $K\subset V$ and a configuration $\omega$, let $\omega^{K}$ be the configuration in which every edge with an endpoint in $K$ is closed and every other edge has its state in $\omega$; write $\E_{\setminus K}$ for expectation over $\omega^K$ when $\omega$ has law $\Pr$. We use two facts about explorations.
+
+\textup{(X1)} Let $Y,Z\subset V$ be disjoint. For a fixed subgraph $K$ whose vertex set is disjoint from $Z$, the event $\{C_Y=K\}$ depends only on the edges with an endpoint in $K$, and on it $C_Z(\omega)=C_Z(\omega^{K})$. Since $C_Z(\omega^K)$ depends only on the edges without an endpoint in $K$,
+\[
+ \E\big[\Psi(C_Z)\,\one\{Z\cap C_Y=\emptyset\}\,\big|\,C_Y\big]=\one\{Z\cap C_Y=\emptyset\}\,\E_{\setminus C_Y}[\Psi(C_Z)]
+\]
+for every function $\Psi$ of subgraphs. Here $\E_{\setminus C_Y}[\Psi(C_Z)]$ means $\E_{\setminus K}[\Psi(C_Z)]$ evaluated at $K=C_Y$. Note that $\{Z\cap C_Y=\emptyset\}=\{Y\cap C_Z=\emptyset\}$.
+
+\textup{(X2)} Let $C$ be a set of vertices and let $Y\subset V\setminus C$, $x\notin C$. Let $K=C_Y(\omega^C)$. For a fixed subgraph $K'$, the event $\{K=K'\}$ depends only on $\omega$ on the edges with an endpoint in $K'$ and none in $C$, while $C_x(\omega^{K'})$ depends only on the edges with no endpoint in $K'$. These sets are disjoint, so for every function $\Psi$ of clusters and every function $\Theta$ of subgraphs,
+\[
+ \E\big[\Theta(K)\,\E_{\setminus K}[\Psi(C_x)]\big]=\E\big[\Theta(K)\,\Psi\big(C_x(\omega^{K})\big)\big],
+\]
+where on the left $\E_{\setminus K}$ is taken over an independent copy and on the right the same $\omega$ is used.
+
+\begin{proposition}\label{prop:ac:cone}
+Let $F$ be a nonnegative nondecreasing function of clusters and $1\le r\le n$. Then $h_r^F$ is a combination of $h_r,\dots,h_n$ with nonnegative coefficients. Equivalently, $h_r^F\ge\Gamma h_r^F$ entrywise.
+\end{proposition}
+
+The equivalence holds because $H$ is invertible, the coefficients are $H^{-1}h_r^F=h_r^F-\Gamma h_r^F$, and the first $r-1$ of them vanish since $H^{-1}$ is lower triangular and the first $r-1$ entries of $h_r^F$ vanish. We prepare the proof.
+
+\begin{lemma}\label{lem:ac:cone-steps}
+Fix $1\le r\le n$. Let $\mathcal A_r$ be the set of clusters containing $x_r$ and disjoint from $X_{r-1}$. For a function $\Psi$ of clusters put $\Phi_\Psi(K)=\E_{\setminus K}[\Psi(C_{x_r})]$ for $K\subset V\setminus\{x_r\}$, and for $C\in\mathcal A_r$
+\[
+ \mathcal G_r\Psi(C)=\E\big[\Phi_\Psi\big(C_{X_{r-1}}(\omega^C)\big)\big].
+\]
+For $j>r$ and a set $C$ of vertices put $\rho_j=\Pr(D_j)/\Pr(D_r)$ and
+\[
+ \Psi_j(C)=\rho_j\,\E\Big[\one\{x_r\notin K^C\}\Big(\Phi_\Psi(K^C)-\Psi\big(C_{x_r}(\omega^C)\big)\Big)\Big],\qquad K^C=C_{X_{r-1}}(\omega^C).
+\]
+\begin{enumerate}[label=(\roman*)]
+\item For every $i$, $\E_{D_r}\big[\mathrm{Cov}_{D_r}(\one\{x_i\conn x_r\},\Psi(C_{x_r})\mid C_{X_{r-1}})\big]=\sum_{j>r}\E_{D_j}\big[\one\{x_i\conn x_j\}\Psi_j(C_{x_j})\big]$.
+\item If $\Psi$ is nonnegative and nondecreasing on $\mathcal A_r$, then each $\Psi_j$ is nonnegative and nondecreasing.
+\item For functions $\Psi,\Psi'$ of clusters, $\mathrm{Cov}_{D_r}\big(\E_{D_r}[\Psi(C_{x_r})\mid C_{X_{r-1}}],\E_{D_r}[\Psi'(C_{x_r})\mid C_{X_{r-1}}]\big)=\mathrm{Cov}_{D_r}\big(\Psi(C_{x_r}),\mathcal G_r\Psi'(C_{x_r})\big)$.
+\item For every $C\in\mathcal A_r$, $\mathcal G_r^t\Psi(C)\to\E_{D_r}[\Psi(C_{x_r})]$ as $t\to\infty$.
+\item If $\Psi$ is nonnegative and nondecreasing on $\mathcal A_r$, so is $\mathcal G_r\Psi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By (X1) with $Y=X_{r-1}$ and $Z=\{x_r\}$, $\E_{D_r}[\Psi(C_{x_r})\mid C_{X_{r-1}}]=\Phi_\Psi(C_{X_{r-1}})$.
+
+(i) For $j\ge r$ let $A(i,j)=\{x_i\conn x_j,\ x_i\not\conn X_{j-1}\}=\{x_i\conn x_j\}\cap D_j$. On $D_r$, if $x_i\in C_{X_{r-1}}$ then $\one\{x_i\conn x_r\}$ and all $\one_{A(i,j)}$, $j>r$, vanish; these are functions of $C_{X_{r-1}}$, so their conditional covariances with $\Psi(C_{x_r})$ vanish. If $x_i\notin C_{X_{r-1}}$, then $i\ge r$ and the least $j$ with $x_j\in C_{x_i}$ satisfies $r\le j\le i$, so $1=\one\{x_i\conn x_r\}+\sum_{j>r}\one_{A(i,j)}$ on $D_r$. In both cases
+\[
+ \mathrm{Cov}_{D_r}(\one\{x_i\conn x_r\},\Psi(C_{x_r})\mid C_{X_{r-1}})=-\sum_{j>r}\mathrm{Cov}_{D_r}(\one_{A(i,j)},\Psi(C_{x_r})\mid C_{X_{r-1}}).
+\]
+Fix $j>r$. Then
+\[
+ \E_{D_r}\big[\mathrm{Cov}_{D_r}(\one_{A(i,j)},\Psi(C_{x_r})\mid C_{X_{r-1}})\big]=\E_{D_r}\big[\one_{A(i,j)}\big(\Psi(C_{x_r})-\Phi_\Psi(C_{X_{r-1}})\big)\big],
+\]
+and since $D_r\cap A(i,j)=D_r\cap D_j\cap\{x_i\conn x_j\}$ this equals $\rho_j\E_{D_j}\big[\one\{x_i\conn x_j\}\one_{D_r}\big(\Psi(C_{x_r})-\Phi_\Psi(C_{X_{r-1}})\big)\big]$. Condition on $C_{x_j}$ under $\Pr_{D_j}$. On $\{C_{x_j}=C\}$, which by (X1) depends only on edges with an endpoint in $C$, the vertices $x_r$ and $X_{r-1}$ lie outside $C$, their clusters in $\omega$ equal their clusters in $\omega^C$, and $\omega^C$ restricted to the edges without an endpoint in $C$ is independent of $\{C_{x_j}=C\}$. Hence the conditional expectation of $\one_{D_r}(\Psi(C_{x_r})-\Phi_\Psi(C_{X_{r-1}}))$ given $C_{x_j}=C$ is $-\Psi_j(C)/\rho_j$. Summing over $j$ gives (i).
+
+(ii) By (X2) with $Y=X_{r-1}$, $x=x_r$ and $\Theta(K)=\one\{x_r\notin K\}$, for every set $C\not\ni x_r$
+\[
+ \Psi_j(C)=\rho_j\,\E\Big[\one\{x_r\notin K^C\}\Big(\Psi\big(C_{x_r}(\omega^{K^C})\big)-\Psi\big(C_{x_r}(\omega^C)\big)\Big)\Big].
+\]
+(If $x_r\in C$, then $x_r$ is isolated in $\omega^C$, so $x_r\notin K^C$, $C_{x_r}(\omega^C)=\{x_r\}$, and the same formula holds by the same argument.) Fix $\omega$. If $x_r\notin K^C$, every open path of $\omega^C$ from $x_r$ avoids $K^C$, for otherwise $x_r$ would be joined to $X_{r-1}$ in $\omega^C$. Its edges are open in $\omega$ and have no endpoint in $K^C$, so they are open in $\omega^{K^C}$. Hence $C_{x_r}(\omega^C)\subset C_{x_r}(\omega^{K^C})$. Both clusters contain $x_r$ and avoid $X_{r-1}\subset K^C$ (all edges at $K^C$ are closed in $\omega^{K^C}$, and $C_{x_r}(\omega^C)$ avoids $K^C$), so both lie in $\mathcal A_r$, and the integrand is nonnegative. Let $C\subset C'$. Then $\omega^{C'}\le\omega^C$, so $K^{C'}\subset K^C$, $\one\{x_r\notin K^{C'}\}\ge\one\{x_r\notin K^C\}$, $\omega^{K^{C'}}\ge\omega^{K^C}$ and $C_{x_r}(\omega^{C'})\subset C_{x_r}(\omega^C)$. When the indicator equals $1$ at $C$, it equals $1$ at $C'$, the four clusters at which $\Psi$ is evaluated lie in $\mathcal A_r$ by the previous sentences, and since $\Psi$ is nondecreasing on $\mathcal A_r$ the difference in the integrand does not decrease from $C$ to $C'$; when it equals $0$ at $C$ the integrand at $C$ is $0$ and the integrand at $C'$ is nonnegative. So the integrand is nondecreasing in $C$ pointwise, and so is $\Psi_j$.
+
+(iii) By (X1) with $Y=\{x_r\}$ and $Z=X_{r-1}$, $\E_{D_r}[\Theta(C_{X_{r-1}})\mid C_{x_r}]=\E[\Theta(C_{X_{r-1}}(\omega^{C_{x_r}}))]$ for every function $\Theta$; with $\Theta=\Phi_{\Psi'}$ this is $\mathcal G_r\Psi'(C_{x_r})$. Therefore
+\[
+ \E_{D_r}\big[\Psi(C_{x_r})\mathcal G_r\Psi'(C_{x_r})\big]=\E_{D_r}\big[\Psi(C_{x_r})\Phi_{\Psi'}(C_{X_{r-1}})\big]=\E_{D_r}\big[\Phi_\Psi(C_{X_{r-1}})\Phi_{\Psi'}(C_{X_{r-1}})\big],
+\]
+using the tower property twice. With $\Psi\equiv1$ this gives $\E_{D_r}[\mathcal G_r\Psi'(C_{x_r})]=\E_{D_r}[\Psi'(C_{x_r})]=\E_{D_r}[\Phi_{\Psi'}(C_{X_{r-1}})]$, and (iii) follows.
+
+(iv) $\mathcal G_r$ is the transition operator of the Markov chain on the finite set $\mathcal A_r$ that moves from $C$ to $C_{x_r}(\tilde\omega^{K})$, where $K=C_{X_{r-1}}(\omega^C)$ and $\omega,\tilde\omega$ are independent with law $\Pr$. From every $C$ it moves to $\{x_r\}$ with positive probability, since all edges at $x_r$ are closed in $\tilde\omega$ with positive probability. From $\{x_r\}$ it moves to any $C'\in\mathcal A_r$ with positive probability: with positive probability $\omega$ has all edges closed, so $K=X_{r-1}$, and $C_{x_r}(\tilde\omega^{X_{r-1}})=C'$ has positive probability since $C'$ avoids $X_{r-1}$ and all $p_e\in(0,1)$. This is the chain of van den Berg, H\"aggstr\"om and Kahn~\cite{bhk-2006}. It is irreducible and aperiodic (it can stay at $\{x_r\}$), hence converges to its unique stationary law from every state. By (iii) with $\Psi\equiv1$, the law of $C_{x_r}$ under $\Pr_{D_r}$, which is carried by $\mathcal A_r$, is stationary. This proves (iv).
+
+(v) For $C\in\mathcal A_r$ the vertex $x_r$ is isolated in $\omega^C$, so $K=C_{X_{r-1}}(\omega^C)$ contains $X_{r-1}$ and not $x_r$, and then $C_{x_r}(\omega^K)\in\mathcal A_r$. On such sets $K$, $K\mapsto\Phi_\Psi(K)$ is nonincreasing, since enlarging $K$ closes more edges and shrinks $C_{x_r}(\omega^K)$ within $\mathcal A_r$; and $C\mapsto C_{X_{r-1}}(\omega^C)$ is nonincreasing. Nonnegativity is clear.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:ac:cone}]
+Downward induction on $r$. For $r=n$, $h_n^F=\E_{D_n}[F(C_{x_n})]\,h_n$ because the first $n-1$ entries vanish and the $n$-th entry is $\E_{D_n}[F(C_{x_n})]$, and $h_n(n)=1$. Let $r<n$ and assume the claim for $r+1,\dots,n$. Let $\mathcal K$ be the closed convex cone generated by $h_r,\dots,h_n$. Write $c^\Psi\in\R^n$ for the vector with entries $\mathrm{Cov}_{D_r}(\one\{x_i\conn x_r\},\Psi(C_{x_r}))$. Then $h_r^F=c^F+\E_{D_r}[F(C_{x_r})]\,h_r$, and the second term lies in $\mathcal K$.
+
+Fix $t\ge0$ and let $\Psi=\mathcal G_r^tF$, which is nonnegative and nondecreasing on $\mathcal A_r$ by \cref{lem:ac:cone-steps}(v); for definiteness put $\Psi=0$ off $\mathcal A_r$. Below, $\Psi$ is evaluated only on $\mathcal A_r$: at $C_{x_r}$ on $D_r$, and, in $\Phi_\Psi$ and $\Psi_j$, at $C_{x_r}(\omega^C)$ and $C_{x_r}(\omega^{K^C})$ when $x_r\notin K^C$. By the law of total covariance under $\Pr_{D_r}$ with respect to $C_{X_{r-1}}$, \cref{lem:ac:cone-steps}(i) and (iii) with $\Psi'=\Psi$ and the first function $\one\{x_i\in\cdot\}$,
+\[
+ c^{\mathcal G_r^tF}-c^{\mathcal G_r^{t+1}F}=\sum_{j>r}h_j^{\Psi_j},
+\]
+where $\Psi_j$ is built from $\Psi=\mathcal G_r^tF$ as in \cref{lem:ac:cone-steps}. Each $\Psi_j$ is nonnegative and nondecreasing by \cref{lem:ac:cone-steps}(ii), so by the induction hypothesis each $h_j^{\Psi_j}$ lies in the cone generated by $h_j,\dots,h_n$, hence in $\mathcal K$. Summing over $t=0,\dots,\bar t-1$ gives $c^F-c^{\mathcal G_r^{\bar t}F}\in\mathcal K$. By \cref{lem:ac:cone-steps}(iv), $\mathcal G_r^{\bar t}F(C)\to\E_{D_r}[F(C_{x_r})]$ as $\bar t\to\infty$, for every $C$ in the finite set $\mathcal A_r$, so $c^{\mathcal G_r^{\bar t}F}\to0$. As $\mathcal K$ is closed, $c^F\in\mathcal K$, and $h_r^F\in\mathcal K$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:ac:gluing}]
+We are in the reduced case $0<p_e<1$, $s\notin A$. Write $A\cup\{s\}=\{x_1,\dots,x_n\}$ with $x_n=s$.
+
+\emph{Row sums of $\Gamma$.} For each $i$, the clusters of $x_1,\dots,x_n$ are either equal or disjoint, and $x_i$ lies in the cluster of exactly one first index $j$, so $1=\sum_j\Pr(x_i\conn x_j,D_j)=\sum_jH_{ij}\Pr(D_j)$. With $P_j=\Pr(D_j)$ this reads $\mathbf 1=HP$, so $P=(I-\Gamma)\mathbf 1$ and $\sum_{j}\Gamma_{ij}=1-\Pr(D_i)=\Pr(x_i\conn X_{i-1})$.
+
+\emph{$\Gamma\ge0$.} Fix $j$ and let $F(C)=\one\{C\cap\{x_{j+1},\dots,x_n\}\ne\emptyset\}$, nonnegative and nondecreasing. Then $h_j^F=h_j-q\,e_j$ with $q=\Pr_{D_j}(x_j\not\conn\{x_{j+1},\dots,x_n\})$ and $e_j$ the $j$-th unit vector: entries $i>j$ agree because $x_i\conn x_j$ implies $F(C_{x_j})=1$, and the $j$-th entry is $1-q$. By \cref{prop:ac:cone}, $0\le h_j^F-\Gamma h_j^F=(I-\Gamma)h_j-q e_j+q\Gamma e_j=(1-q)e_j+q\Gamma e_j$, because $(I-\Gamma)h_j=H^{-1}h_j=e_j$. The $i$-th entry for $i>j$ gives $q\Gamma_{ij}\ge0$. Since all $p_e<1$, $q>0$, so $\Gamma_{ij}\ge0$; for $i\le j$, $\Gamma_{ij}=0$.
+
+\emph{Conclusion.} Let $F(C)=\one\{C\cap A\ne\emptyset,\ C\cap T\ne\emptyset\}$, nonnegative and nondecreasing. Decomposing according to the first $x_r$ in the cluster of $x_n$,
+\[
+ \E[F(C_{x_n})]=\sum_r\Pr(D_r)\,\E_{D_r}[F(C_{x_r});x_n\conn x_r]=\sum_r\Pr(D_r)\,h_r^F(n),
+\]
+since $C_{x_n}=C_{x_r}$ on $\{x_n\conn x_r\}$. By \cref{prop:ac:cone}, $h^F_r(n)\ge\sum_{j<n}\Gamma_{nj}h^F_r(j)$, and resumming the same decomposition for $x_j$,
+\[
+ \Pr(s\conn A,\ s\conn T)=\E[F(C_{x_n})]\ge\sum_{j<n}\Gamma_{nj}\E[F(C_{x_j})]=\sum_{j<n}\Gamma_{nj}\Pr(x_j\conn T).
+\]
+Here $\E[F(C_{x_j})]=\Pr(x_j\conn T)$ for $j<n$ because $x_j\in A$. Since $\Gamma_{nj}\ge0$ and $\sum_{j<n}\Gamma_{nj}=\Pr(s\conn X_{n-1})=\Pr(s\conn A)$, the right side is at least $\Pr(s\conn A)\min_{a\in A}\Pr(a\conn T)$.
+\end{proof}
+
+\begin{corollary}[Failure comparison]\label{cor:ac:failure}
+Let $\mathsf G$ be a finite graph with independent edges, let $E_{\rm fix}$ be a set of edges and $\xi$ a configuration on $E_{\rm fix}$ of positive probability, and write $\Pr_\xi=\Pr(\,\cdot\mid\omega|_{E_{\rm fix}}=\xi)$. Let $s\in V$, $T\subset V$ nonempty, $b\in[0,1]$, and let $A\subset V$ be nonempty with $\Pr_\xi(a\conn T)\ge1-b$ for every $a\in A$. Then
+\[
+ \Pr_\xi(s\conn A,\ s\not\conn T)\le b\,\Pr_\xi(s\conn A)\le b .
+\]
+\end{corollary}
+
+\begin{proof}
+$\Pr_\xi$ is the product law with $p_e=\xi_e\in\{0,1\}$ for $e\in E_{\rm fix}$ and the original $p_e$ otherwise. By \cref{lem:ac:gluing}, $\Pr_\xi(s\conn A,s\conn T)\ge(1-b)\Pr_\xi(s\conn A)$; subtract from $\Pr_\xi(s\conn A)$.
+\end{proof}
+
+\section{Radial criticality, cluster tails and the finite-set inequality}
+
+\begin{lemma}[Radial parametrization]\label{lem:ac:radial}
+Let $\alpha>1$, $g>0$ and $0<v_c<1$. For $\beta>0$ the hazards $\beta J_b$ are those of $\mathsf M(\beta g,v_\beta)$ with $v_\beta=1-(1-v_c)^\beta$. Then $\theta(\beta g,v_\beta)=0$ for $\beta<1$ and $\theta(\beta g,v_\beta)>0$ for $\beta>1$.
+\end{lemma}
+
+\begin{proof}
+The first claim holds because $\eta(v_\beta)=\beta\eta_c$. If $\beta<1$ then $v_\beta<v_c$, so $\theta(\beta g,v_\beta)\le\theta(g,v_\beta)=0$, by monotonicity in $g$ and the definition of $v_c$. If $\beta>1$ then $v_\beta>v_c$; by the definition of $v_c$ as an infimum there is $v''\in[v_c,v_\beta)$ with $\theta(g,v'')>0$, so $\theta(\beta g,v_\beta)\ge\theta(g,v'')>0$.
+\end{proof}
+
+\begin{proposition}[Critical cluster tails for $1<\alpha<2$]\label{prop:ac:tail}
+Let $1<\alpha<2$, $\sigma=\alpha-1$, $g>0$ and $0<v_c<1$. There is $C$, depending on $\alpha$ and $g$, such that for all $n\ge1$
+\[
+ \text{(a)}\ \ \pi_c(n)\le Cn^{-(1-\sigma)/(2+\sigma)},\qquad\text{(b)}\ \ \pi_c(n)\le Cn^{-(1-\sigma)/2}.
+\]
+In particular $\theta(g,v_c)=0$. Bound (b) is stronger than (a), since $(1-\sigma)/2>(1-\sigma)/(2+\sigma)$, and only (b) is used below; (a) is recorded because it follows directly from Hutchcroft's theorem on transitive weighted graphs (\cref{ext:ac:hutchcroft-ptrf}).
+\end{proposition}
+
+\begin{proof}
+(a) Let $V=\Z^2$, let $E$ consist of the pairs $\{z,z'\}$ with $J_{\{z,z'\}}>0$ (horizontal pairs at any distance and vertical nearest-neighbour pairs), and give $\{z,z'\}$ the weight $J_{\{z,z'\}}$. This is the weighted graph of the group $\Z^2$ and the symmetric function $J(r,0)=gw_{\abs r}$ ($r\ne0$), $J(0,\pm1)=\eta_c$, $J=0$ otherwise, which is integrable with sum $K_c$. It is infinite and simple, and by the remark after \cref{ext:ac:hutchcroft-ptrf} it is unimodular and transitive. Put $a=1/\alpha\in(\tfrac12,1)$. For $0<\eps\le gw_1$, the horizontal edges at $o$ with $gw_r\ge\eps$ are those with $r\le x_\eps:=(g/(\zeta(\alpha)\eps))^{1/\alpha}$; since $x_\eps\ge1$ there are $2\lfloor x_\eps\rfloor\ge x_\eps$ of them. So the hypothesis holds with $c=(g/\zeta(\alpha))^{1/\alpha}$ and $\eps_0=gw_1$. Bernoulli-$\beta$ percolation on this graph is $\mathsf M(\beta g,v_\beta)$, so by \cref{lem:ac:radial} $\beta_c=1$, and \cref{ext:ac:hutchcroft-ptrf} with $\beta=1$ gives (a), because $(2a-1)/(a+1)=(2-\alpha)/(1+\alpha)=(1-\sigma)/(2+\sigma)$.
+
+(b) For an integer $M\ge1$ let $\mathsf Q_M$ be the percolation on $\Z$ in which every pair $\{y,y'\}$ at distance $r\ge1$ carries a \emph{horizontal} bond of hazard $gw_r$, and every pair at distance $M$ carries in addition a \emph{tagged} bond of hazard $\eta_c$, all independent. Merging parallel bonds, $\mathsf Q_M$ is Bernoulli-$1$ percolation for the kernel $J^{(M)}(y,y')=gw_{\abs{y-y'}}+\eta_c\one\{\abs{y-y'}=M\}$, which is symmetric, integrable and translation invariant, with $J^{(M)}(y,y')\ge c'\abs{y-y'}^{-1-\sigma}$ for $c'=g/\zeta(\alpha)$. Let $\beta^{(M)}_c$ be its critical parameter. By \cref{ext:ac:hutchcroft-ptrf} on the graph of $\Z$ and $J^{(M)}$, with $a=1/\alpha$ and the same count of horizontal edges as in (a), $\beta^{(M)}_c<\infty$.
+
+\emph{$\beta_c^{(M)}\ge1$.} Let $\beta<1$ and let $\pi(x,t)=x+Mt$. We couple the cluster of $0$ in $\mathsf Q_M$ at parameter $\beta$ with the cluster of $0$ in $\mathsf M(\beta g,v_\beta)$, which is finite almost surely by \cref{lem:ac:radial}. Explore the $\mathsf Q_M$-cluster in breadth-first order and keep a lift $\phi$ of discovered labels with $\pi\circ\phi=\mathrm{id}$ and $\phi(0)=0$. When a discovered label $y$ is processed, decide all bonds from $y$ to undiscovered labels at once: the horizontal bond $\{y,y+r\}$ by the plane bond $\{\phi(y),\phi(y)+(r,0)\}$, and the tagged bonds $\{y,y\pm M\}$ by the vertical plane bonds $\{\phi(y),\phi(y)\pm(0,1)\}$. These have the same hazards. If $y'$ is reached by one or more open bonds, set $\phi(y')$ equal to the plane endpoint of the first of them in a fixed order. A plane bond used in this way projects onto the pair of labels of the quotient bond it decides, and its direction (horizontal or vertical) gives the type; so distinct quotient bonds are decided by distinct plane bonds, and the coupling is valid. Every discovered label $y'$ has $\phi(y')$ joined to $\phi(y)$ by an open plane bond, and $\phi$ is injective, so $\abs{K^{\mathsf Q_M}_0}\le\abs{K_0}$ in the coupling. Hence $\mathsf Q_M$ does not percolate at $\beta$, and $\beta^{(M)}_c\ge1$.
+
+By \cref{ext:ac:hutchcroft-jmp} with $d=1$ and the monotonicity of $\Pr_\beta(\abs K\ge n)$ in $\beta$,
+\[
+ \Pr_{\mathsf Q_M}(\abs{K_0}\ge n)\le\Pr_{\beta^{(M)}_c}(\abs{K_0}\ge n)\le A(1,\sigma)\,(c')^{-1/(2-\sigma)}\,n^{-(1-\sigma)/2},
+\]
+a bound that does not depend on $M$. Now let $\Lambda=[-R,R]\times[-R,R]$ and $M\ge2R+1$. Then $\pi$ is injective on $\Lambda$. A horizontal bond $\{(x,t),(x+r,t)\}$ inside $\Lambda$ maps to the horizontal quotient bond $\{x+Mt,x+r+Mt\}$, and a vertical bond $\{(x,t),(x,t+1)\}$ maps to the tagged bond $\{x+Mt,x+Mt+M\}$, with equal hazards. Two horizontal bonds of $\Lambda$ with the same image lie in rows $t,t'$ with $\abs{x-x'}=M\abs{t-t'}$, which forces $t=t'$ and equality; two vertical bonds with the same image coincide by injectivity of $\pi$. So the bonds inside $\Lambda$ can be coupled with distinct quotient bonds, and the open cluster of $0$ using bonds inside $\Lambda$ maps injectively into $K^{\mathsf Q_M}_0$. Hence $\Pr_{g,v_c}(\text{the open cluster of $0$ inside $\Lambda$ has at least $n$ vertices})\le A(1,\sigma)(c')^{-1/(2-\sigma)}n^{-(1-\sigma)/2}$. These events increase to $\{\abs{K_0}\ge n\}$ as $R\to\infty$, because this event is witnessed by finitely many open bonds. This proves (b), and either bound gives $\theta(g,v_c)\le\lim_n\pi_c(n)=0$.
+\end{proof}
+
+\begin{lemma}[Finite-set inequality at the critical rate]\label{lem:ac:finite-set}
+Let $\alpha>1$, $g>0$ and $0<v_c<1$. For every finite $S\subset\Z^2$ containing $0$,
+\[
+ \varphi(S):=\sum_{u\in S}\sum_{w\notin S}\Pr_{g,v_c}(0\conn u\text{ inside }S)\,\big(1-e^{-J_{\{u,w\}}}\big)\ \ge\ 1 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $\beta>0$ let $\Pr_\beta$ be the law with hazards $\beta J$, let $p_{uw}(\beta)=1-e^{-\beta J_{\{u,w\}}}$, $\theta_\beta=\Pr_\beta(0\conn\infty)$, and define $\varphi_\beta(S)$ as above with $\Pr_\beta$ and $p_{uw}(\beta)$. Let $\beta>1$, so $\theta_\beta>0$ by \cref{lem:ac:radial}. Let $\Lambda_N=[-N,N]^2$ with $S\subset\Lambda_N$, and $M>N$. If $0$ is joined to $\Lambda_N^c$ by an open path inside $\Lambda_M$, take a self-avoiding such path; let $w$ be its first vertex outside $S$ and $u$ the vertex before. The prefix to $u$ lies in $S$, the bond $\{u,w\}$ is open, and the suffix from $w$ joins $w$ to $\Lambda_N^c$ inside $\Lambda_M$ using vertices disjoint from the prefix. These three increasing events depend on finitely many bonds and occur disjointly, so by \cref{ext:ac:classical}(b)
+\[
+ \Pr_\beta(0\conn\Lambda_N^c\text{ inside }\Lambda_M)\le\sum_{u\in S}\sum_{w\in\Lambda_M\setminus S}\Pr_\beta(0\conn u\text{ inside }S)\,p_{uw}(\beta)\,\Pr_\beta(w\conn\Lambda_N^c).
+\]
+Let $M\to\infty$; the left side increases to $\Pr_\beta(0\conn\Lambda_N^c)$. Then let $N\to\infty$: $\Pr_\beta(0\conn\Lambda_N^c)\downarrow\theta_\beta$, and for each fixed $w$, $\theta_\beta\le\Pr_\beta(w\conn\Lambda_N^c)\le\Pr_\beta(0\conn\Lambda^c_{N-\norm w_\infty})\downarrow\theta_\beta$. The sum over $w$ is dominated by $\abs S\beta K_c$, so dominated convergence gives $\theta_\beta\le\varphi_\beta(S)\theta_\beta$, hence $\varphi_\beta(S)\ge1$. Finally $\beta\mapsto\Pr_\beta(0\conn u\text{ inside }S)$ is a polynomial in finitely many bond probabilities and $\sum_{w}p_{uw}(\beta)$ is continuous by dominated convergence ($p_{uw}(\beta)\le\beta J_{\{u,w\}}$), so $\varphi(S)=\lim_{\beta\downarrow1}\varphi_\beta(S)\ge1$.
+\end{proof}
+
+\section{No percolation at the critical rate}
+
+For integers $W,H\ge1$ and $z\in\Z^2$ let $D_{W,H}(z)=z+[-W,W]\times[-H,H]$. For $D\subset\Z^2$ and $S\subset D$ let $C_D(S)$ be the set of vertices joined to $S$ by an open path all of whose bonds have both endpoints in $D$. For $m\in\N$ let $S_m(z)=z+[-m,m]^2$ and let $O_z$ be the event that all nearest-neighbour bonds with both endpoints in $S_m(z)$ are open (the dependence on $m$ is left implicit).
+
+The argument below adapts the strategy of Pei~\cite{pei-2026} (seeds, the failure comparison of \cref{cor:ac:failure}, and an exploration with promises), whose theorem does not apply to this kernel. Blocks are joined only through vertical bonds, which removes the need for a tail condition on the kernel.
+
+\begin{lemma}[Patches at the critical rate]\label{lem:ac:patch}
+Let $\alpha>1$, $g>0$, $0<v_c<1$, and assume $\theta(g,v_c)>0$. Let $\rho=1/200$ and $\gamma=\rho/20$. For every $a_0\in(0,1)$ there is $m\in\N$ such that for all $k,N_0\in\N$ there are integers $W,H_0\ge N_0$, $H_\ast\in\{H_0,H_0+1\}$ and reals $u_\ast\in[-H_\ast/H_0,H_\ast/H_0]$, $w_\ast\in[-1,1]$ with the following property. For $\sigma_1,\sigma_2\in\{\pm1\}$ define four \emph{lateral} directions $d=(\mathrm x,\sigma_1,\sigma_2)$ and four \emph{temporal} directions $d=(\mathrm t,\sigma_1,\sigma_2)$, and put
+\begin{align*}
+ &D_d=D_{W,H_\ast}(0),\quad \Pi_d=\big\{(x,t):\sigma_1x\in(W,W+\lfloor\gamma W\rfloor],\ \abs t\le H_\ast,\ \abs{t/H_0-\sigma_2u_\ast}\le\rho\big\}\\
+ &\hspace{22em}\text{for }d=(\mathrm x,\sigma_1,\sigma_2),\\
+ &D_d=D_{W,H_0}(0),\quad \Pi_d=\big\{(x,t):\sigma_2t\in(H_0,H_0+\lfloor\gamma H_0\rfloor],\ \abs x\le W,\ \abs{x/W-\sigma_1w_\ast}\le\rho\big\}\\
+ &\hspace{22em}\text{for }d=(\mathrm t,\sigma_1,\sigma_2).
+\end{align*}
+Let $\mathcal P_d$ be the event that at least $k$ distinct vertices of $\Pi_d$ are joined by an open bond to $C_{D_d}(S_m(0))$. Then $\Pr_{g,v_c}(\mathcal P_d)\ge1-a_0$ for each of the eight directions $d$.
+\end{lemma}
+
+\begin{proof}
+Run Steps~1--5 of the proof of \cref{lem:ac:truncation} with base point $(g^0,v^0)=(g,v_c)$, base hazards $J^0=J$, and $\rho$, $\gamma$, $Y=\lceil24/\rho\rceil+4$ as there. Those steps use about the base point only that $\theta(J^0)>0$, that $0<v^0<1$, that the total hazard at a vertex is finite, and the symmetries $x\mapsto-x$, $t\mapsto-t$; the slack $\lambda$ of Step~0 and the constants $M$, $\eps_1$, $\lambda_1$, $s_\ell$ of Step~2 enter only Steps~6--8. In Step~2 take the given $a_0$, then $a\in(0,1/12)$ with $(3a)^{1/(2Y)}\le a_0$, then the seed radius $\ell$ as there, including the requirement of Case~2; put $m=\ell$. For the given $k$, Steps~3--5 with $N_\star=Yk$ and $N_0$ enlarged as in Step~4 give $W,H_\ast,H_0\ge N_0$ and patch centres $(1,u_\ast)$, $(w_\ast,1)$ in the normalized coordinates $(x/W,t/H_0)$, such that for each of the eight reflected patches, at least $k$ disjoint reached target squares lie in the patch with probability at least $1-a_0$. A patch of Step~5 is the set $\Pi_d$ above: the side strips of $D_{W,H_\ast}(0)$ are $\pm(W,W+\lfloor\gamma W\rfloor]\times[-H_\ast,H_\ast]$, their points are at normalized distance at most $\gamma<\rho$ from the face, and similarly for the top and bottom strips of $D_{W,H_0}(0)$. A reached target square contains a vertex joined by an open bond to a vertex of $C_{D_d}(S)$, with $S=S_m(0)$, and disjoint squares contain distinct such vertices. So the event of Step~5 is contained in $\mathcal P_d$.
+\end{proof}
+
+For a direction $d$ let $n_d$ be its outward normal: $\sigma_1e_1$ for $d=(\mathrm x,\sigma_1,\sigma_2)$ and $\sigma_2e_2$ for $d=(\mathrm t,\sigma_1,\sigma_2)$. For $u\in\Z^2$ put $D_d(u)=u+D_d$, $\Pi_d(u)=u+\Pi_d$, $\mathcal P_d(u)$ the translate of $\mathcal P_d$, and for $y\in\Pi_d(u)$ let $a_d(y)=y+m\,n_d$ be the \emph{next centre}. The box $S_m(a_d(y))$ contains $y$ and is disjoint from $D_d(u)$. The \emph{footprint} of $(d,u)$ is $F_d(u)=D_d(u)\cup\Pi_d(u)\cup\bigcup_{y\in\Pi_d(u)}S_m(a_d(y))$.
+
+\begin{lemma}[Routes]\label{lem:ac:route}
+Let $\mathsf G$ be a finite graph whose vertices lie in $\Z^2$ and whose edges are bonds of $\mathsf M(g,v)$, opened independently with their $\mathsf M(g,v)$ probabilities, where $v_c/2\le v\le v_c$. Let $E_{\rm fix}$ be a set of edges of $\mathsf G$, $\xi_0$ a configuration on it of positive probability, and $\Pr=\Pr(\,\cdot\mid\omega|_{E_{\rm fix}}=\xi_0)$. Let $\Omega$ be a set of vertices such that every bond of $\mathsf M$ with both endpoints in $\Omega$ is an edge of $\mathsf G$ not in $E_{\rm fix}$. Let $m,k,W,H_\ast,H_0$ and the eight events be as in \cref{lem:ac:patch}, and suppose $\Pr_{g,v}(\mathcal P_d)\ge1-2a_0$ for all $d$. Let $d_1,\dots,d_n$ be directions, $U_0\subset\Z^2$, and for $1\le i<n$ let $U_i=\{a_{d_i}(y):y\in\Pi_{d_i}(u),\ u\in U_{i-1}\}$. Let $T\subset\Omega$ and assume
+\begin{enumerate}[label=(R\arabic*)]
+\item $F_{d_i}(u)\subset\Omega$ for all $1\le i\le n$ and $u\in U_{i-1}$;
+\item $\Pi_{d_n}(u)\subset T$ for all $u\in U_{n-1}$.
+\end{enumerate}
+Let $s_m=\min(1-e^{-gw_1},v_c/2)^{4m(2m+1)}$ and $c_1=(1-e^{-K_c})/K_c$. Let $0<r_0\le1/64$, $r_i=r_{i-1}^2/64$, and suppose that for some $\Lambda_{\rm r}>0$
+\begin{equation}\label{eq:ac:route-budget}
+ 2a_0+\frac{\Lambda_{\rm r}}k+\frac{4(2m+1)^2}{c_1s_m\Lambda_{\rm r}}\le\frac{r_{n-1}}2 .
+\end{equation}
+Then $\Pr(u\not\conn T\mid O_u)\le r_i$ for all $0\le i\le n-1$ and $u\in U_i$, where connections are in $\mathsf G$.
+\end{lemma}
+
+\begin{proof}
+Write $p_O=\Pr(O_z)$ for a box $S_m(z)\subset\Omega$; it is the same for all such $z$, and $p_O\ge s_m$, since the box has $4m(2m+1)$ nearest-neighbour bonds, each open with probability $1-e^{-gw_1}$ or $v\ge v_c/2$. Every vertex has total hazard at most $K(g,v)\le K_c$ in $\mathsf M(g,v)$. Throughout, $\mathcal P_d(u)$ depends only on bonds with both endpoints in $D_d(u)\cup\Pi_d(u)\subset\Omega$, so its probability under $\Pr$ is its $\mathsf M(g,v)$ probability, at least $1-2a_0$.
+
+\emph{The last step.} Let $u\in U_{n-1}$ and $d=d_n$. On $O_u\cap\mathcal P_d(u)$ the vertex $u$ is joined to all of $S_m(u)$, hence to $C_{D_d(u)}(S_m(u))$ and to a vertex of $\Pi_d(u)\subset T$. By Harris--FKG (\cref{ext:ac:classical}(a), for the product law with $E_{\rm fix}$ fixed), $\Pr(\mathcal P_d(u)^c\mid O_u)\le\Pr(\mathcal P_d(u)^c)\le2a_0\le r_{n-1}$.
+
+\emph{One step.} Let $1\le i\le n-1$, assume the claim for $U_i$, let $u\in U_{i-1}$, $d=d_i$, $D=D_d(u)$, $\Pi=\Pi_d(u)$, and $\tau=r_{i-1}/4$. Split the edges of $\mathsf G$ not in $E_{\rm fix}$ into those with both endpoints in $D$ (configuration $\zeta$), those with both endpoints outside $D$ (configuration $\xi$) and the rest; the three families are independent under $\Pr$, and $O_u$ is $\zeta$-measurable. Let $C=C_D(S_m(u))$ and $U=J_v(C,\Pi)$, where $J_v$ denotes hazards in $\mathsf M(g,v)$; both are $\zeta$-measurable. The bonds between $C$ and $\Pi$ are neither in $\zeta$ nor in $\xi$.
+
+(a) \emph{Small exit hazard.} Let $N$ be the number of $y\in\Pi$ joined to $C$ by an open bond. Given $\zeta$, $\E[N\mid\zeta]=\sum_{y\in\Pi}(1-e^{-J_v(C,y)})\le U$. Since $\mathcal P_d(u)\subset\{N\ge k\}$, Markov's inequality and Harris--FKG give
+\[
+ \Pr(U<\Lambda_{\rm r}\mid O_u)\le\Pr(\mathcal P_d(u)^c\mid O_u)+\E\big[\one\{U<\Lambda_{\rm r}\}\,U/k\mid O_u\big]\le2a_0+\Lambda_{\rm r}/k .
+\]
+
+(b) \emph{Entrances.} Choose, as a function of $\zeta$, a residue class $Z\subset\Pi$ modulo $2m+1$ in both coordinates with $\sum_{y\in Z}J_v(C,y)\ge U/(2m+1)^2$. Distinct $y,y'\in Z$ have next centres $a_d(y),a_d(y')$ that are distinct and congruent modulo $2m+1$ in both coordinates, so the boxes $S_m(a_d(y))$, $y\in Z$, are disjoint; they lie in $\Omega\setminus D$ by (R1), so $O_{a_d(y)}$ is $\xi$-measurable. Let $\Sigma_y$ be the event that some bond between $C$ and $y$ is open and $O_{a_d(y)}$ holds. Given $\zeta$, the events $\Sigma_y$, $y\in Z$, are independent with $\Pr(\Sigma_y\mid\zeta)=p_O(1-e^{-J_v(C,y)})$. Let $S=\sum_{y\in Z}\one_{\Sigma_y}$ and $\mu=\sum_{y\in Z}(1-e^{-J_v(C,y)})$. Since $J_v(C,y)\le K_c$ and $a\mapsto(1-e^{-a})/a$ decreases, $\mu\ge c_1U/(2m+1)^2$. By Chebyshev's inequality, on $\{U\ge \Lambda_{\rm r}\}$,
+\[
+ \Pr\big(S<p_O\mu/2\mid\zeta\big)\le\frac4{p_O\mu}\le\frac{4(2m+1)^2}{c_1s_m\Lambda_{\rm r}}.
+\]
+
+(c) \emph{Quality of the next seeds.} For $a\in U_i$ with $S_m(a)\subset\Omega\setminus D$ let $f_a(\xi)=\Pr(a\conn T\mid\xi,O_u)$; this is a function of $\xi$, since $O_u$ fixes bonds of $\zeta$. As $\xi$ is independent of $O_u$ and $O_a$ is $\xi$-measurable,
+\[
+ \E\big[\one_{O_a}(1-f_a(\xi))\mid O_u\big]=\Pr(O_a,\ a\not\conn T\mid O_u)=p_O\,\Pr(a\not\conn T\mid O_a\cap O_u)\le p_O\,\Pr(a\not\conn T\mid O_a)\le p_Or_i,
+\]
+where we used that $O_a$ and $O_u$ depend on disjoint bonds, Harris--FKG under $\Pr(\cdot\mid O_a)$ for the increasing $O_u$ and the decreasing $\{a\not\conn T\}$, and the induction hypothesis. Let $Z_{\rm bad}=\sum_{y\in Z}\one_{\Sigma_y}\one\{f_{a_d(y)}(\xi)\le1-\tau\}$. Given $\zeta$, the bonds between $C$ and $Z$ are independent of $\xi$, so by Markov's inequality
+\[
+ \E[Z_{\rm bad}\mid\zeta]=\sum_{y\in Z}(1-e^{-J_v(C,y)})\Pr\big(O_{a_d(y)},\ f_{a_d(y)}\le1-\tau\mid O_u\big)\le\frac{\mu\,p_Or_i}\tau,
+\]
+and, on $\{U\ge \Lambda_{\rm r}\}$, where $\mu>0$ by (b), $\Pr(Z_{\rm bad}\ge p_O\mu/2\mid\zeta)\le2r_i/\tau$.
+
+(d) \emph{Gluing.} Let $A_\xi=\{a_d(y):y\in\Pi,\ S_m(a_d(y))\subset\Omega\setminus D,\ f_{a_d(y)}(\xi)>1-\tau\}$, a function of $\xi$. If $O_u$ holds and $S\ge p_O\mu/2>Z_{\rm bad}$, some $y\in Z$ has $\Sigma_y$ and $f_{a_d(y)}>1-\tau$; then $u$ is joined through $S_m(u)$ and $C$ to $y$, and through the open box $S_m(a_d(y))\ni y$ to $a_d(y)\in A_\xi$. Given $\xi$ and $O_u$, the edges outside $E_{\rm fix}\cup\xi\cup S_m(u)$ keep their product law, and every $a\in A_\xi$ has $\Pr(a\conn T\mid\xi,O_u)>1-\tau$. By \cref{cor:ac:failure}, $\Pr(u\conn A_\xi,\ u\not\conn T\mid\xi,O_u)\le\tau$. Combining (a)--(d),
+\[
+ \Pr(u\not\conn T\mid O_u)\le2a_0+\frac{\Lambda_{\rm r}}k+\frac{4(2m+1)^2}{c_1s_m\Lambda_{\rm r}}+\frac{2r_i}\tau+\tau\le\frac{r_{n-1}}2+\frac{r_{i-1}}8+\frac{r_{i-1}}4\le r_{i-1},
+\]
+using \eqref{eq:ac:route-budget}, $2r_i/\tau=8r_i/r_{i-1}=r_{i-1}/8$ and $r_{n-1}\le r_{i-1}$.
+\end{proof}
+
+\begin{lemma}[Contours on the quadrant]\label{lem:ac:contour}
+Let $X\subset\Z_{\ge0}^2$ be finite with $0\in X$. There are $n\ge4$ and a set $Y\subset\Z^2_{\ge0}\setminus X$ with $\abs Y\ge n/4$ such that every $y\in Y$ has $y-e_1\in X$ or $y-e_2\in X$, and $Y=Y(\Gamma^*)$ is determined by a directed simple cycle $\Gamma^*$ of length $n$ in the dual lattice $(\Z+\tfrac12)^2$ belonging to a family $\mathcal C_n$, independent of $X$, with $\abs{\mathcal C_n}\le n3^n$.
+\end{lemma}
+
+\begin{proof}
+For $x\in\Z^2$ let $Q^*_x=x+[-\tfrac12,\tfrac12]^2$, a square of the dual lattice. A dual edge $e^*$ is the common side of $Q^*_x$ and $Q^*_y$ for a unique nearest-neighbour pair $\{x,y\}$. Let $\partial X$ be the set of dual edges with $x\in X$, $y\notin X$, each oriented by the step $s=R(y-x)$, where $R$ is the counterclockwise rotation by $90^\circ$; then $Q^*_x$ lies on the left of $e^*$. As a chain, $\partial X$ is the sum over $x\in X$ of the counterclockwise boundaries of $Q^*_x$, in which the sides shared by two squares of $X$ cancel. Each square boundary has in-degree equal to out-degree at every dual vertex, so $\partial X$ has this property, and it is the edge-disjoint union of directed simple cycles.
+
+The ray $\{(r,0):r\ge0\}$ crosses exactly the dual edges at abscissa $k+\tfrac12$, $k\ge0$, between ordinates $\pm\tfrac12$, and such an edge lies in $\partial X$ iff exactly one of $(k,0),(k+1,0)$ lies in $X$. Since $(0,0)\in X$ and $X$ is finite, the number of these $k$ is odd. Hence some cycle $\Gamma^*$ of $\partial X$, of length $n$, contains an odd number of them. Every closed dual path crosses the line $\{(r,0):r\in\R\}$ an even number of times, so $\Gamma^*$ also contains a dual edge at abscissa $-k'-\tfrac12$ with $k'\ge0$. If it contains one at $k+\tfrac12$, the two arcs of $\Gamma^*$ between these edges each have at least $k+k'+1$ horizontal steps, so $k\le n/2-1$. Let $\mathcal C_n$ be the set of directed simple dual cycles of length $n$ containing, at some position $k+\tfrac12$ with $0\le k\le n/2-1$, a vertical dual edge between ordinates $\pm\tfrac12$. There are at most $n/2$ choices of that edge and $2$ of its orientation, and then at most $3$ continuations at each of the remaining $n-1$ steps, so $\abs{\mathcal C_n}\le n3^{n-1}\le n3^n$. Clearly $n\ge4$.
+
+The step $s$ and the primal edge are related by $y-x=e_1$ if $s=e_2$, $y-x=e_2$ if $s=-e_1$, $y-x=-e_1$ if $s=-e_2$ and $y-x=-e_2$ if $s=e_1$. As $\Gamma^*$ is closed, it has as many steps $e_2$ as $-e_2$ and as many $e_1$ as $-e_1$, so exactly $n/2$ of its steps are $e_2$ or $-e_1$. Let $Y(\Gamma^*)$ be the set of right endpoints $y$ of the corresponding primal edges; it is determined by $\Gamma^*$. Each such $y$ lies outside $X$ and has $y-e_1\in X$ or $y-e_2\in X$, so $y\in\Z^2_{\ge0}$; and each $y$ is the right endpoint of at most two such edges. Hence $\abs{Y(\Gamma^*)}\ge n/4$.
+\end{proof}
+
+\begin{theorem}[No percolation at the critical rate]\label{thm:ac:continuity}
+Let $\alpha>1$ and $g>0$ with $0<v_c(g)<1$. Then $\theta(g,v_c(g))=0$. Consequently $\theta(g,\cdot)$ is continuous at $v_c(g)$. The hypothesis $0<v_c(g)<1$ holds for $\alpha>2$ and every $g>0$ (\cref{lem:ac:interior}), for $g\le\frac12$ and every $\alpha>1$ (\cref{lem:ac:half-budget}), and for $0<g<\zeta(2)$ and $2-\delta(g)<\alpha\le2$, in particular for $g=1$ and $2-\delta_1<\alpha\le2$ (\cref{thm:ac:inverse-square}).
+\end{theorem}
+
+\begin{proof}
+The last sentence follows from the first. Let $\Lambda_N=[-N,N]^2$ and $h_N(v)=\Pr_{g,v}(0\conn\Lambda_N^c)$. Then $h_N(v)=\E_{g,v}\big[1-\exp\big(-J_v(C_{\Lambda_N}(\{0\}),\Lambda_N^c)\big)\big]$, where $J_v$ denotes hazards in $\mathsf M(g,v)$: this is a finite sum over the possible values of $C_{\Lambda_N}(\{0\})$ of polynomials in $v$ times $1-e^{-J_v(\cdot)}$, and $J_v(C,\Lambda_N^c)$ is affine in $\eta(v)$ because only finitely many vertical bonds leave $\Lambda_N$. So $h_N$ is continuous, and $\theta(g,\cdot)=\inf_Nh_N$ is upper semicontinuous. Being nondecreasing, it is right-continuous; it vanishes on $[0,v_c)$, and $\theta(g,v_c)=0$ gives continuity at $v_c$.
+
+Suppose now that $\theta(g,v_c)>0$. We write $v_c$ for $v_c(g)$ and use normalized coordinates $(x/W,t/H_0)$ once $W,H_0$ are fixed.
+
+\emph{Step 0: constants.} Let $f=3^{-12}$, $\delta=f/2$, $\eta_0=\delta f/4$, $\tau_e=\eta_0/4$, $r_0=\tau_e\eta_0/8$, $n_s=68$, $r_i=r_{i-1}^2/64$ for $1\le i\le n_s$, and $a_0=r_{n_s}/8$. Let $m$ be given by \cref{lem:ac:patch} for this $a_0$, and $s_m$, $c_1$ as in \cref{lem:ac:route}. Choose $\Lambda_{\rm r}$ with $4(2m+1)^2/(c_1s_m\Lambda_{\rm r})\le r_{n_s}/8$, then $k$ with $\Lambda_{\rm r}/k\le r_{n_s}/8$, so that \eqref{eq:ac:route-budget} holds for every route with at most $n_s$ steps. Choose $\bar N\in\N$ with $8(2m+1)/(\bar Nv_cs_m)\le\eta_0/4$. Apply \cref{lem:ac:patch} with $k$ and with $N_0$ so large that $m\le\gamma\min(W,H_0)$, $1\le\gamma H_0$ and $H_0/8-1\ge4(1-v_c)^{-\bar N}/\eta_0$. Each event $\mathcal P_d$ is increasing and depends on finitely many bonds, so its $\Pr_{g,v}$-probability is a polynomial in $v$; fix $v'\in[v_c/2,v_c)$ with $\Pr_{g,v'}(\mathcal P_d)\ge1-2a_0$ for all eight $d$. From now on $\Pr$ is the law of $\mathsf M(g,v')$. Since $v'<v_c$, $\theta(g,v')=0$.
+
+\emph{Step 1: raw steps and macro-steps.} By $m\le\gamma\min(W,H_0)$ and $H_\ast\le H_0+1\le(1+\gamma)H_0$, for $u\in\Z^2$ and $y\in\Pi_d(u)$ the displacement $a_d(y)-u$ has, in normalized coordinates, main component in $\sigma(1,1+2\gamma]$ (with $\sigma$ the sign of $n_d$) and transverse component within $\rho$ of $\sigma_2u_\ast$ (lateral $d$) or of $\sigma_1w_\ast$ (temporal $d$); and $F_d(u)$ lies within normalized $\ell^\infty$-distance $1+3\gamma$ of $u$. A \emph{right macro-step} is the pair of directions $(\mathrm x,+1,+1),(\mathrm x,+1,-1)$; a \emph{left macro-step} is $(\mathrm x,-1,+1),(\mathrm x,-1,-1)$; an \emph{up macro-step} is $(\mathrm t,+1,+1),(\mathrm t,-1,+1)$. A macro-step moves the centre by $(\pm2,0)$ or $(0,2)$ up to an error of at most $4\gamma=10^{-3}$ in the main coordinate (always in the direction of motion) and $2\rho=10^{-2}$ in the transverse one, and both footprints of a macro-step started at $u$ lie within normalized distance $2.01$ of $u$, because $\abs{u_\ast}\le1+\gamma$.
+
+\emph{Step 2: blocks and graphs.} For $b=(i,j)\in\Z^2_{\ge0}$ let $c_b=20(i-j)$ and $t_b=40(i+j)$, and let the block be $Q_b=\{(x,t):c_b-20\le x/W<c_b+20,\ t_b\le t/H_0<t_b+40\}$. Blocks are disjoint. The \emph{children} of $b$ are $b+e_1$ (right, $c=c_b+20$) and $b+e_2$ (left, $c=c_b-20$). For a child $b'$ of $b$ the \emph{interface} $I_{bb'}$ is the set of vertical bonds between row $(t_b+40)H_0-1$ and row $(t_b+40)H_0$ at abscissas $x'$ with $x'/W$ in $[c_b,c_b+20)$ (right child) or $[c_b-20,c_b)$ (left child); the two interfaces of a vertex with two parents are disjoint. The \emph{corridor} of $b$ is $\{(x,t):\abs{x/W-c_b}\le6\}$. Let
+\begin{align*}
+ R_b&=\{z\in Q_b:t/H_0<t_b+19\}\cup\{z\in\text{corridor}:t_b+19\le t/H_0\le t_b+20\},\\
+ T_b&=\{z\in\text{corridor}:t=(t_b+20)H_0\},\\
+ R'_b&=R_b\cup\{z\in\text{corridor}:t_b+20<t/H_0\le t_b+26\},\\
+ T'_b&=\{z\in R'_b:t\ge(t_b+20)H_0\}.
+\end{align*}
+Let $o=(0,\lfloor19.8H_0\rfloor)\in Q_{(0,0)}$ and let $\mathcal I$ be the event that all bonds with both endpoints in $Q_{(0,0)}$ are open; $\Pr(\mathcal I)>0$, and under $\Pr_{\mathcal I}=\Pr(\cdot\mid\mathcal I)$ all other bonds keep their law. For a chain $b_0=(0,0),b_1,\dots,b_l=b$ in which each $b_{h}$ is a child of $b_{h-1}$, let $\mathsf G(b)$ be the graph with vertex set $Q_{b_0}\cup\dots\cup Q_{b_{l-1}}\cup R_b$ whose edges are the bonds with both endpoints in one $Q_{b_h}$, $h<l$, the interfaces $I_{b_{h-1}b_h}$, $1\le h\le l$, and the bonds with both endpoints in $R_b$. For a child $b'$ of $b$ let $\mathsf G'(b')$ be the graph with vertex set $Q_{b_0}\cup\dots\cup Q_{b_l}\cup R'_{b'}$ and edges the bonds inside each $Q_{b_h}$, $h\le l$, the interfaces $I_{b_{h-1}b_h}$, $h\le l$, the interface $I_{bb'}$ and the bonds inside $R'_{b'}$. Then $\mathsf G(b)\subset\mathsf G'(b')$. Put $H_b=\{o\conn T_b\text{ in }\mathsf G(b)\}$.
+
+(2a) \emph{$\{o\conn T'_{b'}\text{ in }\mathsf G'(b')\}\subset H_{b'}$}, where $\mathsf G(b')$ uses the chain extended by $b'$. Indeed, the vertices of $\mathsf G'(b')$ at times $\ge(t_{b'}+20)H_0$ are the corridor vertices of $R'_{b'}$. An open path from $o$ to $T'_{b'}$ first reaches time $(t_{b'}+20)H_0$ by a vertical bond, at a vertex of $T_{b'}$, and before that it uses only bonds with both endpoints at times at most $(t_{b'}+20)H_0$, all of which are edges of $\mathsf G(b')$.
+
+(2b) \emph{Fresh region.} Let $\Omega_{bb'}=Q_b\cup R'_{b'}$. Every bond of $\mathsf M$ with both endpoints in $\Omega_{bb'}$ is an edge of $\mathsf G'(b')$: bonds inside $Q_b$ or inside $R'_{b'}$ are, and a bond joining $Q_b$ to $R'_{b'}$ is vertical between rows $(t_b+40)H_0-1$ and $(t_b+40)H_0$ at an abscissa in both blocks, hence in $I_{bb'}$.
+
+\emph{Step 3: routes inside $\Omega_{bb'}$.} Let $b'$ be the right child of $b$ and let $U^{\rm start}_b$ be the set of $(y,s)\in\Z^2$ with $\abs{y/W-c_b}\le6$ and $s/H_0\in[t_b+19.75,t_b+19.88]$. For $a=(y_0,s_0)\in U^{\rm start}_b$ (normalized) let $k_1\in\{2,\dots,8\}$ be the integer nearest to $(c_b+10-y_0)/2$ (the smaller one in case of a tie), so that $\nu:=y_0+2k_1-c_b\in[9,11]$. The route of $a$ consists of $k_1$ right macro-steps, then $15$ up macro-steps, $5$ right macro-steps and $6$ up macro-steps; at most $34$ macro-steps, i.e.\ at most $n_s=68$ directions. Group the points of $U^{\rm start}_b$ by $k_1$ and apply \cref{lem:ac:route} to each group, with $U_0$ the group, $\Omega=\Omega_{bb'}$ and $T=T'_{b'}$.
+
+We check (R1) and (R2). After $N\le34$ macro-steps the centre differs from the \emph{nominal} position (the start plus exactly $(\pm2,0)$ or $(0,2)$ per macro-step) by at most $4\gamma N+2\rho N<0.4$ in each coordinate. The nominal starts of the macro-steps are: in leg~1, $(y,s_0)$ with $y\in[y_0,c_b+\nu-2]\subset[c_b-6,c_b+9]$; in leg~2, $(c_b+\nu,s)$ with $s\in[s_0,s_0+28]$; in leg~3, $(y,s_0+30)$ with $y\in[c_b+\nu,c_b+\nu+8]$; in leg~4, $(c_{b'}+\nu-10,s)$ with $s\in[s_0+30,s_0+40]$, where $c_{b'}=c_b+20$ and $t_{b'}=t_b+40$. Every footprint lies within distance $2.41$ of a nominal start. Hence the footprints lie in: leg~1, $[c_b-8.41,c_b+11.41]\times[t_b+17.3,t_b+22.3]\subset Q_b$; leg~2, $[c_b+6.59,c_b+13.41]\times[t_b+17.3,t_{b'}+10.3]$, which lies in $Q_b$ below time $t_{b'}$ and in $Q_{b'}$ below $t_{b'}+19$ above it; leg~3, $[c_{b'}-13.41,c_{b'}+1.41]\times[t_{b'}+7.3,t_{b'}+12.3]\subset R'_{b'}$; leg~4, $[c_{b'}-3.41,c_{b'}+3.41]\times[t_{b'}+7.3,t_{b'}+22.3]\subset R'_{b'}$, since $[c_{b'}-3.41,c_{b'}+3.41]$ lies in the corridor of $b'$. So (R1) holds. The last macro-step starts within $0.4$ of $(c_{b'}+\nu-10,s_0+40)$, at time in $t_{b'}+[19.35,20.28]$; its first raw step moves time by $(1,1+2\gamma]$ and $x$ by $w_\ast\pm\rho$, and the last patch $\Pi$ then lies at times $t_{b'}+[21.35,22.29]$ and abscissas within $1.42$ of $c_{b'}$. So $\Pi\subset T'_{b'}$, which is (R2). The budget \eqref{eq:ac:route-budget} holds by Step~0. The left child is the mirror image under $x\mapsto2c_b-x$, using left macro-steps. Hence, whenever the bonds inside $\Omega_{bb'}$ are fresh under a conditional law $\Pr_h$ of the type of \cref{lem:ac:route},
+\begin{equation}\label{eq:ac:route-out}
+ \Pr_h(a\not\conn T'_{b'}\text{ in }\mathsf G'(b')\mid O_a)\le r_0\qquad\text{for all }a\in U^{\rm start}_b .
+\end{equation}
+Note $o\in U^{\rm start}_{(0,0)}$, because $19.8-1/H_0\ge19.75$.
+
+\emph{Step 4: entrance into the corridor.} Let $b\ne(0,0)$, let $b'$ be a child of $b$, and let $\Pr_h$ be $\Pr_{\mathcal I}$ conditioned on the states of a set of bonds that contains no bond with both endpoints in $\Omega_{bb'}$ and no bond of $I_{b^-b}$, where $b^-$ is the parent of $b$ in the chain. We show
+\begin{equation}\label{eq:ac:relay}
+ \Pr_h\big(H_b,\ o\not\conn T'_{b'}\text{ in }\mathsf G'(b')\big)\le\eta_0 .
+\end{equation}
+Let $\mathcal J_t$ be the set of integers $j$ with $(t_b+19.75)H_0\le j<(t_b+19.875)H_0$, so $\abs{\mathcal J_t}\ge H_0/8-1$. For $j\in \mathcal J_t$ let $C_j$ be the cluster of $o$ in the subgraph of $\mathsf G(b)$ of vertices at times $\le j$ and bonds with both endpoints there, let $N_j$ be the number of its vertices at time $j$ (these lie in the corridor), $L_j=\{1\le N_j\le \bar N\}$, and $\mathrm{Cl}_j$ the event that the vertical bonds from the vertices of $C_j$ at time $j$ to time $j+1$ are all closed. These bonds are fresh and not used by $C_j$, so $\Pr_h(\mathrm{Cl}_j\mid C_j)=(1-v')^{N_j}$. On $\mathrm{Cl}_j$ the cluster of $o$ in $\mathsf G(b)$ is $C_j$: an edge of $\mathsf G(b)$ leaving $C_j$ either has both endpoints at times $\le j$, and is closed by maximality, or is a vertical corridor bond from time $j$ to $j+1$, because the only vertices of $\mathsf G(b)$ above time $j$ are corridor vertices of $R_b$. Hence for $j<j'$ in $\mathcal J_t$, $L_j\cap\mathrm{Cl}_j\subset\{N_{j'}=0\}\subset L_{j'}^c$, the events $L_j\cap\mathrm{Cl}_j$ are disjoint, and
+\[
+ (1-v')^{\bar N}\sum_{j\in \mathcal J_t}\Pr_h(L_j)\le\sum_{j\in \mathcal J_t}\Pr_h(L_j\cap\mathrm{Cl}_j)\le1 .
+\]
+Fix $j_\ast\in \mathcal J_t$ with $\Pr_h(L_{j_\ast})\le(1-v')^{-\bar N}/\abs{\mathcal J_t}\le(1-v_c)^{-\bar N}/(H_0/8-1)\le\eta_0/4$. On $H_b$, an open path from $o$ (at a time below $j_\ast$) to $T_b$ in $\mathsf G(b)$ reaches time $j_\ast$, and its prefix up to its first vertex at time $j_\ast$ lies in the subgraph defining $C_{j_\ast}$; so $N_{j_\ast}\ge1$, and $H_b\subset L_{j_\ast}\cup\{N_{j_\ast}>\bar N\}$.
+
+Let $V_\le$ and $V_>$ be the vertices of $\mathsf G'(b')$ at times $\le j_\ast$ and $>j_\ast$. Let $\zeta$ be the states of the unfixed bonds of $\mathsf G'(b')$ inside $V_\le$, $\xi$ those inside $V_>$; the bonds between $V_\le$ and $V_>$ are the vertical bonds of $Q_b$ between times $j_\ast$ and $j_\ast+1$. The set $C_{j_\ast}$ and $N_{j_\ast}$ are $\zeta$-measurable. On $\{N_{j_\ast}>\bar N\}$ choose, as a function of $\zeta$, a residue class modulo $2m+1$ of abscissas and the set $Z$ of vertices of $C_{j_\ast}$ at time $j_\ast$ in that class, with $\abs Z\ge N_{j_\ast}/(2m+1)\ge \bar N/(2m+1)$. For $y=(y_1,j_\ast)\in Z$ let $e_y$ be the vertical bond from $y$ to $(y_1,j_\ast+1)$ and $a(y)=(y_1,j_\ast+1+m)$. The boxes $S_m(a(y))$ are disjoint, contain $(y_1,j_\ast+1)$, lie in $V_>\cap Q_b$ (as $m\le\gamma\min(W,H_0)$), and $a(y)\in U^{\rm start}_b$. Let $\Sigma_y=\{e_y\text{ open}\}\cap O_{a(y)}$. Given $\zeta$ these events are independent with probability $v'p_O$, where $p_O=\Pr(O_z)\ge s_m$. With $S=\sum_{y\in Z}\one_{\Sigma_y}$, Chebyshev's inequality gives
+\[
+ \Pr_h\big(S<v'p_O\abs Z/2\mid\zeta\big)\le\frac4{v'p_O\abs Z}\le\frac{8(2m+1)}{\bar Nv_cs_m}\le\frac{\eta_0}4 .
+\]
+For $a\in U^{\rm start}_b$ with $a$ at time $j_\ast+1+m$ let $f_a(\xi)=\Pr_h(a\conn T'_{b'}\text{ in }\mathsf G'(b')\mid\xi)$. Since $O_a$ is $\xi$-measurable and the bonds inside $\Omega_{bb'}$ are fresh under $\Pr_h$, \eqref{eq:ac:route-out} gives $\E_h[\one_{O_a}(1-f_a)]=\Pr_h(O_a,\ a\not\conn T'_{b'})\le p_Or_0$, hence $\tau_e\Pr_h(O_a,f_a\le1-\tau_e)\le p_Or_0$. Let $Z_{\rm bad}=\sum_{y\in Z}\one_{\Sigma_y}\one\{f_{a(y)}\le1-\tau_e\}$. Given $\zeta$, the bonds $e_y$ are independent of $\xi$, and $\xi$ is independent of $\zeta$, so $\E_h[Z_{\rm bad}\mid\zeta]\le\abs Z\,v'p_Or_0/\tau_e$ and $\Pr_h(Z_{\rm bad}\ge v'p_O\abs Z/2\mid\zeta)\le2r_0/\tau_e=\eta_0/4$. Let $A_\xi$ be the set of $a=(y_1,j_\ast+1+m)$ with $\abs{y_1/W-c_b}\le6$ and $f_a(\xi)>1-\tau_e$. If $N_{j_\ast}>\bar N$ and $S\ge v'p_O\abs Z/2>Z_{\rm bad}$, some $y\in Z$ has $\Sigma_y$ and $a(y)\in A_\xi$, and $o$ is joined in $\mathsf G'(b')$ to $y$, through $e_y$ to the open box $S_m(a(y))$, and to $a(y)$. Finally, given $\xi$ (and the fixed bonds), \cref{cor:ac:failure} gives $\Pr_h(o\conn A_\xi,\ o\not\conn T'_{b'}\mid\xi)\le\tau_e=\eta_0/4$. Adding the four bounds proves \eqref{eq:ac:relay}.
+
+\emph{Step 5: exploration.} We explore $\Z^2_{\ge0}$ under $\Pr_{\mathcal I}$. The root $(0,0)$ is \emph{good} and \emph{visited}, but is never queued or processed; its two children are queued with parent $(0,0)$. Vertices are processed in queue order and none is queued twice; a queued vertex is visited, and pending until processed. To process a pending $b$ with parent $b^-$, reveal the bonds inside $Q_b$ and those of $I_{b^-b}$. For each unvisited child $b'$ of $b$ compute $\beta_{b'}=\Pr_{\mathcal I}(o\conn T'_{b'}\text{ in }\mathsf G'(b')\mid\text{revealed history})$, with $\mathsf G'(b')$ built from the chain of parents of $b$. Declare $b$ good if $H_b$ holds and $\beta_{b'}>1-\delta$ for each such $b'$, and then queue these $b'$ with parent $b$; otherwise declare $b$ bad.
+
+\emph{Freshness.} Each step reveals a finite set of bonds chosen from the earlier revealed values, so given any revealed history of positive probability, the unrevealed bonds outside $Q_{(0,0)}$ are independent with their $\mathsf M(g,v')$ law. The bonds inside $Q_b$ are revealed only when $b$ is processed, and $I_{b^-b}$ only when $b$ is processed with parent $b^-$. Hence for a pending $b$, the bonds inside $Q_b$, of $I_{b^-b}$, and for an unvisited child $b'$ of $b$ the bonds inside $Q_{b'}\supset R'_{b'}$ and of $I_{bb'}$, are unrevealed. In particular $H_{b'}$, for $b'$ queued with parent $b$, depends on revealed bonds and on bonds of $Q_{b'}$ and $I_{bb'}$, which stay unrevealed until $b'$ is processed; so $\Pr_{\mathcal I}(H_{b'}\mid\text{history})$ does not change while $b'$ is pending. When $b'$ is queued by a good $b$, $\Pr_{\mathcal I}(H_{b'}\mid\text{history})\ge \beta_{b'}>1-\delta$ by (2a). For a child $b'$ of the root, $\Pr_{\mathcal I}(H_{b'})\ge\Pr_{\mathcal I}(o\conn T'_{b'}\text{ in }\mathsf G'(b'))\ge1-\Pr(o\not\conn T'_{b'}\text{ in }\mathsf G'(b')\mid O_o)\ge1-r_0>1-\delta$, by (2a), Harris--FKG under $\Pr(\cdot\mid O_o)$ (the event $\mathcal I$ is increasing and contains $O_o$), and \eqref{eq:ac:route-out} with nothing fixed. So every pending $b$ has $\Pr_{\mathcal I}(H_b\mid\text{history})>1-\delta$.
+
+\emph{One bad vertex.} Immediately before a pending $b$ is processed, for each unvisited child $b'$, the conditional law $\Pr_h$ given the history is as in Step~4, and $H_b$ is measurable with respect to the history after the reveal. So, by the tower property, Markov's inequality and \eqref{eq:ac:relay},
+\[
+ \Pr_h(H_b,\ \beta_{b'}\le1-\delta)\le\delta^{-1}\E_h\big[\one_{H_b}(1-\beta_{b'})\big]=\delta^{-1}\Pr_h\big(H_b,\ o\not\conn T'_{b'}\text{ in }\mathsf G'(b')\big)\le\eta_0/\delta,
+\]
+and $\Pr_h(b\text{ bad})\le\delta+2\eta_0/\delta\le f$.
+
+\emph{Many bad vertices.} For distinct deterministic vertices $y_1,\dots,y_q$ of $\Z^2_{\ge0}\setminus\{0\}$, we have $\Pr_{\mathcal I}(\text{all are processed and bad})\le f^q$: let $\tau_j$ be the step at which the $j$-th of them to be processed is processed and $E_j$ the event that $\tau_j<\infty$ and the first $j$ processed among them are bad. For each step $t$, $\{\tau_j=t\}\cap E_{j-1}$ is determined before the reveal at step $t$, so $\Pr_{\mathcal I}(E_j)\le f\sum_t\Pr_{\mathcal I}(\tau_j=t,E_{j-1})\le f\Pr_{\mathcal I}(E_{j-1})$.
+
+\emph{Conclusion.} Let $X$ be the set of good vertices; $0\in X\subset\Z^2_{\ge0}$. If $X$ is finite, finitely many vertices are ever queued, the queue empties, and every child of a good vertex has been queued (by it or by its other parent) and processed, hence is good or bad. By \cref{lem:ac:contour} there are $n\ge4$ and $\Gamma^*\in\mathcal C_n$ such that all vertices of $Y(\Gamma^*)$, which are children of vertices of $X$ outside $X$, are processed and bad. Therefore
+\[
+ \Pr_{\mathcal I}(\abs X<\infty)\le\sum_{n\ge4}n3^nf^{n/4}=\sum_{n\ge4}n\,9^{-n}<1 .
+\]
+If $X$ is infinite, it contains vertices of arbitrarily large generation $i+j$, since each generation is finite. Every good $b\ne(0,0)$ satisfies $H_b$, so $o$ is joined in $\mathsf M(g,v')$ to vertices at times $(t_b+20)H_0\to\infty$, and the cluster of $o$ is infinite. Hence $\theta(g,v')\ge\Pr(\mathcal I)\Pr_{\mathcal I}(\abs X=\infty)>0$, contradicting $v'<v_c$.
+\end{proof}
+
+\section{Subexponential memory at the critical rate}
+
+In this part $p=\pH(g)$, so $v=1-p=v_c$, $m=\lfloor\pH L\rfloor$ and $G=\lfloor gL\rfloor$; we assume $0<v_c<1$, and use the notation of \cref{not:ac:critical}. Put $\varpi(n)=n^{-1}\sum_{k=1}^n\pi_c(k)$. By \cref{thm:ac:continuity}, $\pi_c(n)\downarrow\theta(g,v_c)=0$, hence $\varpi(n)\to0$; and $\pi_c(n)\le\varpi(n)$. Moreover $\varpi(n+1)\le\varpi(n)$, since $\pi_c(n+1)\le\pi_c(k)$ for $k\le n$.
+
+\begin{lemma}[Ratios of atoms]\label{lem:ac:atoms}
+Let $f(n)=n!\,e^n\,n^{-n-1/2}$ for integers $n\ge1$.
+\begin{enumerate}[label=(\alph*)]
+\item For $1\le a\le b$, $1\le f(a)/f(b)\le e^{1/(12a)}$.
+\item Let $G\ge4$ be an integer and $0\le\mu\le\frac14$. Then $\max_{i\ge0}\Pr(\mathrm{Pois}(G(1-\mu))=i)\le(1-\mu-1/G)^{-1/2}\Pr(\mathrm{Pois}(G)=G)$.
+\item Let $1\le k\le L-1$, $v=k/L$, $1\le r<L$ and $n=L-r$, with $nv\ge2$ and $n(1-v)\ge2$. Then
+\[
+ \max_{0\le i\le n}\Pr(\mathrm{Bin}(n,v)=i)\le\Big(\frac Ln\Big)^{1/2}e^{1/(12n)}\Big(1-\frac1{nv}\Big)^{-1/2}\Big(1-\frac1{n(1-v)}\Big)^{-1/2}\Pr(\mathrm{Bin}(L,v)=k).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $n\ge1$ and $x=1/(2n+1)$, so that $1+1/n=(1+x)/(1-x)$ and $n+\frac12=1/(2x)$. Then
+\[
+ \log f(n)-\log f(n+1)=\Big(n+\frac12\Big)\log\Big(1+\frac1n\Big)-1=\frac1{2x}\log\frac{1+x}{1-x}-1=\sum_{i\ge1}\frac{x^{2i}}{2i+1},
+\]
+which is nonnegative and at most $\frac13\sum_{i\ge1}x^{2i}=\frac{x^2}{3(1-x^2)}=\frac1{12n(n+1)}=\frac1{12n}-\frac1{12(n+1)}$. Summing over $n=a,\dots,b-1$ gives (a).
+
+(b) Let $\lambda=G(1-\mu)\ge3$ and $p_i=\Pr(\mathrm{Pois}(\lambda)=i)$. Since $p_{i+1}/p_i=\lambda/(i+1)$, the maximum of $p_i$ is attained at $i^*=\lfloor\lambda\rfloor$, and $1\le\lambda-1<i^*\le\lambda\le G$. Writing $i^*!=f(i^*)(i^*)^{i^*+1/2}e^{-i^*}$,
+\[
+ p_{i^*}=\frac{\exp\big(i^*-\lambda+i^*\log(\lambda/i^*)\big)}{f(i^*)\sqrt{i^*}}\le\frac1{f(i^*)\sqrt{i^*}},
+\]
+because $\log y\le y-1$. In the same way $\Pr(\mathrm{Pois}(G)=G)=1/(f(G)\sqrt G)$. By (a), $f(G)\le f(i^*)$, so the ratio is at most $(G/i^*)^{1/2}\le(G/(\lambda-1))^{1/2}=(1-\mu-1/G)^{-1/2}$.
+
+(c) For $1\le i\le n-1$, writing the three factorials through $f$,
+\[
+ \Pr(\mathrm{Bin}(n,v)=i)=\frac{f(n)}{f(i)f(n-i)}\Big(\frac n{i(n-i)}\Big)^{1/2}\exp\big(-nD(i/n)\big),
+\]
+where $D(y)=y\log\frac yv+(1-y)\log\frac{1-y}{1-v}$, and $D(y)\ge0$, because $\log z\le z-1$ gives $-D(y)\le y(\frac vy-1)+(1-y)(\frac{1-v}{1-y}-1)=0$. For $n=L$ and $i=k$ we have $D(k/L)=D(v)=0$. The atoms $b_i$ of $\mathrm{Bin}(n,v)$ satisfy $b_{i+1}/b_i=(n-i)v/((i+1)(1-v))$, which is at least $1$ if and only if $i+1\le(n+1)v$; so the maximum is attained at $i^*=\lfloor(n+1)v\rfloor$. Since $n+1\le L$,
+\[
+ nv-1<i^*\le(n+1)v\le k,\qquad n(1-v)-1<n-(n+1)v\le n-i^*<(n+1)(1-v)\le L-k .
+\]
+In particular $1\le i^*\le n-1$. By (a), $f(k)\le f(i^*)$, $f(L-k)\le f(n-i^*)$ and $f(n)\le e^{1/(12n)}f(L)$. Therefore
+\[
+ \frac{b_{i^*}}{\Pr(\mathrm{Bin}(L,v)=k)}\le e^{1/(12n)}\Big(\frac{n\,k(L-k)}{L\,i^*(n-i^*)}\Big)^{1/2}.
+\]
+Finally $k(L-k)/L=Lv(1-v)$ and $i^*(n-i^*)\ge(nv-1)(n(1-v)-1)=n^2v(1-v)(1-\frac1{nv})(1-\frac1{n(1-v)})$, which gives (c).
+\end{proof}
+
+For a finite set $\mathcal S$ of layers let $\Pr^\Pi$ be the law of independent bonds on $E_{\mathcal S}$ under which the horizontal bond $(s,e)$ is open with probability $1-\exp(-G\mu_L(e))$ and the vertical bond $(s,x)$ with probability $v_L:=(L-m)/L$. It is the law of the bond configuration when each layer has a Poisson number of gates with mean $G$ and each site is measured independently with probability $m/L$.
+
+\begin{lemma}[Exact layers on stopped explorations]\label{lem:ac:transcript}
+Let $g>0$ and $0<v_*\le\frac12$, and let $L\ge\max\{8/g,4/v_*\}$ with $v_*\le v_L\le1-v_*$. Let $t\ge1$, let $z$ be a vertex of $\Gamma^{\rm row}_t$, and let $K_z$ be its open cluster. For every integer $1\le k\le L/8$,
+\[
+ \Pr(\abs{K_z}\ge k)\le e^{C_1k/L}\,\Pr^\Pi(\abs{K_z}\ge k),\qquad C_1=4+\frac2g+\frac6{v_*},
+\]
+where $\Pr$ is the exact law of \cref{def:block-circuit} and $\Pr^\Pi$ is taken with $\mathcal S=\{1,\dots,t\}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Poisson layers conditioned on their counts.} Let $Y_{s,e}$ ($s\le t$, $e\in\mathcal E$) and $U_{s,x}$ ($s\le t$, $x\in\Z_L$) be independent, with $Y_{s,e}\sim\mathrm{Pois}(G\mu_L(e))$ and $U_{s,x}\sim\mathrm{Bernoulli}(v_L)$. Put $\omega^\Pi_{(s,e)}=\one\{Y_{s,e}\ge1\}$ and $\omega^\Pi_{(s,x)}=U_{s,x}$; then $\omega^\Pi$ has law $\Pr^\Pi$. Let $N_s=\sum_eY_{s,e}\sim\mathrm{Pois}(G)$, $M_s=\sum_xU_{s,x}\sim\mathrm{Bin}(L,v_L)$, and $\mathcal D=\bigcap_{s\le t}\{N_s=G,\ M_s=L-m\}$. For counts $(y_e)$ with $\sum_ey_e=G$,
+\[
+ \Pr(Y_{s,\cdot}=y\mid N_s=G)=\frac{\prod_ee^{-G\mu_L(e)}(G\mu_L(e))^{y_e}/y_e!}{e^{-G}G^G/G!}=\frac{G!}{\prod_ey_e!}\prod_e\mu_L(e)^{y_e},
+\]
+the law of the pair counts of $G$ independent draws with law $\mu_L$; and given $M_s=L-m$ the set $\{x:U_{s,x}=1\}$ is a uniform $(L-m)$-subset of $\Z_L$. The event $\mathcal D$ is an intersection of events of the $2t$ independent families $Y_{s,\cdot}$ and $U_{s,\cdot}$, so these families stay independent under $\Pr(\cdot\mid\mathcal D)$. Hence the law of $\omega^\Pi$ given $\mathcal D$ is the law of $\omega$ under $\Pr$.
+
+\emph{Step 2: cylinder events.} Let $R\subset E_{\{1,\dots,t\}}$ and $\xi\in\{0,1\}^R$. For each layer $s$ let $R^{\rm h}_s=\{e:(s,e)\in R\}$, $\mu_s=\sum_{e\in R^{\rm h}_s}\mu_L(e)$, $R^{\rm v}_s=\{x:(s,x)\in R\}$ and $r_s=\abs{R^{\rm v}_s}$, and assume $\mu_s\le\frac14$ and $r_s\le L/4$ for all $s$. We claim
+\begin{equation}\label{eq:ac:cylinder}
+ \Pr(\omega_R=\xi)\le\prod_{s:\,R^{\rm h}_s\ne\emptyset}\Big(1-\mu_s-\frac1G\Big)^{-1/2}\prod_{s:\,r_s\ge1}\rho(r_s)\cdot\Pr^\Pi(\omega_R=\xi),
+\end{equation}
+where $\rho(r)=(1-r/L)^{-1/2}e^{1/(12(L-r))}(1-\frac1{(L-r)v_L})^{-1/2}(1-\frac1{(L-r)(1-v_L)})^{-1/2}$. By Step 1, $\Pr(\omega_R=\xi)=\Pr(\omega^\Pi_R=\xi,\mathcal D)/\Pr(\mathcal D)$, and numerator and denominator factorize over the $2t$ families. For the gates of layer $s$, write $N_s=N^R_s+N'_s$ with $N^R_s=\sum_{e\in R^{\rm h}_s}Y_{s,e}$; then $N'_s\sim\mathrm{Pois}(G(1-\mu_s))$ is independent of $(Y_{s,e})_{e\in R^{\rm h}_s}$, which determines $\omega^\Pi_{(s,e)}$ for $e\in R^{\rm h}_s$ and $N^R_s$. Hence
+\[
+ \Pr\big(\omega^\Pi_{(s,e)}=\xi_{(s,e)}\ \forall e\in R^{\rm h}_s,\ N_s=G\big)\le\Pr\big(\omega^\Pi_{(s,e)}=\xi_{(s,e)}\ \forall e\in R^{\rm h}_s\big)\max_i\Pr\big(\mathrm{Pois}(G(1-\mu_s))=i\big),
+\]
+and \cref{lem:ac:atoms}(b) bounds the ratio of the maximum to $\Pr(N_s=G)$ by $(1-\mu_s-1/G)^{-1/2}$; here $G\ge gL-1\ge4$. If $R^{\rm h}_s=\emptyset$ the factor is $1$. The sites of layer $s$ are treated in the same way, with $M'_s=\sum_{x\notin R^{\rm v}_s}U_{s,x}\sim\mathrm{Bin}(L-r_s,v_L)$ and \cref{lem:ac:atoms}(c) for $k=L-m=v_LL$ and $n=L-r_s\ge3L/4$; its hypotheses hold because $nv_L\ge\frac34Lv_*\ge3$ and likewise $n(1-v_L)\ge3$.
+
+\emph{Step 3: exploration.} Fix orders of the vertices and of the bonds. Explore $K_z$ as follows. Keep a set $\mathcal D_z$ of discovered vertices, initially $\{z\}$, and a queue of discovered unprocessed vertices in order of discovery. While $\abs{\mathcal D_z}<k$ and the queue is nonempty, remove the first vertex $u$ of the queue and reveal, in the fixed order, the state of every bond that joins $u$ to a vertex not in $\mathcal D_z$; add the other endpoints of the open ones to $\mathcal D_z$ and to the queue. The exploration is a deterministic function of $\omega$. Its transcript $\mathfrak t$ is the sequence of revealed bonds with their states. Let $R(\mathfrak t)$ be the set of these bonds and $\xi(\mathfrak t)$ their states. Then $\{\text{the transcript is }\mathfrak t\}=\{\omega_{R(\mathfrak t)}=\xi(\mathfrak t)\}$, by induction over the steps, since the bond revealed at each step is a function of the states revealed before. At the end $\mathcal D_z\subset K_z$. If the queue is empty, then $\mathcal D_z=K_z$: an open bond from $u\in\mathcal D_z$ to a vertex $y$ was revealed when $u$ was processed, unless $y$ was already discovered. So, under any law of $\omega$, $\{\abs{K_z}\ge k\}$ is the disjoint union of the events $\{\omega_{R(\mathfrak t)}=\xi(\mathfrak t)\}$ over the transcripts $\mathfrak t$ that end with $\abs{\mathcal D_z}\ge k$.
+
+Fix such a transcript. Vertices are processed only while $\abs{\mathcal D_z}\le k-1$, and processed vertices are distinct elements of $\mathcal D_z$, so at most $k-1$ vertices are processed. Let $P_j$ be the number of processed vertices in row $j$. Processing $u=(x,j)$ reveals only bonds at $u$: horizontal bonds $(j,e)$ with $x\in e$, of total $\mu_L$-mass at most $\sum_{e\ni x}\mu_L(e)=2/L$, and the vertical bonds $(j,x)$ and $(j-1,x)$. Hence, with $R=R(\mathfrak t)$, $\mu_s\le2P_s/L\le\frac14$ and $r_s\le P_s+P_{s+1}\le L/4$, so \eqref{eq:ac:cylinder} applies. We bound its factors with $(1-y)^{-1/2}\le e^y$ for $0\le y\le\frac12$, which holds because $-\log(1-y)$ is convex and equals $\log 2\le1$ at $y=\frac12$. Here $\mu_s+1/G\le\frac12$, $r_s/L\le\frac14$, $1/(12(L-r_s))\le1/(9L)$, and $1/((L-r_s)v_L)$ and $1/((L-r_s)(1-v_L))$ are at most $4/(3v_*L)\le\frac13$. The number of layers with $P_s\ge1$ is at most $k$; the number with $r_s\ge1$ is at most $\sum_sr_s\le2k$; and $G\ge gL/2$. So the logarithm of the product of factors in \eqref{eq:ac:cylinder} is at most
+\[
+ \sum_s\frac{2P_s}L+\frac kG+\sum_s\frac{r_s}L+2k\Big(\frac1{9L}+\frac8{3v_*L}\Big)\le\Big(2+\frac2g+2+\frac6{v_*}\Big)\frac kL=\frac{C_1k}L,
+\]
+using $\frac29+\frac{16}{3v_*}\le\frac6{v_*}$ for $v_*\le\frac12$. Summing $\Pr(\omega_{R(\mathfrak t)}=\xi(\mathfrak t))\le e^{C_1k/L}\Pr^\Pi(\omega_{R(\mathfrak t)}=\xi(\mathfrak t))$ over the transcripts gives the claim.
+\end{proof}
+
+\begin{lemma}[Small hazard increase]\label{lem:ac:kl}
+For $0<\eps\le1$ and $n\ge1$, the model with hazards $(1+\eps)J$ satisfies
+\[
+ \Pr_{(1+\eps)J}(\abs{K_0}\ge n)\le2\pi_c(n)+\eps^2K_c\,n\,\varpi(n).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a box $\Lambda\ni0$ and use only bonds with both endpoints in $\Lambda$. Explore the cluster $C_\Lambda$ of $0$ breadth first: processing a vertex reveals all bonds from it to undiscovered vertices of $\Lambda$; stop when $n$ vertices are discovered or no vertex is left to process. The event $\{\abs{C_\Lambda}\ge n\}$ is determined by the transcript of revealed bond states. Under the law $\Pr$ with hazards $J$ and the law $\Pr'$ with hazards $(1+\eps)J$, the bonds are independent, and each bond to be revealed is chosen from the earlier revealed values; by the chain rule for relative entropy, the relative entropy of the transcript law under $\Pr$ with respect to that under $\Pr'$ is the $\Pr$-expectation of the sum, over revealed bonds $b$, of the relative entropy of $\mathrm{Bernoulli}(1-e^{-J_b})$ with respect to $\mathrm{Bernoulli}(1-e^{-(1+\eps)J_b})$. The latter is the law of $\one\{X\ge1\}$ for Poisson $X$, so by data processing it is at most the relative entropy of $\mathrm{Pois}(J_b)$ with respect to $\mathrm{Pois}((1+\eps)J_b)$, which is $J_b(\eps-\log(1+\eps))\le J_b\eps^2/2$. At most $\min(\abs{C_\Lambda},n)$ vertices are processed, and each reveals bonds of total hazard at most $K_c$. Hence the relative entropy is at most $\kappa:=\tfrac{\eps^2}2K_c\E[\min(\abs{K_0},n)]=\tfrac{\eps^2}2K_c\,n\varpi(n)$. For distributions $P,Q$ on a finite set, $\sum_i(\sqrt{p_i}-\sqrt{q_i})^2=2(1-\sum_i\sqrt{p_iq_i})\le-2\log\sum_i\sqrt{p_iq_i}\le\sum_ip_i\log(p_i/q_i)$ by Jensen's inequality. Applied to the indicator of $\{\abs{C_\Lambda}\ge n\}$, this gives $(\sqrt{\Pr'(\cdot)}-\sqrt{\Pr(\cdot)})^2\le\kappa$, so $\Pr'(\abs{C_\Lambda}\ge n)\le2\Pr(\abs{C_\Lambda}\ge n)+2\kappa\le2\pi_c(n)+\eps^2K_cn\varpi(n)$. Let $\Lambda\uparrow\Z^2$.
+\end{proof}
+
+\begin{theorem}[Subexponential memory at the critical rate]\label{thm:ac:critical-memory}
+Let $\alpha>1$, $\sigma=\alpha-1$, $g\in\{1,\tfrac12\}$ and $p=\pH(g)\in(0,1)$; the last condition holds for $\alpha>2$, for $g=\frac12$ and every $\alpha>1$, and for $g=1$ and $2-\delta_1<\alpha\le2$ (\cref{thm:ac:inverse-square}). Consider the circuit of \cref{def:block-circuit} with arbitrary gate labels and encoder. There are constants $C>0$ and $L_0$, depending only on $\alpha$ and $g$, such that for $L\ge L_0$ the following holds. Let $\eps_L=CL^{-\min(\sigma,1)}$, $n_L=\min\{\lfloor L/8\rfloor-1,\lfloor\eps_L^{-2}\rfloor\}$ and $s_L=\lceil CL\varpi(n_L)^2\rceil+2$. Then
+\begin{align*}
+ \log\E\tau&\le C\log L+2s_L\log(eL/s_L),\\
+ \log\tau^{(q)}&\le C\log L+2s_L\log(eL/s_L)+\log\big(1+\log\tfrac1{1-q}\big)\qquad(0<q<1).
+\end{align*}
+In particular $\log\E\tau=o(L)$ and $\log\tau^{(q)}=o(L)$ for every fixed $q\in(0,1)$. There are $c>0$ and $C'$, depending only on $\alpha$ and $g$, such that $n_L\ge cL$ if $\alpha\ge\frac32$, and such that, if $1<\alpha<2$, $\log\E\tau\le C'L^{\sigma}\log L$ for $\sigma\ge\frac12$ and $\log\E\tau\le C'L^{1-2\sigma(1-\sigma)}\log L$ for $\sigma<\frac12$; at $\alpha=5/3$ this is $C'L^{2/3}\log L$. The same bounds hold for $\log\tau^{(q)}$ at every fixed $q\in(0,1)$, with $C'$ depending also on $q$.
+\end{theorem}
+
+\begin{proof}
+Let $n=n_L$ and consider a block of $2n+2$ consecutive layers, which we number $1,\dots,2n+2$; its row graph has rows $1,\dots,2n+3$. A \emph{block crossing} is a path in the row graph of the block from row $1$ to row $2n+3$. If the block has no block crossing, then $\Gamma^{\rm row}_t$ has no crossing for any $t$ beyond the block, because a crossing of $\Gamma^{\rm row}_t$ contains, between its last visit to the bottom row of the block and its next visit to the top row, a block crossing. By \cref{lem:ac:lift}(ii) the reference is then pure. Call such a block \emph{fatal}, and let $q_L$ be the probability that a block is fatal. Disjoint blocks are independent, so $\Pr(\tau>j(2n+2))\le(1-q_L)^j$, $\E\tau\le(2n+2)/q_L$ and $\tau^{(q)}\le(2n+2)\lceil q_L^{-1}\log\frac1{1-q}\rceil$. It remains to show $q_L\ge\tfrac12(s_L+1)^{-1}(eL/s_L)^{-2s_L}$.
+
+\emph{The seam.} Let $\ell=n+1$. The \emph{seam wires} are the vertical edges $\{(x,\ell),(x,\ell+1)\}$, present iff $x$ is unmeasured in layer $\ell$. Let $S$ be the set of $x$ whose seam wire lies on a simple block crossing. If $x\in S$, removing the seam wire from such a crossing leaves two vertex-disjoint open paths that avoid it: one from an endpoint of the wire to row $1$, with at least $n+1$ vertices, and one from the other endpoint to row $2n+3$, with at least $n+2$ vertices.
+
+\emph{Two arms.} For $x\in\Z_L$ and $z\in\{(x,\ell),(x,\ell+1)\}$ let $A(z)$ be the event that the open cluster of $z$ in the row graph of the block minus the seam wire at $x$ has at least $n+1$ vertices. It is an increasing event of the bond configuration of the block (\cref{sec:ac:exact-bk}), and does not depend on the seam wire at $x$. If $x\in S$, the two paths above avoid the seam wire at $x$, use disjoint sets of bonds because they are vertex-disjoint, and each has at least $n+1$ vertices. So $A((x,\ell))$ occurs on the bonds of the path that starts at $(x,\ell)$, $A((x,\ell+1))$ on the bonds of the other path, and $x\in S$ implies that $A((x,\ell))\circ A((x,\ell+1))$ occurs for the bond configuration of the block. By \cref{cor:ac:layer}(a),
+\[
+ \Pr(x\in S)\le\Pr(A((x,\ell)))\,\Pr(A((x,\ell+1)))\le\Pr(\abs{K_{(x,\ell)}}\ge n+1)\,\Pr(\abs{K_{(x,\ell+1)}}\ge n+1),
+\]
+where $K_z$ is the open cluster of $z$ in the row graph of the block. Let $v_*=\frac12\min(v_c,1-v_c)$. Since $m\le\pH L<m+1$, $v_c\le v_L\le v_c+1/L$, so $v_*\le v_L\le1-v_*$ for large $L$. The layers of the block are independent copies of the first $2n+2$ layers, and $n+1\le L/8$, so \cref{lem:ac:transcript} with $t=2n+2$ and $k=n+1$ gives
+\[
+ \Pr(\abs{K_z}\ge n+1)\le e^{C_1/8}\,\Pr^\Pi(\abs{K_z}\ge n+1).
+\]
+Under $\Pr^\Pi$ a pair at ring distance $r<L/2$ has hazard $Gq_L(r)/L\le gq_L(r)$, the antipodal pair has hazard $2Gq_L(L/2)/L\le2gq_L(L/2)$, and vertical bonds are open with probability $v_L\le v_c+1/L$. For $L\ge6$, $H_L(\alpha)\ge1$ and $\zeta(\alpha)-H_L(\alpha)\le\sum_{r>\lfloor L/2\rfloor}r^{-\alpha}\le\lfloor L/2\rfloor^{-\sigma}/\sigma\le3^\sigma L^{-\sigma}/\sigma$, so $\zeta(\alpha)/H_L(\alpha)\le1+\eps_L$ once $C\ge3^\sigma/\sigma$. If $\eps_L\eta_c\le1$, then $1-(1-v_c)^{1+\eps_L}=v_c+(1-v_c)(1-e^{-\eps_L\eta_c})\ge v_c+(1-v_c)\eps_L\eta_c/2\ge v_c+1/L$ once $C\ge2/((1-v_c)\eta_c)$; here $\eta_c>0$ because $v_c>0$. Fix $C$ with both properties and take $L_0$ so large that $\eps_L\le1$ and $\eps_L\eta_c\le1$. Under $\Pr^\Pi$ the row graph of the block is, up to a shift of the rows, a subgraph of the model $\mathsf Q$ of \cref{lem:ac:cylinder} with $g_+=G/L$ and $v_+=v_L$, so the cluster of $z$ can only grow when we pass to $\mathsf Q$. The exploration and lift in the proof of \cref{lem:ac:cylinder}, with $g_+=G/L\le g$, $g_1=g(1+\eps_L)$ and plane vertical probability $1-(1-v_c)^{1+\eps_L}\ge v_L$ (thinning the plane bonds to the exact ring probabilities), map $K_z$ injectively into the cluster of $0$ in the plane model with hazards $(1+\eps_L)J$. By \cref{lem:ac:kl}, with $\eps_L^2(n+1)\le\eps_L^2(\eps_L^{-2}+1)\le2$ and $\pi_c(n+1)\le\varpi(n+1)\le\varpi(n)$,
+\[
+ \Pr^\Pi(\abs{K_z}\ge n+1)\le2\pi_c(n+1)+2K_c\varpi(n+1)\le(2+2K_c)\varpi(n).
+\]
+Hence $\Pr(x\in S)\le C_2^2\varpi(n)^2$ with $C_2=(2+2K_c)e^{C_1/8}$, and $\E\abs S\le C_2^2L\varpi(n)^2$. Take $C\ge4C_2^2$ in $s_L$, so that $\Pr(\abs S>s_L)\le\E\abs S/s_L\le1/4$.
+
+\emph{Eligible sites.} Call $x$ \emph{eligible} if it is measured in layers $\ell$ and $\ell+1$ and lies in no gate of layer $\ell+1$. Let $E_L$ be their number, $A=(1-2/L)^G$ and $\mu_E=\E E_L=L(m/L)^2A\ge c_EL$ with $c_E=\pH^2e^{-2g}/8$ for large $L$. For $x\ne y$, $\Pr(x,y\text{ both measured in a layer})=\frac{m(m-1)}{L(L-1)}\le(m/L)^2$, and as in the proof of \cref{lem:ac:untouched} the probability that no draw of a layer meets $\{x,y\}$ is at most $A^2+\tfrac{L}{2}\mu_L(\{x,y\})A$. Summing over $x\ne y$ with $\sum_{y\ne x}\mu_L(\{x,y\})=2/L$ gives $\E E_L^2\le\mu_E^2+2\mu_E$, so $\Pr(E_L<\mu_E/2)\le8/\mu_E\le8/(c_EL)$. Since $\varpi(n_L)\to0$, $s_L=o(L)$, so $s_L\le\mu_E/2$ for large $L$. Let $\mathcal E_0=\{\abs S\le s_L,\ E_L\ge\mu_E/2\}$; then $\Pr(\mathcal E_0)\ge1/2$ for large $L$.
+
+\emph{Surgery.} On $\mathcal E_0$ let $M$ be the measured set of layer $\ell$, let $E'$ be the first $\abs S$ eligible sites in a fixed order, and let $\Phi$ replace $M$ by $M'=(M\cup S)\setminus E'$, leaving the rest of the schedule unchanged. Since $S\cap M=\emptyset$ and $E'\subset M$, $\abs{M'}=m$, so $\Phi$ maps schedules to schedules. After the surgery, a seam wire at $x\in E'$ ends at $(x,\ell+1)$, which has no other edge: $x$ lies in no gate of layer $\ell+1$ and is measured in layer $\ell+1$. So a simple block crossing of $\Phi(\omega)$ does not use these wires, and all its edges are edges of $\omega$; it is a block crossing of $\omega$, and each seam wire on it lies in $S$, which $\Phi$ has closed. This is impossible, so $\Phi(\omega)$ is fatal. Given the rest of the schedule, $M$ is a uniform $m$-set, so $\Phi$ preserves the probability of single schedules. A schedule $\omega'$ has at most $\sum_{j\le s_L}\binom mj\binom{L-m}j\le(s_L+1)(eL/s_L)^{2s_L}$ preimages, determined by the choice of $S\subset M'$ and $E'\subset M'^c$ with $\abs S=\abs{E'}\le s_L$. Therefore $q_L\ge\Pr(\Phi(\mathcal E_0))\ge\Pr(\mathcal E_0)/((s_L+1)(eL/s_L)^{2s_L})$, as claimed, and the two bounds follow with $2n+2\le L$.
+
+\emph{Rates.} $s_L=o(L)$ gives $s_L\log(eL/s_L)=o(L)$. Here $\eps_L^{-2}=L^{2\min(\sigma,1)}/C^2$. If $\sigma\ge\frac12$, then $\lfloor\eps_L^{-2}\rfloor\ge L/(2C^2)$, so $n_L\ge cL$ with $c=\min(1/16,1/(2C^2))$ for large $L$. Let $1<\alpha<2$. \Cref{prop:ac:tail}(b) gives $\pi_c(k)\le C_4k^{-(1-\sigma)/2}$ with $C_4$ depending only on $\alpha$ and $g$, hence $\varpi(n)\le\frac{2C_4}{1+\sigma}n^{-(1-\sigma)/2}$ and $s_L\le C_5Ln_L^{-(1-\sigma)}$ with $C_5=4CC_4^2+3$, using $Ln_L^{-(1-\sigma)}\ge1$. If $\sigma\ge\frac12$ then $s_L\le C_5c^{-1}L^\sigma$. If $\sigma<\frac12$ then $n_L=\lfloor L^{2\sigma}/C^2\rfloor\ge L^{2\sigma}/(2C^2)$ for large $L$, and $s_L\le C_5(2C^2)^{1-\sigma}L^{1-2\sigma(1-\sigma)}$. Inserting these into $2s_L\log(eL/s_L)\le2s_L\log(eL)$ gives the stated rates, and the bound on $\log\tau^{(q)}$ adds only $\log(1+\log\frac1{1-q})$.
+\end{proof}
+
+\section{A lower bound at the critical rate for \texorpdfstring{$\alpha\ge2$}{alpha>=2}}
+
+For $a\in\Z$ and $W\ge1$ let $\Sigma_W(a)=\{a+1,\dots,a+W\}\times\Z$, a \emph{strip}; connections \emph{inside} a strip use only bonds with both endpoints in it. For $0<g'\le g$ write $\Pr_{g'}=\Pr_{g',v_c}$, $G^W_{g'}(z,z')=\Pr_{g'}(z\conn z'\text{ inside }\Sigma_W(0))$ and $\chi_W(g')=\max_{1\le x\le W}\sum_{z\in\Sigma_W(0)}G^W_{g'}((x,0),z)$. For $T\ge1$ a \emph{trimmed crossing} of height $T$ in a strip is an open path inside the strip from a vertex at time $0$ to a vertex at time $T$ whose other vertices have times in $(0,T)$. Its first and last bonds are vertical, so it uses only horizontal bonds at times $1,\dots,T-1$ and vertical bonds between times $0$ and $T$. Every open path inside a strip from time $\le0$ to time $\ge T$ contains one: take the part between its first vertex at time $T$ and the last vertex before it at time $0$. Let $\mathrm{Cr}_W(T)$ be the event that $\Sigma_W(0)$ contains a trimmed crossing of height $T$.
+
+\begin{lemma}[Strip mass]\label{lem:ac:strip-mass}
+Let $\alpha\ge2$, $g>0$ and $0<v_c<1$. Then $\chi_W(g')<\infty$ for $0<g'\le g$, and $1/\chi_W(g-\Delta)\le1/\chi_W(g)+2\Delta$ for $0\le\Delta<g$. There is $c_{\rm sm}>0$ with $\chi_W(g)\ge c_{\rm sm}W$ if $\alpha>2$ and $\chi_W(g)\ge c_{\rm sm}W/\ln(2W)$ if $\alpha=2$, for all $W\ge1$.
+\end{lemma}
+
+\begin{proof}
+\emph{Finiteness.} The $W$ vertical bonds of $\Sigma_W(0)$ between times $i$ and $i+1$ are all closed with probability $(1-v_c)^W$, independently in $i$, and a connection inside the strip from time $0$ to time $j$ needs an open one at each of the $\abs j$ levels in between. So $G^W_{g'}((x,0),(y,j))\le(1-(1-v_c)^W)^{\abs j}$, which is summable.
+
+\emph{Perturbation.} Let $g_1<g_2\le g$ and realize $\Pr_{g_2}$ as $\Pr_{g_1}$ together with independent extra horizontal bonds, of span $r$ open with probability $1-e^{-(g_2-g_1)w_r}\le(g_2-g_1)w_r$. Let $x$ attain $\chi_W(g_2)$ and $o=(x,0)$. If $o\conn z$ inside the strip under $\Pr_{g_2}$ but not under $\Pr_{g_1}$, a self-avoiding path uses an extra bond; at the first one, $\{o\conn b_1\}$ in the old family, the extra bond $\{b_1,b_2\}$, and $\{b_2\conn z\}$ in the union occur disjointly. By \cref{ext:ac:classical}(b) (in finite boxes, then a limit), summing over $z$, $b_2$ and $b_1$,
+\[
+ \chi_W(g_2)-\chi_W(g_1)\le\sum_z\big(G^W_{g_2}(o,z)-G^W_{g_1}(o,z)\big)\le\chi_W(g_1)\cdot2(g_2-g_1)\cdot\chi_W(g_2),
+\]
+using the symmetry and time invariance of $G^W$ to bound $\sum_zG^W_{g_2}(b_2,z)\le\chi_W(g_2)$ and $\sum_{b_1}G^W_{g_1}(o,b_1)\le\chi_W(g_1)$. Dividing by $\chi_W(g_1)\chi_W(g_2)$ gives $1/\chi_W(g_1)-1/\chi_W(g_2)\le2(g_2-g_1)$.
+
+\emph{Lower bound.} Let $D\ge1$ and $S=\{1,\dots,W\}\times\{-D,\dots,D\}$. By \cref{lem:ac:finite-set} and translation invariance, every $z\in S$ has $\sum_{u\in S,w\notin S}\Pr_g(z\conn u\text{ inside }S)p_{uw}\ge1$, with $p_{uw}=1-e^{-J_{\{u,w\}}}$. Average over $z\in S$ and use $\sum_{z\in S}\Pr_g(z\conn u\text{ inside }S)\le\sum_zG^W_g(u,z)\le\chi_W(g)$:
+\[
+ 1\le\frac{\chi_W(g)}{\abs S}\sum_{u\in S}\sum_{w\notin S}p_{uw}=\chi_W(g)\Big(\frac{2v_c}{2D+1}+2\sum_{r\ge1}(1-e^{-gw_r})\min(r/W,1)\Big),
+\]
+since each row of $S$ has $\sum_{x'=1}^W\#\{\pm:\ x'\pm r\notin[1,W]\}=2\min(r,W)$ horizontal exits of span $r$, and only the top and bottom rows have vertical exits. Let $D\to\infty$ and use $1-e^{-gw_r}\le gw_r$: $1\le2g\chi_W(g)\big(W^{-1}\sum_{r\le W}rw_r+\sum_{r>W}w_r\big)$. For $\alpha>2$ the bracket is at most $C/W$; for $\alpha=2$ it is at most $C\ln(2W)/W$.
+\end{proof}
+
+\begin{lemma}[Extension]\label{lem:ac:extension}
+Let $0<g'\le g$, $d,t\ge1$ and $P_d(t)=\max_{1\le y_0\le d}\Pr_{g'}((y_0,0)\conn(y_0,t)\text{ inside }\Sigma_d(0))$. Let $W\ge2d/P_d(t)$, $x\in\{1,\dots,W\}$, $j\in\Z$, $a_y=G^W_{g'}((x,0),(y,j))$ and $\rho=W^{-1}\sum_{y=1}^Wa_y>0$. Then, with $C_0=2e^{2e-1}$,
+\[
+ P_{3W}(t)\ \ge\ \frac{\rho^2}{2\lceil\ln(2C_0/\rho^2)\rceil}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Cauchy--Schwarz $\sum_ya_y^2\ge W\rho^2$, so some residue class $I\subset\{1,\dots,W\}$ modulo $d$ has $\sum_{y\in I}a_y^2\ge W\rho^2/d$. Let $y_0$ attain $P_d(t)$. For $y\in I$ let $\Sigma^{(y)}=\Sigma_d(y-y_0)$, so that column $y$ plays the role of column $y_0$. Distinct $y\in I$ differ by multiples of $d$, so these strips are disjoint; since $d\le W/2$, they and $\Sigma_W(0)$ lie in $\Sigma_{3W}(-W)$. Let $B_y=\{(y,j)\conn(y,j+t)\text{ inside }\Sigma^{(y)}\}$, of probability $P_d(t)$; these events are independent. Let $\kappa_y$ be independent coins with $\Pr(\kappa_y=1)=d/(WP_d(t))\le1/2$, and $S=\sum_{y\in I}\one\{B_y,\kappa_y=1\}$, a sum of $\abs I\le2W/d$ independent Bernoulli$(d/W)$ variables, so $\E S\le2$. Let $Z$ be the number of $y\in I$ with $B_y$, $\kappa_y=1$, $(x,0)\conn(y,j)$ inside $\Sigma_W(0)$ and $(y,j+t)\conn(x,t)$ inside $\Sigma_W(0)$. By symmetry and time invariance the last two events have probability $a_y$ each, and by Harris--FKG (for the bonds and the coins), $\E Z\ge(d/W)\sum_{y\in I}a_y^2\ge\rho^2$. On $\{Z>0\}$, $(x,0)\conn(x,t)$ inside $\Sigma_{3W}(-W)$, so $P_{3W}(t)\ge\Pr(Z>0)$. For a sum of independent Bernoulli variables with mean at most $2$, $\E[Se^S]=\E e^S\sum_y\frac{p_ye}{1-p_y+p_ye}\le e^{2(e-1)}\cdot2e=C_0$. With $n_0=\lceil\ln(2C_0/\rho^2)\rceil$, $\E[S;S>n_0]\le C_0e^{-n_0}\le\rho^2/2$. Since $Z\le S$, $\rho^2\le\E Z\le n_0\Pr(Z>0)+\E[S;S>n_0]$, and the claim follows.
+\end{proof}
+
+\begin{theorem}[Critical lifetime for $\alpha\ge2$]\label{thm:ac:critical-lower}
+Let $g\in\{1,\tfrac12\}$ and $\alpha\ge2$; then $0<v_c(g)<1$, by \cref{lem:ac:interior} for $\alpha>2$, by \cref{lem:ac:half-budget} for $g=\frac12$, and by \cref{thm:ac:inverse-square}(a) for $\alpha=2$ and $g=1$. Let $p=\pH(g)$. For the Haar circuit with the Haar encoder and every $q\in(0,1)$ there are $b>0$ and $L_0$ such that $\tau^{(q)}\ge\exp(b\sqrt{\ln L})$ for $L\ge L_0$. In particular $\E\tau\ge\frac12\exp(b_{1/2}\sqrt{\ln L})$, where $b_{1/2}$ is the constant for $q=\tfrac12$.
+\end{theorem}
+
+\begin{proof}
+The mean bound follows from $\E\tau\ge\tau^{(1/2)}\Pr(\tau\ge\tau^{(1/2)})\ge\tau^{(1/2)}/2$. Fix $q$, let $L$ be large and suppose $T:=\tau^{(q)}\le\exp(b\sqrt{\ln L})$, with $b$ to be chosen depending only on $\alpha,g,q$. Then $\Pr(\tau>T)\le1-q$.
+
+\emph{Host law.} Let $g_L=\min\{g,(G/L)\zeta(\alpha)/H_L(\alpha)\}\ge g-1/L$, and $\Pr=\Pr_{g_L}$. In the law $\mathsf Q'$ of \cref{lem:tv} (independent Poisson counts and Bernoulli$((L-m)/L)$ indicators), a pair at ring distance $r<L/2$ is present with probability $1-\exp(-(G/L)q_L(r))\ge1-e^{-g_Lw_r}$, and $(L-m)/L\ge v_c$. So for $W<L/2$ the bonds of a strip of $W$ consecutive sites of $\Z_L$ under $\mathsf Q'$ dominate those of $\Sigma_W(0)$ under $\Pr$. Under the time shift by one, a trimmed crossing of height $T$ in the strip is a crossing of the row graph of the first $T$ layers that uses only gates on pairs inside the strip and the indicators of its sites; for the Haar circuit it implies $\tau>T$ by \cref{lem:ac:lift}(i) and \cref{thm:generic-rank}.
+
+\emph{(i) Crossings are not likely.} For $W\le L^{1/3}$, \cref{lem:tv} with $\mathcal K$ the sites of the strip gives $\Pr(\mathrm{Cr}_W(T))\le\Pr(\tau>T)+2W\sqrt T/L\le q':=1-q/2$ for large $L$.
+
+\emph{(ii) Truncated mass.} A path inside $\Sigma_W(0)$ from time $0$ to time $t>0$ contains, for each $0\le i<\lfloor t/T\rfloor$, a trimmed crossing of the slab between times $iT$ and $(i+1)T$, and these use disjoint sets of bonds. Hence $G^W_{g_L}((x,0),(y,t))\le q'^{\lfloor\abs t/T\rfloor}$ by (i), time invariance and independence. Let $H=\lceil C_qT\ln(2LT)\rceil$ with $C_q$ so large that $(4WT/q)\,q'^{\lfloor H/T\rfloor}\le\tfrac12$ for all $W\le L^{1/3}$. Then for every column $x$ the mass of $\sum_zG^W_{g_L}((x,0),z)$ at times $\abs t>H$ is at most $2WTq'^{\lfloor H/T\rfloor}/(1-q')\le\tfrac12$.
+
+\emph{(iii) A good row.} Let $W\le L^{1/3}$. By \cref{lem:ac:strip-mass} with $\Delta=g-g_L\le1/L$, $\chi_W(g_L)\ge c_{\rm sm}W/(2\ell_W)$ for large $L$, where $\ell_W=1$ for $\alpha>2$ and $\ell_W=\ln(2W)$ for $\alpha=2$. Let $x$ attain $\chi_W(g_L)$. By (ii) and $\chi_W\ge1$, some $j\in[-H,H]$ has $\sum_{y=1}^WG^W_{g_L}((x,0),(y,j))\ge\chi_W(g_L)/(2(2H+1))$, so $\rho_W:=W^{-1}\sum_ya_y\ge c_{\rm sm}/(4\ell_W(2H+1))$ with $a_y=G^W_{g_L}((x,0),(y,j))$. Hence there is $C_3$, depending only on $\alpha,g,q$, such that with
+\[
+ D=C_3\big(1+\ln(2T)+\ln\ln(3L)\big),\qquad\frac{\rho_W^2}{2\lceil\ln(2C_0/\rho_W^2)\rceil}\ge e^{-D}\quad\text{for all }W\le L^{1/3},
+\]
+and also $v_c\ge e^{-D}$.
+
+\emph{(iv) Iteration.} Let $P_d(t)$ be as in \cref{lem:ac:extension} under $\Pr$. Harris--FKG for vertical translates gives $P_d(2t)\ge P_d(t)^2$. Put $d_0=t_0=1$, so $P_{d_0}(t_0)\ge v_c\ge e^{-D}$. Given $P_{d_i}(t_i)\ge e^{-D}$, let $t_{i+1}=2t_i$, $W_i=\lceil2d_ie^{2D}\rceil\ge2d_i/P_{d_i}(t_{i+1})$ and $d_{i+1}=3W_i\le9d_ie^{2D}$. If $W_i\le L^{1/3}$, \cref{lem:ac:extension} with the good row of (iii) for $W=W_i$ gives $P_{d_{i+1}}(t_{i+1})\ge e^{-D}$. After $n=\lceil\log_2T\rceil$ steps $t_n\ge T$ and
+\[
+ \ln d_n\le n(\ln9+2D)\le(1+2b\sqrt{\ln L})\big(3+2C_3(2+b\sqrt{\ln L}+\ln\ln(3L))\big)\le5C_3b^2\ln L
+\]
+for large $L$. Choose $b$ with $5C_3b^2\le1/4$. Then all $W_i\le d_n\le L^{1/4}$, so every step is licensed, and $P_{d_n}(t_n)\ge e^{-D}\ge L^{-1/12}$ for large $L$, since $D=O(b\sqrt{\ln L}+\ln\ln L)$. By trimming, $\Pr(\mathrm{Cr}_{d_n}(T))\ge P_{d_n}(t_n)\ge L^{-1/12}$.
+
+\emph{(v) Contradiction.} Place $\lfloor L^{1/3}\rfloor$ disjoint strips of width $d_n$ in $\Z_L$; their sites number $k\le L^{7/12}\le L/4$. Under $\mathsf Q'$ their trimmed crossings of height $T$ are independent and each has probability at least $L^{-1/12}$, so none occurs with probability at most $\exp(-\lfloor L^{1/3}\rfloor L^{-1/12})$. By \cref{lem:tv} the exact law differs on these variables by at most $2L^{7/12}\sqrt T/L$ in total variation. Hence $\Pr(\tau>T)\to1$, which contradicts $\Pr(\tau>T)\le1-q$ for large $L$.
+\end{proof}
+
+\section{Consequences at half budget}
+
+\begin{corollary}[Half budget]\label{cor:ac:half-budget}
+Let $\alpha>1$ and $g=\frac12$. Then $0<v_c(\frac12)<1$, and the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item The interval $\pH(\frac12)<p<1$ is nonempty, and on it the conclusions of \cref{thm:ac:haar-strong} and \cref{thm:ac:log-coefficient} hold.
+\item $\theta(\frac12,v_c(\frac12))=0$, and at $p=\pH(\frac12)$ the conclusions of \cref{thm:ac:critical-memory} hold. For $1<\alpha<2$ the cluster tails of \cref{prop:ac:tail} hold at $(\frac12,v_c(\frac12))$.
+\item If $\alpha\ge2$, the conclusion of \cref{thm:ac:critical-lower} holds at $g=\frac12$.
+\item The conclusions of \cref{thm:ac:clifford} and \cref{cor:ac:separation} hold at $g=\frac12$: there is $\delta>0$ such that the Clifford circuit with the uniform Clifford encoder purifies in time $\Theta(\log L)$ for every fixed $p\in[\pH(\frac12)-\delta,1)\cap(0,1)$, while for $p\in[\pH(\frac12)-\delta,\pH(\frac12))\cap(0,1)$ the Haar circuit with the same schedule law has $\E\tau$ and all interior quantiles $e^{\Theta(L)}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By \cref{lem:ac:half-budget}, $0<v_c(\frac12)<1$, equivalently $0<\pH(\frac12)<1$. This is the hypothesis on the threshold in \cref{thm:ac:haar-strong,thm:ac:log-coefficient,prop:ac:tail,thm:ac:continuity,thm:ac:critical-memory,thm:ac:critical-lower,thm:ac:clifford} and \cref{cor:ac:separation}, whose other hypotheses allow $g=\frac12$ and the stated $\alpha$.
+\end{proof}
+
+\section{Consequences at full budget near the inverse square}
+
+\begin{corollary}[Full budget near the inverse square]\label{cor:ac:inverse-square}
+Let $g=1$ and $\alpha\in(2-\delta_1,2]$, with $\delta_1$ as in \cref{thm:ac:inverse-square}(b). Then $0<\pH(1)<1$, and the following hold at full budget.
+\begin{enumerate}[label=(\alph*)]
+\item The interval $\pH(1)<p<1$ is nonempty. On it the conclusions of \cref{thm:ac:haar-strong} and \cref{thm:ac:log-coefficient} hold, and for $0<p<\pH(1)$ those of \cref{thm:ac:haar-weak}(b) hold. So the exact purification time of the Haar circuit has a transition in $p$ at $\pH(1)$.
+\item The conclusions of \cref{thm:ac:clifford} and \cref{cor:ac:separation} hold at $g=1$: there is $\delta>0$ such that the Clifford circuit with the uniform Clifford encoder purifies in time $\Theta(\log L)$ for every fixed $p\in[\pH(1)-\delta,1)\cap(0,1)$, while for $p\in[\pH(1)-\delta,\pH(1))\cap(0,1)$ the Haar circuit with the same schedule law has $\E\tau$ and all interior quantiles $e^{\Theta(L)}$.
+\item $\theta(1,v_c(1))=0$, and at $p=\pH(1)$ the conclusions of \cref{thm:ac:critical-memory} hold. For $\alpha<2$ the cluster tails of \cref{prop:ac:tail} hold at $(1,v_c(1))$, and at $p=\pH(1)$, $\log\E\tau\le C'L^{\alpha-1}\log L$, with the same bound for $\log\tau^{(q)}$ at every fixed $q\in(0,1)$, with $C'$ depending also on $q$.
+\item If $\alpha=2$, the conclusion of \cref{thm:ac:critical-lower} holds at $g=1$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:ac:inverse-square}(b), $0<v_c(1)<1$, equivalently $0<\pH(1)<1$. This is the hypothesis on the threshold in \cref{thm:ac:haar-strong,thm:ac:log-coefficient,prop:ac:tail,thm:ac:continuity,thm:ac:critical-memory,thm:ac:critical-lower,thm:ac:clifford} and \cref{cor:ac:separation}, whose other hypotheses allow $g=1$ and the stated $\alpha$: \cref{prop:ac:tail} needs $1<\alpha<2$, \cref{thm:ac:critical-lower} needs $\alpha\ge2$, and the others need $\alpha>1$. \Cref{thm:ac:haar-weak}(b) holds for every $\alpha>1$ and $0<p<\pH(1)$. In (c), $\sigma=\alpha-1\in(1-\delta_1,1)\subset(\frac12,1)$, since $\delta_1\le\frac12$, so the bound is the case $\sigma\ge\frac12$ of \cref{thm:ac:critical-memory}.
+\end{proof}

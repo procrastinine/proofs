@@ -2,22 +2,22 @@ Toolchain: leanprover/lean4:v4.36.0
 Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 TauCeti: aa3cfad1274c06cff25f2b58848498b3c3f68d0f
 Physlib: 1b49d81f276190985bdbfa272af364e2db43965d
-Date: 2026-12-07
+Date: 2026-12-13
 
 $ ./verify.sh  -> exit status 0
 
-verify.sh builds the library and the challenge statement (lake build Kpz
-ComparatorChallenges) and then runs lake env lean on two files:
+The script builds Kpz and ComparatorChallenges and checks the following files.
 
-  Audit.lean            collects the transitive axioms of every theorem declaration
-                        in every project module, private ones included, and fails on
-                        any axiom other than propext, Classical.choice and Quot.sound;
-                        it also fails if Kpz.lean does not import every project module.
-  CheckChallenges.lean  compares each file ComparatorChallenges/*.lean (SwapChain,
-                        SingletChain, NoiseRing), which imports only Mathlib, with the
-                        library: the listed definitions and the theorem statement must
-                        be the same terms on both sides and must refer to no other
-                        project declaration.
+  Audit.lean            All modules under Kpz/ must be imported by Kpz.lean. Every
+                        declaration in them, including private declarations, must
+                        depend only on propext, Classical.choice and Quot.sound.
+  CheckStationary.lean  The large-d stationary height test is stated with the finite
+                        sums of spin correlations. The check includes the uniqueness
+                        of the reference height and the axioms of the main results.
+  CheckChallenges.lean  Each statement in ComparatorChallenges/ is compared with
+                        its theorem in the library. The listed definitions and
+                        theorem statements must agree as terms, without further
+                        project declarations.
 
 The build's progress lines and warnings are not reproduced. Among the warnings are three
 expected "declaration uses `sorry`" warnings for the files in ComparatorChallenges/, which
@@ -25,7 +25,7 @@ are written in the Comparator format and are not part of the library.
 
 Output after the build (complete)
 
-Build completed successfully (21527 jobs).
+Build completed successfully (25299 jobs).
 'Kpz.Headline.swap_chain_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Singlet.singletBondDiffusive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Singlet.singlet_bond_closing' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -385,8 +385,8 @@ Build completed successfully (21527 jobs).
 'Kpz.Fibre.integral_inner_fibL2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Fibre.fibL2_Sh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Fibre.fiber_anchored_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked the statements of 118 concrete chain theorems.
-Checked 15764 theorem declarations in 485 project modules. Transitive axioms: [propext, Classical.choice, Quot.sound]
+Checked the statements of 128 concrete chain theorems.
+Checked 38187 theorem declarations in 2371 project modules. Transitive axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Setting.Bond.U_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Setting.Bond.inner_U' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Setting.Bond.hasDerivAt_U' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -743,19 +743,810 @@ Checked 15764 theorem declarations in 485 project modules. Transitive axioms: [p
 'Kpz.Singlet.norm_coc_tlH_sub_win_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Singlet.factorize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Singlet.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Kpz.LaxFamily.wedge_dual_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.LaxFamily.wedge_dual_SU' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.LaxFamily.grp_conj_bar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.LaxFamily.wedge_dual_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Kpz.LaxFamily.wedge_dual_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.LaxFamily.wedge_dual_current_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.LaxFamily.wedge_dual_transfer_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.LaxFamily.wedge_dual_wall_strength' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Setting.Bond.UΛ_eq_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Setting.Bond.frameTransfer_eq_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Kpz.Experiment.bondTransferLaw_eq_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
-SingletChain.json: Kpz.Singlet.singletBondDiffusive matches its challenge statement; axioms [propext, Classical.choice, Quot.sound]
-SwapChain.json: Kpz.Headline.swap_chain_three_halves matches its challenge statement; axioms [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.exchange_timed_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.exchange_stationary_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.exchange_finite_height_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.exchange_not_kpz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.CommonScaling.stationary_of_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.CloseToColour.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.symmetric_rows_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.symmetric_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.exists_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.analytic_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.row_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.band_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.tail_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.damping_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.complex_error_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.harmonic_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.pairedGate_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.pairedGate_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.paired_fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.fusion_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.paired_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Casimir.real_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.rectangularRows_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.realGate_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.realGate_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.listUnitary_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.physical_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.rectangular_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.rectangular_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.rectangular_rows_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.Jet.Response.band_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.Jet.kernelLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.Jet.Response.reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.Jet.Response.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.HarmonicEstimate.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.permutation_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.permutation_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_finite_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.exterior_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.exterior_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.exterior_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.classical_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.classical_phase_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.CommonPhaseLimit.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Cell.Window.classical_generating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Cell.Window.distinct_rapidities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Cell.Window.classical_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.LocalProducts.compactApproximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.LocalApproximation.trigonometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.TrigonometricApproximation.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Cell.Frequency.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.DerivativeEstimate.globalProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_approximations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.swap_chain_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.uniformly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.of_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.schwartz_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.moment_rate_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.transfer_variance_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.zero_optimized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.zero_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_profile_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.wave_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.trial_amplitudes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.optimal_amplitudes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Optical.optimalGain_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.mixed_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_uniform_amplitudes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.SharpCurrent.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_optical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_current_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_frequency_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_moment_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.finite_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.strong_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.Convergence.lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.Convergence.sobolev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.Tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.gamma_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.profile_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.profile_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.profile_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.Convergence.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.CompactApproximation.gamma_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.gamma_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Gap.Quadratic.whole_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Gap.Quadratic.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Gap.Quadratic.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.paired_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.paired_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.paired_inverse_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.mixed_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.smearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.lift_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.cut_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.momentCoefficient_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_first_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_first_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.optical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Optical.smoothNormalizer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_constraint_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_first_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_first_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.rectangular_amplitudes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_rectangle_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.frequency_mixed_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_nonlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.residual_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.StrongLimit.residual_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Nonlinear.normalized_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Nonlinear.projection_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Nonlinear.residual_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_step_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.mixed_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.retained_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.profile_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.retained_average_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.retained_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.gamma_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.variance_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.exchange_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.Convergence.local_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.finite_slope_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.symmetricAverage_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Step.centre_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Sphere.Path.Heat.reflections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Sphere.Path.Heat.prefactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Sphere.Path.Heat.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Sphere.Dyadic.Converges.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Sphere.Path.Heat.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Sphere.Dyadic.SpectralLimit.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Sphere.Dyadic.SpectralLimit.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Sphere.Dyadic.SpectralLimit.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.shift_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.flow_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.transport_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Coordinates.scalar_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.partial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.partial_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.series_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.first_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.first_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.insert_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.symm_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.total_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.total_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.observable_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.observable_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.affine_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.factor_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.image_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.residue_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.conjugator_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.quotient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.insertion_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.conjugator_in_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.moved_in_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.overlap_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.line_overlap_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.line_overlap_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.line_cost_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.line_cost_square_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.pairLaw_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.pairLaw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.pairLaw_movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.PhaseWord.line_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Airy.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Airy.Equation.stationary_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Airy.Asymptotics.leading_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Airy.Asymptotics.remainder_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.TwoTails.no_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Airy.Asymptotics.two_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Airy.Asymptotics.tails_of_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Airy.Asymptotics.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.exchange_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.fixed_and_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Converges.fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Converges.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Converges.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Converges.integral_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Converges.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Converges.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Converges.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Converges.fixed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Converges.two_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.fixed_and_joint_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.separation_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Physical.current_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.VectorApproximation.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.VectorApproximation.bounded_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.VectorApproximation.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Physical.band_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.cartan_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.vector_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.wave_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.generator_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.projection_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.projection_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.green_weight_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.first_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.cross_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.cross_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.common_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.common_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.common_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.phase_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.phase_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.remainder_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.common_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.common_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.line_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.defect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.defect_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.absolute_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.defect_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.defect_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.defect_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.defect_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.defectCoefficient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.defect_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.defect_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Toda.defect_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.traverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.local_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.Marginal.accumulated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.Data.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.Data.exceptional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.Data.all_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.Data.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.Data.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Segment.Directions.length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Segment.Realized.multiple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.finiteHeight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.Data.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.stepSize_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.four_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.Data.height_tolerance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.Data.height_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.fitted_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.reject_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.JointImage.unitCost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.JointImage.height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.JointImage.finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.JointImage.height_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.JointImage.tolerance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.JointImage.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.exchange_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Reference.KpzLaw.origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Reference.KpzLaw.ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.Painleve.Height.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Trial.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.KpzZero.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.KpzInner.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.ReferenceIntegral.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.ColourZero.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.ColourInner.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.KpzOuter.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Reference.ColourLaw.origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Reference.ColourLaw.ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Reference.KpzLaw.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.HilbertIdeal.defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.HilbertIdeal.pressure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.HilbertIdeal.correction_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Basis.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Moving.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Moving.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Physical.physical_process' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Difference.growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Dynamics.arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Dynamics.real_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.circle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Kernel.estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.of_available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.Static.Family.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.Static.Family.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Clock.Data.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Segment.IntermediateLaw.estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Headline.Static.Family.Timed.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.Static.Family.Timed.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.Static.Family.Timed.effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Effective.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.endpoint_stretch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Endpoint.estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Block.variance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.changes.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Groups.Deletion.tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Groups.with_peaks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Groups.extra_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Restricted.half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Frame.endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Directions.square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.ColumnSquare.law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Segment.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Transport.factored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Driven.of_tracks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Driven.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.colSpace_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Projection.delete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Projection.square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Groups.ordered_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Groups.ProjectionLaw.restricted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.inverse_gram_distance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.inverse_gram_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.inverse_gram_ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Groups.ProjectionLaw.of_images' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Groups.ProjectionLaw.of_haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.harmonic_five_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Weights.drift_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Readout.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.CutLaw.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.DiskLaw.estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Law.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Law.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Law.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.UnitPhase.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Arc.Minor.poisson' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankData.majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Spectrum.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Spectrum.mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Holomorphic.majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.MatrixData.spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Holomorphic.disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.stretch_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Factored.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.ExactCutLaw.approximate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.CutLaw.of_sequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.CutLaw.of_lines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.MatrixInput.of_lines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Coordinates.step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Path.estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.site_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.site_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Track.column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Residual.quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.row_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Lines.trace_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.Holomorphic.mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Rectangle.two_paths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Rectangle.variance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Rectangle.covariance_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Rectangle.transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.auxiliary_draw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Rectangle.analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Rectangle.slope_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Rectangle.factored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Origin.readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.argument_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.fine_at_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Headline.Static.Family.timed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Rectangle.colour_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Rectangle.colour_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Threshold.of_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Effective.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Effective.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Effective.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Effective.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.Thermodynamic.height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.Thermodynamic.height_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.Thermodynamic.height_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.Thermodynamic.moment_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.Thermodynamic.two_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.two_observations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.nodes_checked' depends on axioms: [propext, Quot.sound]
+'Kpz.Profile.Painleve.curve_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.uniform_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Approximation.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Law.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Flags.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Planes.synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Planes.analysis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Planes.assemble' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Split.Valid.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Segment.control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.row_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.forward_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.forward_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.backward_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.backward_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Probe.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Probe.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Probe.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.BetaLaw.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.BetaLaw.inverse_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.BetaLaw.coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.BetaLaw.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.BetaLaw.inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.BetaLaw.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.BetaLaw.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.BetaLaw.recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.BetaLaw.of_unitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.UnitaryLaw.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Rotation.column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Rotation.inverse_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Rotation.positive_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Rotation.pair_angle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.Schur.Axis.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.constant_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.mass_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.exponential_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.kernel_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.zero_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.initial_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Axis.exact_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.mixed_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Picard.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Picard.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Picard.solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Picard.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.painleve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.weighted_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ScalarFlow.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.derivative_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.motion_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.Propagator.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.Propagator.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.shift_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.reversal_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.initial_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.unitary_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.W_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.move_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.move_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.HalfLine.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.block_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.transported_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.two_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.zero_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.continuous_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.expansion_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.ComplexKernel.canonical_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Cauchy.bottom' depends on axioms: [propext]
+'Kpz.Profile.UniformColour.Certificate.Square.Cauchy.side' depends on axioms: [propext]
+'Kpz.Profile.UniformColour.Certificate.Square.Cauchy.variation_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Cauchy.bottom_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Cauchy.side_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Cauchy.bottom_response' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Cauchy.side_response' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.Scatter.Gap.Quadratic.star_rtt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Gap.Quadratic.trace_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Gap.Quadratic.cyclic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Gap.Quadratic.linearized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.HastingsMcLeod.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.HastingsMcLeod.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Zoom.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.HastingsMcLeod.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Mesh.right_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.grid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.right_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Rectangle.tilt_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.real_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.real_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.ReferenceIntegral.exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.ReferenceIntegral.reweight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.ReferenceIntegral.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.stationaryHeight_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Rectangle.exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Rectangle.colour_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Rectangle.colour_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.Rectangle.stationary_gap_of_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.edge_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.weak_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.edge_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.power_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.uniform_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.edge_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.edge_variance_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.centered_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.variance_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Physical.scalar_variance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Angular.RankOne.Physical.physical_fluctuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Fluctuation.centered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.UniformColour.Certificate.Square.Angular.integrated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.Schur.kernel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.kernel_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Schur.density_integral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Tilt.P_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Tilt.G_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Tilt.P_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Tilt.G_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.curvatureWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Tilt.curvatureFlux_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.HastingsMcLeod.logSlope_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Weight.bound_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.Weight.bound_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.curvatureWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Ward.paired_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Ward.paired_inverse_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Ward.vertical_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.shiftCharge_split_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.shiftCharge_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.Ward.contraction_traceless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.strip_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.strip_trace_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.strip_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.strip_fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Scatter.RectangleModule.pairDistance_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.chords_simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.width_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.height_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.uniform_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.Angle.angle_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.contact_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.contact_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.Smear.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.integrated_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.smear_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.fusion_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.channel_angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Cut.JointRows.Continuation.uniform_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.Static.Comparison.first_comparison_of_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.Static.Comparison.physical_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.exchange_not_kpz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.exchange_stationary_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.exchange_finite_height_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Headline.exchange_timed_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.stationaryHeight_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kpz.Profile.Painleve.ReferenceIntegral.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingletChain.json: Kpz.Singlet.singletBondDiffusive matches its challenge statement; axioms [propext,
+ Classical.choice,
+ Quot.sound]
+SwapChain.json: Kpz.Headline.swap_chain_three_halves matches its challenge statement; axioms [propext,
+ Classical.choice,
+ Quot.sound]
 NoiseRing.json: Kpz.Noise.noiseDiffusion matches its challenge statement; axioms [propext, Classical.choice, Quot.sound]
 Checked 3 challenge configuration(s).
 

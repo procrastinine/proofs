@@ -1,0 +1,852 @@
+\chapter{Bond percolation with two exact counts}\label{app:bond}
+
+A gate budget fixes the number of draws, although a horizontal bond is present as soon as one draw hits it. A measurement budget fixes the number of vertical bonds themselves. We treat both constraints at once. To test for a barrier around the ring we let the height of the barrier vary with position. This keeps the number of bonds tested in each row small. We will also need connections from individual sites to that scale, for which an additive comparison of probabilities would lose the signal.
+
+\section{Arm bounds from published results}\label{app:bond:inputs}
+
+Write $h=1-e^{-g}$, $v=e^{-g}$, where $g>0$ is fixed. Write $P$ for the independent bond law with parameters $(h,v)$, on the plane or on the cylinder, and $\pi(r)=\pi_\square(r)$ for its planar one-arm probability as in \cref{sec:sq:perc}, with $\pi(0)=1$. All constants in this appendix can depend on $g$. Distances are in the maximum norm with the periodic distance in the first coordinate on the cylinder.
+
+\begin{lemma}[Two arm bounds]\label{lem:bond:published}
+There are $\beta>1$ and $0<\xi<1/6$ such that
+\[
+ P(\text{four alternating arms across radii $r,R$})\le C(r/R)^\beta
+ \quad(1\le r<R),\qquad \pi(R)\ge c R^{-\xi}.
+\]
+The four paths alternate cyclically between open primal and closed dual paths, and the annuli here are planar. For a single open arm across the same annulus there is an upper bound $C(r/R)^\gamma$ for some $0<\gamma<\min(\xi,\beta-1)$.
+\end{lemma}
+
+\begin{proof}
+For the ordinary square grid at density $1/2$, the four-arm upper bound is Garban's multiscale estimate \cite[Appendix B, Lemma B.1]{ss-garban}. The one-arm lower bound follows from \cref{thm:wind:arms}. The exponent improves on the estimate $\xi<1/4$ that one obtains directly from \cite[Propositions 6.10 and 6.12]{dcmt-fractal}.
+
+To change the aspect ratio of the grid, use Duminil-Copin, Li and Manolescu \cite[Theorem 1.4]{dclm-isoradial}. Their comparison is by constants for annulus probabilities, with one arm or any even number of alternating arms. At cluster weight one and critical parameter one, their edge odds for angle $\theta$ are
+$\sin((\pi-\theta)/3)/\sin(\theta/3)$. They run from infinity to zero and the odds for $\pi-\theta$ are reciprocal. Take rectangles inscribed in circles of radius one, with horizontal sides subtending the angle giving odds $h/(1-h)$, and tile the plane by translations. This is a doubly periodic isoradial embedding of our grid. Undoing the fixed linear rescaling changes the two radii by at most fixed factors: an arm crossing a larger annulus crosses every contained concentric subannulus, with the cyclic order preserved for several arms. For the upper bound take the inner radius larger and the outer smaller, treating bounded ratios trivially and increasing the inner radius to the theorem's fixed minimum if needed. For the lower bound take a fixed sufficiently large inner radius and an outer radius large enough to reach grid distance $R$, then open a fixed connected neighbourhood of the origin. These inclusions also handle the disc convention in Lemma B.1 and bounded changes at the rims. Finally closed dual circuits have uniformly positive probability in disjoint annuli of fixed large ratio by \cref{lem:sq:rsw,lem:sq:circuit}. Multiplying the probabilities of their absence gives the single-arm upper bound, with $\gamma$ decreased as necessary.
+\end{proof}
+
+\section{A comparison on sloping domains}\label{app:bond:compare}
+
+We use a short-bond law $P_*$ on $\Z_N\times\Z$. Independently in each layer $s$ make $G_s$ uniform draws among the $N$ horizontal bonds, with replacement, and keep every bond hit. Independently choose a uniform set of $m_s$ of the $N$ vertical bonds going up from that layer. Suppose
+\begin{equation}\label{eq:bond:counts}
+ |G_s-gN|+|m_s-vN|\le D
+\end{equation}
+for a fixed $D$. The two groups of bonds of a layer will be called rows in the expansion. Use coordinates twice the coordinates of bond midpoints, so the row heights are $2s$ and $2s+1$, and the circumference is $2N$. Distances between these points are integers. In descriptions of the geometry we use the original units unless indicated.
+
+\begin{lemma}[Moments for the two budgets]\label{lem:bond:moments}
+For $j$ distinct bonds of one row, put $e_i=\omega_i-P(\omega_i=1)$. Uniformly for $1\le j\le N/2$,
+\[
+ \left|\E_*\prod_{i=1}^j e_i\right|\le
+ \begin{cases}
+ C/N & j=1,\\
+ (C\sqrt{j/N})^j & j\ge2 .
+ \end{cases}
+\]
+Here $C$ can depend on $D$. In the second line the constant can be chosen independently of $D$ for $N$ sufficiently large depending on $D$.
+\end{lemma}
+
+\begin{proof}
+Use independent counts $Y_i$ that are Poisson of mean $G_s/N$ in a horizontal row and Bernoulli of mean $m_s/N$ in a vertical row. Conditioning their sum on its mean gives the desired row, with $\omega_i=\one_{\{Y_i>0\}}$. For $\varphi(u)=\E e^{iuY_i}$ and $|u|\le\pi$ we have
+\[
+ |\varphi(u)|\le e^{-cu^2},\qquad
+ |\E e_i e^{iuY_i}|\le C(D/N+|u|).
+\]
+Indeed the unconditioned mean of $e_i$ is $O(D/N)$, and $|e^{iuY_i}-1|\le |u|Y_i$. The conditioning probability is at least $c/\sqrt N$ by Stirling's formula. Fourier inversion as in \cref{lem:exact:moments} bounds the absolute moment by
+$C\sqrt N\int_{-\pi}^\pi [C(D/N+|u|)]^j e^{-cNu^2/2}\dd u$.
+This gives the second line by the Gaussian moment integral for $N\ge D^2$. For the first use the actual marginals $1-(1-1/N)^{G_s}$ and $m_s/N$.
+\end{proof}
+
+Here are the geometric conditions used in the comparison. Take a fixed finite number of tests, each asking for a connection between two sets of vertices inside an induced domain on the cylinder, by open bonds. Either answer can be prescribed. Let $E$ be the intersection of the prescribed events, $W$ the union of their bond sets and $W_s$ its rows. Let $w$ tend to infinity, with $w\le N/100$. Assume the following with fixed constants.
+\begin{enumerate}[label=(\roman*),nosep]
+\item There are $O(N)$ rows and $\abs{W_s}\le n$ in every row, where $w\le n\le c_* N$ and $n=O(w)$. The two terminal sets of each test have mutual distance at least $10w$.
+\item A terminal can be a single marked vertex. There are $j_0\le2$ distinct marks, mutually at distance at least $10w$, and each is required to make a connection. All other terminals and the inner vertex boundaries of all domains lie in a set $H$ at distance at least $10w$ from the marks. The inner vertex boundary consists of the domain vertices having a neighbour outside.
+\item In each row at most $K(r+1)$ points of $W_s$ have distance at most $r$ from $H$, for $0\le r\le w$, with a fixed $K$. This is why we use sloping or vertical sides.
+\end{enumerate}
+
+\begin{proposition}[Comparison with marked sites]\label{prop:bond:compare}
+For sufficiently small $c_*>0$,
+\[
+ \abs{P_*(E)-P(E)}=o\big(\pi(w)^{j_0}\big).
+\]
+The constant $c_*$ can be chosen using only $g,D,K$ and the bound on the number of tests. The comparison is uniform for fixed constants in the hypotheses.
+\end{proposition}
+
+\begin{proof}
+We give the details of the estimate since treating the two exact budgets as independent bonds on an entire square would give a large error.
+
+\emph{Pivotal points at several scales.} For $x\in W$ put $a_x=\min(w,\mathrm{dist}(x,H))$ and $l_x=\min(w,\mathrm{dist}(x,\{\text{marks}\}))$, using doubled coordinates and the usual convention for an empty set. Define
+\[
+ \Xi_x(r)=(1+\min(r,l_x,a_x))^{-(\beta-\gamma)}
+           (1+\min(r,l_x))^{-\gamma}\qquad(0\le r\le\infty).
+\]
+This function decays at the four-arm rate until reaching a boundary, then at the single-arm rate. It stops at a mark or at the cutoff $w$. It satisfies (P2),(P3) of \cref{def:exact:profiles} with absolute constants depending on the exponents. Indeed the two cutoffs are 1-Lipschitz. For cutoffs differing by at most $r$, the ratios $(1+\min(R,a))/(1+\min(r,a))$ for $R\ge r$ differ by at most a factor two, by separating the cases of both cutoffs above $r$, both below, and one on each side.
+
+For nonempty $T\subseteq W$ let $J_T(E)$ be as in \cref{app:exact:expansion}. We claim
+\begin{equation}\label{eq:bond:jt}
+ P(J_T(E))\le C^{|T|}\pi(w)^{j_0}\,\mathsf G(T),
+\end{equation}
+where $\mathsf G$ is the maximum directed tree weight defined before \cref{lem:exact:tele}, using these $\Xi$.
+
+For any $u\in T$ there is, on $J_T(E)$, a choice on the other bonds of $T$ making $u$ pivotal for some connection test. With $u$ open there is a simple terminal-to-terminal path through it. At least one of the two pieces goes to distance at least $4w$ from $u$ in original units. Inside a planar square about $u$ free of terminals and domain boundary, there are also two closed dual arms with $u$ closed. To see this, colour vertices by reachability from the first terminal set with $u$ closed. Edges separating the colours have closed bonds and their dual edges have even degrees at interior faces. They include $u^*$. No simple dual cycle through $u^*$ entirely inside the square is possible, since the open path with $u$ restored would cross that cycle exactly once with both ends outside. Thus after deleting $u^*$ its two ends cannot be connected inside the square, and each reaches the rim by parity. These dual paths and the two primal pieces are disjoint away from the pivotal crossing and alternate. The same argument works in any larger square containing $u$ in its interior and contained in the domain away from terminals.
+
+Use the clusters $\mathcal C(T)$ of \cref{lem:exact:elong}, with centres $x=c_C\in C$, diameter $d$ and isolation distance $D_C$. In doubled units use the annulus about $x$ from $16(d+1)$ to $\min(D_C,l_x)/16$. Ignore empty annuli. They contain no bond of $T$ and are disjoint: for incomparable clusters the outer radii are at most one sixteenth of the centre separation, and for a proper descendant its centre is within $d$ of $x$ and its outer radius is at most $d/16$. Within each annulus use four arms up to radius $a_x/4$ and one arm beyond $4(a_x+1)$, intersecting both ranges with the annulus. Indeed if the four-arm range is nonempty the square enlarged by two lattice spacings around that range is in the pivotal test's domain and avoids its terminals. For the outer range the long primal piece suffices even near the boundary. Cutting paths to the indicated annuli gives events of their bonds alone, shrinking the outer radii and enlarging the inner ones by a factor two to allow for the rims. All losses are by fixed factors. By \cref{lem:bond:published}, independence gives for each cluster a factor bounded by $C$, and for $d\le D_C$ by
+\[
+ C\,\Xi_x(D_C)/\Xi_x(d).
+\]
+This follows by multiplying the two powers on the portions below and above $a_x$ up to $\min(D_C,l_x)$, since the discarded ratios at the split and endpoints are bounded. If a portion is empty its contribution is one.
+
+\emph{Keeping the marked arms.} Some choice on $T$ realizes $E$. Hence every mark sends an open arm at least to radius $w$ in doubled units. About each mark omit the radial intervals $[r/4,4r]$ for distances $r$ from that mark to points of $T$, and omit a fixed microscopic initial interval. The cluster annuli lie entirely in the omitted intervals, since their centres belong to $T$ and their radii are at most one sixteenth of the distance to each mark. Use the remaining radial intervals up to $w$ for single arms, shrinking both ends inwards by fixed factors for integral rims and disjoint bond supports. Intervals lost altogether in this operation have bounded ratio before shrinking. There are at most $|T|+1$ remaining intervals and the sum of the logarithmic widths of all gaps is $O(|T|+1)$. For each retained interval $[a,b]$ the probability costs at most $C\pi(b)/\pi(a)$ by \cref{lem:sq:arms}(b), converting to original coordinates and rounding using part (a). By \cref{cor:sq:arms}(a) the product of inverse ratios over the gaps is at most $C^{|T|+1}$. Thus the extra factors are at most $C^{|T|+1}\pi(w)$ per mark. Their supports for different marks are disjoint. The cluster factors now telescope by the proof of \cref{lem:exact:tele}, which uses only (P1),(P2) and \cref{lem:exact:elong}, giving \eqref{eq:bond:jt}. The integer metric and the planar lifts in that proof and \cref{lem:exact:add} apply on the cylinder of circumference $2N$ to any subset of points, including our bond midpoints.
+
+\emph{Summation over rows.} Put $b_s=\sum_{y\in W_s}\Xi_y(\infty)$ and $B_s(X)=\sum_{y\in W_s}\Xi_y(\mathrm{dist}(y,X))$ for $X$ outside row $s$. By (iii) and dyadic summation, $\sum_{y\in W_s}(1+a_y)^{-(\beta-\gamma)}\one_{\{a_y<w\}}\le C$, since $\beta-\gamma>1$. Hence
+\begin{equation}\label{eq:bond:base}
+ b_s\le C\Big(n w^{-\beta}+w^{-\gamma}
+      +\sum_{\text{marks }z}(1+|s-z_2|)^{1-\beta}\one_{\{|s-z_2|<w\}}\Big).
+\end{equation}
+Here $s,z_2$ are doubled heights. For $l_y<w$ one has $a_y=w$ and the sum along the row of $(1+\mathrm{dist}(y,z))^{-\beta}$ gives the last term. Since $n=O(w)$, $\sup_s b_s=O(1)$ and $\sum_s(b_s+b_s^2)=o(N)$.
+
+For $1\le r<w$ we have
+\[
+ \Xi_y(r)\le (1+r)^{-\beta}
+       +(1+a_y)^{-(\beta-\gamma)}\one_{\{a_y<w\}}
+       +(1+l_y)^{-\beta}\one_{\{l_y<w\}} .
+\]
+The last two terms have bounded sum on each row. Consequently adding $p\ge1$ points in the same row raises the sum of the profiles over the remaining sites by at most $Cp$, by summability of the first term along the row. For a point $x$ outside row $s$ there are numbers $d_s(x)\ge0$ such that
+\begin{equation}\label{eq:bond:pack}
+ B_s(X)+B_s(X)^2\le C(b_s+b_s^2)+\sum_{x\in X}d_s(x),
+ \qquad \sum_{s:\,x\notin W_s}d_s(x)\le C(n+w).
+\end{equation}
+Indeed $\Xi_y(r)-\Xi_y(\infty)$ vanishes for $r\ge w$. With $r=\mathrm{dist}(y,X)<w$, the sum of the last two terms above and its square are bounded by $C\sum_{x\in X}\one_{\{|s-x_2|<w\}}$. For the first term and its square charge to each $x\in X$ at most
+\[
+ C\sum_{y\in W_s:\,\norm{y-x}<w}
+ \big((1+\norm{y-x})^{-\beta}+n(1+\norm{y-x})^{-2\beta}\big),
+\]
+using Cauchy--Schwarz on at most $n$ sites for the square. Summing in $s$ gives $O(w+n)$ since $\beta>1$ and the number of points at distance $k$ is $O(k)$.
+
+The multilinear expansion of \cref{prop:exact:expand} is valid at different product means for different bonds. Indeed the multilinear polynomial of the event has coefficients $\E_P\partial_T\one_E$ when expanded at those means. By \cref{lem:exact:coef,lem:bond:moments} and \eqref{eq:bond:jt}, the error divided by $\pi(w)^{j_0}$ is at most
+\[
+ \sum_{\emptyset\ne T\subseteq W}\mathsf G(T)\prod_s u(|T\cap W_s|),
+ \qquad u(0)=1,\quad u(1)=C/N,\quad u(j)=(C\sqrt{j/N})^j\quad(j\ge2).
+\]
+We verify the summation including singletons. With $B=B_s(X)$, \cref{lem:exact:add} and the same-row estimate give
+\[
+ \sum_{\substack{U\subseteq W_s\\|U|=j}}
+ e^j u(j)\frac{\mathsf G(X\cup U)}{\mathsf G(X)}
+ \le\frac{C_1^j u(j)}{j!}\,B(B+C_1j)^{j-1}.
+\]
+Indeed sum in all orders of addition and divide by $j!$. The $j=1$ term is $O(B/N)$. For $j\ge2$ use $(B+C_1j)^{j-1}\le 2^{j-1}(B^{j-1}+(C_1j)^{j-1})$ and $j!\ge(j/e)^j$. The two resulting terms are at most
+\[
+ (C_2 B/\sqrt{jN})^j,\qquad
+ (B/j)(C_2\sqrt{j/N})^j .
+\]
+The second sum is $O(B/N)$ if $C_2\sqrt{n/N}\le1/2$. In the first sum put $z=C_2 B/\sqrt N$. For $j=2k,2k+1$ with $k\ge1$, $j^{j/2}\ge k!$, so it is at most $(1+z)(e^{z^2}-1)$. Including the empty set, the log of the row sum is thus at most $C_3(B+B^2)/N$ (use $z\le1$ and $z>1$ separately).
+
+For clarity, sum backwards from the last row. For a suffix $S$ and points $X$ in earlier rows, the sum including its empty choice with weights $\mathsf G(X\cup T)/\mathsf G(X)$ is at most
+\[
+ \exp\left\{\frac{C_4}N\sum_{s\in S}(b_s+b_s^2)
+       +\frac{C_3}N\sum_{x\in X}\sum_{s\in S}d_s(x)\right\}.
+\]
+This follows by induction as in \cref{prop:exact:transfer}. Adding $U$ in the first row of $S$ costs at most $e^{|U|}$ in the bound for subsequent rows by \eqref{eq:bond:pack} for $n+w$ sufficiently small compared with $N$. The row sum and \eqref{eq:bond:pack} give the stated bound. At $X=\emptyset$ subtract one. By \eqref{eq:bond:base} the result is $o(1)$.
+\end{proof}
+
+\section{Crossings of the whole cylinder}\label{app:bond:life}
+
+We record two ways to apply the comparison. Coordinates are again in original units. A diamond of radius $r$ about $(x,t)$ means the lattice vertices with $|y-x|_N+|s-t|\le r$. When a diamond is a target we use only its inner vertex boundary. A path arriving from outside hits this rim first. The rim, and the boundary of any vertical strip capped by lines of slopes $\pm1$, have $O(r'+1)$ points within distance $r'$ in any one row, with the same bound for the number of nearby bond midpoints. Indeed a line of slope $\pm1$ contributes an interval of length at most $4r'$ in a horizontal slice of its $r'$-neighbourhood, and a vertical line contributes at most $2r'$. Bounded lattice rounding enlarges these lengths by $O(1)$.
+
+\begin{lemma}[Two tests for the exact law]\label{lem:bond:barrier}
+Under \eqref{eq:bond:counts} the following hold.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For $1\le r\le N$, the probability that a vertex has an open arm to distance $r$ is at most $C\pi(r)$.
+\item For any fixed $\delta>0$ a slab of height $\lfloor\delta N\rfloor$ has probability at least $c_\delta>0$ of no bottom-to-top crossing, for all large $N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $r$ at most a sufficiently small constant times $N$, use the connection from the centre to the boundary of a diamond of radius $r$, with $w=\lfloor r/100\rfloor$. Its independent probability is at most $\pi(\lfloor r/2\rfloor)\le C\pi(r)$ and it is necessary for the arm. Apply \cref{prop:bond:compare} with one mark. The estimate for bounded radii follows by increasing the constant. For larger $r$ stop at a fixed small fraction of $N$ and use \cref{lem:sq:arms}(a).
+
+(b) We give the construction also for later use. On the circumference take $f(x)$ equal to a constant plus the distance to the nearest of $m$ equally spaced points. Here $m$ is fixed so large that $N/(2m)<\delta N/3$. Translate vertically to put the graph of $f$ in the middle half of the slab. For a sufficiently small fixed $\varepsilon>0$ take $b=\lfloor\varepsilon N\rfloor$ and the induced band
+\[
+       D_f=\{(x,t): |t-f(x)|\le b\}.
+\]
+Test connection between its two rims, defined by $t-f(x)\le-b+2$ and $t-f(x)\ge b-2$. Because $f$ is 1-Lipschitz, every slab crossing has a subpath joining them inside $D_f$. Their mutual distance is at least $b-2$. With $w=\lfloor b/100\rfloor$, each row has $O(mb)$ tested bonds, and condition (iii) holds with $K=O(m)$ independently of $\varepsilon$. Thus \cref{prop:bond:compare} applies for $\varepsilon$ sufficiently small depending on $m$.
+
+Under $P$ the probability of no such connection is bounded below independently of $N$. Here are details of the dual construction. Put $a=\lfloor b/100\rfloor$, partition the circle into intervals of lengths between $a$ and $2a$ with endpoints $x_i$ on dual columns, and put $t_i$ at a nearest dual height to $f(x_i)$. Require closed dual horizontal crossings of
+\[
+ [x_i-a,x_{i+1}+a]\times[t_i-a,t_i+a]
+\]
+and closed dual vertical crossings of $[x_i-a,x_i+a]\times[t_i-5a,t_i+5a]$. The latter cross both neighbouring horizontal paths since $|t_i-t_{i-1}|\le2a+1$. All lie within distance $b/2$ in height of $f$. By \cref{lem:sq:rsw,lem:sq:planar} and Harris's inequality their joint probability is at least $c^{O(N/a)}$. Repeating the dual paths in the planar lift gives a connected closed dual set going arbitrarily far to both sides. A rim-to-rim path could be extended vertically outwards at both ends without meeting that set on the extensions. In a rectangle wide enough for the extended path, a left--right portion of the dual set would have to cross the original path, which is impossible. The comparison transfers this positive lower bound.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:nn-linear}]
+Use \cref{lem:row-graph,thm:generic-rank}. By translating heights, $\{\tau>t\}$ is the event of a path from row $0$ to row $t$ with ordinary bonds. We may add independent layers in both time directions with the same budgets, because any path from below row 0 to above row $t$ has a subpath in the slab, stopped on first arrival at row $t$ after its last visit to row 0. The latter subpath uses no horizontal edge of row $t$.
+
+For a lower bound take a diamond of radius $5t$ centred at the origin and test a connection inside it between two smaller diamonds of radius $\lfloor t/2\rfloor$ centred at heights $-2t$ and $2t$ on its axis. A vertical crossing of $[-\lfloor t/4\rfloor,\lfloor t/4\rfloor]\times[-2t,2t]$ suffices. Thus the independent probability is bounded below by \cref{lem:sq:rsw}. With $w=\lfloor t/100\rfloor$ the comparison gives a uniform positive bound for $t$ large and $t\le cN$. For $t=\lfloor c'N\rfloor$ we can fit $k\ge c''N/t$ disjoint copies in space. Failure in all has probability at most $(1-c_0)^k$. Indeed these increasing connection indicators on disjoint bonds are pairwise negatively correlated by \cref{cor:ac:layer}(a), and the same holds between any one and the union of any earlier ones. Taking complements and iterating proves the claim. The proof of that corollary applies to our law by using only the allowed horizontal pairs and the specified number of draws in each row. Taking $c'$ sufficiently small makes the failure probability arbitrarily small.
+
+For the upper bound use \cref{lem:bond:barrier}(b) with $\delta=1$. Each of the $\lfloor t/N\rfloor$ successive slabs must cross. Those events are independent since horizontal bonds of a final row are unnecessary. This gives $\Pr(\tau>t)\le(1-c_1)^{\lfloor t/N\rfloor}$. Summing proves the mean bound and the same estimates give the quantiles. The entropy limit follows from \cref{thm:large-d-entropy}.
+\end{proof}
+
+\begin{remark}[Smaller boxes with fewer draws]\label{rem:bond:depleted}
+For tests of width and height $O(b)$ with $b\to\infty$, $b=o(N)$, $w\asymp b$, the conclusion of \cref{prop:bond:compare} still holds with $D=\varepsilon_0 N/b+2$ for sufficiently small fixed $\varepsilon_0>0$ depending on the geometry and $g$. Indeed the Gaussian integral in \cref{lem:bond:moments} gives $(C(\sqrt{j/N}+D/N))^j$ for $j\ge2$ and the marginal error is $O((1+D)/N)$. Thus in addition to the previous weights, allowing a larger $C$, we must sum $(C\varepsilon_0/b)^j$ for $j\ge1$. In the ordered tuple estimate these add at most
+$e^{C'\varepsilon_0 B/b}-1+C'\varepsilon_0 B/b$
+by the same split, using $\sum_{j\ge1}(C''\varepsilon_0/b)^j/j=O(\varepsilon_0/b)$ for the second part. The log bound gains at most $C\varepsilon_0 B/b$. For this linear term,
+$B_s(X)\le b_s+C\sum_{x\in X}\one_{\{|s-x_2|<w\}}$
+by the same-row summability argument, since $\sum_{y\in W_s}(1+\norm{y-x})^{-\beta}\le C$ also for $x$ off the row. The extra future cost per inserted point in the induction is at most $C\varepsilon_0 w/b$, which can be made smaller than $1/2$, while the old cost is $o(1)$. The extra exponent at $X=\emptyset$ is $O(\varepsilon_0\sum_s b_s/b)=o(1)$ by \eqref{eq:bond:base} on $O(b)$ rows.
+\end{remark}
+
+\section{The distribution on the scale of the ring}\label{app:bond:law}
+
+To compare a crossing of an entire slab we must use all $N$ bonds of a
+row. In addition, its top and bottom edges are flat. We first give a
+different expansion in which each row contributes at most two bonds.
+This limits how many of the points in the expansion can be close to a
+given bond. Then we treat the two edges of the slab by reflection.
+
+\begin{lemma}[Changing the law of one row]\label{lem:bond:second}\leanmark{full}{lem:bond:second}
+Let $N\ge2$ and let $Q$ be an exchangeable law on $N$ bonds.
+Write $K$ for the number present, $q=\E_Q K/N$, $P_q$ for the
+independent law of the same density and $X$ for its count.
+Suppose $K$ is smaller than $X$ in convex order, meaning that
+$\E_Q F(K)\le\E F(X)$ for every function with nonnegative second
+differences. There are numbers $0\le d_j\le q(1-q)/N$, $0\le j\le N-2$,
+such that for every function $f$ of the bonds,
+\begin{equation}\label{eq:bond:taylor}
+  \E_{P_q} f-\E_Q f
+     =\sum_{x\ne y}\E_{P_q}
+       [d_{K_{xy}}\partial_{\{x,y\}} f],
+ \qquad K_{xy}=\sum_{z\notin\{x,y\}}\omega_z .
+\end{equation}
+The sum uses ordered pairs. Both exact rows in \eqref{eq:bond:counts}
+satisfy the hypothesis, including if each gate draw is independently
+omitted with its own prescribed probability.
+
+\end{lemma}
+
+\begin{proof}
+We first verify the hypothesis. A fixed count works by convexity.
+For the gates let $b$ be the chance of selecting each particular
+bond at the next draw, so $0\le Nb\le1$. A count $j$ increases by
+one with probability $b(N-j)$. Thus the operator on count tests is
+\[
+ TF(j)=F(j)+b(N-j)\Delta F(j),\qquad
+ \Delta F(j)=F(j+1)-F(j).
+\]
+It preserves convexity, since
+\[
+ \Delta^2 TF(j)=(1-b(N-j))\Delta^2F(j)
+                  +b(N-j-2)\Delta^2F(j+1)
+\]
+with the last term absent at $N-2$. If $B(q)=\E F(X)$,
+then $B'(q)=N\E\Delta F(X_{N-1})$ and
+$B''(q)=N(N-1)\E\Delta^2F(X_{N-2})$, by differentiating in
+each independent probability. Here $X_i$ has law $\mathrm{Bin}(i,q)$.
+Also $\E[(N-X)G(X)]=N(1-q)\E G(X_{N-1})$ by marking a failure.
+Consequently for convex $F$,
+\[
+ \E TF(X)=B(q)+b(1-q)B'(q)\le B(q+b(1-q)).
+\]
+Since the mean fraction increases from $q$ to $q+b(1-q)$ for
+\emph{any} input law of mean $Nq$, induction from the empty row
+proves the comparison. In particular the final density is
+$1-\prod_i(1-b_i)$.
+
+For the identity let $f_j$ be the mean of $f$ on uniform
+$j$-subsets. For $H_j(k)=(k-j-1)_+$ set
+$c_j=\E H_j(X)-\E_Q H_j(K)$. Summing twice gives
+\[
+ f_k=f_0+k\Delta f_0+\sum_{j=0}^{N-2}H_j(k)\Delta^2 f_j .
+\]
+Thus the difference of expectations is $\sum_j c_j\Delta^2 f_j$.
+We claim
+\[
+ 0\le c_j\le (N-1)q(1-q)\Pr(X_{N-2}=j).
+\]
+The lower bound is the hypothesis. For the upper bound, at $k=j+1$
+either slope $0,1$ supports $H_j$. With $m=Nq$, for both $i=j,j+1$,
+\[
+ H_j(k)-H_j(m)\le(k-m)\one_{\{k>i\}},\qquad
+ c_j\le\E[(X-m)\one_{\{X>i\}}]=Nq(1-q)\Pr(X_{N-1}=i).
+\]
+Here we used Jensen's inequality, and marked a success or a failure
+to get the last equality. Average these two bounds with weights
+$(N-1-j)/N,(j+1)/N$. Indeed marking one of $N-1$ trials gives
+\[
+ (N-1-j)\Pr(X_{N-1}=j)+(j+1)\Pr(X_{N-1}=j+1)
+   =(N-1)\Pr(X_{N-2}=j).
+\]
+
+In a uniform permutation take the next bond after the first $j$
+to obtain $\Delta f_j$. Taking two successive bonds, in either order,
+gives
+\[
+ \Delta^2 f_j=\frac1{N(N-1)}
+      \sum_{x\ne y}\E_{N-2,j}\partial_{\{x,y\}} f ,
+\]
+where the expectation uses a uniform $j$-subset off $x,y$. Therefore
+\eqref{eq:bond:taylor} holds with
+$d_j=c_j/(N(N-1)\Pr(X_{N-2}=j))$, taking $0/0=0$.
+\end{proof}
+
+\begin{corollary}[An additional change in density]\label{cor:bond:shift}
+In \cref{lem:bond:second} let $p$ be a second density.
+If $p,1-p$ are bounded below and $|p-q|\le D/N$ for fixed $D$,
+there are functions $a_U$ of the bonds off $U$, independent of $f$,
+such that
+\[
+ \E_Q f-\E_{P_p} f
+   =\sum_{1\le |U|\le2}\E_{P_p}[a_U\partial_U f],
+ \qquad \|a_U\|_\infty\le C/N .
+\]
+\end{corollary}
+
+\begin{proof}
+The density of $P_q$ relative to $P_p$ on any subset of
+coordinates is at most $(1+C D/N)^N$. Use this off each pair.
+Changing $P_p$ to $P_q$ one coordinate at a time also gives first
+differences with coefficients bounded by $|q-p|$ times the same
+density bound.
+\end{proof}
+
+For the horizontal draws of \eqref{eq:bond:counts},
+$1-(1-1/N)^{G_s}=h+O(1/N)$, and the analogous estimate for the
+vertical density follows directly from the budget. Thus \cref{cor:bond:shift} applies to both rows about $P$.
+
+\begin{lemma}[Arms near either end of the slab]\label{lem:bond:cap}
+There is a $\mu>1$ such that under $P$ the probability of three
+alternating arms in a half-annulus of radii $r,R$ centred on a
+horizontal boundary is at most $C(r/R)^\mu$. Either order of colours
+is allowed. The same upper bound holds for four alternating arms in a
+full annulus.
+\end{lemma}
+
+\begin{proof}
+At density $1/2$ on the ordinary square lattice, six alternating arms
+require disjoint occurrence of the five-arm event of colours $10101$
+and an arm of colour $0$. Indeed their witnesses use disjoint bonds.
+By \cref{ext:ac:reimer}(b), Duminil-Copin, Manolescu and Tassion
+\cite[Proposition 6.6, (6.6)]{dcmt-fractal} and the power upper bound
+for one arm, the probability is at most $C(r/R)^{2+\epsilon}$ for
+some $\epsilon>0$. The six-arm case of the comparison in
+\cref{lem:bond:published} gives this bound for $P$.
+
+Place two independent copies of the half-annulus on opposite sides of
+a horizontal line, with a fixed gap of several lattice spacings. In the
+second copy reflect and exchange primal and dual, translating by half
+a lattice spacing in each coordinate to align the grids. This preserves
+the law because $h+v=1$. The bonds specifying the two events are disjoint.
+If both occur, the two triples have complementary colours at the two
+joins and give six alternating arms around the midpoint, restricting to
+radii $4(r+4)$ and $R/4$ to allow for the gap and rounding. Thus the
+square of the probability has the six-arm bound, up to a constant.
+This also allows bounded adjustments to the boundary for primal and
+dual paths. Take $1<\mu<\min(1+\epsilon/2,\beta,2)$ by
+\cref{lem:bond:published}.
+\end{proof}
+
+\begin{proposition}[Comparison on the full cylinder]\label{prop:bond:whole}
+Let $E_t$ be the event of a crossing from row $0$ to row $t$ and
+$w=\min(N,t)$. Under \eqref{eq:bond:counts}, for $t\ge1$ and large $N$,
+\[
+  |P_*(E_t)-P(E_t)|
+    \le \exp\{Ct(w^{-\mu}+Nw^{-2\mu})\}-1 .
+\]
+\end{proposition}
+
+\begin{proof}
+Expand each row expectation as the sum of its independent expectation
+and the difference in \cref{cor:bond:shift}. The row functions $a_U$
+are independent of the argument of the difference operator and use only
+their own row. The operators for distinct rows therefore commute.
+Multiplying the formulas gives
+\begin{equation}\label{eq:bond:two-row}
+ |P_*(E_t)-P(E_t)|\le
+ \sum_{\substack{\emptyset\ne T\subseteq W\\|T\cap W_s|\le2\ \forall s}}
+       (C/N)^{\#\{s:T\cap W_s\ne\emptyset\}}P(J_T(E_t)).
+\end{equation}
+Here $W$ is the whole bond set of the slab, with doubled coordinates
+as in \cref{app:bond:compare}. Indeed
+$|\partial_T\one_{E_t}|\le2^{|T|}\one_{J_T(E_t)}$ and there are at most
+two points per contributing row.
+
+\emph{Alternating arms at a pivotal bond.}
+Under $P$ we claim that
+\[
+      P(J_T(E_t))\le C^{|T|}\mathsf G(T),
+ \qquad \Xi_x(r)=(1+\min(r,w))^{-\mu}\quad\text{for all }x .
+\]
+Write lengths temporarily in original units. With a pivotal bond open
+take a simple open crossing through it. With the bond closed colour
+vertices by reachability from the bottom. The two extreme rows are
+each monochromatic, of different colours. Thus the dual edges crossing
+bonds between colours have even degree at every dual vertex and stay
+in the slab. All their bonds are closed. Take a simple dual cycle in
+this set through the dual of the pivotal bond. It meets the open
+crossing exactly once, so it must wind round the cylinder. Indeed a
+contractible simple cycle bounds a disc disjoint from both rims. This
+also shows that the two pieces of the open crossing are on opposite
+sides of the cycle.
+
+Consequently, around the pivotal bond we have four alternating arms
+up to its distance from the nearer rim, stopping in any case at $w/16$.
+For the remaining scales use a half-box about the projection on the
+nearer rim. Take an outer radius at most $w/16$ and an inner radius at
+least four times the distance to that rim plus a fixed rounding margin.
+Cut the dual cycle at its first exits in both directions from the
+half-box. If the part of the open crossing going to the near rim also
+exits the box, we still have four alternating arms in the full annulus,
+by extending the field independently outside the slab. Otherwise this
+part joins the pivotal crossing to the flat side inside the box. The
+simple dual arc divides the box in two, and this part is on the side
+incident to the flat side. The open piece going to the far rim starts
+on the opposite side and cannot meet the arc again. Its first exit is
+therefore between the two dual exits on the other three sides. Restrict
+to the half-annulus by taking the last exits from the inner box. These
+three arms alternate in the required order. The alternative between
+four arms and three arms is made separately for each annulus.
+
+Use these bounds inside the disjoint cluster annuli in the proof of
+\eqref{eq:bond:jt}, with $l_x=w$. For each cluster use its centre as
+the pivotal bond under a choice of the other values in $T$. Keep the
+four-arm portion up to a quarter of the distance to the rim, and use
+the half-annulus portion beyond four times this distance plus a fixed
+margin. The shift of centre is at most a quarter of the latter inner
+radius. A further fixed factor at each end makes the two supports
+disjoint and contained in the original annulus, free of $T$. Only a
+bounded ratio of radii is lost. By \cref{lem:bond:cap}, the cluster
+factor is bounded by $C$ and, for diameter $d\le D_C$, by
+$C\Xi_x(D_C)/\Xi_x(d)$. This includes bounded $w$. Telescoping as
+in \cref{lem:exact:tele} proves the claim.
+
+\emph{Summation with at most two points in a row.}
+Use $B_s(X)$ as in \eqref{eq:bond:pack} and put
+$b=N(1+w)^{-\mu}$. We show that for any $X$ off row $s$ with at most
+two points at each height there are bounds independent of $X$ of the form
+\[
+ B_s(X)+B_s(X)^2\le C(b+b^2)+\sum_{x\in X} d_s(x),
+ \qquad \sup_x\sum_{s\ne x_2}d_s(x)=o(N).
+\]
+The part above $b$ in the estimate for $B_s(X)$ can be
+bounded by summing over the closest points of $X$ at distance
+less than $w$, breaking ties in any way. For a fixed $x$ with
+$h_x=|s-x_2|\ge1$, summing $(1+\|y-x\|)^{-a}$ over the row gives
+at most $C_a h_x^{1-a}$ for $a>1$. This gives the linear estimate
+with $a=\mu$.
+
+For the square, split the closest points according to
+$h_x\le\sqrt N$ and $h_x>\sqrt N$. The first part of the sum
+is at most $C N^{1-\mu/2}$ because there are at most two
+points at each height. Bound its square by this upper bound
+times the sum itself. For the second part use Cauchy--Schwarz
+over the $N$ bonds in the row, then the row estimate with
+$a=2\mu$. Thus for $1\le h_x\le w$ we can take
+\[
+ d_s(x)=C\left(h_x^{1-\mu}
+      +\one_{\{h_x\le\sqrt N\}}N^{1-\mu/2}h_x^{1-\mu}
+      +\one_{\{h_x>\sqrt N\}}N h_x^{1-2\mu}\right),
+\]
+and zero otherwise. Each of the three terms sums to at most
+$C N^{2-\mu}$ over $s$. It is here that $\mu>1$ matters.
+
+For an empty choice, one bond or two bonds in row $s$, the sum of
+the ratios $\mathsf G(X\cup U)/\mathsf G(X)$ with the respective weights
+$1,C/N,C/N$ and the extra factor $e^{|U|}$ is at most
+$1+C'(B_s(X)+B_s(X)^2)/N$. This follows from \cref{lem:exact:add}
+and $\sum_{j\ge1}j^{-\mu}<\infty$ for the second bond. Now sum
+backwards as in \cref{prop:bond:compare}. The total future exponent
+per inserted point is $o(1)$ by the preceding display and is absorbed
+by the extra factor $e$. There are at most $2t+1$ rows. Removing the
+empty term gives the result.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:nn-law}]
+Take $1/\mu<a<1$. For $N^a\le t\le C_0N\ln N$ the exponent in
+\cref{prop:bond:whole} is at most a constant times
+\[
+       N^{-a(\mu-1)} + N^{1-a(2\mu-1)}+N^{1-\mu}\ln N .
+\]
+All terms decay polynomially. For $t<N^a$ both crossing probabilities
+are within $C\exp(-cN^{1-a})$ of one, by the disjoint diamond tests of
+\cref{thm:nn-linear} at $\lceil N^a\rceil$. For the remaining times
+both probabilities are at most $Ce^{-ct/N}$ by the slab argument
+there, also valid under $P$. This proves the uniform comparison.
+Integrating the same bounds against $q x^{q-1}\dd x$ for $x=t/N$,
+or using the integer part of $Nx$, proves the moment comparison.
+\end{proof}
+
+\section{A criterion using a single annulus at a time}\label{app:bond:criterion}
+
+There is a version of the comparison that makes no reference to
+planarity. It separates the geometry of the observable from the
+effect of conserving the number of bits. For example, in a different
+lattice model one can check one local condition under the independent
+law without analysing any event involving several pivotal bits.
+
+Consider $t\le K N$ independent rows on the same $N$ columns. Give the
+columns an integer distance for which at most $m$ columns are at any
+one distance from a specified column. Use the maximum of column
+distance and row separation for the bits. In row $s$ let the exact
+law be exchangeable with count smaller in convex order than the
+binomial count of the same mean. Write $P_*$ for the resulting law
+and $P$ for the independent law of the same marginals. The rows can
+have different densities. Write $J_T(f)$ for the event that for
+each $x\in T$ there is a filling of $T$ in which changing $x$ alone
+changes $f$. For a single bit $x$ and a region $U$ excluding $x$,
+test whether $x$ can change $f$ with the sample on $U$ held fixed
+and all other bits off $U$ freely chosen.
+
+\begin{theorem}[Equivalence for row constraints]\label{thm:bond:criterion}\leanmark{step}{thm:bond:criterion}
+For $|f|\le1$ the difference $|\E_*f-\E_P f|$ tends to zero
+uniformly under either of the following hypotheses, with fixed
+$K,m$ and fixed parameters in the hypothesis.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For some nonnegative nonincreasing $q$ with
+$\sum_{j\ge0}q(j)<\infty$, all sets $T$ containing either zero or two bits in each row satisfy
+\begin{equation}\label{eq:bond:insertion}
+       P(J_T(f))\le \prod_{x\in T}q(l_x).
+\end{equation}
+Insert the pairs in decreasing row order, their members in either
+of the two orders. Here $l_x$ is the distance to the nearest earlier
+bit, capped at $N$, starting with $N$.
+\item For some integer $B\ge4$ and $\nu>1$, for every $x$ and
+$r=B^j$, $R=B^{j+1}\le N$, $j\ge0$, the test above on
+$U=\{z:2r\le d(x,z)<R/8\}$ succeeds with probability at most
+$B^{-\nu}$ under $P$.
+\end{enumerate}
+In (a) the estimate need only hold for one ordering within each pair
+chosen in advance. With either hypothesis a bound for the difference,
+for sufficiently large $N$, is
+\[
+   \exp\{Ct(q(N)+Nq(N)^2)\}-1,
+   \qquad q(l)=B^{2\nu}(1+l)^{-\nu}\ \text{in (b)} .
+\]
+\end{theorem}
+
+\begin{proof}
+To deduce (a) from (b), let $n_R$ be the maximum size of an
+$R$-separated subset of $T$. Take such a subset and discard centres
+having a point of $T$ at distance in $[r,R/4)$. Each discarded
+centre supplies one extra point for an $r$-separated set, keeping
+all the original centres. Indeed the extra points for different
+centres have distance at least $R/2$ from one another. At most
+$n_r-n_R$ tests are lost. The remaining annuli are disjoint, also
+across scales. A centre of a smaller test lies either within $r$
+of the larger centre or at distance at least $R/4$, and its test
+has outer radius at most $r/8$. No test touches $T$, so $J_T(f)$
+requires all of them. Also $n_R\ge\#\{x:l_x\ge R\}$ since those
+bits are mutually $R$-separated. Summing over scales and telescoping
+the losses gives at least
+\[
+                 \sum_{x\in T}\lfloor\log_B l_x\rfloor-|T|
+\]
+tests. Use independence and $1+l_x\le B^{1+\lfloor\log_B l_x\rfloor}$
+to obtain \eqref{eq:bond:insertion}.
+
+For (a), use \eqref{eq:bond:taylor} in each row. In
+\eqref{eq:bond:two-row} only pairs remain. Given the previously
+inserted set $X$, let $B_s$ be the sum over the new row of
+$q$ at the capped distance to $X$, taking $q(N)$ when $X$ is
+empty. Including the weight $C/N$ and a factor $e^2$ per pair,
+the cost of the choices in this row is at most
+$1+C(B_s^2+B_s)/N$. Indeed the second bit costs at most its
+original weight plus $q$ at the distance to the first bit, and
+the latter sums to a constant. The same bound works for a choice
+of either order by summing over both.
+
+Put $a_h=m\sum_{i\ge0}q(\max(h,i))$ and $b_h=a_0q(h)$.
+Then $a_h\to0$ by dominated convergence, and $\sum_h b_h<\infty$.
+For a previous bit at height difference $h$, its contribution
+summed along the row is at most $a_h$, and the sum of its squared
+weights is at most $b_h$ because
+$q(\max(h,i))^2\le q(h)q(i)$. Write $h_x$ for this difference
+at $x$. Assign each column to a nearest bit of $X$ or to the cap.
+For $h_x\le M$ the sum of assigned weights is at most
+$A_M=2\sum_{h\le M}a_h$, so its square is at most $A_M$ times
+itself. For $h_x>M$ apply Cauchy--Schwarz over the $N$ columns.
+With $u=Nq(N)$ this gives
+\[
+ B_s^2+B_s\le C(u^2+u)+C\sum_{x\in X}
+ \left((1+A_M)a_{h_x}+N b_{h_x}\one_{\{h_x>M\}}\right).
+\]
+After multiplication by $C/N$, the charge to a previous bit summed
+over all later steps is at most
+\[
+ C(1+A_M)N^{-1}\sum_{h\le KN}a_h+C\sum_{h>M}b_h .
+\]
+Choose $M$ large and then $N$ large to make this less than one.
+Thus summing backwards, all charges to a pair can be absorbed
+by its $e^2$ factor. More explicitly, bound the sum of continuations
+by the exponential of the remaining constant costs plus the
+remaining charges to bits already inserted. Summing the next
+pair gives the same bound one step earlier by $1+x\le e^x$.
+At the initial step only the constant costs remain. Subtract the
+empty term to obtain the stated bound. Finally $Nq(N)\to0$ by
+monotonicity and summability.
+\end{proof}
+
+We isolate what the argument needs from the independent lattice.
+This also gives a second way to deduce the critical exponent in
+\cref{thm:nn-linear}. The comparison in \cref{app:bond:life}
+used individual crossing events on sloping domains. Here we use
+a square cylinder and a local test, both at fixed critical
+probabilities.
+
+\begin{proposition}[From two independent estimates to the exact time]\label{prop:bond:linear}\leanmark{full}{prop:bond:linear}
+Fix $g>0$. Use the circular distance on $N$ columns and alternate
+horizontal and vertical rows in the square cylinder of $N$ layers.
+Suppose that with independent bonds of probabilities
+$(1-e^{-g},e^{-g})$ the following bounds hold.
+\begin{enumerate}[label=(\roman*),nosep]
+\item The vertical crossing probability is bounded away from
+zero and one for all sufficiently large $N$.
+\item For some $\mu>1$, $C<\infty$ and every integer $B\ge4$,
+the local tests of \cref{thm:bond:criterion}(b) for this crossing
+have probability at most $C B^{-\mu}$ for all sufficiently large
+$N$ depending on $B$.
+\end{enumerate}
+In the nearest-neighbour circuit with the two rounded budgets
+of \cref{thm:nn-linear}, let $S(t)$ be the probability of rank
+greater than one for a maximally mixed input, or for the
+reference qubit with a Haar encoder. Use independent Haar
+gates. Then for some $c>0$, uniformly for all large $N$, all
+$d\ge2$ and all integers $b\ge1$,
+\[
+ c N\le\sum_{t\ge0}S(t)\le N/c,\qquad
+ c\le S(\lfloor N/b\rfloor)^b,\qquad S(bN)\le(1-c)^b .
+\]
+In particular $\ln(\sum_t S(t))/\ln N\to1$ for any sequence
+of dimensions.
+\end{proposition}
+
+\begin{proof}
+By \cref{thm:generic-rank,lem:row-graph} the two survival
+probabilities are the same crossing probability. For the matched
+marginals, each of the $O(N^2)$ independent probabilities differs
+by $O(1/N)$ from a critical probability separated from zero and
+one. The likelihood ratio in either direction has bounded moment
+of every fixed order $a>1$, since each bit contributes
+$1+O_a(N^{-2})$ by Taylor expansion. H\"older's inequality gives
+a bound $C_a B^{-\mu(1-1/a)}$ for each local test at the matched
+marginals. The reverse comparison keeps both crossing and failure
+probabilities bounded below. Choose $a$ large, then
+$1<\nu<\mu(1-1/a)$, and finally $B$ sufficiently large.
+By \cref{lem:bond:second,thm:bond:criterion} the crossing and
+failure probabilities stay bounded below under the exact counts.
+Thus $c\le S(N)\le1-c$ for some $c>0$.
+
+Every crossing restricts to a crossing of each of a succession
+of disjoint blocks of layers. Independence and monotonicity give
+$S(N)\le S(\lfloor N/b\rfloor)^b$ and $S(bN)\le S(N)^b$.
+Summing over blocks of length $N$ yields the mean bounds.
+\end{proof}
+
+For the independent lattice in question, (i) follows by box
+crossings, using a dual winding circuit for the upper bound.
+For (ii), the proof of \cref{prop:bond:whole} and
+\cref{lem:bond:cap} bounds each test by $C B^{-\mu}$. The two
+coordinate conventions change annulus radii by bounded factors
+and additive constants. Thus \cref{prop:bond:linear} applies.
+For this application one can also stay at the critical probabilities
+throughout, by including single bits in the expansion as in
+\cref{prop:bond:whole}.
+
+\section{Putting several obstructions in the same slab}\label{app:bond:joint}
+
+For independent bonds, decreasing events have a joint probability at least the product of their probabilities. With fixed counts even two decreasing events can be mutually exclusive. We give a substitute for events that depend only on which vertices are connected. The proof uses short detours around bonds whose final states can then be left unspecified.
+
+\begin{lemma}[Simultaneous tests with exact counts]\label{lem:bond:joint}
+Take a slab on the ring of height between $1$ and $N$, including horizontal bonds in both extreme rows. Use $G=\lfloor gN\rfloor$ uniform horizontal draws in each row for fixed $g>0$ and exactly $m$ vertical bonds per layer, with $m/N$ in a fixed compact subinterval of $(0,1)$. Each horizontal draw can independently be omitted with a common probability $s\in[0,1/2]$. There may also be any finite family of additional independent Bernoulli bonds, independent of the short bonds. Denote this law by $\mu$. Suppose $F_i$, $1\le i\le k$, are all increasing or all decreasing, and determined by the partition into connected components of the vertices of the slab. Alternatively, the events may be all increasing or all decreasing with their combined supports using at most $N/2$ coordinates of each short row. If
+\[
+ H=\sum_{i=1}^k\ln(1/\mu(F_i))=o(N),
+ \qquad\text{then}\qquad
+ \mu\Big(\bigcap_{i=1}^k F_i\Big)\ge \exp[-C(1+H)]
+\]
+for all sufficiently large $N$, uniformly for a specified bound $H\le h_N=o(N)$. The constant $C$ depends only on $g$ and the compact subinterval.
+
+There is also $\eta>0$ depending only on these parameters such that
+when the events have common monotonicity and use at most $\eta N$
+coordinates of each short row in total, there is no restriction on
+the height $t\ge1$ or on $H$. For all sufficiently large $N$,
+\begin{equation}\label{eq:bond:thin}
+   \mu\Big(\bigcap_i F_i\Big)\ge\exp[-C(H+(t+1)/N)] .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work with indicators of presence, so every coordinate is binary. Write $p(j,l)$ for the probability that the next coordinate of a short row is present, given any $l$ specified coordinates of that row of which $j$ are present. For $l\le(1-\rho)N$, with any fixed $0<\rho<1$, on feasible histories we have
+\begin{equation}\label{eq:bond:lip}
+ |p(j,l)-p(j',l)|\le C_\rho |j-j'|/N .
+\end{equation}
+For vertical bonds $p=(m-j)/(N-l)$. For horizontal bonds put $r=N-l+sN/(1-s)$, counting an omitted draw as a hit on an unrestricted box of weight $sN/(1-s)$. The ordinary boxes each have weight one. Given the counts on the specified coordinates the remaining draws are distributed according to these weights, so $1-p\ge(1-1/r)^G$. In any list missing the next box, at least $G-j$ slots can be redirected to it without emptying a required occupied box. For a resulting list with just one hit there, the total weight of the preimages with the redirected slot distinguished is at most $N/(1-s)$ times its weight. Thus $p/(1-p)\ge (1-s)(G-j)/N$.
+
+For the Lipschitz bound compare one specified box being empty with it being occupied, leaving the other $l-1$ specifications unchanged. If it receives $a$ balls, the remaining $G-a$ balls are distributed over $j$ boxes required to be positive and unrestricted boxes of total weight $r$, where $j$ counts the other positive specifications. As the total $M$ on these boxes increases by one, the number $U$ in the unrestricted boxes increases stochastically and its mean increases by at most one. Indeed its weights are
+\[
+        \frac{r^u}{u!}\,[z^{M-u}](e^z-1)^j.
+\]
+Both sequences in this convolution are log-concave with interval support. For the second this follows by convolution of $j$ copies of $(0,1,1/2!,\ldots)$ (for $j=0$ a point mass): the upper triangular Toeplitz matrices of such sequences have nonnegative minors of order two by decreasing ratios, and products preserve this by the two-row determinant expansion. Increasing $M$ gives an increasing likelihood ratio in $u$ by log-concavity of the second sequence, with endpoints moving to the right, and likewise in $M-u$ by the first. Thus both totals increase stochastically and the assertion about their means follows. Since $1-(1-1/r)^u$ is $1/r$-Lipschitz, the change for fixed $a$ in the probability of hitting a given ordinary unrestricted box is at most $a/r$ (couple by quantiles). Conditional on the other specifications, consecutive probabilities for the distinguished box to have $a+1$ and $a$ hits have ratio at most $G/((a+1)r)$. Indeed redirect one of the $a+1$ hits to any unrestricted box, with total weight multiplier $r$, and count at most $G$ possible slots for the reverse operation. The mean of $a$ conditional on occupancy is therefore bounded in terms of $g,\rho$. Averaging gives \eqref{eq:bond:lip} for consecutive $j$, hence in general.
+
+\emph{Coordinates to leave until last.} In every full block of twelve columns starting at $x=12i$, take as horizontal candidate in layer $t$ the edge starting at $x+2(t\bmod2)$ and as vertical candidate the one starting at $x+6$. A horizontal candidate has a detour of three edges around the unit square above it (below at the top), and a vertical candidate around the square to its right. No detour uses any candidate. Within each row the detours are disjoint. Under $\mu$, except with probability $O(e^{-cN})$, every short row has at least $4\rho N$ candidates with open detours for some fixed small $\rho>0$. In fact before conditioning on the totals use independent Poisson counts of mean $(1-s)G/N$ per horizontal bond and $sG$ for omitted draws, and Bernoulli flags of mean $m/N$. The detours of one row then succeed independently with probabilities bounded below. The exponential lower-tail bound survives conditioning on the totals of the bounded number of rows used, each costing only $O(\sqrt N)$ by Stirling's formula. Sum over the rows.
+
+\emph{Coupling.} Generate copies $X^0,X^1,\ldots,X^k$ with respective laws $\mu,\mu(\cdot\mid F_1),\ldots,\mu(\cdot\mid F_k)$. At each step choose a common unrevealed coordinate as a function of the joint past, and use a fresh uniform number for all copies, putting a one in copy $i$ with threshold $p_i$, its conditional probability given its own exposed values at the chosen indices. Each copy has its stated law even with this adaptive order. For any function on configurations its conditional expectation under that copy's law given the revealed entries, evaluated along this process, is a martingale in the joint filtration by the one-coordinate conditioning identity. Complete all copies even if the procedure below stops. Write $q_i$ for the conditional probability under $\mu$ at the history of copy $i$. By the chain rule
+\begin{equation}\label{eq:bond:entropy}
+ \E\sum_{\rm steps}\sum_{i=0}^k {\rm KL}({\rm Ber}(p_i)\Vert{\rm Ber}(q_i))=H .
+\end{equation}
+Indeed for each complete path the product of likelihood ratios in copy $i$ telescopes to $\one_{F_i}(X^i)/\mu(F_i)$ for $i\ge1$, and $p_0=q_0$.
+
+Construct a further configuration $Y$ by taking the minimum of the copies at each queried coordinate for decreasing events and the maximum for increasing events, up to the stopping rule below. First query all extra bonds and all short noncandidates. For each short row leave unqueried $\lceil\rho N\rceil$ candidates with open detours in $Y$, choosing the first such candidates in a fixed order, and query the rest. Stop if any row lacks this many. Also stop before any short query where the base conditional probability $q_Y$ at the history of $Y$ lies outside $[\delta,1-\delta]$, for a sufficiently small constant $\delta>0$. Up to such a stop the history of $Y$ stays feasible. In the alternative with restricted supports, query only their union. There is no detour test in this case and we still stop on the same conditional probability test. On stopping or finishing, complete $Y$ by the base conditional law on all remaining coordinates. On success in the restricted case $Y$ satisfies all the events by monotonicity. In the partition case set all the last edges to zero for decreasing events or to one for increasing events. This preserves the partition of $Y$, since all those edges have open detours, and gives a configuration dominated by each copy or dominating each copy, respectively. Thus $Y\in\bigcap_i F_i$ on success.
+
+\emph{Cost and probability of stopping.} Set $a=\max_i|p_i-q_i|$ at a query. By Pinsker's inequality and \eqref{eq:bond:entropy}, $\E\sum a^2\le H/2$. For each short row let $D_l$ count the queries among its first $l$ at which the copies disagree, counting only steps before stopping and padding with zero increments. By the common uniform and \eqref{eq:bond:lip} the conditional probability of the next disagreement is at most
+$2a+C_\rho D_l/N$, since the numbers of revealed ones in any two histories differ by at most $D_l$. Consequently
+\[
+ \E D_{l+1}^2\le (1+C/N)\E D_l^2+CN\E a_l^2+C/N .
+\]
+Here $a_l$ is $a$ at this row's next query, or zero if absent. This follows by bounding $(2D_l+1)(2a_l+C_\rho D_l/N)$ using $2xy\le x^2+y^2$ after rescaling. Iterating over at most $N$ queries and summing over rows gives
+\begin{equation}\label{eq:bond:disagree}
+           \E\sum_{\rm short\ rows}D_N^2/N\le C((t+1)/N+H).
+\end{equation}
+In particular the largest $D_N$ is $o(N)$ in probability. The open detours of $X^0$ in a row lose at most the sum of these discrepancies in the bounded number of rows they use. Also the base probabilities in $X^0$ stay in $[2\delta,1-2\delta]$ up to $(1-\rho)N$ queries per row with high probability. For horizontal rows, with high probability the total number of occupied boxes in each row is at most $(1-e^{-g}+\epsilon)N$ for any fixed $\epsilon>0$. This follows as for the detours, or by omitting no draws and using the same Poisson conditioning. Take $\epsilon<(g-1+e^{-g})/2$ and apply the earlier bounds on $p/(1-p)$ and $1-p$. For vertical rows the successive values, completed in the common order, are sampling without replacement since the next conditional probability is $(m-j)/(N-l)$ even given the joint past. Every suffix of size at least $\rho N$ has density near $m/N$ with high probability, by the independent Bernoulli bound conditioned on the total and a union bound. Thus \eqref{eq:bond:lip} and \eqref{eq:bond:disagree} exclude either stop with probability tending to one.
+
+Finally, the relative entropy of the law of $Y$ with respect to $\mu$ is at most the expected sum at the queries of
+$\mathrm{KL}({\rm Ber}(\min_i p_i)\Vert{\rm Ber}(q_Y))$, using $\max$ in the increasing case.
+To verify this with the adaptive order, compare joint histories to a process that draws the next $Y$ value with threshold $q_Y$ and then uses the same conditional distribution of the other entries of the step given this value. On histories of zero conditional probability choose any continuation, completing $Y$ by its base law if necessary. Under this comparison process $Y$ has law $\mu$ by the martingale argument. The chain rule and marginalization give the bound. At a short query the cost is at most $C(a^2+D_l^2/N^2)$ by \eqref{eq:bond:lip} and the stopping rule. At an extra bond all base probabilities agree, so the cost is at most the sum of the individual costs, even for very small bond probabilities. Thus the total is $O(1+H)$ by \eqref{eq:bond:entropy} and \eqref{eq:bond:disagree}. For $F=\bigcap_i F_i$, the binary relative entropy lower bound is $\Pr(Y\in F)\ln(1/\mu(F))-\ln2$, and $\Pr(Y\in F)\to1$. This proves the first bound.
+
+Finally choose $\eta<\min(g,m/N,1-m/N,1)/4$ uniformly in $N$.
+At $l\le\eta N$ the vertical formula and the bounds on $p/(1-p)$ and $1-p$
+for horizontal boxes put every base probability of a short coordinate in a
+fixed compact subinterval of $(0,1)$, on every history. Thus the
+restricted construction never stops if $\delta$ is sufficiently
+small. The entropy estimate with \eqref{eq:bond:disagree} now
+costs $C(H+(t+1)/N)$ for any $t$ and $H<\infty$. Since $Y\in F$
+almost surely there is no binary entropy term. This proves
+\eqref{eq:bond:thin}.
+\end{proof}
+
+\section{An upper bound on the lifetime with a shell}\label{app:bond:upper}
+
+From now on $g=1$ and the shell in \cref{def:sq:schedule} has $n=N$. Write $s=u_N/(1+u_N)\asymp\lambda N^{1-\alpha}$ and $B=B_N$ as in \cref{thm:bond:ring}. We use
+\begin{equation}\label{eq:bond:scales}
+ \frac{r^2\pi(r)^2}{R^2\pi(R)^2}\le C(r/R)^{4/3}\quad(1\le r\le R),\quad
+ B\to\infty,\quad sB^2\pi(B)^2\le4,\quad sB\le Cs^{1/4}.
+\end{equation}
+The first inequality follows from \cref{cor:sq:arms}(a). The third follows from minimality at $B-1$ and monotonicity of $\pi$ for $B\ge2$, and the fourth from $\pi(B)\ge cB^{-1/3}$. If $B<N$ then $sB^2\pi(B)^2\ge1$. Thus $X_N\to\infty$ exactly when $N/B\to\infty$, since $sN^2\pi(N)^2\asymp X_N$ and $\pi(N)\le\pi(B)$.
+
+We can dominate the shell schedule by the clean exact schedule with extra independent bonds. For every slot keep a short draw, and independently propose a Poisson number of long pairs of mean $-\ln(1-s)$ with the conditional long law. If there are proposals the actual slot uses the first instead of the short draw. Keeping everything yields independent long indicators by Poisson splitting, with incident probability sum at most $H_0=2N(-\ln(1-s))/N\le4s$ at each vertex, including the antipodal convention.
+
+\begin{lemma}[A short slab]\label{lem:bond:slab}
+There is $a>0$ such that in the dominating model, for $b=\lfloor aB\rfloor$ the probability of no crossing of a slab of height $8b$ is at least $\exp(-CN/b)$.
+\end{lemma}
+
+\begin{proof}
+First work with short bonds only. For any interval $I$ of at most $b$ vertices in the bottom row, the probability of no path from $I$ to the top is at least $c_0>0$ if $a$ is sufficiently small. In fact a path would cross the annulus between diamonds of radii $2b$ and $6b$ about a vertex of $I$, after extending the graph by fresh rows. Test connection between the two rims in this annulus. By \cref{prop:bond:compare} with $w=\lfloor b/100\rfloor$ the error is $o(1)$, and in the plane a surrounding closed dual circuit in this annulus has probability bounded below by \cref{lem:sq:rsw}. For instance surround the square of radius $2b+2$ within the square of radius $\lfloor5b/2\rfloor$ by four overlapping dual rectangle crossings, as in \cref{lem:sq:circuit}. The same test about the midpoint of a column segment of height $8b$ with radii $6b$ and $18b$ bounds the probability of crossing a $40b$-wide rectangle of height $8b$ in the horizontal direction by $1-c_0$: use the left column for the centre and stop on reaching the outer rim. Decrease $a$ so these tests lift to the plane and satisfy the row bound.
+
+For heights $t,u\in\{0,\ldots,8b\}$ let
+\[
+ A_t=\sum_x P_*(I\conn(x,t)),\quad
+ T_t=P_*((0,t)\conn\text{top}),\quad
+ M_{tu}=\sum_x P_*((0,t)\conn(x,u))
+\]
+in the short slab. Then
+\begin{equation}\label{eq:bond:strip}
+ \norm A_2\norm T_2\le C b^2\pi(b)^2,\qquad
+ \norm M_{2\to2}\le C b^2\pi(b)^2 .
+\end{equation}
+Indeed $T_t\le C\pi(8b-t)$ by \cref{lem:bond:barrier}(a). For $A_t$ the columns within $200b$ of $I$ contribute at most $Cb\pi(t)$. Farther away a path requires an arm of radius $b$ from its endpoint and a sequence of horizontal crossings of disjoint $40b$-wide rectangles in one of the two directions, avoiding the endpoint box. More explicitly, lift the path ending at $x$ and use consecutive slabs of width $40b$ separated by a column, starting $2b$ away from $x$ towards its lifted start and stopping before the circular distance $d$ to $I$. There are at least $d/(42b)-3$ such tests, in a lift of length at most $N/2$, and the path crosses each. For each direction the increasing events have disjoint supports, so \cref{cor:ac:layer} gives $C\pi(b)e^{-cd/b}$. Summing gives $A_t\le Cb\pi(t)$ by \cref{lem:sq:arms}(a). For $M$ a pair at distance $r$ requires two disjoint arms to radius $\lfloor r/3\rfloor$, giving at most $C\pi(r)^2$ by the same inequalities. For horizontal distance $d>200b$ use instead the two radius-$b$ arms and the intervening rectangles in either direction, omitting a further $2b$ at the far end, for $C\pi(b)^2 e^{-cd/b}$. Thus every row sum is at most $Cb^2\pi(b)^2$ by \cref{cor:sq:arms}(b), which also gives the first bound in \eqref{eq:bond:strip}. The matrix is symmetric by horizontal translation.
+
+For a simple path using $j\ge1$ long bonds, the intervening short connections have disjoint witnesses. Apply \cref{cor:ac:layer} to them and independence to the distinct long bonds. As in \cref{lem:slab}, summing successively over positions at the specified heights bounds the probability of such a path from $I$ to the top by
+$H_0^j A^{\mathsf T}M^{j-1}T$.
+By \eqref{eq:bond:strip} and \eqref{eq:bond:scales}, the sum over $j$ is at most $\sum_{j\ge1}(C s b^2\pi(b)^2)^j\le c_0/2$ for small enough $a$. Partition the bottom into $\lceil N/b\rceil$ intervals. Each has probability at least $c_0/2$ of no connection to the top. These are decreasing events determined by the partition into components. Their sum of negative log probabilities is $O(N/b)=o(N)$, so \cref{lem:bond:joint} applies.
+\end{proof}
+
+Taking successive disjoint slabs and truncating paths on first arrival gives the upper bounds on quantiles and mean in \cref{thm:bond:ring}, by a geometric tail. The same argument with the two full terminal rows in a slab of height $N$ bounds the probability of a crossing using at least one long bond by $C\min\{1,X_N\}$. Indeed now $A_t\le CN\pi(t)$, $T_t\le C\pi(N-t)$ and the two disjoint arms suffice for the matrix bound, with $b$ replaced by $N$. This proves the upper bound on the change in survival probability.
+
+\section{Lower bound when the shell connects many boxes}\label{app:bond:lower}
+
+Suppose that $N/B\to\infty$ along a sequence. Take $b=\lceil A B\rceil$, for a large constant $A$, so $b=o(N)$ and
+\begin{equation}\label{eq:bond:many}
+ s b^2\pi(b)^2\ge c A^{4/3},\qquad sb=O_A(s^{1/4}).
+\end{equation}
+The shell schedule can be sampled in each row by choosing $K_t\sim{\rm Bin}(N,s)$ long draws, taking $N-K_t$ independent uniform short draws from a separate list, and interleaving the two lists in a uniform order. Use only the first $N-\lceil\varepsilon_0 N/b\rceil$ draws of each short list, with $\varepsilon_0$ as in \cref{rem:bond:depleted} for the tests below. This fixed short graph is independent of all long draws and their numbers. For any time horizon $T$, the probability that the short lists fail to fit anywhere in $T$ layers is at most
+\begin{equation}\label{eq:bond:reserve}
+ T\,(e sb/\varepsilon_0)^{\varepsilon_0 N/b}
+ \le T\exp[-c(N/b)\ln N]
+\end{equation}
+for large $N$, by the binomial upper tail and \eqref{eq:bond:many}.
+
+\begin{lemma}[Two heavy rows with exact counts]\label{lem:bond:heavy}
+Use the fixed short graph just described. In a box $[0,b-1]\times[0,2b-1]$ let $D$ be the rectangle with column offsets $[b/4,3b/4]$ and height offsets $[7b/8,9b/8]$, rounding intervals inwards. If $D$ has an open horizontal crossing, all such crossings that also meet a common vertical crossing of $D$ are in the same cluster. Whenever $D$ has crossings in both directions, select their cluster in the whole box. Call a row heavy if this cluster exists and contains at least $\delta b\pi(b)$ vertices of that row. There is a fixed $\delta>0$ such that for every early row $r\in[0.4b,0.6b]$ the probability it is heavy and at least $\delta b$ late rows in $[1.4b,1.6b]$ are heavy is at least $\delta$. The event is increasing.
+\end{lemma}
+
+\begin{proof}
+Fix an early row and a late row. On each count the vertices in columns $[0.49b,0.51b]$ in the selected cluster, taking counts $Y_1,Y_2$ equal to zero if there is no selection. We show $\E Y_1Y_2\ge c b^2\pi(b)^2$ by testing a prescribed pair of vertices $z_1,z_2$, one on each row.
+
+Use a vertical rectangle with columns $[0.35b,0.65b]$ and heights $[0.1b,1.9b]$, replacing the bottom and top edges by caps sloping inwards a distance $|x-b/2|$ at column $x$. Inside it require that each $z_i$ connect to both the diamonds of radius $0.02b$ centred at $(0.5b,0.2b)$ and $(0.5b,1.8b)$. Also use a horizontal domain with columns $[0.1b,0.9b]$ and heights between $b\pm(0.09b-|x-b/2|/10)$, and require a connection inside it between diamonds of radius $0.01b$ about $(0.15b,b)$ and $(0.85b,b)$. All domains are read on lattice vertices, with diamond centres rounded to nearest vertices. The horizontal connection crosses $D$ from left to right. Each pair of vertical connections gives a path through the vertical extent of $D$ within its columns, connected to the given point. Thus the two vertices belong to the selected cluster by \cref{lem:sq:planar}.
+
+These tests satisfy (i)--(iii) for $w=\lfloor b/1000\rfloor$: the nonvertical sides have slopes of absolute value $1$ or $1/10$, the two marks are well inside the vertical domain and far from the horizontal one, and there are only a bounded number of sides. The independent probability is at least $c\pi(b)^2$. In detail, a straight horizontal crossing in a strip of half-height $0.004b$ between the two horizontal diamond centres suffices for the horizontal test. For the vertical tests, use a vertical crossing between the vertical diamond centres in the strip of half-width $0.005b$ about the axis, an arm to radius $\lfloor0.09b\rfloor$ from each mark, and a surrounding open circuit as in \cref{lem:sq:circuit} at each mark with inner radius $\lfloor0.03b\rfloor$. The vertical path and the arms meet the respective circuits, all inside the vertical domain. Use \cref{lem:sq:rsw} and Harris's inequality. Now \cref{rem:bond:depleted} transfers this lower bound with error $o(\pi(b)^2)$.
+
+For a second moment, each counted vertex has an arm of radius $\lfloor b/10\rfloor$. For two points in one row at distance $d$ take disjoint arms of radius $\lfloor d/3\rfloor$, allowing zero for coincident points. These boxes are disjoint also between the two rows. The fixed short law is dominated by the clean schedule, so \cref{cor:ac:layer} and \cref{lem:bond:barrier}(a) give an upper bound $C\pi(d)^2\pi(d')^2$ for four specified points with within-row separations $d,d'$. By \cref{cor:sq:arms}(b),
+$\E[(Y_1Y_2)^2]\le C(b\pi(b))^4$.
+Also $\E Y_i\le C b\pi(b)$ by the individual arm bound. Paley--Zygmund gives probability bounded below for $Y_1Y_2\ge c(b\pi(b))^2$. Excluding either count larger than $C'b\pi(b)$ for sufficiently large $C'$ by Markov's inequality leaves a positive lower bound. Thus both counts exceed $c'b\pi(b)$ with probability bounded below. Summing these indicators over late rows for the fixed early row and using the deterministic bound $b$ for their sum proves the assertion after decreasing $\delta$. The selection is unique by planarity and can only grow when bonds are added.
+\end{proof}
+
+\paragraph{Propagation.}
+Use alternating generations of these boxes as in \cref{prop:sq:shell-strong}, now with no upper time boundary. At generation $j$ put $k\asymp N/b$ disjoint boxes separated by one column, with bottom row $jb$, in columns $[0.27N,0.29N]$ for $j$ even and $[0.69N,0.71N]$ for $j$ odd. All cross-pairs between the two intervals are eligible. A box is usable if it has at least $\delta b$ heavy late rows. The late rows of generation $j$ are the early rows of generation $j+1$.
+
+For any one early row, the probability that fewer than $\delta k/2$ boxes of its generation are usable and heavy there is at most $e^{-ck}$. Indeed increasing functions on disjoint groups of short bonds are negatively correlated by \cref{cor:ac:layer}, first for events and then by integrating level sets. The same holds for decreasing functions by changing both signs. Thus the exponential moment of the negative sum of the indicators is bounded by the product of the individual moments, by induction on the positive decreasing factors. The usual binomial lower-tail estimate follows. We only need at most a small fraction of exceptional rows: by Markov's inequality the probability that more than $\delta b/2$ early rows are exceptional is at most $Ce^{-ck}$. Decrease $\delta$ initially so that there are more than $\delta b/2$ early rows.
+
+Fix the short graph, assuming these bounds on exceptional rows. Take any $M=\lceil\rho k\rceil$ usable boxes of generation $j$ and exclude any $M$ boxes in generation $j+1$, where $0<\rho<\delta/8$. For each source box at least $\delta b/2$ of its heavy late rows are nonexceptional for the next generation. At each such row at least $\delta k/4$ usable nonexcluded target boxes are heavy. Thus there are at least
+$c M k b^3\pi(b)^2$
+distinct same-row pairs of vertices of their selected clusters. Each slot in that row draws each such pair with probability at least $cs/N^2$, independently across slots. Hence the probability no such pair is drawn is at most
+\[
+ \exp[-cs M k b^3\pi(b)^2/N]\le
+ \exp[-c\rho k s b^2\pi(b)^2].
+\]
+There are at most $4^k$ choices of the two subsets. Choose $A$ in \eqref{eq:bond:many} so large that the probability of any failure for this pair of generations is at most $e^{-ck}$. This argument uses the original independent long proposals before restricting to the event in \eqref{eq:bond:reserve}.
+
+With probability at least $1-C(J+1)e^{-ck}$ the first $J+1$ generations have these short and long properties. Start with $M$ usable boxes of generation zero and induct. At least $M$ usable target clusters must be reached from the current collection, since otherwise they could all be excluded. To ensure an input connection, translate the generations down by $2b$ and add virtual layers before the input. Every starting cluster then lies below row zero, and after $J$ steps the reached clusters lie above $(J-3)b$ for $J\ge4$. Truncating a connecting path at the two time boundaries gives a genuine crossing. Taking $J=\lfloor e^{c' k}\rfloor$ with $c'>0$ small, \eqref{eq:bond:reserve} also has vanishing error since $k\to\infty$ and $k\asymp N/b$. Thus with probability tending to one the lifetime exceeds $cN\exp(cN/B)$, after decreasing $c$ to absorb $N/b$ and constants.
+
+\section{A shell with bounded response parameter}\label{app:bond:finite}
+
+Consider a sequence with $X_N=O(1)$. Then $N/B=O(1)$, and $\alpha>2$ by \cref{cor:sq:arms}(a). We need to compare the short graph after replacing draws with the original one, to an accuracy better than the gain from the shell. Simply counting the missing draws would not give this precision.
+
+\begin{lemma}[Cost of removing short draws]\label{lem:bond:loss}
+Delete each of the $N$ uniform short draws independently with probability $s\le1/2$, in at most $C_0N$ rows. The total variation distance between the resulting law of horizontal bond indicators and their original law is at most $CNs$.
+\end{lemma}
+
+\begin{proof}
+At deletion probability $u\in(0,1/2]$ let $S$ be the set of occupied boxes in one row, $k=|S|$, $D$ the number of deletions and $R$ the number of slots landing in boxes hit at least twice. Write $P_u$ for this row law. Its log probability derivative at $S$ is
+\[
+ Z(S)=\frac{\E[D\mid S]-Nu}{u(1-u)}.
+\]
+If $k>0$, comparing one specified slot being deleted and landing in an already occupied box, with the other $N-1$ draws occupying exactly $S$, gives
+$\E[D\mid S]=Nu\,\E[R\mid S]/((1-u)k)$.
+Thus $Z(S)= N\,\E[R-(1-u)k\mid S]/((1-u)^2 k)$ there. The variances of $R$ and $k$ are $O(N)$: revealing one slot changes the conditional expectation by a bounded amount, and the martingale differences are orthogonal. Also
+\[
+ \E R=N(1-u)\big[1-(1-(1-u)/N)^{N-1}\big],\qquad
+ \E k=N\big[1-(1-(1-u)/N)^N\big],
+\]
+so the difference of the two means after multiplying the second by $1-u$ is bounded. For a sufficiently small fixed $c>0$, $\Pr(k<cN)\le e^{-c'N}$, since a union over sets of $\lfloor cN\rfloor$ boxes costs at most $\binom N{\lfloor cN\rfloor}(1/2+c)^N$. For $1\le k<cN$ use the polynomial bound $|Z|\le CN^2$ and for $k=0$ use $Z=N/u$ with probability $u^N$. On $k\ge cN$ apply conditional Jensen. Hence $\E Z^2\le CN$ uniformly for $N\ge2$. The scores in independent rows are centred, so their sum has second moment $O(N^2)$. The sum of the absolute derivatives of the joint probabilities is the mean absolute score, at most $CN$. Integrate from zero to $s$, using continuity at zero.
+\end{proof}
+
+It follows that the survival probability lost from the short graph over $O(N)$ layers is at most
+$CNs=O(X_N/(N\pi(N)^2))=o(X_N)$.
+In particular the lower lifetime estimate of \cref{thm:nn-linear} persists on these sequences.
+
+\begin{lemma}[Pivotal pairs around a winding obstruction]\label{lem:bond:pairs}
+Take the short graph \eqref{eq:bond:counts} at $g=1$ in the slab of height $N$. A pair at height $t$ is pivotal if there is no crossing and its addition creates one. For every integer $t\in[0.49N,0.51N]$, a uniformly originated long proposal with the conditional shell law is pivotal with probability at least $c\pi(N)^2$. Moreover we can restrict success to origins in $[0.23N,0.24N]$ and other ends in $[0.64N,0.65N]$. For two independent proposals at any two such prescribed heights (possibly equal), the probability of both restricted successes is at most $C\pi(N)^4$.
+\end{lemma}
+
+\begin{proof}
+Write $z_1,z_2$ for the two points in the stated intervals, with horizontal coordinates $x_1,x_2$. Every such pair is eligible, and their total proposal mass is bounded below. Use $f(x)=0.75N-|x-0.25N|_N$ and the band of \cref{lem:bond:barrier}(b) of half-width $b=\lfloor\varepsilon N\rfloor$ with $\varepsilon<1/100$. Require no connection between its rims. Also require $z_1$ to reach below row zero in a narrow vertical strip about $x_1$ and $z_2$ to reach above row $N$ in one about $x_2$. More precisely the first domain is
+\[
+ |x-x_1|_N\le b,\qquad -4b+|x-x_1|_N\le y\le t+4b-|x-x_1|_N ,
+\]
+and the target is the rim of the diamond of radius $\lfloor b/4\rfloor$ about $(x_1,-2b)$. For the second reflect the time coordinate about $N/2$ in this prescription, using the reflected starting height and $x_2$. Use fresh short layers outside the slab. The three domains are disjoint for the given ranges, and the tests satisfy (i)--(iii) with $w=\lfloor b/100\rfloor$ and constants independent of $\varepsilon$. Their conjunction ensures pivotality by truncation at the first boundary hit from each mark.
+
+Under $P$ the band fails to connect with probability at least $c_\varepsilon$ by the dual construction in \cref{lem:bond:barrier}. Each strip connection has probability at least $c_\varepsilon\pi(N)$: require an arm from the point to radius $\lfloor b/2\rfloor$, a surrounding circuit as in \cref{lem:sq:circuit} at radius $\lfloor b/8\rfloor$ and a vertical crossing of the rectangle between the two centre heights of half-width $\lfloor b/16\rfloor$ about the axis. Use Harris's inequality and \cref{lem:sq:rsw}. By independence and \cref{prop:bond:compare} this gives the claimed lower bound for all sufficiently small fixed $\varepsilon$.
+
+For two successes, all endpoints must have short arms of length at least $0.49N-1$. If the horizontal distances between the first ends and between the second ends are $d_1,d_2$, use disjoint boxes of radii $\lfloor d_i/3\rfloor$ at each corresponding pair of ends, ignoring zero radii. By \cref{cor:ac:layer} and \cref{lem:bond:barrier}(a) the probability is at most $C\pi(d_1)^2\pi(d_2)^2$. Each prescribed pair has proposal mass at most $C/N^2$, and summation gives $C\pi(N)^4$ by \cref{cor:sq:arms}(b).
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of \cref{thm:bond:ring}]
+For $X_N=O(1)$ condition on all the long draw counts $K_t$ of the first $N$ layers. The remaining short draws are independent of the long proposals given these counts. Restrict to $\max_t K_t\le D_0$ for a fixed sufficiently large integer $D_0$. This costs probability at most $N(eNs/D_0)^{D_0}=o(N^{-4})$ since $\alpha>2$. Let $Z$ count restricted successful proposals in the central height interval of \cref{lem:bond:pairs}, setting $Z=0$ if the count restriction fails. If $M$ is the number of long proposals in that interval, then $\E M\asymp N^2s$, $\E M(M-1)\le C(N^2s)^2$. The restriction retains at least half of $\E M$ for large $N$: conditioning any one slot to be long leaves probability $1-o(1)$ of the restriction by the same binomial bound with $D_0-1$. Hence the lemma with $D=D_0+2$ gives
+\[
+ \E Z\ge cX_N,\qquad \E Z^2\le \E Z+C X_N^2 .
+\]
+By Cauchy--Schwarz, $\Pr(Z>0)\ge c\min(1,X_N)$. These gains occur on failure of the remaining short graph. Subtracting the loss in \cref{lem:bond:loss} proves the lower bound for the response. The bound on the mean and quantiles follows from the short graph lower bound and \cref{lem:bond:slab}.
+
+When $X_N\to\infty$, \cref{app:bond:lower} gives survival to time $N$ with probability tending to one, while the clean slab fails with probability bounded below by \cref{lem:bond:barrier}. Together with \cref{app:bond:upper} this proves both assertions in this case. These arguments give the estimates for all $N$: any sequence on which a claimed ratio tends to zero or infinity has a subsequence with $X_N$ bounded or tending to infinity. The relation to the large-$d$ entropy is \cref{thm:large-d-entropy}.
+\end{proof}

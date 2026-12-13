@@ -1,0 +1,766 @@
+\begingroup
+\newcommand{\cl}{\operatorname{clip}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\Var}{\operatorname{Var}}
+\renewcommand{\cL}{\mathcal L}
+\newcommand{\e}{\mathrm e}
+\section{Rare errors and entropy production}\label{sec:re}
+
+\subsection{Signals in the ordered phase}\label{re:sec:model}
+
+Consider a memory made from oscillators in double wells. To correct
+errors, each oscillator responds to the signs of some of its neighbours.
+The response saturates before a neighbour reaches the bottom of its
+well. We ask how often a local reading gives the wrong sign and whether
+the rare errors reveal how far the system is from equilibrium.
+
+On $\Z^d$, $d\ge2$, take independent standard Brownian motions $B_x$ and
+\begin{equation}\label{re:eq:dyn}
+ dq_x=\left[h(q_x)+\frac1d\sum_{j=1}^d\chi(q_{x+e_j})+g_x(q)\right]dt+
+                     \sqrt{2T}\,dB_x,\qquad h(z)=z-z^3 .
+\end{equation}
+Here $e_j$ are the positive coordinate directions, $c=1/10$, and
+$\chi$ is odd, nondecreasing, Lipschitz and equal to $1$ on $[c,\infty)$.
+For instance $\chi(z)=\cl(z/c,-1,1)$ gives in two dimensions the
+overdamped lattice of~\cref{sec:autonomous}. Assume $|g_x|\le a=1/10$, a common
+finite range, and a common Lipschitz bound $L$ in the maximum norm of
+the local coordinates. Let
+\[
+ r_-^3-r_-=1-a,\qquad r_->1,\qquad A=3r_-^2-1 .
+\]
+For the stationary results take $L<A$ and assume
+\begin{equation}\label{re:eq:plateau}
+ g_x(q)=b(q_x)\quad\text{when all }q_{x+e_j}\ge c,
+\end{equation}
+where $b$ is a common $C^1$ function. Thus the force during an error
+can differ from site to site. Write $\mu_T^+$ for the stationary law
+selected by starting at $q\equiv1$ in the remote past. We justify this
+selection in \cref{re:sec:cut}.
+
+When all inputs are saturated the force, its potential and the
+equilibrium point are
+\begin{equation}\label{re:eq:pot}
+ f(z)=h(z)+1+b(z),\qquad U(z)=-\int_0^z f(y)\,dy,\qquad f(r)=0 .
+\end{equation}
+The force is positive below $r_-$ and strictly decreasing from $r_-$
+on, so $r\ge r_-$ is unique and $\kappa=-f'(r)>0$. For
+$-1/100\le z\le1/2$ put
+\begin{align}
+ I_z&=U(z)-U(r),\qquad v_z=f(z)>0,\notag\\
+ p_z&=\frac{1}{v_z}\sqrt{\frac{\kappa T}{2\pi}}\,
+          e^{-I_z/T},&
+ \lambda_z&=\frac{v_z^2}{T}p_z .
+ \label{re:eq:scales}
+\end{align}
+All low-temperature limits below are for fixed force and sensor.
+
+\begin{theorem}[Local errors and first passage]\label{re:thm:pass}
+For the stationary positive phase of \eqref{re:eq:dyn},
+\begin{equation}\label{re:eq:one}
+              \mu_T^+(q_x\le z)\sim p_z .
+\end{equation}
+For any finite set $D$ of sites and $t\ge0$, let $J_x$ indicate that
+$q_x$ reaches $(-\infty,z]$ at some time in $[0,t]$. Define
+\begin{equation}\label{re:eq:G}
+ G(u)=(2+u)\Phi(\sqrt{u/2})+\sqrt{u/\pi}\,e^{-u/4},
+ \qquad m_z(t)=p_z G(v_z^2t/T),
+\end{equation}
+where $\Phi$ is the standard normal distribution function. If
+$|D|m_z(t)$ stays bounded as $T\downarrow0$, the joint law of the
+$J_x$ on $D$ has vanishing total variation distance from independent
+bits of probability $1-\exp[-m_z(t)]$. In particular
+\begin{equation}\label{re:eq:surv}
+ \PP\{q_x(s)>z\ \text{for all }x\in D,\ 0\le s\le t\}
+      =\exp[-|D|m_z(t)]+o(1).
+\end{equation}
+This last formula holds also if the exponent diverges. Both the time
+and the set may depend on $T$, with no separation of the sites required.
+\end{theorem}
+
+Since $G(0)=1$ and $G(u)\sim u$ at infinity, the crossover time
+is of order $T/v_z^2$. A single snapshot gives a Poisson limit
+for the number of wrong sites when $|D|p_z\to\alpha<\infty$.
+Under continuous observation, if $|D|p_z\to0$, the first waiting
+time multiplied by $|D|\lambda_z$ converges to a mean-one
+exponential for nonempty $D$. This is the first \emph{local}
+error. Recovery from a local error can be fast even when the
+whole system keeps its bit for a very long time.
+
+\begin{corollary}[Shape of a rare excursion]\label{re:cor:shape}
+Conditional on $q_x(0)\le z$, at any finite list of scaled times the process
+\[
+             \frac{v_z}{T}\big(z-q_x(Ts/v_z^2)\big)
+\]
+converges to $E+\sqrt2 W_s-|s|$, with $E$ exponential of mean one
+and $W$ an independent two-sided standard Brownian motion with
+independent halves. The convergence holds on each compact interval
+of scaled times in the uniform topology.
+\end{corollary}
+
+To distinguish a preparation effect from the stationary barrier, allow
+now \emph{all} bounded perturbations of the model, even time-dependent
+ones, Borel in time and with arbitrary finite range and finite spatial
+Lipschitz bound. Only $|g_x|\le a$ is needed for the estimates. Let
+$U_-$ denote \eqref{re:eq:pot} with $b=-a$, and use a superscript $-$
+on \eqref{re:eq:scales} for this choice.
+\begin{theorem}[Worst transient and long-time errors]\label{re:thm:trans}
+From $q\equiv1$, uniformly in the site,
+\begin{align}
+ \lim_{T\downarrow0}T\log\sup_{g,\,s\ge0}
+      \PP_g\{q_x(s)\le z\}&=-[U_-(z)-U_-(1)], \label{re:eq:trans}\\
+ \lim_{s\to\infty}\sup_g\PP_g\{q_x(s)\le z\}
+     &=\mu_{T,-a}^+(q_x\le z)\sim p_z^- . \label{re:eq:worst}
+\end{align}
+The second line takes the time limit first at sufficiently small $T>0$.
+The same worst force $g=-a$ attains both suprema over forces.
+\end{theorem}
+
+For example, the sharp exponent for the worst transient sign error
+is $1.15$. In the unperturbed stationary phase the sign exponent
+is $r^2/2+ r-r^4/4$ where $r^3-r=1$. The difference from the
+isolated well depth $1/4$ comes from keeping the neighbours in the
+problem even in the leading single-site calculation.
+
+\subsubsection{What does dissipation measure?}\label{re:sec:epstatement}
+
+For this question assume $g_x=b(q_x)$ everywhere. Write $P_{D,t}$
+for the stationary positive path law restricted to $D$ and $[0,t]$,
+and $P_{D,t}^{\leftarrow}$ for its reversal in time. For measures $P,Q$
+write $\KL(P\Vert Q)$ for relative entropy with natural logarithms.
+Let
+\begin{equation}\label{re:eq:a}
+   a_x=\frac1d\sum_{j=1}^d(1-\chi(q_{x+e_j})).
+\end{equation}
+Then the drift is $f(q_x)-a_x$. A nonzero $a_x$ is the instantaneous
+loss of the saturated force.
+
+\begin{theorem}[Entropy production]\label{re:thm:ep}
+For cubes $D$ growing to $\Z^d$ and every $t>0$, the entropy production
+per site and time exists. It satisfies
+\begin{equation}\label{re:eq:entropy}
+ \sigma(T)=\lim_{D\uparrow\Z^d}
+    \frac{\KL(P_{D,t}\Vert P_{D,t}^{\leftarrow})}{|D|t}
+    =\frac1T\,\E_{\mu_T^+}\!\left[a_x^2-a_xf(q_x)\right].
+\end{equation}
+If for $h\downarrow0$,
+$1-\chi(c-h)\sim K h^\nu$ with $K>0$, $\nu\ge1$, then
+\begin{equation}\label{re:eq:ep}
+ \sigma(T)\ \sim\
+     \frac{K^2\Gamma(2\nu+1)}{d\,v_c^{2\nu}}\,
+               T^{2\nu-1}p_c .
+\end{equation}
+In particular the activation energy for dissipation is $I_c<I_0$.
+\end{theorem}
+
+The clipped linear sensor has $K=10$ and $\nu=1$. In this case the
+ratio of the entropy production to the sign-error probability grows
+like a constant times $T\exp[(I_0-I_c)/T]$. The two measurements
+probe different parts of the same rare excursions.
+
+\paragraph{Inputs to the proofs.}
+We use the ordered-phase estimates proved in~\cref{sec:lp}, explaining
+their extension to \eqref{re:eq:dyn} below. For stochastic calculus we
+use the usual It\^o formula, strong Markov property of scalar
+diffusions, Girsanov theorem for bounded quadratic expenditure and
+Brownian reflection principle. We use stationary path reversal as in
+the definition discussed in~\cite{dcp}. We give the boundary argument
+for the restricted path laws because these laws need not be Markov.
+
+\subsection{A reduction to independent excursions}\label{re:sec:cut}
+
+\subsubsection{Forgetting the remote past and distant boundary}
+
+We give details of the uniform estimates needed from
+\cref{lp:sec:moving,lp:sec:contract}. In particular their use on an exponential
+time scale requires rates independent of small $T$. From bounded
+positive starts with $q_y\ge1/2$, solutions driven by the same noises
+over their last $l$ units of time satisfy
+\begin{equation}\label{re:eq:cut}
+  \sup_x \norm{q_x(0)-q'_x(0)}_{L^2}\le C e^{-\alpha l},
+\end{equation}
+even after separate earlier evolutions from such starts.
+Solutions and their moments on the infinite lattice are obtained as
+in~\cref{sec:lp}. For clarity, after subtracting the local Brownian
+increment of supremum $H$ on a unit interval, the absolute value
+$Y$ of the remaining coordinate satisfies $Y'\le-Y^3/16$ when
+$Y\ge2H+6$. At the end of this interval the coordinate is bounded
+by $3H+6$ from any starting value. On shorter intervals keep
+also the initial absolute value in the bound. The estimates give
+uniform moments of all fixed orders and, at any one time after one
+unit, a tail bounded by $C e^{-(u-6)^2/(36T)}$ for $u>6$.
+On every compact time interval the paths have at most linear growth
+in space almost surely. Differences with the same noise satisfy
+\begin{equation}\label{re:eq:diff}
+ d_x'\le d_x+C\max_{|y-x|_\infty\le R}d_y
+\end{equation}
+for some fixed $R,C$, by the one-sided slope bound on the cubic.
+The positive series obtained by iterating this inequality has
+row sums at most $e^{C'l}$ even with weights
+$e^{\text{distance travelled}}$, by finite range and bounded row
+sums after bounding maxima by sums. This proves uniqueness in the
+growth class and convergence of finite boxes on compact intervals,
+using the moment or path bounds in the boundary term. In particular
+if all sites start at $r$ and the exterior of a ball of radius $m$
+about $x$ is frozen at $r$, the $L^2$ difference from the infinite
+solution at $x$, in supremum over a time interval $[0,l]$, is at most
+$C e^{C'l-m}$, increasing $C'$ if needed. The same propagation
+bound over a single time unit extends \eqref{re:eq:cut} to the
+supremum over the next unit.
+
+Here are the changes needed in the proof of \eqref{re:eq:cut} in~\cref{sec:lp}.
+Call $q_x\ge1/2$ a pass at a grid time with spacing $\delta\le1/3$.
+Outside small Brownian increment exceptions a pass lasts above $c$
+for that interval. Thus a pass at the site and at any $d-1$ inputs
+ensures a pass one step later, because the average input is at least
+zero and $h(1/2)-a>0$. If all inputs pass for a sufficiently large
+fixed number of successive steps, the site is restored even from
+arbitrarily far down. Indeed $h+1-a$ is positive up to any
+$b_0<r_-$ and grows cubically in the negative tail. With $b_0>1$
+this gives a whole further grid interval above $b_0$ if the inputs
+continue to pass. Both arguments subtract the Brownian increments
+before using the drift inequalities, with strict margins.
+
+For the moving-site bound of~\cref{lp:lem:levels}, the
+sets that guarantee a pass at a nonidle update are now
+\[
+ P_0=\{e_1,\ldots,e_d\},\qquad
+ P_i=\{0\}\cup\{e_j:j\ne i\}\quad(1\le i\le d).
+\]
+Here an idle failure was already a failure at the site when all inputs
+passed. Consecutive idles have bounded length by restoration. Take
+$L_0(y)=\sum_j y_j$, $L_i(y)=L_0(y)-(d+1)y_i$ for $i\ge1$.
+These forms sum to zero, each increases by one on nonzero offsets
+of its set, and $P_0$ excludes zero. The connected graph proof
+therefore gives at most a constant times the number of marks in
+edges. In that proof use $d+1$ designated points, with the zeroth
+one requiring an idle for any purely vertical unmarked step.
+Configurations in which a fixed fraction of a list of $n$ boxes
+at regularly spaced times fail consequently have probability
+$\le e^{-c_1 n/T}$ for sufficiently small $T$, with no constraint
+on their spatial motion.
+
+Choose $b_0<r_-$ such that $3b_0^2-1>L$. On good intervals
+with both coordinates above $b_0$ and all inputs saturated,
+\eqref{re:eq:diff} improves to
+$d'_x\le-(3b_0^2-1)d_x+L\max_{|y-x|_\infty\le R}d_y$.
+The positive kernel estimate of~\cref{lp:sec:contract} applies
+unchanged, with the sum of spatial weights over a block of length
+$u$ now bounded by $C(1+u)^d$ instead of $C(1+u)^2$. Exponential
+contraction over good blocks still absorbs this polynomial. This
+gives \eqref{re:eq:cut}. Taking the limit from the remote past on a
+common two-sided noise gives the stated stationary solution. The
+limit evolves by the equation by \eqref{re:eq:diff}. This argument also
+applies when the saturated-force condition \eqref{re:eq:plateau} is
+omitted, provided $L<A$.
+
+On the same noises let $X_x$ be independent stationary solutions of
+\begin{equation}\label{re:eq:scalar}
+ dX=f(X)\,dt+\sqrt{2T}\,dB,\qquad
+ \pi(dy)=Z^{-1}e^{-U(y)/T}\,dy .
+\end{equation}
+Here $\pi$ is the invariant and reversible law, as follows from
+the divergence form $T e^{U/T}(e^{-U/T}\partial_y)'$ of the
+generator. One may also check reversibility on bounded intervals
+with reflection by integration by parts and pass to the limit
+by nonexplosion. These processes satisfy the same approximation
+\eqref{re:eq:cut} from $r$. In fact a fixed interval of small
+increments restores $X>b_0$ from every starting value, so bad
+intervals require Brownian exceptions in fixed windows of the
+single noise. Alternatively, partition into long fixed blocks,
+with derivative of the flow at most $e^{(1+L)s}$ over time $s$
+and at most $e^{-(3b_0^2-1-L)s}$ while above $b_0$. On a block
+of sufficiently small increments the second bound applies after
+a fixed restoration time. The independent block bounds have
+mean square less than $1/2$ for long fixed blocks and small $T$.
+This proves the approximation, identifies the limit with $\pi$
+by coupling from $\pi$ and constructs $X_x$ from its own past.
+
+\subsubsection{The cost of a second site}
+
+A useful scalar estimate needs only a cutoff and It\^o's formula.
+Let $Z_s$ have drift $-V'$ and noise $\sqrt{2T}\,dB$.
+For a fixed $y>u$, from any start at least $y$, and any $\epsilon>0$,
+\begin{equation}\label{re:eq:pay}
+ \PP\{\min_{[0,l]}Z_s\le u\}
+       \le C_\epsilon l\,e^{-[V(u)-V(y)-\epsilon]/T}
+\end{equation}
+for small $T$. Here $V$ is $C^2$ and the process nonexplosive.
+Take a smooth nonincreasing cutoff $k$ equal to one near $u$ and
+zero at and above $y$, with its derivative so close to $y$ that
+$V\le V(y)+\epsilon$ on that support. Up to the hitting time use
+the function
+\[
+     \frac{\int_x^y k(s)e^{V(s)/T}\,ds}
+          {\int_u^y k(s)e^{V(s)/T}\,ds}.
+\]
+It starts at zero, is nonnegative, and is one at the hit. Its
+generator is $-T k'(x)e^{V(x)/T}$ divided by the denominator,
+which is at least a constant times $T e^{V(u)/T}$. Stopping proves
+\eqref{re:eq:pay}.
+
+Fix the reading $z$ and let $w=\max(c,z)$. In a finite box with
+boundary and initial values $r$, watch for the first two
+\emph{distinct} sites reaching $w$ in time $l$. Before the first,
+all sites obey independent copies of \eqref{re:eq:scalar}. Until the
+second, every site except the first has at most one input below
+$w$. Thus the drift there is at least $h-a$. In particular the
+event requires
+\begin{enumerate}
+\item one scalar process of drift $f$ reaching $w$, and
+\item at a different site a scalar process of drift $h-a$
+reaching $w$ from $r$.
+\end{enumerate}
+Both tests start at the initial time and use independent noises.
+Comparison for the second follows by the positive-part inequality
+for two scalar paths with the same Brownian noise. Simultaneous
+first hits are included. Put $V_*(s)=s^4/4-s^2/2+a s$.
+For these two tests \eqref{re:eq:pay} gives costs
+\[
+              I_w,\qquad B_w=V_*(w)-V_*(1).
+\]
+The second is at least $0.05$ on $[c,1/2]$ by direct evaluation
+at the endpoints and the sign of $V_*'$. At $w=c$ it exceeds
+$0.155$, whereas
+\[
+ I_z-I_c=\int_z^c f(s)\,ds
+        \le(1.1+c)(c+1/100)=0.132\qquad(z\le c).
+\]
+Consequently $I_w+B_w>I_z$ with a strict margin. These
+inequalities persist when $w$ is increased by a sufficiently small
+fixed amount. From the first hit until a second site reaches this
+slightly enlarged level, the first site still has all inputs
+saturated. Its entire path so far equals that of its own copy of
+\eqref{re:eq:scalar} started at $r$.
+
+We can and will require that the \emph{independent} copies started
+at $r$ also have at most one entrant. Indeed the union of entrants
+of the two systems has the same second-site estimate. The first
+one is common, and the same lower drift comparison works for
+every other independent copy.
+
+\begin{lemma}[Local coupling]\label{re:lem:couple}
+For any $D_0>0$ there is $\eta>0$ such that for small $T$, at
+any site and over any unit time interval $J$, except with probability
+$\le e^{-(I_z+\eta)/T}$, we have
+\begin{equation}\label{re:eq:couple}
+ \min_{s\in J}\min(q_x(s),X_x(s))\le z+e^{-D_0/T}
+ \quad\Longrightarrow\quad
+ \sup_{s\in J}|q_x(s)-X_x(s)|\le e^{-D_0/T}.
+\end{equation}
+At $z=c$, two distinct fixed nearby sites entering $(-\infty,c]$
+during any interval of length $O(1/T)$ have probability at most
+$e^{-(I_c+\eta)/T}$. The same holds if either or both are observed
+in $X$.
+\end{lemma}
+
+\begin{proof}
+Start both systems at $r$ at time $K/T$ before the interval and
+freeze the exterior of a ball of radius $M/T$ for the interacting
+one. By \eqref{re:eq:cut} and the spatial estimate, choose $K$ and
+then $M$ so large that, except with probability $e^{-H/T}$,
+the two approximations are each within $\tfrac13e^{-D_0/T}$ at
+the observed sites throughout the interval. Here $H$ is any
+prescribed constant. A union over unit intervals proves the same
+for intervals of length $O(1/T)$, with a larger choice of constants
+for the spatial cutoff. Use the preceding estimate with a slightly
+enlarged $w$ in this finite experiment. Its number of sites,
+number of pairs and time length cost only polynomial factors.
+The strict margin absorbs them and the losses in \eqref{re:eq:pay}.
+On the remaining event any site in the antecedent is the first
+entrant of the finite experiment and has identical paths in the
+two approximations. This proves both assertions.
+\end{proof}
+
+The same single-excursion calculation applies within a fixed
+space-time neighbourhood around a specified rare reading.
+In particular, for a fixed $u$ in the stated range the stationary
+law below $u$ can be compared with the scalar one at the shifted
+levels $u\pm e^{-D_0/T}$. The scalar normalizing factor satisfies
+\[
+  Z\sim \sqrt{2\pi T/\kappa}\,e^{-U(r)/T},\qquad
+  \pi(-\infty,u]\sim p_u
+\]
+by the Gaussian and endpoint forms of Laplace's method. In the
+second estimate one changes variables $y=u-Ts/v_u$ and uses
+$f>0$ on $(-\infty,u]$, bounded away from zero. The first follows
+by the quadratic expansion at $r$ and the quartic tails. Both
+estimates are insensitive to these shifts, proving \eqref{re:eq:one}.
+
+\subsection{The clock of a rare error}\label{re:sec:first}
+
+We compute the first-passage law of a stationary copy of
+\eqref{re:eq:scalar}. All the estimates below also hold for thresholds
+converging to $z$ within $e^{-D_0/T}$. Set
+$\tau=\inf\{s\ge0:X_s\le z\}$, with $\tau=0$ for an initial
+error, $H(t)=\PP(\tau\le t)$ and $S(t)=1-H(t)$.
+
+\subsubsection{A short observation}
+
+Measure distance from the threshold in units $T/v_z$ and time
+in units $T/v_z^2$. For fixed scaled initial position $y$,
+the scaled process $(X-z)v_z/T$ converges on compact time intervals
+to $y+s+\sqrt2 W_s$. Indeed the scaled drift converges locally
+uniformly to one. Stop on a compact set, couple the noises and
+then let the set grow. The initial density divided by $p_z$ in
+the scaled coordinate converges to $e^y$. Consequently for
+$u=v_z^2t/T$ bounded,
+\begin{equation}\label{re:eq:short}
+ H(t)=p_z\left(\E\exp\!\left[
+       \sup_{0\le s\le u}(\sqrt2 W_s-s)\right]+o(1)\right).
+\end{equation}
+To see the integration directly, on $y\le0$ the contribution
+is the initial tail. On $y>0$ the integrand in the limit is
+$e^y$ times the probability that the supremum is at least $y$.
+For starting positions in $[z,z+\delta_0]$ with the force positive
+there, a hit requires a Brownian oscillation at least the initial
+distance, using the last passage at the starting position. Thus
+for bounded scaled horizons the integrands are bounded by
+$C e^{C y-c_2 y^2}$. From above that interval a hit has probability
+$\le C e^{-c_3/T^2}$ by the same last-passage argument.
+These bounds allow convergence along any sequence of scaled
+horizons tending to a finite limit. For $u>0$ the reflection
+principle with the drift change of measure gives the tail at $y>0$
+\[
+ \Phi\left(\frac{-u-y}{\sqrt{2u}}\right)
+       +e^{-y}\Phi\left(\frac{u-y}{\sqrt{2u}}\right).
+\]
+Multiplication by $e^y$ and integration from zero to infinity
+gives $G(u)-1$ in \eqref{re:eq:G}, proving \eqref{re:eq:short}.
+
+For a reading already below $z$, its initial scaled deficit has
+the exponential limit by the same change of variables. Conditional
+on $X_0$, past and future of the stationary scalar process are
+independent with identical dynamics by reversibility. Applying
+the compact-time convergence to the two halves gives the law in
+\cref{re:cor:shape}. By \cref{re:lem:couple} the probability that the
+conditioning events for $X$ and $q$ differ is $o(p_z)$, using
+the scalar density in a strip of width $2e^{-D_0/T}$. The paths
+on the required interval differ by $o(T)$ with conditional
+probability tending to one. This proves the corollary.
+
+\subsubsection{Long observations without an independent-samples approximation}
+
+We show that for $t/T\to\infty$ with $\lambda_z t$ bounded,
+\begin{equation}\label{re:eq:exphit}
+              S(t)=e^{-\lambda_z t}+o(\lambda_z t).
+\end{equation}
+The relative precision in the rare-hit case will be needed when
+there are many sites. Define
+\begin{equation}\label{re:eq:M}
+ M(x)=\frac1T\int_z^x e^{U(y)/T}\int_y^\infty e^{-U(w)/T}\,dw\,dy
+ \quad (x>z),\qquad M(x)=0\quad(x\le z).
+\end{equation}
+It is increasing, has $\cL M=-1$ above $z$ for the scalar
+generator $\cL$, and $M_\infty=\lim_{x\to\infty}M(x)$ satisfies
+\[
+ M_\infty\sim\frac{Z}{v_z}e^{U(z)/T}=\frac{1+o(1)}{\lambda_z}.
+\]
+Indeed, up to a fixed small distance above $z$ the inner integral
+is $Z(1+o(1))$ uniformly, giving the displayed term by endpoint
+integration. From there to $r$ the potential is strictly lower.
+For $y\ge r$, $U''$ is bounded below by a positive constant,
+so on a bounded interval the integrand including $1/T$ is
+$O(T^{-1/2})$, and on the remaining tail it is at most
+$1/U'(y)=O(y^{-3})$ by convexity. The same estimates give, for
+each fixed $b_1\ge0$,
+\begin{equation}\label{re:eq:deficit}
+ 1-F(z+T b_1)\longrightarrow e^{-v_z b_1},
+          \qquad F=M/M_\infty .
+\end{equation}
+
+Put $\lambda=1/M_\infty$. Stopping $F(X)$ at $\tau$ and using
+stationarity yields the exact identity
+\begin{equation}\label{re:eq:vol}
+ H(t)=\lambda\int_0^t S(s)\,ds+R(t),\qquad
+ R(t)=\E[(1-F(X_t))\ind_{\{\tau\le t\}}].
+\end{equation}
+The stopped function is bounded. One can first stop also at a
+large upper boundary and pass to the limit. For the remainder,
+\begin{equation}\label{re:eq:boundhit}
+ H(s)\le C(1+s/T)p_z
+\end{equation}
+follows by stationarity and the short interval bound with length
+$T$. We also have
+\begin{equation}\label{re:eq:loss}
+ \lim_{K\to\infty}\limsup_{T\downarrow0}
+       \sup_{s\ge KT}\E_z[1-F(X_s)]=0,
+\end{equation}
+where the subscript denotes a start exactly at $z$.
+After $KT$, the scaled process estimate gives
+$X_{KT}\ge z+v_zKT/2$ except with probability tending to zero
+in the indicated successive limits. Starting at or above this
+last level, at \emph{any} later time the probability to be below
+$z+v_zKT/4$ is at most
+\[
+   \frac{\pi(-\infty,z+v_zKT/4]}{\pi(-\infty,z+v_zKT/2]}
+       \longrightarrow e^{-v_z^2K/4}.
+\]
+Indeed one-dimensional solutions with common noise are ordered,
+so compare with the stationary law conditioned to start below
+the larger level. Now use \eqref{re:eq:deficit} and monotonicity of
+$F$. This proves \eqref{re:eq:loss}.
+
+An initial error costs $O(p_z)$, and a hit in the last $KT$ has
+probability at most $C(K+1)p_z$. For all earlier positive hitting
+times use the strong Markov property at the hit and
+\eqref{re:eq:loss}. Thus, for fixed $K$,
+\[
+ \sup_{0\le s\le t} R(s)
+ \le C(K+1)p_z+H(t)\sup_{s\ge KT}\E_z[1-F(X_s)] .
+\]
+By \eqref{re:eq:boundhit} the right side is $o(\lambda_z t)$ in the
+regime of \eqref{re:eq:exphit}, taking $K$ large after the temperature
+limit. Solving \eqref{re:eq:vol} gives
+$S(t)=e^{-\lambda t}-R(t)+\lambda\int_0^t e^{-\lambda(t-s)}R(s)\,ds$,
+and proves \eqref{re:eq:exphit}.
+
+\subsubsection{Taking a large set of sites}
+
+For $|D|m_z(t)$ bounded we have $|D|(1+t/T)p_z=O(1)$ since
+$G(u)$ is comparable to $1+u$. Apply \cref{re:lem:couple} to each
+site and each unit interval used to cover $[0,t]$. The total
+exception probability tends to zero. Off those exceptions the
+indicators lie between the scalar indicators at $z-e^{-D_0/T}$
+and $z+e^{-D_0/T}$. For either shifted level the hit probability is
+\[
+             1-\exp[-m_z(t)]+o(m_z(t))
+\]
+by \eqref{re:eq:short} and~\eqref{re:eq:exphit}. The shifts have vanishing relative
+effect on $p_z,\lambda_z$ and on $m_z(t)$, including when $t/T$
+diverges. The two scalar indicator vectors thus differ with
+probability $o(1)$ by a union bound. The scalar processes are
+independent across sites, so the product law approximation follows.
+If $|D|m_z(t)$ diverges, restrict to a subset at time zero or a
+shorter time interval with the exponent tending to any prescribed
+large constant, then let that constant increase. This proves
+\cref{re:thm:pass}, with the exponents in its consequences obtained
+from the two limits of $G$.
+
+\subsection{Why the worst time can be early}\label{re:sec:initial}
+
+\begin{proof}[Proof of \cref{re:thm:trans}]
+For common Brownian paths, the process with constant $g=-a$
+is a lower bound for the process with any allowed perturbation.
+One compares the positive parts of the differences, using
+$g\ge-a$, monotonicity of $\chi$ and the one-sided cubic slope.
+The resulting inequality is \eqref{re:eq:diff} for the positive
+parts with zero initial value. This proves the assertion about
+the worst force. Convergence of its one-site laws to the selected
+stationary law follows by \eqref{re:eq:cut}, which gives
+\eqref{re:eq:worst}. There are no atoms since the force in addition
+to the cubic is bounded, by the one-coordinate Girsanov theorem
+and localization.
+
+For horizons $s\le K/T$ repeat the finite box proof starting at
+$1$, now with $V=U_-$ and $y=1$ in \eqref{re:eq:pay}. The cost of
+the first entrant is $U_-(w)-U_-(1)$ and the same strict margin
+holds for a second site. If there is just one entrant, the scalar
+process at that site must reach $z$ up to the small cutoff error.
+One may enlarge the levels by an arbitrarily small fixed amount
+and then let it decrease to zero. Polynomial factors have zero
+cost on the logarithmic scale. For $s\ge K/T$, coupling to the
+stationary process by \eqref{re:eq:cut} with $K$ sufficiently large
+gives the stationary upper bound with an arbitrarily small shift
+of level and an error of arbitrarily large exponent. The stationary
+cost is strictly greater because $U_-(r_-)<U_-(1)$.
+
+For the reverse bound the coupled oscillator is at most the
+scalar process with drift $-U_-'$ started at $1$ since the
+input is at most one. Drive this scalar process along
+$\dot y=U_-'(y)$ from $1$ to $z-\delta$ in finite time,
+$\delta>0$ small. The added velocity $2U_-'(y)$ has action
+$\tfrac14\int |2U_-'(y)|^2\,ds=U_-(z-\delta)-U_-(1)$.
+Under this deterministic tilt the noisy path converges to $y$
+on the fixed interval by localization and Gronwall's inequality.
+In the change of measure back, the stochastic part of the log
+density times $T$ tends to zero in probability. Restrict to the
+event of this convergence within any fixed tolerance and a final
+value below $z$, then let the tolerance and $\delta$ decrease to
+zero. This gives \eqref{re:eq:trans}.
+\end{proof}
+
+\subsection{An observable for irreversible motion}\label{re:sec:entropy}
+
+Throughout this section $g_x=b(q_x)$ everywhere. The positive
+phase is translation invariant because the initial condition is
+constant. We first identify entropy production for any fixed small
+positive $T$, then compute its asymptotic behaviour.
+
+\subsubsection{Reversing a finite observation}
+
+Let $P=P_{D,t}$ and let $Q$ be the stationary law of the independent
+scalar paths on $D$. Write $P_0$ for the initial marginal of $P$ and
+$Q_0=\pi^{\otimes D}$. We give details of absolute continuity and
+integrability since the marginal of an infinite interacting diffusion
+has a boundary with unobserved inputs.
+
+First $\KL(P_0\Vert Q_0)<\infty$. Here is a coupling proof.
+Run the stationary system for one unit of time. Start a vector $Y$
+independently in $Q_0$ and use the same Brownian noises on $D$,
+with drift $f(Y_x)+u_x$ where
+\[
+        u_x=-a_x+\frac{q_x-Y_x}{1-s},\qquad 0\le s<1 .
+\]
+The difference at coordinate $x$ has absolute value at most
+$e^{(1+L)s}(1-s)|q_x(0)-Y_x(0)|$, by the one-sided slope.
+Thus the paths meet at time one and
+$\E\int_0^1\sum_{x\in D}u_x^2\,ds<\infty$. Stop the added force at
+quadratic expenditure $n$. By Girsanov the endpoint law for the
+stopped control has entropy relative to $Q_0$ at most
+$(4T)^{-1}\E\int_0^1\sum_x u_x^2\,ds$. Indeed the noise change
+leaves the initial law unchanged, and projecting the two laws to
+the endpoint decreases relative entropy by Jensen's inequality.
+The stopped endpoints converge to the desired ones as $n$ increases.
+Lower semicontinuity of relative entropy, or its supremum formula
+over bounded tests, proves the claim.
+
+In the observation filtration let $\widehat a_x$ denote the predictable
+projection of $a_x$, that is, its conditional expectation on the
+predictable sigma field for time times path probability. It is
+bounded by two. Subtracting the integrated drift $f-\widehat a$
+from the observed paths gives continuous martingales by testing
+increments against past events. Their quadratic covariation is
+$2T$ times the identity per unit time, so the normalized martingales
+are Brownian motions. Let $Q'$ use the dynamics of $Q$ with
+initial law $P_0$. Bounded-drift Girsanov in this filtration gives
+\begin{align}
+ \log\frac{dP}{dQ}
+  &=\log\frac{dP_0}{dQ_0}(q(0))+\sum_{x\in D} A_x ,
+ \notag\\
+ A_x&=-\frac1{2T}\int_0^t\widehat a_x\,\big(dq_x-f(q_x)\,ds\big)
+              -\frac1{4T}\int_0^t\widehat a_x^2\,ds .
+ \label{re:eq:RN}
+\end{align}
+In particular $P,Q'$ are equivalent and
+$\KL(P\Vert Q')\le |D|t/T$. Reversibility of $Q$ gives
+$\KL(P^{\leftarrow}\Vert Q)=\KL(P\Vert Q)<\infty$.
+Since $P^{\leftarrow}$ also starts in $P_0$, subtracting the same
+finite initial entropy gives
+$\KL(P^{\leftarrow}\Vert Q')\le |D|t/T$.
+In particular $P^{\leftarrow}\ll P$ and reversing again gives the
+other absolute continuity.
+
+For an interior site with all inputs observed, $\widehat a_x=a_x$.
+Under $Q$ the forward and backward endpoint sums for
+$\int a_x\,dq_x$ differ by a term converging to zero in probability.
+Indeed the integrand is continuous, bounded and depends on other
+independent paths. For the Brownian part condition on those paths
+and use the sum of the squared integrand increments times the mesh
+interval lengths. For the finite variation part use uniform continuity.
+Thus time reversal changes the sign of this integral and leaves
+the other time integrals alone. The identity transfers by absolute
+continuity. Subtracting the reversed log density in \eqref{re:eq:RN}
+and averaging under $P$, the initial terms cancel by stationarity
+and each interior site contributes exactly
+\[
+ -\frac1T\E\int_0^t a_x\,dq_x
+     =\frac{t}{T}\,\E[a_x^2-a_x f(q_x)] .
+\]
+
+Let $\partial D$ denote the remaining sites and $A_\partial$ their
+sum in \eqref{re:eq:RN}. Under $Q'$ the stochastic part of
+$A_\partial$ has quadratic variation at most $2|\partial D|t/T$
+and the absolute value of the remaining part is at most
+$|\partial D|t/T$. For $R=P$ or $P^{\leftarrow}$ and any $\xi>0$,
+the entropy inequality and exponential martingale bound give
+\[
+ |\E_R A_\partial|\le
+ \frac{|\partial D|t}T+\frac{|D|t}{\xi T}
+                 +\xi\frac{|\partial D|t}T .
+\]
+Use both signs of the stochastic integral as tests, with truncation
+if necessary. Choosing $\xi=\sqrt{|D|/|\partial D|}$ makes the
+boundary contribution negligible per site and time. This proves
+\eqref{re:eq:entropy} and also permits $t$ to vary with the cube size.
+
+\subsubsection{Resolving the small contribution from the responding site}
+
+Let $A(s)=a_x(s)$ for a fixed $x$. By the local coupling and
+the scalar tail calculation, for $j=1,2$,
+\begin{equation}\label{re:eq:mom}
+ \E[(1-\chi(q_x))^j]\sim
+       K^j\Gamma(j\nu+1)(T/v_c)^{j\nu}p_c .
+\end{equation}
+Indeed \cref{re:lem:couple} and Lipschitz continuity give an exponentially
+smaller error when replacing $q_x$ by $X_x$ in these bounded
+quantities. In the scalar integral change variables to
+$(c-X_x)v_c/T$. Use the local power bound and an exponential
+majorant there, treating any fixed deeper excursion by its strictly
+larger activation cost. Cross terms from distinct neighbours are
+exponentially smaller by the second part of \cref{re:lem:couple}.
+Thus
+\begin{equation}\label{re:eq:A2}
+ \E A(0)^2\sim \frac{K^2}{d}\Gamma(2\nu+1)(T/v_c)^{2\nu}p_c .
+\end{equation}
+For every fixed $s>0$ we also have
+\begin{equation}\label{re:eq:lag}
+            \frac{\E[A(0)A(-s)]}{\E A(0)^2}\longrightarrow0 .
+\end{equation}
+For different inputs use the same two-site bound. At one input
+replace the two readings by those of its stationary scalar path.
+Conditionally on $X(0)\le c$, $X(0)$ tends to $c$ and $X(s)$
+tends to the deterministic solution at $s$ started at $c$, strictly
+above $c$. Hence the joint probability is $o(p_c)$. To keep the
+powers of $T$, use Cauchy--Schwarz on this event and the fourth
+moment version of \eqref{re:eq:mom}, proved by exactly the same
+integral. This proves \eqref{re:eq:lag}.
+
+Orientation is used a second time here. All processes at the inputs
+of $x$ are measurable in past noises at sites strictly ahead of $x$
+in the sum of coordinates. This follows first for finite boxes with
+fixed boundary and then by the two limits in \cref{re:sec:cut}.
+Thus $A(0)$ is independent of $X_x(0)$ and
+$\E[A(0)f(X_x(0))]=0$ because $\int f\,d\pi=0$.
+
+We give a quantitative justification for using linear contraction
+during the response to an excursion. Fix $b_0$ strictly between
+$1$ and $r_-$ with $\gamma=3b_0^2-1-L>0$. For any fixed $K_0>0$,
+put $l=K_0/T$. There exists $\eta>0$ such that
+\begin{equation}\label{re:eq:jointgood}
+ \PP\{A(0)>0,\ \inf_{-l\le s\le0}\min(q_x(s),X_x(s))<b_0\}
+                  \le e^{-(I_c+\eta)/T}.
+\end{equation}
+To prove this, use the finite approximation from \cref{re:lem:couple}
+throughout $[-l,0]$, including all neighbours, with accuracy
+$e^{-D_0/T}$ and exceptional probability of arbitrarily large
+exponent. Choose $\delta>0$ small. A visit below $c-\delta$ by
+any input in the finite experiment from its start costs strictly
+more than $I_c$ by \eqref{re:eq:pay} and the second-site estimate.
+Indeed if a second site has not yet entered the enlarged level
+the visitor follows its independent scalar equation. If such
+visits are absent, $A$ in the finite experiment is bounded by
+$u=1-\chi(c-\delta)$ throughout. Choose $\delta$ so small that
+$h+1-a-u$ is positive up to and slightly above $b_0$.
+Its zero above $b_0$ is at most $r$. For the central site to cross a level just above
+$b_0$ from $r$ in the downward direction now requires a scalar
+test on its own noise of strictly positive cost by \eqref{re:eq:pay}, for both the interacting and the
+independent copy. On $A(0)>0$ in the original system, some input
+in the approximation must also have reached $c+\delta'$.
+Excluding two distinct entrants as before, this requires the
+independent scalar test of cost $I_{c+\delta'}$ at that input.
+Choose $\delta'>0$ so small that its loss from $I_c$ is less
+than half the strictly positive central cost. The two tests are
+independent, proving \eqref{re:eq:jointgood}.
+
+Off this exceptional event, whenever $A(0)>0$,
+\[
+ |q_x(0)-X_x(0)|\le e^{-\gamma l}|q_x(-l)-X_x(-l)|
+                      +\int_0^l e^{-\gamma s}A(-s)\,ds .
+\]
+At time zero restrict both coordinates also to a fixed large
+compact interval. The complement has arbitrarily large exponent
+by the one-unit tail bound. On the compact interval $f$ is
+Lipschitz. Uniform moments and H\"older's inequality with a
+sufficiently high fixed moment make the total contribution from
+the discarded events $o(\E A(0)^2)$ by \eqref{re:eq:A2} and~\eqref{re:eq:jointgood}.
+Take $K_0$ large to absorb the initial term. Multiply the integral
+bound by $A(0)$, take expectations and divide by $\E A(0)^2$.
+The integrand is bounded by $e^{-\gamma s}$ by stationarity and
+Cauchy--Schwarz, and tends to zero for every $s>0$ by
+\eqref{re:eq:lag}. Consequently
+\[
+    \E[A(0)f(q_x(0))]=o(\E A(0)^2).
+\]
+Together with \eqref{re:eq:entropy} and~\eqref{re:eq:A2} this proves \cref{re:thm:ep}.
+\endgroup

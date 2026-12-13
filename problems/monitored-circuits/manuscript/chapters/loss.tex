@@ -1,0 +1,1431 @@
+\chapter{How rank outlives entropy}\label{sec:ac:fixed-entropy}
+
+A positive minimum cut makes the two eigenvalues of the reference positive
+almost surely. It gives no lower bound on the smaller one. We now show that
+the two tests for memory can disagree for exponentially many layers, even
+when all gates have the unmodified Haar law and all parameters, including
+the local dimension, are fixed as the system grows.
+
+\begin{theorem}[Two time scales for Haar gates]\label{thm:ac:haar-gap}
+Take the half budget in \cref{def:block-circuit}, with Haar gates, the Haar
+encoder and any fixed $2\le d<\infty$. Write $v=1-p$ and $S(t)$ for the
+mean reference entropy in bits. There are $a_d,s_d>0$ such that the following
+hold.
+\begin{enumerate}[label=(\alph*)]
+\item For every $\alpha\ge0$ and every fixed $0<v\le a_d$, we have
+\[
+ S(\lfloor a\ln L\rfloor)\longrightarrow1
+ \quad(0<a<(1-\ln v)^{-1}),\qquad
+ S(t)\le C L^2 e^{-ct}\quad(t\ge0).
+\]
+In particular the first time $S(t)$ is at most any fixed number in $(0,1)$
+is of order $\ln L$. For each $k>0$ there is $A<\infty$ such that, with
+probability at least $1-L^{-k}$, the entropy on the realized trajectory
+is at most $L^{-k}$ at \emph{every} $t\ge A\ln L$. Starting from the
+maximally mixed register instead, the mean von Neumann entropy of the
+whole register is at most $L^{-k}$ by $A\ln L$, increasing $A$ if needed.
+All these entropy conclusions hold for any translation-invariant
+pair law, even one depending on $L$, and $0<g\le1/2+a_d$, replacing
+the bound on $a$ by $a<(2g-\ln v)^{-1}$.
+\item At every fixed $0<v<1$ for $0\le\alpha<1$, and for
+\[
+  \alpha=1+\sigma,\quad 0<\sigma<s_d,\qquad
+  v_c(1/2)<v<1,\qquad v_c(1/2)\sim\frac{\pi^2}{16}\sigma^2
+   \quad(\sigma\downarrow0),
+\]
+the conclusions of \cref{thm:ac:haar-weak} hold. In particular the exact
+purification time has mean and fixed quantiles $e^{\Theta(L)}$, and with
+probability $1-e^{-\Omega(L)}$ the mixed-input Hartley entropy remains
+extensive for $e^{\Omega(L)}$ layers. At $\alpha=1$ and every $0<v<1$
+we obtain the bounds of \cref{thm:ac:every-rate}(b).
+\end{enumerate}
+The constants in time estimates may depend on $d,\alpha,p$. The interval
+$v_c(1/2)<v\le a_d$ includes each fixed $v\in(0,a_d]$ for all
+sufficiently small $\sigma>0$.
+\end{theorem}
+
+In particular the distinction occurs for a summable, size-independent
+interaction. Even at $v_c(1/2)$ the finite-dimensional entropy time is
+logarithmic, whereas for even sizes the exact lifetime has exponent
+$\sigma/2$ by \cref{thm:fl:main}. We do not locate a critical point for
+the finite-dimensional entropy. The interval proved here can be very small.
+
+\section{Why two layers suffice for exact rank}
+
+For $\alpha>1$ part (b) follows from \cref{prop:fl:vc-asymptotic,thm:ac:haar-weak}.
+The definitions of $v_c$ agree by sharpness, as in \cref{sec:ac}.
+For $\alpha\le1$ a single row has mean degree at most one. An unmeasured
+wire makes the gates in the next row available as well. Even an arbitrarily
+small fixed density of such wires is enough.
+
+\begin{proposition}[A cut at half budget]\label{prop:ac:half-diffuse}
+For the pair law of \cref{def:block-circuit}, $g=1/2$, $0\le\alpha\le1$
+and $0<p<1$, put $k=K$ if $\alpha<1$ and $k=\lceil K(1+\ln L)\rceil$
+if $\alpha=1$. For a sufficiently large constant $K$ and some $c,C>0$,
+\[
+ \Pr\Big(\min_{1\le j\le T} C_\Gamma(j)<cL/k^2\Big)
+ \le CT e^{-cL/k^2}
+\]
+for large $L$ and all $T\ge1$.
+\end{proposition}
+
+\begin{proof}
+Use pairs of rows, calling the first the base and the second the helper.
+Retain both vertices of each column of each pair with probability $\rho<1$
+close to one, independently for different columns and pairs. Retain vertices
+of the final output row independently with the same probability. We first
+prove a crossing estimate in this thinned graph, taking an even number of
+layers by extending the circuit one layer if necessary.
+
+Take $q=v/4$. For the unmeasured wires from each base to its helper we
+use two independent Bernoulli sets of parameter $q$, and for the wires
+leaving the helper one such set. They can be included in the true wire sets
+except with probability $O(e^{-cL})$ per pair. Indeed the union has mean
+density at most $2q<v$, and we may fill it uniformly to the required size,
+using a uniform subset in case of overflow. Reserve the second base set
+and the wires leaving the helper for joining consecutive pairs.
+
+On the retained columns put the first $n=\lfloor (1-\delta)L/2\rfloor$
+draws of each row, using all base edges and those helper edges with both
+ends in the first base set. Thus all edges of this auxiliary graph lift to
+connections between base vertices. Here $\delta>0$ is small depending on $v$.
+Let $F$ count columns in components of size at least $k$. We claim
+$\E F\ge c_0 L$ with $c_0>0$ independent of $K$ for sufficiently large $L$.
+
+First use independent Poisson numbers of draws of mean $(1-2\delta)L/2$,
+which exceed the budgets $n$ with probability $O(e^{-cL})$. Each column
+has incident hazard $(1-2\delta)K_L(x,y)$ to column $y$ in each row.
+Explore from one retained column until $k$ columns have been reached.
+At a column use the base, and also the helper if the column is in the
+first base set. In each row used, group as yet untested columns into
+$D$ disjoint groups of hazard at least $(1-3\delta)/D$, closing each group
+as soon as this value is reached. In each group with a bond, choose one
+endpoint by a fixed rule, set it aside permanently, and test its retention
+and, if needed, its membership in the first base set. Only chosen columns,
+including failed tests, and the root have to be set aside. The groups are
+available since $b_L(1+2Dk)\to0$ by \cref{lem:ac:diffuse}, so that both the
+excluded mass and the total overshoot tend to zero for fixed $D$. When using
+the helper exclude also the columns just set aside by the base. Edges tested
+earlier all have a processed endpoint, so these tests have fresh independent
+Poisson variables. Membership of a base child can be deferred to its own
+processing. A helper child already has membership.
+
+Consequently this exploration dominates up to size $k$ a branching process
+with independent offspring distributed as
+\[
+ \mathrm{Bin}(D,\rho f)+\mathrm{Ber}(q)\,\mathrm{Bin}(D,\rho q f),
+ \qquad f=1-\exp(-(1-3\delta)/D),
+\]
+where the three variables are independent. Thin group successes to
+probability $f$, and if membership is certain one can still use an
+independent coin of parameter $q$ to decide whether to use the helper.
+Choose $\rho$ near one, $\delta$ small and $D$ large so that
+$\rho Df(1+q^2)>1$. The offspring generating function then lies below the
+diagonal just left of one, so its iterates at zero are bounded away from
+one. This gives the claim by summing the survival bound over roots.
+
+In fact $\Pr(F<c_0 L/2)\le C e^{-cL/k^2}$. Conditional on the column
+flags, changing one draw changes $F$ by at most $4k$ since a single edge
+can move fewer than $2k$ columns across the size threshold. In the
+conditional expectation changing the two flags of one column costs at most
+$1+2k$ times one plus its expected incident degree, which is bounded by
+an absolute constant. Apply \cref{lem:ac:bd} twice.
+
+The remaining independent base draws join every two groups of large
+components each containing at least $c_0L/8$ columns, except with probability
+at most $3^{L/k}\exp(-c\lambda_L L)$. Indeed there are at most $L/k$
+components in question, and each reserved draw has probability at least
+$c'\lambda_L$ to join any fixed such groups. By \cref{lem:ac:ring-law}
+choose $K$ large enough to make this bound at most $e^{-c''L/k}$.
+Consequently a component contains at least $c_0L/4$ base vertices, since
+otherwise accumulating components up to $c_0L/8$ of the original large
+columns leaves at least that much on the other side.
+
+Choose one such component in each pair. From the first component lift a
+positive fraction of its base vertices into its helper using the reserved
+base flags. From the next component lift a positive fraction of its base
+vertices back into that same helper using the independent outgoing flags
+and retention in the earlier pair. Each estimate fails with probability
+$O(e^{-cL})$ by independence of the flags used from the component being
+lifted. The two sets either intersect or are joined by a remaining helper
+draw except with probability $e^{-c\lambda_LL}$. At the last pair one
+connects instead to the independently retained output by the two reserved
+sets of wires. A union bound proves a crossing with failure probability
+at most $CT e^{-cL/k^2}$.
+
+As in Step~5 of the proof of \cref{prop:ac:diffuse}, a separator of $j$
+vertices disappears with probability at least $(1-\rho)^j$, also when two
+vertices share a retention flag. Menger's theorem and \cref{lem:ac:lift}(i)
+give the claimed minimum cut, decreasing $c$.
+\end{proof}
+
+Together with the upper bound of \cref{lem:ac:fatal}, this proves
+\cref{thm:ac:haar-gap}(b).
+
+\section{A bound that keeps the Born weights}
+
+Purify any initial register state by a reference $E$. For a fixed circuit
+write $\psi_m$ for the \emph{unnormalized} final vector on reference and
+register for record $m$. Let $P_-$ project onto the antisymmetric subspace
+of the two copies of $E$. The quantity we bound is
+\begin{equation}\label{eq:gap:wedge}
+ \mathcal D=\sum_m\|P_- \psi_m^{\otimes2}\|
+  =\sum_m \|\psi_m\|^2\sqrt{(1-\tr\rho_{E|m}^2)/2}.
+\end{equation}
+This follows by writing $P_-$ as half the identity minus half the swap.
+For a qubit the square root is the square root of the determinant. In all
+dimensions the largest eigenvalue is at least the purity.
+
+\paragraph{Replacing a gate in the two copies.}
+We use \eqref{eq:gap:wedge} with an arbitrary set of gates satisfying
+$\norm{U-I}_{\rm op}\le r$, selected independently of outcomes.
+There are no degree or ordering conditions on these gates. Put a bit on
+each, using the identity for zero and the remaining two-copy operator
+for one. Explicitly,
+\[
+ U\otimes U=I\otimes I+
+    \big[(U-I)\otimes U+I\otimes(U-I)\big].
+\]
+Write $Z_m(\omega)$ for the resulting two-copy vector projected by
+$P_-$ at the bit assignment $\omega$, and put
+\[
+ \mathcal D(f)=\sum_m\Big\|\sum_\omega f(\omega) Z_m(\omega)\Big\|.
+\]
+The bits index sums of amplitudes and have no probability law.
+In particular $\mathcal D(1)=\mathcal D$. For a cylinder of
+assignments we have
+\begin{equation}\label{eq:qnn:cyl}
+ \mathcal D\big(\one\{\omega_I=1,\ \omega_J=0\}\big)
+                   \le (2r)^{|I|}
+\end{equation}
+for disjoint sets of bits $I,J$. Indeed leave unspecified gates
+unchanged. In each of the $2^{|I|}$ terms, Cauchy--Schwarz over
+records bounds the sum of norms by the product of two single-copy
+bounds. In either copy, summing squared norms over all measurement
+outcomes costs one, each ordinary or identity gate costs one, and
+each $U-I$ costs at most $r^2$. Each prescribed one contributes
+such a factor in exactly one copy. This proves \eqref{eq:qnn:cyl}.
+Also $Z_m(\omega)=0$ unless the unselected gates and the gates
+with bit one connect the two ends of the slab. To see this swap
+copies on all components at the input of the active graph, including the initial
+state. The fixed record splits all measured wires as in
+\cref{lem:ac:lift}.
+An identity on two sites splits into two one-site identities, and
+the whole bracket is invariant under exchanging copies. If there
+is no connection, the vector before projection is therefore invariant
+under swapping just the references and $P_-$ kills it. In particular
+if $f=1$ whenever there is an active connection, then
+$\mathcal D(f)=\mathcal D$. One can use any necessary event, for
+instance a crossing in an interior slab. For a linear combination
+of cylinders one sums the bounds \eqref{eq:qnn:cyl} with absolute
+coefficients. Products of these bounds suffice for products of tests
+on disjoint sets of bits.
+
+\section{Geometry at mean horizontal degree at most one}\label{sec:gap:sparse}
+
+At half budget the expected number of horizontal incidences at a
+site is one. There can still be large components at this density,
+and in the unmeasured graph the mean degree is slightly larger.
+We will show that, once short dead ends have been removed, every
+sufficiently large tree has few branches. We need this statement
+even when nearby pairs have fixed positive probabilities as $L$
+increases.
+
+For a graph $G$ and an integer $r$, let $P_r(G)$ retain an edge
+if from each endpoint there is a simple path of length $r$ avoiding
+the opposite endpoint. A simple path in $G$ with $r$ edges trimmed
+from each end belongs to $P_r(G)$. Write
+\[
+             b_G(x)=(\deg_{P_r(G)}(x)-2)_+ .
+\]
+We will use a finite independent simple graph with probabilities
+$1-\exp(-\lambda_{xy})$ for unordered pairs $x,y$, and no loops.
+
+\begin{lemma}[Branching after trimming]\label{lem:gap:sparse}
+For every $\delta>0$ there are $r\in\N$ and $\beta,\epsilon,c,C>0$
+such that if
+\begin{equation}\label{eq:gap:sparse}
+   \max_{x,y}\lambda_{xy}\le\beta,\qquad
+       \max_x\sum_y\lambda_{xy}\le1+\epsilon ,
+\end{equation}
+then, on any finite vertex set $V$, except on an event of probability
+at most $C|V|e^{-cn}$, every tree $T$ in $P_r(G)$ with $|T|\ge n$
+satisfies
+\[
+                    \sum_{x\in T} b_G(x)\le\delta |T| .
+\]
+Here and below $|T|$ counts vertices.
+\end{lemma}
+
+\begin{proof}
+Suppose $0<\delta<1$. First choose $r$ large, then $k$ much larger
+than $r$, and then $\epsilon,\beta$ sufficiently small. The number
+$k$ stays fixed as the graph grows. Call $z$ bad if it belongs to a
+tree in $P_r(G)$ with between $k$ and $2k$ vertices on which the sum
+of $b_G$ exceeds $\delta k/16$. This is an increasing event, with an
+open witness within graph distance $3k$ of $z$ if $k\ge 2r+4$.
+
+\paragraph{A local estimate with some edges already present.}
+We claim that $z$ is bad with probability at most $e^{-k}$ even
+if a prescribed tree $F$ through $z$, with at most $1000k$ vertices
+and at most ten leaves, has been forced open. The remaining edges
+are independent. We include the one-vertex tree.
+
+Explore the remaining graph from all vertices of $F$ to depth $3k+1$.
+Assign each pair only on first examination, using independent Poisson
+counts of the specified means. The exploration, counting proposals
+even when they do not yield new vertices, is bounded by independent
+Poisson branching processes of mean $1+\epsilon$ from the roots.
+Indeed at each fresh vertex the unexamined intensities have total
+at most $1+\epsilon$. Add unused proposals and continue them
+independently for the bound. For fixed $k$ take a finite limit $D_k$
+on the number of proposals so the chance of exceeding it is less
+than $e^{-3k}$. Up to this limit, the chance of any proposal to an
+already discovered vertex, counting a second proposal to a new vertex
+as such a hit, is at most $D_k(D_k+1000k)\beta$ by Poisson splitting
+with unused mass. Make this at most $e^{-3k}$. Thus except at this
+cost the explored graph is a forest of branches attached to $F$,
+dominated by the same independent branching processes. This argument
+uses smallness of the largest intensity only on a fixed neighbourhood.
+
+Consider a tree of $k$ to $2k$ vertices through $z$ in this forest
+with $F$ included. Its intersection with $F$ is a connected subtree
+through $z$. There are polynomially many choices in $k$ for this
+intersection, since cutting $F$ at branch vertices and $z$ gives a
+bounded number of chains. At most a bounded number of edges of $F$
+leave the intersection, since each component of the remainder
+contains a leaf of $F$. At the vertices of the chosen tree count the
+other outgoing branches that reach depth $r$. Every additional
+incidence retained in $P_r(G)$ must use such a branch or an edge
+of $F$. Also each leaf of the tree needs a continuation avoiding
+its neighbour, so it too requires such a branch or such an edge.
+The sum of positive degree excess in the tree itself is at most
+its number of leaves. Therefore badness requires at least
+$\delta k/40$ of these branches for large $k$.
+
+We can sum this last test in the dominating Poisson forest without
+conditioning on absence of hits. Attach rooted ordered trees to the
+chosen intersection. There are at most $C^{k}$ possibilities including
+the polynomial factor, with an absolute $C$ for large $k$. For
+example order the vertices of the intersection and join them as roots
+to a dummy vertex in the forest of new branches. The contour of this
+plane tree has at most $4k$ steps. For any prescribed ordering the
+expected number of embeddings of the added edges is at most
+$(1+\epsilon)^{2k}$. After specifying the children used by the
+embedding, the remaining children and their subtrees still have
+the original Poisson law in this expectation. This follows at each
+vertex by summing over ordered distinct children, using
+$\E[(X)_j f(X-j)]=\lambda^j\E f(X)$ for $X$ Poisson of mean $\lambda$.
+Thus the number of remaining branches of depth $r$ is bounded in
+this sum by a Poisson variable of mean
+$2k(1+\epsilon)a_{r-1}$, where $a_{r-1}$ is survival to generation
+$r-1$ from one particle. At mean one, $a_j$ tends to zero by iterating
+$1-e^{-a_j}$, and each fixed iterate is continuous in the mean.
+Choose $r$ large and $\epsilon$ small enough so that the Poisson
+upper tail at $\delta k/40$ beats the preceding exponential factors
+by at least $e^{-3k}$. This proves the local claim.
+
+\paragraph{Connecting separated bad vertices.}
+The local estimate alone cannot be applied independently at
+neighbouring vertices of a random tree. Instead take $m\ge1$
+bad vertices at mutual graph distances greater than $100k$ and
+let $S$ be a tree of \emph{minimum total length} joining them in
+$G$, measuring length by the number of edges. Mark these vertices.
+All leaves of $S$ are marked. In the next two estimates fix the
+embedded marked tree and condition only on its edges being present.
+Minimality and separation will be requirements on the events estimated,
+not part of the conditioning.
+
+On a path in $S$ between $u$ and $w$, every segment with no marked
+or branching vertex in its interior has length at most
+$\mathrm{dist}_G(u,w)$. Otherwise remove the segment and join the
+two remaining trees by a shortest path between $u,w$, discarding
+cycles if needed. This contradicts minimality. The total of
+$(\deg_S-2)_+$ is at most $m$. Balls of intrinsic radius $45k$ in
+$S$ about the marks are disjoint under the required separation.
+For at least half the marks the sum of these positive excesses in
+the ball is at most four. Call such a mark sparse for this tree.
+The ball about a sparse mark has at most six leaves and at most
+$1000k$ vertices. Moreover every vertex of $S$ within distance $3k$
+of that mark in $G$ belongs to this intrinsic ball. Otherwise the
+initial $45k$ steps in $S$ would have at most four branch vertices
+and no further mark, whereas each unbranched piece has length at
+most $3k$ by minimality.
+
+Consequently at a sparse mark we can test badness with only that
+intrinsic ball of $S$ forced open and the other edges of $S$ removed.
+The original witness survives, since it stays inside graph distance
+$3k$. These tests are increasing in the remaining independent edges
+and have disjoint open witnesses under the required separation.
+By disjoint occurrence and the local claim, conditional on the
+edges of $S$ being present the probability of all the requirements
+is at most
+\begin{equation}\label{eq:gap:separated}
+                            e^{-km/2}.
+\end{equation}
+Here removing the other prescribed edges for each test only decreases
+its individual probability. If the marks are already too close in
+$S$, the event is empty.
+
+\paragraph{How much of the graph can be near the marks?}
+Let $U$ be the union of balls of radius $100k$ in $G$ about the
+marks. For any $N\ge1$, still conditional only on the edges of $S$,
+the probability of minimality together with
+$\sum_{x\in U}\deg_G(x)\ge\delta N/2$ is at most
+\begin{equation}\label{eq:gap:volume}
+                         \exp(Cm-c\delta N/k^2).
+\end{equation}
+To prove this, take all vertices of $S$ within intrinsic distance
+$100k+1$ of a mark or a branch vertex as seeds. There are at most
+$Ckm$ such vertices since cutting at the marked and branching
+vertices leaves at most $2m$ chains. Every vertex of $S$ within
+distance $100k+1$ of the marks in $G$ is among these seeds, by the
+segment bound just proved. Thus only $O(km)$ edges of $S$ can
+contribute to the degree sum. Explore nonprescribed edges to depth
+$100k+1$ from the seeds. This suffices to see every other contributing
+edge, by following a shortest path from a mark after its last use
+of $S$. Count each proposal twice for an upper bound on incidences.
+
+For $\epsilon\le1/k$ the total population through depth $100k+1$
+of the dominating branching process from one seed has exponential
+moment at argument $c_1/k^2$ bounded by $\exp(C_1/k)$, with absolute
+constants. Indeed the logarithm of the moment obeys
+$u_{j+1}=c_1/k^2+(1+\epsilon)(e^{u_j}-1)$ with $u_0=c_1/k^2$.
+As long as $u_j\le1/k$ the multiplier of $u_j$ in the second term
+is at most $1+4/k$. The geometric sum stays below $1/k$ at the
+required depths if $c_1$ is small. Multiplying over the seeds and
+applying the exponential moment bound proves \eqref{eq:gap:volume}.
+
+\paragraph{Summation.}
+Suppose a tree of $N\ge2k$ vertices violates the conclusion. Split
+its edges into trees with $k-1$ to $2k-2$ edges and one possible
+smaller remainder. Indeed root the tree and process children before
+their parent, accumulating the unassigned subtrees with their incident
+edges at each vertex and setting a group aside as soon as it reaches
+$k-1$ edges. Extend a nonempty remainder within the tree to $k$
+vertices for upper bounds. There are at most $4N/k$ groups. Each
+group containing a vertex that is not bad has total excess at most
+$\delta k/16$. Thus the bad vertices in the original tree have degree
+sum at least $\delta N/2$ in $G$. Take a maximal subset of them
+separated by more than $100k$ in $G$. The corresponding $U$ contains
+all these bad vertices, and a minimum tree $S$ joining the subset
+has length at most $N-1$.
+
+For each $1\le m\le N$ the number of shapes of such marked trees is
+at most $\exp(Cm\ln(eN/m))$. Indeed root at a mark, suppress all
+unmarked vertices of degree two, order children and record the marks.
+This takes $O(m)$ bits since there are at most $2m$ vertices left.
+The lengths on the chains have sum at most $N$, giving the stated
+binomial bound. The expected number of embeddings of each shape is
+at most $|V|(1+\epsilon)^N$ by summing probabilities outwards.
+For each embedding multiply by the geometric mean of
+\eqref{eq:gap:separated} and \eqref{eq:gap:volume}. The sum is at most
+\[
+ |V|e^{\epsilon N-c'\delta N/k^2}
+       \sum_{m=1}^N \exp\{C'm\ln(eN/m)-km/4\}.
+\]
+The maximum of $C'm\ln(eN/m)-km/8$ over positive real $m$ is
+$C'N\exp(-k/(8C'))$. Take $k$ large and then $\epsilon$ small to
+obtain exponential decay in $N$. Summing over $N\ge n$ and adjusting
+the constant for $n<2k$ proves the lemma.
+\end{proof}
+
+\section{A uniform interval at half budget}\label{sec:gap:uniform}
+
+\begin{proposition}[Strong monitoring for every translation-invariant pair law]\label{prop:gap:uniform}
+For every finite $d\ge2$ there is $a_d>0$ such that
+\eqref{eq:gap:small} below holds for every translation-invariant
+pair law on the ring, every fixed $0<g\le1/2+a_d$ and
+$0<1-p\le a_d$. Use Haar gates, the exact counts and any pure
+initial state of reference and register. The pair law may depend on
+$L$. In particular, for every $j>0$ there is $A<\infty$ such that
+\begin{equation}\label{eq:gap:small}
+ \E\mathcal D\le L^{-j}\quad\text{at }t=\lceil A\ln L\rceil
+\end{equation}
+for large $L$.
+\end{proposition}
+
+\begin{proof}
+Write $K(x,y)=L\mu_L(\{x,y\})/2$, so $K$ is symmetric with
+zero diagonal and every row sum one. Draw independent Poisson
+numbers of gates in each layer with means $(1+\eta)K(x,y)$, with
+independent Haar labels. Add independent vertical wires with
+probability $w$. These give a simple graph $G$, recording just
+presence for the horizontal bonds. Here $\eta,w>0$ can be taken as
+small as needed, after which take $a_d<\min(\eta/4,w/2)$.
+With probability at least $1-Ct e^{-cL}$ this graph contains the
+actual circuit, including its labels. Indeed the mean number of
+proposals per layer is $(1+\eta)L/2$. Subsample uniformly to the
+prescribed counts and order the selected gates uniformly. The
+draws have the required law by Poisson splitting and exchangeability.
+On shortage use fresh samples. The same coupling works for the
+unmeasured wires by a uniform permutation.
+
+We use the two-copy test \eqref{eq:qnn:cyl} with $r$ there equal
+to $1/4$. Call an occupied horizontal bond weak when there is
+just one proposal and its unitary is within $1/4$ of the identity.
+Conditional on $G$, these are independent events with probabilities
+at least $q_d>0$. Indeed the Poisson means are at most two, and
+the ball has positive Haar probability. Put bits on those weak
+bonds whose proposals were retained. In the larger graph set the
+bits of the other weak bonds to zero and allow every nonweak bond.
+Thus every necessary connection of active gates in the actual
+graph is also present in this larger active graph.
+
+Take $\delta>0$ small in terms of $q_d$ and use the constants of
+\cref{lem:gap:sparse}, now with $r$ denoting its trimming distance.
+If $\max K\le\beta/2$ then \eqref{eq:gap:sparse} holds for small
+enough $\eta,w$, since the vertical intensity is $-\ln(1-w)$.
+Apart from probability $CLt e^{-c n}$, every tree on $m\ge n$
+vertices in $P_r(G)$ therefore has at most $\delta m+2$ leaves and
+at most $\delta m+2$ extra incidences at its vertices. For the
+leaves use the degree sum in the tree. For the incidences subtract
+$2m-2$ from the sum of ambient degrees on these vertices.
+
+For $n=\lfloor t/2\rfloor$ and large $L$, an active crossing has
+a simple subpath which after trimming $r$ edges at each end still
+has at least $n$ vertices. Thus we may use as the necessary event
+that the active restriction of $P_r(G)$ has a component of size
+at least $n$. For each possible such component specify its vertices
+and all its active edges. This fixes bits on its active weak edges
+and on all other weak edges incident to it. Drop impossible choices.
+By \eqref{eq:qnn:cyl} the cost of a specification is at most
+$2^{-j'}$ if it uses $j'$ active weak edges. Let $Z$ be the sum
+of these bounds. Inclusion-exclusion for the union of the
+specifications gives $\mathcal D\le e^Z-1$, because compatible
+distinct components are vertex disjoint, so their required ones
+are disjoint and any shared zero costs at most one. As
+$\mathcal D\le1$, we may use $2Z$.
+
+To sum over components take a spanning tree. On the stated
+geometric event there are at most $2^{\delta m+2}$ choices for
+additional active edges for each tree. We may ignore their costs.
+For each occupied horizontal edge of the tree the expected cost is
+at most $1-q_d/2$ with respect to the original independent labels
+and counts given $G$. More precisely, we can count every tree with
+this factor replaced before averaging by $1/2$ on a weak bond
+and one otherwise, without conditioning on subsampling or coupling
+success. A required weak edge missing from the actual circuit has
+cost zero. Thus for any rooted ordered tree shape the sum over
+embeddings of this average cost times the probability of the tree
+is bounded above by
+\[
+                 Lt\,[(1-q_d/2)(1+\eta)+2w]^{m-1}.
+\]
+This follows by summing outwards and dropping injectivity after
+bounding the distinct edge probabilities by the corresponding
+intensities or $w$.
+
+There are at most $\exp(o_\delta(1)m)$ rooted ordered shapes with
+at most $\delta m+2$ leaves for large $m$, where the rate tends
+to zero with $\delta$. Indeed list the child counts in preorder.
+For $j'$ zero entries, choose their positions and distribute
+$j'-1$ excess children among the remaining positions. The binomial
+bound gives the claim. Take $\delta$ small, then $\eta,w$ small.
+The sum over $m\ge n$ is at most $CLt e^{-c n}$. Including the two
+exceptional probabilities and taking $A$ sufficiently large gives
+\eqref{eq:gap:small}.
+
+If $\max K>\beta/2$, every row has such an entry by translation
+invariance. Then $\sum_y(1-e^{-(1+\eta)K(x,y)})\le1+\eta-c_\beta$
+with $c_\beta>0$ by the loss at that entry. Reduce $\eta,w$ if
+necessary. Now the expected number of simple paths of length $t-1$
+starting in the first row is at most $L(1-c_\beta/2)^{t-1}$.
+Any connection to the last row requires one. In the absence of
+a connection $\mathcal D=0$ by \cref{lem:ac:lift}. This proves
+\eqref{eq:gap:small} in the remaining case.
+\end{proof}
+
+\section{From the two-copy estimate to the entropy time}
+
+\begin{proof}[Completion of the proof of \cref{thm:ac:haar-gap}]
+For a bipartite pure state with one qubit, write
+$D=\sqrt{\det\rho_E}$. In a Schmidt basis its two register vectors are
+$\sqrt{\lambda_0}u_0,\sqrt{\lambda_1}u_1$. For any fixed instrument
+on the register, the sum in \eqref{eq:gap:wedge} equals $2D$ times that
+for the state with the same Schmidt vectors and coefficients
+$1/\sqrt2,1/\sqrt2$. Indeed each unnormalized determinant acquires a
+factor $4\lambda_0\lambda_1$, including the case of one zero coefficient.
+Use \eqref{eq:gap:small} with $j=2$ on independent blocks of
+$n=\lceil A\ln L\rceil$ layers. It bounds the conditional mean of the
+new $D$ by $2L^{-2}$ times its old value. Between blocks its mean cannot
+increase, by concavity of $\sqrt{x(1-x)}$ in a diagonal basis for the
+initial qubit and the fact that off-diagonal entries only decrease the
+determinant. Since $h_2(x)\le C\sqrt{x(1-x)}$ on $[0,1]$, we get
+$S(t)\le C(2L^{-2})^{\lfloor t/n\rfloor}\le C L^2 e^{-ct}$ for large
+$L$. The conditional entropy of the reference is a nonnegative
+supermartingale by concavity. Stopping at the first time after $n$
+that it exceeds $L^{-k}$, up to any finite horizon, bounds that probability
+by $L^k S(n)$. Increasing $A$ proves the assertion for all future times.
+
+For the maximally mixed input use its purification with $\dim E=d^L$.
+For each record put $x=1-\lambda_{\max}(\rho_{E|m})$. Then
+$x\le1-\tr\rho_{E|m}^2$ and $S(\rho_{E|m})\le h_2(x)+xL\log_2 d$.
+The register has the same nonzero spectrum. By \eqref{eq:gap:small}
+the average of $x$ is at most $2L^{-j}$, giving the claimed estimate
+by concavity and the freedom to take $j$ large.
+
+Finally consider any pair law with uniform single-site marginals as
+in \cref{lem:ac:untouched}. Conditional on the circuit but before using
+the Haar encoder, each record effect $F_m=K_m^\dagger K_m$ is identity
+on the $N_t$ untouched sites tensored with a positive matrix. Let
+$D_0=d^L$, $\bar p_m=\tr F_m/D_0$ and
+$B_m=(V^\dagger F_m V)^{\mathsf T}/2$, the unnormalized state of the
+reference. For the two orthonormal Haar columns of $V$,
+\[
+ \E_V\|B_m-\bar p_m I/2\|_1
+ \le C\sqrt{\tr F_m^2}/D_0\le C\bar p_m d^{-N_t/2}.
+\]
+Indeed a diagonal entry of $V^\dagger F_mV$ has mean $\bar p_m$ and
+variance at most $\tr F_m^2/(D_0(D_0+1))$ by the two-copy average
+(\cref{lem:twirl}). Conditional on one column, the other has second
+moment the orthogonal projection on its complement divided by $D_0-1$,
+so the off-diagonal second moment is at most
+$\tr F_m^2/(D_0(D_0-1))$. Use the trace norm bound by $\sqrt2$ times
+the Hilbert--Schmidt norm. Replacing $\bar p_m$ by the true probability
+$\tr B_m$ costs at most a factor two. As $\sum_m\bar p_m=1$ and
+$1-S(\rho)\le\|\rho-I/2\|_1$ for a qubit by concavity, the lower bound
+follows from \cref{lem:ac:untouched}. This last argument works at both
+budgets and every fixed $p<1$, with $a<(2g-\ln(1-p))^{-1}$.
+\end{proof}
+
+\begin{corollary}[Fixed dimension compared with the large-dimension limit]\label{cor:gap:limits}
+Fix parameters in the overlap of \cref{thm:ac:haar-gap}(a) and (b)
+for a given $d$, and put $t_L=\lceil(\ln L)^2\rceil$. At these times
+$S^{(d)}(t_L)\to0$, whereas
+\[
+ \lim_{L\to\infty}\lim_{D\to\infty}S^{(D)}(t_L)=1 .
+\]
+Here the superscript denotes the local dimension of the same circuit
+geometry. More precisely, the two conclusions hold at every
+$t_L/\ln L\to\infty$ below the exponential lower time of part (b).
+\end{corollary}
+
+\begin{proof}
+Apply the entropy bound at fixed dimension. At each finite $L,t_L$,
+\cref{thm:large-d-entropy} gives the survival probability in the
+large-dimension limit. Now apply part (b).
+\end{proof}
+
+\section{A strict gap at every finite dimension for nearest neighbours}\label{sec:ac:nn-gap}
+
+At short range there is a different reason for exact rank to miss the
+entropy transition. Near the percolation threshold a small fraction
+of randomly chosen bonds suffices to destroy the connections across
+a large square. Some Haar gates are close to the identity, so that
+using them to carry quantum information costs very little in amplitude.
+We show that with high probability only a bounded number of these
+gates need be replaced by identities to disconnect a square of a
+suitable size. The bound on their number is independent of how close
+to the identity we require them to be. This independence will let
+us control the coherent sum over the replacements.
+
+\begin{theorem}[Entropy near the nearest-neighbour rank transition]\label{thm:ac:nn-gap}
+Fix $g>0$ and write $h=1-e^{-g}$. Use $\lfloor gL\rfloor$ gates
+and exactly $\lfloor pL\rfloor$ measurements per layer on the ring.
+There is a constant $C_g$ such that for every fixed finite $d\ge2$
+the following hold with $\Delta_d=\exp(-C_g d^4)$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item With nearest-neighbour Haar gates and a Haar encoder, at every
+fixed $h-\Delta_d\le p<1$,
+\[
+ S(\lfloor a\ln L\rfloor)\to1\quad
+       (0<a<(2g-\ln(1-p))^{-1}),\qquad
+ S(t)\le C L^2 e^{-ct}.
+\]
+The trajectory and maximally mixed input conclusions of
+\cref{thm:ac:haar-gap}(a) hold as well. The same entropy bounds hold
+if each draw independently uses the nearest-neighbour law with
+probability $1-\rho$ and any translation-invariant pair law with
+probability $\rho\le\Delta_d$. This second law may depend on $L$.
+\item For nearest neighbours and $h-\Delta_d\le p<h$, the mean
+and every fixed interior quantile of the exact purification time
+are $e^{\Theta(L)}$. At $p=h$ they are $\Theta(L)$. In both cases
+the time for the entropy to fall to any fixed level in $(0,1)$ is
+$\Theta(\ln L)$.
+\item For the pure power law of \cref{def:block-circuit} at either
+budget and all sufficiently large fixed $\alpha$ depending on $d,g$,
+there is an open interval of rates where the exact purification time
+is exponential and the entropy time logarithmic. One can take
+$h-\Delta_d<p<h-\Delta_d/2$.
+\end{enumerate}
+Time constants can depend on $g,d,p$. The bound $\Delta_d$ is a
+lower bound on the width of an interval, with no claim of sharp
+dependence on $d$.
+\end{theorem}
+
+We first prove the geometric statement needed for this result. Use
+the notation of \cref{app:nc:local} with $v=1-h$ and $H=1/w$.
+In particular the critical horizontal and vertical probabilities
+are $h,v$.
+
+\begin{lemma}[A bounded set of deletions]\label{lem:qnn:cuts}
+Start at the independent critical law and mark each open horizontal
+bond independently with probability $q$. Fix $\xi>0$ and fixed
+positive lower and upper bounds on the ratios of the two sides of
+a rectangle to $B$. For all sufficiently small $q>0$ one can choose
+$B$ tending to infinity and $B\le C q^{-C}$, so that for a prescribed
+crossing of such a rectangle the following holds. With probability
+at least $1-\xi$ one can destroy the crossing by deleting at most
+$K$ marked bonds. The constant $K$ is independent of $q$. Either
+crossing direction is allowed.
+\end{lemma}
+
+\begin{proof}
+Take $n$ minimal with $H(n)\ge 1/(hq)$, so $n\le Cq^{-C}$ and
+$hq H(n)\in[1,4]$ for small $q$ by \cref{lem:nc:growth} and the
+monotonicity of $A$. After all marked bonds are removed the law
+has horizontal probability $h-hq$. Interchanging coordinates,
+\cref{cor:nc:rect} gives crossing probability at most $\xi/2$ for
+$B=\lceil M n\rceil$ with $M$ fixed sufficiently large. Here the
+rotated four-arm probabilities are the same. In particular
+$q H(B)\le C_M$.
+
+To bound the number of deletions we sharpen the sum in
+\eqref{eq:nc:sum}. In a rectangle of size $B$, for $j=1+|V|$,
+\begin{equation}\label{eq:qnn:sum}
+ \sum_{z\in W}\Xi_z(\mathrm{dist}(z,V))
+       \le C H(B)j^{1-\delta/2}
+\end{equation}
+with $\delta$ as in \cref{lem:nc:growth}. For $j\le B^2$ split at
+distance $l=\lceil B/\sqrt j\rceil$. Up to $l$ sum the dyadic
+estimates in the proof of \eqref{eq:nc:sum} around each point of
+$V$. For larger distances use (P2) to bound by $C\Xi_z(l)$ and cover
+the rectangle by $O(j)$ squares of radius $l$. Both contributions
+are $O(j H(l))$, giving the claim. For $j>B^2$ use $O(B^2)$
+directly. Thus the same successive additions as in
+\cref{lem:nc:local} give, for the rectangle crossing $E$,
+\[
+     \sum_{|T|=k}P(J_T(E))
+       \le \frac{(C H(B))^k}{(k!)^{\delta/2}} .
+\]
+The factorial here allows an arbitrary fixed $M$.
+
+One can assign independent marks before looking at the bonds.
+When the crossing fails after all deletions, choose an
+inclusion-minimal set $T$ of marked open bonds whose deletion
+suffices, possibly empty. Every bond of $T$ is then pivotal at
+some setting of the others in $T$, as required in $J_T(E)$.
+The probability that such a set occurs with more than $K$ members
+is at most
+\[
+         \sum_{k>K}\frac{(CqH(B))^k}{(k!)^{\delta/2}} .
+\]
+Choose $K$ so this is at most $\xi/2$, uniformly in small $q$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:ac:nn-gap}]
+We give the construction for part (a), including the optional
+additional pairs. All constants used to set the local error
+probabilities may depend on $g$. Put $t=\lceil A_0\ln L\rceil$,
+where $A_0$ will be chosen last.
+
+\paragraph{Cells and independent marks.}
+For a scale $B$ from \cref{lem:qnn:cuts}, partition the spatial
+ring into intervals of lengths $B$ to $2B$ and the rows into
+intervals of the same range. Their products are the cells.
+Use just the complete interior time intervals, leaving at least
+$3B$ and at most $6B$ rows unused at each end. For each cell
+consider its enlargement by $B$ on every side. A path of nearest
+bonds from the cell to outside this enlargement requires a crossing
+in the short direction of one of the four side strips of width $B$
+and length the corresponding enlarged side length. Round endpoints
+by one lattice step if needed. All four tests take place within
+the enlargement. The enlargements have bounded overlap, and they
+admit a colouring with a fixed number $J$ of colours so that
+enlargements of the same colour share no vertices. For example
+greedily colour their intersection graph, whose degree is bounded
+by an absolute constant. These assertions apply for $L,t$ sufficiently
+large relative to the fixed $B$.
+
+First use independent Poisson nearest-neighbour draws of mean $g$
+per bond per layer, and keep vertical wires independently with
+probability $v$. Give draws independent Haar gates and independent
+uniform colours among the $J$ colours. In a cell of colour $j$ mark
+a horizontal bond if it has exactly one draw and this draw has
+colour $j$ and satisfies $\norm{U-I}_{\rm op}\le r$. For a single
+cell these are independent marks on open bonds with probability
+\[
+             q=\frac{g e^{-g}}{hJ}
+                         \Pr_{\rm Haar}(\norm{U-I}_{\rm op}\le r).
+\]
+For each of the four tests use \cref{lem:qnn:cuts} with error $\xi$.
+With probability at least $1-4\xi$ a set of at most $4K$ marked
+draws disconnects the cell from the outside in the nearest graph.
+Call this a good cell and choose one such set by a deterministic
+rule. The empty set is allowed. Distinct cells choose disjoint
+draws, even when the enlargements overlap.
+
+The constants can be chosen in the following order. First take
+$\xi$ small, then $K$ as in the lemma, then $r>0$ small enough to
+make $8Kr$ as small as desired and $q$ in the range of the lemma
+uniformly for $d\ge2$. Indeed Haar invariance under scalar phases
+gives probability at most $Cr$ for the ball, by testing one eigenvalue
+after an independent uniform rotation. Conversely a maximal
+$r$-separated subset of the unitary group in operator norm has at most
+$(1+2/r)^{2d^4}$ points by packing balls in the real normed space
+of complex $d^2$ by $d^2$ matrices. Its $r$-balls cover the group
+and have equal Haar measure. Consequently
+\[
+             q\ge e^{-C_g' d^4},\qquad B\le e^{C_g'' d^4}.
+\]
+The choice of $B$ depends on $d$, but all desired probabilities of
+error are fixed before that choice.
+
+\paragraph{Coupling to the prescribed counts.}
+Increase the Poisson mean per nearest bond to $g+\eta$ and the
+vertical probability to $v+2\eta$, taking
+$\eta=c_\xi B^{-2}$ for sufficiently small $c_\xi>0$.
+The failure probability for each cell is still at most $5\xi$,
+by coupling on its $O(B^2)$ bonds with extra draws and uniforms.
+Make a separate independent Poisson process of the additional
+pairs with mean $\eta L$ per layer, using the prescribed additional
+law. We can take $\Delta_d\le\eta/(4(1+g))$ by increasing $C_g$.
+For $p\ge h-\Delta_d$ and $\rho\le\Delta_d$, the independent graph
+then contains the exact draws and unmeasured wires except on an
+event of probability $O(t e^{-cL})$. To see this, first sample
+the numbers of additional draws in the exact layers, which are
+binomial. Each is at most $\eta L/2$ except with exponentially
+small probability. With the same type of error, the two Poisson
+lists and the independent wire sets have enough entries. Subsample
+uniformly and independently of the marks and gates, interleaving
+the lists in uniform order. The resulting law conditional on
+the required numbers is correct by exchangeability. On shortage
+use fresh sampling with those numbers. All colour and gate tests
+refer to the larger graph and the actual circuit uses the labels
+of the retained gates.
+
+On coupling success put bits on the retained draws of the chosen
+sets. For each good cell take $F_c$ to be the indicator that at
+least one of its chosen retained draws has bit one. If none was
+retained, put $F_c=0$. For a cell that is not good put $F_c=1$.
+A nearest path in the active graph from a cell to outside its
+enlargement implies $F_c=1$. In fact an absent chosen draw has
+the same effect on connectivity as a deletion. The expansion by
+the first one in a list and \eqref{eq:qnn:cyl} give a bound $8Kr$
+for a good cell. Thus products over distinct cells have bounds
+given by the products of
+\[
+                   w_c=\one\{c\text{ not good}\}+8Kr .
+\]
+For any finite set $D$ of cells,
+\begin{equation}\label{eq:qnn:cell}
+                  \E\prod_{c\in D}2w_c\le \zeta^{|D|}
+\end{equation}
+with $\zeta$ as small as desired, by our successive choices of
+$\xi$ and $r$. Indeed there is a subset of size at least $|D|/J$
+with disjoint enlargements. Use independence and mean at most
+$5\xi+8Kr$ on that subset and $w_c\le2$ elsewhere. We bound
+the expectation on the larger graph without conditioning on
+coupling success.
+
+\paragraph{Counting the possible connections.}
+Keep the cells with $F_c=1$ and all additional Poisson pairs in
+the interior rows as vertices of an auxiliary graph. Use just the
+interior time intervals for this graph. A cell has its own index
+and a pair has the two indices of its endpoint cells. Join vertices
+if any of their indices are within ten in the maximum norm on the
+cell grid, periodic in space. Mark vertices within ten time indices
+of the two ends of the grid as touching those respective ends.
+
+An active crossing implies a connection in this auxiliary graph.
+Indeed restrict a path to the interior rows and split it at each
+additional pair. On a nearest piece of diameter greater than $6B$
+every visited cell has $F_c=1$, since the piece cannot stay inside
+its enlargement. On a shorter piece the two extreme indices are
+close enough to pass directly between the pair vertices or to
+the corresponding end of the grid. This uses only the lengths of
+the intervals and holds also if there is just one nearest piece,
+since $t/B\to\infty$.
+
+Use the indicator of this necessary connection with
+\eqref{eq:qnn:cyl}. The multilinear
+expansion in $F_c$ has coefficients on sets $D$ bounded by $2^{|D|}$.
+For a nonzero coefficient, every connected component of the graph
+on $D$ and the additional pairs that contains a cell of $D$ must
+touch both ends. Otherwise the coefficient cancels on toggling
+such a cell. As in the proof of \eqref{eq:gap:small}, sum first
+over one component, with weight $\prod_{c\in D}2w_c$ for its cells.
+If this sum is $Z$, unordered collections cost at most $e^Z-1$.
+Using also $\mathcal D\le1$ gives $2Z$ as an upper bound. If the
+pairs alone cross use one instead and count a crossing made of
+pairs alone as well.
+
+To see summability, take a spanning tree in each component, deleting
+leaves that are pairs unless needed to witness one of the ends.
+Such a tree with $l$ cells and $m$ pairs has $l+m\ge c t/B$ and
+at most $8^{l+m}$ plane shapes with types. There are $O(Lt)$ root
+choices in expectation. For each child that is a cell there are
+at most an absolute constant of indices, and for each child that
+is a pair the sum of intensities is at most $C\eta B^2$: one end
+is in a bounded number of cells, each of at most $4B^2$ sites,
+and each site in a given row has total incident intensity $2\eta$.
+Distinct Poisson draws cost the product of their intensities by
+factorial moments. The pairs are independent of the cell tests.
+Thus using \eqref{eq:qnn:cell} for the distinct cells, the contribution
+at these sizes is at most
+\[
+                C Lt\,C_1^{l+m}\zeta^l(\eta B^2)^{\max(m-1,0)}
+\]
+for an absolute $C_1$. Choose $\zeta$ small and $c_\xi$ small
+enough. The sum is at most $C Lt e^{-ct/B}$, allowing the constants
+to depend on $B$. Adding the probability of a shortage gives
+\eqref{eq:gap:small} for arbitrary $j$ by increasing $A_0$. The
+conversion to entropy bounds and the lower bound by untouched
+wires are exactly those in the completion of the proof of
+\cref{thm:ac:haar-gap}, since every draw has uniform endpoint
+marginals. This proves (a).
+
+For (b) combine (a) with \cref{cor:nn:fixed,thm:nn-linear}.
+For (c), choose $\alpha$ so large that
+$1-1/\zeta(\alpha)\le\Delta_d$ and
+$1-e^{-g/\zeta(\alpha)}>h-\Delta_d/2$. The finite-ring weight
+outside nearest neighbours is no larger than the first quantity,
+so (a) and \cref{thm:ac:haar-weak}(a) apply.
+\end{proof}
+
+The proof of (a) uses the Haar law of the gates only to supply
+independent draws near a product. More generally, for independent
+identically distributed gates whose support contains a product
+unitary, at each fixed dimension there is a positive interval with
+the same entropy conclusions. In \eqref{eq:qnn:cyl} replace the
+identity by that product, and if necessary thin the qualifying
+draws independently to make $q$ small. The packing estimate is no
+longer needed, and we assert no uniform lower bound on the interval
+over these laws. With an absolutely continuous gate law and a Haar
+encoder the exact rank conclusions continue to hold by
+\cref{lem:abs-cont-rank}.
+
+\section{A gap of order at least the inverse local dimension}
+\label{sec:series}
+
+The preceding argument uses a small neighbourhood of a product
+unitary. There is a more frequent way for a connection to transmit
+very little entanglement. When one qudit meets a measured neighbour
+which is measured again immediately, the matrix on the first qudit is
+a random $d$ by $d$ submatrix of a two-qudit gate. A long series of
+these filters can act almost as a rank-one matrix. We will find such
+series near the bonds whose deletion stops a macroscopic crossing.
+
+\begin{theorem}[An inverse-dimension interval]\label{thm:series:gap}\leanmark{step}{thm:series:gap}
+Fix $g>0$ and put $h=1-e^{-g}$. There are $c_g>0$ and $C_g<\infty$
+such that for every fixed $d\ge2$ and
+\[
+                        h-c_g/d\le p<1
+\]
+the entropy conclusions of \cref{thm:ac:nn-gap}(a) hold with the
+exact budgets. They hold also for independent unitary two-designs
+at the gates and encoder. A fraction $\rho\le c_g d^{-C_g}$ of
+the draws can use any translation-invariant pair law as in that theorem.
+In particular for Haar gates and nearest neighbours the separation
+in (b) holds throughout $h-c_g/d\le p\le h$. For a pure power law
+it holds with exponential exact time on
+$h-c_g/d<p<h-c_g/(2d)$ once $\alpha\ge C_g\ln(2d)$, at either
+of the two budgets, increasing $C_g$ if needed.
+\end{theorem}
+
+Here a unitary two-design means a law with the same second moments
+as Haar in the sense of \cref{lem:twirl}. The assertion for these
+laws concerns entropy. No rank formula for a discrete design is used.
+
+\paragraph{Transmission through a series of filters.}
+Freeze a measurement record. A portion of the contraction with just
+two free wire indices is a $d$ by $d$ matrix. We may read through
+it in either direction, transposing matrices when needed. Let
+\[
+            F=\sqrt d\,(\langle b|\otimes I)U(|a\rangle\otimes I)
+\]
+for any two basis states of the neighbour, with either order of
+the sites. The scalar $\sqrt d$ will cancel in all comparisons.
+Put $D_2=\binom d2$, use the orthonormal basis of ordered pairs
+$i<j$ for the exterior square, and write $\|\cdot\|_2$ for the
+Hilbert--Schmidt norm. The entry covariances of $F$ and of
+$\bigwedge^2 F$ are scalar matrices, with scalars
+\begin{equation}\label{eq:series:cov}
+                 \frac1d,\qquad
+                 \frac{d^2}{\binom{d^2}2}
+                 =\frac1{D_2}\frac{d}{d+1}.
+\end{equation}
+Indeed we can do these two calculations under Haar measure.
+Independent diagonal phases on the rows and columns give zero
+covariances between distinct entries, permutations give equal
+variances, and $U$ and $\bigwedge^2 U$ are unitary. The scalars are unchanged under transposition. The only
+moments used below are the scalar entry covariances of $U$ and
+$\bigwedge^2 U$. It suffices that these agree with Haar measure,
+as they do for any unitary two-design. The law can vary from
+one gate to the next.
+
+\begin{lemma}[Compression by one column]\label{lem:series:compress}\leanmark{full}{lem:series:compress}
+For any rectangular matrix $Y$ there is a measurable choice
+$Y_0$ of rank at most one with
+\[
+ \|Y_0\|_2\le\|Y\|_2,\qquad
+ \|Y-Y_0\|_2^4\le2\|\textstyle\bigwedge^2 Y\|_2^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $y_i$ be the columns and $P_i$ the orthogonal projection onto
+the span of $y_i$, zero for a zero column. Then
+\[
+ \sum_i\|y_i\|^2\|Y-P_iY\|_2^2
+ =\sum_{i,j}(\|y_i\|^2\|y_j\|^2-|\langle y_i,y_j\rangle|^2)
+ =2\|\textstyle\bigwedge^2 Y\|_2^2 .
+\]
+Choose the first column minimizing the residual, and put
+$Y_0=P_iY$. The residual norm is at most $\|Y\|_2$, so its
+fourth power is bounded by the left side. This choice is
+measurable. The zero matrix can always be sent to zero.
+\end{proof}
+
+\begin{lemma}[A two-terminal substitution]\label{lem:series:filter}\leanmark{full}{lem:series:filter}
+Suppose a portion of a fixed trajectory has the form
+\[
+                    B=F_{s+1} A_s F_s A_{s-1}\cdots
+                        A_1 F_1 A_0 F_0
+\]
+with independent filters. The $A_i$ can be arbitrary, independently
+of the filters. There is a decomposition $B=B_0+E$, with
+$\rk B_0\le1$, such that, conditional on the $A_i$, every linear
+map $L$ from matrices to a Hilbert space satisfies
+\[
+ \E\|L(B_0)\|^2\le\E\|L(B)\|^2,\qquad
+ \E\|L(E)\|^2\le (d/(d+1))^{s/2}\,\E\|L(B)\|^2 .
+\]
+The same holds with any overall scalar independent of the filters.
+\end{lemma}
+
+\begin{proof}
+Let $Y=A_s F_s\cdots F_1 A_0$ and take $Y_0$ as in
+\cref{lem:series:compress}. Put $Y_1=Y-Y_0$ and
+$B_0=F_{s+1}Y_0 F_0$.
+Also $\|\bigwedge^2 A\|_2^2\le D_2(\|A\|_2^2/d)^2$ by
+Cauchy--Schwarz. For a square matrix $T$ with scalar entry
+covariance $c$, $\E\|P T Q\|_2^2=c\|P\|_2^2\|Q\|_2^2$.
+Apply this identity successively with \eqref{eq:series:cov} to get
+\[
+ \E\|Y\|_2^2=d\prod_{i=0}^s\frac{\|A_i\|_2^2}{d},\qquad
+ \E\|\textstyle\bigwedge^2Y\|_2^2
+ \le D_2\left(\frac{d}{d+1}\right)^s
+          \prod_{i=0}^s\left(\frac{\|A_i\|_2^2}{d}\right)^2 .
+\]
+Since $\sqrt{2D_2}\le d$, these inequalities give the desired
+ratio for $\E\|Y_1\|_2^2$, including when a factor vanishes.
+Averaging the two end filters for fixed $Z$ gives scalar entry
+covariance $\|Z\|_2^2/d^2$ for $F_{s+1} Z F_0$. This proves both
+inequalities first for every scalar linear observation. Summing
+over an orthonormal basis of the finite-dimensional image proves
+them for $L$ with arbitrary Hilbert target.
+\end{proof}
+
+Use disjoint portions of this form, chosen using only the geometry
+and extra randomness independent of the labels. Give one bit to
+each portion. Use $B_0^{\otimes2}$ for zero and
+$E\otimes B+B_0\otimes E$ for one. In the notation for
+\eqref{eq:qnn:cyl}, if every portion has at least $s+2$ filters,
+\begin{equation}\label{eq:series:cylinder}
+ \E\mathcal D\big(\one\{\omega_I=1,\ \omega_J=0\}\big)
+             \le \left[2(d/(d+1))^{s/4}\right]^{|I|}.
+\end{equation}
+Indeed use Cauchy--Schwarz jointly on records and gates in each
+of the $2^{|I|}$ terms. For a single copy and a fixed record
+successively restore the portions by \cref{lem:series:filter},
+which applies with all external tensors fixed. This bounds the
+mean squared norm by that for the true trajectory times the
+factors for the remainders used. The unmodified squared norms
+sum to one. Dependence of the intervening matrices on the record,
+even on outcomes also used outside the portion, causes no problem.
+The swap cancellation in \eqref{eq:qnn:cyl} still holds since a
+rank-one matrix splits the connection and both two-copy expressions
+commute with exchange of the copies. Thus a zero bit closes the
+corresponding passage in the graph.
+
+\paragraph{Where the filters occur.}
+Use the independent row graph on the square lattice at probabilities
+close to $h,v=1-h$. An occupied horizontal bond represents a positive
+Poisson count, of intensity $-\ln(1-h')$ before conditioning when
+the horizontal probability is $h'$. Give the draws independent
+uniform priorities in $[0,1]$. Call a vertex a filter location
+when the vertical bonds immediately above and below it are open
+and its only horizontal incidence is one gate to the right of
+priority at most $1/2$. At its neighbour to the right both vertical
+bonds must be closed and there must be no other incident gate.
+Thus the neighbour is measured on both sides of that layer.
+These requirements have a uniformly positive local probability.
+At such a location the vertex and its neighbour form a passage
+with precisely two ports, both vertical.
+
+In a square annulus, consider two disjoint closed dual paths between
+its rims, dividing the annulus into two sectors. Require that in
+each sector there is an open crossing between the rims and that
+every such crossing in that sector visits each of at least $k$
+specified filter locations. Require the locations and their
+neighbours to lie strictly inside the sector. We call this event
+$\mathcal F(k)$, allowing any choice of the walls and locations.
+Here and below a wall ends on a rim in the convention of
+\cref{app:nc:local}, so an open path inside the annulus cannot
+pass its end without meeting the rim.
+
+There is a useful deterministic consequence. In either sector,
+identify the inner contacts to a source and the outer contacts
+to a sink. Suppress the two-port locations temporarily to single
+edges. Each indicated edge is a bridge between source and sink,
+since it lies on every crossing. They occur in a fixed order,
+as seen by deleting the bridges along one simple crossing.
+The part between the first and last, including both locations,
+has just two external ports. Indeed any component between
+consecutive bridges that met a rim would bypass one of them.
+A dual wall permits no lateral exit. Components disconnected from
+the crossing can be left out. Expanding the row vertices to their
+ordered wires therefore gives the product in
+\cref{lem:series:filter}. This argument works also in a subgraph
+formed by omitting other gates or making further measurements, if
+the indicated gates are kept. At fixed outcomes one inserts the
+appropriate projectors, and a missing gate acts as the identity
+on each site. The intervening matrices may now have rank at most
+one. A measurement on an external port can be included on its
+outside. In particular, closing the two passages suffices to
+prohibit \emph{every} crossing of the annulus in the subgraph.
+
+\begin{lemma}[Filters near a four-arm point]\label{lem:series:arms}
+Fix $\varepsilon>0$. There are $c,\eta>0$ such that the following
+holds for large $R$ when both bond probabilities differ from $h,v$
+by at most $\eta/H(R)$. With probability at most $\varepsilon A(R)$
+there are four alternating arms from the fixed inner radius $a$
+to $R$ but no concentric subannulus between these radii with
+$\mathcal F(\lceil cH(R)\rceil)$. Here $H(R)=R^2 A(R)$ is as
+in \cref{app:nc:local}. The estimate is uniform in the centre
+(up to rounding to the lattice).
+\end{lemma}
+
+\begin{proof}
+We give the details of the relative probability estimate, since
+a positive conditional probability at a single scale would not
+suffice. Write $D$ for the arm event. At a trial of scale $r$
+with $a\ll r<R/40$, leave space between the rims of radii $r$
+and $12r$. We seek $\mathcal F(\lceil c_0H(r)\rceil)$ in the
+band from $3r$ to $7r$, using only variables between $2r$ and
+$8r$. Denote this trial event by $F_r$. For any $\kappa>0$ we
+can choose $b,c_0>0$ and $\eta$ small enough that for any event
+$B$ determined inside radius $r/2$ and outside $20r$,
+\begin{equation}\label{eq:series:trial}
+  P'(D\cap B\cap F_r)\ \ge\
+             b\,[P'(D\cap B)-\kappa A(R)] .
+\end{equation}
+Here $P'$ denotes the product law with counts and priorities.
+
+First stop the four arms arriving from the inside at radius $r$
+and those arriving from the outside at $12r$. Use the separation
+and avoidance construction before \cref{lem:nc:piv} on each rim.
+For arms arriving from a larger rim the same half-box argument
+applies on the exterior side, since all four paths reach distance
+at least a quarter of the radius and the arms of the same colour
+remain separated by the two others. No joining arc is required.
+The exclusions use a collar of width one third of the radius
+and have arbitrarily small absolute probability. On $D$ the
+loss is at most $\kappa A(R)$, since outside such a collar
+four arms are necessary up to half the radius and from twice
+the radius to $R$. These two probabilities have product
+$O(A(R))$ by \cref{lem:nc:growth,lem:nc:local}, independently
+of the collar. There are only a bounded number of landing
+choices. For one such choice the two stopped families with
+avoidance, together with $B$, have probability at least a fixed
+multiple of the bracket in \eqref{eq:series:trial}. Call their
+joint event $J$. It uses no variables in the intervening annulus
+apart from the rims. We do not require conditional independence
+of the two stopped families under $B$.
+
+Here is a construction within the gap. Put two test squares of
+radius $r/10$ about $(0,5r)$ and $(0,-5r)$ relative to the centre.
+We shall count pairs of vertices, one in each test square. For
+a prescribed pair require the following connections.
+\begin{enumerate}[nosep]
+\item Carry the two white arms across the band in narrow tubes
+about the positive and negative horizontal axes. They give the
+walls. Carry the two black arms through the northern and southern
+test vertices respectively, with a filter location at each vertex.
+\item From each test vertex send the two white arms dual to
+its upper vertical bond to the two white walls, one in either
+horizontal direction. These arms, joined across that bond if
+it is closed, are a transverse barrier from one wall to the
+other. Require the joins to be within the band, in the northern
+or southern sector respectively.
+\item In the two remaining collars join the four arms to
+their landing boxes in cyclic order.
+\end{enumerate}
+The probability jointly with $J$ is at least $c_1 A(r)^2 P'(J)$.
+For clarity, around each chosen vertex use four alternating arms
+from a sufficiently large constant radius $a_*$ to radius $r/3$,
+with separated contacts and avoidance on both rims. Indeed the
+two collar exclusions just used have cost an arbitrarily small
+fraction of the four-arm probability by quasi-multiplicativity.
+This leaves probability at least $c_2 A(r)$ for a fixed choice
+of the two sets of landing boxes. Use the joining construction
+down to four tubes in the coordinate directions at radius $a_*/3$.
+At this fixed size require open vertical segments and closed
+dual horizontal segments across their respective tubes, each
+meeting the required continuation by a transverse crossing
+of the same colour. Continue straight inwards, taking the
+vertical line open and the dual horizontal line through the
+upper bond closed except at that bond. Its
+first step to the right crosses the closed upper bond of the
+neighbour. The one occupied side bond below this dual line
+goes only to the isolated neighbour. Closing its lower bond
+and its other side bond is compatible with the four continuations.
+The required multiplicity and priority on the occupied bond
+cost a bounded factor by independence given occupancy.
+
+Outside these small squares use the disjoint corridor construction
+in the same proof to bring the arms to the four coordinate
+directions by radius $r$. The vertical black corridors continue
+radially. Keep the two wall tubes within $|y|\le r/4$ on
+the east and west sides. From the northern and southern tests
+run the white corridors in strips of half-width $r/2$ near
+$y=\pm5r$ out to $|x|=5r$. Turn there towards $y=0$ and
+continue across the wall tubes. The turns and joins stay
+between radii $4r$ and $6r$. Thus only corridors of the same colour
+need overlap. Use the landing construction in the gaps from $r$
+to $3r$ and $7r$ to $12r$. All widths are fixed fractions of $r$,
+allowing smaller fractions at the landing boxes. The crossing
+bounds and Harris's inequality used there apply to $J$ as well,
+because $B$ uses no variables in the regions where the joining
+circuits meet the original domains. These requirements imply $D$;
+in each sector closing the indicated bond kills every crossing
+between the two rims.
+
+We specify the count so that different witnesses use common
+walls. In the two fixed wall tubes, with free ends on the rims
+of the band, choose a crossing deterministically whenever one
+exists. Use only these two paths to define the sectors. The
+connections above can be required to hit \emph{every} such
+crossing by a transverse crossing of its tube. The white arms
+from the inner to the outer landing boxes can still be connected
+through the tube by requiring two transverse crossings there,
+near its two ends, meeting the radial crossing. All these extra
+requirements are in the same colour. Count the pairs for which
+the stated connections are realized with these walls, and call
+this number $Z$, set to zero off $J$. The first moment just proved
+is at least $c_3 H(r)^2 P'(J)$.
+
+For the second moment two distinct vertices at distance $u$
+in one test square need four arms around each to distance
+$u/4$ and four arms from distance $2u$ to order $r$, using
+one of the two tests for the latter. With the fixed inner cutoff
+and constants for comparable radii the bound is $C A(r) A(u)$.
+The same bound with $A(0)=1$ applies for a coincidence.
+These tests can be restricted to disjoint neighbourhoods of
+the two test squares, independent of $J$. Summing dyadically
+using $\sum_{2^i\le r}H(2^i)\le C H(r)$ gives
+$\E' Z^2\le C H(r)^4 P'(J)$. Thus with probability at least
+$c_4P'(J)$ we have $D\cap J$ and $Z\ge c_5H(r)^2$.
+This pair count alone need not give enough locations on
+\emph{both} sides. On either side the number of vertices with
+the required four arms has mean at most $C H(r)$ independently
+of $J$. Discarding counts above $C' H(r)$ costs at most
+$c_4P'(J)/2$ in total for large $C'$. Each sector now has at
+least $c_0 H(r)$ distinct filter locations on every crossing.
+This proves \eqref{eq:series:trial}.
+
+Take trials with radii decreasing by factors of $100$, starting
+at $\lfloor R/50\rfloor$. With $B$ the failure of all preceding
+trials, the remaining probability together with $D$, divided by
+$A(R)$, is bounded after $j$ trials by $C(1-b)^j+\kappa$.
+Choose $\kappa<\varepsilon/2$ and then a fixed large $j$.
+All these radii tend to infinity and $H(r)\ge c' H(R)$ on them
+by \cref{lem:nc:growth}. Reducing $c$ proves the lemma.
+\end{proof}
+
+\paragraph{Selecting disjoint passages.}
+We give the probability estimates explicitly. Put $0<q\ll1$
+and take $n$ minimal with $H(n)\ge1/q$. Let $B=\lceil M n\rceil$
+for $M$ fixed and large. In the geometry of \cref{thm:ac:nn-gap}
+use the four strip tests per cell. Start with an independent upper
+graph of nearest-neighbour intensity $g+\eta q$ and vertical
+probability $v+\eta q$. Here $\eta>0$ will be chosen small after
+$M$. Give all bonds independent colours with one colour of
+probability $q$ for each of a fixed number of types, leaving
+the remaining probability uncoloured. Use different types for
+any two tests with intersecting enlargements, including the four
+tests of one cell. A bounded number of types suffices by bounded
+overlap. In a test, mark the bonds of its type in both directions.
+
+\begin{lemma}[Local choices]\label{lem:series:local}
+Given $\xi>0$, one can fix $M,\eta$ and then take $q$ sufficiently
+small so that, except at cells of probability at most $\xi$ each,
+the following choices can be made.
+\begin{enumerate}[nosep]
+\item In each of the four tests, deletion of at most $K$ marked
+open bonds destroys the crossing.
+\item Around each of these bonds there is an annulus internal to
+its strip as in \cref{lem:series:arms}, with at least $c/q$
+filters per sector. All selected annuli have disjoint outer
+squares, even between cells.
+\end{enumerate}
+The constants $K,c>0$ are independent of $q$. Success and all
+choices for a cell use variables within a fixed number of cell
+widths. They do not use the unitary labels.
+\end{lemma}
+
+\begin{proof}
+All error probabilities in this proof can be required to be
+arbitrarily small fixed numbers per test, since each has only
+boundedly many neighbours. Use \cref{lem:nc:growth} to see that
+$1\le qH(n)\le4$ and $qH(B)\le C_M$. After deleting all the
+marked bonds the two probabilities are at most $h-hq/2$ and
+$v-vq/2$ for small $\eta$. By \cref{cor:nc:rect}, interchanging
+coordinates as necessary and using monotonicity, choosing $M$
+large makes the probability of a crossing after deletion as
+small as required. Whenever it fails choose an inclusion-minimal
+set $T$ of marked open bonds destroying it, with the empty set
+allowed. Thus $J_T$ holds for the crossing test.
+
+We justify two truncations on $T$. Under the critical law the proof
+of \cref{lem:qnn:cuts} gives
+\[
+        \sum_{|T|=k}P(J_T)
+          \le (C H(B))^k/(k!)^{\delta/2}.
+\]
+Under the upper law $P'$ we have, for a fixed $T$,
+\[
+ P'(J_T)\le\sum_{U\cap T=\varnothing}
+                (C\eta q)^{|U|}P(J_{T\cup U}).
+\]
+Indeed expand multilinearly outside $T$. If the difference on $U$
+is nonzero, $J_T$ is true at some setting of $U$, and changing
+each individual member of $U$ at some setting changes $J_T$.
+The latter requires a change of the crossing for at least one
+choice on $T$. Thus all members of $T\cup U$ can be pivotal.
+The factor $2^{|U|}$ is absorbed in $C^{|U|}$. Consequently
+the sum weighted by $q^{|T|}$ of all the terms with
+$|T\cup U|>K$ is at most
+\[
+            \sum_{j>K}(C_M')^j/(j!)^{\delta/2}.
+\]
+Choose $K$ large, uniformly in $\eta\le1$.
+
+For the bounded remaining sizes we can also require every member
+of $T$ to be at distance at least $\lambda B$ from the boundary
+and from the others, with a small fixed $\lambda>0$. In fact
+use \eqref{eq:nc:jt} on $T\cup U$ and the successive additions
+of \cref{lem:exact:add}, putting a specified boundary point first
+or a specified close pair first. The first-point sum over the
+boundary strip is $o_\lambda(1)H(B)$ as $\lambda\downarrow0$
+in the large-$B$ limit. In the dyadic sum following
+\eqref{eq:nc:sum} this restricts $i\le C\lambda B$,
+giving $O(\sum_{i\le C\lambda B} H(i))$ over dyadic $i$ since
+$\mu>1$. For a close pair, the sum for the second point is
+$O(H(\lceil C\lambda B\rceil))$ by dyadic squares. Both bounds
+give the assertion by \cref{lem:nc:growth}, since all further
+sums cost $O_K(H(B))$ each. The multiplicities from choosing
+$T$ inside $T\cup U$ are bounded.
+
+It follows that every nonempty choice uses marked points with
+four alternating arms in the \emph{unmodified} upper configuration
+from radius $a$ to $R=\lfloor\lambda B/10\rfloor$. Indeed all
+other possible changes and the boundary are outside this annulus.
+We can require points in different tests also to stay at distance
+at least $\lambda' R$ for a smaller fixed $\lambda'>0$. For
+neighbouring tests the colours prohibit equality, and a pair at
+distance $u\le\lambda' R$ costs at most $Cq^2 A(R) A(u)$
+by the disjoint annuli argument of \cref{lem:series:arms},
+using \cref{lem:nc:local}. Thus the expected number of such pairs
+is at most
+\[
+          C q^2 B^2 A(R) H(\lceil 2\lambda'R\rceil),
+\]
+as small as desired by reducing $\lambda'$. For nonintersecting
+enlargements the boundary margin suffices. One can simply reject
+both cells at any conflict between candidates with the specified
+arms, without making any recursive choices.
+
+Finally apply \cref{lem:series:arms} at
+$R'=\lfloor\lambda'R/10\rfloor$ to \emph{all} candidates marked
+for a test. The failure probability per test is at most
+$Cq B^2\varepsilon A(R')$ by independence of marks. Here
+$qB^2 A(R')=O_{M,\lambda,\lambda'}(1)$ and
+$H(R')\ge c'/q$. Choose $\varepsilon$ small, then $\eta$
+small enough for all local comparisons, and finally $q$ small.
+All rejections can be decided by the indicated local tests,
+with deterministic tie breaking. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:series:gap}]
+Use $q=a_0/d$ with $a_0>0$ small. A good cell chooses at most
+$8K$ passages, two per marked point. If all of them have bit
+zero, the cell cannot connect outside its enlargement by nearest
+steps. Indeed a crossing of any test in the remaining graph would
+have to use one of the deleted bonds, and any path from that bond
+to the strip boundary crosses its surrounding annulus. This
+argument applies to the graph with a passage contracted to a
+single edge when its bit is one. That edge can be lifted to
+a path through the original passage in the upper graph.
+
+To pass to the exact budgets, add an independent Poisson list of
+extra pairs of mean $\theta L$ per row using the additional law,
+where $\theta=\theta_0 B^{-2}$ and $\theta_0$ is small.
+Take $1-p\le v+\eta q/2$ and
+$\rho\le\theta/(4(1+g))$. In each row sample the prescribed
+binomial number of additional draws. Select the required numbers
+from each list in increasing order of independent uniform
+priorities, and interleave uniformly. Uniformly subsample the
+unmeasured sites of the upper graph. Except with probability
+$O(t e^{-cL})$ there are enough entries and \emph{all}
+nearest draws of priority at most $1/2$ are included. Indeed
+their mean number is $(g+\eta q)L/2$ and the nearest quota
+exceeds $3gL/4$ except with exponentially small probability,
+for $q,\theta_0$ small. The other estimates follow from the
+strict slack in the two means and the unmeasured density. On a
+shortage draw fresh lists of the required lengths. Exchangeability
+gives the prescribed law. One can assign the independent unitary
+labels to the actual ordered gates after this procedure.
+
+If an extra pair touches the enlargement of a cell, treat the
+cell as unrestricted. Elsewhere, on coupling success each
+selected filter is present and all its required measurements
+remain present. Thus \eqref{eq:series:cylinder} applies conditional
+on the geometry, with $s\ge c/q-2$. As in the proof of
+\cref{thm:ac:nn-gap}, take $F_c$ to be the indicator that some
+passage of a good cell free of extra pairs has bit one.
+Set $F_c=1$ on failures and on cells touched by extra pairs. For a good cell free of these pairs, the first-one
+expansion costs at most
+\[
+            16K\,(d/(d+1))^{(c/q-2)/4}.
+\]
+After choosing $\xi$ sufficiently small, this bound can be made
+arbitrarily small uniformly for $d\ge2$ by decreasing $a_0$.
+For sets of cells free of extra pairs, \eqref{eq:qnn:cell}
+therefore holds for the resulting bounds, independently of the
+Poisson list of extra pairs. Use the bounded number of cell widths
+in \cref{lem:series:local} when extracting disjoint neighbourhoods.
+This number is absolute, since even the conflict check need
+only inspect intersecting enlargements.
+
+For precision in counting, represent the unrestricted cells touched
+by an extra pair by that pair itself. Each such cell is within
+a bounded number of indices of an endpoint. A necessary connection
+is therefore the same as in the counting argument following
+\eqref{eq:qnn:cell}, increasing the adjacency distance from ten
+to thirty and omitting the represented cells. This remains true
+at the ends of the interior rows, counting also pairs in the
+adjacent margins whose endpoints can touch an enlargement. They
+can be assigned to the nearest extreme row of cells for the count.
+Each new pair in a tree costs at most $C\theta B^2=C\theta_0$
+after summing its possible positions. The bound
+\eqref{eq:series:cylinder} applies to each cylinder in the
+multilinear expansion before the sum over trees. In particular
+the bound by one used to truncate the sum holds for the
+conditional mean over labels at fixed geometry. The same
+summation gives $CLt e^{-ct/B}+Ct e^{-c'L}$ and hence
+\eqref{eq:gap:small}. The entropy estimates follow as before,
+since both the early-time estimate with the encoder and the
+filter covariances use at most two copies.
+
+By \cref{lem:nc:growth}, $B\le Cq^{-C}$, so the stated
+polynomial bound on $\rho$ suffices after adjusting constants.
+The exact Haar times follow as in \cref{thm:ac:nn-gap}(b).
+For the pure power law $1-1/\zeta(\alpha)=O(2^{-\alpha})$.
+For $\alpha\ge C_g\ln(2d)$ this is below the allowance on
+$\rho$ and $1-e^{-g/\zeta(\alpha)}>h-c_g/(2d)$.
+Apply \cref{thm:ac:haar-weak}(a) for the exponential exact
+time.
+\end{proof}

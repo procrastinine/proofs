@@ -1,0 +1,888 @@
+\begingroup
+\newcommand{\ma}{\mathfrak m}
+\renewcommand{\ord}{\mathrm{ord}}
+\newcommand{\act}{\mathrm{act}}
+\newcommand{\mem}{\mathrm{mem}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\vx}{\mathbf x}
+\section{When rare errors fill a growing region}\label{sec:ge}
+
+\subsection{Ordered sites and lists of errors}\label{ge:sec:intro}
+
+Consider the square lattice, with unit vectors $e_1,e_2$.
+A local voter reads its own bit and those at its two neighbours
+in the positive coordinate directions. At update $h$ it takes
+their majority and multiplies by $s_h=\pm1$, the same sign
+at every site. Write $\eta(x,h)$ for the bit before the update
+and let
+\begin{equation}\label{ge:eq:error}
+ E=\{(x,h):\eta(x,h+1)\ne
+       s_h\operatorname{maj}(\eta(x,h),\eta(x+e_1,h),\eta(x+e_2,h))\}.
+\end{equation}
+The ordered answer from all plus at time zero is $\sigma_h$,
+where $\sigma_0=1$ and $\sigma_{h+1}=s_h\sigma_h$.
+For instance if $s_{2j}=1$ and $s_{2j+1}=-1$, two updates
+constitute one drive period and $\sigma_{2j}=(-1)^j$.
+A wrong bit need not be a violation of the update rule, and
+the two probabilities answer different questions.
+
+We study oscillators that implement this rule at temperature
+$T$. The quantity of interest here is
+\[
+  \epsilon_N(T)=\sup_{1\le |F|\le N}
+              \PP(F\subset E)^{1/|F|},
+\]
+where $F$ ranges over deterministic finite sets of space-time
+points. If $\epsilon_N(T)$ is small then every additional
+specified error costs a large factor in the bound on their
+joint probability. The question is how large one may take
+$N$ as the system is cooled.
+
+\subsubsection{The drive}\label{ge:sec:model}
+
+Use the split protocol of \cref{part:la},
+in time units in which the curvature at a minimum is one.
+We give the equations to specify which details matter.
+At each site there are two oscillators of mass one in banks
+$\mathsf A,\mathsf B$. Each satisfies
+\begin{equation}\label{ge:eq:sde}
+ dq=p\,dt,\qquad
+ dp=(-\gamma p-\partial_q U)\,dt+\sqrt{2\gamma T}\,dB ,
+\end{equation}
+with independent standard Brownian motions and $\gamma>2$.
+The memory bank is $\mathsf A$ on even half-cycles and
+$\mathsf B$ on odd ones. At the start $t_h$ of half-cycle $h$,
+$\eta(x,h)$ is the sign of its memory position, with sign
+$+1$ at zero. The other bank is called active.
+The memory potential at all times is the sum over that bank
+of the even double well $W$ given by
+\[
+   -W'(q)=
+   \begin{cases}q,&|q|\le1/2,\\
+         \sgn q-q,& |q|\ge1/2 .
+   \end{cases}
+\]
+Write $m_y,a_x$ for the memory and active positions.
+During a move of duration $M$, add the potential
+\begin{equation}\label{ge:eq:move}
+ v\sum_x \left(\frac{a_x^2}{2}-s_h S(a_x)
+       \ma(\chi(m_x),\chi(m_{x+e_1}),\chi(m_{x+e_2}))\right),
+ \qquad
+ \ma(u,z,w)=\frac{u+z+w-uzw}{2}.
+\end{equation}
+The local derivatives specify the forces on the infinite lattice.
+Both $\chi$ and $S$ are odd, nondecreasing and $C^2$, with
+$\chi(q)=\sgn q$ for $|q|\ge1/2$, $|\chi'|\le4$,
+$S(q)=q$ for $|q|\le7$, $0\le S'\le1$, $|S|\le8$ and
+bounded $S''$. After the move replace the added potential
+by a sum of $-\kappa a_x^2/2$ for a time $A$ (amplification)
+and then of $W(a_x)$ for a time $C$ (capture). The banks
+exchange roles at $t_{h+1}=t_h+M+A+C$.
+
+For a position and velocity put
+\[
+ |(q,p)|_c=\max\{|q|,|p+cq|/c\},\quad c=\gamma/2,\qquad
+ G_\pm=\{(q,p): |(q\mp1,p)|_c\le1/4\}.
+\]
+Initially the memory oscillators are in $G_+$ and the active
+ones have size at most five in this norm. Initial data are
+independent of the Brownian motions. For the upper bounds
+take $0<v\le1/768$, $\kappa>0$ and the duration conditions
+(T1)--(T4) of the split protocol in~\cref{part:la}. Explicitly put
+\[
+   \lambda_d=c-\sqrt{c^2-d},\quad
+   H_d=\tfrac12(1+c/\sqrt{c^2-d}),\qquad
+   \mu=\sqrt{c^2+\kappa}-c .
+\]
+We require
+\begin{align}
+ \min(M,A,C)&\ge\lambda_1^{-1}\log(2H_1),
+ &24H_v e^{-\lambda_v M}&\le1,\nonumber\\
+ e^{\mu A}&\ge36,
+ &64(2+\mu/c)H_1 e^{-\lambda_1 C}&\le e^{-\mu A}.
+ \label{ge:eq:timing}
+\end{align}
+
+\begin{theorem}[Sharp length scale]\label{ge:thm:main}
+For any fixed drive just specified there are positive constants
+$d,T_0$ such that for $0<T\le T_0$ and all integers $N\ge1$,
+\begin{equation}\label{ge:eq:up}
+ \sup_{x,h}\PP(\eta(x,h)\ne\sigma_h)\le e^{-d/T},
+ \qquad
+ \epsilon_N(T)\le \exp[-d/(T N^{2/3})].
+\end{equation}
+Suppose also that $\chi'(0)>0$ and $\kappa>1$.
+For all sufficiently large $A$, every fixed $C$ as in
+\eqref{ge:eq:timing}, all sufficiently small fixed $v>0$, and
+$M=v^{-2}$, there is a constant $D_0<\infty$ such that
+\begin{equation}\label{ge:eq:low}
+ \epsilon_N(T)\ge \exp[-D_0(1+1/(T N^{2/3}))].
+\end{equation}
+In particular for these drives
+\[
+ \epsilon_{N(T)}(T)\longrightarrow0
+ \quad\Longleftrightarrow\quad T^{3/2}N(T)\longrightarrow0 .
+\]
+All constants may depend on the drive parameters but are
+uniform in the sequence $(s_h)$ and the stated initial data.
+\end{theorem}
+
+The order of parameter choices matters. The amplifier grows
+faster at the barrier than the memory does. We use a long
+move after choosing the other two durations, and all durations
+are fixed before taking $T$ small. The theorem gives sharpness
+for this class of examples. It leaves open which other fixed
+durations have the same lower bound, including in protocols
+with a single quartic pinning stage.
+
+\subsection*{Inputs and the upper estimate}
+We use the fixed-drive theorem and the half-cycle estimates of
+\cref{part:la}, and the packing and explanation lemmas in
+\cref{cr:sec:packing,cr:sec:sync}. We specify the deterministic
+facts needed for the lower estimate below. They are also
+direct consequences of the linear equations in the two wells.
+For the existence argument we use the Schauder--Tychonoff
+fixed point theorem for compact convex sets in locally convex
+spaces. The stochastic estimates use the Cameron--Martin
+formula. There is no assumption on a critical temperature or
+a nucleation mechanism.
+
+\begin{proof}[Proof of \eqref{ge:eq:up}]
+Off a set of updates $\Theta$ obeying
+$\PP(B\subset\Theta)\le (144 e^{-c_*/T})^{|B|}$ for all
+finite $B$ and some $c_*>0$, two inputs in $G_{\sigma_h}$
+put the new memory in $G_{\sigma_{h+1}}$ and the update
+is correct. This is the fixed-drive theorem of~\cref{part:la}.
+Its one-site estimate gives the first bound, reducing $T_0$
+and $d$ as needed. A violation therefore belongs to $\Theta$
+or has an input outside the specified well. By the majority
+explanation lemma of~\cref{sec:cr}, or the north-east-centre
+explanation in~\cref{part:la}, it has a witness of $n\ge1$
+members of $\Theta$ within distance $J n$ in space-time,
+with at most $K^n$ choices per point for fixed $n$. This
+includes the singleton and the three possible input roots.
+The weight of disjoint witnesses multiplies as an upper bound.
+A witness intersects those of no larger size for at most
+$K' n^3$ possible roots. Applying the packing lemma of
+\cref{sec:cr} to the event that all $m$ specified roots fail,
+with growth exponent three and tilt parameter
+$\frac12\log(1/(144K e^{-c_*/T}))$, gives
+$\PP(F\subset E)\le\exp[-d m^{1/3}/T]$. Indeed the required
+sum of $K'n^3(144K e^{-c_*/T})^{n/2}$ tends to zero.
+Taking the $m$th root and using $m\le N$ gives \eqref{ge:eq:up}.
+\end{proof}
+
+
+\subsection{Geometry of a growing region}\label{ge:sec:geometry}
+
+Use coordinates $x=(-i,-j)$, so the other inputs have $i-1$
+or $j-1$. In the three coordinates
+\begin{equation}\label{ge:eq:r}
+                       i,\quad j,\quad h-i-j
+\end{equation}
+consider the region where all three are nonnegative. Its
+section at update $h$ is a triangle. The two coordinate sides
+stay fixed and the third advances by one lattice spacing in
+$i+j$ per update. We first explain the combinatorial reason
+for this geometry.
+
+\begin{proposition}[Three-valued comparison]\label{ge:prop:abstract}
+Start from all plus. Off an independent set $\Theta$ of density
+$\varepsilon$, require an update to give the common sign if
+two of the three inputs have the same decided sign. Otherwise
+allow either sign or an undecided symbol $0$. Count an update
+as eligible for error only in $\Theta$ or if there are no
+two matching decided signs. There is such a process, the
+same one for every $L$, with at least $c L^3$ specified
+simultaneously eligible updates through time $3L$ on an event
+of probability at least $\varepsilon^{C_1 L}$. Thus even
+this three-valued comparison alone has the sharp list length
+scale $(\log(1/\varepsilon))^{3/2}$.
+\end{proposition}
+\begin{proof}
+Use only $+,0$. Set the output to zero on $\Theta$, and
+elsewhere if and only if at least two inputs are zero.
+Require the two axes $0\le i\le L,j=0$ and $0\le j\le L,i=0$
+to be hit at update zero, and the origin at each of the next
+$3L$ updates. At most $5L+1$ hits are prescribed. The axes
+remain zero through the experiment by induction. At sites
+of the square $1\le i,j\le L$, both preceding neighbours
+are zero from time $i+j$ onwards, so the site is zero from
+time $i+j+1$ onwards. All updates of the square at times
+$2L,\ldots,3L-1$ are eligible. The upper bound on all lists
+is the proof of \eqref{ge:eq:up} with $144e^{-c_*/T}$ replaced
+by $\varepsilon$, interpreting the non-plus symbol as a
+defect. A process with the extra decided minus symbol allowed
+has the same upper bound since a pair of plus inputs still
+forces plus.
+\end{proof}
+
+There is a difficulty with realizing this comparison by
+oscillators. A voter with two inputs at the barrier and one
+at $+1$ has target $1/2$. In the long move it will leave the
+barrier. The next lemma solves this problem on an entire plane
+bounding the region. During the move, some of the oscillators
+that start very close to the barrier escape to a well. The
+time at which they escape determines how far they pull the
+neighbouring active oscillators. We arrange those times so
+that the new memories begin close to the barrier again.
+
+\subsubsection{An ordered background}
+
+Extend $(s_h,\sigma_h)$ to all integer times with the same
+recursion. Take $A,C$ as in \cref{ge:thm:main} and $v$ small,
+$M=v^{-2}$. There is a spatially uniform deterministic solution
+on this time axis with memory in $G_{\sigma_h}$ and active
+oscillators of size at most five at $t_h$. Denote the
+trajectory by $X^\ord$. For any allowed initial data the
+noiseless forward solution $X^0$ stays in these sets at the
+successive boundaries, and
+\begin{equation}\label{ge:eq:converge}
+ \sup_{x,\,t_h\le t\le t_{h+1}}
+       |X^0_x(t)-X^\ord_x(t)|\le K_0 \xi^h,\qquad 0<\xi<1,
+\end{equation}
+where $X$ records positions and velocities in both physical
+banks.
+
+Indeed the half-cycle estimates (A), (C) and (D)
+of~\cref{part:la} give the forward invariance, and the memory
+position stays on its plateau with $\sigma_h q\ge11/16$
+throughout the move. The memory thus evolves in its well,
+unaffected by other sites. The active oscillator is driven
+by the constant $s_h\sigma_h$. Its size stays at most five
+during the move by comparison in $(q,p+cq)$ with the
+constant bounds $\pm(5,5c)$. The off-diagonal coefficients
+of the linear equation there are $1,c^2-v>0$. This also
+verifies $S'=1$. Differences at the end of the move decay
+by a factor at most $K e^{-\lambda_v M}$ in either bank
+by the linear equations, with $K$ bounded as $v\downarrow0$.
+The remaining two stages have a fixed Lipschitz constant
+for their time map. For small $v$ each half-cycle therefore
+contracts on these sets. Starting in the remote past and
+taking the limit gives $X^\ord$, and the Lipschitz bounds
+within a half-cycle give \eqref{ge:eq:converge}.
+
+\begin{lemma}[Planar solutions]\label{ge:lem:wave}
+Under the parameter choices for \eqref{ge:eq:low}, for each of
+the three coordinates $r$ in \eqref{ge:eq:r} there is a solution
+of the noiseless equations on all half-cycles, constant along
+each line of fixed $r$ at a given $h$. At $t_h$ it equals
+$X^\ord$ for $r<0$. Throughout the half-cycle it equals
+$X^\ord$ for $r\le-2$, and for $r\ge0$ both oscillators
+satisfy
+\begin{equation}\label{ge:eq:decay}
+             |q|+|p|\le K_v (4/5)^r
+\end{equation}
+throughout. All solutions are bounded, with bounds uniform
+in $h$ and the sign sequence.
+\end{lemma}
+
+The three planes are treated by a single construction.
+We prove the lemma in \cref{ge:sec:wave,ge:sec:exist}. In
+\cref{ge:sec:combine} we match these solutions along the
+three edges. The squared force needed to do so is summable
+per time slice, since at the places where two solutions
+must be joined both are exponentially close to zero except
+near an edge.
+
+\subsection{The equations at one plane}\label{ge:sec:wave}
+
+Put $\delta=0$ for a stationary side $r=i$ or $r=j$, and
+$\delta=1$ for $r=h-i-j$. In a half-cycle index each memory
+oscillator by its present $r$, and each active oscillator by
+its \emph{next} $r$ when it becomes memory. An active
+oscillator with index $r$ has two inputs in memory layer $r$
+and one in layer $r-1$. A memory oscillator of layer $r$
+is read twice at index $r$ and once at $r+1$. This statement
+includes the moving plane. There the writer at $r$ sits
+at current coordinate $r-1$ and its two neighbours have
+current coordinate $r$.
+
+During the move write $m_r,a_r$ for the two position profiles
+in this indexing, suppressing $h$, and put $z_r=\chi(m_r)$.
+Time within the move runs from $0$ to $M$. We solve
+\begin{align}
+ \ddot a_r+\gamma\dot a_r+v a_r
+   &=v s_h\big[z_r+\tfrac12(1-z_r^2)z_{r-1}\big],
+                       \label{ge:eq:writer}\\
+ \ddot m_r+\gamma\dot m_r
+   &=-W'(m_r)+f_r,\nonumber\\
+ f_r&=v s_h\chi'(m_r)
+       \big[(1-z_r z_{r-1})a_r+
+               \tfrac12(1-z_{r+1}^2)a_{r+1}\big].
+                       \label{ge:eq:back}
+\end{align}
+Here $|a_r|\le 2$ for the writers with $r\ge0$, as checked
+below. The two equal inputs in \eqref{ge:eq:writer} give the
+first term in the brackets of \eqref{ge:eq:back}, including
+its factor of two. These are the derivatives of the full
+potential. For negative indices take the ordered solutions
+in the respective roles. The only occurrence of a reader
+across that boundary in a negative-index memory equation
+has $\chi'=0$. A negative-index writer has only ordered inputs.
+
+\subsubsection{Matching across half-cycles}
+
+Put
+\[
+ \alpha=\sqrt{c^2+1}-c,\quad \beta=\gamma+\alpha,\quad
+ U=p+\beta q,\quad V=p-\alpha q .
+\]
+Near the top of the memory barrier,
+$\dot U=\alpha U+f$ and $\dot V=-\beta V+f$.
+In particular $q=(U-V)/(\alpha+\beta)$.
+Set $D=A+C$ and $E_0=e^{\alpha D}$. The memory evolves
+under $W$ alone after the move. On the active bank, first
+consider the linear equations of amplification and of capture
+near zero, with no forcing. Put $\nu=\gamma+\mu$. From
+the end of the move to the next boundary the action of
+these two stages on $U$ is
+\begin{equation}\label{ge:eq:G}
+ U_{\rm next}=\Gamma(p_M+d_A q_M),\qquad
+ \Gamma=e^{\alpha C}
+    \frac{(\mu+\beta)e^{\mu A}+(\nu-\beta)e^{-\nu A}}{\mu+\nu},
+\end{equation}
+where
+\[
+ d_A=\frac{\nu(\mu+\beta)e^{\mu A}
+                  -\mu(\nu-\beta)e^{-\nu A}}
+               {(\mu+\beta)e^{\mu A}+(\nu-\beta)e^{-\nu A}} .
+\]
+These formulas follow by decomposing the amplified position
+as $[(p_M+\nu q_M)e^{\mu t}+(\mu q_M-p_M)e^{-\nu t}]/(\mu+\nu)$.
+Thus $\beta\le d_A\le\nu$, and
+\begin{equation}\label{ge:eq:separation}
+                 E_0/\Gamma\le K e^{-(\mu-\alpha) A}.
+\end{equation}
+Hereafter $K$ denotes constants that can change between
+estimates and depend only on $\gamma,\kappa,\chi,S$, unless
+otherwise specified. In particular the right side tends to
+zero independently of $C$. This separation is the use of
+the steeper amplifier.
+
+Given $p_M$ and a desired $U_{\rm next}$, set
+$q_M^*=(U_{\rm next}/\Gamma-p_M)/d_A$. For this initial pair
+the linear evolution throughout amplification and capture has
+\begin{equation}\label{ge:eq:linear}
+         |q|+|p|\le K(|p_M|+|U_{\rm next}|).
+\end{equation}
+To see this, the decaying term in amplification is bounded
+by $K(|p_M|+|U_{\rm next}|/\Gamma)$. The growing term at
+the end is bounded by $K$ times this bound plus
+$K e^{-\alpha C}|U_{\rm next}|$, since its coefficient in
+$U$ is $\mu+\beta$. During capture, $U$ is bounded by
+$|U_{\rm next}|$ and $V$ decays. In particular for small
+data the proposed linear capture is exact.
+
+
+\subsubsection{The time at which a memory leaves the barrier}
+
+For $\lambda=\lambda_v$, $\lambda'=\gamma-\lambda$, let
+\[
+ g(t)=\frac{e^{-\lambda t}-e^{-\lambda't}}{\lambda'-\lambda},
+ \qquad k_v(t)=v\big(g(t)+g'(t)/d_A\big).
+\]
+The contribution of the target in \eqref{ge:eq:writer} to
+$q_M+p_M/d_A$ is its integral against
+$d\omega(s)=k_v(M-s)\,ds$ on $[0,M]$. The kernel $k_v$
+has integral one on $[0,\infty)$ and
+\begin{equation}\label{ge:eq:kernel}
+        K^{-1}v e^{-\lambda t}\le k_v(t)\le K v e^{-\lambda t}.
+\end{equation}
+Indeed the two coefficients in its difference of exponentials
+are proportional to $1-\lambda/d_A$ and $1-\lambda'/d_A$,
+with $d_A>\gamma$. The response from an initial state $X$
+is bounded at time $t$ in size by $K e^{-\lambda t}|X|_c$.
+Also
+$|g'(t)|\le K(\lambda e^{-\lambda t}+e^{-\lambda't})$.
+
+Let $z$ be a real parameter. The reference signal of one
+input will be
+\[
+       \phi_z(s)=\chi(z e^{-\alpha(M-s)}),\qquad
+       J(z)=\int_0^M\phi_z(s)\,d\omega(s).
+\]
+Set $a_*=1/4$, $Z=a_* e^{\alpha M/2}$ and
+\begin{equation}\label{ge:eq:weights}
+       b_r=(4/5)^{r+1},\qquad n_r=\min(1,b_r/v)\quad(r\ge0),
+       \qquad b_r=n_r=1\quad(r<0).
+\end{equation}
+For small $v$, $J(Z)>4/5$ since the signal is $1$ for
+the last $M/2-O(1)$ time units. The function is odd and
+strictly increasing on $[-Z,Z]$, using $\chi'(0)>0$
+on an initial time interval. Let $Z_r>0$ solve $J(Z_r)=b_r$.
+For $|z|\le Z_r$,
+\begin{equation}\label{ge:eq:ref}
+  \int_0^M|\phi_z|\,d\omega\le b_r,\quad
+  \min(1,|z|)+\sup_s|\phi_z(s)|\le K n_r,\quad
+  |z|e^{-\alpha M}\le K e^{-\alpha M/2} n_r.
+\end{equation}
+In fact $J(z)\ge K^{-1}v\min(1,z)$ for $0\le z\le Z$,
+by the last unit of time, monotonicity and the positive slope
+at zero.
+
+To realize the reference signal while allowing feedback, use
+a boundary condition at time
+\[
+       t_z=M-\alpha^{-1}\log^+(|z|/a_*)\in[M/2,M],
+ \qquad \log^+(0)=0 .
+\]
+For a proposed continuous force $f$ on the memory and a
+given stable coordinate $V(0)$, use the following solution
+on $0\le s\le t_z$,
+\begin{align}
+ U(s)&=(\alpha+\beta)z e^{-\alpha(M-s)}
+                  -\int_s^{t_z} e^{-\alpha(t-s)}f(t)\,dt,
+ \label{ge:eq:shoot}\\
+ V(s)&=e^{-\beta s}V(0)+\int_0^s e^{-\beta(s-t)}f(t)\,dt.
+ \nonumber
+\end{align}
+After $t_z$, solve forward with the actual double well and
+the same force until $M$, then with zero force until $M+D$.
+All these operations depend continuously on the data,
+including at $|z|=a_*$. The bound $|z|e^{-\alpha(M-t_z)}
+\le a_*$ leaves a margin inside the central linear part.
+
+\subsection{Existence of the planar solutions}\label{ge:sec:exist}
+
+We first choose constants for trial configurations, then
+use a fixed point to enforce the equations. In estimates
+with $v\downarrow0$, $A,C$ and all other parameters are
+already fixed. A symbol $o_v(1)$ is uniform in the layer,
+half-cycle, orientation and admissible trial data in the
+estimate. Quantitative constants multiplying $E_0/\Gamma$
+will be independent of $A,C$.
+
+\subsubsection{Trial data and bounds}
+
+For every $r\ge0$ and $h\in\Z$ the trial data consist of
+\begin{enumerate}
+\item a parameter $|z|\le Z_r$ and a value
+$|V(0)|\le\sqrt v\,n_r$ for memory layer $r$,
+\item an initial state for active layer $r$ of size at most
+$\min(2,H n_r)$, where $H=H_0 E_0$,
+\item a continuous force $f$ for memory layer $r$ with
+$|f|\le K_1 v\min(1,H n_r)$ and a common Lipschitz bound
+in time.
+\end{enumerate}
+The constants $H_0,K_1$ and the time Lipschitz bound will
+be fixed below. They can be chosen independently of $A,C$.
+For these data compute the memories by \eqref{ge:eq:shoot}
+and the writers by \eqref{ge:eq:writer}. In what follows we
+use $z_{r,h}^{\,*}$ for the parameter of the reference signal
+to distinguish it from the actual signal $z_r=\chi(m_r)$.
+
+For the memory, \eqref{ge:eq:shoot} gives
+\begin{equation}\label{ge:eq:first}
+ |U(0)|\le K(1+K_1)H v n_r,\qquad
+ |m_r(s)-z_{r,h}^{\,*}e^{-\alpha(M-s)}|
+       \le K\big(K_1 H v+\sqrt v e^{-\beta s}\big)n_r
+                    \quad(0\le s\le t_z).
+\end{equation}
+This verifies use of the central linear equation on this
+interval. If $t_z<M$, the state there differs by $o_v(1)$
+from $\pm(a_*,\alpha a_*)$. Within a bounded further time
+it reaches the plateau on that side, if the move lasts that
+long. More precisely, for the positive sign the unforced
+solution reaches $1/2$ with positive velocity and subsequently
+has $q>1/2$ and $p+cq>c/2$ at a fixed later time. These
+inequalities persist with a margin at that time for small
+bounded forcing by finite-time continuous dependence. Thereafter
+the region $q\ge1/2$, $p+cq\ge c/2$ is invariant for $|f|<1/2$,
+as follows from the vector field on its faces. Reflection
+gives the other sign. The reference signal also saturates
+within a fixed time after $t_z$.
+
+During the move the memory size is at most two. Indeed the
+field in $(q,p+cq)$ points inwards on the corresponding
+rectangle for $|f|<1/2$, since $c^2 q-W'(q)$ is increasing.
+The same holds afterwards with $f=0$. Moreover, for fixed
+$K_1,H$ and sufficiently small $v$, its size is at most
+$K n_r$ up to $M$ with a constant independent of $K_1,H$.
+Before $t_z$ this follows from \eqref{ge:eq:first},
+\eqref{ge:eq:shoot} and \eqref{ge:eq:ref}, and afterwards one has
+$n_r\ge K^{-1}$ if $t_z<M$. Its size at $M+D$ is at most
+\begin{equation}\label{ge:eq:out}
+                       \min(2,K E_0 n_r).
+\end{equation}
+For this last estimate use $|-W'(q)|\le |q|$ and comparison
+of absolute values with the linear saddle in $(q,p)$, whose
+matrix has nonnegative off-diagonal entries.
+
+The writer size stays at most two by comparison, since
+the target in \eqref{ge:eq:writer} has modulus at most one.
+Thus the uncapped equation used there is exact. The target
+is also bounded by $K n_r$ by the memory bounds and the
+bounded ratio $n_{r-1}/n_r$. The linear equation gives
+\begin{align}
+ |a_r(s)|+|\dot a_r(s)|&\le K\min(1,H n_r),\nonumber\\
+ |\dot a_r(M)|&\le K v n_r .\label{ge:eq:actbounds}
+\end{align}
+Here and in \eqref{ge:eq:out} the displayed constants do not
+depend on $A,C,H_0,K_1$. For the velocity use
+$\int_0^\infty |g'|\le K$ and $H e^{-\lambda M}=o_v(v)$.
+
+\subsubsection{A simultaneous choice of the data}
+
+Map the trial data to new data by the following rules, using
+the computed trajectories for all right sides.
+\begin{enumerate}
+\item For the new $f$ take the right side of
+\eqref{ge:eq:back}. It satisfies the trial bound with a fixed
+sufficiently large $K_1$ by \eqref{ge:eq:actbounds}, $|\chi'|\le4$
+and $n_{r+1}\le n_r$. Its time Lipschitz constant is bounded
+by a fixed constant, using bounded velocities and bounded
+$\chi''$.
+\item The new initial state of active index $r$ at $h$ is the
+final state at $M+D$ of memory $r-2\delta$ at $h-1$.
+This shift of two for the moving plane accounts for both
+bank exchanges in the indexing. By \eqref{ge:eq:out} and
+$n_{r-2\delta}\le (5/4)^2 n_r$ a sufficiently large $H_0$
+works. Negative-index memories are in the ordered well and
+also satisfy the bound. In particular at the moving front
+the writer of index zero starts in precisely its ordered
+background state at a fixed point.
+\item To update $V(0)$ for memory $r$ at $h+1$, take as
+$U_{\rm next}$ its current trial value $U(0)$ from
+\eqref{ge:eq:shoot} and take $p_M=\dot a_r(M)$ at $h$.
+Evolve $(q_M^*,p_M)$ as in \eqref{ge:eq:linear} and use the
+resulting $V$ at the end. The bound is
+$K(1+(1+K_1)H)v n_r\le\sqrt v\, n_r$ for small $v$.
+This rule works on trial data that do not yet have the
+desired final $U$.
+\item Define the residual for writer $r$ at $h$ by
+\begin{equation}\label{ge:eq:res}
+ R_{r,h}=a_r(M)+\dot a_r(M)/d_A-
+                U_{r,h+1}(0)/(d_A\Gamma).
+\end{equation}
+Project $z_{r,h}^{\,*}-s_h R_{r,h}$ onto $[-Z_r,Z_r]$
+for the new parameter.
+\end{enumerate}
+The bounds just proved allow fixed $K_1,H_0$ and a fixed
+time Lipschitz bound, followed by the choice of large $A$,
+admissible $C$ and small $v$. In particular there is no
+dependence of the required $H_0$ on $K_1$ or conversely.
+The product of the trial sets, with the uniform topology
+in each force coordinate, is compact and convex by
+Arzel\`a--Ascoli and product compactness. Each component
+of the map is continuous in finitely many coordinates.
+The Schauder--Tychonoff theorem gives a fixed point.
+
+It remains to check that projection has not introduced a
+spurious solution. For this step the first estimate for the
+effect of the reciprocal forces is inadequate. A force of
+order $v$ acts at the beginning of the move on a memory that
+can be exponentially sensitive to its initial data. The
+boundary condition in \eqref{ge:eq:shoot} and decay of the old
+active displacement will both be needed.
+
+
+\subsubsection{How much can a reader change its input?}
+
+We prove at this fixed point that
+\begin{equation}\label{ge:eq:key}
+  \int_0^M |z_r(s)-\phi_{z_{r,h}^{\,*}}(s)|\,d\omega(s)
+                       \le o_v(1)b_r\qquad(r\ge0).
+\end{equation}
+For this subsection write $\phi_r=\phi_{z_{r,h}^{\,*}}$,
+and take $\phi_{-1}=\sigma_h$. First we have the coarser
+pointwise estimate
+\begin{equation}\label{ge:eq:firsterror}
+ |z_r(s)-\phi_r(s)|\le
+     K\big[(1+K_1 H) v+\sqrt v e^{-\beta s}\big] n_r .
+\end{equation}
+Up to $t_z$ this is \eqref{ge:eq:first}. Following $t_z$,
+compare on the bounded interval until both signals have
+saturated, using the estimate at $t_z$ in both position and
+velocity. The unforced solution from
+$\pm(a_*,\alpha a_*)$ gives exactly the reference signal
+there, since on reaching $1/2$ in modulus it stays on the
+plateau. The stable-coordinate contribution is exponentially
+small since $t_z\ge M/2$. This proves \eqref{ge:eq:firsterror}
+on the remaining interval as well.
+
+By monotonicity of $|\phi_r|$ and \eqref{ge:eq:kernel},
+for any $s\le M$,
+\[
+ \int_0^s v |g(s-u)|\,|\phi_r(u)|\,du
+       \le K\int_0^M|\phi_r(u)|\,d\omega(u)\le K b_r .
+\]
+Indeed after changing to the lag variable, shifting the final
+time to $M$ increases the signal in modulus at each lag.
+Convolution of the first term in \eqref{ge:eq:firsterror}
+costs $O((1+K_1H)b_r)$ since $v n_r\le b_r$. The second term
+costs at most $K v^{3/2} n_r e^{-\lambda s}$, by direct
+integration. Because the target is bounded by
+$|z_r|+|z_{r-1}|/2$, the initial-state estimate and the
+writer equation now give
+\begin{align}
+  |a_r(s)|&\le K_D\big[n_r e^{-\lambda s}+b_r\big],\nonumber\\
+  |f_r(s)|&\le K_D v\big[n_r e^{-\lambda s}+b_r\big].
+                               \label{ge:eq:decayed}
+\end{align}
+Here $K_D$ can depend on the fixed durations $A,C$.
+The second line uses the fixed point identity for the
+reciprocal force.
+
+Substitute \eqref{ge:eq:decayed} in both integrals of
+\eqref{ge:eq:shoot}. Before release this bounds the signal error
+by
+\begin{equation}\label{ge:eq:fineerror}
+ K_D\left[v b_r+v n_r e^{-\lambda s}
+                        +\sqrt v\, n_r e^{-\beta s}\right].
+\end{equation}
+The elementary convolution bounds are uniform since
+$\alpha>0$ and $\beta-\lambda$ is bounded away from zero.
+After release the same estimate, with a larger constant,
+holds by the bounded-time comparison used above until
+saturation. Beyond that interval the difference vanishes.
+Finally
+\[
+ \int_0^M e^{-\lambda s}\,d\omega(s)
+       \le K v M e^{-\lambda M},\qquad
+ \int_0^M e^{-\beta s}\,d\omega(s)
+       \le K v e^{-\lambda M}.
+\]
+Integrating \eqref{ge:eq:fineerror} proves \eqref{ge:eq:key}.
+
+\subsubsection{The signs on the faces}
+
+At $z_{r,h}^{\,*}=\pm Z_r$, the integral of $z_r$ against
+$d\omega$ is $\pm b_r+o_v(1)b_r$. The term involving
+$z_{r-1}$ in \eqref{ge:eq:writer} contributes in modulus at
+most $b_{r-1}/2+o_v(1)b_r$, also for $r=0$. The contribution
+from the initial active state is $O(H n_r e^{-\lambda M})
+=o_v(1)b_r$. Hence the first two terms of \eqref{ge:eq:res}
+after multiplication by $\pm s_h$ have sum at least
+\[
+             b_r-b_{r-1}/2-o_v(1)b_r
+                        =(3/8-o_v(1))b_r .
+\]
+By \eqref{ge:eq:first} the last term of \eqref{ge:eq:res} has
+modulus at most
+\[
+            K(1+K_1)H_0\,\frac{E_0}{\Gamma} b_r .
+\]
+Choose $A$ so large that this is at most $b_r/8$, using
+\eqref{ge:eq:separation}, and $v$ so small that the other
+errors are less than $b_r/8$. At either face the projection
+step must move the parameter away from that face. Thus at
+the fixed point all parameters are interior and $R_{r,h}=0$.
+
+This verifies $q_M^*=a_r(M)$, so by \eqref{ge:eq:linear},
+\eqref{ge:eq:actbounds} and \eqref{ge:eq:first} the capture really
+does stay near zero. We have matched both $U$ and $V$, and
+the other bank matches by the second rule of the map.
+All paths therefore solve the original unforced equations.
+For the moving plane the current memory at $r=-1$ is
+ordered and the active oscillator starts ordered by the
+same second rule. Both follow the background for $r\le-2$.
+The size estimates are $O_v(n_r)$ for the memory and
+$O_v(n_{r+\delta})$ for the corresponding active oscillator,
+giving \eqref{ge:eq:decay} and proving \cref{ge:lem:wave}.
+
+
+\subsection{Joining the three planes}\label{ge:sec:combine}
+
+We now fix the parameters of \cref{ge:lem:wave}. Constants in
+this section can depend on all of them. We use a force only
+as a way to specify a target path for a Brownian small-ball
+estimate. The physical equation is still \eqref{ge:eq:sde}.
+
+For an array of piecewise twice differentiable position paths
+$Q$ with continuous velocities, write
+\begin{equation}\label{ge:eq:cost}
+ \theta_a(Q)=\ddot Q_a+\gamma\dot Q_a+
+                        \partial_{q_a}U(t,Q),\qquad
+ I_h(Q)=\sum_a\sup_{[t_h,t_{h+1}]}|\theta_a(Q)|^2 ,
+\end{equation}
+taking one-sided values at stage divisions. The sum is over
+sites and banks. Recall that forces are uniformly Lipschitz
+on each stage and use only a fixed neighbourhood. For the
+move, a reader of a site and the other inputs of that reader
+are at most two lattice steps away.
+
+\begin{lemma}[Cost of joining]\label{ge:lem:cost}
+From any allowed initial data there is an array of paths
+with $I_h(Q)\le K_v$ for all $h\ge0$. Beyond a fixed
+enlargement of the triangle at each half-cycle it agrees
+with the noiseless forward solution. At $t_h$ inside the
+triangle,
+\[
+            |Q_a|+|\dot Q_a|\le K_v(\zeta^{\,r_{\min}}+\xi^h),
+ \quad r_{\min}=\min(i,j,h-i-j),\qquad \zeta=4/5 .
+\]
+\end{lemma}
+\begin{proof}
+At every boundary $t_h$ choose at each site the positions
+and velocities from the planar solution whose coordinate
+in \eqref{ge:eq:r} is smallest, breaking ties in a fixed order.
+During the next half-cycle follow that solution at that site.
+If the choice changes at the next boundary, correct the path
+by a cubic in elapsed time with zero initial data and with
+the prescribed terminal difference in position and velocity.
+Its first two derivatives and its value are bounded by a
+constant times the size of that difference. These prescriptions
+use physical banks, so an exchange of roles at a boundary
+does not change the matching conditions.
+
+Let $r_{(1)}\le r_{(2)}\le r_{(3)}$ be the ordered coordinates
+at the start of the half-cycle. A site can use a different
+plane from a site within the interaction range, or from
+its own choice at the next boundary, only if
+$r_{(2)}-r_{(1)}\le K$ for a fixed $K$. The same statement
+with a larger $K$ applies if a neighbour needs the cubic
+correction. If $r_{(1)}<-K$ for sufficiently large $K$,
+the entire local prescription coincides with the ordered
+solution. At the remaining sites the force error is bounded
+by
+\begin{equation}\label{ge:eq:joint}
+      K_v \zeta^{\max(0,r_{(2)})}
+       \ind_{\{r_{(1)}\ge-K,\ r_{(2)}-r_{(1)}\le K\}} .
+\end{equation}
+Indeed where a mismatch is possible and $r_{(2)}$ is large,
+both contributing planar solutions in the neighbourhood
+are of that order by \eqref{ge:eq:decay}. This bounds the cubic
+corrections as well. Compare with one full planar solution,
+using locality and Lipschitz continuity. Elsewhere the
+estimate follows by boundedness or exact agreement.
+The number of sites with $r_{(1)}\ge-K$ and $r_{(2)}\le n$
+is at most $3(n+K+1)^2$ for $n\ge0$, since two of the
+coordinates are in $[-K,n]$ and any two determine the site.
+The sum of squares in \eqref{ge:eq:joint} is bounded independently
+of the time.
+
+Add the difference $X^0-X^\ord$ in positions and velocities
+everywhere. This leaves at most $O((h+1)^2)$ sites with any
+force error. There the additional error is $O(\xi^h)$ by
+\eqref{ge:eq:converge} and the equations for the two solutions.
+At $h=0$ only the origin can have all three coordinates
+nonnegative. Correct its initial data by a cubic matching
+zero difference at the next boundary. This has bounded cost
+and proves the assertion.
+\end{proof}
+
+\begin{proposition}[A prescribed interior pattern]\label{ge:prop:pattern}
+For every integer $L\ge1$ one may prescribe arbitrary signs
+of the memory oscillators at every site and time
+\begin{equation}\label{ge:eq:block}
+         L\le i,j\le 2L,\qquad 5L\le h\le6L .
+\end{equation}
+The probability of simultaneous agreement is at least
+$\exp[-K_v(L/T+L^3)]$ for $0<T\le\min(T_0,1)$.
+\end{proposition}
+\begin{proof}
+Every specified site has $r_{\min}\ge L$. Change the target
+positions at the indicated boundaries to the prescribed
+signs times $\sqrt T$, retaining the velocities. Use cubic
+interpolation of the changes with zero changes of velocity
+at both ends of each interval. Each correction and its
+first two derivatives cost in magnitude at most
+$K_v(\sqrt T+\zeta^L+\xi^L)$. We still write $Q$ for these
+paths. By \cref{ge:lem:cost}, locality and Lipschitz continuity,
+\begin{equation}\label{ge:eq:total}
+         \sum_{h=0}^{6L-1} I_h(Q)\le K_v (L+T L^3),
+\end{equation}
+since $L^3(\zeta^{2L}+\xi^{2L})\le K_v L$.
+
+For completeness we give the finite-region steering argument.
+It avoids any assumption of a strict propagation speed for
+the differential equations. Take nested squares $\Lambda_h$
+centred at the origin, decreasing by four lattice steps per
+side of the boundary at each half-cycle, with last radius
+$10L+K$ for a sufficiently large fixed $K$. They contain
+the entire corrected region well inside their common interior.
+On a fixed-width collar of every boundary the paths $Q$
+equal the noiseless ordered forward trajectories. In particular
+the memory positions there have modulus at least $11/16$
+during every move.
+
+Suppose at $t_h$ the actual states in $\Lambda_h$ are within
+$\sqrt T/4$ in each coordinate of $Q$, as holds initially.
+Over this half-cycle adjust the target paths in $\Lambda_h$
+by cubics to start at the actual states and end with the
+same values and velocities as $Q$. The adjustment and its
+first two derivatives are $O_v(\sqrt T)$. Control every
+memory oscillator in the square and every active oscillator
+whose site is at least one step inside it. For these paths
+compute $\theta_a$ as in \eqref{ge:eq:cost}. In the outer
+two layers of memory oscillators use just $W$, ignoring
+any readers. This is exact along the adjusted paths for
+small $T$. Every controlled active oscillator has all its
+inputs in the square. Every more interior memory oscillator
+has its readers controlled and their inputs in the square.
+Call these adjusted controls $\widetilde\theta_a$. Their
+squared suprema sum to at most $K_v(I_h(Q)+T|\Lambda_h|)$.
+
+Conditionally on the past require for each controlled oscillator
+\[
+ \sup_{t_h\le t\le t_{h+1}}
+ \left|\sqrt{2\gamma T}(B_a(t)-B_a(t_h))-
+           \int_{t_h}^t\widetilde\theta_a(s)\,ds\right|
+                              \le \epsilon\sqrt T .
+\]
+By the integral equation and Gronwall's inequality, the
+coordinate errors relative to the adjusted paths throughout
+the step are at most $K_v\epsilon\sqrt T$. Indeed the
+initial errors vanish, the direct noise remainder enters
+only the velocity equation, and the forces on this set of
+oscillators are Lipschitz with a uniform constant up to
+a first exit of a collar memory from its plateau during
+the move. Choosing $\epsilon>0$ small enough gives errors
+at most $\sqrt T/4$ and excludes that exit for small $T$.
+After the move the oscillators evolve separately. This
+proves the induction assertion on $\Lambda_{h+1}$, regardless
+of the exterior.
+
+The Brownian requirements are conditionally independent
+because the adjusted targets are prescribed at $t_h$.
+By the Cameron--Martin formula and symmetry of the centred
+ball, each has probability at least
+\[
+       p_\epsilon
+       \exp\left[-\frac{1}{4\gamma T}
+             \int_{t_h}^{t_{h+1}}\widetilde\theta_a(s)^2\,ds\right],
+ \qquad p_\epsilon=\PP\left\{\sup_{s\le M+D}|B(s)|
+                                      \le\epsilon/\sqrt{2\gamma}\right\}>0 .
+\]
+Indeed averaging the two opposite shifts gives a hyperbolic
+cosine bounded below by one. Multiply over sites and times,
+using \eqref{ge:eq:total} and $\sum_h|\Lambda_h|=O(L^3)$.
+The terminal errors at the specified boundaries preserve
+all the requested signs.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{ge:eq:low}]
+In \eqref{ge:eq:block} prescribe one sign $\iota_h$ for each
+time, with $\iota_{h+1}=-s_h\iota_h$. For
+$L+1\le i,j\le2L$ and $5L\le h<6L$ all three inputs
+have the same sign and every one of these $L^3$ updates
+violates the rule. Apply \cref{ge:prop:pattern} and put
+$L=\lfloor N^{1/3}\rfloor\ge N^{1/3}/2$. Taking the
+$L^3$th root proves the claim.
+\end{proof}
+
+\subsection{What a local error estimate misses}\label{ge:sub:6}
+
+These estimates separate two effects of cooling. For an
+individual site a thermal fluctuation must initiate a
+defect. This gives the uniform activation bound on the
+left in \eqref{ge:eq:up}. Once several defects have occurred,
+the deterministic equations can transport a boundary between
+ordered motion and motion close to the barrier. In its
+interior the cost of assigning a sign is bounded on the
+thermal scale. A triangle of linear size $L$ therefore
+needs order $L/T$ in the exponent for its edges, and at
+most order $L^3$ for its interior. At $L$ of order
+$T^{-1/2}$ the two costs balance. The resulting error
+patterns are extremely rare in absolute probability even
+when the joint rate per error stays positive.
+
+The calculations use the freely growing unstable directions
+in a particular drive, together with a controlled probability
+for the Brownian paths to follow them. They need neither
+a stable undetermined phase nor spontaneous nucleation
+at the typical rate of a single wrong bit. In particular
+the lower bound does not conflict with exponentially reliable
+collective decoding of the ordered sign.
+\endgroup

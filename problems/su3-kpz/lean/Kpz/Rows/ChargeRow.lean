@@ -81,14 +81,16 @@ lemma Phi_Q (hC : G.ChargeGate Q q lam) : G.Phi Q 1 1 = lam • Q := by
 
 /-- `R^*(1 ⊗ q)R = Q ⊗ 1 + 1 ⊗ q - R^*(Q ⊗ 1)R` (proof of lem:charge-row (i)), traced against an
 output letter `Y_o`. -/
-lemma Phi_one_q (hC : G.ChargeGate Q q lam) (Yo : Matrix (Fin d) (Fin d) ℂ) :
+lemma Phi_one_q_of_comm
+    (hC : Commute G.R (auxHom α (Fin d) Q + siteHom α (Fin d) q))
+    (Yo : Matrix (Fin d) (Fin d) ℂ) :
     G.Phi 1 q Yo = ((d : ℂ)⁻¹ * trace (Yo * q)) • 1 + ((d : ℂ)⁻¹ * trace Yo) • Q
       - G.Phi Q 1 Yo := by
   have key : G.Rᴴ * siteHom α (Fin d) q * G.R
       = auxHom α (Fin d) Q + siteHom α (Fin d) q - G.Rᴴ * auxHom α (Fin d) Q * G.R := by
     have h1 : G.Rᴴ * (auxHom α (Fin d) Q + siteHom α (Fin d) q) * G.R
         = auxHom α (Fin d) Q + siteHom α (Fin d) q := by
-      rw [Matrix.mul_assoc, ← hC.comm.eq, ← Matrix.mul_assoc, G.unit_left, Matrix.one_mul]
+      rw [Matrix.mul_assoc, ← hC.eq, ← Matrix.mul_assoc, G.unit_left, Matrix.one_mul]
     rw [Matrix.mul_add, Matrix.add_mul] at h1
     rw [← h1]; abel
   have hL : G.Phi 1 q Yo
@@ -100,6 +102,10 @@ lemma Phi_one_q (hC : G.ChargeGate Q q lam) (Yo : Matrix (Fin d) (Fin d) ℂ) :
   rw [hL, hR', key, Matrix.mul_sub, Matrix.mul_add, ptrS_sub, ptrS_add, ptrS_site_aux, ← map_mul,
     ptrS_siteHom, Fintype.card_fin]
   abel
+
+lemma Phi_one_q (hC : G.ChargeGate Q q lam) (Yo : Matrix (Fin d) (Fin d) ℂ) :
+    G.Phi 1 q Yo = ((d : ℂ)⁻¹ * trace (Yo * q)) • 1 + ((d : ℂ)⁻¹ * trace Yo) • Q
+      - G.Phi Q 1 Yo := G.Phi_one_q_of_comm hC.comm Yo
 
 /-- Trivial sites multiply `Q` by `λ` each (proof of lem:charge-row (ii)). -/
 lemma chn_Q (hC : G.ChargeGate Q q lam) {Ai Ao : ℤ → Matrix (Fin d) (Fin d) ℂ} (a : ℤ) :
@@ -264,8 +270,10 @@ lemma Trow_qv_coef (n : ℤ) {w' : Word d} (K : ℕ) (hw : SuppIn (Iv (n - K) (K
           rw [ext1_nat _ K (by omega),
             ext1_nat _ K (by omega), Function.update_apply, if_pos (Fin.ext (by simp only; omega))]
 
-/-- **lem:charge-row (i)**: `T q_n = q_n + b_{n-1} - b_n`. -/
-theorem Trow_qv (hC : G.ChargeGate Q q lam) (n : ℤ) :
+/-- Charge conservation alone implies the discrete continuity equation.
+This form also applies to pairs whose auxiliary charge has several modes. -/
+theorem Trow_qv_of_comm
+    (hC : Commute G.R (auxHom α (Fin d) Q + siteHom α (Fin d) q)) (n : ℤ) :
     G.Trow (qv q n) = qv q n + G.bn Q (n - 1) - G.bn Q n := by
   refine ext_coef fun w' => ?_
   rw [lp.coeFn_sub, lp.coeFn_add, Pi.sub_apply, Pi.add_apply, bn_apply, bn_apply]
@@ -279,7 +287,7 @@ theorem Trow_qv (hC : G.ChargeGate Q q lam) (n : ℤ) :
       simp only [Set.mem_Iic] at h2
       simp only [Iv, Set.mem_setOf_eq]; push_cast; omega
     have hdi : (d : ℂ)⁻¹ * (d : ℂ) = 1 := inv_mul_cancel₀ (Nat.cast_ne_zero.2 (NeZero.ne d))
-    rw [G.Trow_qv_coef n K hw, G.Phi_one_q hC, G.chn_sub, G.chn_add, G.chn_smul, G.chn_smul,
+    rw [G.Trow_qv_coef n K hw, G.Phi_one_q_of_comm hC, G.chn_sub, G.chn_add, G.chn_smul, G.chn_smul,
       tauG_sub, tauG_add, tauG_smul, tauG_smul]
     -- the term `- U^* (Q ⊗ 1) U`
     have h3 : tauA (G.chn (fun _ => 1) (lout w') (n - K) K (G.Phi Q 1 (lout w' n)))
@@ -349,6 +357,10 @@ theorem Trow_qv (hC : G.ChargeGate Q q lam) (n : ℤ) :
       (fun h => hn (h.mono (Set.Iic_subset_Iic.2 (by omega))))
     have e3 : G.bnc Q n w' = 0 := G.bn_mem n w' hn
     rw [e0, e1, e2, e3]; ring
+
+theorem Trow_qv (hC : G.ChargeGate Q q lam) (n : ℤ) :
+    G.Trow (qv q n) = qv q n + G.bn Q (n - 1) - G.bn Q n :=
+  G.Trow_qv_of_comm hC.comm n
 
 /-! ### lem:charge-row (ii), (iii) -/
 

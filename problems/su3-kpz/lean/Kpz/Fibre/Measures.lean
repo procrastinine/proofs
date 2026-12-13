@@ -64,23 +64,6 @@ theorem U_mem_Hset (t : ℝ) {y : Hs d} (hy : y ∈ Hset) : η.U t y ∈ Hset :=
     (fun _ _ => add_mem_Hset) (fun c _ => smul_mem_Hset c)
     (fun x hx => η.I_Kfun_mem_Hset x.2 hx) (fun y hy => exists_seq_Hset hy) t y hy
 
-/-- **lem:symmetries, `c_t(x) ∈ ℝ`**: `⟨q_x, U_t q_0⟩` is real. -/
-theorem corr_real (hqH : qᴴ = q) (t : ℝ) (x : ℤ) :
-    conj ⟪qv q x, η.U t (qv q 0)⟫_ℂ = ⟪qv q x, η.U t (qv q 0)⟫_ℂ :=
-  inner_conj_of_Hset (qv_mem_Hset hqH x) (η.U_mem_Hset t (qv_mem_Hset hqH 0))
-
-lemma corr_im (hqH : qᴴ = q) (t : ℝ) (x : ℤ) : (⟪qv q x, η.U t (qv q 0)⟫_ℂ).im = 0 := by
-  have := congrArg Complex.im (η.corr_real hqH t x)
-  rw [Complex.conj_im] at this; linarith
-
-/-- `c_t(x) = ⟨q_x, U_t q_0⟩/χ`: the correlation is real. -/
-theorem ct_eq (hqH : qᴴ = q) (t : ℝ) (x : ℤ) :
-    ((η.ct q t x : ℝ) : ℂ) = ⟪qv q x, η.U t (qv q 0)⟫_ℂ / (chi q : ℂ) := by
-  unfold ct
-  apply Complex.ext
-  · rw [Complex.ofReal_re, Complex.div_ofReal_re]
-  · rw [Complex.ofReal_im, Complex.div_ofReal_im, η.corr_im hqH, zero_div]
-
 /-! ### The measure `μ^B_k` -/
 
 /-- **`μ^B_k`** (lem:measures-everywhere): the measure with Fourier transform
@@ -134,12 +117,6 @@ lemma inner_xv_Sh_xv (hc : η.Conserves q) (hqH : qᴴ = q) (hq0 : q ≠ 0) (m :
     field_simp
   · rw [if_neg (Ne.symm h), if_neg h]; simp
 
-lemma phi_ev_zero (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : trace q = 0) (k : ℝ) :
-    η.phi (ev q) (ev q) k 0 = 1 := by
-  unfold phi
-  simp_rw [η.U_zero, inner_ev_Sh_ev hqH hq0 hq]
-  rw [tsum_eq_single 0 (fun m hm => by rw [if_neg hm, mul_zero]), if_pos rfl, ph_zero, mul_one]
-
 lemma phi_xv_zero (hc : η.Conserves q) (hqH : qᴴ = q) (hq0 : q ≠ 0) (k : ℝ) :
     η.phi (η.xv q) (η.xv q) k 0 = ((η.iota q : ℝ) : ℂ) := by
   unfold phi
@@ -192,41 +169,6 @@ theorem Ik_univ (hc : η.Conserves q) (hqH : qᴴ = q) (hq0 : q ≠ 0) (k : ℝ)
   rw [← ofReal_measureReal (measure_ne_top _ _), h1]
 
 /-! ### The Fourier transform of `S_k` -/
-
-lemma inner_ev_U_Sh_ev (hqH : qᴴ = q) (hq0 : q ≠ 0) (t : ℝ) (m : ℤ) :
-    ⟪ev q, η.U t (Sh m (ev q))⟫_ℂ = ⟪qv q (-m), η.U t (qv q 0)⟫_ℂ / (chi q : ℂ) := by
-  have hchi := chi_pos hqH hq0
-  have hne : ((chi q : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hchi.ne'
-  unfold ev
-  rw [map_smul, map_smul, inner_smul_left, inner_smul_right, conj_inv_sqrt, Sh_qv, zero_add]
-  have e : ⟪qv q 0, η.U t (qv q m)⟫_ℂ = ⟪qv q (-m), η.U t (qv q 0)⟫_ℂ := by
-    rw [η.inner_qv_U (-m) t, neg_neg, Sh_qv, zero_add]
-  rw [e]
-  have := inv_sqrt_mul_inv_sqrt_mul hchi (⟪qv q (-m), η.U t (qv q 0)⟫_ℂ / (chi q : ℂ))
-  rw [mul_div_cancel₀ _ hne] at this
-  exact this
-
-/-- `Re φ^{e,e}_k(t) = Σ_x cos(kx) c_t(x)` (lem:ward). -/
-theorem re_phi_ev (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : trace q = 0) (k t : ℝ) :
-    (η.phi (ev q) (ev q) k t).re = ∑' x : ℤ, Real.cos (k * x) * η.ct q t x := by
-  have hphi : η.phi (ev q) (ev q) k t
-      = ∑' m : ℤ, ph k m * (⟪qv q (-m), η.U t (qv q 0)⟫_ℂ / (chi q : ℂ)) := by
-    unfold phi
-    exact tsum_congr fun m => by rw [η.inner_ev_U_Sh_ev hqH hq0]
-  have hsum : Summable fun m : ℤ =>
-      ph k m * (⟪qv q (-m), η.U t (qv q 0)⟫_ℂ / (chi q : ℂ)) := by
-    have := η.phi_summable (ev_mem_L0 hq) (ev_mem_L0 (q := q) hq).1 k t
-    refine this.congr fun m => by rw [η.inner_ev_U_Sh_ev hqH hq0]
-  have hterm : ∀ m : ℤ, Complex.reCLM (ph k m * (⟪qv q (-m), η.U t (qv q 0)⟫_ℂ / (chi q : ℂ)))
-      = Real.cos (k * ((-m : ℤ) : ℝ)) * η.ct q t (-m) := by
-    intro m
-    show (ph k m * (⟪qv q (-m), η.U t (qv q 0)⟫_ℂ / (chi q : ℂ))).re = _
-    rw [Complex.mul_re, ph_re, ph_im, Complex.div_ofReal_re, Complex.div_ofReal_im,
-      η.corr_im hqH t (-m)]
-    unfold ct; push_cast; rw [mul_neg, Real.cos_neg]; ring
-  rw [hphi, show ∀ z : ℂ, z.re = Complex.reCLM z from fun z => rfl, Complex.reCLM.map_tsum hsum,
-    tsum_congr hterm]
-  exact (Equiv.neg ℤ).tsum_eq (fun x : ℤ => Real.cos (k * x) * η.ct q t x)
 
 /-- **`∫ cos(ωt) dS_k = Σ_x cos(kx) c_t(x)`** (lem:ward). -/
 theorem Sk_fourier (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : trace q = 0) (k t : ℝ) :

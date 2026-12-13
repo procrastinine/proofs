@@ -1,0 +1,1186 @@
+\chapter{The mean-field range of exponents}\label{sec:fl}
+
+In this chapter we prove $z=(\alpha-1)/2$ for the exact purification time of a
+globally encoded qubit, together with two correlation scales and the
+correlation-length exponents. The circuit is a Haar circuit with a fixed gate
+law whose separations follow $r^{-\alpha}$ outside a flat core of width $M$
+(\cref{def:fl:circuit}), at the half budget or slightly below it. The results
+hold for $1<\alpha<7/5$ and for gate laws that are sufficiently spread out:
+precisely, for the $(\beta_1,V)$-admissible laws of \cref{def:fl:admissible},
+whose random-walk kernels near the critical rate have maximal weight and
+triangle integral at most $\beta_1=1/(1.2\cdot10^{15})$
+(\cref{sec:fl:critical}). Such laws exist for every compact range of $\alpha$
+in $(1,7/5)$ once the core is wide enough, and for the pure power law $M=1$
+with $\alpha$ close to $1$ (\cref{prop:fl:admissible}). Throughout,
+\[
+  \sigma:=\alpha-1,\qquad\text{so the window is }0<\sigma<2/5 .
+\]
+
+The argument is mean-field: an infrared bound feeds elementary percolation
+estimates. The infrared bound (\cref{thm:fl:ir}) is a two-sided Fourier bound
+for bond percolation on $\Z^2$ with a kernel that is long-range in space and
+nearest-neighbour in time. It is stated in \cref{sec:fl:lace} and proved in
+\cref{sec:fl:ir} by a lace expansion that uses only the symmetry
+$D(z)=D(-z)$ of the kernel. Its hypotheses, a small maximal weight and a small
+random-walk triangle integral, are verified for our kernels in
+\cref{sec:fl:rw}. The window $\sigma<2/5$ is exactly where the random-walk
+triangle integral is finite (\cref{prop:fl:window}).
+
+\section{The circuit and its percolation picture}\label{sec:fl:model}
+
+\begin{definition}[Fixed-law circuit]\label{def:fl:circuit}
+Fix a local dimension $d\ge2$, $\sigma>0$, an integer $M\ge1$ (the core width),
+$g\in(0,1]$ and $p\in[0,1]$. On the ring $\Z_N$, $N$ even, put
+\[
+  \mu_N(r)=\frac{\max(M,r)^{-1-\sigma}}{Z_N},\qquad
+  Z_N=\sum_{j=1}^{N/2}\max(M,j)^{-1-\sigma},\qquad 1\le r\le N/2 .
+\]
+A layer consists of an ordered list of $\lfloor gN\rfloor$ two-site gates
+followed by measurements. Each gate is drawn independently: an origin
+$x\in\Z_N$ uniformly, a clockwise separation $r$ with law $\mu_N$, and a Haar
+unitary on $\C^d\otimes\C^d$ acting on the sites $\{x,x+r\}$. Then a uniformly
+random set of exactly $\lfloor pN\rfloor$ distinct sites is measured by
+rank-one projective measurements in the computational basis. Different layers
+are independent. The reference qubit, its global Haar encoding and the
+conditional state $\rho_{R|m}$ are as in \cref{def:ref-entropy}. We write
+$\tau_N$ for the exact purification time of the encoded qubit (the first layer
+after which $\rho_{R|m}$ is pure), and set
+\[
+  v:=1-p .
+\]
+For $M=1$ and $g=1/2$ (so $N/2$ gates per layer) this is the half-budget Haar
+circuit of \cref{def:block-circuit} with $\alpha=1+\sigma$; we call $M=1$ the
+\emph{pure law}.
+\end{definition}
+
+Up to the gate law and the number of gates per layer, this is a circuit of
+\cref{def:block-circuit}, with $N$ in place of $L$. The circuit's geometry in
+layers $1,\dots,t$ is the list of gate pairs and measured sets in those layers;
+denote it by $\Gamma$, and let $R_\Gamma(t)$ be its row graph
+(\cref{def:row-graph}), on the vertex set $\Z_N\times\{0,1,\dots,t+1\}$. Row
+$0$ represents the encoded input and row $t+1$ the outputs after the
+measurements of layer $t$. \Cref{def:row-graph}, \cref{lem:row-graph} and the
+last statement of \cref{thm:generic-rank} use neither the pair law nor the
+number of gates per layer, so they apply here: for Haar gates and every
+$d\ge2$, almost surely
+\begin{equation}\label{eq:fl:tau-rowgraph}
+  \tau_N=\min\bigl\{t\ge1:\ \text{row }0\text{ is not connected to row }t+1
+  \text{ in }R_\Gamma(t)\bigr\},
+\end{equation}
+and $\tau_N>t$ exactly when the wire graph of the first $t$ layers
+(\cref{def:wire-graph}) has minimum cut $C_\Gamma(t)\ge1$.
+
+\begin{definition}[Spacetime percolation]\label{def:fl:plane}
+For a function $J\colon\Z^2\setminus\{0\}\to[0,1]$ with $J(z)=J(-z)$ and
+$\norm{J}_1:=\sum_zJ(z)<\infty$ (a \emph{kernel}), $J$-percolation $\Pr_J$
+declares each unordered pair $\{a,b\}\subset\Z^2$, $a\ne b$, open independently
+with probability $J(b-a)$. Write
+\[
+  G_J(z)=\Pr_J(0\conn z),\qquad \chi_J=\sum_zG_J(z)\in[1,\infty],\qquad
+  \Delta_J=G_J*G_J*G_J .
+\]
+Here $\norm{J}_1$ is the expected degree of a vertex. We call it the
+\emph{oriented mass} of $J$, since each unordered bond at a vertex is counted
+once in each of its two orientations at that vertex. Spacetime points are
+$z=(x,t)$.
+
+For the law of \cref{def:fl:circuit} put
+\begin{gather*}
+  w_r=\frac{\max(M,r)^{-1-\sigma}}{Z},\qquad Z=\sum_{j\ge1}\max(M,j)^{-1-\sigma},\\
+  b_r=1-e^{-gw_r},\qquad h=2\sum_{r\ge1}b_r,\qquad
+  \kappa=1-\sum_{r\ge1}w_re^{-gw_r}.
+\end{gather*}
+The \emph{physical kernel} at vertical probability $v\in[0,1]$ is
+$J_v(\pm r,0)=b_r$ for $r\ge1$ and $J_v(0,\pm1)=v$. Write
+$\Pr_v,G_v,\chi(v),\Delta_v$ for the corresponding quantities. The
+\emph{critical rate} is
+\[
+  v_c:=\sup\{v\in[0,1]:\chi(v)<\infty\},\qquad p_c:=1-v_c ,
+\]
+and $\chi_{\rm row}:=\chi(0)$ is the susceptibility of a single row. Put
+$y_v:=\norm{J_v}_1=h+2v$ and $D_v:=J_v/y_v$. For a probability kernel $D$ and
+$0\le y\le1/\sup D$, the \emph{radial model} is $yD$-percolation. Its threshold
+is
+\[
+  y_*(D):=\sup\{y\in[0,1/\sup D]:\chi_{yD}<\infty\}.
+\]
+Thus $J_v=y_vD_v$, and the physical model at $v$ is the radial model of $D_v$
+at the multiplier $y_v$.
+\end{definition}
+
+\begin{remark}[Local limit]\label{rem:fl:local-limit}
+For a fixed finite set of pairs, the numbers of gates of one layer on those
+pairs converge jointly to independent Poisson variables with means $gw_r$. Here
+$r$ is the separation of the pair, since a pair at separation $r$ receives a
+gate with probability $\mu_N(r)/N$ and $\mu_N(r)\to w_r$. A fixed finite set of
+non-measurement indicators converges to independent Bernoulli$(v)$ variables.
+Hence $\Pr_v$ is the local limit of the row graph, and this motivates
+\cref{def:fl:plane}. The proofs below do not use this remark; they use the
+explicit couplings of \cref{lem:fl:coupling,lem:fl:projection}.
+\end{remark}
+
+For the finite ring we use the following Poisson bond field. For $\lambda>0$ let
+$\Pi^{\lambda}=(\Pi^\lambda_e)$ be independent Poisson variables indexed by the
+unordered pairs $e=\{x,x+r\}\subset\Z_N$, $1\le r\le N/2$, with
+\[
+  \E\,\Pi^\lambda_e=\lambda g\,\mu_N^\circ(e),\qquad
+  \mu_N^\circ(e)=\begin{cases}\mu_N(r),&r<N/2,\\ 2\mu_N(N/2),&r=N/2,\end{cases}
+\]
+and call $e$ \emph{$\Pi^\lambda$-open} if $\Pi^\lambda_e\ge1$. The factor $2$
+appears because an antipodal pair arises from two origins. Note that
+$\mu_N(r)=w_r/(1-\ell_N)\ge w_r$ with $\ell_N:=\sum_{r>N/2}w_r$.
+
+\begin{lemma}[One-layer couplings]\label{lem:fl:coupling}
+Fix $N$, $g$, $p$ and one layer of the circuit.
+\begin{enumerate}[label=(\alph*),nosep]
+\item Let $\eps\in(0,1]$. The gate pairs of the layer can be
+  coupled with $\Pi^{1-\eps}$ so that every $\Pi^{1-\eps}$-open pair carries a
+  gate, except on an event of probability at most $e^{-\eps^2gN/8}$. They can
+  also be coupled with $\Pi^{1+\eps}$ so that every pair carrying a gate is
+  $\Pi^{1+\eps}$-open, except on an event of probability at most
+  $e^{-\eps^2gN/8}$.
+\item Let $v=1-p$ and $0\le v'<v<v''\le1$. The measured set can be coupled with
+  a Bernoulli$(v')$ site set $B'$ so that $B'$ consists of unmeasured sites,
+  except with probability at most $e^{-2N(v-v')^2}$. It can be coupled with a
+  Bernoulli$(v'')$ set $B''$ containing all unmeasured sites, except with
+  probability at most $e^{-2N(v''-v-1/N)^2}$ when $v''-v>1/N$.
+\end{enumerate}
+The variables used for different layers are independent.
+\end{lemma}
+
+\begin{proof}
+(a) Let $(x_i,r_i)_{i\ge1}$ be an i.i.d.\ list of origins and separations, and
+let the layer use its first $\lfloor gN\rfloor$ entries. Let $P$ be an
+independent Poisson$(\lambda gN)$ variable and let $\Pi_e$ count the indices
+$i\le P$ whose pair is $e$. By the colouring (marking) theorem for Poisson
+processes (item~\ref{inp:poisson} of \cref{sec:assumptions}), the
+$\Pi_e$ are independent Poisson variables with means
+$\lambda gN\cdot\mu_N^\circ(e)/N$, so $\Pi\overset{d}{=}\Pi^\lambda$. If
+$\lambda=1-\eps$ and $P\le\lfloor gN\rfloor$, every pair counted by $\Pi$
+carries a gate. If $\lambda=1+\eps$ and $P\ge\lfloor gN\rfloor$, every gate pair
+is counted. Write $\Lambda=\lambda gN$. For $\lambda=1-\eps$, the event
+$P>\lfloor gN\rfloor$ forces $P\ge gN=\Lambda+\eps gN$. The Poisson upper tail
+$\Pr(P\ge\Lambda+a)\le\exp(-a^2/(2(\Lambda+a/3)))$ (Chernoff's bound
+$\Pr(P\ge\Lambda+a)\le e^{-\Lambda h(a/\Lambda)}$, $h(u)=(1+u)\ln(1+u)-u$, with the
+elementary inequality $h(u)\ge u^2/(2(1+u/3))$ for $u\ge0$) with $a=\eps gN$ and
+$\Lambda+a/3\le gN$ gives at most $e^{-\eps^2gN/2}$. For $\lambda=1+\eps$, the
+event $P<\lfloor gN\rfloor$ forces $P\le\Lambda-\eps gN$. The lower tail
+$\Pr(P\le\Lambda-a)\le e^{-a^2/(2\Lambda)}$ (Chernoff's bound
+$e^{-\Lambda h(-a/\Lambda)}$, with $h(-u)\ge u^2/2$ for $0\le u\le1$) with $a=\eps gN$ and
+$\Lambda\le2gN$ gives at most $e^{-\eps^2gN/4}$.
+
+(b) Let $(U_x)_{x\in\Z_N}$ be i.i.d.\ uniform on $[0,1]$. Measure the
+$\lfloor pN\rfloor$ sites with the largest $U_x$; this set is uniform among sets
+of that size. The unmeasured sites are the $n_u:=N-\lfloor pN\rfloor$ sites with
+the smallest $U_x$, and $vN\le n_u\le vN+1$. Put $B'=\{U_x<v'\}$ and
+$B''=\{U_x<v''\}$; these are Bernoulli site sets. Now $B'$ is contained in the
+unmeasured set unless $|B'|>n_u$, and the unmeasured set is contained in $B''$
+unless $|B''|<n_u$. Hoeffding's inequality~\cite{hoeffding-1963} for the
+binomial variables $|B'|$ and $|B''|$ gives the bounds.
+\end{proof}
+
+\begin{lemma}[Cylinder-to-plane projection]\label{lem:fl:projection}
+Let $R=N/2$ and let $J$ be a kernel on $\Z^2$ supported in
+$\{(r,0):1\le|r|\le R\}\cup\{(0,\pm1)\}$. The projected cylinder model on
+$\Z_N\times\Z$ has independent bonds with the following probabilities: $J(r,0)$
+for a horizontal pair at cyclic distance $r<R$; $1-(1-J(R,0))^2$ for an
+antipodal pair; and $J(0,1)$ for a vertical pair. Then for every $t\in\Z$,
+\[
+  \sum_{x\in\Z_N}\bar\Pr\bigl((0,0)\conn(x,t)\bigr)\ \le\ \sum_{x\in\Z}\Pr_J\bigl((0,0)\conn(x,t)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Explore the cylinder cluster of $(0,0)$ breadth-first and keep a lift
+$L(\bar u)\in\Z^2$ of every discovered cylinder vertex $\bar u$, starting with
+$L(0,0)=(0,0)$. To process $\bar u$ with lift $u$, take each cylinder bond from
+$\bar u$ to an undiscovered vertex $\bar w$. Such a bond has not been tested
+before: tested bonds have a processed endpoint, and $\bar w$ has not been
+processed. Test it with plane bonds at $u$, as follows. If the cyclic
+displacement is $r$ with $|r|<R$, or vertical, use the plane bond from $u$ with
+that displacement. If $\bar w$ is antipodal, use the two plane bonds
+$\{u,u\pm(R,0)\}$ and declare the cylinder bond open if either is open. If it
+is open, set $L(\bar w)$ to the endpoint of an open one.
+
+A plane bond $\{u,u'\}$ is tested only while processing the vertex whose lift
+is $u$ or $u'$, and only if the projection of the other endpoint is undiscovered
+at that time. Lifts are unique. When the second of the two projections is later
+processed, the first has already been discovered, so the bond is not tested
+again. Each cylinder bond is tested at
+most once, with the correct probability, and with fresh independent variables.
+Hence the discovered set has the law of the cylinder cluster. By induction
+every lift lies in the plane cluster of $(0,0)$. The lift map is injective
+because lifts project to distinct cylinder vertices, and it preserves the time
+coordinate. Thus the number of discovered vertices in row $t$ is at most the
+number of plane-cluster vertices in row $t$, and taking expectations proves the
+claim.
+\end{proof}
+
+\section{The infrared bound}\label{sec:fl:lace}
+
+For a probability kernel $D$ on $\Z^2$ with $D(0)=0$ and $D(z)=D(-z)$ write
+$\widehat D(q)=\sum_zD(z)e^{iq\cdot z}$ for $q=(k,\omega)\in[-\pi,\pi]^2$.
+Integrals over $q$ use the normalized measure $\dd q/(2\pi)^2$. Put
+\[
+  \mathrm{Tri}(D):=\int\frac{\widehat D(q)^2}{(1-\widehat D(q))^3}\,\frac{\dd q}{(2\pi)^2}.
+\]
+For the physical kernels, with $q=(k,\omega)$,
+\begin{equation}\label{eq:fl:Dhat}
+  y_v\bigl(1-\widehat D_v(k,\omega)\bigr)=\rho(k)+2v(1-\cos\omega),\qquad
+  \rho(k):=2\sum_{r\ge1}b_r(1-\cos rk).
+\end{equation}
+
+\begin{theorem}[Infrared bound]\label{thm:fl:ir}
+Let $\beta_0:=10^{-15}$ and $C_0:=6\cdot10^{13}$. Let $D$ be a probability
+kernel on $\Z^2$ with $D(0)=0$ and $D(z)=D(-z)$, and suppose that
+$\sup D\le\beta$ and $\mathrm{Tri}(D)\le\beta$ for some $\beta\le\beta_0$. Then
+$y_*(D)\le1+C_0\beta$, and for all $y\in[0,y_*(D))$ and all
+$q\in[-\pi,\pi]^2$,
+\[
+  \frac{1-C_0\beta}{\chi_{yD}^{-1}+y(1-\widehat D(q))}\ \le\ \widehat G_{yD}(q)\ \le\
+  \frac{1+C_0\beta}{\chi_{yD}^{-1}+y(1-\widehat D(q))}.
+\]
+\end{theorem}
+
+The proof is a lace expansion in infinite volume for a weighted kernel; it is
+given in \cref{sec:fl:ir}, after the elementary inequalities of
+\cref{sec:fl:tuning} that it uses.
+
+\begin{remark}[What the infrared bound uses]\label{rem:fl:hypotheses}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Random-walk condition.} The hypotheses $\sup D\le\beta$ and
+  $\mathrm{Tri}(D)\le\beta$ are verified for the kernels $D_v$, for $v$ in the
+  relevant range, for a broad core ($M$ large, $v$ small) and for the pure law
+  as $\sigma\downarrow0$ (\cref{lem:fl:rw-core,lem:fl:rw-pure,prop:fl:admissible}).
+  For a fixed law with $\sigma\ge2/5$ the triangle integral is infinite
+  (\cref{prop:fl:window}).
+\item \emph{Dimension and range.} The proof of \cref{thm:fl:ir} does not use
+  that the lattice is two-dimensional, and it has no range parameter: the core
+  width $M$, or $1/\sigma$ for the pure law, enters only through $\beta$.
+\item \emph{Rotation symmetry is not needed.} The only symmetry used is
+  $D(z)=D(-z)$. The kernels $D_v$ are invariant under both coordinate
+  reflections, but never under the rotation by $\pi/2$: they are long-range in
+  space and nearest-neighbour in time.
+\item \emph{Growth of the susceptibility.} The integrated bound of
+  \cref{lem:fl:tuning}(a) is used in the proof only to show that $\chi_{yD}$
+  is continuous in $y$ below $y_*(D)$.
+\item \emph{Positive nearest-neighbour weights are not needed.} No condition
+  such as $D(\pm e_1),D(\pm e_2)>0$, aperiodicity or irreducibility enters.
+\end{enumerate}
+\end{remark}
+
+\section{The random-walk condition in the window}\label{sec:fl:rw}
+
+\begin{lemma}[The separation law]\label{lem:fl:law}
+Let $0<\sigma<1$, $M\ge1$ and $g\in[1/3,1/2]$. There are absolute constants
+$c_1,c_2>0$ such that:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $M^{-\sigma}\le Z\le M^{-\sigma}(1+\sigma^{-1})$ and
+  $w_1=\max_rw_r\le\min(1,2\sigma)/M$;
+\item $0\le 2g-h\le g^2w_1$ and $1-h\ge g^2\sigma^2/(6M)$;
+\item $\rho(k)\ge c_1\sigma\min\{1,(M|k|)^\sigma\}$ for $|k|\le\pi$; in
+  particular $\rho(k)\ge (c_1\sigma/\pi)|k|^\sigma$;
+\item if $M=1$ and $\sigma\le1/4$, then $\rho(k)\ge c_2|k|^\sigma$ for $|k|\le\pi$;
+\item for fixed $(\sigma,M,g)$, $\rho(k)\le C|k|^\sigma$ for a constant $C$
+  depending on the law, and $\rho(k)/|k|^\sigma\to a_\rho$ as $k\to0$, where
+  $a_\rho:=(2g/Z)\int_0^\infty(1-\cos u)u^{-1-\sigma}\,\dd u\in(0,\infty)$;
+\item for $k\ne0$, $\bigl|\sum_{r\ge1}b_r\cos(rk)\bigr|\le b_1/|\sin(k/2)|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We have $Z\ge M\cdot M^{-1-\sigma}=M^{-\sigma}$, and
+$\sum_{j>M}j^{-1-\sigma}\le\int_M^\infty x^{-1-\sigma}\dd x=M^{-\sigma}/\sigma$.
+Hence $w_1=M^{-1-\sigma}/Z\le1/M$. Also
+$Z\ge\int_{M+1}^\infty x^{-1-\sigma}\dd x=(M+1)^{-\sigma}/\sigma$, so
+$w_1\le(\sigma/M)(1+1/M)^\sigma\le2\sigma/M$.
+
+(ii) For $0\le u\le1$ we have $u^2/3\le u-1+e^{-u}\le u^2/2$. Hence
+$2g-h=2\sum_r(gw_r-b_r)\in[\tfrac23g^2\sum w_r^2,\ g^2\sum w_r^2]$, and
+$\sum_rw_r^2\le w_1$. Moreover
+$\sum_rw_r^2\ge M(M^{-1-\sigma}/Z)^2\ge\sigma^2/((1+\sigma)^2M)$ by (i). Since
+$1-h\ge2g-h$, this gives (ii).
+
+(iii) Since $gw_r\le1/2$, $b_r\ge e^{-1/2}gw_r\ge0.6\,gw_r$. For an integer
+$n\ge1$, $|\sum_{r=n}^{2n-1}\cos rk|\le1/|\sin(k/2)|\le\pi/|k|$. First suppose
+$M|k|\le20\pi$. Let $n_0=\lceil20\pi/|k|\rceil$; then $n_0\ge M$ and
+$n_0\le21\pi/|k|$. Since $w$ is nonincreasing,
+\begin{align*}
+  \sum_{r=n_0}^{2n_0-1}w_r(1-\cos rk)\ &\ge\ w_{2n_0}\Bigl(n_0-\frac{\pi}{|k|}\Bigr)
+  \ \ge\ \frac{19}{20}\,\frac{n_0(2n_0)^{-1-\sigma}}{Z}\\
+  &\ge\ \frac{19}{80}\,\frac{\sigma}{1+\sigma}\Bigl(\frac{M}{n_0}\Bigr)^{\sigma}
+  \ \ge\ \frac{19}{160\cdot21\pi}\,\sigma\,(M|k|)^\sigma ,
+\end{align*}
+using (i). Next suppose $M|k|>20\pi$. Then
+$\sum_{r=1}^{M}w_r(1-\cos rk)\ge(M^{-1-\sigma}/Z)(M-\pi/|k|)\ge\frac{19}{20}\frac{\sigma}{1+\sigma}$.
+Multiplying by $2\cdot0.6\,g\ge0.4$ gives (iii). The second form follows
+because $M\ge1$ and $|k|\le\pi$ give
+$\min\{1,(M|k|)^\sigma\}\ge(|k|/\pi)^\sigma\ge|k|^\sigma/\pi$.
+
+(iv) Now $w_r=r^{-1-\sigma}/\zeta(1+\sigma)$, and
+$\zeta(1+\sigma)\le1+1/\sigma$. Sum the block bound of (iii) over the dyadic
+blocks $[n_j,2n_j)$ with $n_j=2^jn_0$, $n_0=\lceil20\pi/|k|\rceil$. Each block
+contributes at least $\frac{19}{20}2^{-1-\sigma}n_j^{-\sigma}/\zeta(1+\sigma)$.
+Since $\sum_jn_j^{-\sigma}=n_0^{-\sigma}/(1-2^{-\sigma})$ and
+$1-2^{-\sigma}\le\sigma\ln2$,
+\[
+  \rho(k)\ \ge\ 1.2\,g\cdot\frac{19}{20}\cdot2^{-1-\sigma}\cdot
+  \frac{\sigma}{(1+\sigma)\,\sigma\ln2}\,n_0^{-\sigma}\ \ge\ c_2|k|^\sigma ,
+\]
+because $n_0^{-\sigma}\ge(21\pi)^{-1/4}|k|^\sigma$ for $\sigma\le1/4$.
+
+(v) We have $\rho(k)\le2g\sum_rw_r\min(2,r^2k^2/2)$. Split at $r=1/|k|$, using
+$w_r\le Cr^{-1-\sigma}$ and $\sigma<2$, to get the upper bound. For the limit,
+write $b_r=(g/Z)r^{-1-\sigma}+e_r$ for $r\ge M$, with
+$|e_r|\le(gw_r)^2\le Cr^{-2-2\sigma}$. The finitely many terms with $r<M$
+contribute $O(k^2)$. The error terms contribute at most
+$C\sum_rr^{-2-2\sigma}\min(2,r^2k^2)=O(|k|^{\min(2,1+2\sigma)}\log(1/|k|))=o(|k|^\sigma)$.
+The main term is $(2g/Z)|k|^\sigma$ times the Riemann sum
+$\sum_{r\ge M}|k|\,f(r|k|)$ with $f(u)=u^{-1-\sigma}(1-\cos u)$. The function
+$f$ is continuous on $(0,\infty)$ and bounded by
+$\min(u^{1-\sigma}/2,\,2u^{-1-\sigma})$, an integrable function that is monotone
+on each side of $u=1$. Hence the Riemann sums converge to $\int_0^\infty f$.
+
+(vi) The sequence $b_r$ is nonincreasing and tends to $0$. Summation by parts
+with $S_r=\sum_{j\le r}\cos(jk)$, $|S_r|\le1/|\sin(k/2)|$, gives
+$\sum_rb_r\cos(rk)=\sum_r(b_r-b_{r+1})S_r$, and $\sum_r(b_r-b_{r+1})=b_1$.
+\end{proof}
+
+\begin{proposition}[The mean-field window]\label{prop:fl:window}
+Fix $\sigma>0$, $M\ge1$, $g\in(0,1/2]$ and $v\in(0,1)$. Then
+$\mathrm{Tri}(D_v)<\infty$ if and only if $\sigma<2/5$. At $\sigma=2/5$ the
+integral is infinite, and its restriction to $|k|>\varepsilon$ grows like
+$\log(1/\varepsilon)$ as $\varepsilon\downarrow0$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:fl:Dhat}, $1-\widehat D_v(q)\ge2b_1(1-\cos k)/y_v+2v(1-\cos\omega)/y_v$,
+which vanishes only at $q=0$. Hence the integrand is bounded outside every
+neighbourhood of $0$. Near $0$, $\widehat D_v^2\in[1/4,1]$, so the integrand is
+comparable to $y_v^3(\rho(k)+2v(1-\cos\omega))^{-3}$. Using
+$2\omega^2/\pi^2\le1-\cos\omega\le\omega^2/2$, for $0<a\le v$,
+\[
+  \int_{-\pi}^{\pi}\frac{\dd\omega}{(a+2v(1-\cos\omega))^3}\ \asymp\ a^{-5/2}v^{-1/2},
+\]
+with absolute implied constants. (Integrate $(a+c\,v\omega^2)^{-3}$ over $\R$,
+which gives $\tfrac{3\pi}{8}a^{-5/2}(cv)^{-1/2}$; for $a\le v$ the restriction
+to $|\omega|\le\pi$ keeps a fixed fraction of it.) Hence finiteness is
+equivalent to $\int_{|k|\le k_0}\rho(k)^{-5/2}\dd k<\infty$ for small $k_0$.
+
+If $\sigma<2/5$, then $\rho(k)\ge c|k|^\sigma$ by \cref{lem:fl:law}(iii) (its
+proof works for any $g\in(0,1/2]$ with constants depending on $g$), and
+$\int|k|^{-5\sigma/2}\dd k<\infty$. If $\sigma=2/5$, then $\rho(k)\le C|k|^{2/5}$
+by \cref{lem:fl:law}(v), and $\int|k|^{-1}\dd k=\infty$. If $\sigma>2/5$, then
+$\sum_rw_rr^{2/5}<\infty$. Since $\min(2,x^2/2)\le2x^{2/5}$ for $x\ge0$, we get
+$\rho(k)\le4g|k|^{2/5}\sum_rw_rr^{2/5}$, and again the integral diverges.
+\end{proof}
+
+\begin{remark}\label{rem:scaling:1}
+Scaling $k\sim\lambda^{1/\sigma}$ and $\omega\sim\lambda^{1/2}$, the measure
+$\dd k\,\dd\omega$ scales as $\lambda^{1/\sigma+1/2}$ and the integrand as
+$\lambda^{-3}$. Convergence therefore requires $1/\sigma+1/2>3$, that is,
+$\sigma<2/5$, or $\alpha<7/5$. \Cref{thm:fl:ir} needs the integral to be
+\emph{small}, which is why the laws below have a broad core or $\sigma$ close
+to $0$.
+\end{remark}
+
+\begin{lemma}[Broad core]\label{lem:fl:rw-core}
+There is an absolute constant $C_3$ such that the following holds. Let
+$0<\sigma<2/5$, $M\ge2$ and $g\in[1/3,1/2]$ with $1-h\le1/8$, and let
+$v\in[(1-h)/4,1/8]$. Then
+\[
+  \sup D_v\le2(M^{-1}+v),\qquad
+  \mathrm{Tri}(D_v)\le C_3\,\sigma^{-7/2}(1-5\sigma/2)^{-1}\bigl(v+M^{-1/2}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We have $h\ge7/8$ and $y_v\le5/4$. By \cref{lem:fl:law}(i),
+$\sup D_v=\max(b_1,v)/y_v\le\frac87\max(gw_1,v)\le2(M^{-1}+v)$. By Parseval,
+$\int\widehat D_v^2=\sum_zD_v(z)^2\le\sup D_v$. On $|k|\ge1/M$,
+\cref{lem:fl:law}(iii) gives $\rho(k)\ge c_1\sigma$, so the integrand is at most
+$(y_v/(c_1\sigma))^3\widehat D_v^2$. That region contributes at most
+$C\sigma^{-3}(M^{-1}+v)$. On $|k|\le1/M$, use $|\widehat D_v|\le1$, the
+$\omega$-bound from the proof of \cref{prop:fl:window} (valid for all $a>0$ as
+an upper bound), and $\rho(k)\ge c_1\sigma(M|k|)^\sigma$. The contribution is at
+most
+\[
+  C\,v^{-1/2}\int_{|k|\le1/M}(c_1\sigma)^{-5/2}(M|k|)^{-5\sigma/2}\,\dd k
+  \ =\ \frac{C\,\sigma^{-5/2}}{(1-5\sigma/2)\,M\sqrt v}.
+\]
+Finally, $v\ge(1-h)/4\ge g^2\sigma^2/(24M)\ge\sigma^2/(216M)$ by
+\cref{lem:fl:law}(ii), so $1/(M\sqrt v)\le15/(\sigma\sqrt M)$.
+\end{proof}
+
+\begin{lemma}[Pure law near $\alpha=1$]\label{lem:fl:rw-pure}
+Let $M=1$. For every $\eta>0$ there is $\sigma_\eta\in(0,1/4]$ such that for
+all $\sigma\in(0,\sigma_\eta)$, $g\in[1/3,1/2]$ and $v\in(0,1/8]$,
+\[
+  \sup D_v\le2(\sigma+v),\qquad \mathrm{Tri}(D_v)\le37v^2+\eta .
+\]
+\end{lemma}
+
+\begin{proof}
+For the first bound, $w_1\le\sigma$ (because $\zeta(1+\sigma)\ge1/\sigma$), so
+by \cref{lem:fl:law}(ii) $y_v\ge h\ge2g-g^2w_1\ge\frac23-\frac\sigma9\ge\frac58$, and
+as in \cref{lem:fl:rw-core}
+$\sup D_v=\max(b_1,v)/y_v\le\frac85\max(gw_1,v)\le\frac85\max(\sigma/2,v)\le2(\sigma+v)$. For the second, suppose it fails along a
+sequence $(\sigma_n,g_n,v_n)$ with $\sigma_n\to0$. Pass to a subsequence with
+$g_n\to g_\infty\in[1/3,1/2]$ and $v_n\to v_\infty\in[0,1/8]$. Fix $q=(k,\omega)$
+with $k\ne0$. By \cref{lem:fl:law}(ii), $h_n\to2g_\infty$, and by
+\cref{lem:fl:law}(vi), $\sum_rb_r\cos rk\to0$ since $b_1\le\sigma_n$. Hence
+$\widehat D_{v_n}(q)\to\vartheta(\omega):=2v_\infty\cos\omega/(2g_\infty+2v_\infty)$,
+with $|\vartheta|\le3v_\infty\le3/8$. The integrand converges to
+$\vartheta^2/(1-\vartheta)^3\le37v_\infty^2$.
+
+For domination, $\widehat D^2/(1-\widehat D)^3\le y^3/\rho(k)^3$. By
+\cref{lem:fl:law}(iv) this is at most $C|k|^{-3\sigma_n}\le C|k|^{-3/4}$ for
+$|k|\le1$, and at most $C$ for $1\le|k|\le\pi$; this bound is integrable. By
+dominated convergence, $\mathrm{Tri}(D_{v_n})\to\int\vartheta^2/(1-\vartheta)^3\le37v_\infty^2$,
+and $37v_n^2\to37v_\infty^2$. This contradicts the assumed failure.
+\end{proof}
+
+\begin{lemma}[Row susceptibility]\label{lem:fl:row}
+For every law with $g\in(0,1/2]$ and every integer $K\ge1$,
+\[
+  \chi_{\rm row}\ \ge\ \E\min(\mathcal Z_{2g},K)-K^3w_1,
+\]
+where $\mathcal Z_{2g}$ is the total progeny of a Galton--Watson process with
+Poisson$(2g)$ offspring. In particular, if $w_1\to0$ along a family of laws
+with fixed $g<1/2$, then $\liminf\chi_{\rm row}\ge\E\mathcal Z_{2g}=1/(1-2g)$.
+Moreover, $\chi_{\rm row}$ is nondecreasing in $g$.
+\end{lemma}
+
+\begin{proof}
+Explore the cluster of $0$ in the row $\Z$ breadth-first. Stop when $K$
+vertices have been discovered or the queue is empty. At the $i$-th processing
+step, with $u_i$ processed, use fresh independent variables
+$\Pi^{(i)}_z\sim$ Poisson$(gw_{|z|})$, $z\in\Z\setminus\{0\}$. Declare
+$u_i+z$ a new child if it is undiscovered and $\Pi^{(i)}_z\ge1$. Each untested
+bond is tested once, with probability $1-e^{-gw_r}=b_r$, so this is the cluster
+exploration.
+
+Let $Y_i=\sum_z\Pi^{(i)}_z$, which is Poisson$(2g)$; the $Y_i$ define a
+Galton--Watson tree explored in the same order. The child counts agree at step
+$i$ unless some $\Pi^{(i)}_z\ge2$, or some $\Pi^{(i)}_z\ge1$ with $u_i+z$
+already discovered. Before stopping, at most $K$ steps occur and fewer than $K$
+vertices are discovered. The probability of a disagreement is therefore at most
+$K(g^2\sum w_r^2+Kgw_1)\le K^2w_1$. On agreement,
+$\min(|C_{\rm row}|,K)=\min(\mathcal Z_{2g},K)$. Since $\min(\cdot,K)\le K$, the
+first claim follows. Monotonicity in $g$ holds because each $b_r$ increases with
+$g$.
+\end{proof}
+
+\begin{definition}[Admissible laws]\label{def:fl:admissible}
+Let $\beta,V\in(0,1/8]$. A law $(\sigma,M,g)$ with $0<\sigma<2/5$, $M\ge1$ and
+$g\in[1/3,1/2]$ is \emph{$(\beta,V)$-admissible} if
+\begin{enumerate}[label=(A\arabic*),nosep]
+\item $1-h\le V$;
+\item for every $v\in[(1-h)/4,V]$: $\sup D_v\le\beta$ and $\mathrm{Tri}(D_v)\le\beta$;
+\item $\chi_{\rm row}>1/V$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Admissible laws exist]\label{prop:fl:admissible}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item (Broad core.) Let $I\subset(0,2/5)$ be compact and $\beta\in(0,1/8]$.
+  There is $V_I(\beta)>0$ such that for every $V\in(0,V_I(\beta)]$ there are
+  $\eps_I(V)>0$ and $M_I(\beta,V)<\infty$ with the following property: every law
+  with $\sigma\in I$, integer $M\ge M_I(\beta,V)$ and
+  $g\in[1/2-\eps_I(V),1/2]$ is $(\beta,V)$-admissible.
+\item (Pure law.) For every $\beta\in(0,1/8]$ there is $V_0(\beta)>0$ such that
+  for every $V\in(0,V_0(\beta)]$ there are $\eps_0(V)>0$ and
+  $\sigma_0(\beta,V)\in(0,1/4]$ with the following property: the pure law
+  $M=1$ with $\sigma\in(0,\sigma_0)$ and $g\in[1/2-\eps_0,1/2]$ is
+  $(\beta,V)$-admissible.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $C_I=\sup_{\sigma\in I}C_3\sigma^{-7/2}(1-5\sigma/2)^{-1}$ and
+$V_I(\beta)=\min\{\beta/8,\beta/(4C_I)\}$. Given $V\le V_I(\beta)$, put
+$\eps_I=V/4$; then $1/(1-2g)\ge2/V$ for $g\ge1/2-\eps_I$. By
+\cref{lem:fl:law}(ii), $1-h\le2\eps_I+w_1\le V/2+1/M$. By
+\cref{lem:fl:rw-core}, (A2) holds as soon as $2/M\le\beta/4$ and
+$C_IM^{-1/2}\le\beta/2$. For (A3), use monotonicity in $g$ and
+\cref{lem:fl:row} at $g=1/2-\eps_I$. Choose $K$ with
+$\E\min(\mathcal Z_{1-2\eps_I},K)\ge3/(2V)$, and then $M$ with $K^3/M<1/(2V)$.
+Finally (A1), $h\ge1-V$, holds once $1/M\le V/2$, that is, $M\ge2/V$.
+All requirements are met for $M\ge M_I(\beta,V)$, uniformly in $\sigma\in I$,
+because the bounds in \cref{lem:fl:law,lem:fl:rw-core,lem:fl:row} are uniform
+there.
+
+(b) Put $V_0(\beta)=\min\{\beta/4,\sqrt{\beta/148}\}$, so that $2V\le\beta/2$
+and $37V^2\le\beta/4$. Given $V\le V_0$, put $\eps_0=V/4$ and choose $\sigma_0$
+no larger than $\sigma_\eta$ of \cref{lem:fl:rw-pure} with $\eta=\beta/2$, no
+larger than $\beta/4$ and no larger than $2V$, and small enough that
+$K^3\sigma_0<1/(2V)$ for the $K$ chosen as in (a). Then (A1) holds because
+$1-h\le2\eps_0+\sigma/4$. (A2) holds by \cref{lem:fl:rw-pure}, and (A3) by
+\cref{lem:fl:row} with $w_1\le\sigma$.
+\end{proof}
+
+\section{The critical point}\label{sec:fl:critical}
+
+Fix constants as follows. Let $\beta_0=10^{-15}$ and $C_0=6\cdot10^{13}$ be
+the constants of \cref{thm:fl:ir}, put $C_1:=41$, and let
+\begin{gather*}
+  \beta_1:=\min\{\beta_0,\ 1/(20C_0),\ 1/(8C_1)\}=\frac{1}{20C_0}=\frac{1}{1.2\cdot10^{15}},\\
+  \delta:=C_0\beta\le1/20,\qquad \theta:=2C_1\beta\le1/4
+  \qquad(\beta\le\beta_1).
+\end{gather*}
+
+\begin{remark}[Explicit constants]\label{rem:fl:constants}
+Numerically, $\beta_1\approx8.3\cdot10^{-16}$. A $(\beta_1,V)$-admissible law
+(\cref{def:fl:admissible}) is therefore one whose kernels $D_v$ satisfy
+$\sup D_v\le\beta_1$ and $\mathrm{Tri}(D_v)\le\beta_1$ for all
+$v\in[(1-h)/4,V]$, and whose single row has susceptibility above $1/V$.
+\Cref{prop:fl:admissible} provides such laws for every compact range of
+$\sigma$ in $(0,2/5)$, with a wide enough core, and for the pure law with
+$\sigma$ small enough. All results below hold for them. Such laws are
+extreme: by \cref{lem:fl:admissible-scale} below, a $(\beta_1,V)$-admissible
+law has a core of width $M\ge3\cdot10^{14}\sigma/(1+\sigma)$ (for the pure
+law, $\sigma\le3.4\cdot10^{-15}$), a gate budget within $10^{-15}$ of the half
+budget, and a critical measurement rate within $1.05\cdot10^{-15}$ of $1$.
+\end{remark}
+
+\begin{lemma}[Triangle bounds]\label{lem:fl:triangle}
+Let $D$ be a probability kernel on $\Z^2$ with $D(0)=0$, $D(z)=D(-z)$,
+$\sup D\le\beta$ and $\mathrm{Tri}(D)\le\beta$, where $\beta\le\beta_1$, and let
+$y\in[1/2,2]$ with $y<y_*(D)$. Then $\sup_{z\ne0}\Delta_{yD}(z)\le C_1\beta$.
+Since $y_*(D)\le1+C_0\beta<2$ by \cref{thm:fl:ir}, the same bound holds for
+$\Delta_*:=\lim_{y\uparrow y_*}\Delta_{yD}$, and in addition $\Delta_*(z)\to0$
+as $|z|\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Write $G=G_{yD}=\one_0+H$ with $H\ge0$ and $H(0)=0$, and put
+$F:=yD*G\ge H$ (\cref{lem:fl:basic}(c)). By \cref{thm:fl:ir},
+$0<\widehat G\le(1+\delta)/(y(1-\widehat D))$. Since $0<1-\widehat D\le2$
+almost everywhere (the set $\{\widehat D=1\}$ is null because
+$\mathrm{Tri}(D)<\infty$), $(1-\widehat D)^{-j}\le2^{3-j}(1-\widehat D)^{-3}$
+almost everywhere for $j\le3$. All
+functions below are summable, so Fourier inversion applies. Then:
+\begin{align*}
+  H(z)&\le F(z)=yD(z)+y(D*H)(z)\le yD(z)+y^2(D*D*G)(z)
+     \\&\le2\beta+y^2\!\int\widehat D^2\widehat G\le2\beta+4y(1+\delta)\beta\le10.4\,\beta,\\
+  (H*H)(z)&\le(F*F)(z)\le y^2\!\int\widehat D^2\widehat G^2\le2(1+\delta)^2\beta\le2.21\,\beta,\\
+  (H*H*H)(z)&\le(F*F*F)(z)\le y^3\!\int|\widehat D|^3\widehat G^3\le(1+\delta)^3\beta\le1.16\,\beta .
+\end{align*}
+For $z\ne0$, $\Delta_{yD}(z)=3H(z)+3(H*H)(z)+(H*H*H)(z)\le39\beta\le C_1\beta$. The bound
+passes to the monotone limit $y\uparrow y_*$.
+
+For the decay, note that for $y\ge1/2$,
+$|\widehat G_{yD}^3|\le\Phi:=8(1+\delta)^3(1-\widehat D)^{-3}$. Moreover
+$\Phi\in L^1$, because
+$\int(1-\widehat D)^{-3}\le8+4\int\widehat D^2(1-\widehat D)^{-3}$ (split at
+$\widehat D=1/2$). Given $\eps>0$, choose $R$ with $\int_{\Phi>R}\Phi<\eps$. Take
+$y_n\uparrow y_*$. The functions $\widehat G_{y_n D}^3\one\{\Phi\le R\}$ are
+bounded by $R$, so a subsequence converges weakly in $L^2$ to some $F_R$. Since
+$\Delta_{y_nD}(z)=\int e^{-iq\cdot z}\widehat G_{y_nD}^3$, we get
+$|\Delta_*(z)-\check F_R(z)|\le\eps$ for every $z$, where $\check F_R$ denotes
+the Fourier coefficients of $F_R$. These tend to $0$ by Bessel's inequality, so
+$\limsup_{|z|\to\infty}\Delta_*(z)\le\eps$.
+\end{proof}
+
+\begin{proposition}[Critical rate]\label{prop:fl:critical}
+Let the law be $(\beta,V)$-admissible with $\beta\le\beta_1$ and $V\le1/8$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item $(1-h)/2\le v_c\le V$. Hence $0<p_c<1$, $\chi(v)<\infty$ for $v<v_c$,
+  and $\chi(v_c)=\infty$.
+\item $y_{v_c}=y_*(D_{v_c})$, so $\Pr_{v_c}$ is the radial model of
+  $D_{v_c}$ at its threshold. With $\Delta_*$ its critical triangle,
+  $\sup_{z\ne0}\Delta_*(z)\le C_1\beta$ and $\Delta_*(z)\to0$.
+\item For $0\le v<v_c$,
+  \begin{equation}\label{eq:fl:chi-linear}
+    2(1-\theta)(v_c-v)\ \le\ \chi(v)^{-1}\ \le\ 2(v_c-v).
+  \end{equation}
+\item For $v\in[v_c/2,v_c)$ and all $q=(k,\omega)$, with $\mu=\chi(v)^{-1}$,
+  \[
+    \frac{1-\delta}{\mu+\rho(k)+2v(1-\cos\omega)}\le\widehat G_v(q)\le
+    \frac{1+\delta}{\mu+\rho(k)+2v(1-\cos\omega)} .
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Throughout, (A1) gives $h\ge7/8$, so $y_v\in[7/8,5/4]$ for $v\le V$.
+
+(i) By \cref{lem:fl:basic}(c), $\chi(v)\le\sum_n(h+2v)^n<\infty$ for
+$v<(1-h)/2$, so $v_c\ge(1-h)/2$. Suppose next that $\chi(V)<\infty$. Apply
+\cref{lem:fl:tuning}(b) to $J_0=J_{v=0}$ (rows only) and $K=V\one_{(0,\pm1)}$,
+so that $J_1=J_V$ and $m=2V$. Every $J_s$ is dominated by $J_V$, which has
+finite susceptibility. By \cref{lem:fl:tuning}(a), $\chi$ stays finite slightly
+beyond $y_V$, so $y_V<y_*(D_V)$. Then \cref{lem:fl:triangle} applies to $D_V$
+at $y_V$ by (A2), giving $\Delta_V(0,\pm1)\le C_1\beta$. Hence
+$\chi_{\rm row}^{-1}\ge2V-4V\Delta_V(0,1)\ge2V(1-\theta)\ge3V/2$, which
+contradicts (A3). So $\chi(V)=\infty$ and $v_c\le V$. If $\chi(v_c)<\infty$,
+\cref{lem:fl:tuning}(a) would make $\chi$ finite slightly above $v_c<1$,
+contradicting the definition of $v_c$.
+
+(ii) For $s<1$, $sy_{v_c}D_{v_c}\le J_{sv_c}$, which has finite susceptibility,
+so $y_*\ge y_{v_c}$. For $s>1$ close to $1$, $sy_{v_c}D_{v_c}\ge J_{sv_c}$ with
+$sv_c>v_c$, so $\chi=\infty$ and $y_*\le y_{v_c}$. Since $v_c\in[(1-h)/4,V]$,
+(A2) and \cref{lem:fl:triangle} give the rest.
+
+(iii) Apply \cref{lem:fl:tuning} to $J_0=J_v$ and $K=(v_c-v)\one_{(0,\pm1)}$,
+with $m=2(v_c-v)$ and $\chi_1=\infty$. Part (a) gives the upper bound. Every
+$J_s$ with $s<1$ is subcritical and dominated by $J_{v_c}$, so
+$\bar\Delta=\Delta_*$ is admissible in (b). This gives
+$\chi(v)^{-1}\ge2(v_c-v)(1-2\Delta_*(0,1))$.
+
+(iv) For $v\in[v_c/2,v_c)$, $v\ge(1-h)/4$, so $D_v$ satisfies (A2). Also
+$\chi(v)<\infty$, so $y_v<y_*(D_v)$ as in (i). Apply \cref{thm:fl:ir} at
+$y_v$ and use \eqref{eq:fl:Dhat}.
+\end{proof}
+
+\begin{proposition}[Where the half-budget transition begins]\label{prop:fl:vc-asymptotic}
+For the pure power law with $g=1/2$ and $\alpha=1+\sigma\downarrow1$,
+\[
+ \chi_{\rm row}^{-1}\sim \frac{3\zeta(2)}4\,\sigma^2,\qquad
+ v_c=1-p_c\sim\frac{3\zeta(2)}8\,\sigma^2=\frac{\pi^2}{16}\,\sigma^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:fl:admissible}(b) we may use \cref{prop:fl:critical} with
+arbitrarily small fixed $\beta$ once $\sigma$ is small enough. By parts (ii)
+and (iii) of that proposition, or the estimate with $\Delta_*(0,1)$ in
+its proof,
+\[
+ 2v_c(1-2C_1\beta)\le\chi_{\rm row}^{-1}\le2v_c .
+\]
+It remains to separate two sources of loss in a single row. Write $b(x)=b_{|x|}$
+for $x\ne0$, $b(0)=0$, $Q=\sum_x b(x)^2$ and $\chi=\chi_{\rm row}$. The
+probability of a bond is smaller than its Poisson mean, and a path cannot
+immediately go back through the bond it has just used. We show that to
+leading order these account for the entire loss,
+\begin{equation}\label{eq:fl:row-loss}
+  \chi^{-1}=1-h+Q+O(\sigma^3).
+\end{equation}
+For an upper bound on $\chi$, count walks weighted by $b$ that forbid
+immediate reversals. Their total weight $W$ is finite since $h<1$. If $W_x$
+is the weight starting with step $x$, symmetry gives $W_x=b(x)(W-W_x)$.
+Thus $\chi\le W=(1-\sum_x b(x)/(1+b(x)))^{-1}$ by the union bound over
+simple paths. Since $b(x)\le\sigma/(2|x|)$ for $x\ne0$, this proves the
+lower bound on $\chi^{-1}$ in \eqref{eq:fl:row-loss}.
+
+For the other bound put $G(x)=\Pr(0\conn x)$ in the row and
+$H=\sum_{n\ge0}b^{*n}$. Thus $G\le H$. To reach $y\ne0$, first reach some
+$x$ without using $y$ and then use the bond $xy$. The probability of the
+first event is at least $G(x)-G(y)G(x-y)$ by BK, since a simple path visiting
+$y$ splits there. The same lower bound is zero for $y=0$, where we take the
+first event to be empty. In the two-term inclusion-exclusion bound on the
+union over $x$, a pair $x\ne x'$ costs at most
+\[
+ b(y-x)b(y-x')\sum_z G(z)G(x-z)G(x'-z).
+\]
+Indeed the last two bonds are independent of the connections avoiding $y$,
+and a tree joining $0,x,x'$ splits into three disjoint paths at some $z$.
+Summing over $y$ and dividing by $\chi$ gives
+\[
+ 1-\chi^{-1}\ge h-(b*H)(0)
+ -\tfrac12\sum_{a\ne a'} b(a)b(a')(H*H)(a-a').
+\]
+Here $(b*H)(0)=Q+O(\sigma^3)$ and the sum is $O(\sigma^3)$. To see this,
+subtract the terms with only two steps. The remaining quantities are
+bounded by $(b^{*3}*H)(0)$ and $2(b^{*3}*H*H)(0)$ respectively, by the
+series for $H$. On $0<|k|\le\pi$ we have
+\[
+ |\widehat b(k)|\le C\sigma(1+|\ln |k||),\qquad
+ 1-\widehat b(k)\ge\rho(k)\ge c|k|^\sigma .
+\]
+For the first inequality sum up to $\lceil1/|k|\rceil$ directly and use
+summation by parts as in \cref{lem:fl:law}(vi) on the tail. The second uses
+part (iv) of the same lemma. Fourier inversion now bounds both remainders
+by $O(\sigma^3)$ since $(1+|\ln |k||)^3 |k|^{-2\sigma}$ has uniformly
+bounded integral for $\sigma\le1/4$. This proves \eqref{eq:fl:row-loss}.
+Finally $1-h=\tfrac14\sum_r w_r^2+O(\sigma^3)$ and
+$Q=\tfrac12\sum_r w_r^2+O(\sigma^3)$ by Taylor expansion, while
+$\sum_r w_r^2=\zeta(2+2\sigma)/\zeta(1+\sigma)^2\sim\zeta(2)\sigma^2$.
+\end{proof}
+
+\begin{lemma}[Size of admissible laws]\label{lem:fl:admissible-scale}
+Let $\beta\le1/8$ and let the law $(\sigma,M,g)$ be $(\beta,V)$-admissible. Then
+$V\le5\beta/4$, $g\ge(1-V)/2$, $w_1\le4\beta$ and
+$M\ge\sigma/(4(1+\sigma)\beta)$. If moreover $\beta\le\beta_1$, then
+$1-V\le p_c<1$. In particular, for $\beta=\beta_1$: $V\le1.05\cdot10^{-15}$,
+$1-p_c\le1.05\cdot10^{-15}$, $\frac12-g\le5.3\cdot10^{-16}$,
+$M\ge3\cdot10^{14}\sigma/(1+\sigma)$, and for the pure law ($M=1$)
+$\sigma\le3.4\cdot10^{-15}$.
+\end{lemma}
+
+\begin{proof}
+By (A1), $(1-h)/4\le V/4<V$, so $v=V$ lies in the range of (A2). Since
+$b_r\le gw_r$ and $\sum_rw_r=1$, we have $h\le2g\le1$, so $y_V=h+2V\le5/4$. By
+(A2), $V=y_VD_V(0,1)\le5\beta/4$ and $b_1=y_VD_V(1,0)\le5\beta/4$. By (A1),
+$2g\ge h\ge1-V$, so $g\ge(1-V)/2\ge7/16$. Since $gw_1\le1/2$ and
+$1-e^{-u}\ge3u/4$ for $0\le u\le1/2$, we get
+$b_1\ge\frac34\cdot\frac7{16}\,w_1\ge w_1/3.1$, so $w_1\le3.1\cdot5\beta/4<4\beta$.
+By \cref{lem:fl:law}(i), $w_1=M^{-1-\sigma}/Z\ge\sigma/((1+\sigma)M)$, which
+gives the bound on $M$. The bound on $p_c$ is \cref{prop:fl:critical}(i). For
+$\beta=\beta_1=1/(1.2\cdot10^{15})$ we have $5\beta_1/4\le1.05\cdot10^{-15}$ and
+$1/(4\beta_1)=3\cdot10^{14}$; for $M=1$ the inequality
+$\sigma/(1+\sigma)\le4\beta_1$ gives $\sigma\le4\beta_1/(1-4\beta_1)\le3.4\cdot10^{-15}$.
+\end{proof}
+
+\begin{lemma}[Critical Fourier sums]\label{lem:fl:fourier}
+Let the law be as in \cref{prop:fl:critical}. Let $f\colon\Z^2\to[0,\infty)$ be
+summable with $\widehat f\ge0$, and suppose
+$I_f:=\int\widehat f(q)\,[\rho(k)+2v_c(1-\cos\omega)]^{-1}\,\dd q/(2\pi)^2<\infty$.
+Then
+\[
+  (1-\delta)I_f\le\sum_zf(z)G_{v_c}(z)\le(1+\delta)I_f .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $D=D_{v_c}$ and $y<y_*=y_{v_c}$. Since $G_{yD}$ is summable, even and real,
+$\sum_zfG_{yD}=\int\widehat f\,\widehat G_{yD}$. By \cref{thm:fl:ir} this
+lies between $(1\mp\delta)\int\widehat f/(\chi_y^{-1}+y(1-\widehat D))$. Let
+$y\uparrow y_*$. The left side increases to $\sum_zfG_{v_c}$, by
+\cref{lem:fl:basic}(b) and $G_{y_*D}=G_{v_c}$. On the right, $\chi_y^{-1}\to0$
+by left-continuity and (i) of \cref{prop:fl:critical}. The integrands are
+dominated by $2\widehat f/(y_*(1-\widehat D))$, which is integrable by
+\eqref{eq:fl:Dhat} and $I_f<\infty$. Dominated convergence gives
+$I_f=\int\widehat f/(y_*(1-\widehat D))$ as the limit.
+\end{proof}
+
+\section{Correlation scales}\label{sec:fl:corr}
+
+For $B\ge1$ write
+$P_B(k)=\sum_xe^{-|x|/B}e^{ikx}=\sinh(1/B)/(\cosh(1/B)-\cos k)$, which is
+positive with $\int P_B\,\dd k/(2\pi)=1$. From $\cosh u-1\ge u^2/2$,
+$1-\cos k\ge2k^2/\pi^2$ and $\sinh1\le1.18$,
+\begin{equation}\label{eq:fl:PB}
+  P_B(k)\le\frac{6B}{1+B^2k^2},\qquad P_B(u/B)/B\ \to\ \frac{2}{1+u^2}\quad(B\to\infty).
+\end{equation}
+All constants in this subsection may depend on the fixed law.
+
+\begin{proposition}[Equal-time correlations at $v_c$]\label{prop:fl:equal-time}
+Let the law be as in \cref{prop:fl:critical}. For $B\ge1$ let
+$A(B)=\sum_xe^{-|x|/B}G_{v_c}(x,0)$ and $F(B)=\sum_{|x|\le B}G_{v_c}(x,0)$. Then
+$A(B)\asymp B^{\sigma/2}$ and $F(B)\asymp B^{\sigma/2}$. Moreover, there is
+$C<\infty$ such that, for all large $B$,
+\[
+  \frac{1}{\lfloor CB\rfloor-\lfloor B\rfloor}\sum_{B<x\le CB}G_{v_c}(x,0)\ \asymp\ B^{-1+\sigma/2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Apply \cref{lem:fl:fourier} to $f(x,t)=e^{-|x|/B}\one\{t=0\}$, for which
+$\widehat f(k,\omega)=P_B(k)$. The $\omega$-integral is
+$\int(\rho+2v_c(1-\cos\omega))^{-1}\dd\omega/(2\pi)=(\rho(\rho+4v_c))^{-1/2}$.
+By \cref{lem:fl:law}(iii),(v), $\rho(k)\asymp|k|^\sigma$ and $\rho\le2$, so
+$(\rho(\rho+4v_c))^{-1/2}\asymp|k|^{-\sigma/2}$. Substituting $u=Bk$ and using
+\eqref{eq:fl:PB}, $\int P_B(k)|k|^{-\sigma/2}\dd k\asymp B^{\sigma/2}$. This
+gives $A(B)\asymp B^{\sigma/2}$, and finiteness of $I_f$.
+
+Next, $F(B)\le eA(B)$. For $|x|>CB$,
+$e^{-|x|/B}\le e^{-C/2}e^{-|x|/(2B)}$, so
+$F(CB)\ge A(B)-e^{-C/2}A(2B)\ge A(B)/2$ for $C$ large. Hence
+$F(B)\in[c_FB^{\sigma/2},C_FB^{\sigma/2}]$. Taking $C^{\sigma/2}\ge2C_F/c_F$,
+$F(CB)-F(B)\in[C_FB^{\sigma/2},C_FC^{\sigma/2}B^{\sigma/2}]$. By the symmetry
+$G(x,0)=G(-x,0)$, $F(CB)-F(B)=2\sum_{B<x\le CB}G_{v_c}(x,0)$, so the displayed
+mean equals $(F(CB)-F(B))/(2(\lfloor CB\rfloor-\lfloor B\rfloor))$, and
+$\lfloor CB\rfloor-\lfloor B\rfloor\asymp B$.
+\end{proof}
+
+\begin{proposition}[Temporal half-mass at $v_c$]\label{prop:fl:half-mass}
+Let the law be as in \cref{prop:fl:critical}. For $B,H\ge1$ put
+$S(B,H)=\sum_{x,t}e^{-|x|/B-|t|/H}G_{v_c}(x,t)$, and let
+$S(B,\infty)=\sum_{x,t}e^{-|x|/B}G_{v_c}(x,t)$. Let $H_{1/2}(B)$ be the least
+integer $H$ with $S(B,H)\ge S(B,\infty)/2$. Then $H_{1/2}(B)\asymp B^{\sigma/2}$.
+\end{proposition}
+
+\begin{proof}
+Write $a=\rho(k)$ and $q_a=(a+2v_c-\sqrt{a(a+4v_c)})/(2v_c)\in(0,1)$. The
+$\omega$-Fourier coefficients of $(a+2v_c(1-\cos\omega))^{-1}$ are
+$q_a^{|t|}/\sqrt{a(a+4v_c)}$: summing the geometric series gives
+$(1-q_a^2)/(1+q_a^2-2q_a\cos\omega)$, and $q_a+q_a^{-1}=2+a/v_c$. Hence
+\[
+  \int\frac{P_H(\omega)}{a+2v_c(1-\cos\omega)}\frac{\dd\omega}{2\pi}=\frac{\phi_H(a)}{a},\qquad
+  \phi_H(a)=\frac{1-q_a}{1+q_a}\cdot\frac{1+q_ae^{-1/H}}{1-q_ae^{-1/H}}\in(0,1],
+\]
+and $\phi_H(a)\uparrow1$ as $H\to\infty$. \Cref{lem:fl:fourier} with
+$\widehat f=P_B(k)P_H(\omega)$ gives $S(B,H)\in(1\pm\delta)I(B,H)$, where
+$I(B,H)=\int P_B(k)\phi_H(\rho(k))\rho(k)^{-1}\dd k/(2\pi)$. Monotone
+convergence in $H$ gives $S(B,\infty)\in(1\pm\delta)I(B,\infty)$, with
+$I(B,\infty)=\int P_B/\rho<\infty$ since $\sigma<1$.
+
+Thus $I(B,H)/I(B,\infty)$ is the mean of $\phi_H(\rho(k))$ under the
+probability $\nu_B(\dd k)\propto P_B(k)\rho(k)^{-1}\dd k$. Put $k=u/B$ and
+$H=KB^{\sigma/2}$. By \cref{lem:fl:law}(v) and \eqref{eq:fl:PB}, $\nu_B$
+converges after rescaling to the law with density proportional to
+$|u|^{-\sigma}/(1+u^2)$; the domination comes from $\rho(k)\ge c|k|^\sigma$ and
+\eqref{eq:fl:PB}. As $a\to0$, $1-q_a\sim\sqrt{a/v_c}$. Hence
+$\phi_{KB^{\sigma/2}}(\rho(u/B))\to F_K(u):=\frac{K'|u|^{\sigma/2}}{1+K'|u|^{\sigma/2}}$
+with $K'=K\sqrt{a_\rho/v_c}$. The ratio therefore converges to
+$R(K)=\int F_K|u|^{-\sigma}(1+u^2)^{-1}\dd u\big/\int|u|^{-\sigma}(1+u^2)^{-1}\dd u$,
+which increases continuously from $0$ to $1$. Since
+$(1+\delta)/(1-\delta)\le21/19$, choose $K_1$ with $R(K_1)<0.4$ and $K_2$ with
+$R(K_2)>0.6$. For large $B$,
+$S(B,K_1B^{\sigma/2})<S(B,\infty)/2<S(B,K_2B^{\sigma/2})$.
+\end{proof}
+
+\begin{proposition}[Off-critical correlation lengths]\label{prop:fl:offcritical}
+Let the law be as in \cref{prop:fl:critical}. For $v<v_c$ let $(X,T)$ have law
+$\pi_v(x,t)=G_v(x,t)/\chi(v)$. There are $0<c<C$ such that, for $v$ close
+enough to $v_c$, every median of $|X|$ lies in
+$[c(v_c-v)^{-1/\sigma},C(v_c-v)^{-1/\sigma}]$ and every median of $|T|$ lies in
+$[c(v_c-v)^{-1/2},C(v_c-v)^{-1/2}]$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu=\chi(v)^{-1}$; by \eqref{eq:fl:chi-linear}, $\mu\asymp v_c-v$. Summing
+over $t$ evaluates $\widehat G_v$ at $\omega=0$, so by
+\cref{prop:fl:critical}(iv),
+\[
+  \E e^{-|X|/B}=\mu\int P_B(k)\widehat G_v(k,0)\frac{\dd k}{2\pi}
+  \in(1\pm\delta)\int P_B(k)\frac{\mu}{\mu+\rho(k)}\frac{\dd k}{2\pi}.
+\]
+With $B=K\mu^{-1/\sigma}$ and $k=u/B$, $\rho(u/B)/\mu\to a_\rho|u/K|^\sigma$.
+By dominated convergence the integral tends to
+$\Phi_X(K)=\frac1\pi\int_\R\frac{\dd u}{(1+u^2)(1+a_\rho|u/K|^\sigma)}$, which
+increases from $0$ to $1$. For $Y\ge0$, $\Pr(Y\le B)\le e\,\E e^{-Y/B}$ and
+$\Pr(Y\le C'B)\ge\E e^{-Y/B}-e^{-C'}$. Choose $K_-$ with
+$e(1+\delta)\Phi_X(K_-)<1/2$, and $K_+$, $C'$ with
+$(1-\delta)\Phi_X(K_+)-e^{-C'}>1/2$. Then every median of $|X|$ lies in
+$[K_-\mu^{-1/\sigma},C'K_+\mu^{-1/\sigma}]$ for $\mu$ small. For $|T|$, use
+$\widehat G_v(0,\omega)$ and $B=K\mu^{-1/2}$. Since $v\to v_c$,
+$\mu/(\mu+2v(1-\cos(u\sqrt\mu/K)))\to(1+v_cu^2/K^2)^{-1}$, and the same
+argument applies with
+$\Phi_T(K)=\frac1\pi\int\frac{\dd u}{(1+u^2)(1+v_cu^2/K^2)}$.
+\end{proof}
+
+\begin{remark}[Exponents]\label{rem:fl:exponents}
+\Cref{prop:fl:offcritical} gives the spatial and temporal correlation-length
+exponents $\nu_x=1/\sigma$ and $\nu_t=1/2$, defined through medians. These
+definitions remain meaningful when $\sum_{x,t}x^2G_v=\infty$, which is the case
+here for $\sigma<2$. Their ratio is $z=\nu_t/\nu_x=\sigma/2$.
+\Cref{prop:fl:half-mass} gives the same $z$ directly at $v_c$: a spatial scale
+$B$ goes with a temporal scale $B^{\sigma/2}$. The propositions of this
+subsection are statements about the two-point function of the percolation
+model of \cref{def:fl:plane}; the circuit enters through the lifetime, in
+\cref{sec:fl:lifetime}.
+\end{remark}
+
+\section{The lifetime of a globally encoded qubit}\label{sec:fl:lifetime}
+
+In this subsection $p=p_c=1-v_c$. Each layer has exactly $\lfloor p_cN\rfloor$
+measurements, so $N-\lfloor p_cN\rfloor\in[v_cN,v_cN+1]$ sites are unmeasured.
+
+\begin{lemma}[Temporal mass below $v_c$]\label{lem:fl:time-marginal}
+Under the hypotheses of \cref{prop:fl:critical}, for $v\in[v_c/2,v_c)$ and
+$B\ge1$,
+\[
+  \sum_x\sum_{|t|\le B}G_v(x,t)\ \le\ 5B\sqrt{\chi(v)^{-1}/v}\ \chi(v).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mu=\chi(v)^{-1}$. The left side is at most
+$e\sum_{x,t}e^{-|t|/B}G_v=e\int P_B(\omega)\widehat G_v(0,\omega)\,\dd\omega/(2\pi)$.
+Now use $P_B\le P_B(0)\le3B$,
+$\widehat G_v(0,\omega)\le(1+\delta)/(\mu+2v(1-\cos\omega))$ and
+$\int(\mu+2v(1-\cos\omega))^{-1}\dd\omega/(2\pi)=(\mu(\mu+4v))^{-1/2}\le(4\mu v)^{-1/2}$.
+Finally, $\chi=\widehat G_v(0)\ge(1-\delta)/\mu$.
+\end{proof}
+
+\begin{lemma}[Survival lower bound]\label{lem:fl:survival}
+Under the hypotheses of \cref{prop:fl:critical} (so $\sigma<2/5$), there is
+$c>0$ depending on the law such that $\Pr(\tau_N>cN^{\sigma/2})\to1$.
+\end{lemma}
+
+\begin{proof}
+\emph{Parameters.} Let $v=v_c-K_0N^{-\sigma}$ and $\chi=\chi(v)$. By
+\eqref{eq:fl:chi-linear}, $N^\sigma/(2K_0)\le\chi\le N^\sigma/K_0$. Set
+\[
+  H=\lfloor c_0\sqrt\chi\rfloor,\quad c_0=\sqrt{v_c}/30;\qquad
+  W=\lceil C_W\chi^{1/\sigma}\rceil;\qquad \eps=c_\eps/\chi,\quad c_\eps=1/(32g).
+\]
+Here $C_W$ is fixed below, and $K_0$ is then chosen so large that $W<N/2$ for
+large $N$ (possible since $\chi^{1/\sigma}\le K_0^{-1/\sigma}N$). For large $N$,
+also $v\ge v_c/2$ and $H\ge1$.
+
+\emph{Forward mass.} Apply \cref{lem:fl:time-marginal} with $B=2H\le2c_0\sqrt\chi$
+and $v\ge v_c/2$. It gives
+$\sum_x\sum_{|t|\le2H}G_v\le10c_0\sqrt{2/v_c}\,\chi\le\chi/2$. By time
+reflection, $\sum_x\sum_{t\ge2H}G_v(x,t)\ge\chi/4$.
+
+\emph{Tiles.} Let $\Pr^{\rm tile}_U$ be the model with horizontal probabilities
+$b^{(\eps)}_r=1-e^{-(1-\eps)gw_r}$ and vertical probability $v$. Horizontal
+bonds crossing the boundary of a column tile $[U+jW,U+(j+1)W)\times\Z$ are
+deleted, where the offset $U$ is uniform in $\{0,\dots,W-1\}$. Couple it below
+$\Pr_v$ through uniform marks. The proof of \cref{lem:fl:tuning}(c) does not use
+translation invariance. For fixed $U$ it bounds the lost mass from the root by
+$\sum_e\Pr(e\text{ lost})\,G_v(e^-)\,\chi$, summed over oriented bonds $e$.
+Average over $U$ and use translation invariance of $\Pr_v$. A bond of length
+$r$ crosses a tile boundary with probability $\min(1,r/W)$, and
+$b_r-b^{(\eps)}_r\le\eps gw_r$. Hence the expected lost mass per root is at most
+\[
+  \chi^2\Bigl(2\sum_rb_r\min(1,r/W)+2g\eps\Bigr)\le\chi^2\bigl(C_bW^{-\sigma}+2g\eps\bigr),
+\]
+with $C_b$ depending on the law: split the sum at $r=W$ and use
+$b_r\le Cr^{-1-\sigma}$. Choose $C_W$ so that $\chi^2C_bW^{-\sigma}\le\chi/16$;
+also $2g\eps\chi^2=\chi/16$. So the expected
+tile mass at times $t\ge2H$ is at least $\chi/8$, averaged over $U$. Translation
+by $a$ maps the tile model with offset $0$ to the one with offset $-a$. So for
+the fixed tile $[0,W)\times\Z$ with offset $0$, the average over root columns
+$a\in[0,W)$ of the expected forward mass is the same quantity.
+
+\emph{Second moment.} In the tile $[0,W)\times\Z$ (offset $0$), let $X$ count
+pairs (root $(a,s)$ with $a\in[0,W)$ and $0\le s<H$; target $y$ in the tile with
+$t_y\ge s+2H$) that are connected. By time invariance, $\E X\ge WH\chi/8$.
+Suppose two pair-connections both hold but the two roots lie in different
+clusters. Then their witnesses are disjoint, and \cref{ext:fl:bk} applies.
+Hence the covariance of two pair indicators is at most the probability that all
+four points lie in one cluster. Summing \cref{lem:fl:basic}(d) over the three
+free points and the two internal vertices gives at most $3\chi^5$ per root, so
+$\Var X\le3WH\chi^5$. These sums are dominated by those of $\Pr_v$, since
+$G^{\rm tile}\le G_v$. By Chebyshev,
+\[
+  \Pr(X=0)\le\frac{3WH\chi^5}{(WH\chi/8)^2}=\frac{192\,\chi^3}{WH}
+  =O\bigl(\chi^{5/2-1/\sigma}\bigr)\to0,
+\]
+because $\sigma<2/5$.
+
+\emph{Crossing and embedding.} If $X>0$, a tile path runs from a row below $H$
+to a row at or above $2H$. Its piece from the last visit to row $H$ before the
+first visit to row $2H$ uses only rows $H,\dots,2H$. It uses horizontal bonds
+only in rows $H+1,\dots,2H-1$ and vertical bonds between consecutive rows of
+$[H,2H]$. Map tile row $H+j$ to row $j+1$ of $R_\Gamma(H)$. Horizontal tile
+bonds in rows $H+1,\dots,2H-1$ go to gates of layers $2,\dots,H$, and vertical
+bonds go to non-measurements in layers $1,\dots,H$. Since $W<N/2$, the tile
+embeds injectively into the ring, and distinct tile bonds go to distinct
+cylinder bonds of length $<N/2$. By \cref{lem:fl:coupling}(a), with
+$\Pi^{1-\eps}$-open probability $1-e^{-(1-\eps)g\mu_N(r)}\ge b^{(\eps)}_r$,
+the circuit's gates dominate the tile's horizontal bonds in each layer, except
+with probability $e^{-\eps^2gN/8}$. By \cref{lem:fl:coupling}(b), with
+$v'=v<v_c$, its non-measurements dominate the vertical bonds, except with
+probability $e^{-2K_0^2N^{1-2\sigma}}$. Both failure probabilities are
+$\exp(-cN^{1-2\sigma})$, and summed over $H$ layers they tend to $0$. On the
+good event, $R_\Gamma(H)$ contains a path from row $1$ to row $H+1$, and hence
+from row $0$ to row $H+1$. So $\tau_N>H$ by \eqref{eq:fl:tau-rowgraph}, and
+$H\ge c\,N^{\sigma/2}$.
+\end{proof}
+
+For the upper bound we cut the critical law in range. For $n\ge1$ and
+$\lambda\in[0,1)$ let $J^{(n,\lambda)}$ be the kernel with the following
+values: $b_{|r|}$ at $(r,0)$ for $1\le|r|<n$; $\lambda b_n$ at $(\pm n,0)$;
+$0$ at larger $|r|$; and $v_c$ at $(0,\pm1)$. Its missing oriented mass
+\[
+  m=2(1-\lambda)b_n+2\sum_{r>n}b_r
+\]
+determines $(n,\lambda)$, and runs over $(0,h]$. Write $J_m,G_m,\chi_m$ and
+$A_j(m)=\sum_{x,t}t^jG_m(x,t)$, and let $n(m)$ be the shell index. If
+$m'<m$, then $J_{m'}\ge J_m$, and $J_{m'}-J_m$ has oriented mass $m-m'$
+supported on horizontal displacements of length at least $n(m)$. Put
+$\tau_n:=2\sup_{|r|\ge n}\Delta_*(r,0)$; then $\tau_n\to0$ by
+\cref{prop:fl:critical}(ii).
+
+\begin{lemma}[Cut susceptibility]\label{lem:fl:cut}
+Under the hypotheses of \cref{prop:fl:critical},
+$m(1-\tau_{n(m)})\le\chi_m^{-1}\le m$ for every $m\in(0,h]$. In particular
+$\chi_m=(1+o(1))/m$ as $m\downarrow0$.
+\end{lemma}
+
+\begin{proof}
+The upper bound is \cref{lem:fl:tuning}(a) applied from $J_m$ to the full
+critical kernel, whose susceptibility is infinite. For the lower bound, fix
+$s<1$ and apply \cref{lem:fl:tuning}(b) from $sJ_m$ to $sJ_{v_c}$. The
+endpoint $sJ_{v_c}=sy_*D_{v_c}$ is subcritical, every intermediate kernel is
+dominated by it, and its triangle is at most $\Delta_*$. This gives
+$\chi(sJ_m)^{-1}-\chi(sJ_{v_c})^{-1}\ge sm(1-\tau_{n(m)})$. Let $s\uparrow1$ and
+use \cref{lem:fl:basic}(b): $\chi(sJ_{v_c})\to\infty$ and
+$\chi(sJ_m)\to\chi_m$.
+\end{proof}
+
+\begin{lemma}[Temporal moments of the cut law]\label{lem:fl:moments}
+Under the hypotheses of \cref{prop:fl:critical}, for every integer $k\ge1$ and
+every $\delta'>0$ there are $m_0>0$ and $C<\infty$, depending on the law, $k$ and
+$\delta'$, such that $A_{2k}(m)\le Cm^{-k-1-\delta'}$ for $0<m\le m_0$.
+\end{lemma}
+
+\begin{proof}
+All moments $A_j(m)$ are finite by \cref{lem:fl:rowcut}, since $\chi_m<\infty$.
+Let $m'<m$. By \cref{lem:fl:tuning}(c) with $\Delta J=J_{m'}-J_m$, which has
+zero time displacement,
+\[
+  A_{2k}(m')-A_{2k}(m)\le\sum_{x,t}t^{2k}(G_{m'}*\Delta J*G_{m'})(x,t)
+  =(m-m')\Bigl[2\chi_{m'}A_{2k}(m')+S_k(m')\Bigr],
+\]
+where $S_k=\sum_{j=1}^{k-1}\binom{2k}{2j}A_{2j}A_{2k-2j}$; odd moments vanish.
+Fix $e>0$, and let $m_0$ be such that $\chi_m\le(1+e)/m$ for $m\le m_0$
+(\cref{lem:fl:cut}). On the grid $m_i=m_0(1-\eta)^i$ this gives
+\[
+  A_{2k}(m_{i+1})\le Q\bigl[A_{2k}(m_i)+\eta m_iS_k(m_{i+1})\bigr],\qquad
+  Q=\Bigl(1-\frac{2(1+e)\eta}{1-\eta}\Bigr)^{-1}.
+\]
+Write $Q^n=(m_0/m_n)^{\gamma}$, with $\gamma=\log Q/\log(1/(1-\eta))\to2(1+e)$
+as $\eta\to0$.
+
+For $k=1$, $S_1=0$, so $A_2(m_n)\le(m_0/m_n)^\gamma A_2(m_0)$. Taking $e,\eta$
+small gives $\gamma\le2+\delta'$.
+
+For $k\ge2$, assume the claim for all smaller $k$, with $\delta'/2$ in place of $\delta'$.
+Then $S_k(m)\le Cm^{-k-2-\delta'}$. Unrolling the recursion with $a=k+1+\delta'$ and
+$r=(1-\eta)^{-a}$ gives
+\[
+  A_{2k}(m_n)\le Q^nA_{2k}(m_0)+C\eta\sum_{i\le n}Q^{n-i}m_i^{-a}
+  \le(m_0/m_n)^{\gamma}A_{2k}(m_0)+\frac{C\eta\,m_n^{-a}}{1-Q/r},
+\]
+provided $Q<r$, that is, $\gamma<a$. This holds once $\gamma<3\le a$. Both
+terms are $O(m_n^{-a})$. Monotonicity of $A_{2k}$ in $m$ covers $m$ between
+grid points.
+\end{proof}
+
+\begin{lemma}[Survival upper bound]\label{lem:fl:upper}
+Under the hypotheses of \cref{prop:fl:critical}, for every $k\ge1$ and $\delta'>0$,
+\[
+  \Pr\bigl(\tau_N>N^{\sigma(k+1+\delta')/(2k+1)}(\log N)^2\bigr)\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Comparison kernel.} Let $R=N/2$, $\ell=\sum_{r>R}w_r$ and
+$m=2\sum_{r>R}b_r$, so that $m\asymp N^{-\sigma}$. Let $\eps=\eps'=c_\kappa m$ with
+$c_\kappa=\kappa/8$. Define $J^+$ by:
+$J^+(r,0)=1-e^{-(1+\eps)g\mu_N(|r|)}$ for $1\le|r|\le R$, $0$ for $|r|>R$, and
+$J^+(0,\pm1)=v_c+\eps'$. Then $J^+=J_m+J'$ with $J'\ge0$, because
+$(1+\eps)\mu_N(r)\ge w_r$. Moreover, $\mu_N(r)=w_r/(1-\ell)$, so
+$(1+\eps)\mu_N(r)=w_r(1+\ell_N)$ with $\ell_N=(\ell+\eps)/(1-\ell)$. By the mean
+value theorem,
+$\norm{J'}_1\le2g\ell_N\sum_rw_re^{-gw_r}+2\eps'=2g\ell_N(1-\kappa)+2c_\kappa m$.
+Since $m\ge2g\ell(1-gw_R)$ and $\eps/\ell\le c_\kappa\cdot2g\le c_\kappa$, for large $N$
+\[
+  \norm{J'}_1/m\le(1+c_\kappa)(1-\kappa)(1+o(1))+2c_\kappa\le1-\kappa/2 .
+\]
+By \cref{lem:fl:tuning}(a) and \cref{lem:fl:cut}, every kernel $J_u=J_m+uJ'$,
+$u\in[0,1]$, satisfies $\chi_{J_u}^{-1}\ge m(1-\tau_{R+1})-(1-\kappa/2)m\ge\kappa m/4$
+for large $N$.
+
+\emph{Moments along the ramp.} Let $\psi_j(u)=\sum_{x,t}t^jG_{J_u}(x,t)$; these
+are finite by \cref{lem:fl:rowcut}. For $u<u'$, \cref{lem:fl:tuning}(c) gives
+$\psi_{2k}(u')-\psi_{2k}(u)\le(u'-u)\sum t^{2k}(G_{J_{u'}}*J'*G_{J_{u'}})$.
+Expand $(t_1+\Delta+t_2)^{2k}$ multinomially, where $\Delta\in\{0,\pm1\}$ is the
+time displacement of a bond of $J'$. The terms containing $\psi_{2k}$ total
+$2\chi_{J_{u'}}\norm{J'}_1\psi_{2k}(u')\le(8/\kappa)\psi_{2k}(u')$. Each other
+term is a coefficient at most $3^{2k}$ times $\psi_a\psi_c$ times
+$\sum\Delta^bJ'\le m$, with $a,c\le2k-2$ even and $a+c\le2k$. Suppose by
+induction on $k$ that $\sup_u\psi_a(u)\le Cm^{-a/2-1-\delta'}$ for even $a<2k$. The
+case $a=0$ is $\chi\le4/(\kappa m)$, and $\psi_a(u)\le\psi_a(1)$ by
+monotonicity. Then these terms are $O(m^{-k-1-2\delta'})$. With $\psi_{2k}(0)=A_{2k}(m)$
+and \cref{lem:fl:moments}, the discrete Grönwall inequality on a grid of mesh
+$<\kappa/16$ gives
+$\psi_{2k}(1)\le e^{16/\kappa}\bigl(Cm^{-k-1-\delta'}+Cm^{-k-1-2\delta'}\bigr)$.
+
+\emph{Cylinder.} By \cref{lem:fl:coupling}(a) with $\lambda=1+\eps$, each
+layer's gate pairs are contained in the $\Pi^{1+\eps}$-open pairs, except with
+probability $e^{-\eps^2gN/8}$. By \cref{lem:fl:coupling}(b) with
+$v''=v_c+\eps'$, its unmeasured sites are contained in a Bernoulli$(v_c+\eps')$
+set, except with probability $e^{-2N(\eps'-1/N)^2}$. Both are
+$\exp(-cN^{1-2\sigma})$. On the good event, $R_\Gamma(t)$ is contained in the
+cylinder model of \cref{lem:fl:projection} built from $J^+$, restricted to a
+slab. The antipodal probability matches because $\mu_N^\circ=2\mu_N(R)$ there.
+Let $\bar a_t$ be its row masses. By \cref{lem:fl:projection}, $\bar a_t$ is at
+most the plane row mass of $J^+$, so $\bar\chi\le4/(\kappa m)$ and
+$\sum_tt^{2k}\bar a_t\le\psi_{2k}(1)$. By \cref{lem:fl:rowcut}(c) there is
+$T\le C'N^{\sigma(k+1+2\delta')/(2k+1)}$ with $\bar a_T\le1/2$. Then
+$\bar a_{j(T+1)}\le2^{-j}\bar\chi$.
+
+\emph{Union bound.} If $\tau_N>t$, some vertex of row $1$ connects to row
+$t+1$. Hence, with $t=j(T+1)$ and $j=\lceil2(1+\sigma)\log_2N\rceil$,
+\[
+  \Pr(\tau_N>t)\le t\,e^{-cN^{1-2\sigma}}+N\,\bar a_t
+  \le o(1)+N\cdot N^{-2-2\sigma}\cdot\frac{4}{\kappa m}\to0 .
+\]
+Replacing $2\delta'$ by $\delta'$ gives the statement.
+\end{proof}
+
+\begin{theorem}[Lifetime exponent]\label{thm:fl:lifetime}
+Let the law be $(\beta,V)$-admissible with $\beta\le\beta_1$ and $V\le1/8$
+(\cref{def:fl:admissible}), let the gates be Haar at any $d\ge2$, and let
+$p=p_c=1-v_c$. Then:
+\begin{enumerate}[label=(\alph*),nosep]
+\item there is $c>0$ with $\Pr(\tau_N>cN^{\sigma/2})\to1$, and
+  $\Pr(\tau_N>N^{\sigma/2+\eta})\to0$ for every $\eta>0$; hence
+  $\log\tau_N/\log N\to\sigma/2$ in probability;
+\item for every fixed $q\in(0,1)$ the $q$-quantile $\tau_N^{(q)}$ (\cref{def:ref-entropy}), in particular
+  the lifetime (the median), satisfies $\log\tau_N^{(q)}/\log N\to\sigma/2$, and
+  so does $\log\E\tau_N/\log N$;
+\item let $S_R^{(d)}(t)$ be the entropy of the reference qubit after layer $t$
+  (\cref{def:ref-entropy}) at local dimension $d$, and let $\lambda\in(0,1)$.
+  Then $t_\lambda(N):=\min\{t:\lim_{d\to\infty}S^{(d)}_R(t)\le\lambda\}$
+  satisfies $\log t_\lambda(N)/\log N\to\sigma/2$.
+\end{enumerate}
+Here $N\to\infty$ through even values, as in \cref{def:fl:circuit}. Thus the
+dynamical exponent of the purification time at the critical rate is
+$z=\sigma/2=(\alpha-1)/2$.
+\end{theorem}
+
+\begin{proof}
+(a) The first claim is \cref{lem:fl:survival}. For the second, given $\eta$,
+choose $k$ and $\delta'$ with $\sigma(k+1+\delta')/(2k+1)<\sigma/2+\eta/2$ and apply
+\cref{lem:fl:upper}.
+
+(b) The quantile statement follows from (a). For the mean,
+$\E\tau_N\ge cN^{\sigma/2}\Pr(\tau_N>cN^{\sigma/2})$. For the upper bound, let
+$t_N=\lceil N^{\sigma/2+\eta}\rceil$, so that $\Pr(\tau_N>t_N)\le1/2$ for large $N$. If
+$\tau_N>jt_N$, the row graph has a crossing of each of the $j$ disjoint slabs of
+$t_N$ consecutive layers. These crossing events depend on disjoint sets of
+independent layers, and each has probability $\Pr(\tau_N>t_N)$ by
+\eqref{eq:fl:tau-rowgraph}, since the layers are identically distributed and
+every vertex of row $0$ is joined to row $1$. Hence $\Pr(\tau_N>jt_N)\le2^{-j}$ and
+$\E\tau_N\le2t_N$.
+
+(c) For each $t$ and $N$ there are finitely many geometries $\Gamma$, and their
+law does not depend on $d$. By \cref{thm:large-d-entropy} and
+\eqref{eq:fl:tau-rowgraph},
+$\lim_{d\to\infty}S^{(d)}_R(t)=\Pr(C_\Gamma(t)\ge1)=\Pr(\tau_N>t)$. Hence
+$t_\lambda(N)=\tau_N^{(1-\lambda)}$, and (b) applies.
+\end{proof}
+
+\section{Main theorem}\label{sec:fl:main}
+
+\begin{theorem}[Fixed law in the mean-field window]\label{thm:fl:main}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item For each compact $I\subset(0,2/5)$ there are $M_I<\infty$ and
+  $\eps_I>0$ such that the following holds for every law with $\sigma\in I$,
+  integer $M\ge M_I$ and $g\in[1/2-\eps_I,1/2]$.
+\item There are $\sigma_0\in(0,1/4]$ and $\eps_0>0$ such that the same holds
+  for the pure law $M=1$ with $\sigma\in(0,\sigma_0)$ and
+  $g\in[1/2-\eps_0,1/2]$; this includes $g=1/2$, the half-budget circuit of
+  \cref{def:block-circuit}.
+\end{enumerate}
+The conclusions are:
+\begin{enumerate}[label=(\roman*),nosep]
+\item the critical rate is interior: $0<v_c<1$, and $\chi(v)^{-1}\asymp v_c-v$;
+\item at $v_c$, the mean of $G_{v_c}(x,0)$ over $B<x\le CB$, for the constant $C$
+  of \cref{prop:fl:equal-time}, which depends on the law, is
+  $\Theta(B^{-1+\sigma/2})$, and the temporal half-mass scale of
+  \cref{prop:fl:half-mass} is $\Theta(B^{\sigma/2})$;
+\item below $v_c$, the medians of $|X|$ and $|T|$ under $G_v/\chi(v)$ are
+  $\Theta((v_c-v)^{-1/\sigma})$ and $\Theta((v_c-v)^{-1/2})$;
+\item at $p=1-v_c$, the exact purification time of the globally encoded qubit
+  satisfies $\log\tau_N/\log N\to\sigma/2$ in probability as $N\to\infty$ through
+  even values. Every fixed quantile,
+  the mean, and the large-$d$ entropy crossing times have the same exponent, at
+  every $d\ge2$ for the exact-rank statements.
+\end{enumerate}
+More generally, (i)--(iv) hold for every $(\beta_1,V)$-admissible law with
+$V\le1/8$ (\cref{def:fl:admissible,rem:fl:constants}). The constants in
+(ii)--(iv) depend on the law. In particular, $\alpha=5/4$ with a sufficiently
+large fixed core gives $z=1/8$ and $\nu_x=4$.
+\end{theorem}
+
+\begin{proof}
+Fix $\beta=\beta_1$. In case (a) take $V=\min\{V_I(\beta_1),1/8\}$, and in case
+(b) take $V=\min\{V_0(\beta_1),1/8\}$. Then take $\eps_I,M_I$ or
+$\eps_0,\sigma_0$ from \cref{prop:fl:admissible}. The conclusions are
+\cref{prop:fl:critical,prop:fl:equal-time,prop:fl:half-mass,prop:fl:offcritical}
+and \cref{thm:fl:lifetime}, which hold for every $(\beta,V)$-admissible law
+with $\beta\le\beta_1$ and $V\le1/8$.
+\end{proof}

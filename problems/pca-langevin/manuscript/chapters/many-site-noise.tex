@@ -1,0 +1,1034 @@
+\begingroup
+\newcommand{\diam}{\operatorname{diam}}
+\section{Errors that reach many sites at once}\label{sec:ms}
+
+\subsection{A noise class in which collective failures matter}\label{ms:sec:setup}
+Consider a memory that stores a bit as an ordered state. At each
+update a site takes the majority of itself and the neighbours
+immediately north and east of it. We use classical letters for the
+stored information, even when the sites are quantum systems.
+A sufficiently small simultaneous error bound on any prescribed
+set of updates gives exponentially reliable majority readout
+on the square torus~\cref{sec:cr}. Such an assumption can exclude even
+very weak sources of correlated errors. For example, resetting an
+entire row of $m$ spins with probability $m^{-10}$ violates every
+fixed product bound below one at large $m$.
+
+What controls this example is the number of spins affected by
+one term. We allow arbitrary separations of these spins.
+For positive constants $p,a$ we consider the two tails
+\begin{equation}\label{ms:eq:tails}
+  \tau(k)=k^{-p}
+  \qquad\text{or}\qquad
+  \tau(k)=e^{-a k^\alpha},\qquad 0<\alpha\le1,\quad k\ge1.
+\end{equation}
+For a family of local operations of strengths $b_o$ supported on
+nonempty sets $X_o$, our normalization per site and stage is
+\begin{equation}\label{ms:eq:tailsum}
+ \sup_{s,y}\sum_{\substack{o\ \text{in stage }s\\
+                  y\in X_o,\ |X_o|\ge k}} b_o
+       \le \eps\tau(k).
+\end{equation}
+Repeated supports are summed with multiplicity. For generators in
+continuous time an integral or a pointwise rate will take the place
+of the stage sum. In particular, \eqref{ms:eq:tailsum} concerns a whole
+family of terms, rather than just the largest term of each size.
+
+\subsubsection{Implementations}\label{ms:sec:models}
+Use the lattice $\Z^d$ or the torus $(\Z/m\Z)^d$, $d\ge2$. In addition
+to the square rule, consider the following rule at $x$:
+\begin{equation}\label{ms:eq:rule}
+ F_x(\eta)=\ind\left\{\eta_x+\sum_{i=1}^d\eta_{x+e_i}\ge2\right\}.
+\end{equation}
+This is precisely the square rule for $d=2$. The estimates hold for
+both ordered backgrounds. The neighbourhood and alphabet can be
+replaced by any fixed finite ones satisfying the geometric conditions
+given in \cref{ms:sec:geometry}.
+
+For a synchronous implementation, store the input and output in
+alternating banks. The reference channel at $x$ reads its arguments
+in the computational basis and prepares the output basis letter at $x$.
+For input word $u$ and old target $c$ its Kraus operators are
+\begin{equation}\label{ms:eq:gate}
+             K_{u,c}=\ket{u,F_x(u)}\bra{u,c}
+\end{equation}
+on these registers. All disjoint factors are left alone.
+The input neighbourhood includes the centre. A drive period can
+consist of two stages, one in each direction. We use a stage as
+the unit of time in this case. The following three implementations
+are those in~\cref{sec:rc,sec:cr} with a different perturbation class.
+
+\begin{enumerate}
+\item In a \emph{circuit} use one such update per site and stage
+in any fixed order in finite volume. Allow also identities at
+arbitrary positions in the order. An actual channel on $X_o$,
+including the prescribed support there, may differ from the
+reference by $b_o$ in diamond norm. Impose \eqref{ms:eq:tailsum}.
+One can include a persistent environment in every operation provided
+the reference acts on it by a separate isometry. Alternatively use
+the operator norm of the difference of dilated isometries with
+isolated records as in~\cref{rc:sec:q}.
+\item For a \emph{periodic drive}, during each stage of duration
+$L$ apply the reference updates at independent Poisson rings of
+rate one at each site. If $E_x$ denotes the corresponding channel,
+the reference generator is $\sum_x(E_x-\id)$. Add local Lindblad
+terms $\mathcal K_X(v)$ with
+\begin{equation}\label{ms:eq:drive}
+  \sup_{s,y}\int_{\text{stage }s}
+       \sum_{\substack{X\ni y\\ |X|\ge k}}\|\mathcal K_X(v)\|_\diamond
+          \,dv\le\eps\tau(k).
+\end{equation}
+We take $L$ sufficiently large, fixed independently of $m$.
+\item In the \emph{autonomous memory} use a single bank. Now $E_x$
+reads the neighbourhood and overwrites the central symbol in place,
+using Kraus operators $\ket{u^{x\gets F_x(u)}}\bra{u}$. Use the
+same generator as for the periodic drive but with these updates.
+The bound on the perturbation is
+\begin{equation}\label{ms:eq:auto}
+  \sup_{v,y}\sum_{\substack{X\ni y\\ |X|\ge k}}
+       \|\mathcal K_X(v)\|_\diamond\le\eps\tau(k).
+\end{equation}
+The reference generator is time independent. Time-dependent noise
+is included in the upper bounds.
+\end{enumerate}
+
+All generators are bounded and piecewise continuous in finite volume.
+A Hamiltonian term $H_X$ costs at most $2\norm{H_X}$ in the generator
+norm. Terms may be sums of jump and Hamiltonian generators.
+The infinite-volume bounds hold for local limits of these systems,
+in particular for finite-depth local circuits and for the
+infinite-volume generators discussed in \cref{ms:sec:limit}.
+No uniform bound on the diameter of the sets is needed for the
+finite-volume estimates.
+
+Start with both banks ordered, or with the single bank ordered.
+Read the current bank in its basis. In the first two models we can
+also measure predetermined subsets at stage ends. For the autonomous
+memory take any finite schedule of basis observations. A bound
+through time $H$ means one experiment with these observations,
+including their effect on the state. It also bounds failure at any
+one specified readout when that is the only measurement made.
+
+\subsubsection{What is sharp}\label{ms:sec:main}
+Throughout, constants may depend on the fixed rule, the tail, $L$
+and the fraction in a readout test. The geometry of a row is that
+of a line parallel to a coordinate axis. Call a readout bad if at
+least a fraction $\theta$ of its symbols are wrong, with any fixed
+$0<\theta\le1$. In particular a tie is counted against a majority
+decoder.
+
+\begin{theorem}[Stability and lifetime]\label{ms:thm:main}
+For the power tail take $p>d$. For all sufficiently small $\eps$
+the probability of a bad readout in the full array or in any row of
+the torus, at any of the scheduled times through $H$, is bounded by
+\begin{equation}\label{ms:eq:main}
+  C(1+H/m)
+  \begin{cases}
+   \eps m^{d-p}+e^{-c m} &\text{for the power tail},\\
+   \eps e^{-c m^\alpha}+e^{-c m} &\text{for the stretched exponential}.
+  \end{cases}
+\end{equation}
+In the circuit the last $e^{-c m}$ in each line can be omitted.
+On the infinite lattice the probability that any fixed site is
+wrong is at most $C\eps$, uniformly in time. On a torus one can
+add the right hand side of \eqref{ms:eq:main} to this single-site
+estimate.
+\end{theorem}
+
+\begin{theorem}[Converse]\label{ms:thm:converse}
+In each dimension $d\ge2$ and each implementation there are
+translation invariant perturbations obeying the corresponding
+channel or generator bound for which the all-one state is absorbing
+and the expected time to reach it from all zeros is at most
+\begin{equation}\label{ms:eq:converse}
+   C m+C\eps^{-1} m^{1-d}/\tau(d m).
+\end{equation}
+For circuits the perturbation here is measured in channel diamond
+distance. For the isometry version our lower examples need not be
+of that size. At the power $p=d$, arbitrarily small translation
+invariant perturbations on $\Z^d$ can make the probability of a
+zero at any prescribed site tend to zero from every preparation.
+They leave only the all-one invariant state at complete periods,
+or in continuous time. They also satisfy the looser bounds with
+$p<d$.
+\end{theorem}
+
+Thus, with fixed sufficiently weak noise, the time to lose a fixed
+amount of reliability in the worst case grows as $m^{p-d+1}$ for
+$p>d$. For the stretched exponential its logarithm grows as
+$m^\alpha$. The lower examples concern the broad noise class,
+which includes dissipation. No sharpness assertion for a purely
+Hamiltonian class is intended here. For the norm of a coherent
+isometry change, a sharper circuit result in~\cref{sec:ct}
+has critical power $d/2$. At $p=d$ a positive stability
+threshold fails even for an arbitrarily small total local rate.
+The examples on the torus and on the infinite lattice will use
+different choices of the distribution of sizes.
+
+\paragraph{Inputs and proof strategy.}
+We use the deterministic explanation graph in \cref{cr:sec:packing,cr:sec:sync}, and recall how it is used below. The historical labels
+are those of \cref{rc:sec:q} for two banks and
+\cref{cr:sec:poisson} for one. We prove a projection bound that
+allows large correlated perturbations without a probability law
+on their locations. No hierarchical construction is needed for
+\cref{ms:thm:main,ms:thm:converse}. For the chain application we specify
+the deterministic input from~\cite{gacs86} in \cref{ms:sec:chain}.
+
+
+\paragraph{The square-lattice result in Lean.}
+For a finite list of disturbances, let each disturbance $i$
+affect a prescribed set of updates and have cost $b_i$.
+The probability that all members of any prescribed finite
+sublist occur must be at most the product of their costs.
+At each update the sum of costs for incident disturbances
+affecting at least $k$ updates is bounded by $\rho k^{-p}$.
+Uniformly in the list, time and site, the error from the
+all-one start under resets to zero becomes arbitrarily small
+with $\rho$ exactly when $p>2$. This is
+\texttt{Gacs.Bursts.stable\_iff} in~\cite{lean}. The lower
+example uses independent disturbances at selected times and
+drives the error at the origin arbitrarily close to one.
+For the isometric circuit the sufficient implication at $p>2$
+is \texttt{Gacs.Hybrid.Power.site\_threshold}. These proofs
+use a discrete choice of scales and a slightly larger count
+of the possible regions. They concern uniform single-site
+stability. The continuous-time estimates and the lifetime law
+of \cref{ms:thm:main} are proved here by analytic arguments.
+
+\subsection{Large interactions on a family of regions}\label{ms:sec:cover}
+
+A possible error explanation will specify locations for many
+violated tests. At a rough resolution we only need to locate these
+tests within a larger region. We first prove a general estimate
+for such families. The parameter $D$ below will be $d+1$ for
+walks in space and time. It need not be an integer.
+
+\subsubsection{Records, norms and tests}
+Use a finite ordered evolution with final classical labels,
+starting from a vector or density matrix of norm one. Include
+records in the output. For vectors we use the Hilbert norm and
+for density matrices the trace norm. Selecting any event on the
+labels at the output is a contraction. For the actual evolution the
+probability of that event is the squared selected norm for vectors,
+or the selected norm for density matrices. In either case it is at
+most the norm. Within an expansion we use just the norm, even for
+signed terms.
+
+Each operation $o$ is a contraction, as is its reference.
+Its difference from the reference has norm at most $b_o$.
+We allow a continuous part consisting of perturbing Lindblad
+generators added to a reference generator. Any subfamily of the
+perturbations can be omitted, leaving a contractive propagator on
+every time interval. Here $o$ includes the time of insertion and
+sums over $o$ include integration. The cost is the norm of the
+insertion at that time. Independent classical clocks, if present,
+are fixed first. The applications in this work have only finitely
+many operations or bounded integrable generators in a finite
+experiment.
+
+Take a finite set of tests $\mathcal U$ on the labels. The list of
+operations that can affect a test is meant in the following precise
+sense. Assign each operation a set $J_o$ of tests. If all operations
+incident to a test have their reference actions, the selected output
+for failure of that test is zero. This must hold also with differences
+and insertions elsewhere. For continuous perturbations the reference
+action of a term means its omission. The condition is required for
+the subfamilies and expansions used here, including the case that
+we retain arbitrary subsets of the other perturbations. In particular
+it is a statement about the support of the output, not about
+probabilities of faults occurring at particular operations.
+
+Let $V$ be a region of test locations, with volume $|V|$ in units
+specified by the application, and write $\mathcal U(V)$ for its
+tests. Several tests may belong to one location. For
+$A\subseteq\mathcal U(V)$ put $d_o(A)=|J_o\cap A|$.
+Suppose that for every such $A$ and every $k\ge1$,
+\begin{equation}\label{ms:eq:incident}
+ \sum_{o:d_o(A)\ge k} d_o(A)b_o\le C_0\eps |V|\tau(k).
+\end{equation}
+It suffices to have this for the regions used below. Changing the
+argument of the tail by a fixed factor only changes constants,
+including $a$ in the stretched exponential.
+
+\subsubsection{How much precision is needed?}
+For an integer $n\ge1$ let $\mathcal F_n$ be a family of sets
+of test locations. All its members are contained in a common
+region of volume $\le C_0 n^D$. For $1\le R<n$ suppose that we
+have a list of at most $\exp(C_0n/R)$ regions of volume at most
+$C_0 n R^{D-1}$ such that each member of $\mathcal F_n$ is a
+subset of at least one listed region. For $R\ge n$ use just
+the common region. The lists may depend on the fixed clocks.
+The constants are uniform. The following bound concerns the
+\emph{existence} of a member with many failures.
+
+\begin{theorem}[Resolution bound]\label{ms:thm:cover}
+Assume \eqref{ms:eq:incident} and the covering property above, with
+$D>1$. Fix any $\delta>0$. For $p>D-1$ in the power case, or
+for any $a,\alpha$ in \eqref{ms:eq:tails} in the other case, the norm
+selected by the event that some member contains at least $\delta n$
+distinct failed tests is at most
+\begin{equation}\label{ms:eq:cover}
+   \begin{cases}
+      C\eps n^{D-1-p} & \text{for the power tail},\\
+      C\eps e^{-c n^\alpha} & \text{for the stretched exponential}.
+   \end{cases}
+\end{equation}
+This holds for all $0<\eps\le\eps_0$ and also when the event is
+further restricted.
+\end{theorem}
+
+\begin{proof}
+The key quantity in this proof is the number of \emph{remaining}
+tests that a term could affect. In particular we do not have to
+assume that all the sites of a large interaction fit within a
+geometric ball of comparable diameter.
+
+For a set $A$ of remaining tests in the common region, let
+$B(A,l)$ be the event that some member of the family contains at
+least $l$ failed tests in $A$. In the middle of the argument some
+gates have been replaced by their references and some insertions
+or differences, divided by their costs, have been fixed. Terms of
+zero cost may be dropped. No fixed difference or insertion is
+incident to $A$. The rest of the evolution is still contractive,
+and the zero-output condition above still applies to tests in $A$.
+Write $q_j=2^j$ for $j\ge0$.
+At level $j$ every remaining perturbation has $d_o(A)\le q_j$.
+We prove a bound on the norm selected by $B(A,l)$ of the form
+\begin{equation}\label{ms:eq:induction}
+           \min\{1,\exp[-s_j(l-n h_j)]\},
+\end{equation}
+where $s_j>0$ decreases with $j$. With no incident operations
+left the bound is zero for $l>0$ and one otherwise. Use this
+as level $-1$ with $h_{-1}=0$.
+
+At level $j$ take the list at resolution $R_j$. For each listed
+region $V$ replace $A$ by $A'=A\cap\mathcal U(V)$ and restrict
+the event to members contained in $V$. We may sum the selected
+norms over this list. For instance, assign each accepted label to
+the first suitable region, and use the triangle inequality. Expand
+exactly the operations with
+\begin{equation}\label{ms:eq:bin}
+          q_j/2 < d_o(A') \le q_j.
+\end{equation}
+At $j=0$ this means all incident operations. Each discrete gate is
+written as its reference plus the difference. For continuous
+generators use the ordered Duhamel expansion in these terms,
+retaining all others in the propagators. If a list $B$ of
+differences or insertions is taken, remove
+$\bigcup_{o\in B}J_o$ from $A'$. The cap on the remaining
+incidences is now at most $q_j/2$. In the selected event at least
+$l-\sum_{o\in B} d_o(A')$ failures remain. This argument is
+pointwise in the recorded labels. No independence or positivity
+for the summands is required.
+
+Use the preceding bound with the new set, weakening its slope to
+$s_j$. The cap by one in \eqref{ms:eq:induction} permits this even
+for negative excess. The resulting bound, before summing over
+$B$, is
+\[
+   e^{-s_j(l-nh_{j-1})}
+          \prod_{o\in B} b_o e^{s_j d_o(A')}.
+\]
+Summing multiplies the first factor by at most
+$\exp(\sum_{\eqref{ms:eq:bin}} b_o e^{s_jd_o(A')})$.
+For gates this uses $1+x\le e^x$. For the ordered integrals,
+the integral of a product of the same scalar rate over the ordered
+simplex is $1/r!$ times the integral over the cube at order $r$.
+These estimates also prove absolute convergence. By
+\eqref{ms:eq:incident} the sum in the exponential is at most
+\[
+   C\eps n\,\min(R_j,n)^{D-1}
+            \tau(\lceil q_j/2\rceil)e^{s_j q_j}/q_j.
+\]
+The divisor $q_j$ comes from charging each operation to \emph{all}
+its incidences in $A'$. Including the size of the list, we may
+therefore take
+\begin{equation}\label{ms:eq:loss}
+ h_j-h_{j-1}=
+ C\left(\frac{\ind_{\{R_j<n\}}}{s_j R_j}
+     +\frac{\eps \min(R_j,n)^{D-1}
+            \tau(\lceil q_j/2\rceil)e^{s_j q_j}}{q_j s_j}\right).
+\end{equation}
+Contractivity before expansion restores the cap by one.
+
+Here are explicit choices making $\sum_j(h_j-h_{j-1})\le\delta/2$.
+First set $\eps=\eps_0$. For the power tail choose $\nu,\sigma>0$
+so small that $(1+\nu)(D-1)+\sigma<p$. Put
+\[
+ R_j=K q_j^{1+\nu},\qquad
+ s_j=\sigma(1+\log q_j)/q_j.
+\]
+The sum of the first terms in \eqref{ms:eq:loss} is $O(1/K)$. For
+fixed $K$ the sum of the second terms is $O_K(\eps_0)$ by a
+geometric series. For the stretched exponential take $R_j=Kq_j$,
+$s_j=\sigma q_j^{\alpha-1}$ with $0<\sigma<2^{-\alpha}a$.
+The first terms sum as $K^{-1}\sum_j q_j^{-\alpha}$ and the
+second sum still converges. In both cases choose $K$ large and
+then $\eps_0$ small. For smaller $\eps$ add
+$q_j^{-1}\log(\eps_0/\eps)$ to $s_j$. This preserves monotonicity
+and cannot increase either term.
+
+Finally choose a fixed small $\lambda>0$ and take the last $q_j$
+to be the largest dyadic integer at most $\lambda n$. First omit
+all operations with more than this many incidences in the common
+region. Replacing them by their references costs at most
+$C\eps n^D\tau(q_j)/q_j$ in the selected norm by ordinary
+telescoping, or by Duhamel with one difference between two
+contractive evolutions. This quantity satisfies \eqref{ms:eq:cover}
+since $q_j>\lambda n/2$. For the remaining evolution use
+\eqref{ms:eq:induction} with $l=\delta n$. Choose $\lambda$ so small
+that $\delta/(2\lambda)\ge1$ and, in the power case,
+$\sigma\delta/(2\lambda)>p$. The exponent gives the factor
+$\eps/\eps_0$ and at least the decay in \eqref{ms:eq:cover}.
+For $\lambda n<1$ omit all operations with any incidence at all,
+using \eqref{ms:eq:incident} and increasing $C$ for these bounded $n$.
+\end{proof}
+
+The cap in \eqref{ms:eq:induction} is important. Carrying the full
+count of fine paths as a multiplicative loss to the largest scale
+would cost an exponential in $n$ even when a single operation
+could pay for every mark on the path.
+
+
+\subsection{From channels to tests}\label{ms:sec:tests}
+For \eqref{ms:eq:incident} it is useful to have control in diamond
+distance even when the output records are not observed. We first
+give the needed local fact. Constants in it depend on the
+reference operation, but are independent of the size of a
+perturbation's support.
+
+\begin{lemma}[Recording a perturbed channel]\label{ms:lem:record}
+Suppose a reference channel has a dilation
+$V^0=\sum_{j=1}^r K_j\otimes\ket j$. Suppose there are unit
+vectors $a_j,b_j$ with $K_i a_j=\ind_{i=j}b_j$.
+For any channel at diamond distance at most $u$ there is an
+instrument with labels $1,\ldots,r,*$ having that channel as
+its sum. Its diamond distance as a channel with a classical
+output from the reference instrument (zero at $*$) is at most
+$C_r u$.
+\end{lemma}
+\begin{proof}
+Take a Stinespring isometry $V$ for the new channel $\Phi$.
+Put $e_j=(\bra{b_j}\otimes I)V a_j$. For every input unit vector
+$x$,
+\[
+    (I\otimes\bra{e_j})Vx=\Phi(\ket{x}\bra{a_j})b_j .
+\]
+The corresponding reference expression is $K_j x$.
+Thus the operator on the left is within $u$ in norm of $K_j$.
+Taking $x=a_i$ and testing against $b_i$ shows that the Gram
+matrix of the $e_j$ differs from the identity in norm by at
+most $ru$. If $ru\le1/2$, multiply the column of vectors on
+the right by the inverse square root of this Gram matrix to get
+orthonormal vectors $f_j$ with $\norm{e_j-f_j}\le C_r u$,
+by spectral calculus on $[1/2,3/2]$. Measuring these directions
+in the environment gives operators $K'_j$ within $C_r u$ of
+$K_j$. The diamond distance of the two maps for label $j$ is at
+most $2\norm{K'_j-K_j}$ by telescoping. The residual outcome has
+diamond norm $\|I-\sum_j K_j^{\prime *}K'_j\|\le C'_r u$, by the
+norm formula for a completely positive map. Sum these estimates.
+For $ru>1/2$ the bound follows from distance at most two with
+a larger constant.
+\end{proof}
+
+The hypothesis holds for \eqref{ms:eq:gate} by using the input basis
+labels, tensored with any fixed spectator vector. The same is
+true for an isometric spectator channel and for an identity gate.
+In particular even an enormous idle perturbation needs just the
+rank-one reference. The construction measures a dilation on its
+fresh environment only. Discarding its record reproduces the
+actual channel. A protocol in which the physical spins are
+measured in addition is a different protocol.
+
+\subsubsection{Circuit}
+Use the last measurement at a measured site and stage, and for
+unmeasured intermediate values use the central input of the next
+update at that site. Give $*$ any default letter. The initial
+values are prescribed, and the last values can all be measured.
+For a test of the update at $x$ in stage $s$, take the operations
+touching the input sites or $x$ in stage $s$ and those touching
+$x$ in stage $s+1$ if present. If all these are ideal the
+comparison cannot fail. Indeed, the basis projections on each
+input agree in any nonzero term with the recorded central read
+or the previous measured value. The prescribed output in
+\eqref{ms:eq:gate} survives to its measurement or next central read.
+These are identities on basis vectors or matrix units even in the
+presence of arbitrary maps on other sites and a common bath.
+The records, once written, are isolated. This verifies the
+zero-output condition in \cref{ms:sec:cover}.
+
+Each operation touches at most $C|X_o|$ tests, and at any test
+the sum of costs from supports of size at least $k$ is at most
+$C\eps\tau(k)$ by \eqref{ms:eq:tailsum} and \cref{ms:lem:record}.
+Summing over tests in any region gives \eqref{ms:eq:incident}
+with the volume in site-stages. For an isometric perturbation
+use the original isolated records on the final vector and skip
+\cref{ms:lem:record}.
+
+\subsubsection{Poisson clocks and segments}\label{ms:sec:segments}
+The generator $\sum_x(E_x-\id)$ is realized by independent
+rate-one Poisson clocks. Apply the instrument for $E_x$ at a
+ring, and evolve with the perturbation between rings. Averaging
+this evolution and forgetting the records gives the prescribed
+generator, by conditioning on a short time interval. The times
+are sampled independently of the state, since each entire
+instrument preserves trace.
+
+At each site, for each physical bank, start a segment at time
+zero and immediately after every overwrite of that register.
+End it at the next such overwrite or the observation horizon.
+Its prescribed label is the initial one or the recorded output
+of the opening update. Call a segment bad if a read of the
+register in this segment disagrees with this label. Count also
+a measurement and the old value read by the closing update.
+No read means no discrepancy. A segment is declared correct if
+its label is ordered and it is not bad. These declarations may
+use later records. This poses no condition on what the dynamics
+can know.
+
+For the autonomous memory group time into slots of length $L_0$,
+a sufficiently large constant. For the drive a slot is two
+successive stages of length $L$. Number slots consecutively,
+assigning openings at zero to the first slot. One may complete
+the last slot with unused time and clocks, since the additional
+trace-preserving operations do not affect earlier recorded
+outcomes. If necessary use an actual measurement for the last
+readout before completing the slot.
+
+Test badness of each segment of length at most three slots
+(in units of elapsed time). Its location is the site and slot
+of opening. Several tested segments can open in one slot.
+The operations incident to this test are exactly the perturbations
+touching its site during its interval. The reference instruments
+preserve the basis label up to the next overwrite, so inconsistent
+reads give zero, also with arbitrary insertions elsewhere.
+At any time a term on $X$ touches at most $2|X|$ current segments.
+For $\mathcal U(V)$ as in \cref{ms:sec:cover}, integrate over the
+indicated slots and three following slots at each site of $V$.
+Even if there are many openings per slot, the intervals are
+disjoint for each physical register. Thus \eqref{ms:eq:incident}
+follows from \eqref{ms:eq:drive} or \eqref{ms:eq:auto} with volume
+measured in site-slots and constants independent of the clocks.
+
+Longer bad segments will be counted by clock vacancies. A segment
+longer than three slots contains a whole later slot in which its
+register was never overwritten. Charge the first whole slot
+strictly following the opening slot. For a fixed site and bank
+such charges are distinct. In a drive a vacancy concerns the stage
+overwriting that register. The probabilities of vacancy are
+$e^{-L_0}$ or $e^{-L}$, independently at distinct site-slots
+and, for the drive, distinct banks.
+
+\paragraph{A bound retaining the small rate.}
+For a fixed region in a space-time box of side $C n$ we will
+also use the event of any genuinely bad segment opening in this
+box, regardless of length. Given the clocks its probability is
+at most $C\eps V_n$, where $V_n$ is the sum, over sites and
+banks in the box, of the number of slots in the time interval
+plus one and the number of further slots until the next
+overwrite after the interval. Indeed omit perturbations touching
+these segments and telescope once. Each waiting time is bounded
+by one plus a geometric variable of fixed parameter, so
+\begin{equation}\label{ms:eq:second}
+    (\E V_n^2)^{1/2}\le C n^{d+1}.
+\end{equation}
+This estimate also applies with a horizon cutting the intervals
+short. Consequently if a clock event of probability at most
+$e^{-c n}$ is necessary in addition, Cauchy--Schwarz gives a bound
+$C\eps n^{d+1}e^{-c n/2}$. We use this observation when summing
+over explanations of a wrong individual site.
+
+
+\subsection{From a wrong readout to a short walk}\label{ms:sec:geometry}
+
+For a prescribed ordered state, let $P_j$ be finite sets of
+offsets such that correct inputs on any one $P_j$ suffice for a
+correct output. In the circuit the geometric requirement is that
+there are linear forms $L_j$ with
+\begin{equation}\label{ms:eq:polar}
+          \sum_j L_j=0,\qquad \sum_j\min_{v\in P_j} L_j(v)>0.
+\end{equation}
+For the two continuous models we use the sufficient condition
+\begin{equation}\label{ms:eq:async}
+ L_j(v)\ge1\quad(v\in P_j\setminus\{0\}),\qquad
+            0\notin P_{j_*}\text{ for at least one }j_*,
+ \qquad\sum_j L_j=0 .
+\end{equation}
+In \eqref{ms:eq:rule} for the zero background take
+$P_0=\{e_i:1\le i\le d\}$ and $P_i=\{0\}\cup(P_0\setminus\{e_i\})$,
+with $L_0=\sum x_i$, $L_i=L_0-(d+1)x_i$. For the one background
+any two of $0,e_1,e_2$ suffice, so use the same construction on
+the first two coordinates. Thus \eqref{ms:eq:async} works in both
+cases.
+
+\begin{lemma}[Walk witnesses]\label{ms:lem:walk}
+A wrong output has, on the spatial lift of a torus or on the
+infinite lattice, a walk starting at the space-time observation
+and making at most $C l$ bounded steps through $l\ge1$ marks.
+The steps have bounded displacement also in time, measured in
+stages or slots. Marks on the lift are distinct tests of
+\cref{ms:sec:tests}, or clock vacancies, with bounded multiplicity
+allowed for the latter. In the two continuous models the walk
+comes with at least one genuinely bad segment opening within
+$C l$ of the observation. On any portion of spatial span less
+than $m$ in each coordinate the same distinctness and multiplicity
+bounds hold after projection to a torus.
+\end{lemma}
+
+\begin{proof}
+For a synchronous circuit this is the deterministic graph
+lemma in \cref{cr:sec:sync}. A wrong unmarked site has a
+wrong predecessor in each $P_j$. We recall some details for the
+modifications needed below. Place one distinguished point of each
+colour $j$ at the root. Group points at the same time by
+connectivity along predecessor arrows using that time and earlier
+times only, ignoring orientation. In each cluster of the recursion
+follow one arrow of colour $j$ from the $j$th distinguished point.
+Connect the resulting earlier clusters by a minimal tree of links,
+each link joining two predecessors of one point in the parent
+cluster. In each child use the arriving point of colour $j$ if
+present. Otherwise use the endpoint there of the link towards
+the child containing that arrival. Distinct parents have disjoint
+children. A marked terminal is a singleton with no predecessor.
+There are $l-1$ links for $l$ terminals, and the retained graph
+is connected because every link separates arriving colours.
+
+At a node give the distinguished points $v_j$ the value
+$\sum_j L_j(v_j)$, evaluating only spatial coordinates. The sum
+of child values equals the parent value plus the sum of the
+increments along the chosen arrows, up to a bounded error per
+link. In fact the extra terms split by links into sums of forms
+on the difference of their two endpoints, since the forms sum
+to zero. The root and terminal values vanish. By \eqref{ms:eq:polar}
+the number of internal nodes is therefore at most $C(l-1)$.
+A walk around a spanning tree gives the assertion. We may
+insert a pause for each mark.
+
+For the drive, take as a layer the end of each two-stage slot
+and declare a site correct when both current segments there
+are correct. Mark a site in that layer if a bad segment opened
+during the slot at that site or at an argument of its rule.
+At time zero mark sites with a bad initial segment. Away from
+marks, if all required clocks rang, the new correctness at $x$
+is forced by any one set
+\[
+                    P_j\ \cup\ (P_j+P_j).
+\]
+Indeed the first stage has correct outputs at $x$ and all its
+$P_j$ arguments, and these give the second output. The first
+output is retained in the other bank, so an incorrect actual
+read at either stage end implies failure of the layer test.
+Repetitions of a write within the stage obey the same implication.
+Here the required clocks are the first-stage updates at $x$ and
+its arguments and the second-stage update at $x$. These enlarged
+sets still satisfy \eqref{ms:eq:polar} by \eqref{ms:eq:async}.
+
+If a required clock is absent, correctness on the entire fixed
+two-step neighbourhood still suffices, because an unchanged
+register keeps its previous segment. At such an unmarked wrong
+point use an arrow to any wrong predecessor in this larger set
+for every colour. In the sum of increments the loss is bounded
+per distinguished point using such an arrow. Each point is used
+for at most the fixed number of colours, and a missing clock
+can be responsible for only a bounded number of points in its
+layer. Adding the corresponding vacancy marks thus restores the
+linear edge bound. No arrow stops merely because a clock was
+missing. Every terminal has a genuinely bad opening within
+bounded distance. If a terminal uses a long bad segment, charge
+its vacancy as in \cref{ms:sec:segments}. Each segment can be used
+by only a bounded number of nearby sites. Keep one copy of a
+repeated test, absorbing the factor into $C$. Connect charges to
+their points by bounded edges.
+
+For the autonomous system use the actual ring order as fine
+layers, with idle ticks at observations and slot ends. A ring
+that opens a bad segment is marked. Other rings have the
+sufficient sets for segment correctness, and idles preserve it.
+The unrestricted-idle version of the graph lemma of
+\cref{cr:sec:sync,cr:sec:poisson} gives $O(l_0)$ edges and
+$O(l_0)$ groups of parallel vertical runs for $l_0$ terminals,
+with one distinguished idle run in each group and disjoint
+distinguished idle points. This follows from the same value
+sum: a nonvertical step pays at least one by \eqref{ms:eq:async},
+and in a string of all-vertical single-child steps the colour
+$j_*$ must idle. After passing to slots, charge every full
+interior slot of this idle run to a vacancy. There are at most
+two extra slot boundaries per group besides these charges.
+The requests are distinct because every slot has a tick.
+As for the drive, account for long bad segments by adjacent
+vacancies. This gives the asserted walk and at least one true
+bad opening. All the constructions respect the lift, since in
+a piece of spatial span less than $m$ no site has two different
+lifts. Several segment openings in the same site-slot are
+distinguished by their actual ring indices.
+\end{proof}
+
+\subsubsection{Localizing and combining the walks}\label{ms:sec:join}
+
+A family of walks of at most $C n$ steps with bounded space-time
+increments and starting in a box of side $C n$ satisfies the
+covering hypothesis with $D=d+1$. To see this, divide a walk
+into pieces of $\lceil R\rceil$ steps. Specify the grid box of
+side $\lceil R\rceil$ containing the first point of each piece.
+The number of choices at the start is at most $C'(1+n/R)^D$,
+and subsequently at most a constant per piece. Enlarge each box
+by a constant factor to contain the piece. This uses total volume
+$O(n R^{D-1})$ and logarithmic count $O(n/R)$. The same estimates
+hold after projection. The whole family fits in one enlarged
+box of volume $O(n^D)$.
+
+If the walk must contain $\delta n$ distinct vacancies, the
+probability is at most $e^{-c n}$ with a sufficiently large
+fixed slot length. Indeed allow all starts in the box and count
+the walks at resolution one. There are only exponentially many
+choices of walk, vacancy types and subsets of the visited points.
+Independence at distinct locations gives the claim, also on a
+torus when the requests are distinct after projection. If the
+walk instead needs $\delta n$ distinct short bad segments, use
+\cref{ms:thm:cover} conditional on the clocks. This deals even with
+unboundedly many possible openings in a slot. The circuit uses
+\cref{ms:thm:cover} alone.
+
+For a wrong single site in infinite volume, group $l$ in
+\cref{ms:lem:walk} by $n\le l<2n$ with dyadic $n$. Either the
+short tests or the vacancies have cardinality at least
+$\delta n$, with a fixed $\delta>0$. For vacancies use also
+\eqref{ms:eq:second}, since a genuine bad opening is required in
+the enlarged box. The estimates are summable over the dyadic
+scales with sum $O(\eps)$ for $p>d$ or for the stretched
+exponential. This last summation explains the strict inequality
+on the power.
+
+\begin{lemma}[A common large event]\label{ms:lem:common}
+If a row of the torus has at least $\theta m$ wrong symbols at
+an observation, there is a walk of at most $C m$ steps anywhere
+in the observation horizon, with at least $c m$ distinct failed
+tests or vacancies on the physical lattice. The same is true
+for an entire array with wrong fraction at least $\theta$, and
+for any single witness of size $l\ge c_0m$ for fixed $c_0>0$.
+The constants can depend on $\theta,c_0$.
+\end{lemma}
+\begin{proof}
+For large $m$, cut a long walk, including its pauses for marks,
+into consecutive pieces of length $\lfloor m/(2R_0)\rfloor$,
+where $R_0\ge1$ bounds one spatial step. Keep the last piece
+even if short. For $l\ge c_0m$ there are at most $C l/m$
+pieces. A piece with at least $c m$ marks has the required
+property after projection by \cref{ms:lem:walk}.
+
+Choose $c_0$ small enough that all shorter witnesses have span
+less than $m$. Keep such witnesses from the wrong sites of one
+row in decreasing order of size, skipping a witness if its
+physical marks meet any already kept. A kept witness of size
+$l$ can be responsible for at most $C l$ of the sites of the row:
+an intersecting shorter witness starts within distance $2C l$.
+Thus the kept sizes sum to at least $c' m$. Stop as soon as
+this happens, so the sum is also at most $C'm$. Join the
+selected roots along the row and make a return trip around each
+selected walk. Keep only the original marks. This costs $O(m)$
+steps in all, with at least $c m$ distinct physical marks. An
+array with wrong fraction $\theta$ has such a row. Bounded
+values of $m$ are covered by increasing the constants and
+retaining one mark.
+\end{proof}
+
+\begin{proof}[Proof of \cref{ms:thm:main}]
+Partition the horizon into slabs of $m$ consecutive time units,
+enlarging each by $C m$ on each side, in stages or slots as
+appropriate. There are at most $C(1+H/m)$ slabs. Each walk in
+\cref{ms:lem:common} fits one enlarged slab, with its starting
+coordinates in a box of side $O(m)$ on a lift. Use the covering
+estimate and the vacancy bound with $n=m$ once per slab. No
+further factor is required for the number of observations or
+the number of rows. For a single site all shorter walks have
+injective lift and the infinite-volume summation applies.
+On a bounded torus, a circuit failure needs a genuine error
+and can be bounded by direct telescoping within a slab or the
+short walk argument. This proves \eqref{ms:eq:main}.
+\end{proof}
+
+
+\subsection{A disturbance with the critical tail}\label{ms:sec:lower}
+
+A cross at a point is the union of the coordinate lines through
+it. Ones on such a cross persist, since the centre and its
+forward neighbour along the same line suffice. In the drive
+we set the cross to one in \emph{both} banks. In the circuit
+it suffices to set the output bank at a stage end. One full
+synchronous update then produces the cross in the other bank.
+
+\begin{proof}[Finite part of \cref{ms:thm:converse}]
+At each possible centre on the torus reset the cross to one
+at rate
+\[
+                 r=c\eps\,\tau(dm)/m.
+\]
+Use independent Poisson jumps in continuous time, and independent
+reset channels with probability $r$ at the end of each circuit
+stage. A site is in at most $dm$ crosses and the support size is
+at most $dm$, also when resetting two registers at each site.
+Since a reset minus the identity has diamond norm at most two,
+these operations satisfy the bounds for sufficiently small $c$.
+In the drive absorb the fixed stage duration into $c$.
+The mean waiting time to the first cross is bounded by
+$C(1+1/(m^d r))$. Repetition of identical supports, if any,
+is included in the rate.
+
+Measure distances $i_1,\ldots,i_d$ along the positive coordinate
+directions to the corresponding hyperplanes of the centre, using
+residues $0,\ldots,m-1$. Points with at most one positive distance
+are on the cross. Else choose two positive coordinates and decrease
+each separately by one. The two resulting predecessors suffice.
+Induction on the sum of distances gives complete conversion in
+$O(m)$ synchronous steps. For Poisson updates, once these two
+predecessors have permanently become one, wait for the next
+ring. For the drive wait for a complete pair of stages in which
+the site rings in both. The wait is bounded by one extra pair
+plus a geometric number of pairs of fixed parameter. These
+recursive upper bounds can use just the two chosen predecessors,
+so the starting time for a wait depends only on clocks at smaller
+distances. Along any decreasing path the successive waits have
+a common finite exponential moment bound, also conditionally
+on earlier waits when traversed in reverse order. There are at
+most $m^d 2^{dm+1}$ paths from all sites, each of length at most
+$dm$. Applying the exponential moment bound to their sums gives
+a completion time with mean $O(m)$ and a probability at most
+$e^{-c' u}$ of exceeding $u$ for $u\ge C'm$. This proves
+\eqref{ms:eq:converse}.
+\end{proof}
+
+Only the newly ordered phase is needed after conversion.
+Consequently a final measurement of the spins, even a joint
+quantum measurement, cannot distinguish the two preparations
+on the part of the output law already converted. This observation
+concerns the spin state, with no access to an earlier transcript.
+
+\begin{proof}[Infinite part of \cref{ms:thm:converse}]
+Use every sufficiently large dyadic radius $r$. At every centre
+reset the union of its $d$ axis segments of radius $r$ at rate
+$c\eps r^{-d-1}$, with the corresponding probabilities per stage
+for the circuit. These perturbations are independent of each
+other and of the reference clocks. A site is contained in
+$1+2dr$ such crosses of radius $r$. Summing over dyadic scales
+therefore gives the tail at $p=d$. All resets increase the
+ordered binary configuration, in the sense of the usual
+coordinatewise coupling. The diagonal probabilities in the
+quantum models evolve by these classical updates, also from
+nondiagonal inputs, because all the indicated operations map
+diagonal observables to diagonal observables in the adjoint.
+
+Fix a target site and time. For constants $0<b_1<b_2$ small,
+consider resets between $b_1 r$ and $b_2 r$ units of time before
+the observation, and centres whose coordinates relative to the
+site are in $[0,b_3 r]$ for sufficiently small $b_3>0$. The
+units may be pairs of stages for the drive. There are at least
+$c' r^d$ such centres. Each scale with its whole time window in
+the past has probability at least $1-e^{-c''\eps}$ of providing
+a candidate. In the circuit use the integer stages in the
+window. Candidate events at different scales are independent.
+
+For one candidate, ignore all other resets. Had the axes been
+infinite, the decreasing-path estimate above, now with maximum
+distance sum $db_3r$, would give a one at the target by the
+observation with error at most $C e^{-c_1r}$. Here choose
+$b_3$ small compared with $b_1$, and for the drive allow a
+partial first pair of stages. Truncating the axes can affect
+this value only along a path from outside the cross's spatial
+range. For a sufficiently small $b_2$ this is impossible in
+the circuit or the drive, since a drive stage reads only the
+opposite bank. For the autonomous dynamics such a path needs
+at least $r/2$ successive nearest-neighbour rings in time at
+most $b_2 r$. The expected number of paths of length $j$ from
+the target traced backwards is at most
+$((d+1)b_2 r)^j/j!$ by the ordered Poisson integrals, including
+revisits. Summing for $j\ge r/2$ gives an exponential bound for
+small $b_2$.
+
+Choose the candidate of largest available scale by using the
+reset schedules alone. Its scale tends to infinity in probability
+as the observation time grows. Conditional on this choice the
+reference clocks still have their original laws. By monotonicity
+the other resets only help. This proves convergence to one
+at each site, uniformly in the initial state. The argument
+applies to both banks at the final time by allowing one extra
+complete pair. A union bound gives convergence on every fixed
+finite set to a single basis configuration. Since its projector
+has rank one, these reduced density matrices converge in trace
+norm to the pure ordered state. This gives the asserted uniqueness.
+\end{proof}
+
+\subsubsection{Local limits}\label{ms:sec:limit}
+For clarity, the generator assumptions here give local dynamics
+in infinite volume when there is no shared bath, the local terms
+are consistent under restriction (drop the crossing terms), and
+the bounds hold pointwise in time or are replaced by integrable
+pointwise majorants. Indeed
+\[
+  \sup_y\sum_{X\ni y}|X|\norm{\mathcal K_X}_\diamond
+  \le \eps\sum_{k\ge1}\tau(k)<\infty
+\]
+under the pointwise assumption, including in the marginal example.
+The following argument also works with a time-integrable bound
+on each finite time interval. To compare with a finite volume,
+for an observable $A$ use the local seminorm
+$d_y(A)=\sup_{\mathcal M}\|\mathcal M_y A\|$, where $\mathcal M_y$
+runs over maps on the single site annihilating the identity,
+of completely bounded norm at most one. Resetting one site to its
+normalized trace changes $A$ by at most $2d_y(A)$. Hence a
+generator acting on $X$ with norm $b_X$ in the adjoint completely
+bounded norm has action bounded by $2b_X\sum_{y\in X}d_y(A)$,
+by telescoping these resets. The same holds for reference terms.
+
+Evolve backwards over elapsed time $u$ from a fixed local
+observable. In the equation for $\mathcal M_x A(u)$ retain all
+generator terms avoiding $x$ in the contractive propagator.
+The preceding estimate gives
+\[
+ d_x(A(u))\le d_x(A(0))+
+     \int_0^u\sum_y K_{xy}(v)d_y(A(v))\,dv,\qquad
+ K_{xy}=2\sum_{X\ni x,y} b_X .
+\]
+The column sums of $K$ are integrably bounded. Iteration gives
+a common summable majorant for the seminorms from the positive
+ordered series on $\ell^1$, whose norm is bounded by the exponential
+of the integrated column bound. In comparing two volumes by
+Duhamel, the missing terms cost at most twice the integral of
+this majorant times $\sum_{X\ni y,\ X\ {\rm missing}}b_X$ at $y$,
+summed over $y$. This tends to zero by dominated convergence.
+Local instruments can be inserted at any fixed finite set of
+observations. For a layer of on-site measurements with discarded
+outcomes, the product map preserves support and is a contraction,
+so local convergence also follows by approximation. This proves
+the claimed local limits. For the infinite circuit in the example
+the mutually commuting resets at each stage have a locally
+summable rate and the rule itself has finite range, which gives
+convergence directly.
+
+
+\subsection{A different exponent on a chain}\label{ms:sec:chain}
+For one-dimensional storage and clocks we use the two-bank
+circuit or periodic drive, now implementing the rule and structured
+starts of G\'acs~\cite[Section 11]{gacs86}, or the rotating copies
+of \cref{rc:sec:registers}. Here the estimates concern the
+infinite chain. There is no asynchronous claim for this rule.
+
+We state the deterministic input precisely. Use the spatial
+and temporal scale factors $P,S>2$ of~\cite{gacs86}, respectively.
+The descent in the proof of Theorem 1 on p.~54 implies that
+an incorrect symbol needs a failure of sparsity at some level
+$j\ge0$ in a rectangle with sides $O(P^j),O(S^j)$ around the
+query. The implication applies to the second trajectory by a
+one-step time shift. By the disjoint-tile proof in
+\cref{cr:sec:hierarchy}, a failure at level $j$ gives $2^j$
+distinct violated updates in this rectangle. They are the leaves
+of a binary tree of subrectangles. At height $i$ the sides are
+$O(P^i),O(S^i)$, and each parent has at most a constant number
+of choices for the pair of children on the next finer grid.
+This last assertion uses the grids of overlapping double tiles,
+with spacings proportional to $P^i,S^i$. It applies also if
+the top rectangle is allowed to vary inside one larger rectangle
+of comparable sides. At the bottom there are constantly many
+choices of the leaf within a tile. In using several copies, follow
+each copy through the permutation. Any violation of that copy
+requires a violation of the physical update there. These are the
+only facts about the one-dimensional construction used below.
+
+Put
+\[
+             D=\log_2(PS),\qquad \beta=\log_P 2.
+\]
+\begin{theorem}[Interval readout]\label{ms:thm:chain}
+For $p>D-1$ or for the stretched exponential, the probability of
+a wrong symbol at any fixed cell and time is $O(\eps)$ in the
+circuit. For a fixed positive fraction of wrong symbols on an
+interval of $N$ cells at any common time, the bound is
+\[
+ \begin{cases}
+       C\eps N^{-\beta(p-D+1)} &\text{for the power tail},\\
+       C\eps e^{-c N^{\alpha\beta}} &\text{for the stretched exponential}.
+ \end{cases}
+\]
+For the periodic drive add $C e^{-cL}$ in the first statement and
+$C e^{-c L N^\beta}$ in the second, with $L$ sufficiently large.
+The constants in the terms involving $\eps$ may be taken independent
+of $L$ under \eqref{ms:eq:drive}. These conclusions apply also to
+the bit comparison and, at complete periods, the cyclic word
+comparison of \cref{rc:sec:registers}. The power threshold here is sufficient. We
+have no matching necessity result on the chain.
+\end{theorem}
+\begin{proof}
+In the periodic drive choose the recorded value at measured
+sites, using otherwise the central input of the first ring of
+the following stage. Choose an arbitrary default if absent.
+In testing each update first exclude absence of a ring for
+any argument's central update or the writer in this stage, and
+the output's central read in the next stage if needed. A vacancy
+can exclude only a bounded number of tests. For remaining tests
+the argument of \cref{ms:sec:tests} applies, since repeated writes
+of a clean update all give the same symbol. Thus their
+incidences obey \eqref{ms:eq:incident} in site-stages. At least
+half the required violations either remain or are charged to
+vacancies. For the latter case one can count the full witnesses
+at resolution one and their subsets with a constant cost per
+leaf, and use independence at distinct clocks. This gives
+$C e^{-c L n}$ for a family of $e^{O(n)}$ witnesses needing
+$\Omega(n)$ violations. We use this convention for every
+application of \cref{ms:thm:cover} in this proof.
+
+For a single query and height $j$ take $n=2^j$. Truncate the
+binary tree at height $i$ with $2^i\le R<2^{i+1}$. The retained
+part has $O(n/R)$ nodes, so there are $\exp(O(n/R))$ truncated
+trees. The union of the bottom rectangles of such a tree has
+volume $O(nR^{D-1})$. The common box has volume $O(n^D)$.
+Apply \cref{ms:thm:cover} and sum over $j$. This proves the
+single-site statement. The same counting works for any query
+in a fixed interval of length at most $P^j$ in the same layer,
+by the larger top rectangle observation above.
+
+Take $P^K\le N<P^{K+1}$. The preceding argument summed over
+$j\ge K$ already gives the interval bound for all witnesses of
+these sizes. For smaller ones choose witnesses at the wrong
+roots and keep disjoint sets of violated updates in decreasing
+size order as in \cref{ms:lem:common}. A kept witness at height
+$j$ accounts for at most $C P^j$ roots. Therefore for some
+$j<K$ there are at least
+\[
+       M=\left\lceil c_0\,P^{K-j}/b_j\right\rceil,\qquad
+       b_j=(1+\min(j,K-j))^2
+\]
+disjoint witnesses at height $j$. Indeed the reciprocal $b_j$
+sum is uniformly bounded and $c_0$ may be chosen small. Set
+$n=M2^j$. The common region has volume at most
+$C P^K S^j\le C n b_j 2^{j(D-1)}\le C' n^D$,
+using $b_j/M^{D-1}\le C'$ by the exponential growth in $K-j$.
+
+We give the extra counting detail for this family. Cover the
+interval by $O(P^{K-j})$ consecutive pieces of length $P^j$.
+The multiset of $M$ top pieces can be specified in at most
+$\binom{C P^{K-j}+M}{M}\le \exp(C' M\log(2+b_j))$ ways.
+Within each indicated piece use the larger top rectangle and
+the previous tree count. For $1\le R\le2^j/(j+1)$ the extra
+logarithmic count is $O(n/R)$, so both covering bounds still
+hold. For larger $R$ use just the common region. Its volume is
+at most $C_\kappa n R^{D-1+\kappa}$ for any fixed $\kappa>0$,
+since $b_j\le(1+j)^2$ and $2^{\kappa j}$ absorbs every fixed
+power of $1+j$. In particular the full witness count at
+resolution one is $\exp(O(n))$.
+
+Choose $\kappa$ small enough that $p>D-1+\kappa$ in the power
+case. In the proof of \cref{ms:thm:cover} use $D+\kappa$ in the
+loss \eqref{ms:eq:loss} only. The final omission uses the original
+common volume $O(n^D)$ and hence gives the original exponent.
+This bounds the event of the $M$ witnesses, which have $n$
+distinct violations by disjointness. Since
+\[
+         n\ge c_0 2^K(P/2)^{K-j}/(1+K-j)^2 ,
+\]
+summing the resulting bounds over $j<K$ gives the stated
+powers and exponentials after adjusting constants.
+An incorrect comparison requires a wrong symbol on one of two
+moving copies. At fixed time these are the same two copies for
+the entire interval. Split the required fraction between them
+and take a union bound.
+\end{proof}
+\endgroup

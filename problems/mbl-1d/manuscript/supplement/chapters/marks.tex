@@ -1,0 +1,282 @@
+\chapter{Statistics of a growing bath}\label{ch:marks}
+
+\section{A local point process with observable marks}\label{sec:markguide}
+Use the assignment of Theorem~\ref{sun:th:local} in the model \eqref{sun:model}, with $0<\alpha<1/\sqrt2$.
+The additional condition \eqref{sun:reflection} excludes a reflected pair of bath levels about the observation energy.
+
+Write $v=1/12$ for the variance of the fields and set $s_n=2^{-n}\sqrt{2\pi v n}$.
+
+\begin{theorem}[Poisson statistics]\label{sun:th:poisson}
+Suppose \eqref{sun:reflection} holds and the supports of $V_j$ have size $o(j)$.
+At each such $e$ the point process
+\[
+  \sum_{s\in\signs^n}\delta_{(E_n(s)-e)/s_n}
+\]
+converges in distribution to a Poisson process on $\R$ of intensity one.
+There is also a version with marks.
+For fixed Hermitian local observables $A_1,\ldots,A_p$ mark each level by the vector of their expectations in its eigenstate.
+Given the disorder on the first $m=\lfloor\theta n\rfloor$ sites, where $\log 2/L<\theta<1$, the conditional Laplace functionals converge almost surely to those of a Poisson process with intensity
+\begin{equation}\label{sun:marklaw}
+ dx\,\nu(da),\qquad
+ \nu=\operatorname{Law}_{s\sim\mu}
+   \left(\big(\mathcal E_{\dd}(U^*A_rU)(s)\big)_{r=1}^p\right).
+\end{equation}
+Here $\mathcal E_{\dd}$ denotes the trace-preserving projection onto the diagonal algebra.
+In particular the unmarked limiting law is deterministic, while the limiting distribution of the marks can depend on the sample.
+\end{theorem}
+
+\begin{corollary}[Statistics across one spectrum]\label{sun:cor:empirical}
+Assume \eqref{sun:model}, $0<\alpha<1/\sqrt2$ and the support condition of Theorem~\ref{sun:th:poisson}.
+Let $e_{a,n}/\sqrt{vn}\to z_a$ for finitely many deterministic centers with pairwise distinct, nonzero $|z_a|$.
+The conditional Poisson limit of Theorem~\ref{sun:th:poisson} holds jointly at these centers, with spacing units $s_n e^{z_a^2/2}$ and independent Poisson processes for a given limiting intensity \eqref{sun:marklaw}.
+No condition \eqref{sun:reflection} is needed.
+
+Order the energies increasingly as $E_{(j)}$ with the same marks as in Theorem~\ref{sun:th:poisson}, and put $y_j=2^n F(E_{(j)}/\sqrt{vn})$ for the standard normal distribution function $F$.
+For each fixed $k$ the empirical measure of $k$ consecutive spacings
+\[
+ (y_{j+1}-y_j,\ldots,y_{j+k}-y_{j+k-1}),\qquad 1\le j\le2^n-k ,
+\]
+converges weakly in probability to the law of $k$ independent exponential variables of mean one.
+Including the marks on the $k+1$ levels gives the product of this spacing law with the random measure $\nu^{\otimes(k+1)}$ of \eqref{sun:marklaw}.
+\end{corollary}
+
+\section{A superposition of shifted spectra}\label{sun:sec:superposition}
+
+We first prove the conditional Poisson limit for the matrix
+\begin{equation}\label{sun:trunc}
+ H^0_{m,n}=H_m+\sum_{m<j\le n}h_jZ_j,\qquad m=\lfloor\theta n\rfloor,\quad l=n-m,
+\end{equation}
+with $\log 2/L<\theta<1$.
+It is a union of $2^l$ shifted copies of the same spectrum.
+A point with labels $(s,t)\in\signs^m\times\signs^l$ has energy $E_m(s)+t\cdot h$ and, once $m$ includes the supports of all observables, mark
+\[
+ A_m(s)=\big(\inner{\psi_m(s)}{A_r\psi_m(s)}\big)_{r=1}^p .
+\]
+All marks belong to a fixed compact box $\mathcal K$.
+We condition throughout this section on the first $m$ spins, using the first $m$ entries of one infinite disorder sample as $n$ varies.
+
+\subsection{Two properties of the old spectrum}
+Pick $\log 2<\beta<\log 2/\theta<L$.
+By Proposition~\ref{sun:prop:sep} with two copies, we may remove a fraction tending to zero of the old labels so that each retained energy is farther than $\delta_m=e^{-\beta m}$ from every other old energy and every reflected old energy $2e-E_m(s')$.
+In particular $\delta_m/s_n\to\infty$.
+Discarding all descendants of the removed labels has a vanishing conditional probability of affecting any bounded rescaled window.
+Indeed the sum of $l$ independent uniform fields with arbitrary signs has density bounded by $C/\sqrt l$, by Fourier inversion or the estimate below.
+Each descendant therefore costs $O(s_n/\sqrt l)=O(2^{-n})$ in probability.
+
+The second property is the empirical convergence
+\begin{equation}\label{sun:emp}
+ 2^{-m}\sum_{s\in\signs^m}\delta_{(E_m(s)/\sqrt{vm},\ A_m(s))}
+  \ \Longrightarrow\ \mathcal N(0,1)\otimes\nu ,
+\end{equation}
+also valid after removal, with the same normalization.
+To see this, \eqref{sun:corr} gives an $L^2(\mu)$-bounded correction to the sum of the fields, negligible on this scale.
+Under $\mu$ the normalized sum has characteristic function
+$\prod_{b<j\le m}\cos(t h_j/\sqrt{vm})\to e^{-t^2/2}$, since the fields are bounded and their empirical mean square tends almost surely to $v$.
+This remains true conditionally on any fixed finite prefix of signs.
+The marks converge in $L^2(\mu)$ to the functions in \eqref{sun:marklaw} by convergence of $U_m$ and contraction of the diagonal projection.
+Approximate these functions first by bounded functions of a fixed finite prefix to obtain the product limit.
+
+\subsection{Densities for typical lists of signs}\label{sun:sec:density}
+Fix a positive integer $k$.
+Let $T$ be a $k\times l$ sign matrix and write $b_j$ for its columns.
+Call it typical if each $b\in\signs^k$ occurs with frequency within $l^{-1/4}$ of $2^{-k}$.
+By a binomial tail bound the fraction of other matrices is $O_k(e^{-c_k\sqrt l})$.
+For typical $T$ the density $p_T$ of $Th$ satisfies, uniformly in $y\in\R^k$,
+\begin{equation}\label{sun:lclt}
+ (vl)^{k/2}p_T(\sqrt{vl}\,y)
+    =(2\pi)^{-k/2}e^{-|y|^2/2}+o(1).
+\end{equation}
+Here and below errors at fixed $k$ are uniform over the indicated typical matrices.
+In fact the characteristic function after scaling is
+$\prod_{j=1}^l\operatorname{sinc}((b_j\cdot t)/(2\sqrt{vl}))$ with $\operatorname{sinc}(x)=\sin(x)/x$.
+On compact sets Taylor expansion gives convergence to $e^{-|t|^2/2}$ because $l^{-1}TT^T\to I$.
+Choose $k$ independent cube vertices $b^{(1)},\ldots,b^{(k)}$, each repeated at least $c_k l$ times.
+For real $x$, $|\operatorname{sinc}x|\le (1+c x^2)^{-1/2}$ with a universal $c>0$, by the expansion at zero, strict inequality away from zero on compact sets and the bound $1/|x|$ at infinity.
+The product is bounded for large $l$ by
+$C_k\prod_{r=1}^k(1+|b^{(r)}\cdot t|^2)^{-1}$, using $(1+y)^a\ge1+ay$ for $a\ge1$.
+This is integrable and proves \eqref{sun:lclt}.
+The same one-dimensional proof works for any fixed list of signs when $k=1$.
+
+\subsection{The factorial measures}
+For a continuous test function of $k$ marked points with compact support in the energy coordinates, sum over ordered distinct retained labels $(s_r,t_r)$.
+It suffices throughout to consider energies in $e+s_n[-B,B]$ for fixed $B$.
+Write $T$ for the matrix with rows $t_r$.
+If $T$ has full rank, the density of $Th$ is at most one by conditioning on all except a nonsingular set of $k$ columns, whose determinant is a nonzero integer.
+Thus the total contribution from atypical full-rank matrices is
+$O_{k,B}(2^{nk}s_n^k e^{-c_k\sqrt l})=o(1)$ for tests bounded by one.
+
+For typical $T$ all the tail rows are distinct for large $l$.
+There is then no restriction on the $k$ old labels apart from retention.
+For given old labels the density in the rescaled variables on the stated window is, by \eqref{sun:lclt},
+\[
+ 2^{-nk}(n/l)^{k/2}
+ \left[\exp\!\left(-\sum_{r=1}^k\frac{E_m(s_r)^2}{2vl}\right)+o(1)\right].
+\]
+The neglected shift $e+s_n x$ in the Gaussian is harmless uniformly in the old energies, since the Gaussian is uniformly continuous.
+There are $(1+o(1))2^{kl}$ typical matrices.
+After summation over the old labels, \eqref{sun:emp} gives independently in each coordinate the mark law $\nu$ and the energy factor
+\[
+ (1-\theta)^{-1/2}
+ \int_{\R} e^{-\theta x^2/(2(1-\theta))}\,
+           \frac{e^{-x^2/2}}{\sqrt{2\pi}}\,dx=1 .
+\]
+This proves convergence of the typical contribution to integration against $(dx\,\nu(da))^{\otimes k}$.
+
+It remains to treat rank $r<k$.
+Equal tail rows cannot both hit the window with distinct retained labels, by ordinary separation.
+Opposite tail rows cannot do so by reflection separation.
+For the remaining matrices select $r$ independent rows.
+Every further row is a fixed linear combination of these, with coefficients from a finite set depending only on $k$, by using an invertible $r$-column minor.
+Each such combination which is not a signed coordinate must exclude at least one of the $2^r$ possible column patterns of the independent rows.
+Indeed if a linear form takes values in $\signs$ on the full cube, squaring and averaging against the constant and every product of two distinct signs gives squared coefficient sum one and all pairwise products zero.
+Thus the number of matrices is at most $C_k(2^r-1)^l$.
+
+Choose old labels for the $r$ independent rows.
+For each dependent row, its field sum is fixed up to $O_{k,B}(s_n)$ by the requirement that the independent rows hit the window.
+Ordinary separation permits at most one retained old label for that row, determined before the fields are drawn.
+Integrating the independent rows by a minor as above, the entire rank-$r$ contribution is bounded by
+\[
+ C_{k,B}(2^r-1)^l\, 2^{mr}s_n^r
+ \le C'_{k,B}n^{r/2}(1-2^{-r})^l=o(1).
+\]
+The separation after deletion is essential here. Counting a fresh old label freely for each dependent row would lose an exponential factor.
+
+For a nonnegative continuous compactly supported function $f$ of one marked point, apply these factorial estimates to the products of $1-e^{-f}$.
+The alternating finite expansions of the product of $e^{-f}$ over the points bound it from above and below at consecutive even and odd truncation orders by inclusion-exclusion.
+For each fixed order the limit is the corresponding partial sum of
+\[
+  \exp\!\left(-\int(1-e^{-f(x,a)})\,dx\,\nu(da)\right).
+\]
+Taking the order to infinity proves the claimed conditional Laplace limit for \eqref{sun:trunc}.
+Restoring the removed labels changes the bounded functional by $o(1)$ as shown above.
+
+\section{Restoring the couplings at the mean spacing}\label{sun:sec:restore}
+
+At this last step a comparison by the operator norm of the perturbation would require a coupling of order $2^{-n}$.
+We instead estimate each perturbation matrix element with a weight at each of its two energies.
+Here the energy being tested is fixed in advance, so unlike in \eqref{sun:deltapred} there is no distinguished zero field form.
+
+Partition a fixed compact interval of rescaled energies into finitely many cells of positive lengths.
+For a cell with physical endpoints $a,b'$, put $w=2^{-n}e^{-\varepsilon n}$ and
+\[
+ D=H^0_{m,n},\qquad
+ W=\big(w+\min(|D-a|,|D-b'|)\big)^{-1/2}
+\]
+using diagonal functional calculus in the product energy basis.
+Conditional on the first $m$ spins, the chance that any product level is within $w$ of either endpoint is at most $C2^n w$, by integration in one field.
+Write $V=H_n-D$.
+For large $n$ each $V_j$, $m<j\le n$, acts on fewer than $l$ sites, so there is a tail site on which it is the identity.
+Its nonzero matrix elements join two distinct tail rows (spin $j$ flips) which are not opposite (the untouched site agrees).
+Thus the two absolute energies contain linearly independent field forms.
+As in \eqref{sun:weight}, conditioning on all other fields and integrating the two independent columns gives
+\[
+ \E_h\norm{WV_j W}_F^2\le C(1+|\log w|)^2 2^n K^2\alpha^{2j}.
+\]
+Indeed each weight squared is bounded by the sum of the two reciprocal regularized distances to the endpoints.
+The integral of each reciprocal on any fixed bounded interval of a field form is at most $C(1+|\log w|)$ uniformly in the translation.
+Since $L\theta>\log 2$, Cauchy--Schwarz gives, for some $c_0>0$ and all $0<\varepsilon\le1$,
+\[
+ \E\big(\norm{WVW}_F^2\mid\F_m\big)
+    \le C(1+n)^3 2^n e^{-Lm}\le C e^{-4c_0 n},
+\]
+where $\F_m$ is the disorder through $m$.
+Except with conditional probability tending to zero we thus have $\norm{WVW}\le e^{-c_0 n}$ and endpoint distances greater than $w$, simultaneously for the fixed list of cells.
+
+Use the rectangle with real ends $a,b'$ and imaginary heights $\pm(b'-a)$.
+At every boundary point $z$, $\norm{(z-D)^{-1}W^{-2}}\le C$.
+On the vertical sides this follows from the endpoint distances.
+On the horizontal sides the distance to either endpoint on the real line is bounded by $|z-x|+(b'-a)$ for a real spectral value $x$, and $w<b'-a$ for large $n$.
+Factoring by $W^{-1}$ again, no eigenvalue of $D+tV$ crosses the contour for $0\le t\le1$.
+The resolvent difference at $t=1$ has norm at most $Cw^{-1}e^{-c_0n}$.
+The two spectral projections for the cell therefore have the same rank and differ in norm by at most
+\[
+ C(b'-a)w^{-1}e^{-c_0 n}=o(1)
+\]
+when $0<\varepsilon<\min(c_0,1)$.
+All these comparisons were conditional only on $\F_m$.
+
+The unmarked counts for the truncated system on fixed cells converge jointly to independent Poisson counts, by the preceding argument (or by continuous approximation at endpoints of zero limiting mass).
+Consequently their total is tight and the limiting probability of any multiply occupied cell is at most half the sum of squared rescaled cell lengths.
+On single-occupancy cells the projection estimate changes each mark by $o(1)$, since a difference of two rank-one projections has trace norm at most twice its operator norm.
+The rescaled positions change by at most the mesh.
+Use a partition covering the support of a Laplace test, bound the total count first, and then send the mesh to zero using uniform continuity.
+This transfers the conditional Laplace limit to $H_n$.
+The unmarked limit of Theorem~\ref{sun:th:poisson} follows also without conditioning by bounded convergence.
+\hfill$\square$
+
+\section{Statistics at moving energies and consecutive gaps}\label{sun:sec:empirical}
+\begin{proof}[Proof of Corollary~\ref{sun:cor:empirical}]
+Keep $m,l$ from \eqref{sun:trunc} and the exponent $\log2<\beta<(\log 2)/\theta$ used in Section~\ref{sun:sec:superposition}.
+To apply the factorial estimates to several windows we must discard old labels admitting either of the coincidences
+\begin{equation}\label{sun:moving}
+ \big|E_m(s)-\epsilon E_m(s')-b_n\big|\le e^{-\beta m},\qquad
+ b_n=e_{a,n}-\epsilon e_{a',n},\quad \epsilon\in\signs .
+\end{equation}
+For $\epsilon=1,\ a=a'$ only distinct old labels are compared and Proposition~\ref{sun:prop:sep} applies directly.
+In every other case $|b_n|\ge c\sqrt n$ for large $n$.
+
+For one such choice use the two lists $E_j(s)$ and $\epsilon E_j(s')+b_n$, starting at $j_0=\lfloor c'\sqrt n\rfloor$ with $c'$ sufficiently small.
+At $j_0$ no entries from different lists can be within $\delta_{j_0}=e^{-\beta j_0}$, by the bound $\norm{H_j}\le C+j/2$.
+Use the exceptional children of Section~\ref{sun:sec:sep} on the combined lists through step $m$.
+Their expected fraction still satisfies \eqref{sun:exception}, uniformly in the translation $b_n$.
+Indeed the shift estimate is unchanged, and opposite increments have slope difference two in the new field.
+Follow a uniform path in the first list.
+Consider the first subsequent size at which its $\delta_j$-neighborhood meets the second list.
+If the center is nonexceptional, all neighbors in the second list must be exceptional.
+Otherwise the parent already had such a neighbor.
+If in addition its ordinary first-list neighborhood is a singleton, the exceptional fraction in the combined neighborhood is at least one half.
+The neighborhood counting inequality after \eqref{sun:exception} bounds the expected fraction of such centers by a constant times the expected exceptional fraction of the whole list.
+The same bound holds for exceptional centers themselves.
+
+Summing from $j_0$ through $m$ gives an upper bound $Ce^{-c\sqrt n}$ for the probability of such a first encounter on a path having singleton ordinary neighborhoods throughout that range.
+This is summable in $n$.
+Almost surely along a uniform path the ordinary neighborhoods are singletons from some size on by Proposition~\ref{sun:prop:sep}.
+Thus \eqref{sun:moving} excludes only a vanishing fraction of old labels almost surely, by Borel--Cantelli, Fubini and dominated convergence.
+Take the finite union over the centers and signs.
+
+The density argument and rank counting in Section~\ref{sun:sec:superposition} now apply to ordered tuples from the specified windows.
+Equal or opposite tail rows cannot give simultaneous hits after the deletion by \eqref{sun:moving}.
+For all other dependencies the independent rows determine the required old energies to $O(s_n)$, exactly as before.
+For a typical matrix of tail signs the Gaussian factor after averaging the old energy in one coordinate is now
+\[
+ \frac{e^{z_a^2/2}}{\sqrt{1-\theta}}
+ \int_\R \exp\left(-\frac{(z_a-\sqrt\theta x)^2}{2(1-\theta)}\right)
+           \frac{e^{-x^2/2}}{\sqrt{2\pi}}\,dx=1 .
+\]
+The marks still have law $\nu$ by \eqref{sun:emp}.
+Inclusion-exclusion gives the joint conditional limit for the truncated process.
+Section~\ref{sun:sec:restore} is uniform in the location of an endpoint and applies to finitely many intervals of these fixed rescaled lengths.
+This proves the first assertion.
+
+For the second, let $\Xi_n$ be the marked process at the $y_j$.
+For $w\in(0,1)$, $w\ne1/2$, the translate $\Xi_n-2^n w$ has the limit just proved with $z=F^{-1}(w)$.
+This follows from differentiability of $F$ with positive density there, so the change on any bounded window relative to the linear rescaling is $o(1)$.
+Two such locations have a joint independent limit given $\nu$ whenever $w'\ne w,1-w$.
+For a bounded statistic $f$ continuous at almost every limiting configuration set
+\[
+ Y_n=2^{-n}\int_0^{2^n} f(\Xi_n-u)\,du,\qquad
+ Y=\E_{\Pi_\nu} f ,
+\]
+where $\Pi_\nu$ is the Poisson law with intensity $dx\,\nu(da)$ and $f$ is real.
+The conditional convergence gives $\E(Y_n\mid\F_m)\to Y$ in $L^2$ by bounded convergence and integration over $w$.
+For the second moment use the joint limit at almost all pairs $w,w'$ and obtain $\E Y_n^2\to\E Y^2$.
+Here the Laplace limits identify conditional weak convergence by using a countable dense family of tests on compact windows and tightness of the counts, as follows also from the unmarked count limits.
+Thus the mean conditional variance tends to zero and $Y_n\to Y$ in $L^2$.
+
+Take $C(\xi)$ to be the number of points in $[0,1)$.
+Its averaged integral is at most one for each sample.
+Applying the preceding conclusion to $\min(C,K)$ and letting $K\to\infty$ shows that the average of $C$ converges in probability to one, since the limiting count has mean one.
+Subtracting the clipped averages also controls the averaged tails.
+We may therefore use statistics bounded by a constant times $C$ if the clipped tests are continuous almost surely at the limit.
+
+For each point of $[0,1)$ take a bounded continuous test of its next $k$ spacings and the $k+1$ corresponding marks.
+Let $f$ be the sum of these tests over the starting points, contributing zero for a starting point with too few successors.
+The required continuity holds at simple configurations having no points at the two endpoints and infinitely many points to the right.
+At such a configuration all needed points can be located in a finite interval with empty boundary.
+The average $Y_n$ counts each eligible starting point with weight $2^{-n}$ except for possible loss at the left edge.
+The total lost weight is bounded by one minus the average of $C$ and tends to zero in probability.
+In a rate-one Poisson process the waiting times after the $j$-th arrival to the right of zero are independent exponentials of mean one and independent of whether that arrival is before one.
+All marks are independently drawn from $\nu$ given the intensity.
+Summing over $j$ thus gives the asserted product expectation times the mean count one.
+Taking a countable convergence-determining family of tests proves the empirical measure assertion.
+\end{proof}

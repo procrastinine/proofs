@@ -1,0 +1,383 @@
+\chapter{Exponential memory even at strong monitoring}\label{sec:dense}
+
+We can now compare Haar and Clifford gates on the same schedule.
+When typical distances are comparable to the size of the ring,
+the repeated pair draws can force a large minimum cut even at
+measurement rates where a stabilizer memory disappears quickly.
+We start with the argument for a small measured fraction.
+
+\section{An extensive cut at weak monitoring for \texorpdfstring{$0\le\alpha<1$}{0<=alpha<1}}
+
+\begin{proposition}[Expansion and extensive cuts]\label{prop:expansion}
+Consider the circuit of \cref{def:block-circuit} with $0\le\alpha<1$ and gate density $g\in\{\frac12,1\}$. Let $B=\lceil9\ln3/(g(1-\alpha))\rceil$ and $0\le p\le1/(16B)$. There is $C_B$ such that for all $L\ge8$ and $T\ge1$, with probability at least $1-C_B(1+T/B)3^{-L}$, $C_{\Gamma_t}\ge L/16$ for all $1\le t\le T$. Consequently, for Haar gates, $\E[S_1\mid\Gamma_t]\ge L/16-Lt\log_d(64/15)$ on this event.
+\end{proposition}
+
+At full budget, \cref{thm:ac:every-rate} supersedes \cref{prop:expansion}: there the cut is extensive at every rate $0<p<1$.
+
+\begin{proof}
+\emph{Expansion.} For a pair $e=\{x,x+r\}$ at ring distance $r$, one draw produces $e$ with probability $\mu(e)\ge q_L(r)/L$, where $q_L(r)=r^{-\alpha}/\sum_{j\le\lfloor L/2\rfloor}j^{-\alpha}$. Since $\sum_{j\le L/2}j^{-\alpha}\le\int_0^{L/2}x^{-\alpha}\dd x=(L/2)^{1-\alpha}/(1-\alpha)$, we have $q_L(r)\ge2(1-\alpha)/L$ and $\mu(e)\ge2(1-\alpha)/L^2$. For disjoint $U,V\subset\Z_L$ with $\abs U,\abs V\ge L/3$, one draw joins $U$ to $V$ with probability at least $2(1-\alpha)/9$. A \emph{block} is a set of $B$ consecutive layers; it has $B\lfloor gL\rfloor\ge BgL-B$ independent draws. Each site has three choices (in $U$, in $V$, neither), so the probability that some such pair $(U,V)$ is joined by no gate of a given block is at most $3^Le^{-(2(1-\alpha)/9)(BgL-B)}\le e^{2B/9}3^{-L}$, by the choice of $B$. Let $\mathcal X$ be the event that this fails for none of the at most $1+T/B$ blocks (complete or not) meeting $[1,T]$.
+
+\emph{Paths after deletions.} Fix $t\le T$, assume $\mathcal X$, and delete an arbitrary set $\mathcal D$ of $\lfloor L/16\rfloor$ edges of $W_{\Gamma_t}$. Call a point of the history of a site \emph{reached} if it is joined to $\mathrm{in}$ in $W_{\Gamma_t}\setminus\mathcal D$. In a block, call a site \emph{forbidden} if it is measured in that block or carries a deleted segment that meets the block; there are at most $Bm+L/16\le L/8$ forbidden sites, where $m=\lfloor pL\rfloor$. We claim that if at least $L/2$ sites are reached at the start of a complete block, then at least $L/2$ are reached at its end. Indeed, the set $U$ of non-forbidden sites reached at the start has $\abs U\ge3L/8$, and these stay reached through the block, since nothing on their histories in the block is measured or deleted. If fewer than $L/2$ sites were reached at the end, the set $V$ of non-forbidden sites not reached at the end would have $\abs V>L-L/2-L/8=3L/8$. A gate of the block on $\{x,y\}$ with $x\in U$, $y\in V$ would reach $y$ at that gate, and $y$, being non-forbidden, would stay reached to the end. So no gate joins $U$ and $V$, contradicting $\mathcal X$. At time $0$ at least $L-\lfloor L/16\rfloor\ge L/2$ sites are reached, since $\mathcal D$ contains at most $\lfloor L/16\rfloor$ input segments. By induction over complete blocks, at least $L/2$ sites are reached at the start of the final (possibly incomplete) block, and at least $3L/8$ of them are non-forbidden there and reach $o$ by straight continuation. Thus $\mathrm{in}$ and $o$ remain connected after deleting any $\lfloor L/16\rfloor$ edges, so $C_{\Gamma_t}>\lfloor L/16\rfloor$. The entropy statement is \cref{thm:two-copy} with $n\le Lt$.
+\end{proof}
+
+\section{An extensive cut at every measurement rate at full budget}\label{sec:ac:every-rate}
+
+At full budget each site meets on average two gates per layer, so the graph of one layer of gates is supercritical, and for $0\le\alpha<1$ the partners of a site are spread over the ring. We show that this alone keeps an extensive minimum cut at every fixed $p<1$ (\cref{thm:ac:every-rate}). For $1<\alpha\le1+u_0$, $u_0=6\cdot10^{-4}$, a single row of the local-limit model percolates, so $\pH(1)=1$ (\cref{prop:ac:row,cor:ac:pH-one}). Together with \cref{thm:ac:strong} this separates the Haar and Clifford clocks at every strong rate (\cref{cor:ac:strong-separation}).
+
+\begin{lemma}[Bounded differences]\label{lem:ac:bd}
+Let $Y_1,\dots,Y_N$ be independent random variables with values in measurable spaces $S_1,\dots,S_N$, and let $f\colon\prod_iS_i\to\R$ be bounded and measurable with $\abs{f(y)-f(y')}\le c_i$ whenever $y,y'$ differ only in the $i$-th coordinate. Then for every $s\ge0$,
+\[
+ \Pr\big(f(Y)\le\E f(Y)-s\big)\le\exp\Big(-\frac{s^2}{2\sum_ic_i^2}\Big),
+\]
+where the right side is $0$ if all $c_i=0$ and $s>0$.
+\end{lemma}
+
+\begin{proof}
+Let $Z_i=\E[f(Y)\mid Y_1,\dots,Y_i]$ and $D_i=Z_i-Z_{i-1}$. By independence and Fubini, $Z_i=\int f(Y_1,\dots,Y_i,y_{i+1},\dots,y_N)\,\dd P_{i+1}(y_{i+1})\cdots\dd P_N(y_N)$, where $P_j$ is the law of $Y_j$. Hence $D_i$ is the integral, against $\dd P_i(y_i)\,\dd P_{i+1}\cdots\dd P_N$, of $f(Y_{\le i},y_{>i})-f(Y_{<i},y_i,y_{>i})$, so $\abs{D_i}\le c_i$, and $\E[D_i\mid Y_1,\dots,Y_{i-1}]=0$. For $\lambda\ge0$ and $\abs d\le c$, convexity of $d\mapsto e^{-\lambda d}$ on $[-c,c]$ gives $e^{-\lambda d}\le\cosh(\lambda c)-\frac dc\sinh(\lambda c)$ (for $c>0$; if $c=0$ then $d=0$). Therefore $\E[e^{-\lambda D_i}\mid Y_1,\dots,Y_{i-1}]\le\cosh(\lambda c_i)\le e^{\lambda^2c_i^2/2}$. Conditioning successively on $Y_1,\dots,Y_{N-1}$, then on $Y_1,\dots,Y_{N-2}$, and so on, gives $\E e^{-\lambda(f(Y)-\E f(Y))}\le e^{\lambda^2\sum_ic_i^2/2}$. Markov's inequality with $\lambda=s/\sum_ic_i^2$ gives the claim. If all $c_i=0$, then $f(Y)=\E f(Y)$ almost surely.
+\end{proof}
+
+The next lemma is a branching-process lower bound for a cluster of independent percolation; it is used on the ring and on the line.
+
+\begin{lemma}[Exploration]\label{lem:ac:explore}
+Let $V$ be a finite set and $x_0\in V$. For each unordered pair $e$ of distinct points of $V$ let $h_e\ge0$, and let $\omega_e\in\{0,1\}$ be independent with $\Pr(\omega_e=1)=1-e^{-h_e}$. Independently, let $(R_y)_{y\in V}$ be i.i.d.\ Bernoulli$(\rho)$ with $\rho\in[0.99,1]$. Let $G$ be the graph on $\{y:R_y=1\}$ whose edges are the pairs $e$ with $\omega_e=1$ and both endpoints in it. Let $k\ge1$ be an integer and $W\subset V$, and assume:
+\begin{enumerate}[label=(\alph*),nosep]
+\item every $y$ that is joined to $x_0$ by a chain $x_0=y_0,y_1,\dots,y_j=y$ with $j\le k-1$ and $h_{\{y_{i-1},y_i\}}>0$ for all $i$ lies in $W$;
+\item for every $z\in W$ and every $S\subset V$ with $\abs S\le1+8k$,
+\[
+ \sum_{y\in V\setminus(S\cup\{z\})}h_{\{z,y\}}\ \ge\ 1.84+8\max_{y\ne z}h_{\{z,y\}} .
+\]
+\end{enumerate}
+Then $\Pr\big(R_{x_0}=1\text{ and the component of }x_0\text{ in }G\text{ has at least }k\text{ vertices}\big)\ge0.65\rho$.
+\end{lemma}
+
+\begin{proof}
+Put $\pi=\rho(1-e^{-0.23})$ and fix an order on $V$. The flag $R_{x_0}$ is independent of everything else; condition on $R_{x_0}=1$. We run an exploration that maintains a set $\mathrm{Sel}$ of \emph{selected} sites (initially $\{x_0\}$), a set $\mathrm{Disc}\subset\mathrm{Sel}$ of \emph{discovered} sites (initially $\{x_0\}$), and a first-in first-out queue of discovered sites not yet processed (initially $x_0$). While $\abs{\mathrm{Disc}}<k$ and the queue is nonempty, remove its first site $z$ and \emph{process} it as follows.
+
+List $V\setminus(\mathrm{Sel}\cup\{z\})$ in the fixed order and cut the list into consecutive groups, closing a group as soon as its mass $\sum_yh_{\{z,y\}}$ reaches $0.23$. A closed group has mass $m_j\in[0.23,\,0.23+\max_yh_{\{z,y\}})$. At most $k-1$ sites are processed before the loop stops (each processed site is discovered, and the loop stops once $k$ sites are discovered), and each processing adds at most $8$ sites to $\mathrm{Sel}$. So $\abs{\mathrm{Sel}}\le1+8(k-1)$ when $z$ is processed. A processed site is joined to $x_0$ by a chain of at most $k-2$ pairs $\{y,y'\}$ with $\omega_{\{y,y'\}}=1$, hence with $h_{\{y,y'\}}>0$, so $z\in W$ by (a). By (b), fewer than $8$ closed groups would give total mass less than $7(0.23+\max_yh_{\{z,y\}})+0.23=1.84+7\max_yh_{\{z,y\}}$, a contradiction; so at least $8$ groups close. Use the first eight, $\Gamma_1,\dots,\Gamma_8$. For each $j$: if some $y\in\Gamma_j$ has $\omega_{\{z,y\}}=1$, let $y_j$ be the first such $y$, add $y_j$ to $\mathrm{Sel}$, read $R_{y_j}$, and toss an independent coin $\epsilon_j$ with $\Pr(\epsilon_j=1)=\pi/(\rho(1-e^{-m_j}))\le1$. The child $y_j$ is \emph{accepted} if all three succeed; accepted children are added to $\mathrm{Disc}$ and to the queue, in the order of $j$. An accepted child is joined to $z$ by an edge of $G$.
+
+\emph{Freshness.} When $z$ is processed, the variables read are $\omega_{\{z,y\}}$ for $y$ in the groups, $R_{y_j}$ and $\epsilon_j$. A pair $\{z,y\}$ was read before only while processing $z$ or $y$; $z$ is processed once, and $y$ was not processed, since processed sites lie in $\mathrm{Sel}$ and $y\notin\mathrm{Sel}$. A flag $R_y$ is read only when $y$ enters $\mathrm{Sel}$. So, given everything read before (which determines $\mathrm{Sel}$, $z$ and the groups), these variables are independent with their original laws. The groups are disjoint, so the events $\{\omega_{\{z,y\}}=1$ for some $y\in\Gamma_j\}$ are independent with probabilities $1-e^{-m_j}$, the $y_j$ are distinct, and the flags $R_{y_j}$ are independent Bernoulli$(\rho)$ given the $\omega$'s. Hence, given the past, the eight acceptance indicators are independent Bernoulli$(\pi)$, and the number $\xi_i$ of accepted children of the $i$-th processed site is Binomial$(8,\pi)$ independently of the past.
+
+\emph{Comparison.} Extend $(\xi_i)$ beyond the last processed site by independent Binomial$(8,\pi)$ variables, so that $(\xi_i)_{i\ge1}$ is i.i.d. Build a rooted tree $\mathcal T$ breadth-first, giving the $i$-th vertex $\xi_i$ children; $\mathcal T$ is a Galton--Watson tree with offspring law Binomial$(8,\pi)$, whose generating function is $\phi(s)=(1-\pi+\pi s)^8$, and its generation sizes have generating functions $\phi^{\circ n}$. Let $S_i=1+\xi_1+\dots+\xi_i$. The exploration processes site $i+1$ only if $S_i>i$ and $S_i<k$, and then $\abs{\mathrm{Disc}}=S_i$. If $\mathcal T$ has at least $k$ vertices, then $S_i>i$ for all $i\le k-1$ (otherwise the breadth-first construction would stop with $S_i=i<k$ vertices), so the exploration stops only when $\abs{\mathrm{Disc}}\ge k$, and the component of $x_0$ in $G$ has at least $k$ vertices. Since $e^{-0.23}\le1-0.23+0.23^2/2<0.7965$, we have $\pi\ge0.99\cdot0.2035>0.2$ for all $\rho\in[0.99,1]$, so $\phi(0.35)=(1-0.65\pi)^8\le0.87^8$; and $0.87^2<0.757$, $0.757^2<0.5731$, $0.5731^2<0.33$, so $\phi(0.35)<0.35$. Since $\phi$ is increasing, $\phi^{\circ n}(0)\le0.35$ for all $n$ by induction, and the extinction probability $\lim_n\phi^{\circ n}(0)$ of $\mathcal T$ is at most $0.35$. Hence $\mathcal T$ is infinite, and in particular has at least $k$ vertices, with probability at least $0.65$.
+\end{proof}
+
+\subsection{Diffuse pair laws}
+
+In this section the pair law is arbitrary: $\mu_L$ is a law on unordered pairs of distinct sites of $\Z_L$ under which each site lies in a draw with probability $2/L$. One layer consists of $L$ independent ordered draws from $\mu_L$ (the full budget) followed by the measurement of a uniform set of exactly $m=\lfloor pL\rfloor$ sites, as in \cref{def:block-circuit}. \Cref{def:wire-graph}, \cref{def:row-graph}, \cref{lem:ac:lift}(i) and \cref{def:ac:partner} use nothing about the pair law, and we use them here verbatim. Let $\mathcal U_L$ be the uniform law on unordered pairs, and
+\[
+ \lambda_L=\min_e\frac{\mu_L(e)}{\mathcal U_L(e)}=\binom L2\min_e\mu_L(e),\qquad\text{so that }\mu_L\ge\lambda_L\,\mathcal U_L .
+\]
+
+\begin{proposition}[Extensive cut for diffuse pair laws]\label{prop:ac:diffuse}
+Let $B_0=6\cdot10^4$ and let $k_L\ge1$ be integers with $k_L\lambda_L\ge B_0$ for all $L$ and $b_L(9k_L)\to0$ as $L\to\infty$. Let $0<p<1$, and put $c_4=\min\{1/80000,\ \ln(1/p)/10\}$, $c=c_4/2$ and $c'=c_4/(2\ln100)$. There is $L_0$, depending only on the sequences $(\mu_L)$ and $(k_L)$, such that for all $L\ge L_0$ and $T\ge1$,
+\[
+ \Pr\Big(\min_{1\le s\le T}C_\Gamma(s)<\frac{c'L}{k_L^2}\Big)\le5T\exp\Big(-\frac{cL}{k_L^2}\Big).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $k=k_L$, $\rho=0.99$ and $n=\lfloor0.97L\rfloor$. Let $L_0$ be such that $b_L(9k_L)\le0.0035$ and $e^{-2\cdot10^{-4}L}\le0.0035$ for $L\ge L_0$.
+
+\emph{Thinning.} Fix $t\ge1$. Independently of the circuit, retain each vertex of $\Gamma^{\rm row}_t$ (rows $1,\dots,t+1$) with probability $\rho$, and let $\tilde\Gamma_t$ be the subgraph induced on the retained vertices. For a layer $s\le t$, let $H_s$ be the graph on the retained vertices of row $s$ whose edges are the pairs of draws $1,\dots,n$ of layer $s$ with both endpoints retained, and $H^+_s$ the same with all $L$ draws; $H^+_s$ is the part of $\tilde\Gamma_t$ in row $s$. Let $F_s$ be the number of vertices of $H_s$ in components with at least $k$ vertices. Each draw meets a fixed site with probability $2/L$, so the hazards $h_{\{x,y\}}=0.95L\mu_L(\{x,y\})$ satisfy $\sum_yh_{\{x,y\}}=1.90$ and $h_{\{x,y\}}=1.90K_L(x,y)$.
+
+\emph{Step 1: $\E F_s\ge0.64L$.} Let $N$ be Poisson$(0.95L)$, independent of the draws $X_1,X_2,\dots$ of layer $s$. The multiplicities $n(e)=\#\{i\le N:X_i=e\}$ are independent Poisson$(h_e)$, since $\E\prod_es_e^{n(e)}=\exp\big(0.95L\sum_e\mu_L(e)(s_e-1)\big)$ (this is the Poisson thinning of \cref{lem:ac:coupling}). Let $H'$ be built like $H_s$ from $X_1,\dots,X_N$, and $F'$ the corresponding count. Adding edges merges components, so the count is increasing in the edge set, and $F_s\ge F'$ on $\{N\le n\}$. By Markov's inequality with $e^{\theta N}$, $\theta=\ln(0.97/0.95)$, and $n+1>0.97L$,
+\[
+ \Pr(N>n)\le\exp\big(-0.97L\theta+0.95L(e^\theta-1)\big)=\exp\big(-L(0.97\theta-0.02)\big)\le e^{-2\cdot10^{-4}L},
+\]
+because $\theta=\ln(1+2/95)\ge2/95-2/95^2=188/9025$ and $0.97\cdot188/9025-0.02=1.86/9025>2\cdot10^{-4}$.
+Apply \cref{lem:ac:explore} to $H'$ with $V=W=\Z_L$, the hazards $h_e$, $\omega_e=\one\{n(e)>0\}$ and the flags of row $s$. Condition (a) holds trivially. For (b), a set $S$ with $\abs S\le1+8k\le9k$ has $\sum_{y\in S}h_{\{z,y\}}\le1.90\,b_L(9k)$ and $\max_yh_{\{z,y\}}\le1.90\,b_L(1)\le1.90\,b_L(9k)$, so (b) holds when $1.90(1-b_L(9k))\ge1.84+15.2\,b_L(9k)$, that is, when $b_L(9k)\le0.06/17.1$; this holds for $L\ge L_0$. Hence $\E F'\ge0.65\rho L=0.6435L$, and $\E F_s\ge\E F'-L\Pr(N>n)\ge0.64L$.
+
+\emph{Step 2: $\Pr(F_s<0.60L)\le2e^{-L/(80000k^2)}$.} Condition on the flags of row $s$. Replacing one of the draws $X_1,\dots,X_n$ removes one edge and adds one. Removing an edge splits at most one component into two, which lowers $F_s$ by at most $2(k-1)$ and never raises it; adding an edge raises $F_s$ by at most $2(k-1)$. So $F_s$ has differences at most $4k$ in each of the $n\le L$ draws, and \cref{lem:ac:bd} gives $\Pr(F_s\le\Phi-0.02L\mid\text{flags})\le\exp(-(0.02L)^2/(32k^2L))=e^{-L/(80000k^2)}$, where $\Phi=\E[F_s\mid\text{flags}]$. For fixed draws, deleting a retained vertex $x$ splits its component into at most $\deg_n(x)$ pieces, where $\deg_n(x)$ is the number of draws $i\le n$ containing $x$; so $F_s$ changes by at most $1+(k-1)\deg_n(x)$ when one flag changes. Since $\E\deg_n(x)=2n/L\le2$ and the draws are independent of the flags, $\Phi$ has differences at most $1+2(k-1)\le2k$ in each of the $L$ flags, and $\E\Phi=\E F_s$. \Cref{lem:ac:bd} gives $\Pr(\Phi\le\E F_s-0.02L)\le\exp(-(0.02L)^2/(8k^2L))\le e^{-L/(80000k^2)}$. Since $\E F_s\ge0.64L$, the event $F_s<0.60L$ implies one of the two deviations.
+
+\emph{Step 3: a component of more than $0.55L$ vertices.} Let $\mathcal E_s$ be the event that $H^+_s$ has a component with more than $0.55L$ vertices; this component, $\mathcal G_s$, is unique. Condition on the first $n$ draws and the flags of row $s$, and let $\mathcal C$ be the set of components of $H_s$ with at least $k$ vertices; $\abs{\mathcal C}\le L/k$. Call a partition $(\mathcal C_1,\mathcal C_2)$ of $\mathcal C$ \emph{balanced} if $U_i=\bigcup\mathcal C_i$ has $\abs{U_i}\ge0.02L$ for $i=1,2$. The draws $X_{n+1},\dots,X_L$, at least $0.03L$ of them, are independent of the conditioning, and each of them lies in $\{\{x,y\}:x\in U_1,y\in U_2\}$ with probability at least $\lambda_L\abs{U_1}\abs{U_2}\binom L2^{-1}\ge8\cdot10^{-4}\lambda_L$, so none of them does with probability at most $(1-8\cdot10^{-4}\lambda_L)^{0.03L}\le e^{-2.4\cdot10^{-5}\lambda_LL}$. By a union bound over at most $2^{L/k}$ balanced partitions, the probability that some balanced partition is joined by none of these draws is at most
+\[
+ \exp\big(L\ln2/k-2.4\cdot10^{-5}\lambda_LL\big)\le\exp(-1.2\cdot10^{-5}\lambda_LL)\le e^{-0.72L/k},
+\]
+using $\lambda_L\ge B_0/k$ and $1.2\cdot10^{-5}B_0=0.72\ge\ln2$. Suppose $F_s\ge0.60L$ and every balanced partition is joined. Give each component $\mathcal K$ of $H^+_s$ the weight $\abs{\mathcal K\cap\bigcup\mathcal C}$; the weights sum to $F_s$. If no component has weight above $0.55L$, a balanced partition with no joining draw exists: if some $\mathcal K$ has weight at least $0.02L$, take $\mathcal C_1$ to be the members of $\mathcal C$ inside $\mathcal K$, and the rest has weight at least $0.05L$; otherwise, add components until the weight first reaches $0.02L$, which uses less than $0.04L$. A joining draw would have both endpoints retained and in different components of $H^+_s$, which is impossible. So $\mathcal E_s$ holds, and $\Pr(\mathcal E_s^c)\le2e^{-L/(80000k^2)}+e^{-0.72L/k}\le3e^{-L/(80000k^2)}$.
+
+\emph{Step 4: a crossing of $\tilde\Gamma_t$.} For $1\le s<t$, on $\mathcal E_s\cap\mathcal E_{s+1}$ the set $O_s$ of sites $x$ with $(x,s)\in\mathcal G_s$ and $(x,s+1)\in\mathcal G_{s+1}$ has more than $0.10L$ elements. It is determined by the draws of layers $s,s+1$ and the flags of rows $s,s+1$, which are independent of the measured set $\mathcal M_s$ of layer $s$, and for a fixed set $A$, $\Pr(A\subset\mathcal M_s)=\prod_{i<\abs A}\frac{m-i}{L-i}\le(m/L)^{\abs A}\le p^{\abs A}$. If some $x\in O_s$ is unmeasured in layer $s$, the edge $\{(x,s),(x,s+1)\}$ of $\tilde\Gamma_t$ joins $\mathcal G_s$ to $\mathcal G_{s+1}$. On $\mathcal E_t$ let $Y$ be the set of $x$ with $(x,t)\in\mathcal G_t$ and $(x,t+1)$ retained. Given $\mathcal G_t$, $\abs Y$ is Binomial$(\abs{\mathcal G_t},\rho)$ with mean at least $0.5445L$, so $\Pr(\abs Y<0.20L)\le e^{-(0.34L)^2/(2L)}\le e^{-0.0578L}$ by \cref{lem:ac:bd}; and $Y$ is independent of $\mathcal M_t$. If some $x\in Y$ is unmeasured in layer $t$, the edge $\{(x,t),(x,t+1)\}$ reaches row $t+1$. Concatenating, $\tilde\Gamma_t$ has a crossing unless one of these events fails, so
+\[
+ \Pr(\tilde\Gamma_t\text{ has no crossing})\le3te^{-L/(80000k^2)}+(t-1)p^{0.10L}+e^{-0.0578L}+p^{0.20L}\le5te^{-c_4L/k^2}.
+\]
+
+\emph{Step 5: Menger.} Let $\kappa_t$ be the largest number of vertex-disjoint crossings of $\Gamma^{\rm row}_t$. By \cref{ext:ac:classical}(d) with $A$ and $B$ the rows $1$ and $t+1$, some set $S$ of $\kappa_t$ vertices, possibly in these rows, meets every crossing. Given the schedule, all of $S$ is deleted by the thinning with probability $0.01^{\kappa_t}$, and then $\tilde\Gamma_t$ has no crossing. Hence, with $j=\lfloor c_4L/(2k^2\ln100)\rfloor$,
+\[
+ \Pr(\kappa_t\le j)\le100^j\,\Pr(\tilde\Gamma_t\text{ has no crossing})\le5te^{-c_4L/(2k^2)}.
+\]
+Vertex-disjoint crossings of $\Gamma^{\rm row}_T$, each stopped at its first visit to row $s+1$, are vertex-disjoint crossings of $\Gamma^{\rm row}_s$, so $\kappa_s\ge\kappa_T$ for $s\le T$. By \cref{lem:ac:lift}(i), $C_\Gamma(s)\ge\kappa_s$. Since $C_\Gamma(s)$ is an integer, $C_\Gamma(s)<c'L/k^2$ implies $C_\Gamma(s)\le j$. Taking $t=T$ proves the claim.
+\end{proof}
+
+\begin{lemma}[The ring law for $0\le\alpha\le1$]\label{lem:ac:ring-law}
+For the pair law of \cref{def:block-circuit}:
+\begin{enumerate}[label=(\alph*),nosep]
+\item if $0\le\alpha<1$, then $\lambda_L\ge(1-\alpha)(1-1/L)$, and $b_L(M)\to0$ as $L\to\infty$ for every fixed $M$;
+\item if $\alpha=1$, then $\lambda_L\ge(1-1/L)/(1+\ln(L/2))$ and $b_L(M)\le(1+\ln M)/\ln(\lfloor L/2\rfloor+1)$.
+\end{enumerate}
+Consequently the hypotheses of \cref{prop:ac:diffuse} hold with $k_L=\lceil2B_0/(1-\alpha)\rceil$ for $0\le\alpha<1$, and with $k_L=\lceil2B_0(1+\ln L)\rceil$ for $\alpha=1$.
+\end{lemma}
+
+\begin{proof}
+For a pair at ring distance $r<L/2$, $\mu_L(e)=q_L(r)/L\ge\lfloor L/2\rfloor^{-\alpha}/(LH_L(\alpha))$, and at the antipode $\mu_L(e)$ is twice $q_L(L/2)/L$. Since $x^{-\alpha}\ge r^{-\alpha}$ on $(r-1,r]$ for $\alpha\ge0$, $H_L(\alpha)\le\int_0^{\lfloor L/2\rfloor}x^{-\alpha}\dd x=\lfloor L/2\rfloor^{1-\alpha}/(1-\alpha)$ for $\alpha<1$, so $\mu_L(e)\ge(1-\alpha)/(L\lfloor L/2\rfloor)\ge2(1-\alpha)/L^2$; and $H_L(1)\le1+\ln\lfloor L/2\rfloor$ (\cref{lem:ac:diffuse}), so $\mu_L(e)\ge2/(L^2(1+\ln(L/2)))$ at $\alpha=1$. Dividing by $\mathcal U_L(e)=2/(L(L-1))$ gives the bounds on $\lambda_L$. The bounds on $b_L$ are those of \cref{lem:ac:diffuse}: $b_L(M)\le S_M(\alpha)/H_L(\alpha)$ with $S_M(\alpha)\le1+M^{1-\alpha}/(1-\alpha)$ and $H_L(\alpha)\ge((\lfloor L/2\rfloor+1)^{1-\alpha}-1)/(1-\alpha)\to\infty$ for $\alpha<1$, and $S_M(1)\le1+\ln M$, $H_L(1)\ge\ln(\lfloor L/2\rfloor+1)$ for $\alpha=1$. For $\alpha<1$ and the constant $k_L$, $k_L\lambda_L\ge2B_0(1-1/L)\ge B_0$ and $b_L(9k_L)\to0$. For $\alpha=1$, $k_L\lambda_L\ge2B_0(1-1/L)(1+\ln L)/(1+\ln(L/2))\ge B_0$, and $b_L(9k_L)\le(1+\ln(9k_L))/\ln(\lfloor L/2\rfloor+1)=O(\ln\ln L/\ln L)$.
+\end{proof}
+
+\begin{theorem}[Exponential Haar memory at every rate, $0\le\alpha\le1$]\label{thm:ac:every-rate}
+Consider the Haar circuit at full budget $g=1$ with the Haar encoder, $d\ge2$ and $0<p<1$.
+\begin{enumerate}[label=(\alph*)]
+\item If $0\le\alpha<1$, the conclusions (i) and (ii) of \cref{thm:ac:haar-weak} hold: there are $a,b,C>0$, independent of $d$, such that for large $L$, with probability at least $1-e^{-bL}$, $C_\Gamma(s)\ge bL$ for all $1\le s\le e^{aL}$ (and then, almost surely, the mixed-input Hartley entropy is at least $bL\log d$ at these times); $\Pr(\tau>e^{aL})\ge1-e^{-bL}$; for every $q\in(0,1)$, $e^{aL}\le\tau^{(q)}\le e^{CL}$; and $(1-e^{-bL})e^{aL}\le\E\tau\le e^{CL}$. Moreover, after every layer $s\le e^{aL}$, $\lim_{d\to\infty}\E S(R)\ge1-e^{-bL}$ in the normalization of \cref{thm:large-d-entropy}.
+\item If $\alpha=1$, the same holds with $bL$, $e^{-bL}$ and $e^{aL}$ replaced by $bL/(\ln L)^2$, $e^{-bL/(\ln L)^2}$ and $e^{aL/(\ln L)^2}$, while the upper bounds $e^{CL}$ are unchanged.
+\end{enumerate}
+The constants depend only on $p$ and $\alpha$; in the bounds for $\tau^{(q)}$, $C$ and the threshold $L_0$ for ``large $L$'' also depend on $q$.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:ac:ring-law}, \cref{prop:ac:diffuse} applies with the stated $k_L$. Put $\ell_L=1$ for $\alpha<1$ and $\ell_L=(\ln L)^2$ for $\alpha=1$; in both cases $k_L^2\le A_1\ell_L$ for $L\ge3$, with $A_1=k_L^2$ (a constant) for $\alpha<1$ and $A_1=36B_0^2$ for $\alpha=1$, since then $k_L\le2B_0(1+\ln L)+1\le5B_0\ln L$. Take $a=c/(2A_1)$, $b<\min\{c'/A_1,\,c/(4A_1)\}$ and $T=\lfloor e^{aL/\ell_L}\rfloor$. \Cref{prop:ac:diffuse} gives $\Pr(\min_{s\le T}C_\Gamma(s)<bL/\ell_L)\le5e^{-cL/(2A_1\ell_L)}\le e^{-bL/\ell_L}$ for large $L$. The entropy statement is \cref{thm:generic-rank}(i). By \cref{thm:generic-rank}, almost surely $\tau=\min\{t:C_\Gamma(t)=0\}$, so $\Pr(\tau>T)\ge1-e^{-bL/\ell_L}$; this gives the lower bounds on $\tau^{(q)}$ (for large $L$, $e^{-bL/\ell_L}<q$) and on $\E\tau\ge(T+1)\Pr(\tau>T)$, where $T+1>e^{aL/\ell_L}$. The upper bounds are \cref{lem:ac:fatal}, which holds for every pair law of \cref{def:block-circuit} and every $0<p<1$. The schedule law does not depend on $d$ and, for fixed $L$ and $s$, takes finitely many values, so averaging \cref{thm:large-d-entropy} over schedules gives $\lim_{d\to\infty}\E S(R)=\Pr(C_\Gamma(s)>0)$, as in \cref{cor:ac:large-d}.
+\end{proof}
+
+\subsection{A percolating row slightly above one}
+
+\begin{proposition}[A single row percolates]\label{prop:ac:row}
+Let $u_0=6\cdot10^{-4}$. For every $1<\alpha\le1+u_0$ the model $\mathsf M(1,0)$ of \cref{def:ac:local} has $\theta(1,0)>0$: with positive probability the origin lies in an infinite cluster of its own row.
+\end{proposition}
+
+\begin{proof}
+Write $\alpha=1+u$ with $0<u\le u_0$; in particular $u\le\frac14$. In $\mathsf M(1,0)$ the vertical bonds have hazard $\eta(0)=0$, so the cluster of the origin lies in row $0$, a copy of $\Z$ in which $\{x,y\}$ is open with probability $1-e^{-w_{\abs{x-y}}}$, independently. Let $\omega^1,\omega^2,\omega^3,\omega^4$ be independent bond configurations of $\Z$ with hazards $0.95w_r$, $0.01w_r$, $0.01w_r$ and $0.03w_r$ for a bond of span $r$. A bond is closed in all four with probability $e^{-w_r}$, so their union $\omega$ has the law of row $0$. Clusters below are clusters of $\omega$.
+
+\emph{The kernel.} Since $1/u\le\zeta(1+u)\le1+1/u$ (compare with $\int_1^\infty x^{-1-u}\dd x$),
+\begin{equation}\label{eq:ac:row-w}
+ \frac{u\,r^{-1-u}}{1+u}\le w_r\le\frac ur,\qquad \sum_{r>D}w_r\le u\int_D^\infty x^{-1-u}\dd x=D^{-u},\qquad \sum_{y\in S}w_{\abs{z-y}}\le2u(1+\ln\abs S)
+\end{equation}
+for $D\ge1$ and finite $S\subset\Z\setminus\{z\}$; the last bound holds because $S$ has at most two points at each distance and $\sum_{r\le n}1/r\le1+\ln n$.
+
+\emph{Parameters.} Let $A=2\cdot10^6e^{16}$, $k=\lceil A/u\rceil$, $B=\lceil e^{16/u}\rceil$ and $D=\lfloor e^{8/u}\rfloor$. Then:
+\begin{enumerate}[label=(P\arabic*),nosep]
+\item $1.90u(1+\ln(1+8k))+7.6u\le0.058$;
+\item $kD\le B/130$;
+\item $2500kD/B\le1/96$;
+\item $\exp(-5\cdot10^{-7}ue^{-16}B)\le1/96$;
+\item $Y:=8\cdot10^{-5}ue^{-16}B\ge7$.
+\end{enumerate}
+Indeed, $A/u\ge9$, so $1+8k\le9+8A/u\le9A/u$ and $k\le2A/u$. The function $f(u)=1.90u(1+\ln(9A/u))+7.6u$ bounds the left side of (P1) and has $f'(u)=1.90\ln(9A/u)+7.6>0$. Since $\ln9<2.198$, $\ln(2\cdot10^6)<14.509$ and $\ln(1/u_0)=\ln(5000/3)<7.419$, we have $\ln(9A/u_0)<40.126$, so $f(u)\le f(u_0)<1.9\cdot6\cdot10^{-4}\cdot41.126+7.6\cdot6\cdot10^{-4}<0.0515$, which gives (P1). Since $k\le2A/u$, $D\le e^{8/u}$ and $B\ge e^{16/u}$, conditions (P2) and (P3) follow from $c_1+\ln(1/u)\le8/u$, and (P4) and (P5) from $c_2+\ln(1/u)\le16/u$ and $c_3+\ln(1/u)\le16/u$, where $c_1=\ln(480000A)<13.082+14.509+16<43.6$, $c_2=\ln(2\cdot10^6\ln96)+16<14.509+1.52+16<32.1$ (as $\ln96<4.565<e^{1.52}$) and $c_3=\ln87500+16<11.38+16<27.4$. For $c\in\{8,16\}$ the function $c/u-\ln(1/u)$ has derivative $(u-c)/u^2<0$ on $(0,u_0]$, so there it is at least $8/u_0-\ln(1/u_0)>13\,000>\max\{c_1,c_2,c_3\}$. This proves (P1)--(P5).
+Note $D\ge e^{8/u}/2$, so $D^{-u}\le2e^{-8}$, and $e^{16/u}\le B\le2e^{16/u}$, so $B^{-u}\ge e^{-16}/2$.
+
+\emph{Base intervals.} Let $I=[0,B)\cap\Z$; other base intervals $[jB,(j+1)B)$ are translates. Let $G^1_I$ be the graph on $I$ of the $\omega^1$-open bonds inside $I$ of span at most $D$, $\mathcal C^1(x)$ the component of $x$, and $F_I=\#\{x\in I:\abs{\mathcal C^1(x)}\ge k\}$. Let $I^\circ=\{x:[x-kD,x+kD]\subset I\}$, so $\abs{I^\circ}=B-2kD$, and $W=\{z:[z-D,z+D]\subset I\}$. For $x\in I^\circ$ apply \cref{lem:ac:explore} with $V=I$, $h_{\{y,y'\}}=0.95w_{\abs{y-y'}}$ if $\abs{y-y'}\le D$ and $0$ otherwise, $\rho=1$ and this $W$. A chain of at most $k-1$ pairs of span at most $D$ from $x$ stays within $(k-1)D$ of $x$, which gives (a). For $z\in W$ and $\abs S\le1+8k$, by \eqref{eq:ac:row-w},
+\[
+ \sum_{y\notin S\cup\{z\}}h_{\{z,y\}}\ge1.90(1-D^{-u})-1.90u(1+\ln(1+8k))\ge1.8987-0.058+7.6u\ge1.84+8\cdot0.95\,w_1,
+\]
+using $D^{-u}\le2e^{-8}$ with $e^8>7.38^4>2950$, so that $1.90\cdot2e^{-8}<0.0013$, then (P1), and $\max_yh_{\{z,y\}}=0.95w_1\le0.95u$; this is (b). Hence $\Pr(\abs{\mathcal C^1(x)}\ge k)\ge0.65$ for $x\in I^\circ$, and $\E F_I\ge0.65(B-2kD)\ge0.64B$ by (P2). A connected set of $k$ vertices of $G^1_I$ containing $x$ has a spanning tree with $k-1$ edges of span at most $D$, so the indicator of $\{\abs{\mathcal C^1(x)}\ge k\}$ is determined by the $\omega^1$-bonds with both endpoints in $[x-(k-1)D,x+(k-1)D]$. For $\abs{x-y}>2(k-1)D$ these bond sets are disjoint and the indicators are independent. Hence $\Var F_I\le\#\{(x,y)\in I^2:\abs{x-y}\le2(k-1)D\}\le4kDB$, and Chebyshev's inequality gives $\Pr(F_I<0.60B)\le4kDB/(0.04B)^2=2500kD/B$.
+
+Now condition on $\omega^1$ with $F_I\ge0.60B$, and let $\mathcal C$ be the set of components of $G^1_I$ with at least $k$ vertices; $\abs{\mathcal C}\le B/k$. For a partition of $\mathcal C$ into two classes with unions $U_1,U_2$ of sizes at least $0.02B$, each pair $\{x,y\}$ with $x\in U_1$, $y\in U_2$ is an $\omega^2$-bond of span less than $B$, whose hazard is at least $0.01uB^{-1-u}/(1+u)\ge2.5\cdot10^{-3}ue^{-16}/B$ by \eqref{eq:ac:row-w}. So no $\omega^2$-bond joins $U_1$ and $U_2$ with probability at most $\exp(-(0.02B)^2\cdot2.5\cdot10^{-3}ue^{-16}/B)=\exp(-10^{-6}ue^{-16}B)$. Since $(B/k)\ln2\le Bu\ln2/A\le5\cdot10^{-7}ue^{-16}B$, a union bound over at most $2^{B/k}$ partitions shows that some such partition is not joined with probability at most $\exp(-5\cdot10^{-7}ue^{-16}B)$. If every such partition is joined, the weight argument of Step 3 in the proof of \cref{prop:ac:diffuse} (with $L$ replaced by $B$) shows that the $\omega^1\cup\omega^2$-open bonds inside $I$ have a component with more than $0.55B$ vertices. Call $I$ \emph{good} in this case and let $\mathcal C(I)$ be the vertex set of that component. Goodness of $I$ depends only on the $\omega^1$- and $\omega^2$-bonds inside $I$, and by (P3), (P4),
+\[
+ e_0:=\Pr(I\text{ is not good})\le2500kD/B+\exp(-5\cdot10^{-7}ue^{-16}B)\le1/48 .
+\]
+
+\emph{Hierarchy.} Let $N_i=4^iB$. A level-$i$ interval is $[jN_i,(j+1)N_i)$, $j\in\Z$; for $i\ge1$ it is the disjoint union of four level-$(i-1)$ intervals, its \emph{children}. For $i\ge1$ call a level-$i$ interval $J$ \emph{good} if at most one child is not good and, for every two good children $I\ne I'$, some $\omega^3$-open bond joins $\mathcal C(I)$ to $\mathcal C(I')$; then let $\mathcal C(J)$ be the union of $\mathcal C(I)$ over the good children. By induction, for good $J$ of level $i$ the set $\mathcal C(J)\subset J$ is connected by $\omega$-open bonds inside $J$, and $\abs{\mathcal C(J)}\ge3^i\cdot0.55B$, since $J$ has at least three good children.
+
+Let $\mathcal D(J)$ be the set of $\omega^1$- and $\omega^2$-bonds inside the base intervals contained in $J$ together with the $\omega^3$-bonds inside $J$ whose endpoints lie in different base intervals. By induction, goodness of $J$ and $\mathcal C(J)$ are functions of $\mathcal D(J)$. Disjoint intervals have disjoint sets $\mathcal D$, so the four children of $J$ are good independently. The set $\mathcal D(J)$ is the disjoint union of the sets $\mathcal D$ of the children and of the set $\mathcal D_0(J)$ of $\omega^3$-bonds joining two different children, so $\mathcal D_0(J)$ is independent of the children's data. The law of $(\omega^1,\omega^2,\omega^3)$ is invariant under translations, and translation by a multiple of $N_i$ preserves the intervals of levels at most $i$, so $e_i:=\Pr(J\text{ is not good})$ does not depend on the level-$i$ interval $J$.
+
+Let $i\ge1$. Two given children are both not good with probability $e_{i-1}^2$, and there are $6$ pairs. Given the children's data, two good children $I\ne I'$ are joined by no $\omega^3$-bond with probability $\exp\big(-0.01\sum_{x\in\mathcal C(I),y\in\mathcal C(I')}w_{\abs{x-y}}\big)$. Here $\abs{x-y}<N_i$, and by \eqref{eq:ac:row-w} and $u\le\frac14$,
+\[
+ w_{\abs{x-y}}\ge\frac u2(4^iB)^{-1-u}\ge\frac u2\,4^{-5i/4}B^{-1}\frac{e^{-16}}2 ,
+\]
+so the exponent is at least $0.01(0.55B)^29^{i-1}\cdot\frac u4\,4^{-5i/4}e^{-16}B^{-1}\ge8\cdot10^{-5}ue^{-16}B\,(9\cdot4^{-5/4})^i\ge Y(1+i/2)$, since $9\cdot4^{-5/4}=9\sqrt2/8>9\cdot1.4142/8>1.59$ and $1.59^i\ge1+i/2$. Hence
+\[
+ e_i\le6e_{i-1}^2+6e^{-Y(1+i/2)} .
+\]
+We claim $e_i\le2^{-i}/48$ for all $i\ge0$. For $i=0$ this is $e_0\le1/48$. If it holds for $i-1$, then $6e_{i-1}^2\le6\cdot4\cdot4^{-i}/48^2=4^{-i}/96\le2^{-i}/96$, and $6e^{-Y(1+i/2)}\le2^{-i}/96$ because $Y\ge7\ge\ln576$ (as $e^7>2.7^7>1000$) and $Y/2\ge\ln2$ by (P5). This proves the claim, and $\sum_{i\ge0}e_i\le1/24$.
+
+\emph{Conclusion.} With probability at least $23/24$ every interval $J_i=[0,N_i)$, $i\ge0$, is good. Then $J_{i-1}$ is a good child of $J_i$, so $\mathcal C(J_0)\subset\mathcal C(J_1)\subset\cdots$. These sets are connected by $\omega$-open bonds and $\abs{\mathcal C(J_i)}\to\infty$, so their union lies in an infinite $\omega$-cluster. Thus $\Pr(\exists x:x\conn\infty)>0$, so some $x$ has $\Pr(x\conn\infty)>0$, and by translation invariance $\theta(1,0)=\Pr(0\conn\infty)>0$.
+\end{proof}
+
+\begin{corollary}[$\pH(1)=1$ slightly above one]\label{cor:ac:pH-one}
+Let $1<\alpha\le1+u_0$. Then $v_c(1)=0$ and $\pH(1)=1$. Consequently, at full budget $g=1$ and for every $0<p<1$, the conclusions of \cref{thm:ac:haar-weak} (case (b)) and of \cref{cor:ac:large-d} hold: for Haar gates with the Haar encoder and every $d\ge2$, $C_\Gamma(s)\ge bL$ for all $s\le e^{aL}$ with probability at least $1-e^{-bL}$, and the mean and every interior quantile of $\tau$ are $e^{\Theta(L)}$. At $g=1$ the range $\pH(1)<p<1$ of \cref{thm:ac:haar-strong} is empty, and the hypothesis $v_c(g)>0$ of \cref{thm:ac:clifford,cor:ac:separation} and of \cref{sec:ac:critical} fails.
+\end{corollary}
+
+\begin{proof}
+$\theta(1,\cdot)$ is nondecreasing (\cref{def:ac:local}), so $\theta(1,v)\ge\theta(1,0)>0$ for all $v\in[0,1)$ by \cref{prop:ac:row}, hence $v_c(1)=0$ and $\pH(1)=1-v_c(1)=1$. For $0<p<1$ we then have $0<p<\pH(1)$, which is case (b) of \cref{thm:ac:haar-weak}; that theorem and \cref{cor:ac:large-d} hold for every $\alpha>1$.
+\end{proof}
+
+\subsection{Separation at every strong rate}
+
+\begin{corollary}[Haar and Clifford clocks at the same strong rate]\label{cor:ac:strong-separation}
+Consider qubits ($d=2$), the full budget $G=L$, the pair law of \cref{def:block-circuit} and exactly $m=\lfloor pL\rfloor$ measured sites per layer. Let $p_0<p<1$, with $p_0$ and $u_*(p)$ as in \cref{thm:ac:strong}, and $u_0$ as in \cref{prop:ac:row}.
+\begin{enumerate}[label=(\alph*)]
+\item If $0\le\alpha<1$ or $1<\alpha<1+\min\{u_0,u_*(p)\}$, the Haar circuit with the Haar encoder has $\E\tau$ and every interior quantile $e^{\Theta(L)}$, and the Clifford circuit with the uniform Clifford encoder has them $\Theta(\log L)$.
+\item If $\alpha=1$, the Clifford circuit has $\E\tau$ and every interior quantile $\Theta(\log L)$, while the Haar circuit has $e^{aL/(\ln L)^2}\le\tau^{(q)}\le e^{CL}$ for every $q\in(0,1)$ and $(1-o(1))e^{aL/(\ln L)^2}\le\E\tau\le e^{CL}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Both circuits are those of \cref{def:block-circuit} with $g=1$, the same pair law, the same order of the $L$ draws and the same number of measurements, and their encoders are those of \cref{def:ref-entropy}. The Haar statements are \cref{thm:ac:every-rate} for $0\le\alpha\le1$ and \cref{cor:ac:pH-one} for $1<\alpha\le1+u_0$; they hold at every $0<p<1$. The Clifford statements are \cref{thm:ac:strong}(ii), which covers $0\le\alpha<1+u_*(p)$.
+\end{proof}
+
+\begin{remark}[The hypothesis $v_c(g)>0$ at full budget]\label{rem:ac:full-budget-scope}
+At $g=1$ and $1<\alpha\le1+u_0$ we have $v_c(1)=0$ (\cref{cor:ac:pH-one}). There the range $\pH(1)<p<1$ of \cref{thm:ac:haar-strong} is empty, and the hypotheses $v_c(g)>0$ of \cref{cor:ac:vc}(c), \cref{thm:ac:clifford} and \cref{cor:ac:separation}, and $0<v_c(g)<1$ of \cref{sec:ac:critical}, fail, so these statements say nothing there; \cref{lem:ac:truncation} and \cref{thm:ac:haar-weak} use only $v>v_c(g)$ and apply at every $v\in(0,1)$. The conclusions of \cref{thm:ac:strong} are therefore new for every $p_0<p<1$ when $1<\alpha<1+\min\{u_0,u_*(p)\}$ (\cref{rem:ac:strong-scope}). For $2-\delta_1<\alpha\le2$, by contrast, $0<v_c(1)<1$ (\cref{thm:ac:inverse-square}), and all these statements apply at full budget (\cref{cor:ac:inverse-square}).
+\end{remark}
+
+\subsection{Exact rank and entropy under shrinking perturbations}\label{sec:ac:perturbed}
+
+\Cref{thm:generic-rank} identifies the exact rank of every trajectory of a Haar circuit with a minimum cut, at every local dimension, and by \cref{lem:abs-cont-rank} the same holds for every law of the gates and the encoder that is absolutely continuous with respect to Haar measure. At $d=2$ the minimum cut is only an upper bound on the entropy (\cref{thm:two-copy} is empty there). We show that absolute continuity of the law of the gates and the encoder does not control the von Neumann entropy at $d=2$. We prove a continuity bound for the reference entropy of \cref{def:ref-entropy} in the gate labels and the encoder, with an error that depends only on the total perturbation $\varepsilon_{\rm enc}+\lfloor gL\rfloor t\varepsilon$, not on the number of measurement outcomes (\cref{thm:ac:entropy-continuity}). Then, at full budget, $p_0<p<1$ and $0\le\alpha<1+\min\{u_0,u_*(p)\}$, Clifford gates and encoder perturbed by absolutely continuous noise of widths $o(1/(L\ln L))$ and $o(1)$ have an exact purification time $e^{\Theta(L)}$ for $\alpha\ne1$, while their reference entropy is $1-o(1)$ before $a'\ln L$ layers and $o(1)$ after $A\ln L$ layers (\cref{cor:ac:clock-separation}).
+
+\paragraph{Continuity of the reference entropy.}
+
+Logarithms are to base $2$. Put $\mathsf h(x)=-x\log x$ for $x\ge0$ ($\mathsf h(0)=0$), which is continuous and concave, $h_2(s)=\mathsf h(s)+\mathsf h(1-s)$, and $H(\lambda)=\sum_i\mathsf h(\lambda_i)$ for a probability vector $\lambda$. For a positive semidefinite $X$ on a finite-dimensional space let $\mathfrak s(X)=\tr\mathsf h(X)$, so that $S(\rho)=\mathfrak s(\rho)$ for a state, and $\mathfrak s(p\rho)=pS(\rho)+\mathsf h(p)$ for $p\ge0$.
+
+\begin{lemma}[Mixtures of states]\label{lem:ac:mixture-entropy}
+For states $\rho_1,\dots,\rho_k$ on $\C^D$ and a probability vector $\lambda$,
+\[
+ \sum_i\lambda_iS(\rho_i)\le S\Big(\sum_i\lambda_i\rho_i\Big)\le\sum_i\lambda_iS(\rho_i)+H(\lambda).
+\]
+\end{lemma}
+
+\begin{proof}
+First, if $\sigma$ is a state on $\C^M$ and $(e_m)$ an orthonormal basis, then $\sum_m\mathsf h(\langle e_m|\sigma|e_m\rangle)\ge S(\sigma)$. Indeed, with eigenvectors $v_k$ and eigenvalues $\mu_k$ of $\sigma$, $\langle e_m|\sigma|e_m\rangle=\sum_k\abs{\langle e_m|v_k\rangle}^2\mu_k$ is a convex combination of the $\mu_k$, so concavity of $\mathsf h$ and $\sum_m\abs{\langle e_m|v_k\rangle}^2=1$ give the claim.
+
+Lower bound: let $v_k,\mu_k$ be the eigenvectors and eigenvalues of $\rho=\sum_i\lambda_i\rho_i$. Then $\mu_k=\sum_i\lambda_i\langle v_k|\rho_i|v_k\rangle$. By concavity of $\mathsf h$ and the first step applied to each $\rho_i$ in the basis $(v_k)$, $S(\rho)=\sum_k\mathsf h(\mu_k)\ge\sum_i\lambda_i\sum_k\mathsf h(\langle v_k|\rho_i|v_k\rangle)\ge\sum_i\lambda_iS(\rho_i)$.
+
+Upper bound: write $\rho_i=\sum_j\mu_{ij}\ket{v_{ij}}\bra{v_{ij}}$ in eigenbases, so that $\rho=\sum_{(i,j)}q_{ij}\ket{v_{ij}}\bra{v_{ij}}$ with $q_{ij}=\lambda_i\mu_{ij}$. Let $A=\sum_{(i,j)}\sqrt{q_{ij}}\ket{v_{ij}}\bra{(i,j)}$, a map from $\C^{\{(i,j)\}}$ to $\C^D$. Then $\rho=AA^\dagger$, and $G=A^\dagger A$ is a state with the same nonzero eigenvalues as $\rho$ and with diagonal entries $G_{(i,j),(i,j)}=q_{ij}$. The first step gives $S(\rho)=S(G)\le\sum_{(i,j)}\mathsf h(q_{ij})=H(\lambda)+\sum_i\lambda_iS(\rho_i)$.
+\end{proof}
+
+A \emph{cq state} on $Y\otimes R$, where $Y$ has an orthonormal basis $(\ket y)_{y\in\mathcal Y}$ indexed by a finite set and $R=\C^{d_R}$, is a state of the form $\omega=\sum_y\ket y\bra y\otimes\omega_y$ with $\omega_y\ge0$. Its \emph{conditional entropy} is
+\[
+ H(R|Y)_\omega=\sum_{y\in\mathcal Y}\big[\mathfrak s(\omega_y)-\mathsf h(\tr\omega_y)\big]=\sum_{y:\,p_y>0}p_y\,S(\omega_y/p_y),\qquad p_y=\tr\omega_y .
+\]
+Thus $H(R|Y)_\omega$ is the average, over $y$ drawn with probability $p_y$, of the entropy of the conditional state of $R$; it is a continuous function of $\omega$, and $0\le H(R|Y)_\omega\le\log d_R$.
+
+\begin{lemma}[Mixtures of cq states]\label{lem:ac:cq-mixing}
+Let $\tau_1,\tau_2$ be cq states on $Y\otimes R$, $0\le s\le1$ and $\tau=(1-s)\tau_1+s\tau_2$. Then
+\[
+ (1-s)H(R|Y)_{\tau_1}+sH(R|Y)_{\tau_2}\ \le\ H(R|Y)_\tau\ \le\ (1-s)H(R|Y)_{\tau_1}+sH(R|Y)_{\tau_2}+h_2(s).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\tau_i=\sum_y\ket y\bra y\otimes\tau_{i,y}$, and put $a_y=(1-s)\tr\tau_{1,y}$, $b_y=s\tr\tau_{2,y}$, $q_y=a_y+b_y$, so that $\sum_yq_y=1$ and $\sum_yb_y=s$. Fix $y$ with $q_y>0$ and let $\rho_{i,y}$ be the normalized block $\tau_{i,y}/\tr\tau_{i,y}$ when $\tr\tau_{i,y}>0$. The normalized block of $\tau$ is $(a_y/q_y)\rho_{1,y}+(b_y/q_y)\rho_{2,y}$, a term with weight zero being absent. By \cref{lem:ac:mixture-entropy} with $\lambda=(a_y/q_y,b_y/q_y)$,
+\[
+ a_yS(\rho_{1,y})+b_yS(\rho_{2,y})\le q_y\,S(\tau_y/q_y)\le a_yS(\rho_{1,y})+b_yS(\rho_{2,y})+q_y\,h_2(b_y/q_y).
+\]
+Sum over $y$. Since $\sum_ya_yS(\rho_{1,y})=(1-s)H(R|Y)_{\tau_1}$ and $\sum_yb_yS(\rho_{2,y})=sH(R|Y)_{\tau_2}$, it remains to note that $\sum_yq_yh_2(b_y/q_y)\le h_2(\sum_yb_y)=h_2(s)$, by concavity of $h_2$.
+\end{proof}
+
+For $d_R\ge2$ and $0\le D\le1$ put
+\[
+ \mathsf f_{d_R}(D)=D\log d_R+(1+D)\,h_2\Big(\frac D{1+D}\Big),\qquad \mathsf f=\mathsf f_2 .
+\]
+Since $(1+D)h_2(D/(1+D))=(1+D)\log(1+D)-D\log D$ has derivative $\log((1+D)/D)>0$ on $(0,1]$, $\mathsf f_{d_R}$ is continuous and increasing on $[0,1]$, with $\mathsf f_{d_R}(0)=0$.
+
+\begin{lemma}[Continuity of the conditional entropy of cq states]\label{lem:ac:cq-continuity}
+Let $\omega,\omega'$ be cq states on $Y\otimes R$ with $\frac12\norm{\omega-\omega'}_1\le D\le1$. Then
+\[
+ \abs{H(R|Y)_\omega-H(R|Y)_{\omega'}}\le\mathsf f_{d_R}(D).
+\]
+The bound does not depend on the number of classical values $\abs{\mathcal Y}$.
+\end{lemma}
+
+This is the classical--quantum case of Winter's Lemma~2~\cite{winter-2016}; we include the proof, which follows Winter's.
+
+\begin{proof}
+Let $D'=\frac12\norm{\omega-\omega'}_1$. Since $\mathsf f_{d_R}$ is increasing, it suffices to prove the bound with $D'$ in place of $D$, and we may assume $D'>0$. The operator $\omega-\omega'=\sum_y\ket y\bra y\otimes(\omega_y-\omega'_y)$ is block diagonal. Let $P_y,N_y\ge0$ be the positive and negative parts of $\omega_y-\omega'_y$. Then the positive and negative parts of $\omega-\omega'$ are $\sum_y\ket y\bra y\otimes P_y$ and $\sum_y\ket y\bra y\otimes N_y$. Since $\tr(\omega-\omega')=0$ and $\norm{\omega-\omega'}_1=\sum_y\tr(P_y+N_y)$, both have trace $D'$. So $\Delta_+=D'^{-1}\sum_y\ket y\bra y\otimes P_y$ and $\Delta_-=D'^{-1}\sum_y\ket y\bra y\otimes N_y$ are cq states with $\omega-\omega'=D'(\Delta_+-\Delta_-)$. Hence, with $s=D'/(1+D')$,
+\[
+ \tau:=(1-s)\,\omega+s\,\Delta_-=(1-s)\,\omega'+s\,\Delta_+ .
+\]
+\Cref{lem:ac:cq-mixing} applied to the first decomposition (upper bound) and to the second (lower bound) gives
+\[
+ (1-s)H(R|Y)_{\omega'}+sH(R|Y)_{\Delta_+}\le H(R|Y)_\tau\le(1-s)H(R|Y)_\omega+sH(R|Y)_{\Delta_-}+h_2(s).
+\]
+Since $0\le H(R|Y)\le\log d_R$ for cq states, $H(R|Y)_{\omega'}-H(R|Y)_\omega\le\frac{s}{1-s}\log d_R+\frac{h_2(s)}{1-s}=\mathsf f_{d_R}(D')$. Exchanging $\omega$ and $\omega'$ gives the other inequality.
+\end{proof}
+
+\paragraph{The cq state of a circuit.} Let $\Gamma$ be a geometry with $N_{\rm in}$ input qudits and no fresh qudits (as for \cref{def:block-circuit}), let $T=(T_g)$ be unitary gate labels, $W$ a unitary on $(\C^d)^{\otimes N_{\rm in}}$, $\iota_0$ the fixed isometry of \cref{def:ref-entropy} (logical qubit and ancillas in their fixed state), and $\ket\Phi_{RA}$ the Bell pair of \cref{def:ref-entropy}. Records $r$ are outcome strings of all measurements of $\Gamma$, $K_r=K_r(T)$ is the trajectory operator (\cref{def:geometry}), and
+\[
+ \omega_\Gamma(T,W)=\sum_r\ket r\bra r_Y\otimes\tr_{\rm out}\big[(I_R\otimes K_rW\iota_0)\ket\Phi\bra\Phi(I_R\otimes K_rW\iota_0)^\dagger\big].
+\]
+Since $\sum_rK_r^\dagger K_r=I$, this is a cq state with $d_R=2$. The trace of its block $r$ is the Born probability of $r$, and the normalized block is the conditional state of $R$ given the geometry, the labels, $W$ and the outcomes. Hence $H(R|Y)_{\omega_\Gamma(T,W)}$ is the Born average of $S(\rho_{R|m})$ for fixed geometry, labels and encoder. For the circuits of \cref{def:block-circuit} with arbitrary unitary labels $U$ and encoder $W$, and with $\Gamma_t$ the geometry of the first $t$ layers, the reference entropy of \cref{def:ref-entropy}(i) is therefore
+\begin{equation}\label{eq:ac:ref-cq}
+ S(t)=\E\,H(R|Y)_{\omega_{\Gamma_t}(U,W)} ,
+\end{equation}
+the expectation being over the joint law of $(\Gamma,U,W)$. As in the proof of \cref{thm:large-d-entropy}, the conditional state is taken for the realized encoder.
+
+\begin{lemma}[Coupling in trace distance]\label{lem:ac:trace-coupling}
+For a geometry $\Gamma$ as above, unitary labels $T,T'$ and unitaries $W,W'$,
+\[
+ \tfrac12\norm{\omega_\Gamma(T,W)-\omega_\Gamma(T',W')}_1\le\norm{W-W'}_{\rm op}+\sum_g\norm{T_g-T'_g}_{\rm op} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be the qudits and $Y_k$ the register of the $k$th measurement. Then $\omega_\Gamma(T,W)=\operatorname{tr}_Q\circ\mathcal O_N\circ\dots\circ\mathcal O_1\circ\mathcal V_W(\ket{\psi_0}\bra{\psi_0})$, where $\ket{\psi_0}=(I_R\otimes\iota_0)\ket\Phi$ and $\mathcal V_W(X)=(I\otimes W)X(I\otimes W)^\dagger$. The maps $\mathcal O_1,\dots,\mathcal O_N$ are the operations of $\Gamma$ in order: a gate $g$ acts as $X\mapsto(T_g\otimes I)X(T_g\otimes I)^\dagger$, and the $k$th measurement, of a qudit $x$, as $X\mapsto\sum_{a=0}^{d-1}(\ket a\bra a_x)X(\ket a\bra a_x)\otimes\ket a\bra a_{Y_k}$. By induction over the operations, the state after $\mathcal O_j$ is $\sum\ket{r_{\le j}}\bra{r_{\le j}}\otimes K_{r_{\le j}}(\cdots)K_{r_{\le j}}^\dagger$, which gives the displayed formula. All these maps, and $\tr_Q$, are positive and trace preserving. Such a map $\Psi$ does not increase the trace norm of a Hermitian $Z=Z_+-Z_-$: $\norm{\Psi(Z)}_1\le\tr\Psi(Z_+)+\tr\Psi(Z_-)=\norm Z_1$. Write $\Psi_0=\mathcal V_W$, $\Psi_j=\mathcal O_j$ for the labels $(T,W)$, and $\Psi'_j$ for $(T',W')$. Then
+\[
+ \Psi_N\cdots\Psi_0-\Psi'_N\cdots\Psi'_0=\sum_{j=0}^N\Psi_N\cdots\Psi_{j+1}(\Psi_j-\Psi'_j)\Psi'_{j-1}\cdots\Psi'_0 .
+\]
+Apply this to $\ket{\psi_0}\bra{\psi_0}$. The $j$th term vanishes for a measurement. For a unitary step with unitaries $A,B$ applied to a state $\sigma$, $A\sigma A^\dagger-B\sigma B^\dagger=(A-B)\sigma A^\dagger+B\sigma(A-B)^\dagger$ has trace norm at most $2\norm{A-B}_{\rm op}$ by H\"older's inequality, and $\norm{T_g\otimes I-T'_g\otimes I}_{\rm op}=\norm{T_g-T'_g}_{\rm op}$. Summing and applying $\tr_Q$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Monotonicity in time]\label{lem:ac:entropy-monotone}
+Consider the geometry of \cref{def:block-circuit} with fixed unitary labels for all layers and a fixed encoder $W$. Then $t\mapsto H(R|Y)_{\omega_{\Gamma_t}(U,W)}$ is nonincreasing. In particular $S(t)$ in \eqref{eq:ac:ref-cq} is nonincreasing for every law of $(\Gamma,U,W)$.
+\end{lemma}
+
+\begin{proof}
+Let $y$ be a record of the first $t$ layers and $y'$ one of layer $t+1$. Then $K_{(y,y')}=K'_{y'}K_y$ with $K'_{y'}=\Pi_{y'}U_{t+1}$, where $U_{t+1}$ is the product of the gates of layer $t+1$ and $\Pi_{y'}$ the product of the projectors of its outcomes. These projectors sum to the identity, so $\sum_{y'}K'^\dagger_{y'}K'_{y'}=I$. For an operator $X$ on $R\otimes Q$, cyclicity of the partial trace over $Q$ gives $\sum_{y'}\tr_Q[(I\otimes K'_{y'})X(I\otimes K'_{y'})^\dagger]=\tr_QX$. Hence the block $\omega_{t,y}$ of $\omega_{\Gamma_t}$ is $\sum_{y'}\omega_{t+1,(y,y')}$. With $p_{yy'}=\tr\omega_{t+1,(y,y')}$ and $p_y=\tr\omega_{t,y}=\sum_{y'}p_{yy'}$, the lower bound of \cref{lem:ac:mixture-entropy} gives $\sum_{y'}p_{yy'}S(\omega_{t+1,(y,y')}/p_{yy'})\le p_yS(\omega_{t,y}/p_y)$ for every $y$ with $p_y>0$. Summing over $y$ proves the claim. Taking expectations gives the second statement.
+\end{proof}
+
+\begin{theorem}[Continuity of the reference entropy]\label{thm:ac:entropy-continuity}
+Consider two circuits with the geometry of \cref{def:block-circuit} (any $d$, $g$, $\alpha$, $p$), on one probability space, with the same geometry $\Gamma$, unitary gate labels $U=(U_j)$ and $U'=(U'_j)$, and unitary encoders $W,W'$, with arbitrary joint law. Let $t\ge0$, and suppose that almost surely $\norm{U_j-U'_j}_{\rm op}\le\varepsilon$ for the $\lfloor gL\rfloor t$ gates $j$ of the first $t$ layers and $\norm{W-W'}_{\rm op}\le\varepsilon_{\rm enc}$. Then their reference entropies \eqref{eq:ac:ref-cq} satisfy
+\[
+ \abs{S(t)-S'(t)}\le\mathsf f\big(\min\{1,\ \varepsilon_{\rm enc}+\lfloor gL\rfloor t\,\varepsilon\}\big),\qquad \mathsf f(D)=D+(1+D)\,h_2\Big(\frac D{1+D}\Big).
+\]
+The bound depends neither on $L$ nor on the number of measurement outcomes, except through $\lfloor gL\rfloor t\varepsilon$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:ac:ref-cq}, $S(t)-S'(t)=\E[H(R|Y)_{\omega_{\Gamma_t}(U,W)}-H(R|Y)_{\omega_{\Gamma_t}(U',W')}]$, the expectation being over the coupling: each term depends only on its own circuit's geometry, labels and encoder, so its expectation over the coupling is that circuit's reference entropy. Pointwise, by \cref{lem:ac:trace-coupling}, the two cq states have trace distance at most $D=\min\{1,\varepsilon_{\rm enc}+\lfloor gL\rfloor t\varepsilon\}$ (trace distance never exceeds $1$). By \cref{lem:ac:cq-continuity} with $d_R=2$, the difference of their conditional entropies is at most $\mathsf f(D)$.
+\end{proof}
+
+\paragraph{The two clocks at the same strong rate.}
+
+\begin{definition}[Perturbed Clifford circuit]\label{def:ac:perturbed}
+Let $d=2$ and $\varepsilon,\varepsilon_{\rm enc}\ge0$. A \emph{perturbation of widths $(\varepsilon,\varepsilon_{\rm enc})$} of the Clifford circuit of \cref{def:block-circuit} with the uniform Clifford encoder of \cref{def:ref-entropy} is a probability space carrying the following:
+\begin{itemize}[nosep]
+\item the geometry $\Gamma$ (all layers), Clifford labels $U^0=(U^0_j)_{j\ge1}$ and the encoder $W^0$, with the joint law of that circuit, each Clifford label and the encoder being represented by a fixed unitary in its phase class (phases do not change any conditional state);
+\item unitaries $U=(U_j)_{j\ge1}$ in $U(4)$ and $W\in U(2^L)$.
+\end{itemize}
+These are required to satisfy two conditions.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Given $\Gamma$, for every $t$ the law of $(U_1,\dots,U_{\lfloor gL\rfloor t},W)$ is absolutely continuous with respect to product Haar measure.
+\item Almost surely $\norm{U_j-U^0_j}_{\rm op}\le\varepsilon$ for all $j$ and $\norm{W-W^0}_{\rm op}\le\varepsilon_{\rm enc}$.
+\end{enumerate}
+The \emph{perturbed circuit} has geometry $\Gamma$, labels $U$ and encoder $W$. We write $S_{\rm pert}(t)$ for its reference entropy \eqref{eq:ac:ref-cq} and $\tau_{\rm pert}$ for its exact purification time. For $\varepsilon,\varepsilon_{\rm enc}>0$, perturbations exist: take $U_j=U^0_jX_j$ and $W=W^0X_0$, with independent $X_j$, $X_0$ distributed as in the paragraph after \cref{lem:abs-cont-rank}.
+\end{definition}
+
+\begin{corollary}[Exact clock and entropy clock]\label{cor:ac:clock-separation}
+Let $d=2$, full budget $g=1$, and $p_0<p<1$, with $p_0$ and $u_*(p)$ as in \cref{thm:ac:strong} and $u_0$ as in \cref{prop:ac:row}. For each $L$ let a perturbation of widths $(\varepsilon_L,\varepsilon_{{\rm enc},L})$ be given, with
+\[
+ \varepsilon_{{\rm enc},L}\to0\qquad\text{and}\qquad(L\ln L)\,\varepsilon_L\to0 .
+\]
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Exact clock.} $\tau_{\rm pert}$ has the law of the exact purification time of the qubit Haar circuit with the Haar encoder. Hence, if $0\le\alpha<1$ or $1<\alpha\le1+u_0$, there are $a,b,C>0$ such that, for large $L$, with probability at least $1-e^{-bL}$, $C_{\Gamma_s}\ge bL$ for all $1\le s\le e^{aL}$. On this event, almost surely, the reference of the perturbed circuit has a rank-two conditional state on every record of positive probability, and the mixed-input Hartley entropy is at least $bL$ bits, at all these times. Moreover $e^{aL}\le(\tau_{\rm pert})_q\le e^{CL}$ for every $q\in(0,1)$ and $L\ge L_0(q)$ ($C$ depending on $q$) and $(1-e^{-bL})e^{aL}\le\E\tau_{\rm pert}\le e^{CL}$. If $\alpha=1$, the same holds with $bL$, $e^{-bL}$ and $e^{aL}$ replaced by $bL/(\ln L)^2$, $e^{-bL/(\ln L)^2}$ and $e^{aL/(\ln L)^2}$. Part~(a) uses only condition~(i) of \cref{def:ac:perturbed}.
+\item \emph{Entropy clock, upper bound.} If $0\le\alpha<1+u_*(p)$, then for every $k$ there is $A$ such that, for large $L$,
+\[
+ \sup_{t\ge\lceil A\ln L\rceil}S_{\rm pert}(t)\le L^{-k}+\mathsf f\big(\min\{1,\ \varepsilon_{{\rm enc},L}+L\lceil A\ln L\rceil\varepsilon_L\}\big)\ \longrightarrow\ 0 .
+\]
+\item \emph{Entropy clock, lower bound.} For every $\alpha\ge0$ and $0<a'<1/(2-\ln(1-p))$ there are $c,C>0$ such that, for large $L$,
+\[
+ \min_{0\le t\le a'\ln L}S_{\rm pert}(t)\ge1-CL^{-c}-\mathsf f\big(\min\{1,\ \varepsilon_{{\rm enc},L}+a'L\ln L\,\varepsilon_L\}\big)\ \longrightarrow\ 1 .
+\]
+\end{enumerate}
+Consequently, for $\alpha\in[0,1)\cup(1,1+\min\{u_0,u_*(p)\})$ and every $\theta\in(0,1)$, the first time $t_\theta$ at which $S_{\rm pert}(t)\le\theta$ satisfies $a'\ln L<t_\theta\le\lceil A\ln L\rceil$ for large $L$, while the mean and every interior quantile of $\tau_{\rm pert}$ are $e^{\Theta(L)}$. At $\alpha=1$ the same holds with the bounds of (a) for $\tau_{\rm pert}$.
+\end{corollary}
+
+\begin{proof}
+(a) By condition~(i) and \cref{lem:abs-cont-rank}, $\tau_{\rm pert}=\min\{t:C_{\Gamma_t}=0\}$ almost surely, and this has the law of the Haar exact purification time at $d=2$. The statements about $C_\Gamma$, $\tau^{(q)}$ and $\E\tau$ are therefore those of \cref{thm:ac:every-rate}(a),(b) for $0\le\alpha\le1$, and of \cref{cor:ac:pH-one} (case (b) of \cref{thm:ac:haar-weak}) for $1<\alpha\le1+u_0$, at $d=2$. On the event $C_{\Gamma_s}\ge1$, \cref{lem:abs-cont-rank} gives, almost surely, a rank-two reference on every record of positive probability and mixed-input Hartley entropy $C_{\Gamma_s}$ bits.
+
+(b) Take $A$ from \cref{thm:ac:strong}(i), which applies for $0\le\alpha<1+u_*(p)$, and put $t_0=\lceil A\ln L\rceil$. Let $E$ be the event that the Kraus operator of the first $t_0$ layers of the Clifford circuit $(\Gamma,U^0)$ has rank one on every feasible record; then $\Pr(E^{\rm c})\le L^{-k}$ for large $L$. On $E$, every record $r$ with $K_rW^0\iota_0\ne0$ has $K_r=c\ket a\bra b$, so $(I_R\otimes K_rW^0\iota_0)\ket\Phi=c\,\big[(I_R\otimes\bra bW^0\iota_0)\ket\Phi\big]\otimes\ket a$ is a product and the conditional state of $R$ is pure. Hence $H(R|Y)_{\omega_{\Gamma_{t_0}}(U^0,W^0)}=0$ on $E$, and it is at most $1$ always. So the reference entropy of the Clifford circuit satisfies $S_{\rm Cl}(t_0)\le L^{-k}$. By \cref{thm:ac:entropy-continuity} with $g=1$, $S_{\rm pert}(t_0)\le L^{-k}+\mathsf f(\min\{1,\varepsilon_{{\rm enc},L}+Lt_0\varepsilon_L\})$. By \cref{lem:ac:entropy-monotone}, $S_{\rm pert}(t)\le S_{\rm pert}(t_0)$ for $t\ge t_0$. Finally $Lt_0\varepsilon_L\le(A+1)(L\ln L)\varepsilon_L\to0$, and $\mathsf f$ is continuous at $0$ with $\mathsf f(0)=0$.
+
+(c) By \cref{lem:ac:clifford-encoder}, for every schedule, Clifford labels, encoder and record of positive Born probability, the conditional state of $R$ in the Clifford circuit is pure or maximally mixed, so its entropy is $0$ or $1$. Once pure, the reference stays pure, because later operations act on the ring only and preserve a product vector. Hence $H(R|Y)_{\omega_{\Gamma_t}(U^0,W^0)}$ is the conditional probability, given $(\Gamma,U^0,W^0)$, that the reference is mixed after $t$ layers, and $S_{\rm Cl}(t)=\Pr(\tau_{\rm Cl}>t)$. The last statement of \cref{thm:ac:strong} (valid for every $\alpha\ge0$ and $0<p<1$) gives $\Pr(\tau_{\rm Cl}\le a'\ln L)\le CL^{-c}$. So $S_{\rm Cl}(t)\ge1-CL^{-c}$ for $0\le t\le a'\ln L$. \Cref{thm:ac:entropy-continuity}, with $Lt\le a'L\ln L$ and $\mathsf f$ increasing, gives the claim, and $a'(L\ln L)\varepsilon_L\to0$.
+
+For the last assertion, fix $\theta$. For large $L$, (c) gives $S_{\rm pert}(t)>\theta$ for all $t\le a'\ln L$, and (b) with $k=1$ gives $S_{\rm pert}(\lceil A\ln L\rceil)<\theta$. The statement on $\tau_{\rm pert}$ is (a).
+\end{proof}
+
+\begin{remark}[The two clocks]\label{rem:ac:clock-separation}
+(1) \Cref{cor:ac:strong-separation} compares the exact clocks of the Haar and the Clifford circuit. \Cref{cor:ac:clock-separation} compares two clocks of a single circuit law at $d=2$: the time at which the reference becomes pure is $e^{\Theta(L)}$ ($\ge e^{aL/(\ln L)^2}$ at $\alpha=1$), while the time at which its Born-averaged entropy drops below any fixed $\theta\in(0,1)$ is $\Theta(\log L)$. For $t\ge A\ln L$ the reference therefore has a rank-two conditional state on every record of positive probability, with probability $1-o(1)$ up to $e^{aL}$ ($e^{aL/(\ln L)^2}$ at $\alpha=1$), but Born-averaged entropy $o(1)$.
+
+(2) The laws in \cref{cor:ac:clock-separation} depend on $L$: the widths satisfy $\varepsilon_L=o(1/(L\ln L))$ and $\varepsilon_{{\rm enc},L}=o(1)$. Part~(a) needs no smallness. The coupling is used only for the first $\lceil A\ln L\rceil$ layers in (b) and $\lfloor a'\ln L\rfloor$ layers in (c). Beyond them, (b) follows from \cref{lem:ac:entropy-monotone}, so no bound on the widths at later layers, which may be exponentially many, is needed.
+
+(3) By \cref{lem:abs-cont-rank} the exact purification results hold for every law of the gates and the encoder that is absolutely continuous with respect to Haar measure. \Cref{cor:ac:clock-separation} shows that this hypothesis alone does not carry them over to the von Neumann entropy at $d=2$. For Haar gates themselves see \cref{thm:ac:haar-gap}.
+\end{remark}

@@ -1,0 +1,119 @@
+
+\subsection{Taking the thermodynamic limit first}
+
+For absolutely summable spatial fields there is also a direct
+infinite-volume argument. It treats real time by leaving two short
+intervals free of the applied field on the imaginary-time circle.
+This gives a strip of analyticity with a width that can depend on
+the desired accuracy.
+
+\begin{proposition}[A summable field on the line]\label{prop:summable-line}\leanmark{Lean}{prop:summable-line}
+For the Potts Hamiltonian with any finite number of colours,
+fix $\beta>0$, real field strength $h$ and physical time $t$.
+Let $g_j$ be real colour functions with
+$\sum_{j\in\mathbb Z}\|g_j\|_\infty<\infty$. The reading of a spin
+at the origin after preparation with $H-h\sum_j g_j$ has a limit
+on increasing rings, with the field restricted to
+$[-L/2,L/2)$. For three colours the weak-release limit of
+\cref{prop:weak-ring} holds with this infinite-volume reading,
+assuming the corresponding global mass bound on the line and
+vague convergence of the projected measures.
+\end{proposition}
+
+\begin{proof}
+We first give the time-continuation argument, which applies to
+any sequence of finite systems. Let $A$ be the unperturbed Gibbs
+exponent and $B$ the preparing exponent. Write $Z=\operatorname{Tr}e^A$
+and suppose $\|B-A\|\le M$, $\|D\|\le F$, with $D$ the detector.
+The two exponents are Hermitian. Differentiating the trace exponential
+along the segment from $A$ to $B$ bounds the absolute logarithmic
+derivative by $M$, so
+$e^{-M}Z\le\operatorname{Tr}e^B\le e^M Z$. For $0<d<1/2$ put
+\[
+ H_d(w)=Z^{-1}\operatorname{Tr}
+       D e^{(d+w)A}e^{(1-2d)B}e^{(d-w)A}.
+\]
+Trace H\"older gives $|H_d(w)|\le F e^M$ for
+$|\Re w|\le d$. Thus if the values at every real $w\in(-d,d)$
+converge, the same holds for $H_d(iu)$ at each real $u$, by normal
+families and uniqueness.
+
+For these imaginary arguments move the imaginary parts of the
+exponents onto $D$ by cyclicity. This conjugation preserves its
+norm. Replacing both free intervals of length $d$ by intervals
+with exponent $B$ costs at most $2dMF e^M$ in the normalized trace.
+Indeed, replace one at a time and use
+\[
+ e^{dB}-e^{dA}
+  =d\int_0^1 e^{sdB}(B-A)e^{(1-s)dA}\dd s .
+\]
+The heat factors in each trace have nonnegative real lengths
+summing to one, so trace H\"older gives the stated error. As
+$d\downarrow0$ we obtain convergence of
+$Z^{-1}\operatorname{Tr} e^{-iuA}D e^{iuA} e^B$ with an error
+independent of $u$. Taking the identity detector also gives
+convergence of $\operatorname{Tr}e^B/Z$, which is bounded below.
+This proves convergence of the normalized reading. In particular
+the real-interval convergence test suffices without passing a
+boundary value through an analytic limit.
+
+For the chain take $A=\beta(2L-H)$,
+$B=A+\beta h\sum_j g_j$ and $u=t/\beta$. Start with finitely
+supported $g$. The required real-interval traces use three arcs
+of nonnegative lengths. Subdivide each into $m$ equal steps and
+apply the transfer product formula. Only the middle arc has field
+insertions. Rotate the mesh so that the transfer runs in space.
+For arbitrary spacings $\Delta_i$ on the time circle the bare
+transfer $C$ is positive semidefinite by the column Gram
+factorization. Each site of the fixed support inserts a diagonal
+factor
+\[
+   \exp\left\{\frac{(1-2d)\beta h}{m}
+                \sum_{i\ {\rm on\ the\ middle\ arc}}g_j(a_i)\right\}
+\]
+on a column $a$. At the detector include also its value at time
+zero. Thus, after a cyclic permutation, the normalized trace is
+\[
+ \frac{\operatorname{Tr} W C^\ell}
+      {\operatorname{Tr} C^{p+\ell}},\qquad
+ W=D_1C\cdots D_p C,\qquad \ell=L-p ,
+\]
+where $p$ is fixed and $\|D_j\|\le K$ independently of the mesh.
+The same construction allows a product of finitely many
+diagonal detectors.
+
+Normalize $C$ by its leading eigenvalue, an operation that leaves
+this quotient unchanged. With $e$ a unit top eigenvector and
+$E_\ell=\operatorname{Tr}C^\ell-1$, the difference from
+$\langle e,We\rangle$ is at most $2K^p E_\ell$. This follows by
+expansion in an eigenbasis, since $\|W\|\le K^p$ and the
+denominator is between $1$ and $1+E_\ell$. Also
+\[
+ E_\ell\le
+ \frac{(\operatorname{Tr}C^\ell)^2}{\operatorname{Tr}C^{2\ell}}-1.
+\]
+Compare two ring sizes on the same mesh so that the leading
+terms cancel. Taking the mesh limit turns the last ratio into
+the ratio of the ordinary unperturbed partition sums at $\ell$
+and $2\ell$. Its excess over one tends to zero for fixed
+temperature by the column minorization estimate. This proves
+the Cauchy property at the real arguments.
+
+For absolutely summable fields, truncate the spatial support.
+The same integral identity at $d=1$ bounds the error in the
+unnormalized numerator divided by $Z$ by
+$Fe^M\beta|h|\sum_{\rm omitted}\|g_j\|_\infty$, where
+$M=\beta|h|\sum_j\|g_j\|_\infty$. The denominator obeys the
+same estimate with $F=1$. This proves existence at fixed field,
+temperature and observation time.
+
+Finally choose the rings separately at each $\beta$ so that
+$L/(v\beta)\to\infty$ and the reading divided by $b_\beta z_\beta$
+differs from its thermodynamic limit by $o(1)$. Restriction can
+only reduce the absolute mass. For each continuous compactly
+supported test in scaled distance, the restricted field gives
+exactly the same integral as the full field for all sufficiently
+large sizes. Apply \cref{prop:weak-ring} along this sequence.
+The same argument gives the continuous-profile formula since
+the inverse-square envelope is summable at every fixed temperature.
+\end{proof}

@@ -1,0 +1,510 @@
+\chapter{A band of distant gates}\label{sec:ac:square-bond}
+
+Keep the nearest-neighbour circuit at its critical measurement
+rate. What will happen if a small fraction of the gates now join
+sites on opposite parts of the ring? A useful long gate must find
+a large connected component at each end. This is a different
+requirement from being a pivotal short bond.
+
+At full budget the nearest-neighbour circuit has critical rate $p_{\rm nn}=1-e^{-1}$ and critical lifetime of order $N$ (\cref{thm:nn-linear}). We add long gates to this schedule in two ways. A shell at the observation scale changes the crossing probability in a free square (\cref{thm:sq:shell,prop:sq:shell-strong}) and the survival probability and lifetime on the entire ring (\cref{thm:bond:ring}). A homogeneous tail beyond a cutoff $R$ changes the bulk threshold of the local-limit model (\cref{thm:sq:tail}). For the independent square we first derive bounds from box crossings alone. In \cref{cor:bond:ranges} we improve the ranges using the arm estimates of \cref{app:wind}.
+
+\section{Anisotropic bond percolation at its critical point}\label{sec:sq:perc}
+
+\paragraph{Notation.} Fix $p_h,p_v\in(0,1)$ with $p_h+p_v=1$ and let $\Pr_\square$ be the law of bond percolation on $\Z^2$ in which the horizontal edges $\{(x,t),(x+1,t)\}$ are open with probability $p_h$ and the vertical edges $\{(x,t),(x,t+1)\}$ with probability $p_v$, independently. In this section constants $c,C,\delta,\dots$ depend only on $(p_h,p_v)$. From \cref{sec:sq:shell} on, $(p_h,p_v)=(h_0,v_0):=(1-e^{-1},e^{-1})$. We write $\norm\cdot_\infty$ for the maximum norm on $\R^2$, call $\norm{u-v}_\infty$ the \emph{distance} of $u$ and $v$, and put $\Lambda_m(z)=z+[-m,m]^2$. The dual lattice is $\Z^2_*=\Z^2+(\frac12,\frac12)$; each edge $e$ of $\Z^2$ crosses exactly one edge $e^*$ of $\Z^2_*$, at their common midpoint. A \emph{path} of $\Z^2$ or of $\Z^2_*$ is a finite sequence of vertices of that lattice, consecutive ones adjacent; its \emph{curve} is the polygonal curve through its vertices. A path of $\Z^2$ is \emph{open} if all its edges are open; a path of $\Z^2_*$ is \emph{closed} if every edge of $\Z^2$ crossed by one of its edges is closed. For integers $0\le m<M$,
+\[
+\pi_\square(M)=\Pr_\square\big(\text{an open path joins $0$ to a vertex $z$ with }\norm z_\infty=M\big),\qquad\pi_\square(0)=1,
+\]
+and $\pi_\square(m,M)$ is the probability that an open path joins a vertex at distance $m$ from $0$ to a vertex at distance $M$ from $0$, all of its vertices having distance in $[m,M]$ from $0$. By translation invariance the same probabilities hold about every $z\in\Z^2$. $\pi_\square(M)$ is nonincreasing in $M$, and $\pi_\square(m,M)$ is nonincreasing in $M$ (stop the path at its first vertex at distance $M'$).
+
+\paragraph{Self-duality and correlation inequalities.} For an edge $f$ of $\Z^2$, $f+(\frac12,\frac12)$ is an edge of $\Z^2_*$; let $g(f)$ be the edge of $\Z^2$ that it crosses, and put $\omega^*(f)=1-\omega(g(f))$. If $f$ is horizontal then $g(f)$ is vertical and $\omega^*(f)=1$ with probability $1-p_v=p_h$; if $f$ is vertical, with probability $1-p_h=p_v$. So $\omega^*$ has law $\Pr_\square$, and the closed paths of $\Z^2_*$ are the translates by $(\frac12,\frac12)$ of the $\omega^*$-open paths of $\Z^2$. Hence every statement below about open paths of $\Z^2$ holds, with the same constants, for closed paths of $\Z^2_*$ (centres and boxes translated by $(\frac12,\frac12)$); we use this without further mention. The bond variables are independent, so the Harris--FKG inequality holds for increasing and for decreasing events, and the van den Berg--Kesten inequality for increasing events (\cref{ext:fkg}, \cref{ext:ac:classical}(a),(b), and \cref{ext:fl:bk} for several events). We also use the mixed form of Harris's inequality: if $A$ is increasing and $D$ decreasing, both depending on finitely many edges, then $\Pr_\square(A\cap D)\le\Pr_\square(A)\Pr_\square(D)$, because $\Pr_\square(A\cap D^c)\ge\Pr_\square(A)\Pr_\square(D^c)$.
+
+\begin{lemma}[Planarity of $\Z^2$]\label{lem:sq:planar}
+Let $Q=[a_1,a_2]\times[b_1,b_2]\subset\R^2$ with $a_1<a_2$, $b_1<b_2$. Let $\gamma,\gamma'$ be paths whose curves lie in $Q$, the curve of $\gamma$ meeting both $\{a_1\}\times[b_1,b_2]$ and $\{a_2\}\times[b_1,b_2]$, and the curve of $\gamma'$ meeting both $[a_1,a_2]\times\{b_1\}$ and $[a_1,a_2]\times\{b_2\}$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $\gamma,\gamma'$ are both paths of $\Z^2$, or both of $\Z^2_*$, they share a vertex.
+\item If one of them is a path of $\Z^2$ and the other a path of $\Z^2_*$, an edge of the first is crossed by an edge of the second. In particular the first is not open or the second is not closed.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The curves contain arcs in $Q$ joining the left side of $Q$ to the right side, and the bottom side to the top side. An affine bijection maps $Q$ onto a square and its sides onto the sides of the square, so by Maehara's lemma~\cite{maehara-1984} the two arcs meet. Two unit segments of the same square lattice meet only in a common endpoint or coincide, so in (a) the common point is a common vertex or lies on a common edge, whose endpoints are common vertices. A unit segment of $\Z^2$ lies on a line with an integer constant coordinate and a unit segment of $\Z^2_*$ on a line with a half-integer one; two such segments meet only if one is horizontal and the other vertical, and then at the midpoint of both, that is, exactly when they cross.
+\end{proof}
+
+\begin{lemma}[Box crossings]\label{lem:sq:rsw}
+For every $a\ge1$ there are $\delta^\square_a>0$ and $N^\square_a$ with the following property. Let $x_0,y_0,w,h$ be integers with $h\ge N^\square_a$ and $1\le w\le ah$, and $R=[x_0,x_0+w]\times[y_0,y_0+h]$. With probability at least $\delta^\square_a$ there is an open path with all vertices in $R$ from a vertex with first coordinate $x_0$ to a vertex with first coordinate $x_0+w$ (an \emph{open left--right crossing} of $R$). The same holds with the two coordinates exchanged (\emph{top--bottom crossings}, when $w\ge N^\square_a$ and $h\le aw$), and for closed paths of $\Z^2_*$ with all vertices in $R+(\frac12,\frac12)$. The crossing event of $R$ depends only on the edges with both endpoints in $R$; that of $R+(\frac12,\frac12)$ only on the edges of $\Z^2$ crossed by edges of $\Z^2_*$ with both endpoints in $R+(\frac12,\frac12)$.
+\end{lemma}
+
+\begin{proof}
+Let $\delta$ and $N_0$ be the constants of \cref{ext:gm-bxp} for the aspect ratio $a$, and let $h\ge N_0$. The box $S=[x_0,x_0+ah]\times[y_0,y_0+h]$ has size $ah\times h$, so with probability at least $\delta$ it possesses open crossings; in particular there is an open path, which we may take self-avoiding, whose curve meets $S$ in an arc with one endpoint on $\{x_0\}\times[y_0,y_0+h]$ and one on $\{x_0+ah\}\times[y_0,y_0+h]$. Follow the arc from its first endpoint and let $s_2$ be the first time at which it is on the line $\{x=x_0+w\}$ and $s_1<s_2$ the last time before $s_2$ at which it is on $\{x=x_0\}$. A lattice edge meets a line $\{x=k\}$, $k\in\Z$, only at an endpoint or lies in it, and between $s_1$ and $s_2$ the arc is strictly between the two lines; hence the arc is at vertices at the times $s_1,s_2$ and traverses whole edges between them. These edges form an open path with all vertices in $R$ from first coordinate $x_0$ to first coordinate $x_0+w$. The other cases follow by rotating the box (\cref{ext:gm-bxp} allows every orientation), and by applying the same argument to $\omega^*$, which has law $\Pr_\square$. Set $N^\square_a=N_0$ and $\delta^\square_a=\delta$. The last sentence holds by definition.
+\end{proof}
+
+\begin{lemma}[Circuits]\label{lem:sq:circuit}
+For $z\in\Z^2\cup\Z^2_*$ and an integer $m\ge1$ put
+\begin{gather*}
+T=z+[-2m,2m]\times[m,2m],\qquad B=z+[-2m,2m]\times[-2m,-m],\\
+\mathrm{Le}=z+[-2m,-m]\times[-2m,2m],\qquad \mathrm{Ri}=z+[m,2m]\times[-2m,2m].
+\end{gather*}
+For $z\in\Z^2$ let $O_m(z)$ be the event that $T,B$ have open left--right crossings and $\mathrm{Le},\mathrm{Ri}$ open top--bottom crossings; for $z\in\Z^2_*$ let $O^*_m(z)$ be the same event for closed paths of $\Z^2_*$. There is $c_\circ>0$ with $\Pr_\square(O_m(z))\ge c_\circ$ and $\Pr_\square(O^*_m(z))\ge c_\circ$ for all $m\ge1$ and $z$. On $O_m(z)$, with $\Xi$ the union of the four crossings:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\Xi$ is connected;
+\item every path of $\Z^2$ from a vertex of $\Lambda_m(z)$ to a vertex outside $\Lambda_{2m}(z)$ shares a vertex with $\Xi$;
+\item every path of $\Z^2_*$ from a vertex of $\Lambda_m(z)$ to a vertex outside $\Lambda_{2m}(z)$ crosses an edge of $\Xi$, hence is not closed.
+\end{enumerate}
+The same holds on $O^*_m(z)$ with the two lattices exchanged and ``closed'' replaced by ``open''.
+\end{lemma}
+
+\begin{proof}
+Take $z=0$. \emph{(ii)} Let $\gamma=(\gamma_0,\dots,\gamma_r)$ be such a path, $i_1$ its first index with $\norm{\gamma_{i_1}}_\infty>2m$ and $i_0<i_1$ the last index before $i_1$ with $\norm{\gamma_{i_0}}_\infty\le m$. Along an edge the norm changes by at most one, so $\norm{\gamma_{i_1-1}}_\infty=2m$ and the step to $\gamma_{i_1}$ raises the absolute value of one coordinate to $2m+1$. Suppose that it is the second coordinate, raised to $2m+1$; the other three cases are the same with $B,\mathrm{Le},\mathrm{Ri}$. Let $j$ be the last index in $[i_0,i_1-1]$ whose vertex has second coordinate at most $m$. Then $j<i_1-1$, $\gamma_j$ has second coordinate $m$, and $\gamma_j,\dots,\gamma_{i_1-1}$ lie in $T$ and go from second coordinate $m$ to $2m$. By \cref{lem:sq:planar}(a) in $Q=T$ they share a vertex with the crossing of $T$. \emph{(iii)} Let $\gamma^*$ be such a path of $\Z^2_*$; its norms lie in $\Z+\frac12$. Define $i_1,i_0$ as before, now with $\norm{\gamma^*_{i_1}}_\infty=2m+\frac12$ and $\norm{\gamma^*_{i_0}}_\infty\le m-\frac12$. If the step to $\gamma^*_{i_1}$ raises the second coordinate to $2m+\frac12$, then $\gamma^*_{i_1-1}$ has the same first coordinate, of absolute value at most $2m-\frac12$. Let $j$ be the last index in $[i_0,i_1]$ with second coordinate at most $m-\frac12$. Then $\gamma^*_j,\dots,\gamma^*_{i_1}$ lie in $Q=[-2m,2m]\times[m-\frac12,2m+\frac12]$ and go from its bottom side to its top side, while the crossing of $T$ lies in $T\subset Q$ and its end vertices lie on the left and right sides of $Q$. \Cref{lem:sq:planar}(b) gives the claim; the other three cases are symmetric. \emph{(i)} The crossing of $T$ starts at first coordinate $-2m$; its part up to its first vertex with first coordinate $-m$ lies in the corner square $[-2m,-m]\times[m,2m]$ and joins its left and right sides. The crossing of $\mathrm{Le}$ joins second coordinates $-2m$ and $2m$ and changes the second coordinate by at most one per step; its part after its last vertex with second coordinate at most $m$ (read from the end at $2m$) lies in the same corner square and joins its bottom and top sides. By \cref{lem:sq:planar}(a) the two crossings share a vertex. The same holds at the other three corners, so $\Xi$ is connected.
+
+\emph{Probability.} For $m\ge N^\square_4$ each of the four rectangles has size $4m\times m$, so each crossing has probability at least $\delta^\square_4$ by \cref{lem:sq:rsw}, and by the Harris--FKG inequality $\Pr_\square(O_m(z))\ge(\delta^\square_4)^4$. For $m<N^\square_4$, $O_m(z)$ contains the event that all $16m$ edges with both endpoints on the boundary of $\Lambda_{2m}(z)$ are open (its four sides are crossings of $T,B,\mathrm{Le},\mathrm{Ri}$), which has probability at least $\min(p_h,p_v)^{16N^\square_4}$. The case of $O^*_m$ follows by self-duality.
+\end{proof}
+
+\begin{lemma}[One arm: gluing]\label{lem:sq:arms}
+\begin{enumerate}[label=(\alph*),nosep]
+\item For every integer $K\ge2$ there is $c_K>0$ with $\pi_\square(m,Km)\ge c_K$ and $\pi_\square(Km)\ge c_K\pi_\square(m)$ for all $m\ge1$.
+\item For $1\le m<M$, $\pi_\square(M)\le\pi_\square(m)\pi_\square(m,M)$ and $\pi_\square(M)\ge c\,\pi_\square(m)\pi_\square(m,M)$. For $m\le k$ and $2k+1\le M$, $\pi_\square(m,M)\ge c_\circ\,\pi_\square(m,2k+1)\,\pi_\square(k,M)$. For every $K\ge1$ there is $C_K$ with $\pi_\square(m)\pi_\square(k,M)\le C_K\pi_\square(M)$ whenever $1\le m\le k\le Km$ and $k<M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $m\ge N^\square_K$ the rectangle $[m,Km]\times[-m,m]$ has an open left--right crossing with probability at least $\delta^\square_K$ (\cref{lem:sq:rsw}; its width $(K-1)m$ is at most $K$ times its height $2m$); it starts at a vertex $(m,y)$, $\abs y\le m$, of norm $m$, ends at norm $Km$, and all its vertices have norm in $[m,Km]$. For $m<N^\square_K$ use the straight path from $(m,0)$ to $(Km,0)$, open with probability at least $p_h^{KN^\square_K}$. For the second claim let $m\ge3$ and $k=\lfloor(m-1)/2\rfloor\ge1$, so $2k+1\le m$. On the intersection of $\{0\conn\text{norm }m\}$, $O_k(0)$ and the event that an open path joins norm $k$ to norm $Km$ through norms in $[k,Km]$, the first and third paths run from $\Lambda_k(0)$ to outside $\Lambda_{2k}(0)$, so both meet $\Xi$ (\cref{lem:sq:circuit}(ii)), which is connected; hence $0$ is joined to norm $Km$. By the Harris--FKG inequality, $\pi_\square(Km)\ge\pi_\square(m)c_\circ\pi_\square(k,Km)\ge c_\circ c_{6K}\pi_\square(m)$, since $Km\le6Kk$ and $\pi_\square(k,\cdot)$ is nonincreasing. For $m\le2$, $\pi_\square(Km)\ge p_h^{2K}\ge p_h^{2K}\pi_\square(m)$.
+
+(b) \emph{Upper bound.} If $0$ is joined to norm $M$, the open path up to its first vertex of norm $m$ uses only edges with an endpoint of norm $<m$, and its part from its last vertex of norm at most $m$ (which has norm $m$) to its first vertex of norm $M$ uses only edges with an endpoint of norm $>m$ and has all norms in $[m,M]$. The two events so defined depend on disjoint sets of edges and have probabilities at most $\pi_\square(m)$ and $\pi_\square(m,M)$. \emph{Gluing.} Let $m\le k$, $2k+1\le M$. On the intersection of the events that open paths join norm $m$ to norm $2k+1$ through norms in $[m,2k+1]$ and norm $k$ to norm $M$ through norms in $[k,M]$, and of $O_k(0)$, both paths run from $\Lambda_k(0)$ to outside $\Lambda_{2k}(0)$ and meet the connected set $\Xi$, whose norms lie in $[k,2k]$. Their union with $\Xi$ contains an open path from norm $m$ to norm $M$ through norms in $[m,M]$, and the Harris--FKG inequality gives $\pi_\square(m,M)\ge c_\circ\pi_\square(m,2k+1)\pi_\square(k,M)$. In the same way, with the arm from $0$ to norm $2m+1$ in place of the first path, $\pi_\square(M)\ge c_\circ\pi_\square(2m+1)\pi_\square(m,M)\ge c_\circ c_3\pi_\square(m)\pi_\square(m,M)$ for $M\ge2m+1$, by (a) since $\pi_\square(2m+1)\ge\pi_\square(3m)$. For $m<M\le2m$, $\pi_\square(M)\ge\pi_\square(2m)\ge c_2\pi_\square(m)\ge c_2\pi_\square(m)\pi_\square(m,M)$. Finally, if $m\le k\le Km$ and $k<M$, then $\pi_\square(M)\ge c\pi_\square(k)\pi_\square(k,M)$ and $\pi_\square(k)\ge\pi_\square(Km)\ge c_K\pi_\square(m)$ (for $K\ge2$; the case $K=1$ is contained in $K=2$).
+\end{proof}
+
+\begin{lemma}[Three arms and the a priori bound $n^{-1/3}$]\label{lem:sq:three-arm}
+There is $c_{\rm arm}>0$ such that $\pi_\square(b)^3\ge c_{\rm arm}/b$ for all $b\ge1$ and $\pi_\square(m,M)^3\ge c_{\rm arm}\,m/M$ for all $1\le m<M$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: a configuration with three arms.} Let $b\ge2$, $c^*=(\frac12,\frac12)$, and consider the event $O_b(0)\cap O^*_{3b}(c^*)$ of \cref{lem:sq:circuit}. The first depends on edges with both endpoints in $\Lambda_{2b}(0)$; the second on edges crossed by edges of $\Z^2_*$ with both endpoints in $\Lambda_{6b}(c^*)\setminus\{w:\norm{w-c^*}_\infty<3b\}$, all of whose endpoints have norm at least $3b-1>2b$. The two events are independent, so their intersection has probability at least $c_\circ^2$. Assume that it occurs. Let $\Xi$ be the union of the four open crossings of $O_b(0)$, $\Sigma$ the union of the four closed crossings of $O^*_{3b}(c^*)$, $U$ the set of vertices of $\Z^2_*$ joined by a closed path of $\Z^2_*$ to a vertex of $\Sigma$, and $W$ the connected component of $\Z^2_*\setminus U$ that contains $c^*$, in the graph $\Z^2_*$.
+
+\emph{(1) $D_b:=\{w\in\Z^2_*:\norm w_\infty\le b-\frac12\}\subset W$.} The vertices of $\Sigma$ have norm at least $3b-\frac12>2b$. A closed path of $\Z^2_*$ from a vertex of $D_b$ to $\Sigma$ would run from $\Lambda_b(0)$ to outside $\Lambda_{2b}(0)$, which \cref{lem:sq:circuit}(iii) excludes. So $D_b\cap U=\emptyset$, and $D_b$ is connected and contains $c^*$.
+
+\emph{(2) $W\subset\Lambda_{6b}(c^*)$.} A path of $\Z^2_*$ inside $W$ from $c^*$ to a vertex outside $\Lambda_{6b}(c^*)$ would share a vertex with $\Sigma\subset U$, by \cref{lem:sq:circuit}(ii) for $O^*_{3b}(c^*)$. In particular $W$ is finite.
+
+Let $H$ be the set of edges $e$ of $\Z^2$ for which $e^*$ joins a vertex of $W$ to a vertex not in $W$.
+
+\emph{(3) For $e\in H$ the endpoint of $e^*$ outside $W$ lies in $U$, and $e$ is open.} A neighbour of $W$ outside $W$ lies in $U$, since $W$ is a component of $\Z^2_*\setminus U$. If $e$ were closed, the endpoint of $e^*$ in $W$ would be joined to $U$ by the closed edge $e^*$, hence lie in $U$.
+
+\emph{(4) Every vertex $v$ of $\Z^2$ has even degree in $H$.} The four edges at $v$ are crossed by the four edges of the square of $\Z^2_*$ around $v$, and the number of edges of a closed cycle that join $W$ to its complement is even.
+
+\emph{(5) Parity.} For a finite set $F$ of edges of $\Z^2$ in which every vertex has even degree, and for $f=(x+\frac12,y+\frac12)\in\Z^2_*$, let $\nu_F(f)\in\{0,1\}$ be the parity of the number of $k>x$ with $\{(k,y),(k,y+1)\}\in F$. We claim that $\nu_F(f)+\nu_F(g)\equiv\one\{e\in F\}\pmod2$ whenever $e^*=\{f,g\}$. If $g=f+(1,0)$, the two counts differ exactly by the edge $\{(x+1,y),(x+1,y+1)\}=e$. If $g=f+(0,1)$, write $h_k,d_k,u_k$ for the indicators that $\{(k,y+1),(k+1,y+1)\}$, $\{(k,y),(k,y+1)\}$, $\{(k,y+1),(k,y+2)\}$ lie in $F$. The degree of $(k,y+1)$ in $F$ is $h_{k-1}+h_k+d_k+u_k\equiv0$. Summing over $x<k\le K$ with $K$ beyond the support of $F$ gives $\sum_{k>x}(d_k+u_k)\equiv h_x+h_K=h_x$, and $h_x=\one\{e\in F\}$. Since also $\one_W(f)+\one_W(g)\equiv\one\{e\in H\}$ by the definition of $H$, the parity of $\nu_H+\one_W$ is the same at adjacent vertices of $\Z^2_*$, hence constant, and it vanishes far from the finite sets $W$ and $H$. So $\nu_H=\one_W$.
+
+\emph{(6) A cycle around $c^*$.} A finite graph in which all degrees are even is an edge-disjoint union of cycles: a walk from an edge that never reuses an edge can be continued until it revisits a vertex, which closes a cycle, and removing that cycle keeps all degrees even. Write $H=C_1\sqcup\dots\sqcup C_q$ in this way. The parities add, $\nu_H\equiv\sum_i\nu_{C_i}$, and $\nu_H(c^*)=\one_W(c^*)=1$, so some cycle $C=C_i$ has $\nu_C(c^*)=1$. Let $r_k=(k+\frac12,\frac12)$ and $l_k=(\frac12-k,\frac12)$, $k\ge0$, so $r_0=l_0=c^*$. The function $\nu_C$ vanishes to the right of all edges of $C$, and by (5) for $F=C$ it is constant along paths of $\Z^2_*$ that cross no edge of $C$, so it vanishes outside a box containing $C$. Since $\nu_C(c^*)=1$, (5) along $r_0,r_1,\dots$ and along $l_0,l_1,\dots$ gives $i,i'\ge1$ such that $e:=\{(i,0),(i,1)\}$, crossed by $\{r_{i-1},r_i\}$, and $e':=\{(1-i',0),(1-i',1)\}$, crossed by $\{l_{i'-1},l_{i'}\}$, lie in $C\subset H$. By (1) and (3) the endpoint of $e^*$ in $U$ has norm at least $b+\frac12$, so $i\ge b$; by (2) the endpoint in $W$ has $\norm{\cdot-c^*}_\infty\le6b$, so $i\le6b+1$. Likewise the endpoint of $\{l_{i'-1},l_{i'}\}$ in $U$ has norm at least $b+\frac12$, so $i'\ge b+1$ and both endpoints of $e'$ have first coordinate at most $-b$.
+
+\emph{(7) The arms.} By (3) all edges of $C$ are open, and $C\setminus\{e\}$ is a path from $(i,0)$ to $(i,1)$ through $e'$. Let $z$ be an endpoint of $e'$ and split this path at $z$ into $P_1$ from $(i,0)$ to $z$ and $P_2$ from $(i,1)$ to $z$. They share only $z$, avoid $e$, and $z$ has distance at least $i+b\ge2b$ from $(i,0)$ and from $(i,1)$. Let $f\in\{r_{i-1},r_i\}$ be the endpoint of $e^*$ in $U$. A closed path of $\Z^2_*$ joins $f$ to a vertex of one of the four crossings forming $\Sigma$, and that crossing is a closed path to each of its two end vertices. Each end vertex of each of the four crossings has distance at least $3b-1$ from $f=(x_f,\frac12)$, $b-\frac12\le x_f\le6b+\frac32$: the crossings of the top and bottom rectangles end at second coordinates of absolute value at least $3b-\frac12$, those of the left rectangle at first coordinates at most $\frac12-3b$, and those of the right rectangle at second coordinates $\frac12\pm6b$.
+
+So, for some $b\le i\le6b+1$, the event $\mathcal A_i=\mathcal A^{\rm o}_i\cap\mathcal A^{\rm c}_i$ occurs, where $\mathcal A^{\rm o}_i$: open paths that share no vertex except possibly their last one, and do not use $\{(i,0),(i,1)\}$, join $(i,0)$ and $(i,1)$ to vertices at distance at least $2b$ from them; $\mathcal A^{\rm c}_i$: a closed path of $\Z^2_*$ joins $r_{i-1}$ or $r_i$ to a vertex at distance at least $3b-1$ from it.
+
+\emph{Step 2: one point.} The initial segments of the two paths of $\mathcal A^{\rm o}_i$ up to their first vertices at distance $b$ do not contain the last vertices, which are at distance at least $2b$; so they are vertex-disjoint and hence use disjoint edges, so $\mathcal A^{\rm o}_i$ is contained in the disjoint occurrence $\tilde{\mathcal A}^{\rm o}_i$ of $\{(i,0)\conn\text{distance }b\}$ and $\{(i,1)\conn\text{distance }b\}$, and $\mathcal A^{\rm c}_i$ is contained in the event $\tilde{\mathcal A}^{\rm c}_i$ that a closed path of $\Z^2_*$ joins $r_{i-1}$ or $r_i$ to distance $b$ from it. Both depend on finitely many edges; $\tilde{\mathcal A}^{\rm o}_i$ is increasing and $\tilde{\mathcal A}^{\rm c}_i$ decreasing. By the van den Berg--Kesten inequality $\Pr_\square(\tilde{\mathcal A}^{\rm o}_i)\le\pi_\square(b)^2$, by self-duality $\Pr_\square(\tilde{\mathcal A}^{\rm c}_i)\le2\pi_\square(b)$, and by the mixed form of Harris's inequality $\Pr_\square(\mathcal A_i)\le\Pr_\square(\tilde{\mathcal A}^{\rm o}_i)\Pr_\square(\tilde{\mathcal A}^{\rm c}_i)\le2\pi_\square(b)^3$. Hence
+\[
+c_\circ^2\le\sum_{i=b}^{6b+1}\Pr_\square(\mathcal A_i)\le2(5b+2)\pi_\square(b)^3 .
+\]
+This gives $\pi_\square(b)^3\ge c_\circ^2/(14b)$ for $b\ge2$; for $b=1$, $\pi_\square(1)\ge p_h$.
+
+\emph{Step 3: annuli.} Let $1\le m\le b/4$. Partition $\{b,\dots,6b+1\}$ into consecutive blocks of at most $2m+1$ integers, at most $(5b+2)/(2m+1)+1\le4b/m$ of them, and for a block $\beta$ choose an integer $k_\beta$ with $\abs{i-k_\beta}\le m$ for all $i\in\beta$; put $z_\beta=(k_\beta,0)$ and $z^*_\beta=z_\beta+(\frac12,\frac12)$. Let $i\in\beta$ and suppose $\mathcal A_i$. The vertices $(i,0),(i,1)$ lie in $\Lambda_m(z_\beta)$ and the two open paths reach distance at least $2b-m-1\ge b$ from $z_\beta$; their parts from the last vertex in $\Lambda_m(z_\beta)$ to the first vertex at distance $b$ from $z_\beta$ avoid the last vertices of the two paths, which are at distance at least $2b-m>b$ from $z_\beta$, so they are vertex-disjoint open paths from distance $m$ to distance $b$ through distances in $[m,b]$. Each contains such a path from distance $2m$ to distance $b$. The vertex $f$ of $\mathcal A^{\rm c}_i$ has $\norm{f-z^*_\beta}_\infty\le m+1\le2m$, and its closed path reaches distance at least $3b-1-(m+1)\ge b$ from $z^*_\beta$, so it contains a closed path from distance $2m$ to distance $b$ about $z^*_\beta$ through distances in $[2m,b]$. By the van den Berg--Kesten inequality, the mixed form of Harris's inequality and self-duality, these three crossings occur together with probability at most $\pi_\square(2m,b)^3$. Hence $c_\circ^2\le(4b/m)\pi_\square(2m,b)^3$ for $1\le m\le b/4$.
+
+Now let $1\le m<M$. If $M\le16m$, then $\pi_\square(m,M)\ge\pi_\square(m,16m)\ge c_{16}$ by \cref{lem:sq:arms}(a). If $M>16m$ and $m$ is even, Step 3 with $(m/2,M)$ gives $\pi_\square(m,M)^3\ge c_\circ^2m/(8M)$. If $M>16m$ and $m$ is odd, Step 3 with $((m+1)/2,M)$ gives $\pi_\square(m+1,M)^3\ge c_\circ^2(m+1)/(8M)$, and \cref{lem:sq:arms}(b) with $k=m+1$ gives $\pi_\square(m,M)\ge c_\circ\pi_\square(m,2m+3)\pi_\square(m+1,M)\ge c_\circ c_5\pi_\square(m+1,M)$, by \cref{lem:sq:arms}(a) with $K=5$.
+\end{proof}
+
+\begin{corollary}[Consequences used below]\label{cor:sq:arms}
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\pi_\square(m)\le C(M/m)^{1/3}\pi_\square(M)$ for $1\le m\le M$, and $1\le CM^{1/3}\pi_\square(M)$.
+\item $\sum_{k=0}^M\pi_\square(k)^2\le C(M+1)\pi_\square(M)^2$, $\sum_{k=1}^Mk\,\pi_\square(k)^2\le CM^2\pi_\square(M)^2$ and $\sum_{k=1}^M\pi_\square(k)\le CM\pi_\square(M)$.
+\item For distinct $u,v\in\Z^2$, $\Pr_\square(u\conn v)\le C\pi_\square(\norm{u-v}_\infty)^2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) By \cref{lem:sq:arms}(b) and \cref{lem:sq:three-arm}, $\pi_\square(M)\ge c\pi_\square(m)\pi_\square(m,M)$, which is at least $c\,c_{\rm arm}^{1/3}\pi_\square(m)(m/M)^{1/3}$; the second claim is \cref{lem:sq:three-arm}. (b) By (a), $\pi_\square(k)^2\le C(M/k)^{2/3}\pi_\square(M)^2$, and $\sum_{k\le M}k^{-2/3}\le3M^{1/3}$, $\sum_{k\le M}k^{1/3}\le M^{4/3}$, $\sum_{k\le M}k^{-1/3}\le\frac32M^{2/3}$; the term $k=0$ is $1\le C\pi_\square(M)^2M^{2/3}$. (c) Let $r=\norm{u-v}_\infty$ and $k=\lceil r/2\rceil-1$. If $k\ge1$, the boxes $\Lambda_k(u),\Lambda_k(v)$ are disjoint, and $u\conn v$ implies that $u$ and $v$ are joined to distance $k$ inside their boxes; these events are independent, so $\Pr_\square(u\conn v)\le\pi_\square(k)^2\le C\pi_\square(r)^2$ by \cref{lem:sq:arms}(a) ($r\le4k$). If $k=0$, $r\le2$ and $1\le C\pi_\square(2)^2$.
+\end{proof}
+
+\section{The shell schedule and its finite-square response}\label{sec:sq:shell}
+
+\begin{definition}[Schedules with a nearest-neighbour core]\label{def:sq:schedule}
+Let $\mathfrak w\colon\{1,2,\dots\}\to[0,\infty)$ with $\mathfrak w(1)=1$ and $\mathfrak W:=\sum_r\mathfrak w(r)<\infty$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item The \emph{$\mathfrak w$-schedule} on $\Z_N$ is the schedule of \cref{def:block-circuit} at full budget ($G=N$ ordered independent draws $\{x,x+r\}$ per layer, then a uniform set of exactly $\lfloor pN\rfloor$ measured sites), except that $r\in\{1,\dots,\lfloor N/2\rfloor\}$ is drawn with probability $\mathfrak w(r)/\sum_{r'\le N/2}\mathfrak w(r')$. For $\mathfrak w(r)=r^{-\alpha}$ it is the full-budget schedule of \cref{def:block-circuit}; for $\mathfrak w=\one_{\{1\}}$ it is the nearest-neighbour circuit of \cref{thm:nn-linear}.
+\item $\Pr_{\mathfrak w,v}$ is the law of independent bond percolation on $\Z^2$ in which the horizontal bond $\{(x,t),(x+r,t)\}$ is open with probability $1-\exp(-\mathfrak w(r)/\mathfrak W)$, $r\ge1$, and each vertical bond $\{(x,t),(x,t+1)\}$ with probability $v$. Bonds of span $1$ and vertical bonds are \emph{short}, the others \emph{long}. For $\mathfrak w(r)=r^{-\alpha}$, $\Pr_{\mathfrak w,v}$ is the model $\mathsf M(1,v)$ of \cref{def:ac:local}.
+\item The \emph{shell}: for $n\ge6$ let $I_n=\Z\cap[n/3,n/2]$; for $\alpha>1$ and $\lambda\ge0$ let $\mathfrak w_n(r)=\one\{r=1\}+\lambda r^{-\alpha}\one\{r\in I_n\}$, $u_n=\lambda\sum_{r\in I_n}r^{-\alpha}$ and $\mathfrak W_n=1+u_n$, and write $\Pr^{(n)}_\lambda=\Pr_{\mathfrak w_n,v_0}$. Then $\Pr^{(n)}_0$ is the critical law $\Pr_\square$ of \cref{sec:sq:perc} with $(p_h,p_v)=(h_0,v_0)$.
+\end{enumerate}
+Let $Q_n=\{0,\dots,n\}^2$ and let $E_n$ be the event that an open path, all of whose vertices lie in $Q_n$, joins row $0$ to row $n$. Put $F_n(\lambda)=\Pr^{(n)}_\lambda(E_n)$, $\Delta_n=F_n(\lambda)-F_n(0)$ and $X_n=\lambda n^{3-\alpha}\pi_\square(n)^2$, with $\pi_\square$ the one-arm probability of $\Pr_\square$.
+\end{definition}
+
+In the local limit of the $\mathfrak w$-schedule at measurement rate $p$ the row graph has law $\Pr_{\mathfrak w,1-p}$ (\cref{cor:sq:shell-circuits}(b) below makes this quantitative for the shell). The clean model $\Pr_{\one_{\{1\}},1-p}$ is critical at $h_0+(1-p)=1$, that is at the rate $p=p_{\rm nn}=1-e^{-1}$ of \cref{thm:nn-linear}, by \cref{ext:ac:gm}; the shell keeps the measurement rate at $p_{\rm nn}$ and replaces the fraction $u_n/\mathfrak W_n$ of the short draws by draws at distances in $I_n$. The quantities $F_n$, $X_n$ are the analogues of $F_L$, $X_L$ in \cref{thm:crossover}.
+
+\begin{theorem}[Replacing short gates by long ones in a square]\label{thm:sq:shell}\leanmark{step}{thm:sq:shell}
+For every fixed $\alpha>1$ and $\lambda>0$, the change in
+crossing probability satisfies
+\begin{equation}\label{eq:sq:response}
+ \Delta_n\asymp\min\{1,X_n\},\qquad
+        X_n=\lambda n^{3-\alpha}\pi_\square(n)^2 .
+\end{equation}
+Along any sequence with $X_n\to\infty$ the new crossing
+probability $F_n(\lambda)$ tends to one.
+
+In particular $\liminf\Delta_n>0$ for $1<\alpha\le7/3$,
+and for $\alpha>3$ we have
+$c\lambda n^{7/3-\alpha}\le\Delta_n\le C\lambda n^{3-\alpha}$.
+These last bounds already follow from box crossings. We sharpen
+them in \cref{cor:bond:ranges}.
+\end{theorem}
+
+The proof has two parts. When replacing short gates costs
+little in total variation, we estimate the gain by counting long
+bonds that would join two clusters. This will settle $\alpha>2$.
+When long bonds are abundant, \cref{prop:sq:shell-strong} below
+will show that the new crossing probability tends to one.
+ Let $\Pr^+_n$ be the law in which the short bonds have the critical law $\Pr_\square$ and the long bonds the law of $\Pr^{(n)}_\lambda$, independently, and $F^+_n=\Pr^+_n(E_n)$. Constants depend on $\alpha,\lambda$ only; $n$ is large.
+
+\begin{lemma}[A single long bond creating a crossing]\label{lem:sq:pivotal}
+Let $x_0=\lfloor3n/10\rfloor$, $y_0=\lfloor7n/10\rfloor$, $t_0=\lfloor n/2\rfloor$, $\ell=\lfloor n/100\rfloor$, and let $\mathcal T_n$ be the set of triples $\mathbf a=(x,y,t)$ with $\abs{x-x_0},\abs{y-y_0},\abs{t-t_0}\le\ell$; put $u_{\mathbf a}=(x,t)$, $v_{\mathbf a}=(y,t)$. For large $n$, $y-x\in[0.38n-1,0.42n+1]\subset I_n$. Let $A_{\mathbf a}$ be the event of the short bonds that, in the graph of open short bonds with vertices in $Q_n$, $u_{\mathbf a}$ is joined to row $0$, $v_{\mathbf a}$ is joined to row $n$, and row $0$ is not joined to row $n$. Then $\Pr_\square(A_{\mathbf a})\ge c\,\pi_\square(n)^2$.
+\end{lemma}
+
+\begin{proof}
+Write $u=u_{\mathbf a}$, $v=v_{\mathbf a}$ and $m=\lfloor n/200\rfloor$. Let $B_1$ be the intersection of: $u$ is joined to distance $2m+1$ by an open short path; $O_m(u)$ (\cref{lem:sq:circuit}); and the rectangle $[x-\lfloor m/2\rfloor,x+\lfloor m/2\rfloor]\times[0,t]$ has an open top--bottom crossing. The crossing starts in row $t$ at distance at most $m/2$ from $u$ and ends in row $0$, at distance $t>2m$; so it, and the arm from $u$, meet the connected set $\Xi$ (\cref{lem:sq:circuit}(i),(ii)), and $u$ is joined to row $0$ inside $D_1=[x-2m-1,x+2m+1]\times[0,t+2m+1]$. The three events are increasing and depend on short bonds of $D_1$; by the Harris--FKG inequality, \cref{lem:sq:circuit} and \cref{lem:sq:rsw} (the rectangle has width $2\lfloor m/2\rfloor\ge m-1$ and height $t\le0.51n\le110(m-1)$), $\Pr_\square(B_1)\ge c\,\pi_\square(2m+1)\ge c\,\pi_\square(n)$. Define $B_2$ symmetrically: $v$ joined to distance $2m+1$, $O_m(v)$, and an open top--bottom crossing of $[y-\lfloor m/2\rfloor,y+\lfloor m/2\rfloor]\times[t,n]$; then $v$ is joined to row $n$ inside $D_2=[y-2m-1,y+2m+1]\times[t-2m-1,n]$, and $\Pr_\square(B_2)\ge c\,\pi_\square(n)$. For large $n$, $D_1\subset[0.27n,0.33n]\times[0,0.53n]$ and $D_2\subset[0.67n,0.73n]\times[0.47n,n]$.
+
+Let $a_1=\lfloor0.49n\rfloor$, $a_2=\lfloor0.51n\rfloor$, $b_1=\lfloor0.79n\rfloor$, $b_2=\lfloor0.81n\rfloor$, $b'_1=\lfloor0.19n\rfloor$, $b'_2=\lfloor0.21n\rfloor$, and let $B_3$ be the event that the rectangles $([-1,a_2]\times[b_1,b_2])+(\frac12,\frac12)$ and $([a_1,n]\times[b'_1,b'_2])+(\frac12,\frac12)$ have closed left--right crossings and $([a_1,a_2]\times[b'_1,b_2])+(\frac12,\frac12)$ has a closed top--bottom crossing (paths of $\Z^2_*$). The aspect ratios are at most $32$, so $\Pr_\square(B_3)\ge(\delta^\square_{32})^3$ by \cref{lem:sq:rsw} and the Harris--FKG inequality for decreasing events. Call the three crossings $\gamma^*_1,\gamma^*_2,\gamma^*_3$, in the order listed. On $B_3$, $\gamma^*_1$ and $\gamma^*_3$ share a vertex of $\Z^2_*$: in the rectangle $([a_1,a_2]\times[b_1,b_2])+(\frac12,\frac12)$, the part of $\gamma^*_1$ after its last vertex with first coordinate at most $a_1+\frac12$ joins the left and right sides, and the part of $\gamma^*_3$ after its last vertex with second coordinate at most $b_1+\frac12$ joins the bottom and top sides, so \cref{lem:sq:planar}(a) applies; in the same way $\gamma^*_3$ and $\gamma^*_2$ share a vertex in $([a_1,a_2]\times[b'_1,b'_2])+(\frac12,\frac12)$. So their union contains a closed path $\gamma^*$ of $\Z^2_*$ from first coordinate $-\frac12$ to first coordinate $n+\frac12$, with second coordinates in $[b'_1+\frac12,b_2+\frac12]\subset[\frac12,n-\frac12]$. An open short path of $Q_n$ from row $0$ to row $n$ and $\gamma^*$ would be as in \cref{lem:sq:planar}(b) in $Q=[-\frac12,n+\frac12]\times[0,n]$; hence there is no such path. The edges on which $B_3$ depends have both endpoints in $[-1,a_2+1]\times[b_1,b_2+1]$, $[a_1,a_2+1]\times[b'_1,b_2+1]$ or $[a_1,n+1]\times[b'_1,b'_2+1]$, which for large $n$ are disjoint from $D_1$ and $D_2$; and $D_1\cap D_2=\emptyset$. So $B_1,B_2,B_3$ are independent, and $A_{\mathbf a}\supset B_1\cap B_2\cap B_3$.
+\end{proof}
+
+\begin{lemma}[Second moment]\label{lem:sq:pivotal-second}
+Let $N_{\rm piv}=\sum_{\mathbf a\in\mathcal T_n}\one_{A_{\mathbf a}}$. Then $\E N_{\rm piv}\ge cn^3\pi_\square(n)^2$ and $\E N_{\rm piv}^2\le Cn^6\pi_\square(n)^4$.
+\end{lemma}
+
+\begin{proof}
+$\abs{\mathcal T_n}=(2\ell+1)^3\ge(n/50-1)^3$, so the first bound follows from \cref{lem:sq:pivotal}. Let $\mathbf a=(x,y,t)$, $\mathbf a'=(x',y',t')$, $d_\ell=\norm{u_{\mathbf a}-u_{\mathbf a'}}_\infty$ and $d_r=\norm{v_{\mathbf a}-v_{\mathbf a'}}_\infty$; both are at most $n/50$. On $A_{\mathbf a}\cap A_{\mathbf a'}$ each of $u_{\mathbf a},u_{\mathbf a'}$ is joined to row $0$ and each of $v_{\mathbf a},v_{\mathbf a'}$ to row $n$, at vertical distance at least $0.48n$. If $d_\ell\ge3$, let $k=\lfloor d_\ell/3\rfloor$; the boxes $\Lambda_k(u_{\mathbf a}),\Lambda_k(u_{\mathbf a'})$ are disjoint and each centre is joined to the boundary of its box. If $d_\ell\le2$, keep only the arm of $u_{\mathbf a}$ to distance $\lfloor n/10\rfloor$. Do the same on the right. All boxes used on the left lie in columns $\le0.42n$ and those on the right in columns $\ge0.58n$, so by independence $\Pr_\square(A_{\mathbf a}\cap A_{\mathbf a'})\le g(d_\ell)g(d_r)$ with $g(d)=\pi_\square(\lfloor d/3\rfloor)^2$ for $d\ge3$ and $g(d)=\pi_\square(\lfloor n/10\rfloor)$ for $d\le2$. By \cref{lem:sq:arms}(a) and \cref{cor:sq:arms}(a), for $3\le d\le n$, $g(d)\le C\pi_\square(d)^2\le C(n/d)^{2/3}\pi_\square(n)^2$, and for $d\le2$, $g(d)\le C\pi_\square(n)\le C\pi_\square(n)^2n^{1/3}$. So $g(d)\le C\pi_\square(n)^2(n/(1+d))^{2/3}$ for $0\le d\le n$. Since $d_\ell\ge\abs{x-x'}$ and $d_r\ge\abs{y-y'}$, and $\sum_{\abs j\le n}(n/(1+\abs j))^{2/3}\le6(n+1)$,
+\begin{multline*}
+\E N_{\rm piv}^2\le C\pi_\square(n)^4\sum_{t,t'}\Big(\sum_{x,x'}\Big(\frac{n}{1+\abs{x-x'}}\Big)^{2/3}\Big)\Big(\sum_{y,y'}\Big(\frac{n}{1+\abs{y-y'}}\Big)^{2/3}\Big)\\
+\le C\pi_\square(n)^4(n+1)^2(6(n+1)^2)^2 .
+\end{multline*}
+\end{proof}
+
+\begin{lemma}[Path expansion for bonds]\label{lem:sq:path-expansion}
+Let $D\subset\Z^2$ be finite and consider independent short and long bonds with both endpoints in $D$. Suppose that the graph of open bonds of $D$ contains a path from a set $\mathcal A$ to a set $\mathcal B$ of vertices but the graph of open short bonds does not. Then there are $k\ge1$ and distinct open long bonds $\{u_1,v_1\},\dots,\{u_k,v_k\}$ such that the events $\{\mathcal A\conn u_1\},\{v_1\conn u_2\},\dots,\{v_k\conn\mathcal B\}$, of connections by open short bonds of $D$ ($\{v\conn v\}$ is the sure event), occur on pairwise disjoint sets of short bonds. Consequently, with $P^D$ for these short-bond connection probabilities,
+\begin{multline*}
+\Pr(\mathcal A\conn\mathcal B,\ \text{not by short bonds})\\
+\le\sum_{k\ge1}\sum_{u_1,v_1,\dots,u_k,v_k}P^D(\mathcal A\conn u_1)\prod_{i=1}^k\Pr(\{u_i,v_i\}\text{ open})\prod_{i=1}^{k-1}P^D(v_i\conn u_{i+1})\,P^D(v_k\conn\mathcal B).
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+Contract each open cluster of short bonds of $D$ to a point. A path of open bonds from $\mathcal A$ to $\mathcal B$ becomes a walk of long bonds between clusters; a shortest one visits distinct clusters $C_0,\dots,C_k$, with $C_0\cap\mathcal A\ne\emptyset$, $C_k\cap\mathcal B\ne\emptyset$, joined by open long bonds $\{u_i,v_i\}$, $u_i\in C_{i-1}$, $v_i\in C_i$; these bonds are distinct, and $k\ge1$ because no short cluster meets both sets. Open short paths inside $C_0$ from $\mathcal A$ to $u_1$, inside $C_i$ from $v_i$ to $u_{i+1}$, and inside $C_k$ from $v_k$ to $\mathcal B$ use pairwise disjoint sets of short bonds, since the clusters are disjoint. For fixed distinct long bonds, the van den Berg--Kesten inequality for several events (\cref{ext:fl:bk}), applied to all bond variables, each long-bond event being witnessed by that bond alone, bounds the probability by the product; sum over the bonds.
+\end{proof}
+
+\begin{proof}[First part of the proof of \cref{thm:sq:shell}]
+\emph{Comparison of the short bonds.} Under $\Pr^{(n)}_\lambda$ a short horizontal bond is open with probability $h_n=1-e^{-1/\mathfrak W_n}\le h_0$, and $h_0-h_n=e^{-1/\mathfrak W_n}-e^{-1}\le1-1/\mathfrak W_n\le u_n\le C\lambda n^{1-\alpha}$, since $\abs{I_n}\le n/6+1$ and $r\ge n/3$ on $I_n$. By monotonicity $F_n(\lambda)\le F^+_n$. The relative entropy between the laws of the $n(n+1)$ short horizontal bonds of $Q_n$ under $\Pr^{(n)}_\lambda$ and $\Pr_\square$ is at most $n(n+1)u_n^2/(h_0(1-h_0))$, using $\mathrm{KL}(\mathrm{Ber}(a)\Vert\mathrm{Ber}(b))\le(a-b)^2/(b(1-b))$, so by Pinsker's inequality $\abs{F_n(\lambda)-F^+_n}\le1.5(n+1)u_n\le C\lambda n^{2-\alpha}$. Thus the gain is bounded above by $F_n^+-F_n(0)$ and below by
+the same quantity minus $C\lambda n^{2-\alpha}$. We will prove
+\begin{equation}\label{eq:sq:plus}
+c\min\{1,X_n\}\le F^+_n-F_n(0)\le C\min\{1,X_n\}.
+\end{equation}
+
+\emph{Lower bound in \eqref{eq:sq:plus}.} $F^+_n-F_n(0)=\Pr^+_n(E_n\setminus E^{\rm s}_n)$, with $E^{\rm s}_n$ the event that open short bonds of $Q_n$ join row $0$ to row $n$. Distinct triples of $\mathcal T_n$ give distinct pairs $\{u_{\mathbf a},v_{\mathbf a}\}$, each a long bond of $Q_n$, and on $A_{\mathbf a}$ the opening of $\{u_{\mathbf a},v_{\mathbf a}\}$ creates a crossing. Each is open with probability at least $1-\exp(-\lambda(0.42n+1)^{-\alpha}/\mathfrak W_n)\ge c\lambda n^{-\alpha}$. Conditionally on the short bonds, on $\{N_{\rm piv}\ge\E N_{\rm piv}/2\}$ the probability that none of these long bonds is open is at most $\exp(-c\lambda n^{-\alpha}\E N_{\rm piv}/2)\le\exp(-cX_n)$ by \cref{lem:sq:pivotal-second}. By the Paley--Zygmund inequality and \cref{lem:sq:pivotal-second}, $\Pr_\square(N_{\rm piv}\ge\E N_{\rm piv}/2)\ge(\E N_{\rm piv})^2/(4\E N_{\rm piv}^2)\ge c$. So $F^+_n-F_n(0)\ge c(1-e^{-cX_n})\ge c'\min\{1,X_n\}$.
+
+\emph{Upper bound in \eqref{eq:sq:plus}.} Apply \cref{lem:sq:path-expansion} with $D=Q_n$, $\mathcal A$ row $0$ and $\mathcal B$ row $n$, under $\Pr^+_n$. Put $\mathsf B_u=P^{Q_n}(\text{row }0\conn u)$, $\mathsf T_v=P^{Q_n}(v\conn\text{row }n)$, $\mathsf G_{vu}=P^{Q_n}(v\conn u)$, and $\mathsf J_{uv}=\Pr^+_n(\{u,v\}\text{ open})$ if $u,v$ lie in the same row and $\abs{u_1-v_1}\in I_n$, $\mathsf J_{uv}=0$ otherwise, as vectors and symmetric matrices indexed by $Q_n$. The $k$-th term of the bound is $\mathsf B^{\mathsf T}\mathsf J(\mathsf G\mathsf J)^{k-1}\mathsf T\le\norm{\mathsf B}_2\norm{\mathsf T}_2\norm{\mathsf J}(\norm{\mathsf G}\norm{\mathsf J})^{k-1}$, with operator norms on $\ell^2(Q_n)$, each at most the largest row sum of the (nonnegative, symmetric) matrix. A vertex $u$ in row $s\ge1$ joined to row $0$ is joined to distance $s$, so $\mathsf B_u\le\pi_\square(s)$, and by \cref{cor:sq:arms}(b) $\norm{\mathsf B}_2^2\le(n+1)\sum_{s=0}^n\pi_\square(s)^2\le C(n+1)^2\pi_\square(n)^2$; the same holds for $\mathsf T$. Every row sum of $\mathsf J$ is at most $2u_n\le C\lambda n^{1-\alpha}$. By \cref{cor:sq:arms}(c),(b), every row sum of $\mathsf G$ is at most $1+\sum_{d=1}^n8d\,C\pi_\square(d)^2\le Cn^2\pi_\square(n)^2$, using $1\le Cn^2\pi_\square(n)^2$. So the $k$-th term is at most $C_1X_n(C_2X_n)^{k-1}$; if $C_2X_n\le\frac12$ the sum is at most $2C_1X_n$, and otherwise the probability is at most $1\le2C_2X_n$.
+
+\emph{The cost of replacement.} By \cref{cor:sq:arms}(a),
+$\pi_\square(n)^2\ge cn^{-2/3}$. Hence
+$X_n\ge c\lambda n^{7/3-\alpha}$ and
+$\lambda n^{2-\alpha}/X_n\le C n^{-1/3}$. If $\alpha>2$, the
+cost $C\lambda n^{2-\alpha}$ is therefore
+$o(\min(1,X_n))$ whether $X_n$ is small or large.
+This proves \eqref{eq:sq:response} in that range and the stated
+bounds for $\alpha>3$.
+\end{proof}
+
+\begin{corollary}[Circuits]\label{cor:sq:shell-circuits}
+Let $\alpha>1$, $\lambda>0$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{A free chain.} Consider $n+1$ qudits $0,\dots,n$ of dimension $d\ge2$, a reference qubit encoded by an independent Haar isometry as in \cref{thm:generic-rank}, and layers $s=1,2,\dots$, each consisting of an independent Poisson number of mean $\mathfrak w_n(\abs{x-y})/\mathfrak W_n$ of Haar gates on every pair $\{x,y\}\subset\{0,\dots,n\}$ with $\abs{x-y}=1$ or $\abs{x-y}\in I_n$, applied in a fixed order, followed by a computational-basis measurement of each qudit independently with probability $p_{\rm nn}=1-e^{-1}$. For every $d\ge2$ the exact purification time satisfies $\Pr(\tau>n)=F_n(\lambda)$, and the reference entropy at time $n$ tends to $F_n(\lambda)$ as $d\to\infty$. At $\lambda=0$ both equal $F_n(0)$, so $\Delta_n$ is the change of both quantities caused by the shell, with the bounds of \cref{thm:sq:shell}.
+\item \emph{A window of the ring.} Let $N\ge4(n+1)$ and consider the $\mathfrak w_n$-schedule on $\Z_N$ with $\lfloor p_{\rm nn}N\rfloor$ measurements per layer. Let $G^N_n$ be the event that the row graph (\cref{def:row-graph}) of the first $n$ layers contains a path from row $1$ to row $n+1$ all of whose vertices lie in the columns $\{0,\dots,n\}$. Then $G^N_n\subset\{\tau>n\}$ for the Haar circuit at every $d$, and $\abs{\Pr(G^N_n)-F_n(\lambda)}\le4(n+1)^{3/2}/N$. In particular the shell changes $\Pr(G^N_n)$ by $\Delta_n+O(n^{3/2}/N)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) The proof of \cref{lem:row-graph} uses only that each layer consists of gates followed by measurements, so it applies to this circuit, with $\{0,\dots,n\}$ in place of $\Z_L$: $C_{\Gamma_n}\ge1$ if and only if its row graph has a path from row $0$ to row $n+1$. Rows $1,\dots,n+1$ of the row graph, shifted down by one, carry exactly the open bonds of $\Pr^{(n)}_\lambda$ in $Q_n$ (a pair carries a horizontal edge if it receives at least one gate, which has probability $1-\exp(-\mathfrak w_n(r)/\mathfrak W_n)$; a vertical edge is present if the site is unmeasured, with probability $e^{-1}$), except that row $n$ carries no horizontal edges; a path from row $0$ to row $n$ of $Q_n$ stopped at its first vertex in row $n$ uses none of these. Row $0$ is joined to row $1$ at every site. So $\Pr(C_{\Gamma_n}\ge1)=F_n(\lambda)$. By \cref{thm:generic-rank}(ii), applied to each geometry, almost surely the reference is mixed at time $t$ if $C_{\Gamma_t}\ge1$ and pure if $C_{\Gamma_t}=0$; a pure reference stays pure and $C_{\Gamma_t}\ge1$ is decreasing in $t$, so $\{\tau>n\}=\{C_{\Gamma_n}\ge1\}$ almost surely. By \cref{thm:large-d-entropy}, $\E[S(R)\mid\Gamma]\to\one\{C_\Gamma>0\}$ for each of the countably many geometries, and dominated convergence ($0\le S(R)\le1$) gives the limit $F_n(\lambda)$.
+
+(b) A path of $G^N_n$ together with an edge from row $0$ joins rows $0$ and $n+1$, so $G^N_n\subset\{C_{\Gamma_n}\ge1\}=\{\tau>n\}$ almost surely, by \cref{lem:row-graph} (stated for any pair law) and \cref{thm:generic-rank}(ii), as in (a). $G^N_n$ is a function of the numbers of draws on the pairs inside $K=\{0,\dots,n\}$ and of the measurement indicators of $K$ in layers $1,\dots,n$. Apply \cref{lem:tv} with $k=n+1\le N/4$, $t=n$, $G=N$ and $\mu$ the law of one draw: each site lies in a draw with probability $2/N$; since $N/2>n$, $\sum_{r\le N/2}\mathfrak w_n(r)=\mathfrak W_n$, and a pair $\{x,x+r\}$ with $1\le r<N/2$ arises from exactly one origin and distance, so $N\mu(\{x,x+r\})=\mathfrak w_n(r)/\mathfrak W_n$. Under the law $\mathsf Q'$ of \cref{lem:tv} the bonds in the window are therefore independent, horizontal ones with the probabilities of $\Pr^{(n)}_\lambda$ and vertical ones with probability $q_N=(N-\lfloor p_{\rm nn}N\rfloor)/N\in[e^{-1},e^{-1}+1/N]$. As in the proof of \cref{thm:sq:shell}, replacing $q_N$ by $e^{-1}$ on the $n(n+1)$ vertical bonds costs at most $1.5(n+1)/N$ in total variation, and \cref{lem:tv} costs $2(n+1)\sqrt n/N$.
+\end{proof}
+
+\begin{remark}[A coupling for all observables]\label{rem:sq:whole-ring}
+The event $G^N_n$ of \cref{cor:sq:shell-circuits}(b) is a crossing confined to a window and is contained in $\{\tau>n\}$; the purification time of the ring is determined by the crossings of the whole cylinder (\cref{thm:generic-rank}). For $\alpha>3$ and a shell at the scale of the ring, a direct coupling shows that the shell changes every whole-ring quantity by a vanishing amount. Couple the $\mathfrak w_n$-schedule and the nearest-neighbour schedule on $\Z_N$, $n\le N$, slot by slot, with the same origins, masks, gate labels and encoder, and an independent replacement flag of probability $u_n/\mathfrak W_n$ in each slot: if it is $0$ both use $r=1$, and if it is $1$ the $\mathfrak w_n$-schedule draws $r\in I_n$ with probability proportional to $r^{-\alpha}$. The two circuits agree through layer $T$ unless one of the $TN$ slots is replaced, so every probability of an event of the first $T$ layers, including $\{\tau>T\}$ and the reference entropy at time $T$, at every $d$, changes by at most $TNu_n\le C\lambda TNn^{1-\alpha}$. For $n\ge N/4$ and $T\le KN$ this is $O(N^{3-\alpha})$, for instance $O(N^{-1/2})$ at $\alpha=7/2$. More generally, for $T\le KN$ the bound is $O(\lambda N^2n^{1-\alpha})$, which tends to zero when $n/N^{2/(\alpha-1)}\to\infty$. The bound comes from the rarity of long gates and bounds the change from above. Its regime $n\ge N/4$, a shell at the scale of the ring, is disjoint from that of \cref{cor:sq:shell-circuits}(b), which needs $N\ge4(n+1)$ and is informative for $N\gg n^{3/2}$.
+\end{remark}
+
+\section{Boxes, heavy rows and total variation}\label{sec:sq:boxes}
+
+\begin{definition}[Boxes of short bonds]\label{def:sq:box}
+A \emph{box} is $B=[a,a+b-1]\times[s_0,s_0+2b-1]\subset\Z^2$, with integers $a,s_0$ and $b\ge1$ (its \emph{width}); its \emph{bonds} are the short bonds with both endpoints in $B$. Its \emph{crossing cluster} is the open cluster of its bonds that meets all four sides of $B$, if it exists; it is unique, since a left--right and a top--bottom path of $B$ share a vertex (\cref{lem:sq:planar}(a)). Its \emph{early} and \emph{late portions} are the rows with offsets in $[b/4,3b/4)$ and $[5b/4,7b/4)$ from $s_0$, and its \emph{central columns} those with offsets in $[b/4,3b/4)$ from $a$, as in \cref{def:heavy}. For $c_1>0$, a row is \emph{$c_1$-heavy} if it contains at least $c_1b\pi_\square(b)$ central vertices of the crossing cluster. For $c_1,c_h>0$, the box is \emph{good} if its crossing cluster exists and it has at least $c_hb/8$ $c_1$-heavy rows in each of its early and late portions.
+\end{definition}
+
+\begin{lemma}[Heavy rows and good boxes]\label{lem:sq:heavy}
+There are $c_1,c_h,c_g,c_{\rm gh}>0$ and $b_0$, depending only on $(h_0,v_0)$, such that for $b\ge b_0$, every box $B$ of width $b$ and every row $s$ in its early or late portion, $\Pr_\square(s\text{ is }c_1\text{-heavy})\ge c_h$. Heaviness of a row, ``at least $k$ heavy rows in a given set of rows'' and goodness (with these $c_1,c_h$) are increasing events of the bonds of $B$. Moreover $\Pr_\square(B\text{ good})\ge c_g$, and for every set $U$ of rows of the early (or late) portion the event that $B$ is good and $c_1$-heavy at at least $c_{\rm gh}|U|$ rows of $U$ has probability at least $c_{\rm gh}$.
+\end{lemma}
+
+\begin{proof}
+Adding open bonds can only enlarge the crossing cluster, which gives the monotonicity. Let $Y$ be the number of central vertices of row $s$ in the crossing cluster. A central vertex $w$ of row $s$ has distance at least $b/4-1$ from the sides of $B$. Let $k_1=\lfloor b/8\rfloor$, $k_2=\lfloor b/32\rfloor$ and $k_3=\lfloor b/64\rfloor$. Then $w$ lies in the crossing cluster if: $w$ is joined to distance $k_1$; $O_{k_2}(w)$ occurs; and each of the four rectangles $[a,x_w]\times[s-k_3,s+k_3]$, $[x_w,a+b-1]\times[s-k_3,s+k_3]$, $[x_w-k_3,x_w+k_3]\times[s_0,s]$ and $[x_w-k_3,x_w+k_3]\times[s,s_0+2b-1]$, with $w=(x_w,s)$, has an open crossing in its long direction. Each crossing joins a side of $B$ to a vertex at distance at most $k_3\le k_2$ from $w$, and the arm joins $w$ to distance $k_1>2k_2$; all of them meet the connected set $\Xi$ (\cref{lem:sq:circuit}), so the cluster of $w$ in $B$ meets all four sides. These events are increasing, depend on bonds of $B$, and the rectangles have aspect ratios at most $120$; by the Harris--FKG inequality, \cref{lem:sq:circuit} and \cref{lem:sq:rsw}, $\Pr_\square(w\in\text{crossing cluster})\ge c\pi_\square(k_1)\ge c\pi_\square(b)$. Hence $\E Y\ge c_0b\pi_\square(b)$.
+
+Let $w,w'$ be central vertices of row $s$ at distance $d\ge1$, and $M_b=\lfloor b/4\rfloor-1$; if both lie in the crossing cluster, both are joined to distance $M_b$. If $d\ge8$ and $2d<M_b$, let $k=\lfloor d/3\rfloor\ge2$: the events that $w$ and $w'$ are joined to distance $k$ inside $\Lambda_k(w),\Lambda_k(w')$, and that an open path joins distance $2d$ from $w$ to distance $M_b$ through distances in $[2d,M_b]$ using only edges with an endpoint at distance $>2d$ (the part of the arm of $w$ after its last vertex at distance $2d$), depend on disjoint sets of edges, since $\Lambda_k(w')\subset\Lambda_{d+k}(w)$ and $d+k<2d$. So the joint probability is at most $\pi_\square(k)^2\pi_\square(2d,M_b)\le C\pi_\square(d)\pi_\square(M_b)\le C\pi_\square(d)\pi_\square(b)$, by \cref{lem:sq:arms}(b) with $2d\le8k$ and \cref{lem:sq:arms}(a). If $d\ge8$ and $2d\ge M_b$, the first two events give $\pi_\square(k)^2\le C\pi_\square(d)^2\le C\pi_\square(d)\pi_\square(b)$, as $d\ge b/10$. If $d\le7$, one arm gives $\pi_\square(M_b)\le C\pi_\square(b)\le C\pi_\square(1+d)\pi_\square(b)$. By \cref{cor:sq:arms}(b) and $b\pi_\square(b)\ge1$ for large $b$,
+\[
+\E Y^2\le\frac b2\Big(C\pi_\square(b)+2C\pi_\square(b)\sum_{d=1}^{b}\pi_\square(1+d)\Big)\le C_Y(b\pi_\square(b))^2 ,
+\]
+with $C_Y$ depending only on $(h_0,v_0)$. Put $c_h:=c_0^2/(4C_Y)$. The Paley--Zygmund inequality gives $\Pr_\square(Y\ge c_0b\pi_\square(b)/2)\ge(\E Y)^2/(4\E Y^2)\ge c_h$; take $c_1=c_0/2$.
+
+\emph{Good boxes.} The early portion has $r_b\in[b/2-1,b/2+1]$ rows. The number $H$ of its $c_1$-heavy rows satisfies $\E H\ge c_hr_b$ and $H\le r_b$, so $\Pr_\square(H\ge c_hr_b/2)\ge c_h/2$, and $c_hr_b/2\ge c_hb/8$ for $b\ge4$. The same holds for the late portion. A heavy row contains vertices of the crossing cluster, so both events imply that it exists; they are increasing, and by the Harris--FKG inequality $\Pr_\square(B\text{ good})\ge c_h^2/4=:c_g$. For the second claim let $Z=\sum_{s\in U}\one\{B\text{ good and }s\text{ heavy}\}$. By the Harris--FKG inequality each summand has probability at least $c_gc_h$, so $\E Z\ge c_gc_h|U|$, while $Z\le|U|$; hence $\Pr_\square(Z\ge c_gc_h|U|/2)\ge c_gc_h/2$. Take $c_{\rm gh}=c_gc_h/2$.
+\end{proof}
+
+From now on ``heavy'' and ``good'' refer to the constants $c_1,c_h$ of \cref{lem:sq:heavy}.
+
+\begin{lemma}[Total variation for a box]\label{lem:sq:tv-box}
+Let $S$ be a set of at most $4b^2$ short bonds and $\Pr'$ a product measure on $\{0,1\}^S$ under which horizontal bonds are open with probability $h'$ and vertical bonds with probability $v'$. For every event $A$ of the bonds of $S$, $\abs{\Pr'(A)-\Pr_\square(A)}\le3b(\abs{h'-h_0}+\abs{v'-v_0})$.
+\end{lemma}
+
+\begin{proof}
+$h_0(1-h_0)=v_0(1-v_0)=e^{-1}(1-e^{-1})>0.23$. By the bound $\mathrm{KL}(\mathrm{Ber}(a)\Vert\mathrm{Ber}(b))\le(a-b)^2/(b(1-b))$ and additivity, $\mathrm{KL}(\Pr'\Vert\Pr_\square)\le4b^2(\abs{h'-h_0}^2+\abs{v'-v_0}^2)/0.23$, and Pinsker's inequality gives the claim.
+\end{proof}
+
+A box of width $b$ has fewer than $4b^2$ bonds, so \cref{lem:sq:tv-box} applies to every event of its bonds.
+
+\begin{lemma}[Transfer of heavy rows]\label{lem:sq:transfer}
+Let $\mathcal P$ be a set of $M\ge1$ good boxes of width $b$ whose late portions (or whose early portions) are a common set $J$ of rows. Then the set $U\subset J$ of rows at which at least $c_hM/32$ boxes of $\mathcal P$ are heavy has $|U|\ge c_hb/16$.
+\end{lemma}
+
+\begin{proof}
+Let $h_s$ be the number of boxes of $\mathcal P$ heavy at row $s\in J$. Each box is heavy at at least $c_hb/8$ rows of $J$, so $\sum_{s\in J}h_s\ge Mc_hb/8$; also $h_s\le M$, and $|J|\le b/2+1$. Hence $|U|M+(b/2+1)c_hM/32\ge Mc_hb/8$, that is, $|U|\ge 7c_hb/64-c_h/32\ge c_hb/16$.
+\end{proof}
+
+\section{A homogeneous tail: the bulk threshold}\label{sec:sq:tail}
+
+For $R\ge2$, $\lambda>0$ and $\alpha>1$ let $\mathfrak w^R(r)=\one\{r=1\}+\lambda r^{-\alpha}\one\{r\ge R\}$, $u_R=\lambda\sum_{r\ge R}r^{-\alpha}$, $\mathfrak W^R=1+u_R$, and for $p\in[0,1]$ let $\Pr^R_p$ be the restriction of $\Pr_{\mathfrak w^R,1-p}$ to the bonds with both endpoints in the half-plane $\Z\times\Z_{\ge0}$. At $R=2$, $\lambda=1$ the weight is the pure power law. Let $o=(0,0)$,
+\[
+\theta_R(p)=\Pr^R_p(o\conn\text{row }t\text{ by a path in rows}\le t,\ \text{for every }t\ge0),\qquad p_*(R)=\sup\{p:\theta_R(p)>0\},
+\]
+($\theta_R$ is nonincreasing in $p$ by the standard coupling), and let $s_R=2\sum_{r\ge R}(1-\exp(-\lambda r^{-\alpha}/\mathfrak W^R))$ be the mean number of open long bonds at a vertex; $c\lambda R^{1-\alpha}\le s_R\le2u_R\le C\lambda R^{1-\alpha}$ for $R\ge R_0(\alpha,\lambda)$. These are the analogues of $\theta_R$, $q_c(R)$ and $s_R$ in \cref{thm:bulk-shift}.
+
+\begin{theorem}[The bulk threshold moves by at least $s_R^{3/4}$]\label{thm:sq:tail}
+Let $1<\alpha<7/3$ and $\lambda>0$. For the bulk threshold $p_*(R)$ of the local-limit percolation model $\Pr^R_p$ there are $c>0$ and $R_0$ such that $p_*(R)\ge p_{\rm nn}+c\,s_R^{3/4}\ge p_{\rm nn}+c'R^{-3(\alpha-1)/4}$ for $R\ge R_0$. At $\alpha=9/4$ the shift is at least $c'R^{-15/16}$.
+\end{theorem}
+
+Since $s_R^{3/4}/s_R\to\infty$, in the local-limit percolation model $\Pr^R_p$ the threshold $p_*(R)$, below which a boundary site reaches every row with positive probability, exceeds the clean rate $p_{\rm nn}$ by much more than the fraction, of order $s_R$, of displaced short draws. The proof follows the proof of \cref{thm:bulk-shift}(b), with the near-critical input replaced by total variation.
+
+\begin{lemma}[A sufficient condition]\label{lem:sq:sufficient}
+Let $\eps_1=\min(c_g,c_{\rm gh})/2$, with $c_g,c_{\rm gh}$ from \cref{lem:sq:heavy}. There are $K_0,K_1,b_1<\infty$, depending only on $\alpha$, such that $\theta_R(p)>0$ whenever $b\ge b_1$, $R\ge K_1b$, $u_R\le1$, $\lambda R^{1-\alpha}b^2\pi_\square(b)^2\ge K_0$ and $3b(\abs{h_R-h_0}+\abs{1-p-v_0})\le\eps_1$, where $h_R=1-e^{-1/\mathfrak W^R}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Boxes under $\Pr^R_p$.} Under $\Pr^R_p$ the short bonds are independent of the long bonds and of each other, horizontal ones open with probability $h_R$ and vertical ones with probability $1-p$. By \cref{lem:sq:tv-box} every event of the bonds of a box of width $b$ has $\Pr^R_p$-probability within $\eps_1$ of its $\Pr_\square$-probability. So, by \cref{lem:sq:heavy}, for $b\ge b_0$ every box of width $b$ is good with $\Pr^R_p$-probability at least $c_g/2$, and for every set $U$ of rows of its early (or late) portion it is good and heavy at at least $c_{\rm gh}|U|$ rows of $U$ with $\Pr^R_p$-probability at least $c_{\rm gh}/2$.
+
+\emph{Regions and coarse edges.} Let $\ell_R=\lfloor R/4\rfloor$ and, for $(m,j)\in\Z_{\ge0}^2$, let the region $\mathcal R_{m,j}$ consist of $k=\lfloor\ell_R/(b+1)\rfloor$ boxes of width $b$, separated by single columns, in the interval of $\ell_R$ columns centred at $10Rm+3R(j\bmod2)$, in rows $jb,\dots,(j+2)b-1$. Regions are pairwise disjoint: regions with the same $j$ have centres $10R$ apart, regions with $j'=j\pm1$ have centres at least $3R$ apart, and the others use disjoint rows. Hence distinct boxes, of the same or of different regions, have disjoint sets of bonds. The rows $jb+[5b/4,7b/4)$ form the late portion of the boxes of the regions $(\cdot,j)$ and the early portion of those of the regions $(\cdot,j+1)$. For a \emph{vertical} coarse edge $\{(m,j),(m,j+1)\}$ we use the long bonds between the two regions in the rows of the late portion of $\mathcal R_{m,j}$; for a \emph{horizontal} coarse edge $\{(m,j),(m+1,j)\}$, the long bonds between the two regions in the rows of their common early portion. The spans of these bonds lie in $[3R-\ell_R,3R+\ell_R]$ or $[10R-\ell_R,10R+\ell_R]$, hence in $[2R,11R]$, and different coarse edges use disjoint sets of long bonds. Since $\mathfrak W^R\le2$, each of these bonds is open with probability at least $1-\exp(-\lambda(11R)^{-\alpha}/2)$.
+
+\emph{Good coarse edges.} Let $\rho\in(0,1)$, to be fixed below, and $M=\lceil\rho k\rceil$. Call a coarse edge \emph{good} if both of its regions contain at least $M$ good boxes and, for each direction and every set $\mathcal P$ of $M$ good boxes of one region, at least $M$ good boxes of the other region have crossing clusters joined by an open long bond of that edge to the crossing cluster of a box of $\mathcal P$. Fix an edge, a direction and $\mathcal P$, and condition on the bonds of the first region. By \cref{lem:sq:transfer} there is a set $U$ of at least $c_hb/16$ rows of the shared portion at each of which at least $c_hM/32$ boxes of $\mathcal P$ are heavy. A box $B'$ of the other region is good and heavy at at least $c_{\rm gh}|U|$ rows of $U$ with probability at least $c_{\rm gh}/2$. On this event, at each of these rows $B'$ has at least $c_1b\pi_\square(b)$ vertices of its crossing cluster, and at least $c_hM/32$ boxes of $\mathcal P$ have at least $c_1b\pi_\square(b)$ each; the pairs of such vertices in a common row are distinct long bonds of the edge, and there are at least $c_{\rm p}Mb^3\pi_\square(b)^2$ of them, with $c_{\rm p}=c_{\rm gh}c_h^2c_1^2/512$. For $R\ge80b$ we have $k\ge R/(10b)$, so $M\ge\rho R/(10b)$. The long bonds are independent of the short bonds, so the probability that none of these bonds is open is at most
+\[
+\exp\Big(-c_{\rm p}Mb^3\pi_\square(b)^2\,\frac{\lambda(11R)^{-\alpha}}2\Big)\le\exp\Big(-\frac{c_{\rm p}\rho}{20\cdot11^\alpha}\,\lambda R^{1-\alpha}b^2\pi_\square(b)^2\Big)\le\frac12
+\]
+once $K_0\ge K_0(\rho)$. So each box of the other region \emph{succeeds}, that is, is good, heavy at at least $c_{\rm gh}|U|$ rows of $U$ and joined to $\mathcal P$ in this way, with conditional probability at least $c_{\rm gh}/4$, and different boxes succeed independently, since their events depend on disjoint sets of bonds. Let $\rho\le c_{\rm gh}/16$. Then $M\le c_{\rm gh}k/8$ for large $k$, and by a Chernoff bound fewer than $M$ boxes succeed with probability at most $e^{-c_{\rm gh}k/32}$. The number of choices of $\mathcal P$ is $\binom kM\le(ek/M)^M\le(e/\rho)^{\rho k+1}$; choose $\rho$ also with $\rho\ln(e/\rho)\le c_{\rm gh}/64$ and $\rho\le c_g/8$. A region has fewer than $M$ good boxes with probability at most $e^{-c_gk/32}$, again by a Chernoff bound, since its boxes are good independently with probability at least $c_g/2$. Hence each coarse edge is bad with probability $\varepsilon\le Ce^{-c'k}$, with $c'>0$ depending only on $c_g,c_{\rm gh}$. The goodness of an edge depends only on the bonds of its two regions and on its long bonds, so edges with no common endpoint are independent.
+
+\emph{Percolation of good edges.} Since $k\ge R/(10b)\ge K_1/10$, $\varepsilon$ is as small as we like when $K_1$ is large. A Peierls argument on the quadrant $\Z_{\ge0}^2$ then shows that, with positive probability, $(0,0)$ lies in an infinite cluster of good edges: if its cluster is finite, the outer boundary of the union of the unit squares around its vertices gives a self-avoiding dual path of some length $\ell\ge1$ from the bottom axis to the left axis crossing only bad edges; there are at most $(\ell+1)4^\ell$ such paths, and among the $\ell$ crossed edges at least $\ell/7$ have pairwise disjoint endpoints, so the probability is at most $\sum_\ell(\ell+1)4^\ell\varepsilon^{\ell/7}<1$. For each $J$, the regions $(m,j)$ with $j\le J$ and $m$ in a given column all have fewer than $M$ good boxes with positive probability, independently over $m$, and then every edge at these regions is bad; so almost surely an infinite cluster of good edges reaches every coarse row $J$.
+
+\emph{Conclusion.} Let $\mathcal V$ be the finite set of vertices of row $0$ in the boxes of $\mathcal R_{0,0}$. Along a path of good edges from $(0,0)$, by induction each visited region contains $M$ good boxes whose crossing clusters are joined to $\mathcal V$ by open paths: the crossing clusters of the good boxes of $\mathcal R_{0,0}$ meet row $0$, and the definition of a good edge applies to every set $\mathcal P$, also along edges that lead to a lower coarse row. Long bonds do not change rows, so the part of such a path up to its first vertex in row $t$ lies in rows $\le t$. The crossing clusters of the regions $(\cdot,J)$ meet row $(J+2)b-1$. Hence with positive probability, for every $t\ge0$ some vertex of $\mathcal V$ is joined to row $t$ by an open path in rows $\le t$. As $\mathcal V$ is finite, on this event some $v\in\mathcal V$ is joined in this way to infinitely many rows, hence to every row, since a path to row $t$ in rows $\le t$ contains, for each $t'<t$, a path to row $t'$ in rows $\le t'$. So some $v\in\mathcal V$ is joined to every row in this way with positive probability, and by horizontal translation invariance $\theta_R(p)>0$. All requirements on $b,R$ hold for $b\ge b_1:=b_0$, $R\ge K_1b$ with $K_1\ge80$ large, and $K_0\ge K_0(\rho)$; the constants depend only on $\alpha$ and on $(h_0,v_0)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:sq:tail}]
+Let $A\ge1$ be large, $b=\lceil As_R^{-3/4}\rceil$ and $p=p_{\rm nn}+a/b$ with $a=\eps_1/6$; then $1-p-v_0=-a/b$. By \cref{cor:sq:arms}(a) with $m=1$, $b^2\pi_\square(b)^2\ge cb^{4/3}$, so $\lambda R^{1-\alpha}b^2\pi_\square(b)^2\ge cs_RA^{4/3}s_R^{-1}=cA^{4/3}\ge K_0$ for $A$ large. As $R\to\infty$: $b\to\infty$; $b\le2A(c\lambda)^{-3/4}R^{3(\alpha-1)/4}$ and $3(\alpha-1)/4<1$, so $R\ge K_1b$; $u_R\to0$; and $3b\abs{h_R-h_0}\le3bu_R\le CAs_R^{1/4}\to0$, while $3b\abs{1-p-v_0}=3a=\eps_1/2$. So \cref{lem:sq:sufficient} gives $\theta_R(p)>0$ and $p_*(R)\ge p_{\rm nn}+a/b\ge p_{\rm nn}+(a/2A)s_R^{3/4}$. Finally $s_R\ge c\lambda R^{1-\alpha}$, and $3(\alpha-1)/4=15/16$ at $\alpha=9/4$.
+\end{proof}
+
+For a sharper comparison, use the critical window $w(b)$ of
+\cref{thm:nn-window} at $g=1$. Its inverse measures how strongly a
+change in measurement rate affects a crossing of size $b$. Write
+\[
+ F(b)=b^2\pi_\square(b)^2,\quad Y_R=s_R F(R),\qquad
+ b_R=\min\{b\in\N:b\ge1,\ s_R F(b)\ge1\}.
+\]
+The minimum exists by \cref{cor:sq:arms}. The quantity $Y_R$ has
+the same order as the parameter of the finite square at scale $R$,
+although the present bonds are offered at every distance above $R$
+on the infinite lattice.
+
+\begin{theorem}[Displacement compared with the critical window]\label{thm:sq:window}
+For the normalized homogeneous tail of \cref{sec:sq:tail} with
+$\lambda>0$ and $\alpha>1$, the shift is positive for all sufficiently
+large $R$, and
+\[
+ c\min(1,Y_R)\,w(R)\le p_*(R)-p_{\rm nn}\le Cw(b_R).
+\]
+More precisely the following estimates hold.
+\begin{enumerate}[label=(\alph*),nosep]
+\item When $Y_R$ is bounded below by a positive constant, the shift
+is of order $w(b_R)$. It is of order $w(R)$ if $Y_R\asymp1$, and
+$\big(p_*(R)-p_{\rm nn}\big)/w(R)\to\infty$ if $Y_R\to\infty$.
+\item If $Y_R\to0$, then $p_*(R)-p_{\rm nn}=o(w(R))$.
+For $\alpha\ge 3-2\gamma$ one has the sharper comparison
+\[
+               p_*(R)-p_{\rm nn}\asymp Y_R w(R).
+\]
+\end{enumerate}
+These conclusions also hold for the full-plane percolation threshold.
+In particular $Y_R\to\infty$ for $1<\alpha<3-2\xi$ and $Y_R\to0$ for
+$\alpha>3-2\gamma$ with the powers of \cref{lem:bond:published}.
+\end{theorem}
+
+The lower bound even for very small $Y_R$ uses just one band of
+long gates, at distances between $11R$ and $17R$. To see why the
+loss of nearest-neighbour gates does not cancel the gain, notice
+that for $Y_R\le1$ the ratio of the lower bound to the loss of
+order $s_R$ is of order $F(R)w(R)$, which tends to infinity by
+\cref{lem:nc:growth}. The proof in \cref{app:nc:switch} compares
+the actual connections with those of a planar graph in which only
+two clusters can be joined at a time inside a square.
+
+\section{Strong shells}\label{sec:sq:strong}
+
+\begin{proposition}[Crossing with probability tending to one]\label{prop:sq:shell-strong}
+For fixed $\lambda>0$ and $\alpha>1$ we have
+$F_n(0)\le1-\delta^\square_2$ for all large $n$. Whenever
+$X_n\to\infty$ along a subsequence, $F_n(\lambda)\to1$ there.
+\end{proposition}
+
+\begin{proof}
+\emph{The clean square.} By \cref{lem:sq:rsw} the rectangle $([-1,n]\times[0,n-1])+(\frac12,\frac12)$ has a closed left--right crossing with probability at least $\delta^\square_2$, and by \cref{lem:sq:planar}(b) in $[-\frac12,n+\frac12]\times[0,n]$ it excludes $E_n$ for the short bonds; so $F_n(0)\le1-\delta^\square_2$.
+
+\emph{Choosing the boxes.}
+We need a width $b\to\infty$ such that
+\[
+ b=o(n),\qquad b n^{1-\alpha}\to0,\qquad
+ \lambda n^{1-\alpha} b^2\pi_\square(b)^2\to\infty .
+\]
+For $1<\alpha\le2$ take $b=\lfloor n^\beta\rfloor$ with
+$3(\alpha-1)/4<\beta<\alpha-1$ and use \cref{cor:sq:arms}(a).
+For $\alpha>2$ take $b=\lfloor n X_n^{-1/4}\rfloor$.
+It tends to infinity since $X_n\le\lambda n^{3-\alpha}$.
+Monotonicity of the arm probability bounds the last expression
+below by $c\sqrt{X_n}$. This choice works however slowly $X_n$
+diverges.
+
+\emph{Successive rows of boxes.} Let $I_{\rm left}=\Z\cap[0.27n,0.29n]$ and $I_{\rm right}=\Z\cap[0.69n,0.71n]$; every pair joining them has separation in $[0.40n,0.44n]\subset I_n$ for large $n$. Generation $j\ge0$ consists of $k_n=\lfloor(\abs{I_{\rm left}}-1)/(b+1)\rfloor$ boxes of width $b$ (\cref{def:sq:box}), separated by single columns, inside $I_{\rm left}$ if $j$ is even and inside $I_{\rm right}$ if $j$ is odd, in rows $jb,\dots,(j+2)b-1$; so $k_n\asymp n/b$. The late portion of generation $j$ is the early portion of generation $j+1$ (the rows $jb+[5b/4,7b/4)$), and generations $j$ and $j+2$ use disjoint rows, so distinct boxes have disjoint sets of bonds. Let $J$ be the least $j$ with $(j+2)b-1\ge n$; then $J\le n/b+1$, $J\ge1$ for large $n$, and $(J+1)b-1<n$.
+
+\emph{Boxes under $\Pr^{(n)}_\lambda$.} The short bonds are independent, horizontal ones open with probability $h_n$ and vertical ones with probability $v_0$, and $3b\abs{h_n-h_0}\le3bu_n\le C\lambda b n^{1-\alpha}\to0$ (see the proof of \cref{thm:sq:shell}). By \cref{lem:sq:tv-box,lem:sq:heavy}, for large $n$ every box of width $b$ is good with probability at least $c_g/2$, and for every set $U$ of rows of its early portion it is good and heavy at at least $c_{\rm gh}|U|$ rows of $U$ with probability at least $c_{\rm gh}/2$.
+
+\emph{Transfer between generations.} Let $\rho=\min(c_g,c_{\rm gh})/16$ and $M=\lceil\rho k_n\rceil$. Let $\mathcal G_0$ be the event that generation $0$ has at least $M$ good boxes, and on it let $\mathcal P_0$ be the first $M$ of them in a fixed order. Given $\mathcal G_j$ and $\mathcal P_j$, let $U_j$ be the set of rows of the late portion of generation $j$ at which at least $c_hM/32$ boxes of $\mathcal P_j$ are heavy; $|U_j|\ge c_hb/16$ by \cref{lem:sq:transfer}. A box of generation $j+1$ \emph{succeeds} if it is good, heavy at at least $c_{\rm gh}|U_j|$ rows of $U_j$, and some long bond between a vertex of its crossing cluster and a vertex of the crossing cluster of a box of $\mathcal P_j$, in a row of $U_j$, is open. Let $\mathcal G_{j+1}$ be the event that $\mathcal G_j$ holds and at least $M$ boxes of generation $j+1$ succeed, and on it let $\mathcal P_{j+1}$ be the first $M$ of them. Let $\mathcal F_j$ be generated by the bonds of the boxes of generations $\le j$ and by all long bonds in the rows of the late portions of generations $0,\dots,j-1$. These rows are deterministic and pairwise disjoint, and they lie in rows $<jb+3b/4$, below the late portion of generation $j$, which consists of the rows $jb+[5b/4,7b/4)$. Since $U_i$ is contained in the late portion of generation $i$, $\mathcal G_j$, $\mathcal P_j$ and $U_j$ are $\mathcal F_j$-measurable. The bonds of the boxes of generation $j+1$ are independent of $\mathcal F_j$, and so are the long bonds in the rows of the late portion of generation $j$; in particular, given $\mathcal F_j$, the long bonds in the rows of $U_j$ are independent with their unconditional laws. A box of generation $j+1$ that is good and heavy at at least $c_{\rm gh}|U_j|$ rows of $U_j$ has, as in the proof of \cref{lem:sq:sufficient}, at least $c_{\rm p}Mb^3\pi_\square(b)^2$ eligible pairs, each a long bond of span in $I_n$, open with probability at least $1-\exp(-\lambda(0.44n)^{-\alpha}/2)$ since $\mathfrak W_n\le2$. As $M\ge\rho k_n\ge c\rho n/b$, the probability that none is open is at most
+\[
+\exp\big(-c\rho\lambda n^{1-\alpha}b^2\pi_\square(b)^2\big)\to0
+\]
+by the choice of $b$. So, for large $n$, conditionally on $\mathcal F_j$ and on $\mathcal G_j$, the boxes of generation $j+1$ succeed independently, each with probability at least $c_{\rm gh}/4$, and since $M\le c_{\rm gh}k_n/8$ for large $n$, a Chernoff bound gives $\Pr^{(n)}_\lambda(\mathcal G_j\setminus\mathcal G_{j+1})\le e^{-c_{\rm gh}k_n/32}$. The boxes of generation $0$ are good independently with probability at least $c_g/2$, so $\Pr^{(n)}_\lambda(\mathcal G_0^c)\le e^{-c_gk_n/32}$. Hence
+\[
+\Pr^{(n)}_\lambda(\mathcal G_J)\ge1-e^{-c_gk_n/32}-(n/b+1)e^{-c_{\rm gh}k_n/32}\to1 .
+\]
+
+\emph{The crossing.} By induction on $j\le J$, on $\mathcal G_j$ the crossing cluster of every box of $\mathcal P_j$ contains a vertex $v$ joined to row $0$ by an open path whose vertices other than $v$ lie in boxes of generations $<j$: for $j=0$ take a vertex of row $0$, which the crossing cluster meets; for $j\ge1$ the success of the box provides an open long bond, in a row of $U_{j-1}$, from a vertex $v$ of its crossing cluster to the crossing cluster of a box of $\mathcal P_{j-1}$, and inside that crossing cluster an open path leads to the vertex given by the induction hypothesis. For $j=J$, the vertex $v$ lies in a row of $U_{J-1}$, below row $n$, the boxes of generations $<J$ lie in rows $\le(J+1)b-1<n$, and all boxes lie in the columns $[0.27n,0.71n]$; so this path lies in $Q_n$. The crossing cluster of the box of $\mathcal P_J$ meets the top side of the box, in row $(J+2)b-1\ge n$, so a path inside it from $v$, stopped at its first vertex in row $n$, lies in $Q_n$ as well. So $E_n$ occurs on $\mathcal G_J$, and $F_n(\lambda)\to1$.
+
+The success probability tends to one because $k_n\asymp n/b\to\infty$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:sq:shell}]
+If $1<\alpha\le2$, then $X_n\ge c\lambda n^{7/3-\alpha}\to\infty$.
+The proposition gives $\liminf\Delta_n\ge\delta^\square_2$,
+which completes \eqref{eq:sq:response}. The same lower bound on
+$X_n$ proves the order-one response up to and including $7/3$.
+\end{proof}
+
+\section{The shell on the entire ring}\label{sec:bond:ring}
+
+A gate that changes a crossing confined to a square need not change the memory of a qubit encoded over the whole ring. There might be a surviving path elsewhere. The next result concerns the qubit itself, with all $N$ gate slots and exactly $\lfloor(1-e^{-1})N\rfloor$ measurements per layer. It gives a way to predict the lifetime from the short-range experiment alone.
+
+\begin{theorem}[Whole-ring response and lifetime]\label{thm:bond:ring}\leanmark{step}{thm:bond:ring}
+Fix $\alpha>1$ and $\lambda>0$. On $\Z_N$ take the Haar circuit at $p_{\rm nn}=1-e^{-1}$ with the shell of \cref{def:sq:schedule} at $n=N$ in every layer. Write $\tau_\lambda$ for its exact purification time and $\tau_0$ for that of the clean circuit. For every $d\ge2$,
+\begin{equation}\label{eq:bond:response}
+ \Pr(\tau_\lambda>N)-\Pr(\tau_0>N)
+ \asymp\min\{1,X_N\},\qquad
+ X_N=\lambda N^{3-\alpha}\pi_\square(N)^2 .
+\end{equation}
+The same comparison holds for the difference of the mean reference entropies in the limit $d\to\infty$ taken at each $N$. To describe the lifetime let $s=u_N/(1+u_N)$ be the fraction of long draws in expectation and set
+\[
+ B_N=\min\big(\{b\in\{1,\ldots,N\}:s b^2\pi_\square(b)^2\ge1\}\cup\{N\}\big).
+\]
+For any fixed $0<\theta<1$, both $T_N=\tau_\lambda^{(\theta)}$ and $T_N=\E\tau_\lambda$ satisfy
+\begin{equation}\label{eq:bond:life}
+ c N\exp(c N/B_N)\le T_N\le C N\exp(C N/B_N).
+\end{equation}
+The constants can depend on $\alpha,\lambda$ and, for the quantile, $\theta$. In particular if $X_N=O(1)$ the lifetime is of order $N$, whereas if $X_N\to\infty$ then $\Pr(\tau_\lambda>N)\to1$ and $\log(T_N/N)\asymp N/B_N$.
+\end{theorem}
+
+The proof is in \cref{app:bond}. A block of width $b$ has of order $b\pi_\square(b)$ vertices of a crossing cluster in a typical favourable row. To connect two collections of such blocks by a long gate requires a suitable vertex at each end, which explains the square of the arm probability. At the scale $B_N$ there are enough opportunities to propagate from one collection to the next. In the opposite direction an obstruction across $N/B_N$ blocks can still erase the qubit. Quantifying the probability of simultaneous obstructions is important here because the exact budgets induce negative correlations. \Cref{lem:bond:joint} gives a general bound for that probability.
+
+\begin{corollary}[Ranges that require no sharp exponent]\label{cor:bond:ranges}
+There are constants $0<\gamma<\xi<1/6$ such that the following hold for fixed $\lambda>0$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For $1<\alpha\le 3-2\xi$ both the square response $\Delta_n$ and the whole-ring response \eqref{eq:bond:response} are of order one. For $1<\alpha<3-2\xi$ the whole-ring lifetime is at least
+$\exp(cN^{1-(\alpha-1)/(2-2\xi)})$.
+For $\alpha>3-2\gamma$ both responses vanish and the whole-ring lifetime is of order $N$.
+\item For the homogeneous tail of \cref{sec:sq:tail} and $1<\alpha<3-2\xi$,
+$p_*(R)-p_{\rm nn}\ge c s_R^{1/(2-2\xi)}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By \cref{lem:bond:published}, $cr^{-\xi}\le\pi_\square(r)\le Cr^{-\gamma}$, decreasing $\gamma$ if necessary. Substitute in \cref{thm:sq:shell} and \cref{thm:bond:ring}, using $B_N\le C s^{-1/(2-2\xi)}$. For (b) take $b=\lceil A s_R^{-1/(2-2\xi)}\rceil$ in \cref{lem:sq:sufficient}. Then $b/R\to0$, $bu_R\to0$, and $\lambda R^{1-\alpha} b^2\pi_\square(b)^2\ge cA^{2-2\xi}$. Take $A$ sufficiently large and $p=p_{\rm nn}+\eps_1/(6b)$ as in the proof of \cref{thm:sq:tail}.
+\end{proof}
+
+\section{Growing cutoff at the shifted rate}\label{sec:sq:times}
+
+We can now compare two experiments with the same nearest-neighbour
+core and the same thin band of long gates on a finite ring. In the
+first the measurement rate is kept at $p_{\rm nn}$. In the second
+it is set to the bulk threshold for the full tail, including those
+distances absent from the ring. The times can be very different.
+
+\begin{corollary}[Ordered Haar circuit with growing cutoff]\label{cor:sq:times}
+Fix $\alpha>1$ and $\lambda>0$. Use $N=2\lfloor(1+\epsilon)R\rfloor$
+sites, $N$ independent gate draws with distance weights
+$\one_{\{r=1\}}+\lambda r^{-\alpha}\one_{\{R\le r\le N/2\}}$ and
+exactly $\lfloor pN\rfloor$ measurements per layer. Let $b_R,Y_R$
+and $p_*(R)$ refer to the infinite tail as in \cref{thm:sq:window},
+and put $b=\min(N,b_R)$. For every sufficiently small fixed
+$\epsilon>0$, the mean and each fixed interior quantile $T_N$
+of the exact Haar time satisfy
+\begin{align*}
+ cN\exp(cN/b)&\le T_N\le CN\exp(CN/b) &&(p=p_{\rm nn}),\\
+ T_N&\asymp b\ln(eN/b) &&(p=p_*(R)).
+\end{align*}
+In particular the first time is superlinear and the second sublinear
+if $Y_R\to\infty$. Both are linear if $Y_R=O(1)$. The first estimate
+holds for every fixed $0<\epsilon<1/2$.
+\end{corollary}
+
+\begin{proof}
+The finite long fraction $s$ satisfies
+$c_\epsilon s_R\le s\le C(\epsilon+R^{-1})s_R$ for $0<\epsilon<1/2$
+and large $R$, with $C$ independent of $\epsilon$.
+Consequently $sF(b)\le C'(\epsilon+R^{-1})$ by
+\cref{lem:nc:growth}. If $Y_R\le1$ then $b\asymp N$ and
+$0<p_*(R)-p_{\rm nn}\le C w(N)$ by \cref{thm:sq:window}.
+If $Y_R\ge1$ then $b=b_R$ and
+$p_*(R)-p_{\rm nn}\asymp w(b)$, with constants independent of
+$\epsilon$. Hence \cref{thm:nn-times} proves the assertion at
+$p_*(R)$, taking $\epsilon$ small enough.
+
+At $p_{\rm nn}$ the upper bound follows from
+\cref{lem:bond:slab} with $B=b$, decreasing its constant $a$ if
+necessary. This argument uses only $sF(b)=O(1)$, $b\to\infty$
+and the row sum of the extra bonds. If $N/b$ stays bounded use
+\cref{thm:nn-times} for the lower bound. Otherwise it suffices
+to treat $N/b\to\infty$. Now $sF(b)\ge c_\epsilon$ and we can use
+the box construction of \cref{app:bond:lower}, with the following
+choices. Take box size $\lceil A b\rceil$ with $A$ a sufficiently
+large fixed constant, and use two spatial intervals of length
+$\lfloor (N/2-R)/10\rfloor$ whose centres are separated by
+$\lfloor (R+N/2)/2\rfloor$. Every distance between the two
+intervals is strictly between $R$ and $N/2$. Each interval fits
+at least $c_{\epsilon,A} N/b$ boxes and each specified pair
+between them has probability at least $c_{\epsilon,\alpha}s/N^2$
+per draw. These are exactly the spatial and probability bounds
+used there. In \eqref{eq:bond:many} the constant in the lower
+bound can depend on $\epsilon$, and $s=O(N^{1-\alpha})$ gives
+the same reserve estimate. Choosing $A$ large after fixing the
+intervals' proportions makes the failure probability in each
+generation at most $C\exp(-c_{\epsilon,A}N/b)$, as before.
+This gives the lower bound, reducing the constant in its exponent
+to absorb a factor $N/b$. The bounded and diverging cases suffice
+by passage to subsequences.
+\end{proof}
+
+For orientation, if a one-arm law $\pi_\square(r)\asymp r^{-x}$ is used in these formulae, then $B_N\asymp\min(N,N^{(\alpha-1)/(2-2x)})$. At $\alpha=3-2x$ the survival probability at time $N$ changes by order one while the time scale remains linear. A statement of the form $r^{-x+o(1)}$ alone does not give either constant-factor conclusion at equality. We discuss a proposed value for $x$ in \cref{sec:discussion}.

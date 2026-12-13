@@ -1,0 +1,832 @@
+\chapter{A fully mixed quantum memory}\label{sec:global}
+
+So far the pattern of connections has fluctuated along with the
+gates. We now remove space and ask what remains of the distinction
+between Haar and Clifford measurements. Each step acts across the
+whole register. We will follow the spectrum along a typical
+sequence of outcomes, including the change in sampling law due
+to the Born probabilities.
+
+\section{A memory measured one bit at a time}\label{sec:probe-experiment}
+
+Consider $L$ qubits, initially maximally mixed. At each step measure
+one uniformly random nonidentity Pauli string, recording its sign.
+Immediately before the measurement, independently with probability
+$p$, apply $\exp(-i\theta P/2)$, with $P$ an independent uniform
+nonidentity Pauli string of random sign. All choices are fresh.
+In a circuit with global Clifford scrambling the rotation can be
+made on one qubit. Conjugating a fixed single-qubit $Z$ by a
+uniform Clifford gives a uniform signed Pauli, since single-site
+Cliffords, swaps and controlled additions can reduce any nonidentity
+Pauli to $Z$, and a Pauli conjugation can reverse its sign.
+
+Write $D=2^L$. At $s$ measurements, let $\lambda(s)$ be the
+eigenvalues of the state conditioned on the gates and actual
+outcomes, in decreasing order, padded by zeros. These are also
+the Schmidt weights with a reference which purifies the input.
+The same notation will be used for a comparison experiment in
+which one measures in a fresh Haar basis, with the two outcome
+spaces of dimension $D/2$. Equivalently, apply a global Haar
+unitary at each step and measure one qubit. We use natural
+logarithms and write
+\[
+ S_\beta(\lambda)=\frac{\ln\sum_j\lambda_j^\beta}{1-\beta},
+ \qquad S_1=-\sum_j\lambda_j\ln\lambda_j,\qquad
+ S_\infty=-\ln\lambda_1 .
+\]
+
+\begin{theorem}[Effect of the rotation]\label{thm:rotation}\leanmark{step}{thm:rotation}
+At times $s=\lfloor Dt\rfloor$ the Haar experiment has a limiting
+spectrum process $\Lambda(t)$. The Pauli experiment converges to
+the same process on all compact time intervals in $(0,\infty)$
+if and only if
+\begin{equation}\label{eq:threshold}
+                     Dp\sin^2(2\theta)\longrightarrow\infty .
+\end{equation}
+Here $p$ and $\theta$ may vary with $L$. Convergence holds in law
+for continuous paths in $\ell^1$ with linear interpolation. It
+includes the entropies of all fixed positive orders, jointly for
+any finite collection of orders, with convergence of all fixed
+positive moments at each time. A bounded subsequence of the
+quantity in \eqref{eq:threshold} precludes even agreement of the
+spectrum laws at all fixed positive times.
+\end{theorem}
+
+For example, a rotation by $\pi/4$ once per $\sqrt D$ measurements
+on average suffices. For small angles applied at every step the
+scale is $D^{-1/2}$. A rotation in the Clifford group has no effect
+on the rank dynamics. The change of behaviour can be detected
+without estimating any eigenvalues.
+
+\begin{theorem}[Likelihood of a record]\label{thm:likelihood}
+In a separate run start from a known Haar random pure state. For
+the observed string of $s$ outcomes let $W$ be $2^s$ times its
+Born probability given the input and all gates and axes. If
+$Dp\sin^2(2\theta)/4\to\mu<\infty$, at $s=\lfloor Dt\rfloor$,
+\[
+ \E_{\PP} W^3\ \longrightarrow\
+ \left[\exp\left(t\begin{pmatrix}6&1\\4&3-\mu\end{pmatrix}\right)
+             \right]_{11}.
+\]
+At every $t>0$ this expression strictly decreases in $\mu$, to
+$e^{6t}$, also the limit for $\mu=\infty$ and for Haar measurements.
+\end{theorem}
+
+There is a more general explanation of the threshold. In
+\cref{thm:purity} we prove that for binary measurements with
+an isotropic second moment, convergence to the Haar process is
+equivalent to vanishing of the largest single change in purity
+on every compact time interval. The same equivalence holds with
+a test on six expectations at each individual time. For a qubit
+memory scrambled by independent uniform global Clifford gates,
+\cref{thm:choi} evaluates these tests from the prescribed operations.
+One sums the linear stabilizer entropies of their normalized
+Choi vectors, averaging over the two proposed outcomes. The
+sum must diverge on \emph{every} fixed interval of scaled time.
+If it stays bounded on one such interval, a macroscopic purity
+jump there has probability bounded away from zero.
+
+The distinction between large and typical entropies remains
+important even in the limiting Haar process. In the following
+formulas the dimension limit is taken first.
+
+\begin{theorem}[Entropy of the limiting process]\label{thm:entropy}
+Write $S_\beta(t)=S_\beta(\Lambda(t))$. At every fixed $t>0$,
+$\Lambda(t)$ has infinitely many positive entries almost surely.
+As $t\downarrow0$,
+\begin{equation}\label{eq:early}
+ S_\beta(t)-\ln(1/t)\ \longrightarrow\
+ \frac{\ln(\beta^{\beta-1}/\Gamma(1+\beta))}{1-\beta}
+\end{equation}
+in every finite positive moment of the absolute error, with
+continuous values $1-\gamma_{\rm E}$ at one and $-1$ at infinity.
+Here $\gamma_{\rm E}$ is Euler's constant. As $t\to\infty$, putting
+$b=\min(1,\beta)$,
+\begin{align}
+ \frac{\ln S_\beta(t)+2bt}{b\sqrt{2t}}&\Longrightarrow
+                          \mathcal N(0,1),\label{eq:typical}\\
+ \E_{\PP} S_\beta(t)&\sim
+ \begin{cases}
+  \dfrac{2}{\Gamma(3-\beta)\Gamma(1+\beta)}
+                    e^{-\beta(2-\beta)t},&0<\beta<1,\\[4pt]
+  e^{-t},&\beta=1,\\[2pt]
+  \dfrac{\beta}{\beta-1}\dfrac{e^{-t}}{\sqrt{\pi t}},&1<\beta\le\infty .
+ \end{cases}\label{eq:mean}
+\end{align}
+In the last line the multiplier at infinity is one.
+\end{theorem}
+
+\subsection{Relation to other descriptions of purification}
+
+De Luca, Liu, Nahum and Zhou~\cite{dllnz} proposed universal scaling
+functions for purification and distinguished sampling a product
+of independent matrices from sampling measurement outcomes by
+Born's rule. Their permutation calculation predicts, in particular,
+the small-time entropy in \eqref{eq:early}. They discuss the
+difficulty of extracting the large-time asymptotics by analytic
+continuation in the number of copies. Bulchandani, Sondhi and
+Chalker~\cite{bsc} analysed a globally monitored Haar system by
+truncated unitaries, and Beenakker~\cite{beenakker} calculated
+singular-value moments of truncated products. In probability,
+Ahn~\cite{ahn} proved universality of the largest singular values
+at finitely many times for products with right unitary invariance,
+with a limit related to Brownian motion on the general linear
+group. A useful feature of the approach below is that the individual
+factors can be discrete and can have a large kernel.
+
+A different scaling process occurs for Clifford dynamics.
+Magni, Gerbino, Turkeshi and De Luca~\cite{magni} describe the
+rank in the global Clifford model by a death process. Scocco et
+al.~\cite{scocco} study nonstabilizerness under random measurements.
+Here a fourth moment of the Pauli expectations determines whether
+individual measurements can still cause macroscopic changes.
+We use it to locate the boundary for convergence of the entire
+spectrum, including weak rotations and arbitrarily rare insertions
+with a diverging number of rotations per purification time.
+
+Our results concern globally scrambled memories and the class of
+instruments specified below. The calculation does not assume a
+replica continuation. It also does not establish the same limit in
+spatially local circuits by coarse graining. For that application
+one would need estimates for an effective dynamics through blocks.
+
+\paragraph{Mathematical inputs.}
+We use standard finite-dimensional linear algebra, Gaussian
+integration, elementary Fourier inversion and the usual compactness
+criterion for probability laws on a complete separable metric space
+(tightness implies subsequential weak compactness, as in
+Billingsley~\cite{billingsley}). The spectral transform, moment
+estimates and convergence argument used here are given below.
+The model comparisons above supply context only.
+
+\section{The fluctuating norm of a test vector}\label{sec:class}
+
+For a measurement with Kraus matrices $B_y$, choose an outcome
+according to positive proposal probabilities $q_y$ and use
+$F=B_y/\sqrt{q_y}$. All zero matrices may be dropped. Write $\Q$
+for this sampling rule, which includes the random gates, and
+$\PP$ for the actual experiment. For example the two signs in
+\cref{sec:probe-experiment} have proposal probability $1/2$. If the input
+dimension is $n_0$, define
+\[
+ K_j=F_j\cdots F_1,\quad K_0=I,\qquad H_j=K_j^\dagger K_j/n_0,
+ \qquad Z_j=\tr H_j .
+\]
+With a maximally mixed input the density of $\PP$ relative to
+$\Q$ through step $j$ is $Z_j$. Both $H_j$ and $Z_j$ are
+martingales under $\Q$ by completeness. The ordered eigenvalues
+of $H_j/Z_j$ give the spectrum of the memory, or equivalently
+of its reference, up to zeros. Zero weights may be given any
+normalized spectrum. For a pure input $v$ the likelihood is
+$\|K_jv\|^2$. This change of measure will be used also for random
+matrices specified directly by their conditional laws under $\Q$.
+
+\subsection{Hypotheses and a limit theorem}
+
+Let $F_j$ map dimension $n_{j-1}$ to $n_j$, with deterministic
+dimensions. In the next formulas $\E_{j-1}$ conditions under $\Q$
+on the past, and $X=F_j^\dagger F_j-I$. Suppose
+\begin{equation}\label{eq:cov}
+ \E_{j-1} X=0,\qquad
+ \E_{j-1} X_{ab}X_{cd}
+      =h_j(\delta_{ad}\delta_{bc}-b_j\delta_{ab}\delta_{cd}),
+ \qquad 0\le b_j\le1/2 .
+\end{equation}
+The deterministic numbers $h_j>0$ set the time $t_j=\sum_{i\le j}h_i$.
+Steps with $h_j=0$ preserve the Gram matrix and may be suppressed.
+Suppose also, with a uniform constant $C$, that for every unit
+vector $v$ and every isometry $V$ with $k\le\min(n_{j-1},n_j)$
+columns,
+\begin{equation}\label{eq:regular}
+ \E_{j-1}|v^\dagger Xv|^4\le C h_j,\qquad
+ \E_{j-1}\tr[(V^\dagger X V)^3]\le C h_j k^2 .
+\end{equation}
+The cube in this one-sided condition is signed. These two bounds
+follow from \eqref{eq:cov} when $\|F_j\|_{\rm op}$ is uniformly
+bounded. Indeed the expected squared Hilbert--Schmidt norm of
+$V^\dagger X V$ is $h_j(k^2-k b_j)$.
+
+Consider a sequence of such experiments with $n_0\to\infty$.
+For each fixed $T$ suppose the clock reaches $T$ and
+$\max_j(h_j+b_j)\to0$ up to and including the first crossing
+of $T$. For an independent uniform unit vector $v$ assume
+\begin{equation}\label{eq:lind}
+ \sum_{j:t_{j-1}<T}
+  \E_{\Q,v}\left|\|K_jv\|^2-\|K_{j-1}v\|^2\right|^4
+                         \longrightarrow 0 .
+\end{equation}
+This is a condition on pure inputs. It allows the conditional
+fourth moments to depend on all previous steps. We give examples
+where a uniform small fourth moment bound on every possible
+current state fails.
+
+\begin{theorem}[Universality from test vectors]\label{thm:limit}
+Under these hypotheses the ordered spectrum of $H_j$ under $\Q$
+converges to a universal process $x(t)$, continuously interpolated
+as in \cref{thm:rotation}. Write $Z(t)=\sum_i x_i(t)$. On any
+$[a,T]$ with $0<a<T$, $Z(t)>0$ throughout almost surely.
+Weighting the path law by $Z(T)$ and normalizing the spectrum at
+each time gives the universal limit $\Lambda(t)$ under $\PP$.
+The conclusions on entropies in \cref{thm:rotation} hold.
+The limiting laws for different $T$ agree on overlaps.
+\end{theorem}
+
+\begin{corollary}[Global unitary designs]\label{cor:design}
+At each step embed the current memory isometrically into dimension
+$D_j$, apply an independent unitary four-design and project onto one
+of a partition of equal-dimensional spaces of dimension $m_j<D_j$.
+Keep the resulting space. If $n_0$ and the minimum $m_j$ on every
+bounded time interval tend to infinity, the theorem applies with time
+\begin{equation}\label{eq:clock}
+                      \sum_{i\le j}(1/m_i-1/D_i)
+\end{equation}
+whenever this clock covers the interval. The result also applies to
+a prescribed sequence of subspace outcomes of arbitrary ranks $m_j$,
+conditioning on that record and averaging the gates with the correct
+likelihood. Here and below a unitary $k$-design matches the Haar
+moments through degree $k$ each in entries and their conjugates.
+\end{corollary}
+
+For the second assertion the subspaces and embeddings on the
+record are fixed independently of the fresh unitary at their step.
+Conditioning uses the proposal weights $m_j/D_j$ for those outcomes.
+Indeed by the first moment the mean probability of the next prescribed
+outcome given any input is $m_j/D_j$. In particular the probability
+of the specified string is their product when these ranks are fixed.
+The proof of the moment bounds is in \cref{sec:designs}.
+
+\subsection{How much weight can be hidden in small eigenvalues?}
+
+We give a bound which already applies before taking a limit. In
+particular it applies to random Pauli measurements with no rotations.
+
+\begin{lemma}[Weight beyond a given rank]\label{lem:tail}
+Assume \eqref{eq:cov} and \eqref{eq:regular}. For sorted
+eigenvalues let $R_k(H)=\sum_{i\ge k}\lambda_i(H)$. At every $j$,
+\begin{equation}\label{eq:tail}
+ \E_\PP R_k(H_j/Z_j)=\E_\Q R_k(H_j)
+                 \le e\,\exp[-c(k-1)t_j]\qquad(k\ge1).
+\end{equation}
+Both tails in the equality are nonnegative supermartingales in
+their respective experiments.
+\end{lemma}
+
+\begin{proof}
+The variational formula for $R_k$ is the minimum of the trace on
+the complement of $k-1$ orthonormal directions, so it is concave.
+The supermartingale assertions follow by conditioning and the
+change of measure. To bound the mean, fix $k$ no greater than
+any dimension encountered so far, since otherwise the tail is zero.
+
+In one step compress $F_j^\dagger F_j$ to $A=I+V^\dagger X V$
+on $k$ orthogonal directions. Write its eigenvalues as $u_i$,
+$Y=A-I$, and $h=h_j$. Then
+\begin{equation}\label{eq:vol}
+                 \E_{j-1}\det(A)^{1/k}\le 1-c(k-1)h .
+\end{equation}
+Indeed by arithmetic and geometric means,
+\[
+ \frac{\tr A}k-\det(A)^{1/k}
+ \ge \frac{1}{2k^2}\sum_{i,l}(\sqrt{u_i}-\sqrt{u_l})^2 .
+\]
+By \eqref{eq:cov},
+$\E_{j-1}\sum_{i,l}(u_i-u_l)^2=2h k(k^2-1)$.
+On the other hand
+\[
+ \sum_{i,l}(u_i-u_l)^2(\sqrt{u_i}+\sqrt{u_l})^2
+                       \le C k\tr[(I+A)Y^2].
+\]
+To see this bound the differences using $|u_i-1|+|u_l-1|$
+and use $\tr|Y|\tr Y^2\le k\tr|Y|^3$ by H\"older.
+The conditional mean of this upper bound is at most $C h k^3$
+by \eqref{eq:regular}. Apply Cauchy--Schwarz over the pairs and
+the randomness to prove \eqref{eq:vol}, using $\E_{j-1}\tr A=k$.
+
+Now take an independent $n_0$ by $k$ matrix $B$ of standard
+complex Gaussians, each with mean squared modulus one. In the
+Gram determinant of $K_j B/\sqrt{n_0}$ one step multiplies the
+determinant by $\det A$, using an orthonormal basis of the current
+column span. Once zero, the determinant stays zero. Its $k$th
+root has initial mean at most one. Thus
+\[
+ \E_{\Q,B}\det(B^\dagger H_j B)^{1/k}\le e^{-c(k-1)t_j}.
+\]
+For fixed $H\ge0$ the determinant of $B^\dagger H B$ is the
+product of the squared lengths of the successive orthogonal
+residuals of the columns of $\sqrt H B$. Each such squared
+length, conditional on the preceding columns, has the law of
+a sum of independent mean-one exponentials with nonnegative
+coefficients of sum at least $R_k(H)$. This follows by
+diagonalizing the compression to the complement of the preceding
+span. Its expected logarithm is at least $\ln R_k(H)-1$ by
+concavity and $\int_0^\infty e^{-u}\ln u\,\dd u\ge-1$.
+Jensen's inequality for the exponential proves the result,
+with nothing to check when $R_k(H)=0$.
+\end{proof}
+
+\begin{proposition}[Finite dimension estimates]\label{prop:finite}
+Suppose also $n_0\ge2$ and $h_j(1+b_j)\le 1-c_0$ with fixed
+$c_0>0$. Put $t=t_j$. Uniformly for $0<t\le1$ and fixed
+$0<\beta\le2$,
+\[
+              \E_\PP S_\beta=\ln\frac1{1/n_0+t}+O_\beta(1).
+\]
+For $t\ge1$ and every fixed $0<\beta\le\infty$ the mean is between
+$c e^{-Ct}$ and $C_\beta e^{-c_\beta t}$.
+\end{proposition}
+
+\begin{proof}
+Write $T_v=\|K_jv\|^2$ for any unit input. The mean of its
+step multiplier, when defined, is one. Its second centred moment
+is at most $h_j$, its fourth at most $C h_j$ and its absolute
+third at most $C h_j$ by Cauchy--Schwarz. Thus
+$\E_\Q T_v^4\le e^{Ct}$ by iteration and the same bound holds
+for $Z_j$ by convexity. For $U_j=\tr H_j^2$, \eqref{eq:cov} gives
+\begin{equation}\label{eq:two}
+ \E_{j-1}\binom{Z_j^2}{U_j}=
+ \begin{pmatrix}1-b_jh_j&h_j\\h_j&1-b_jh_j\end{pmatrix}
+             \binom{Z_{j-1}^2}{U_{j-1}} .
+\end{equation}
+Hence $\E_\Q U_j\le C(1/n_0+t)$ for $t\le1$.
+Since $\E_\PP e^{-S_2/2}=\E_\Q\sqrt{U_j}$, Jensen gives the
+lower bound there. At all times
+$\E_\Q(Z_j^2-U_j)=(1-1/n_0)\prod_{i\le j}(1-h_i(1+b_i))\ge c e^{-Ct}$.
+For $a=1-U_j/Z_j^2$, Cauchy--Schwarz gives
+$(\E_\Q Z_j^2 a)^2\le\E_\PP a\,\E_\Q Z_j^3$.
+Use $S_\infty\ge a/2$ for the large-time lower bound.
+
+For the upper bounds write $\lambda$ for the normalized spectrum.
+For $i\ge2$, \cref{lem:tail} with $k=\lfloor i/2\rfloor+1$
+gives $\E_\PP\lambda_i\le (C/i)e^{-cit}$. For $0<\alpha<1$,
+\begin{equation}\label{eq:expent}
+ \E_\PP e^{(1-\alpha)S_\alpha}
+    \le 1+C_\alpha\sum_{i\ge2} i^{-\alpha}e^{-c\alpha it}
+    \le\begin{cases}
+           C_\alpha t^{\alpha-1},&t\le1,\\
+           1+C_\alpha e^{-c_\alpha t},&t\ge1 .
+        \end{cases}
+\end{equation}
+Take $\alpha<\min(1,\beta)$, use monotonicity, Jensen and the
+bound $\ln n_0$.
+\end{proof}
+
+\section{Convergence of the whole spectrum}\label{sec:proof}
+
+\subsection{A comparison in fixed dimension}
+
+To identify a spectrum we first test it on $r$ random vectors,
+with $r$ fixed as the memory grows. Let $B$ have $r$ independent
+complex Gaussian columns as in \cref{lem:tail}, and write
+$G_j=B^\dagger H_j B$. The columns are chosen just once and do
+not affect the experiment. Conditional on them and the past the
+increment $U=G_j-G_{j-1}$ has mean zero. With $G=G_{j-1}$,
+\begin{equation}\label{eq:probe-corner}
+     \E_{j-1}U_{ab} U_{cd}
+      = h_j (G_{ad}G_{cb}-b_j G_{ab}G_{cd}).
+\end{equation}
+This follows by inserting the columns of $K_{j-1}B/\sqrt{n_0}$
+in \eqref{eq:cov}. The traces have bounded fourth moments for
+$t_j\le T+1$, by the pure-input bound in \cref{prop:finite} and
+the bounded moments of each initial squared length divided by $n_0$.
+Furthermore
+\begin{equation}\label{eq:cu}
+       \sum_{j:t_{j-1}<T}\E\|U\|_\HS^4=o(1),\qquad
+       \sum_{j:t_{j-1}<T}\E\|U\|_\HS^3=o(1).
+\end{equation}
+Indeed polarization uses a fixed number of Gaussian columns
+and their pairwise linear combinations. Each has uniform direction
+independent of length, so \eqref{eq:lind} gives the fourth moment
+bound. Use Cauchy--Schwarz with \eqref{eq:probe-corner} for the third.
+
+For comparison, let $Y$ be uniform on the sphere of radius $r$ in
+the real space of Hermitian $r$ by $r$ matrices with inner product
+$\tr(AB)$. It has mean zero,
+$\E Y_{ab}Y_{cd}=\delta_{ad}\delta_{bc}$ and is invariant under
+unitary conjugation. Starting at $I_r$, at each sufficiently small
+step $h$ use a fresh copy and make the update
+\begin{equation}\label{eq:model}
+                   G\mapsto A G A,\qquad A=(I_r+\sqrt h\,Y)^{1/2}.
+\end{equation}
+In particular the square root is positive definite. For any
+function invariant under unitary conjugation this gives exactly
+the same value as the update
+\begin{equation}\label{eq:alt}
+               G\mapsto G+\sqrt h\,G^{1/2}Y G^{1/2},
+\end{equation}
+by equality of the eigenvalues of the two Gram matrices. The
+second update is a martingale step with covariance
+\eqref{eq:probe-corner} at $b_j=0$. The first update is linear in $G$,
+a feature that lets us bound derivatives even near matrices of
+deficient rank.
+
+\begin{lemma}[Comparison of spectra on test vectors]\label{lem:replace}
+For fixed $r$ and finitely many times in $[0,T]$, the joint
+spectra of $G_j$ under $\Q$ converge to the limit of
+\eqref{eq:model} as the maximum step tends to zero. This latter
+limit exists and is independent of the partitions.
+\end{lemma}
+
+\begin{proof}
+It suffices to compare products of bounded smooth invariant
+functions of the matrices at the indicated times, with bounded
+first three derivatives. Indeed smooth functions of the traces
+of the first $r$ powers separate spectra, with a smooth radial
+cutoff for large norm. The trace bound gives tightness. We first
+use observation times at step boundaries.
+
+For a suffix of the linear updates \eqref{eq:model} the matrix
+at any later time is $L G L^\dagger$ with $L$ a product of the
+$A$'s. All fixed moments of $\|L\|_{\rm op}$ are uniformly bounded
+for total time at most $T+1$. In fact for a unit vector $v$ the
+relative squared length at a step is $1+\sqrt h\,v^\dagger Y v$,
+with mean one and bounded deviation $r\sqrt h$. Each fixed positive
+integer moment is at most $1+C_r h$ (also depending on the order).
+Iterate and sum over an orthonormal basis. The suffix expectation
+of the product of all remaining tests is therefore invariant with
+uniform bounds on its first three derivatives, by the chain rule
+and H\"older. The same bounds hold when there are no remaining
+tests.
+
+For any such function $f$, Taylor expansion in the Hermitian
+variables at $G$ gives the expectation of one step of
+\eqref{eq:alt} as
+\[
+ f(G)+h\,\mathcal L f(G)+O_r(h^{3/2}\|G\|_\HS^3),\qquad
+ \mathcal L f(G)=\tfrac12\E D^2f(G)
+        [G^{1/2}YG^{1/2},G^{1/2}YG^{1/2}] .
+\]
+The coefficients multiplying second derivatives in $\mathcal L$
+are quadratic polynomials by \eqref{eq:probe-corner}, so
+\[
+ |\mathcal Lf(G)-\mathcal Lf(G')|
+       \le C_r(1+\|G\|_\HS^2+\|G'\|_\HS^2)\|G-G'\|_\HS .
+\]
+For the actual step, the difference from the comparison expectation
+is at most
+\[
+ C_r\left(h_j b_j\|G\|_\HS^2+
+  h_j^{3/2}\|G\|_\HS^3+\E_{j-1}\|U\|_\HS^3\right).
+\]
+Replace steps starting at the end, keeping the earlier test values
+as bounded multipliers. By \eqref{eq:cu} the total error tends to
+zero. Also $G_0=B^\dagger B/n_0\to I_r$ in mean square, so its
+replacement costs $o(1)$ by the derivative bound.
+
+To see that the comparison expectations converge, replace any one
+step by a refinement of it. Use the martingale version
+\eqref{eq:alt} within this step, valid by invariance of the suffix.
+At intermediate times $u\le h$, starting from $G$, the second
+moment of the difference from $G$ is at most $C_r u\|G\|_\HS^2$
+by summing conditional variances. The fourth moment of the norm
+is at most $C_r\|G\|_\HS^4$ by the product bound. Thus summing
+the Taylor expansions on the refinement, the integrated change
+of the generator from its initial value is
+$O_r(h^{3/2}(1+\|G\|_\HS^3))$ by Cauchy--Schwarz. This also
+bounds the sum of remainders. Replacing steps by a common
+refinement now gives the Cauchy criterion. A shift of the observation
+times by at most the mesh costs $o(1)$ by the same second moment
+bound, also valid for the actual martingale.
+\end{proof}
+
+\subsection{Removing the test vectors}\label{sec:remove}
+
+For a fixed positive matrix $H$ and independent Gaussian $B$,
+$B^\dagger H B/r$ has the nonzero eigenvalues of
+$\widehat H=H^{1/2}B B^\dagger H^{1/2}/r$. Independence gives
+\begin{equation}\label{eq:estimate}
+           \E_B\|\widehat H-H\|_\HS^2=(\tr H)^2/r .
+\end{equation}
+Indeed one column with covariance $H$ has fourth power of its
+length of mean $(\tr H)^2+\tr H^2$. The $\ell^2$ distance of
+ordered spectra is at most the Hilbert--Schmidt distance. Expanding
+the square, the required bound on the cross term follows by
+writing the eigenvalues as sums of nonnegative steps and using
+$\tr(PQ)\le\min(\rank P,\rank Q)$ for orthogonal projections.
+Hence every fixed number of leading eigenvalues at finitely many
+times is determined in the limit by \cref{lem:replace}, letting
+$r\to\infty$ afterwards.
+
+\begin{proof}[Proof of \cref{thm:limit}]
+Here are the compactness details. Write $U_j=H_j-H_{j-1}$ in
+this proof. The fourth moment condition \eqref{eq:lind} gives
+$\sum_j\E_\Q\|U_j\|_\HS^4=o(1)$ up to time $T$. In fact, for
+a uniform unit vector $v$ and Hermitian $U$ of size $n_0$,
+\[
+  \E_v|n_0 v^\dagger U v|^2
+   =\frac{n_0}{n_0+1}\left[(\tr U)^2+\|U\|_\HS^2\right].
+\]
+This follows by separating length and direction in the Gaussian
+second moment. Apply Jensen conditionally on $U$. Also
+$\E_{j-1}\|U_j\|_\HS^2\le h_j Z_{j-1}^2$ by \eqref{eq:cov}.
+
+On a consecutive stretch of steps of total length $l$, the maximum
+displacement $M_*$ of this matrix martingale from the starting
+matrix satisfies
+\begin{equation}\label{eq:maximal}
+       \E_\Q M_*^4\le C_T\left(l^2+\sum_{\rm stretch}
+                                       \E_\Q\|U_j\|_\HS^4\right).
+\end{equation}
+Indeed expand the fourth power of the norm of a partial displacement
+$M$ plus $U_j$. The linear term has conditional mean zero and the
+rest of the increment is bounded above by
+$C(\|M\|_\HS^2\|U_j\|_\HS^2+\|U_j\|_\HS^4)$.
+With $V$ the maximum of the fourth moments of partial displacements,
+summation and Cauchy--Schwarz give
+$V\le C_T l\sqrt V+C\sum\E_\Q\|U_j\|_\HS^4$. The same expansion
+for the martingale stopped at first displacement at least $u$
+gives $\Q(M_*\ge u)\le C_T(l^2+\sum\E_\Q\|U_j\|_\HS^4)/u^4$,
+which suffices here. For the stated moment version, first passage
+and conditional Jensen give
+$u\,\Q(M_*\ge u)\le\E_\Q[\|M_{\rm end}\|_\HS\one_{\{M_*\ge u\}}]$.
+Integrating against $4u^2\,\dd u$ and applying H\"older proves
+\eqref{eq:maximal}.
+
+Split $[0,T]$ into stretches of length at most $2\delta$ and
+at least $\delta$ except the last, for fine enough mesh.
+The probability that a displacement exceeds fixed $u>0$ is
+$O_T(\delta/u^4)+o(1)$ after summation. Thus the leading
+eigenvalues are tight as continuous paths. On $[a,T]$ the
+probability that the unnormalized tail from $k$ ever exceeds
+$u$ is at most $e\,e^{-c(k-1)a/2}/u$ by \cref{lem:tail}
+and first passage, starting at the last step before $a$.
+Linear interpolation of sorted lists obeys the same tail bounds.
+Taking successively smaller $u$ and summably small probabilities
+gives tightness in continuous $\ell^1$ paths by finite-coordinate
+approximation. With \eqref{eq:estimate} this identifies a unique
+limit $x$. Its law at the observation times is equivalently the
+limit of the sorted eigenvalues of the comparison matrices divided
+by $r$, in the order of limits in \cref{lem:replace} followed by
+$r\to\infty$. For this last assertion, the traces are also
+approximated in mean square, since
+$\E_B(\tr\widehat H-\tr H)^2=\tr H^2/r$.
+Convergence of leading coordinates and total mass for nonnegative
+lists implies $\ell^1$ convergence in law.
+
+At time $T$, the one-column test converges to a lognormal variable.
+Indeed for $r=1$ the comparison product consists of independent
+$1\pm\sqrt h$ factors. The logarithm converges to
+$\mathcal N(-T/2,T)$ by expansion of the characteristic function.
+The conditional mean of the one-column test is $Z_j$. Consequently
+$\Q(Z_j\le u)\le\Q(G_j\le\sqrt u)+\sqrt u$ at $T$, so $Z(T)>0$
+almost surely. If $Z_j$ ever falls below $u$ before $T$, the
+probability of that event together with terminal weight above
+$\sqrt u$ is at most $\sqrt u$ by conditioning at first passage.
+This gives strict positivity on the whole compact interval.
+The fourth moment bound makes the terminal density uniformly
+integrable. We can therefore pass to the Born law and divide by
+the trace, with interpolation before or after division giving
+the same limit. Consistency follows from the martingale property.
+
+Finally for normalized tails under $\PP$ the same first passage
+bound applies. With arbitrarily high probability, simultaneously
+for all large $k$ the tails are at most $e^{-c' k a}$ uniformly
+on $[a,T]$, by a geometric sum. This gives uniform approximation
+of every positive-order entropy by its finite-coordinate expression,
+including $S_1$ by $-x\ln x\le C\sqrt x$ and $S_\infty$ since
+the top entry is positive. This argument works as well if the
+entropy values themselves are interpolated. The exponential
+moment in \eqref{eq:expent} gives convergence of all fixed positive
+moments at each time.
+\end{proof}
+
+\section{A test using the normalized state}\label{sec:criterion}
+
+A change in the norm of a vector can partly reflect how likely
+a record is, even when it tells us little about how the state
+has changed. We now give a criterion that refers only to
+purification itself. The measurements can vary from step to step,
+and the choice of basis can depend on the past.
+
+Suppose a step draws a Hermitian contraction $Y$ and has two
+Kraus matrices with effects $(I\pm Y)/2$. In the notation of
+\cref{sec:class} we propose a fair sign $\eta$, so
+$F^\dagger F=I+\eta Y$. Assume \eqref{eq:cov} and the dimension
+and clock hypotheses preceding \eqref{eq:lind}. The regularity
+in \eqref{eq:regular} is automatic. We consider the spectrum
+under $\PP$. Write $\rho$ for the normalized reference matrix
+$H/Z$, $p=\tr\rho^2$ for its purity, and $m_l=\tr\rho^l$.
+
+\begin{theorem}[Purity criterion]\label{thm:purity}\leanmark{step}{thm:purity}
+Under the preceding binary measurement assumptions, the
+following conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item The normalized spectrum has the Haar process limit on
+all compact subintervals of $(0,\infty)$ as in \cref{thm:limit},
+including the conclusions for positive-order entropies.
+\item At each fixed positive time the means of
+$p,p^2,p^3,m_3,p m_3,m_4$ converge to those of the Haar process.
+\item For each fixed $T$, the largest absolute single-step change
+of purity up to $T$ tends to zero in probability.
+\end{enumerate}
+In (ii) it suffices to use the last completed step at the
+specified time. In (iii) one can instead use all compact
+subintervals of $(0,\infty)$.
+\end{theorem}
+
+Condition (ii) only involves averages of permutation observables
+on at most six copies of the same conditional state. For example
+a two-cycle and a disjoint three-cycle give $p m_3$. The condition
+does not require joint distributions at different times.
+
+\subsection{A drift with a definite sign}
+
+Condition on the past and on the draw of $Y$. Put
+\[
+ A=\frac{K^\dagger Y K}{n_0 Z},\quad
+ \xi=\tr A,\quad E=A-\xi\rho,\quad q=\tr E^2,\quad
+ y=\tr(\rho E),\quad r=1-\xi^2,
+\]
+where $K$ and $Z$ are evaluated immediately before the step.
+The physical signs have probabilities $(1\pm\xi)/2$, and the
+increment of $\rho$ is
+\[
+                 U=\frac{\eta E}{1+\eta\xi}.
+\]
+If $r=0$ then $E=0$, the sign is determined and $U=0$.
+Expressions with zero denominator in this calculation are
+assigned zero. In particular $\rho$ is a martingale.
+We have $\|E\|_\HS\le2(1-|\xi|)$ by applying the formula for
+the less likely sign, and $y^2\le q$.
+
+Define
+\begin{align}
+ f(p)&=p^2+32p,\nonumber\\
+ d(\rho)&=(2p+32)(1-2m_3+p^2)+4(m_4-2p m_3+p^3),\label{eq:drift}\\
+ B&=\xi^2 q/r+q^2/r^3 .\nonumber
+\end{align}
+Let $\E_-$ denote conditional expectation under $\PP$ before
+drawing $Y$, with $h,b$ the parameters of the step.
+The following estimate will let us recognize a failure of continuous
+purification from a single scalar drift.
+
+\begin{lemma}[Purity drift for a binary observation]\label{lem:purity:drift}\leanmark{full}{lem:purity:drift}
+Fix $\rho$ positive semidefinite of trace one. Draw a Hermitian
+matrix $A$ from a finite law with $\rho\pm A\ge0$ and
+$\E_- A_{ij} A_{kl}=h(\rho_{il}\rho_{kj}-b\rho_{ij}\rho_{kl})$,
+where $h,b\ge0$. Update by the two physical signs as above. Then
+\begin{equation}\label{eq:defect}
+ \tfrac12\E_- B
+ \le \E_-\big[f(p_{\rm new})-f(p)\big]-h d(\rho)
+ \le 70\E_- B,\qquad \E_-B\le 28 h .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Contraction of indices gives
+\begin{align}
+ \E_- \xi^2&=h(p-b),&
+ \E_- q&=h(1-2m_3+p^2),&
+ \E_- y^2&=h(m_4-2p m_3+p^3).\label{eq:traces}
+\end{align}
+For the sign average alone,
+\[
+ \E_\eta(p_{\rm new}-p)=q/r,\qquad
+ \E_\eta(p_{\rm new}-p)^2=
+ \frac{4y^2}r-\frac{8\xi y q}{r^2}
+                  +\frac{(1+3\xi^2)q^2}{r^3}.
+\]
+The absolute value of the middle term is at most
+$32\xi^2 y^2/r+q^2/(2r^3)$. Subtract $(2p+32)q+4y^2$
+from the conditional change of $f$ and use $y^2\le q$.
+The coefficient of $\xi^2 q/r$ lies between $2p+4$ and
+$2p+68$, and that of $q^2/r^3$ between $1/2$ and $9/2$.
+Here the bounds allow either sign of the mixed term and include
+the contribution $4\xi^2 y^2/r$. Since $0\le p\le1$ this gives
+the first two inequalities. Finally $q\le4r^2$ gives
+$B\le4\xi^2+4q/r$. When $r\ge1/2$ the last term is at most
+$8q$, and when $r<1/2$ it is at most $16r\le16\xi^2$.
+Thus $\E_- B\le20\E_-\xi^2+8\E_-q\le28h$ by
+\eqref{eq:traces} and $p^2\le m_3$.
+\end{proof}
+
+The proof uses only the indicated second moments and pointwise
+estimates. It applies verbatim to integrals over $A$. The
+conditional law in the circuit has these moments by
+\eqref{eq:cov} after multiplication by the old trajectory
+matrix on the two sides.
+
+On every bounded interval, vanishing of the sum of $\E_\PP B$
+is equivalent to vanishing of the sum of $\E_\PP q^2$.
+In fact $B\ge q^2$. On $|\xi|\le 1/2$, use Cauchy--Schwarz
+on $\xi^2q$ and $\sum\E_\PP\xi^4\le\sum h$.
+On the complement $B\le C\sqrt q$ and the sum of the
+probabilities is at most $4\sum h$. Apply H\"older there.
+If (iii) holds, then on each such interval
+\[
+ \sum_j\E_\PP q_j^2\le
+ \E_\PP\left[\max_j|p_j-p_{j-1}|\sum_j q_j\right]=o(1).
+\]
+The inequality follows by conditioning on the sign and using
+$q/r\ge q$. The sum of the $q_j$ is bounded in $L^2$ by
+\eqref{eq:traces}, since $q_j$ is bounded and the cross terms
+can be conditioned at the later step. An omitted interval of
+length $a$ at the origin costs $O(a)+o(1)$ in \eqref{eq:defect}.
+
+The Haar measurements in \cref{sec:probe-experiment} satisfy (iii) by
+continuous convergence on compact subintervals away from zero.
+Thus in the Haar limit, writing $\rho(t)$ for the diagonal matrix
+of $\Lambda(t)$, we have
+\[
+ \E f(p(t))=\int_0^t \E d(\rho(u))\,\dd u .
+\]
+To pass to this identity, sum \eqref{eq:defect} and use bounded
+convergence for the integral with the value at the last completed
+step. The initial term is $f(1/n_0)$. The same argument shows that
+(ii) forces the sum of $\E_\PP B$ to vanish up to every $T$.
+Conversely that vanishing implies (iii), since
+$\E_\eta\|U\|_\HS^4=(1+3\xi^2)q^2/r^3$ and
+$|p_{\rm new}-p|\le2\|U\|_\HS$. Including the first step across
+an endpoint changes the sum by $o(1)$.
+
+\subsection{Removing scalar fluctuations}
+
+It remains to prove (i) when the sum of the $\E_\PP B$ tends
+to zero, as (i) implies (ii). The difficulty is that some steps
+may still change the record weight by a large factor. We replace
+that scalar factor while preserving the physical path law.
+We give details since this is where a condition on the normalized
+spectrum differs from \eqref{eq:lind}.
+
+Fix $T$ and include the step crossing it. Put $a_j=\E_- B_j$
+and $\epsilon=\sum_j\E_\PP a_j$. Choose $\delta\downarrow0$
+with $\max_j\sqrt{h_j}\le\delta$ and $\sqrt\epsilon=o(\delta)$.
+At a step draw an additional independent fair sign $\zeta$ and put
+\begin{equation}\label{eq:clip}
+ u=\xi(\eta-\xi)\one_{\{|\xi|\le\delta\}}
+             +\zeta\sqrt{\E_-[\xi^2\one_{\{|\xi|>\delta\}}]} .
+\end{equation}
+This has conditional mean zero, $|u|\le3\delta$ and
+$0\le\E_-(\xi^2-u^2)\le\delta^2 h$. On the enlarged space let
+\[
+ W_j=\prod_{l\le j}(1-u_l),\qquad
+ \frac{\dd\widetilde\Q}{\dd\PP}\Big|_j=W_j,\qquad
+ \widetilde Z_j=1/W_j,\qquad
+ \widetilde H_j=\widetilde Z_j\rho_j .
+\]
+The last two variables are martingales under $\widetilde\Q$.
+All fixed positive and negative moments of $W_j$ are bounded
+on this interval under both laws, by Taylor expansion with
+$\E_-u^2\le h$. For later use,
+\begin{equation}\label{eq:tilt-small}
+ \sum_j \E_{\widetilde\Q}\widetilde Z_{j-1}^k a_j
+ =\sum_j \E_\PP \widetilde Z_{j-1}^{k-1}a_j
+ \le C_{k,T}\sqrt\epsilon .
+\end{equation}
+This is Cauchy--Schwarz with $a_j\le C h_j$.
+
+For one step the increment divided by $\widetilde Z_{j-1}$ is
+$V=(U+u\rho)/(1-u)$. Its conditional second and fourth moments
+in Hilbert--Schmidt norm under $\widetilde\Q$ are at most $C h$
+and $C(a_j+\delta^2 h)$, respectively, by the sign formulas.
+The same bounds hold for its trace. They continue to hold, with
+constants depending on $k$, for $V$ compressed to $k$ independent
+standard Gaussian columns, averaging also the columns. Indeed
+if $G$ contains those columns and $L$ is Hermitian, then
+\begin{equation}\label{eq:compress}
+ \E_G\|G^\dagger L G\|_\HS^s
+ \le C_k (|\tr L|+\|L\|_\HS)^s,\qquad s=2,4 .
+\end{equation}
+Diagonalize $L$ and centre the independent summands for each
+entry. In the fourth moment only single indices and pairs can
+survive.
+
+We also need the covariance of the compressed increment conditional
+on $G$. The sum over steps of the mean absolute errors in
+\eqref{eq:probe-corner}, with $\widetilde H$ in place of $H$, tends to
+zero for every fixed $k$. To verify this, work first without the
+factor $\widetilde Z_{j-1}^2$. The conditional covariance tensor
+before compression is
+\[
+             \E_-\frac{(U+u\rho)^{\otimes2}}{1-u}.
+\]
+Here $\E_-$ still uses $\PP$. Dropping the denominator costs
+$O_k(\delta h)$ per entry after compression and averaging absolute
+errors over $G$, by \eqref{eq:compress}. Compare the numerator
+with $\E_- A^{\otimes2}$ using $A=E+\xi\rho$.
+In the $U^{\otimes2}$ term the difference is
+$\E_-[(\xi^2/r)E^{\otimes2}]$, costing $O_k(a_j)$ since
+$\tr E=0$. The $u^2$ term costs $O_k(\delta^2 h)$. In the mixed
+term $\E_\eta[(\eta-\xi)U]=E$, so the only loss is from
+$|\xi|>\delta$, of size at most
+\[
+ C_k\E_-\big[|\xi|\sqrt q\,\one_{\{|\xi|>\delta\}}\big]
+                 \le C_k\delta^{-1}\sqrt{h a_j}.
+\]
+The comparison tensor gives exactly \eqref{eq:probe-corner}.
+Putting back the factor $\widetilde Z_{j-1}^2$, the mixed errors
+sum to $O_{k,T}(\delta^{-1}\sqrt\epsilon)$ by Cauchy--Schwarz
+under $\PP$ using $\E_\PP\widetilde Z_{j-1}^2\le C_T$.
+For the other terms use \eqref{eq:tilt-small}.
+
+We can now apply the proof in \cref{sec:proof}. The fourth moment
+bounds and \eqref{eq:tilt-small} give \eqref{eq:cu}, and the
+summed covariance error just proved is multiplied only by bounded
+second derivatives in \cref{lem:replace}. The trace and compressed
+trace moment bounds follow from \eqref{eq:compress} and the
+moments of $\widetilde Z$. For \eqref{eq:maximal} use the same
+second and fourth moment bounds before compression. The tail
+estimate under $\widetilde\Q$ follows because
+$\E_{\widetilde\Q} R_k(\widetilde H_j)=\E_\PP R_k(\rho_j)$,
+and the tail is a supermartingale by concavity. Thus the limit
+under $\widetilde\Q$ is $x$, and weighting by $\widetilde Z$ gives
+exactly the original physical law. This proves \cref{thm:purity}.

@@ -1,0 +1,476 @@
+\chapter{From slow relaxation to individual eigenstates}\label{ch:sign}
+
+\section{From an approximate spin to an exact sign}\label{slow:sec:sign}
+
+To see why the size of the system matters, start with a spin deep inside a good interval. The isolated interval has a conserved dressed spin, and attaching an exterior gives it a small commutator with the full Hamiltonian. This immediately gives a lifetime. A similar use of approximately conserved spins, constructed for weak finite-range interactions, gives superpolynomial lifetimes in \cite[Theorem~3.1]{DHMPS}. For an assertion about individual eigenstates we have to take the infinite-time limit, even when the commutator is larger than many of the level spacings.
+
+One candidate for an exact spin is particularly simple. Average the physical spin over infinite time and take the sign. At simple spectrum this assigns to each eigenstate the sign of its polarization. The same prescription maximizes the overlap with a single spin among unconstrained binary labels \cite{Craps}. What we need to show is that this sign is close in operator norm to the dressed spin. We will average in the field coupled to the physical spin. This field tests both the difference of polarizations of nearby levels and the possibility of a large transition between them.
+
+\begin{proposition}[Spectral averaging for a sign]\label{slow:prop:round}
+Let \(H=A+hT\) be an \(N\)-dimensional Hermitian pencil with \(\norm T\le1\) and \(h\) of density at most \(\rho_*\). Let \(\Pi_E\) be its distinct spectral projections, and put
+\[
+ D_T=\sum_E \Pi_E T\Pi_E,\qquad Q=\sgn D_T,\qquad \sgn(0)=1 .
+\]
+Almost everywhere \(Q\) is an exact sign. Fix \(\delta>0,\ 0<t\le2\). Except on an event of probability at most \(C\rho_*N^2\delta/t\), every self-adjoint involution \(P\) satisfying
+\begin{equation}\label{slow:approx}
+ \norm{P-T}\le4/5,\qquad \norm{[H,P]}\le\delta
+\end{equation}
+obeys \(\norm{P-Q}\le t\). Moreover for any measurable choice on an event \(G\) where \eqref{slow:approx} holds,
+\begin{equation}\label{slow:trace}
+ \E[\one_G\, N^{-1}\Tr(P-Q)^2]\le C\rho_* N\delta .
+\end{equation}
+The event \(G\) and the involution may depend on \(h\). No independence from an earlier construction of the dressed spin is needed.
+\end{proposition}
+
+\begin{proof}
+Off a finite set of field values, the number of distinct eigenvalues is locally constant and maximal. Indeed it equals the rank of the moment matrix \((\Tr H^{j+k})_{0\le j,k<N}\) by the Vandermonde identity. Near such a point each distinct spectral projection is smooth by a contour integral, and so is its eigenvalue by taking a trace. Differentiating \(H\Pi_E=E\Pi_E\) gives \(\Pi_E T\Pi_E=E'\Pi_E\). Write \(E_i\) for eigenvalues in increasing order with multiplicities, \(z_i=T_{ii}=E_i'\) in an eigenbasis. Two elementary estimates are
+\begin{align}
+ \int_{\mathbb R}\#\{(i,j): |E_i-E_j|\le w,\ |z_i-z_j|\ge s\}\,\dif h
+      &\le 2N^2 w/s,                                       \label{slow:slopes}\\
+ \int_{\mathbb R}\sum_{i\ne j:\,|E_i-E_j|\le w}|T_{ij}|^2\,\dif h
+      &\le 2w\lfloor N^2/4\rfloor .                         \label{slow:curves}
+\end{align}
+For \eqref{slow:slopes} count preimages of a generic difference \(c\) by the polynomial
+\(\det((H-c)\otimes\one-\one\otimes H^T)\) in \(h\), of degree at most \(N^2\). Only the finite set of differences at \(h=0\) could make it identically zero. Each ordered pair at a regular field contributes at least one to the root multiplicity by local smooth factorization. Integrate the count on \([-w,w]\) using change of variables on the open pieces with nonzero derivative.
+
+For \eqref{slow:curves} the sum \(F_k\) of the highest \(N-k\) eigenvalues is convex by the variational principle. Its second derivative measure has total mass at most \(2\min(k,N-k)\), by bounding its slopes and also subtracting the affine trace. At every strict cut \(E_k<E_{k+1}\), differentiation of the upper projection gives
+\[
+ F_k''=2\sum_{i\le k<j}\frac{|T_{ij}|^2}{E_j-E_i}.
+\]
+Indeed its derivative has only off-block entries, given across the cut by \(T_{ij}/(E_j-E_i)\). Each pair at distinct energies occurs at some strict cut, and within persistent degeneracies \(T\) is scalar. Sum over \(k\), using \(\sum_k\min(k,N-k)=\lfloor N^2/4\rfloor\).
+
+We now use the two estimates to compare signs. Keep only matrix elements at energy differences up to \(w\), by a smooth time average. Take a probability density \(p\) with finite first absolute moment and Fourier transform supported in \([-1,1]\), for example the normalized squared Fourier modulus of a nonzero smooth function supported in \((-1/2,1/2)\) with angular frequency convention. Put \(L=1+\int |u|p(u)\,\dif u\) and
+\[
+ \Phi_w(B)=\int p(u)\ee^{iuH/w}B\ee^{-iuH/w}\,\dif u,\quad
+ R=\Phi_w(P),\quad B=\Phi_w(T)-D_T .
+\]
+This contraction deletes entries with energy difference greater than \(w\). Let \(b\) be the count in \eqref{slow:slopes} at \(s=1/5\). By \eqref{slow:slopes}--\eqref{slow:curves}, with \(\norm{\cdot}_F\) the unnormalized Hilbert--Schmidt norm,
+\[
+ \E(b+\norm B_F^2)\le C\rho_*N^2 w.
+\]
+Write \(n_s(X)\) for the number of singular values strictly greater than \(s\). We claim that whenever \(\norm{P-T}\le4/5\), at every resolution \(w>0\),
+\begin{equation}\label{slow:signfilter}
+ n_t(P-Q)\le C\left(b+\norm B_F^2+n_{t/128}(P-R)\right).
+\end{equation}
+Keeping the last term allows us to use a sharper estimate later when \(P\) comes from an isolated interval.
+
+Indeed, put \(\epsilon=t/128\) and write \(P-R=Y+Y_0\) by singular value truncation, with \(k=\operatorname{rank}Y=n_\epsilon(P-R)\), \(\norm Y\le2\), \(\norm{Y_0}\le\epsilon\). Since the average is a contraction,
+\[
+ \norm R\le1,\qquad \norm{R-D_T-B}\le4/5 .
+\]
+If \(|z_i|<1/10\), then \(\norm{B e_i}+\norm{Y e_i}\ge1-\epsilon-4/5-1/10>1/16\), by \(\norm{P e_i}=1\). Thus there are at most \(C(\norm B_F^2+k)\) such indices. Let \(\mathcal D_Q\) keep the two diagonal blocks of the sign \(Q\), and put \(R_0=\mathcal D_Q(R)\). Outside these exceptional rows and columns, an entry joining opposite signs has slope difference at least \(1/5\). All such entries that survive the frequency cutoff are counted in \(b\), so
+\[
+ r=\operatorname{rank}(R-R_0)\le C(\norm B_F^2+k)+b.
+\]
+It remains to show that \(R_0\) takes the correct sign within each block. The Hermitian contraction \(C_0=QR_0\) satisfies
+\(\norm{C_0-|D_T|-Q\mathcal D_Q(B)}\le4/5\).
+On any unit eigenvector of \(C_0\) of eigenvalue below \(-9/10\), the norm of \(Q\mathcal D_Q(B)\) applied to that vector is at least \(1/10\). There are at most \(100\norm B_F^2\) such eigenvalues. Also \(C_0^2=R_0^2\), and
+\[
+ 1-R^2=P(P-R)+(P-R)R .
+\]
+Thus \(1-C_0^2\) is the sum of a term of norm at most \(2\epsilon\) and a term of rank at most \(2k+2r\). By the singular value variational principle at most \(2k+2r\) eigenvalues \(x\) of \(C_0\) satisfy \(1-x^2>2\epsilon\). Outside both sets \(1-x\le20\epsilon\). Since \(R_0-Q=Q(C_0-1)\), adding back \(R-R_0\) and \(Y+Y_0\) gives \eqref{slow:signfilter}, using \(21\epsilon<t\).
+
+Under \eqref{slow:approx}, time integration gives \(\norm{P-R}\le L\delta/w\). Set \(w=128L\delta/t\). The last count in \eqref{slow:signfilter} vanishes for every admissible \(P\). The remaining right side is independent of \(P\), and its expectation is at most \(C\rho_*N^2\delta/t\). This proves the operator estimate and, by integration against \(2t\,\dif t/N\) on \(0<t<2\), also \eqref{slow:trace}.
+\end{proof}
+
+\subsection{Aligning a dressed spin with the physical field}
+
+Take an isolated good interval of \(m\) spins from \eqref{slow:model} and attach an arbitrary bath of dimension \(B\) by an interaction of norm at most three on the bath and the two endpoint spins. The bath and coupling are fixed independently of the interval fields. At distance \(d_i\) from the nearer end the involution \(P_i=UZ_iU^*\) commutes with the isolated Hamiltonian and its commutator with the enlarged Hamiltonian costs at most \(C\xi^{d_i}\), by its radius expansion. Locality alone leaves its orientation on site \(i\) undetermined.
+
+For alignment let \(p_i\) be the normalized partial trace onto site \(i\), extended by identities. Then \(\norm{P_i-p_i}\le2\xi/(1-\xi)\). Applying this partial trace to the isolated commutator gives
+\[
+ \norm{[h_i Z_i,p_i]}\le4\norm{P_i-p_i}+2\gamma+4\gamma^2.
+\]
+All terms disjoint from \(i\) vanish under the partial trace of the commutator. The two incident Ising terms have zero partial trace, so in their commutators one may subtract \(p_i\) from \(P_i\). The remaining one-site perturbation costs at most \(2\gamma\) and the two incident perturbations together at most \(4\gamma^2\), even when their partial traces are nonzero. The traceless Hermitian \(p_i\) has Pauli vector of length \(1+O(\xi)\). If \(|h_i|\ge\sqrt{\xi+\gamma}\), its component transverse to \(Z_i\) has length at most \(C\sqrt{\xi+\gamma}\). After a choice of sign, \(\norm{P_i-Z_i}\le C\sqrt{\xi+\gamma}\).
+
+Thus at a specified site the probability of an exact sign within \(C\sqrt{\xi+\gamma}+t\) of \(Z_i\) is at least
+\begin{equation}\label{slow:bath}
+ \ee^{-\lambda m}-\sqrt{\xi+\gamma}
+        -C(2^m B)^2\xi^{d_i}/t .
+\end{equation}
+Here we applied Proposition~\ref{slow:prop:round} with \(T=Z_i\) before restricting to the good event. Neither the spectrum of the bath nor a gap of the enlarged system enters. The cost of testing all pairs of levels in \eqref{slow:bath} still grows exponentially with the number of spins. We first explain how to exclude the entire exterior beyond a fresh good interval from this count. Proposition~\ref{slow:prop:localprice} will give a second way to reduce the cost by exploiting how the sign depends on the field.
+
+\subsection{Multiplying errors across two new intervals}
+
+To improve a lifetime each time the interval grows, the previous error must decrease even if the previous spin already depended on every field in its support. We put the next corrections far enough away that their Hamiltonian error commutes with the old spin. Its effect is then proportional to the change in the spin.
+
+Suppose an approximate sign \(P\) is supported on an inner interval containing the origin, with \(\norm{P-Z_0}\le4/5\) and \(\norm{[H,P]}\le\delta\). On each side choose a fresh good interval of length \(3m\), leaving at least one unused site between it and the support. A side may instead end at the actual system endpoint. Choices for fresh intervals and their unitaries must be independent of \(h_0\), as will be the case below.
+
+Rotate the new intervals and apply the truncation in \eqref{slow:error}, now calling the wings inner and outer. The rotated Hamiltonian is
+\[
+ H'=H^{\rm in}+H^{\rm out}+E,\qquad \norm E\le C m^2\xi^m,\quad [E,P]=0.
+\]
+The last identity uses the unused sites and the support of the error. The first two terms depend diagonally on the middle strings \(z\). At fixed \(z\) they act on disjoint inner and outer regions. A side with no fresh interval belongs entirely to the inner region. Each inner Hamiltonian is a pencil \(A_z+h_0Z_0\), and its commutator with \(P\) has norm at most \(\delta\), since \(H^{\rm out}\) commutes with \(P\).
+
+If \(n\) bounds the number of inner spins excluding the middle strings, the conditional probability of failure of Proposition~\ref{slow:prop:round} for at least one string is at most
+\begin{equation}\label{slow:price}
+ C 2^{2m+2n}\delta/t .
+\end{equation}
+Indeed there are at most \(2^{2m}\) strings. On success the resulting inner signs \(Q_z\) give \(Q'=\sum_z |z\rangle\langle z|\otimes Q_z\), extended by the outer identity. This commutes with both retained terms, and \(\norm{Q'-P}\le t\). Hence
+\begin{equation}\label{slow:product}
+ [H',Q']=[E,Q'-P],\qquad \norm{[H',Q']}\le C m^2\xi^m t .
+\end{equation}
+Undoing the rotations leaves \(P\) unchanged and the new involution is supported through the fresh intervals. The product in \eqref{slow:product} is the point of keeping the error disjoint from \(P\). The outer dimension never occurs in \eqref{slow:price}. That bound is for failure of an implication for all admissible \(P\), so prior choices depending on \(h_0\) are allowed.
+
+\subsection{Proof of Theorem~\ref{slow:thm:memory}}
+
+Put \(m_0=\lceil\lambda^{-1/4}\rceil,\ m_j=2^j m_0\), and take \(J\) least with \(m_J\ge1/\lambda\). For sufficiently small \(a=2\gamma\), \(m_J<2/\lambda\) and \(J=O(g)\). Test all cores \(\Lambda\cap[-m_0,m_0]\), at most \((m_0+1)^2\) choices. The union of failures has probability at most \(C\lambda m_0^3\le C\lambda^{1/4}\). Use the preceding alignment estimate at the origin, excluding just the one field event of probability \(\sqrt{\xi+\gamma}\). Each core starts with an involution within \(C\sqrt{\xi+\gamma}\) of \(Z_0\). Every omitted boundary bond has inside endpoint at distance \(m_0\), so the commutator costs at most \(C\xi^{m_0}\le\delta_0\), where
+\[
+ \delta_j=\exp(-gm_j/2).
+\]
+
+Set \(r=\lfloor g/4096\rfloor\), positive for small enough \(\gamma\). At step \(j=1,\ldots,J\) skip one site on either side of the entire previous tested region and test \(r\) consecutive disjoint intervals of length \(3m_j\) on each side. The resulting radius is
+\[
+ L_j=m_0+\sum_{k=1}^j(1+3r m_k)\le8r m_j .
+\]
+Choose the first good interval on each side. Each candidate succeeds with probability at least \(\ee^{-3\lambda m_j}\ge\ee^{-6}\), so both choices exist at every step except on an event of probability at most \(2J(1-\ee^{-6})^r\le C\gamma^c\). These choices are made on the line independently of \(h_0\). In a finite system which ends before the selected interval is fully included, simply extend the inner region to that endpoint and omit the corresponding split. That endpoint is then within radius \(L_j\) and no further enlargement is required on that side.
+
+Apply \eqref{slow:price}--\eqref{slow:product} with \(m=m_j\) and
+\[
+ t_j=\delta_{j-1}\exp(gm_j/16)=\exp(-3gm_j/16).
+\]
+The active inner size is at most \(2L_j+1\le17r m_j\). For each fixed choice of the other fields and couplings, at most \((L_j+1)^2\) truncated inner systems need to be tested, since extending beyond a selected interval has no effect on its inner pencil. By \eqref{slow:price} the failure probability is at most
+\[
+ C(L_j+1)^2\exp\big((2+34r)m_j\log 2-gm_j/16\big)
+       \le C\exp(-gm_j/24).
+\]
+Sum over steps and remove the conditioning. The total is smaller than a power of \(\gamma\). On success the changes of the involution sum to at most \(\sum_j t_j=o(\sqrt{\xi+\gamma})\), preserving the distance hypothesis for small enough \(\gamma\). By \eqref{slow:product} the new error is at most \(Cm_j^2\ee^{-gm_j}t_j\le\delta_j\). We obtain an involution \(P_*\) within \(C\sqrt{\xi+\gamma}\) of \(Z_0\), supported in radius \(Cg/\lambda\), with
+\[
+ \norm{[H,P_*]}\le\exp(-g/(2\lambda)).
+\]
+Integrating proves the time assertion. Finally apply Proposition~\ref{slow:prop:round} to the full Hamiltonian of each interval of at most \(g/(16\lambda)\) sites with \(t=\exp(-g/(8\lambda))\). The additional failure probability is bounded by
+\[
+ C(1+g/\lambda)^2\exp\big((2\log 2)g/(16\lambda)-3g/(8\lambda)\big),
+\]
+which is again smaller than a power of \(\gamma\). This proves the assertion about exact signs.
+
+\begin{corollary}[A longer range with weaker probability]\label{slow:cor:longer}
+For any fixed \(0<c_*<1/6\) both conclusions of Theorem~\ref{slow:thm:memory} hold with the factor \(1/\lambda\) in the time exponent and the volume limit replaced by \(c_*\log(g)/\lambda\), with failure probability at most
+\(C\gamma^c+Cg\exp(-c g^{1-6c_*})\).
+\end{corollary}
+\begin{proof}
+Stop the doubling at the first \(m_J\ge c_*\log(g)/\lambda\). Now each fresh interval succeeds with probability at least \(g^{-6c_*}\), so the \(r\) independent tests give the indicated second term after a union bound. All conditional estimates at step \(j\) are unchanged, and the final rounding uses \(t=\exp(-c_*g\log(g)/(8\lambda))\). The final error and volume count change by the same factor in their exponents.
+\end{proof}
+
+\subsection{The cost of a large bath}
+
+In \eqref{slow:bath} the approximate spin comes from a small isolated interval. Its dependence on the field is therefore quite special. In a frame following its two eigenspaces, the two diagonal blocks of the full Hamiltonian move in opposite directions as the field changes. We can average the transition between them before we ask which way any individual eigenstate is polarized. This saves a square root of the total dimension at a cost depending on the isolated interval.
+
+Write \(\norm X_{2,N}=N^{-1/2}\norm X_F\). In the next proposition the field is supported on \([-1,1]\) with density bounded by \(\rho_*\). All matrices in the specification of the Hamiltonian are fixed before drawing the field.
+
+\begin{proposition}[A sign from an isolated system]\label{slow:prop:localprice}
+Let \(H_c=A+hT\) act on a space of dimension \(d\), with \(\norm T\le1\), and let
+\[
+ H=H_c\otimes\one+\one\otimes H_b+W,\qquad
+ \norm W\le3,\qquad W=\sum_{j=1}^q C_j\otimes B_j
+\]
+have total dimension \(N\), where \(q\ge1\). Extend operators on the first space by the identity. On a measurable event \(G\) suppose that an exact sign \(P\) of \(H_c\) satisfies \eqref{slow:approx} for \(H,T\). Such a sign is unique and measurable, since each eigenvalue must be assigned the sign of its polarization under \(T\). Take \(0<r\le1\) and \(0<\delta\le c r/d\) with \(c\) numerical.
+
+Let \(G_r\) be the subset of \(G\) where every pair of levels of \(H_c\) carrying opposite signs of \(P\) is separated by more than \(r\). Then \(\Prob(G\setminus G_r)\le C\rho_*d^2 r\). Put \(D=\sqrt q\,d^2/r\). For \(s\ge1\),
+\begin{equation}\label{slow:localtime}
+ \E\left[\one_{G_r}\sup_{|u|\le s}\norm{P(u)-P}_{2,N}^2\right]
+ \le C\rho_* D^2\delta^2 s\log^2(\ee s).
+\end{equation}
+For the exact sign \(Q\) of \(H\) from Proposition~\ref{slow:prop:round}, and \(0<t\le2\),
+\begin{align}
+ \Prob\{G_r,\ \norm{P-Q}>t\}
+  &\le C\rho_* D N^{3/2}(\delta/t)\log(\ee N/\delta),\label{slow:localop}\\
+ \E[\one_{G_r}\norm{P-Q}_{2,N}^2]
+  &\le C\rho_*D\sqrt N\,\delta\log(\ee N/\delta).           \label{slow:localtrace}
+\end{align}
+There is no condition on the bath spectrum or on the norms of the separate product factors.
+\end{proposition}
+
+\begin{proof}
+\emph{Following the isolated sign.}
+Away from a null set, an eigenvalue of \(H_c\) with sign \(+1\) has derivative at least \(1/5\), and one with sign \(-1\) has derivative at most \(-1/5\), by \eqref{slow:approx}. Remove the fields where two oppositely labeled levels of \(H_c\) are within \(r\), including equality. The estimate \eqref{slow:slopes} on the first space gives the claimed cost of this removal. No separation between levels carrying the same sign is required.
+
+Fix \(h_*\in G_r\). The projection \(S_*=(1+P(h_*))/2\) continues holomorphically to \(S(z)\) on a complex disc of radius \(c_0 r/d\) about \(h_*\), with
+\[
+ \norm{S(z)-S_*}\le C d |z-h_*|/r,\qquad \norm{S'(z)}\le C d/r.
+\]
+Indeed use the boundary of the union of discs of radius \(r/3\) around the selected eigenvalues, of total length at most \(2\pi d r/3\). On that contour the resolvent has norm at most \(C/r\) by the Neumann series, giving both inequalities. The empty and full projections can be continued as constants. On the real diameter \(2S-1\) is a sign of \(H_c\). At all other points of \(G_r\) in the disc it must coincide with \(P\), since both are within distance strictly less than one of \(T\) for small \(c_0\), and two different signs of the same Hamiltonian have distance two.
+
+Solve \(U'=[S',S]U\), \(U(h_*)=\one\), on the first space. The solution transports \(S_*\) to \(S\) since \([[S',S],S]=S'\). It is unitary on the real axis, and \(\norm U,\norm{U^{-1}}\le2\) in the disc by integration along radii for small \(c_0\). In the fixed splitting given by \(S_*\), write
+\[
+ U^{-1}H U=
+ \begin{pmatrix} A_+&V\\ V^*&A_-\end{pmatrix}
+\]
+on the real diameter, continuing each block holomorphically. The isolated Hamiltonian and the bath Hamiltonian contribute only to the diagonal blocks. In particular \(\norm V\le\delta/2\) on \(G_r\) by the commutator bound.
+
+The matrix \(K_0=U^{-1}U'\) is off diagonal and has norm at most \(Cd/r\). In the derivative
+\[
+ (U^{-1}H U)'=U^{-1}T U+[U^{-1}H U,K_0]
+\]
+only \(U^{-1}W U\) contributes to the diagonal blocks of the commutator. Thus \(\norm{A_\pm'}\le Cd/r\) in the disc, independently of both Hamiltonian norms. At its center the commutator contribution has norm at most \(C\delta d/r\), so \(A_+'\ge\one/10\), \(A_-'\le-\one/10\) for the specified choice of \(c\).
+
+We use the operator \(\mathcal L(z)X=A_+(z)X-XA_-(z)\) on rectangular matrices with the Hilbert--Schmidt inner product. Its derivative at \(h_*\) is bounded below by \(\one/5\). Cauchy's inequality gives \(\norm{\mathcal L''}\le C(d/r)^2\) on the half disc. Consequently, for \(b_0=c_2(r/d)^2\) with \(c_2\) small, integration vertically from the real axis gives
+\begin{equation}\label{slow:imaginary}
+ \operatorname{Im}\mathcal L(z)\ge(\operatorname{Im}z)\one/10
+ \quad\text{if } |z-h_*|\le 2b_0,\quad\operatorname{Im}z\ge0 .
+\end{equation}
+If either space is empty the sign is constant here and the time estimate below is immediate.
+
+\emph{Averaging transitions between the two blocks.}
+On \(I=[h_*-b_0,h_*+b_0]\), for every fixed vector \(X\) in this matrix space and every nonnegative integrable function \(f\) on the real line,
+\begin{equation}\label{slow:interblock}
+ \int_I\langle X,f(\mathcal L(h))X\rangle\,\dif h
+      \le C\norm X_F^2\int f(x)\,\dif x .
+\end{equation}
+To prove this, integrate
+\[
+ \left(1-\frac{(z-h_*)^2}{4b_0^2}\right)
+ \langle X,(\mathcal L(z)-x+\mathrm i y)^{-1}X\rangle,\qquad y>0,
+\]
+around the upper half disc of radius \(2b_0\). By \eqref{slow:imaginary} the resolvent has norm at most \(1/(y+\operatorname{Im}z/10)\). The prefactor has modulus \(2\sin\theta\) on the semicircle at angle \(\theta\), so the integral on that arc is bounded by \(C\norm X_F^2\). On the diameter the negative imaginary part is nonnegative, and the prefactor is at least \(3/4\) on \(I\). This bounds the Poisson regularization of the integrated spectral measure uniformly in \(x,y\). Taking the weak limit as \(y\downarrow0\) proves \eqref{slow:interblock}.
+
+The coupling \(V(h)\) varies with \(h\), but it stays in a fixed subspace of dimension at most \(qd^2\), since the bath factors \(B_j\) are fixed and only the first space is rotated. In a fixed orthonormal basis of this subspace, positivity bounds its quadratic form against \(f(\mathcal L)\) by \(\norm V_F^2\) times the sum of the diagonal forms. On \(G_r\), \(\norm V_F^2\le N\delta^2\). The interval \([-1,1]\) can be partitioned into at most \(C/b_0\) pieces of length at most \(b_0\), each meeting \(G_r\) covered by one such \(I\) with center in that intersection. Summing \eqref{slow:interblock} gives
+\begin{equation}\label{slow:weighted}
+ \E[\one_{G_r}\langle V,f(\mathcal L)V\rangle]
+       \le C\rho_* N D^2\delta^2 \int f(x)\,\dif x .
+\end{equation}
+The expression on the left is unchanged by the choice of frame within each of the two spaces.
+
+\emph{From the isolated blocks to the actual dynamics.}
+For \(0<w\le1\) define in the energy basis of the full Hamiltonian
+\[
+ M_w=\sum_{j,k}\frac{(E_j-E_k)^2}{(E_j-E_k)^2+4w^2}|P_{jk}|^2 .
+\]
+Both \(\sup_{|u|\le1/w}\norm{P(u)-P}_F^2\) and \(\norm{P-\Phi_w(P)}_F^2\) are bounded by \(C M_w\), by the scalar bound \(|\ee^{ix}-1|\le\min(2,|x|)\) and the first moment of \(p\). With \(G_x=(H-x-\mathrm i w)^{-1}\), direct integration of two Lorentzians gives
+\[
+ M_w=\frac{w}{2\pi}\int_{\mathbb R}\norm{[P,G_x]}_F^2\,\dif x .
+\]
+Work in the frame fixed above. Denote the block diagonal Hamiltonian by \(H_0\), its resolvent by \(G_x^0\), and put
+\[
+ Y=|G_x^0|^{1/2}(H-H_0)|G_x^0|^{1/2}.
+\]
+We claim \(w\norm{[P,G_x]}_F\le C\norm Y_F\), even when \(\norm Y\) is large. To see this, write \(G_x=|G_x^0|^{1/2}(J+Y)^{-1}|G_x^0|^{1/2}\) with \(J\) the unitary phase of \(H_0-x-\mathrm i w\). Replace the eigenvalues of \(Y\) of modulus greater than \(1/2\) by zero, giving \(Y_1\) and a modified resolvent \(G_x^1\). The discarded rank is at most \(4\norm Y_F^2\). Since \(Y_1\) is Hermitian, \(G_x^1\) is again a resolvent at \(x+\mathrm i w\) of a Hermitian matrix. Thus \(G_x-G_x^1\) has norm at most \(2/w\) and rank at most the discarded rank. Also
+\[
+ w\norm{G_x^1-G_x^0}_F
+ \le \norm{(J+Y_1)^{-1}Y_1 J^{-1}}_F\le 2\norm Y_F .
+\]
+Combining the bounds gives the claim since \(P\) commutes with \(G_x^0\).
+
+Diagonalize the two blocks separately and integrate in \(x\). We obtain
+\[
+ M_w\le \frac Cw \langle V,k_w(\mathcal L)V\rangle,\qquad
+ k_w(u)=\int_{\mathbb R}
+  \frac{\dif x}{\sqrt{(x^2+w^2)((x-u)^2+w^2)}} .
+\]
+The kernel is at most \(C(1+\log(1+|u|/w))/(w+|u|)\). For \(|u|\le w\) use Cauchy--Schwarz. Otherwise integrate first within \(|u|/2\) of either center, bounding the more distant factor by \(2/|u|\), and then use the inverse-square tail on the two remaining rays. Hence its integral on \([-1,1]\) is \(O(\log^2(\ee/w))\) and its supremum outside is \(O(\log(\ee/w))\). Apply \eqref{slow:weighted} to the first part and use \(\norm V_F^2\le N\delta^2\) on the second. This proves
+\[
+ \E[\one_{G_r} M_w]\le C\rho_* N D^2\delta^2 w^{-1}\log^2(\ee/w),
+\]
+and therefore \eqref{slow:localtime}.
+
+Finally \eqref{slow:signfilter} gives
+\[
+ \E[\one_{G_r}n_t(P-Q)]
+ \le C\rho_*\left(N^2w+
+       \frac{ND^2\delta^2}{t^2w}\log^2(\ee/w)\right).
+\]
+Choose \(w=D\delta\log(\ee N/\delta)/(t\sqrt N)\). If \(w>1\) the desired count bound is trivial since \(n_t\le N\). Otherwise \(\log(\ee/w)\le C\log(\ee N/\delta)\). This gives the right side of \eqref{slow:localop} as a bound for the expected count. Taking the probability of a nonzero count and integrating the count against \(2t\,\dif t/N\) prove the two remaining estimates.
+\end{proof}
+
+\begin{corollary}[How large a bath can be attached?]\label{slow:cor:localbath}
+In the setting of \eqref{slow:bath}, fix \(0<\sigma<1/3\), take \(d_i\ge m/4\), and write \(N=2^mB\). For sufficiently small \(\gamma\) and sufficiently large \(m\), with probability at least
+\[
+ \ee^{-\lambda m}-\sqrt{\xi+\gamma}-C\ee^{-c m},
+\]
+each of the following estimates whose size condition holds is valid for this bath.
+\begin{align*}
+ \norm{Z_i-Q}&\le C\sqrt{\xi+\gamma}
+   &&\text{if }\log N\le(2/3-\sigma)g d_i,\\
+ \norm{Z_i-Q}_{2,N}&\le C\sqrt{\xi+\gamma}
+   &&\text{if }\log N\le(2-\sigma)g d_i,\\
+ \sup_{|u|\le\exp((2-\sigma)g d_i)}
+     \norm{Z_i(u)-Z_i}_{2,N}&\le C\sqrt{\xi+\gamma}
+   &&\text{for every bath size}.
+\end{align*}
+Here \(Q\) is the sign obtained from \(Z_i\). The probability is for each fixed bath, with constants allowed to depend on \(\sigma\).
+\end{corollary}
+\begin{proof}
+The isolated spectrum is simple almost surely. Its discriminant is a polynomial in the longitudinal fields which is nonzero for a choice of fields with successive magnitudes so large that the product energies are separated by more than twice the norm of the remaining terms. A nonzero polynomial has a null zero set under the conditional density assumption, by induction on the number of variables. The aligned \(P_i\) is therefore an exact sign of the isolated system. Use Proposition~\ref{slow:prop:localprice} with \(d=2^m\), \(q\le16\) by expanding on the endpoints, \(r=\ee^{-3m}\) and \(\delta=C_0\ee^{-g d_i}\). The discarded probability is at most \(C\ee^{-c m}\), and \(D\le\ee^{Cm}\). At the indicated sizes and times the bounds in \eqref{slow:localop} with \(t=\ee^{-\sigma g d_i/32}\), \eqref{slow:localtrace} and \eqref{slow:localtime} are at most \(\ee^{-\sigma g d_i/4}\) for large \(g\), absorbing also powers of \(1+g d_i\). Apply Markov's inequality at \(t^2\) to the last two squared norms, and use the alignment bound twice for the evolution. Increasing the minimum \(m\) ensures \(t\le\sqrt{\xi+\gamma}\).
+\end{proof}
+
+The elementary count \eqref{slow:bath} would require \(\log N\) below roughly \(g d_i/2\), or below \(g d_i\) for the normalized trace by \eqref{slow:trace}. The larger ranges above use the small first system only to control the variation in one field. They still leave a finite limit on the bath dimension for infinite-time conclusions.
+
+\subsection{Why the dimension occurs at infinite time}
+
+For arbitrary finite baths the powers of \(N\) in Propositions~\ref{slow:prop:round} and~\ref{slow:prop:localprice} are necessary, even for a single spin coupled to the bath. The following example allows arbitrary matrices on the bath and makes no claim of sharpness for nearest-neighbor chains.
+
+Take \(m\ge 8\) a power of two, \(N=2m\), and \(R\) the tensor power of the two-by-two Hadamard matrix with entries \(\pm1\), so \(RR^*=m\one\). With \(h\) uniform on \([-1,1]\) consider
+\[
+ H=\begin{pmatrix} A+h\one & bR \\ bR^*& D-h\one\end{pmatrix},
+ \qquad T=\begin{pmatrix}\one&0\\0&-\one\end{pmatrix},
+ \quad A_{ii}=i/m,\quad D_{jj}=j/(m+1),
+\]
+where \(A,D\) are diagonal, \(0\le i,j<m\), and \(0<b\le c/m^2\) with \(c\) small. The unperturbed crossings \(h_{ij}=(D_{jj}-A_{ii})/2\) are distinct and at least \(1/(2m(m+1))\) apart by coprimality. A fixed fraction have \(|h_{ij}|>1/5\), as is seen by taking \(i\ge 3m/4,\ j\le m/4\). The disjoint intervals \(|h-h_{ij}|< b/10\) around these crossings have total probability at least \(c' m^2 b\).
+
+We describe the eigenvectors on these intervals. Group two bare levels from opposite blocks together if their distance is less than \(1/(5m)\), leaving the others single. No level belongs to two pairs. Distinct groups are separated by at least \(1/(5m)\), whereas the perturbation has norm \(v=\sqrt m b\). Each group therefore has a corresponding exact spectral subspace of the same dimension by eigenvalue comparison. If \(F_j,E_j\) are the bare and exact group projections, the eigenvalue equation on the complement of \(F_j\) gives \(\norm{(1-F_j)E_j}\le Cmv\), since the inverse bare energy difference there costs at most \(Cm\) and each group has at most two eigenvectors.
+
+For the pair at the indicated crossing, the compression of a unit eigenvector \(\psi\) to that pair thus solves the two-dimensional eigenvalue equation up to a residual \(Cmv^2\le Ccb\). The compressed Hamiltonian has off-diagonal entry \(\pm b\) and diagonal difference at most \(b/5\). Its eigenvalues are separated by at least \(2b\), and both eigenvectors have absolute polarization at most \(1/10\). Expanding the compressed vector in this basis shows that the smaller coefficient is at most \(Cc\). Hence \(|\langle\psi,T\psi\rangle|\le1/3\) for small \(c\). For every exact sign \(Q\) we obtain \(\norm{(T-Q)\psi}\ge1\).
+
+First take \(P=T\), an exact sign of the isolated spin \(hZ\) on \(|h|\ge1/10\). The rest of \(H\) can be taken as \(W\) with \(q=4\), \(\norm W\le2\), and the isolated signs are separated by more than \(r=1/10\). For \(\delta=\norm{[H,P]}=2\sqrt m b\), the probability of operator error at least one is therefore at least \(c'N^{3/2}\delta\), and the expected squared normalized Hilbert--Schmidt error is at least \(c'\sqrt N\delta\), even restricted to these fields. This gives the powers in \eqref{slow:localop}--\eqref{slow:localtrace} for the set \(G_r\) obtained by excluding close isolated levels.
+
+To see the larger cost when \(P\) can depend on the full system, take \(U\) to be the unitary polar factor of \(\sum_j E_j F_j\) on the same intervals. The squared Frobenius distance of this sum from the identity is bounded by \(CN(mv)^2\), by summing the leakage estimates and using equality of the ranks. Thus \(\norm{U-\one}\le C m^2 b\), by singular value decomposition, and \(U F_j U^*=E_j\). The Hamiltonian in this basis is block diagonal. Its block \(K_j=F_j U^*HU F_j\) differs from \(F_j H F_j\) by at most \(Cmv^2\). Indeed
+\[
+ X_j=F_j U F_j=(F_j E_j F_j)^{1/2},\quad
+ \norm{X_j-F_j}\le C(mv)^2,\qquad
+ X_j K_j=F_j H F_j X_j+F_j H(1-F_j)U F_j .
+\]
+The last term costs at most \(Cmv^2\). After subtracting a common bare level of the group, both \(K_j\) and \(F_j H F_j\) have norm at most \(C/m\) on that group. Replacing \(X_j\) by \(F_j\) therefore costs another \(Cmv^2\).
+
+Consequently \(P=UTU^*\) has \(\norm{P-T}\le1/4\) and \(\norm{[H,P]}\le Cb\), since each compressed group has off-diagonal entry of modulus at most \(b\). Still \(\norm{(P-Q)\psi}\ge3/4\). At \(\delta=Cb\) the lower bounds on the probability of order-one operator error and the expected squared normalized error are now \(c'N^2\delta\) and \(c'N\delta\), respectively. These are precisely the powers in Proposition~\ref{slow:prop:round}.
+
+\subsection{The relaxation scale of a spin in a finite bath}
+
+The preceding crossings show how one badly polarized eigenstate can spoil the operator norm. To affect a typical eigenstate one needs many such states at the same field. We next show that a bath of dimension of order \(\delta^{-2}\) can do this, even with interaction of order \(\delta\). In this example the physical spin itself is the approximate constant of motion.
+
+\begin{proposition}[A fixed spin coupled to a bath]\label{slow:prop:bathscale}
+Let \(H=A+hT\) have dimension \(N\), where \(T\) is a fixed self-adjoint involution, \(\norm{[H,T]}\le\delta\), and \(h\) has density bounded by \(\rho_*\). For \(s>0\) and the exact sign \(Q\) in Proposition~\ref{slow:prop:round},
+\[
+ \E\sup_{|u|\le s}\norm{T(u)-T}_{2,N}^2\le C\rho_*\delta^2 s,\qquad
+ \E\norm{T-Q}_{2,N}^2\le C\rho_*\sqrt N\,\delta .
+\]
+Conversely, for every sufficiently small \(\delta>0\), take a single spin \(T=Z\otimes\one\) and \(h\) uniform on \([-1,1]\). One can choose a bath and an interaction in \(H=hT+\one\otimes H_b+W\) with \(\norm W\le\delta/2\) and total dimension \(N\asymp\delta^{-2}\), and a fixed time \(u\asymp\delta^{-2}\), such that
+\[
+ \Prob_h\left\{\norm{T(u)-T}_{2,N}\ge c,\
+       \inf_{[H,F]=0}\norm{T-F}_{2,N}\ge c\right\}\ge c .
+\]
+The constants are numerical. The example uses a dense interaction with the bath, without a spatial locality requirement.
+\end{proposition}
+
+\begin{proof}
+\emph{Upper bounds.}
+In the two eigenspaces of \(T\) the diagonal blocks are \(A_++h\) and \(A_--h\), and the off-diagonal block \(V\) satisfies \(2\norm V\le\delta\). For an eigenvector \(a\) of \(A_+\) of eigenvalue \(e\), put \(x=e+h,\ v=V^*a,\ G_0=(A_+-e-\mathrm i w)^{-1}\) for \(w>0\). The Schur complement gives
+\[
+ 1-w\operatorname{Im}\langle a,(H-x-\mathrm i w)^{-1}a\rangle
+ =\frac1w\operatorname{Im}
+     \langle v,(A_--e-2h-\mathrm i w-V^*G_0V)^{-1}v\rangle .
+\]
+Indeed \(G_0\) gives \(\mathrm i/w\) on either side of the correction term. The scalar resolvent on the right has nonnegative imaginary part on the real axis and is analytic in the upper half-plane, since the matrix being inverted has imaginary part at most \(-w\one\) there. Integrating on an upper semicircle using its leading term \(-\norm v^2/(2h)\) gives integral \(\pi\norm v^2/(2w)\) for the full right side over \(\mathbb R\).
+
+At \(w=1/s\) the left side dominates a constant times
+\(\sup_{|u|\le s}\norm{(\ee^{-iuH}-\ee^{-iux})a}^2\), by comparing \((E-x)^2/((E-x)^2+w^2)\) with \(\min(4,s^2(E-x)^2)\). Sum over the two eigenbases, reversing \(h\) for the other block. The block diagonal propagator commutes with \(T\), so the bound on the squared Frobenius difference of the propagators gives the first assertion. By Jensen's inequality and the finite first moment of \(p\), it also gives
+\(\E\norm{T-\Phi_w(T)}_F^2\le C\rho_*N\delta^2/w\).
+Use \eqref{slow:signfilter} at \(P=T,\ w=\delta/(t\sqrt N)\) to get \(\E n_t(T-Q)\le C\rho_* N^{3/2}\delta/t\). Integration gives the second assertion. When \(\delta=0\) both are immediate.
+
+\emph{An example with many mixed eigenstates.}
+Fix a small \(\varepsilon>0\), set \(w=\varepsilon^2,\ m=\lceil L/w\rceil,\ N=2m\), with \(L\) a large numerical constant. For \(D=\operatorname{diag}(j/m)_{0\le j<m}\) and an \(m\)-by-\(m\) matrix \(R\) of independent equiprobable signs, use
+\[
+ H=\begin{pmatrix}
+ D+h\one&(\varepsilon/\sqrt m)R\\
+ (\varepsilon/\sqrt m)R^t&D-h\one
+ \end{pmatrix}.
+\]
+We prove \(\E_R M_w/N\ge c\) for \(P=T\) at each \(h\in[1/16,1/8]\). Recall that \(M_w\) measures the spectral weight of \(T\) away from zero frequency. By its resolvent formula it suffices to show, at each such \(h\),
+\begin{equation}\label{slow:bathres}
+ \int_I \E_R\norm{G_{+-}}_F^2\,\dif x\ge c m/w,\qquad
+ G=(H-x-\mathrm i w)^{-1},\quad I=[1/3,2/3].
+\end{equation}
+
+For most \(x\) both normalized traces \(T_\pm=m^{-1}\Tr G_{\pm\pm}\) are bounded. More precisely, let \(\mathcal A\) denote \(|T_\pm|\le K\) for both signs. Then
+\[
+ \int_I\Prob_R(\mathcal A)\,\dif x\ge 3|I|/4
+\]
+for a numerical \(K\). To see this, fix \(R\) and replace \(x\) by a variable \(z\) in the upper half-plane. Each trace is the integral of \((y-z-\mathrm i w)^{-1}\) against a probability measure. Thus \(\operatorname{Re}((-{\mathrm i}T_\pm)^{1/2})\) is positive harmonic, dominates \(|T_\pm|^{1/2}/\sqrt2\) and is at most one at \(z=\mathrm i\). Its integral on the real axis against \(\dif x/(\pi(1+x^2))\) is at most one by the mean value formula on the disc mapped to the half-plane. The function is bounded for each \(w>0\), so the boundary limit is justified. This gives the assertion by Markov's inequality.
+
+A superscript \((S)\) on a resolvent or trace means deletion of the indices in \(S\) before inversion, extending by zeros and keeping normalization \(1/m\). A single deletion changes the resolvent by rank at most one by block inversion, and in norm by at most \(2/w\). Thus \(|T_\pm^{(S)}-T_\pm|\le2|S|/(mw)\). For an index \(a\) still present, write \(d_a\) for its bare diagonal energy and \(r_a\) for its remaining signs to the opposite block. Let \(B\) be the opposite block of \(G^{(S\cup\{a\})}\). Conditioning on this minor leaves \(r_a\) independent, and
+\[
+ G^{(S)}_{aa}=(d_a-x-\mathrm i w-wq_a)^{-1},\qquad
+ q_a=m^{-1}r_a^t B r_a .
+\]
+The conditional mean of \(q_a\) is \(\Tr B/m\), and its variance is at most \(2\norm B_F^2/m^2\) by expanding in pairs of distinct signs. The identity \(G'(G')^*=\operatorname{Im}G'/w\) for the minor resolvent \(G'\) gives \(\norm B_F^2\le\operatorname{Im}\Tr B/w\). Hence whenever \(|\Tr B/m|\le K+1\) and \(|d_a-x|\le w\), the conditional probability of
+\[
+ |G^{(S)}_{aa}|< c_K/w,\qquad c_K=1/(K+4),
+\]
+is at most \(p_0=2(K+1)/(mw)\), since this requires \(|q_a|>K+2\). Take \(L\) large enough that \(p_0\le1/12\) and \(L\ge4\).
+
+For \(x\in I\), each block has a set \(J_\pm\) of at least \(mw\) indices with \(|d_a-x|\le w\), since both \(x\pm h\) stay in the interior of \([0,1]\). Fix \(i\in J_+\). We need a condition which can be checked before drawing row \(i\) of \(R\). Let \(\mathcal F_i\) require \(|T_-^{(i)}|\le K+1\) and \(|G^{(i)}_{jj}|\ge c_K/w\) for at least half of \(j\in J_-\). Then
+\[
+ \Prob_R(\mathcal F_i)\ge\Prob_R(\mathcal A)-2p_0 .
+\]
+Indeed on \(\mathcal A\) the first condition holds and \(|T_+^{(ij)}|\le K+1\) by the deletion bound. For each \(j\), enlarging \(\mathcal A\) to this last minor-trace event allows the conditional estimate with \(S=\{i\},\ a=j\), so the probability of \(\mathcal A\) and failure at \(j\) is at most \(p_0\). Apply Markov's inequality to the number of failures.
+
+Now condition on the minor deleting \(i\), and put \(B=G^{(i)}_{--}\). Block inversion gives
+\[
+ \sum_{j\in-}|G_{ij}|^2=|G_{ii}|^2(w/m)Y,\qquad
+ Y=\norm{r_i^t B}_2^2 .
+\]
+On \(\mathcal F_i\) the conditional mean \(\mu=\norm B_F^2\) of \(Y\) is at least \(c_K^2m/(2w)\) from the diagonal entries. Its conditional second moment is at most \(3\mu^2\) by the same sign-pair estimate applied to \(BB^*\). Discarding the event \(|G_{ii}|<c_K/w\) therefore loses at most \(\sqrt{3p_0}\mu\le\mu/2\) of this mean by Cauchy--Schwarz. It follows that
+\[
+ \E_R\sum_{j\in-}|G_{ij}|^2
+   \ge \frac{c_K^4}{4w^2}\Prob_R(\mathcal F_i).
+\]
+Summing over \(i\in J_+\) and integrating over \(I\) proves \eqref{slow:bathres}.
+
+\emph{Fixing the bath and the time.}
+The norm of \(R\) is at most \(C_0\sqrt m\) except with probability \(\ee^{-c m}\). Indeed each bilinear form on fixed real unit vectors has moment generating function bounded by \(\ee^{t^2/2}\) at argument \(t\), by \(\cosh y\le\ee^{y^2/2}\). Apply the tail bound on two \(1/4\)-nets of size at most \(9^m\) by packing. The maximum absolute value over the nets is at least half the operator norm by the triangle inequality. Take \(\varepsilon=\delta/(2C_0)\). Since \(M_w/N\le1\), after averaging over \(h\) and discarding the exceptional matrices there is a fixed \(R\) with \(\norm W\le\delta/2\) and \(\E_h M_w/N\ge c\). Finally, direct integration on each spectral pair gives
+\[
+ \frac{M_w}N=\frac12\int_{\mathbb R}w\ee^{-2w|u|}\norm{T(u)-T}_{2,N}^2\,\dif u .
+\]
+The squared norm is even and at most four, so the contributions from \(|u|<c'/w\) and \(|u|>C'/w\) can be made arbitrarily small. A fixed time in the remaining range has mean squared motion bounded below, hence motion bounded below with positive probability. At that same time any commuting \(F\) satisfies \(\norm{T(u)-T}_{2,N}\le2\norm{T-F}_{2,N}\). This proves the claim.
+\end{proof}
+
+\section{Dependent and nonuniform fields}\label{slow:sec:law}
+
+The arguments that use distant intervals have a useful stability property. We can lose a fixed exponential factor in the chance of finding a diagonalizable interval, since increasing \(g\) compensates for that loss. The proof of near-unit memory uses high probability on an initial interval and needs a separate analysis.
+
+\begin{theorem}[Changing the field law]\label{slow:thm:law}
+Keep \eqref{slow:model}, with the other couplings fixed or conditioned upon. Suppose the fields are bounded by \(H_*\ge1\), and the conditional law \(Q_i\) of each \(h_i\) given all other fields has Lebesgue density at most \(M\). Let \(U\) be uniform on \([-1,1]\). Suppose that, almost surely and uniformly in \(i\),
+\[
+ U\ll Q_i,\qquad \int\left(\frac{\dif U}{\dif Q_i}\right)^r\dif Q_i\le A
+ \quad\text{for some }r>1,\ A<\infty .
+\]
+For the rates $g,\lambda$ from Section~\ref{slow:input}, Theorems~\ref{main:slow:thm:transport}, \ref{slow:thm:signal} and~\ref{main:slow:thm:local} and Corollaries~\ref{main:slow:cor:quenched} and~\ref{main:slow:cor:transverse} hold for sufficiently small \(a>0\), using the same $g$ and the following rate in place of $\lambda$ and of $\vartheta$ in Chapter~\ref{main:ch:insulators}
+\[
+ \lambda'=\frac{r\lambda+\log A}{r-1}.
+\]
+If \(Q_i\ge pU\) for a fixed \(p>0\), one can instead use \(\lambda'=\lambda+\log(1/p)\). Neither independence nor stationarity is required. The exponents can still be made arbitrarily small as \(a\) decreases, with the field law fixed.
+\end{theorem}
+
+For instance, one can take independent fields of density proportional to \(\abs h^\sigma\) on \([-1,1]\) for any fixed \(\sigma>0\), by choosing \(1<r<1+1/\sigma\). A dependent example is a stationary Markov chain on \([-1,1]\) with transition density bounded above and below by positive constants. The conditional density at one site is proportional to the product of the two adjacent transition densities and satisfies both bounds.
+
+\begin{proof}
+Let \(Q_I\) be the joint law on an interval of \(m\) sites conditional on its exterior. The one-site bounds persist under conditioning on fewer outside variables. For the moment bound this follows by convexity of \(x^{1-r}\) applied to the conditional density on \([-1,1]\). Reveal the sites of \(I\) in order. Integrating the likelihood ratios in reverse order gives
+\[
+ \int\left(\frac{\dif U^{\otimes m}}{\dif Q_I}\right)^r\dif Q_I\le A^m .
+\]
+The event that the isolated interval is good has \(U^{\otimes m}\)-probability at least \(\ee^{-\lambda m}\) by Section~\ref{slow:input}. H\"older's inequality gives conditional probability at least \(\ee^{-\lambda'm}\) under \(Q_I\). In the second case the direct inequality \(Q_I\ge p^m U^{\otimes m}\) gives the stated improvement.
+
+For the new law the signs are part of the fields being tested. We condition on the other couplings, leaving the field signs random. At any one length enumerate disjoint test intervals, including on the two-sided line. Conditional on the fields and auxiliary randomness revealed at previous tests, each success still has probability \(p_j\ge \ee^{-\lambda'm}\). Keep a success with probability \(\ee^{-\lambda'm}/p_j\), using a fresh independent uniform variable. The retained indicators are independent Bernoulli variables of parameter \(\ee^{-\lambda'm}\), since their conditional probabilities are constant. This is enough for every spacing estimate, binomial bound and search over scales in Sections~\ref{main:slow:sec:waves}--\ref{slow:sec:split}. In particular the stationary sequence used in the maximal estimate comes from these indicators. As in Corollary~\ref{main:slow:cor:quenched}, one can average out the extra randomness. The thermal estimates only require uniform bounds on the couplings, and simplicity in finite volume still follows from absolute continuity.
+
+The conditional densities imply the concentration estimate used in \eqref{main:slow:dualsum}, the proof of Corollary~\ref{main:slow:cor:quenched} and Lemma~\ref{main:slow:lem:nonzero}, now on $[-H_*,H_*]$ with constants allowed to depend on $H_*$ and $M$. The locality bound for the cut with the full $g$ was verified just after Section~\ref{slow:input} introduced the interval theorem. No claim on the probabilities of other tests is needed.
+\end{proof}
+
+\subsection{Near-unit memory with only an upper density bound}
+
+For the first interval around the measured spin, it is more useful to compare probabilities of failure. This reverses the direction of comparison and removes the lower bound on the field law.
+
+\begin{corollary}[Memory under dependent disorder]\label{slow:cor:dep-sign}
+In \eqref{slow:model} assume only \(|h_i|\le H_*\) and the uniform upper bound \(M\) on the one-site conditional densities, with \(H_*\ge1\). For sufficiently small \(a\), write \(L=\log(1/a)\). There exist \(c,C>0\) depending only on \(H_*,M\) and the constants of Section~\ref{slow:input} such that, with probability at least \(1-Ca^c\),
+\begin{enumerate}
+\item in every interval through the origin and on the line,
+\(\sup_{|t|\le\exp(cL^2)}\norm{Z_0(t)-Z_0}\le C\sqrt{\xi+a}\),
+\item in every such interval of at most \(cL^2\) sites some exact sign \(Q\) satisfies \(\norm{Q-Z_0}\le C\sqrt{\xi+a}\).
+\end{enumerate}
+No common lower bound on the supports or densities is needed.
+\end{corollary}
+
+\begin{proof}
+Divide the Hamiltonian by \(H_*\). For the reference law of independent uniform fields on \([-H_*,H_*]\), the rescaled Hamiltonian satisfies the hypotheses of Section~\ref{slow:input} at the same \(a\). Rescaling does not change the diagonalizing unitary. Under the actual law, the joint density on any \(n\) sites relative to this reference law is at most \(K^n\), \(K=2H_*M\ge1\), by successive conditioning. Thus an interval of \(n\) sites fails to be good with probability at most \(K^n n\lambda\).
+
+Choose a fixed \(\kappa>0\) with \(2\kappa\log K<c_1/2\) and set \(m=\lfloor\kappa L\rfloor\). The probability that any of the at most \((m+1)^2\) intervals \(\Lambda\cap[-m,m]\), \(0\in\Lambda\), fails is at most
+\[
+ (m+1)^2(2m+1) K^{2m+1} a^{c_1}\le Ca^{c_1/3}.
+\]
+Exclude also \(|h_0|<\sqrt{\xi+a}\), of probability at most \(2M\sqrt{\xi+a}\). The alignment argument of Section~\ref{slow:sec:sign} now gives, simultaneously, a sign \(P\) of each isolated core within \(C\sqrt{\xi+a}\) of \(Z_0\). When extended by identity it satisfies \(\norm{[H,P]}\le C\ee^{-gm}\), since every boundary coupled to the exterior is at distance \(m\). Integration up to \(\exp(gm/2)\) and the local infinite-volume limit give the first assertion.
+
+For the second assertion put \(n_*=\lfloor gm/(8\log 2)\rfloor\). Given the other fields the original Hamiltonian is a pencil in \(h_0\). Apply Proposition~\ref{slow:prop:round} at \(t=\exp(-gm/4)\) before restricting to the good cores. The probability of failure in any of the specified intervals of at most \(n_*\) sites is at most
+\[
+ C M(n_*+1)^2\,4^{n_*}\exp(-3gm/4)
+ \le C M(n_*+1)^2\exp(-gm/2).
+\]
+Since \(gm\) is bounded below by a positive multiple of \(L^2\), reducing \(c\) yields both conclusions.
+\end{proof}

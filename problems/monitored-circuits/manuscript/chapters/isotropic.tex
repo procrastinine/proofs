@@ -1,0 +1,999 @@
+\chapter{Links that also span time}\label{sec:isotropic}
+
+If qubits can be kept in storage, interactions need not lie in a
+single row. We now allow a link to change time as well as position.
+This leads to two physically different questions. One asks whether
+information survives to a fixed readout. The other asks for the
+first time that no stored qubit retains the information.
+
+\section{Isotropic links}\label{sec:iso}
+
+The links of \cref{def:enhanced} join two sites of one row. Here we let them join any two sites. Write $\iota(x,t)=x+te^{i\pi/3}$ for the embedding of \cref{ext:onearm} and $\abs{u-v}=\abs{\iota(u)-\iota(v)}$ for the Euclidean distance of two sites; as in \cref{sec:retuning}, $\norm\cdot=\norm\cdot_\infty$. For $w=(x,t)$, $\abs{\iota(w)}^2=x^2+xt+t^2$, so
+\begin{equation}\label{eq:iso:euclid}
+\abs t-\abs x\le\abs{\iota(w)}\le\abs x+\abs t .
+\end{equation}
+
+\begin{definition}[Isotropic links]\label{def:iso:links}
+Let $D\subset\Z^2$ be a set of sites (for instance a domain as in \cref{def:enhanced}, a rhombus $S_n(z)$ or $\Z^2$), with flags of density $q$. An \emph{isotropic link law} is a set $\mathcal E$ of unordered pairs of distinct sites of $D$, in any rows, with independent indicators $\ell_e$, independent of the flags, and $\Pr(\ell_e=1)=p_e$. The enhanced graph $G$, active links and the ordinary graph are defined as in \cref{def:enhanced}. For the \emph{power law of exponent $\sigma$ and strength $\lambda$}, $p_e=1-\exp(-\lambda\abs{u-v}^{-2-\sigma})$ for $e=\{u,v\}$.
+\end{definition}
+
+\begin{lemma}[Isotropic links as parity measurements]\label{lem:iso:network}
+Fix flags on $Q_L$ and an isotropic link law $\mathcal E$ on $Q_L$, all revealed and recorded. Consider the following modification of the circuit of \cref{def:fusion-circuit} on $Q_L$ (rows $0,\dots,L$). For an open site $w$ of a row $t<L$ let its \emph{release time} be $\mathrm{rel}(w)=\max(\{t+1\}\cup\{t':\ w\text{ is joined by an active link to an open site of row }t'\})$. Step $0$ is as in \cref{def:fusion-circuit}(i). At step $s=1,\dots,L$: prepare $\ket+$ on each open site of row $s$; measure $Z_uZ_v$ for every lattice edge $\{u,v\}$ of $G$ in row $s$ or between rows $s-1$ and $s$, and for every active link $\{u,v\}$ between two open sites whose rows have maximum $s$; then measure in the $X$ basis every open qubit $w$ of a row $<L$ with $\mathrm{rel}(w)=s$. Then, for every record $m$ of positive probability, $\rho_{R|m}=I/2$ if $G$ has a path from an open site of row $0$ to an open site of row $L$, and $\rho_{R|m}$ is pure otherwise. In particular the reference entropy at time $L$ equals $\Pr(E_L)$.
+\end{lemma}
+
+\begin{proof}
+All $ZZ$ measurements commute. A qubit $w$ of row $t<L$ is measured in the $X$ basis at step $\mathrm{rel}(w)$, after every $ZZ$ measurement involving it: lattice edges at $w$ are measured at steps $t$ and $t+1\le\mathrm{rel}(w)$, and an active link to an open site of row $t'$ at step $\max\{t,t'\}\le\mathrm{rel}(w)$. Every qubit is prepared before its first measurement, and the open qubits of row $L$ are never measured. By \cref{lem:reorder} the circuit has the same joint law of outcomes and the same final state as the following one: prepare all qubits; measure $Z_uZ_v$ for every edge of $G$ that does not lie in row $0$; measure in the $X$ basis every qubit except $R$ and the open qubits of row $L$. Steps~2--4 of the proof of \cref{lem:fusion-crossing} apply to it verbatim: they use only that the measured parities are the edges of a graph on the open sites, that $R$ is joined to row $0$ by the initial GHZ state, and that the unmeasured qubits are $R$ and the open qubits of row $L$. As in \cref{def:fusion-circuit}, edges of $G$ with both ends in row $0$ are not measured; this does not change the components of the graph $H$ of that proof, in which every site of row $0$ is joined to $R$, nor the event $E_L$, since a path from row $0$ to row $L$ may be cut at its last visit to row $0$.
+\end{proof}
+
+\begin{remark}[Intermediate times]\label{rem:iso:storage}
+A link between rows $t<t'$ requires keeping the qubit of row $t$ until step $t'$, as in a fusion network in which all parities are measured before the final read-out. After step $s<L$ the unmeasured qubits are $R$, the open qubits of row $s$, and the \emph{stored} qubits, the open qubits $w$ of rows $<s$ with $\mathrm{rel}(w)>s$. The argument of \cref{lem:fusion-crossing}, applied to the circuit stopped after step $s$, shows that $\rho_{R|m_s}$ is mixed exactly when the component of $R$ in the graph of the parities measured by step $s$, together with the edges $\{R,v\}$ for $v$ in row $0$, contains an open site of row $s$ or a stored qubit. This event contains $E_s$ and can be larger: if an open site $w$ of row $0$ is joined by an active link to an open site of row $L$, then $w$ is stored, and $\rho_{R|m_s}$ is mixed, at every step $s<L$, also when $E_s$ fails, for instance when all sites of rows $1,\dots,L-1$ are closed. We first study the final entropy and percolation of the enhanced graph. In \cref{sec:iso:time,sec:iso:rare} we return to the lifetime when qubits remain in storage.
+\end{remark}
+
+\paragraph{The finite-square experiment.} Let $q=\frac12$, $0<\varrho_1<\varrho_2$, and let $\mathcal E^{\rm iso}_L$ be the set of all pairs $\{u,v\}\subset Q_L$ with $\varrho_1L\le\abs{u-v}\le\varrho_2L$, with the power law of exponent $\sigma\in\R$ and strength $\lambda$. Write $F^{\rm iso}_L(\lambda)=\Pr(E_L)$ for the probability that the enhanced graph of $Q_L$ has a path from an open site of row $0$ to an open site of row $L$; by \cref{lem:iso:network} it is the reference entropy at time $L$ of the circuit of that lemma. Thus $F^{\rm iso}_L(0)=\Pr(E^{\rm ord}_L)=\frac12$ (\cref{lem:retune-basic}(b)). Put
+\[
+Y_L=\lambda L^{2-\sigma}\pi(L)^2 .
+\]
+Two sites of $Q_L$ are at Euclidean distance at most $\sqrt3L$ (the maximum of $x^2+xt+t^2$ over $\abs x,\abs t\le L$ is $3L^2$), so $\varrho_2\ge\sqrt3$ gives all pairs of $Q_L$ at distance at least $\varrho_1L$.
+
+\begin{theorem}[Response to isotropic links]\label{thm:iso:band}
+Let $\sigma\in\R$ and $0<\varrho_1<\varrho_2$ with $\varrho_1<1$. There are $0<c\le C<\infty$ and $L_0$, depending only on $\sigma,\varrho_1,\varrho_2$, such that for all $L\ge L_0$ and all $\lambda\ge0$
+\[
+c\min\{1,Y_L\}\ \le\ F^{\rm iso}_L(\lambda)-F^{\rm iso}_L(0)\ \le\ C\min\{1,Y_L\}.
+\]
+The upper bound holds for all $0<\varrho_1<\varrho_2$.
+\end{theorem}
+
+\begin{corollary}[The threshold $2-\eta=43/24$]\label{cor:iso:4324}
+Fix $\lambda>0$ and $\varrho_1,\varrho_2$ as in \cref{thm:iso:band}. If $\sigma<43/24$, then $\liminf_{L\to\infty}[F^{\rm iso}_L(\lambda)-F^{\rm iso}_L(0)]>0$. If $\sigma>43/24$, then $F^{\rm iso}_L(\lambda)-F^{\rm iso}_L(0)\to0$. In the circuit of \cref{lem:iso:network}, parity measurements between sites at Euclidean distances in $[\varrho_1L,\varrho_2L]$, in all directions and at all positions in the square, change the reference entropy at time $L$ of a critical square by an amount bounded away from zero for $\sigma<43/24$ and by a vanishing amount for $\sigma>43/24$.
+\end{corollary}
+
+\begin{proof}
+By \cref{ext:onearm}, $Y_L=\lambda L^{2-\sigma-5/24+o(1)}=\lambda L^{43/24-\sigma+o(1)}$; apply \cref{thm:iso:band}.
+\end{proof}
+
+At $\sigma=43/24$ the theorem gives $\min\{1,L^{o(1)}\}$, as for \cref{cor:6724}. The number $43/24=2-\eta$ is the value of Sak's prediction for two-dimensional isotropic long-range percolation (\cref{sec:literature}); the theorem is a first-order statement at the short-range critical point for links of length of order $L$, and does not concern the critical point of a model with links at all distances (\cref{prop:iso:short}).
+
+The proof of \cref{thm:iso:band} follows; it uses \cref{lem:iso:path-expansion,lem:iso:pivotal,lem:iso:second}. Constants $c,C$ depend only on $\sigma,\varrho_1,\varrho_2$ and may change from line to line. For $e=\{u,v\}\in\mathcal E^{\rm iso}_L$,
+\begin{equation}\label{eq:iso:weights}
+c_-L^{-2-\sigma}\le\abs{u-v}^{-2-\sigma}\le c_+L^{-2-\sigma},\qquad c_-=\min\{\varrho_1^{-2-\sigma},\varrho_2^{-2-\sigma}\},\quad c_+=\max\{\varrho_1^{-2-\sigma},\varrho_2^{-2-\sigma}\}.
+\end{equation}
+
+\begin{lemma}[Path expansion for arbitrary pairs]\label{lem:iso:path-expansion}
+\Cref{lem:path-expansion} holds, with the same proof, for every finite set $D\subset\Z^2$ of sites and every isotropic link law on $D$.
+\end{lemma}
+
+\begin{proof}
+The proof of \cref{lem:path-expansion} contracts the ordinary clusters, takes a shortest walk between the contracted clusters, and applies the van den Berg--Kesten inequality to increasing events of the product measure on flags and link indicators. It uses neither that the pairs lie in one row nor the form of their probabilities.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in \cref{thm:iso:band}]
+Apply \cref{lem:iso:path-expansion} with $D=Q_L$, $\mathcal A$ the row $0$ and $\mathcal B$ the row $L$, and write $P^D$ for ordinary connection probabilities in $Q_L$.
+
+\emph{Boundary sums.} Let $u=(x,t)\in Q_L$. An open path of $Q_L$ from $u$ to row $0$ ends at a site $w$ with $\norm{w-u}\ge t$; since $\norm{\cdot-u}$ starts at $0$ and changes by at most one per step, the path visits $\partial S_t(u)$. Hence $P^D(\text{row }0\conn u)\le\pi(t)$, with $\pi(0)=\frac12$. By \cref{lem:arm-consequences}(e),(b),
+\[
+\sum_{u\in Q_L}P^D(\text{row }0\conn u)\le(L+1)\Big(1+\sum_{t=1}^{L}\pi(t)\Big)\le(L+1)\big(1+CL\pi(L)\big)\le CL^2\pi(L),
+\]
+using $L+1\le CL^2\pi(L)$, which follows from $\pi(L)\ge cL^{-1/2}$. In the same way $\sum_{v\in Q_L}P^D(v\conn\text{row }L)\le CL^2\pi(L)$. This bound holds for every site, including those near the sides and corners of $Q_L$.
+
+\emph{Two-point sums.} For $v\in Q_L$, $Q_L\subset S_L(v)$ and an ordinary connection in $Q_L$ is one in the plane, so $\sum_{u\in Q_L}P^D(v\conn u)\le\sum_{u\in S_L(v)}\Pr(v\conn u)\le CL^2\pi(L)^2$ by \cref{ext:arms}(c).
+
+\emph{Summation.} By \eqref{eq:iso:weights}, $\Pr(\ell_e=1)\le\lambda\abs{u-v}^{-2-\sigma}\le\kappa:=c_+\lambda L^{-2-\sigma}$ for $e\in\mathcal E^{\rm iso}_L$. Bound every link factor of the $k$-link term of \cref{lem:iso:path-expansion} by $\kappa$ and extend the sum to all ordered pairs $(u_i,v_i)\in Q_L^2$. The sum then factorizes, and the $k$-link term is at most
+\[
+\kappa^k\big(CL^2\pi(L)\big)^2\big((L+1)^2\,CL^2\pi(L)^2\big)^{k-1}\le C_1Y_L(C_2Y_L)^{k-1}.
+\]
+If $C_2Y_L\le\frac12$ the sum over $k\ge1$ is at most $2C_1Y_L$; otherwise use $F^{\rm iso}_L(\lambda)-F^{\rm iso}_L(0)\le1\le2C_2Y_L$. This proves the upper bound. It used only $\varrho_1L\le\abs{u-v}\le\varrho_2L$ for the pairs of $\mathcal E^{\rm iso}_L$, through $\kappa$, so it holds for all $0<\varrho_1<\varrho_2$.
+\end{proof}
+
+\paragraph{Geometry of the lower bound.} Let $\varrho_2'=\min\{\varrho_2,1\}$, $g_0=(\varrho_2'-\varrho_1)/2>0$, $\theta=\varrho_1+g_0$ and $\epsilon=g_0/16$. Then $\theta-\varrho_1=\varrho_2'-\theta=g_0$, $\theta>g_0$ and $1-\theta\ge g_0$. Let
+\[
+m=\lfloor L/2\rfloor,\quad h=\lfloor\theta L/2\rfloor,\quad k=\lfloor\epsilon L\rfloor,\quad h'=\lfloor h/2\rfloor,\quad z_1=(m,m-h),\quad z_2=(m,m+h),
+\]
+and $W_i=S_k(z_i)$. For $u=(x_u,t_u)\in W_1$ and $v=(x_v,t_v)\in W_2$ let
+\[
+\begin{aligned}
+D_1(u)&=[x_u-2k,x_u+2k]\times[0,t_u+2k], & R_1(u)&=[x_u-\lfloor k/2\rfloor,x_u+\lfloor k/2\rfloor]\times[0,t_u],\\
+D_2(v)&=[x_v-2k,x_v+2k]\times[t_v-2k,L], & R_2(v)&=[x_v-\lfloor k/2\rfloor,x_v+\lfloor k/2\rfloor]\times[t_v,L],
+\end{aligned}
+\]
+and $P_3=[0,L]\times[m-h',m+h']$. For large $L$ the following hold.
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\{u,v\}\in\mathcal E^{\rm iso}_L$ for $u\in W_1$, $v\in W_2$. Indeed $\abs{x_v-x_u}\le2k$ and $2h-2k\le t_v-t_u\le2h+2k$, so by \eqref{eq:iso:euclid} $\abs{u-v}\le2h+4k\le(\theta+4\epsilon)L<\varrho_2'L$ and $\abs{u-v}\ge2h-4k\ge(\theta-4\epsilon)L-2>\varrho_1L$, since $\theta\pm4\epsilon=\varrho_1+g_0\pm g_0/4$.
+\item $S_{2k}(u),S_{2k}(v)\subset Q_L$, row $0$ lies outside $S_{2k}(u)$ and row $L$ outside $S_{2k}(v)$: the rows of $S_{2k}(u)$ are at least $m-h-3k\ge(1-\theta)L/2-3\epsilon L-1\ge5\epsilon L-1>0$, since $(1-\theta)/2\ge8\epsilon$; symmetrically for $v$; and all columns involved are within $3k$ of $m$. Also $t_u\ge6\epsilon L$ and $L-t_v\ge6\epsilon L$.
+\item $D_1(u)$, $P_3$ and $D_2(v)$ are pairwise disjoint: $h\ge\theta L/2-1>6\epsilon L\ge6k$ (as $\epsilon\le\theta/16$), so $h'\le h/2<h-3k$; the rows of $D_1(u)$ are at most $t_u+2k\le m-h+3k<m-h'$, and those of $D_2(v)$ at least $m+h-3k>m+h'$.
+\end{enumerate}
+
+\begin{lemma}[A single isotropic link creating a crossing]\label{lem:iso:pivotal}
+For $u\in W_1$ and $v\in W_2$ let $A_{uv}$ be the event (of the flags only) that in the ordinary graph of $Q_L$, $u$ is connected to row $0$, $v$ is connected to row $L$, and there is no crossing from row $0$ to row $L$. Then $\Pr(A_{uv})\ge c\pi(L)^2$ for large $L$.
+\end{lemma}
+
+\begin{proof}
+Let $B_1(u)$ be the intersection of the events: $u\conn\partial S_{2k}(u)$; $S_{2k}(u)\setminus\mathring S_k(u)$ contains an open circuit surrounding $S_k(u)$; $R_1(u)$ has an open top--bottom crossing. They are increasing and depend on sites of $D_1(u)$. On $B_1(u)$ the crossing of $R_1(u)$ ends in row $t_u$ at a site of $S_k(u)$ and starts in row $0$, outside $S_{2k}(u)$, so it meets the circuit (\cref{ext:planar}(b)). The arm from $u$ ends at a site $w$ of $\partial S_{2k}(u)$; adding a neighbour of $w$ outside $S_{2k}(u)$ gives a path from $S_k(u)$ to the outside of $S_{2k}(u)$, which meets the circuit; since the circuit lies in $S_{2k}(u)$, the arm meets it. The circuit is connected, so $u$ is connected to row $0$ inside $D_1(u)$. Now $\pi(2k)\ge\pi(L)$; the circuit has probability at least $c$ by \cref{ext:rsw}; and by \cref{lem:circuits}(a), applied with the automorphism $(x,t)\mapsto(t,x)$ to a parallelogram of width $t_u\le L$ and height $2\lfloor k/2\rfloor\ge\epsilon L-2$, the crossing has probability at least $c$. By \cref{ext:fkg}, $\Pr(B_1(u))\ge c\pi(L)$. Define $B_2(v)$ symmetrically in $D_2(v)$, with $R_2(v)$ and row $L$; $\Pr(B_2(v))\ge c\pi(L)$. Let $B_3$ be the event that $P_3$ has a closed left--right crossing; it is decreasing, $P_3$ has width $L$ and height $2h'\ge\theta L/2-3$, so $\Pr(B_3)\ge c$ by \cref{lem:circuits}(a) and colour symmetry. A closed path of $Q_L$ from column $0$ to column $L$ shares a site with every top--bottom path of $Q_L$ (\cref{ext:planar}(a)), so $B_3$ excludes an ordinary crossing. The three events depend on disjoint sets of sites by (iii), so they are independent, and $A_{uv}\supset B_1(u)\cap B_2(v)\cap B_3$.
+\end{proof}
+
+\begin{lemma}[Second moment]\label{lem:iso:second}
+Let $N=\sum_{u\in W_1,v\in W_2}\one_{A_{uv}}$. Then $\E N\ge cL^4\pi(L)^2$ and $\E N^2\le CL^8\pi(L)^4$ for large $L$.
+\end{lemma}
+
+\begin{proof}
+$\abs{W_i}=(2k+1)^2\ge\epsilon^2L^2$, so the first bound follows from \cref{lem:iso:pivotal}. Let $u,u'\in W_1$, $v,v'\in W_2$, $d_1=\norm{u-u'}$ and $d_2=\norm{v-v'}$, both at most $2k$. On $A_{uv}\cap A_{u'v'}$, $u$ and $u'$ are joined to row $0$, at distance at least $6\epsilon L$ by (ii), and $v,v'$ to row $L$. If $d_1\ge3$, the boxes $S_r(u)$ and $S_r(u')$, $r=\lfloor d_1/3\rfloor\le\epsilon L$, are disjoint, and each centre has an open arm to the boundary of its box; if $d_1\le2$ we keep only the arm $u\conn\partial S_k(u)$. The same applies to $v,v'$. The boxes used for $u,u'$ lie in $S_{2\epsilon L}(z_1)$ and those for $v,v'$ in $S_{2\epsilon L}(z_2)$, which are disjoint since $\norm{z_1-z_2}=2h>4\epsilon L+1$. By independence,
+\[
+\Pr(A_{uv}\cap A_{u'v'})\le g(d_1)g(d_2),\qquad g(d)=\pi(\lfloor d/3\rfloor)^2\ (d\ge3),\quad g(d)=\pi(k)\ (d\le2).
+\]
+For $3\le d\le L$, \cref{lem:arm-consequences}(a),(d) give $g(d)\le C\pi(d)^2\le C(L/d)\pi(L)^2$. For $d\le2$, \cref{lem:arm-consequences}(a) with $K=\lceil1/\epsilon\rceil+1$ and the monotonicity of $\pi$ give $\pi(k)\le C\pi(L)$, and $\pi(L)\le CL\pi(L)^2$ by \cref{lem:arm-consequences}(b). Hence $g(d)\le C\pi(L)^2L/(1+d)$ for all $d$. Since at most $8d$ sites lie at distance $d\ge1$ from a given site,
+\[
+\sum_{u,u'\in W_1}\frac L{1+\norm{u-u'}}\le\abs{W_1}\,L\Big(1+\sum_{d=1}^{2k}\frac{8d}{1+d}\Big)\le\abs{W_1}\,L(1+16k)\le CL^4 ,
+\]
+and the same for $W_2$. So $\E N^2\le(C\pi(L)^2L^4)^2$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in \cref{thm:iso:band}]
+Ordinary crossings are enhanced crossings, so $F^{\rm iso}_L(\lambda)-F^{\rm iso}_L(0)=\Pr(E_L\setminus E^{\rm ord}_L)$. Since $W_1\cap W_2=\emptyset$, distinct pairs $(u,v)\in W_1\times W_2$ give distinct links, all in $\mathcal E^{\rm iso}_L$ by (i). On $A_{uv}$ activation of $\{u,v\}$ creates a crossing. Condition on the flags. By \eqref{eq:iso:weights}, the probability that none of the $N$ links $\{u,v\}$ with $A_{uv}$ is active is at most $\exp(-c_-\lambda L^{-2-\sigma}N)$, which on $\{N\ge\E N/2\}$ is at most $\exp(-cY_L)$ by \cref{lem:iso:second}. By the Paley--Zygmund inequality and \cref{lem:iso:second}, $\Pr(N\ge\E N/2)\ge(\E N)^2/(4\E N^2)\ge c$. Hence $F^{\rm iso}_L(\lambda)-F^{\rm iso}_L(0)\ge c(1-e^{-cY_L})\ge c'\min\{1,Y_L\}$.
+\end{proof}
+
+\begin{remark}\label{rem:isotropic:1}
+(a) By monotonicity in the set of links, the lower bound holds for every isotropic link law on $Q_L$ with the power law that contains the pairs of $W_1\times W_2$, and the upper bound, with $c_+$ replaced by $\max\{\varrho_1^{-2-\sigma},3^{-1-\sigma/2}\}$, for every one whose pairs all have length at least $\varrho_1L$ (all pairs of $Q_L$ have length at most $\sqrt3L$). (b) The proof uses the lattice only through the ingredients listed in \cref{rem:general-eta}, except that the links are isotropic and need not lie in windows. (c) The windows of the lower bound lie on one column, so that a straight closed barrier separates them; with same-row links the two windows lie in one row, and no horizontal closed barrier separates them, which is why \cref{lem:pivotal-link} uses a corridor. The condition $\varrho_1<1$ comes from the vertical separation $\theta L<L$; the upper bound needs no condition.
+\end{remark}
+
+\paragraph{Links at all distances.} If the power law acts at all distances, the pairs at distances $\sqrt3$ and $2$ have probability $1-e^{-\lambda w}$ with $w\ge\min\{3^{-1-\sigma/2},2^{-2-\sigma}\}>0$. The next proposition shows that these short links alone change the critical square by an amount of order one, for every $\sigma$: without retuning, links at all distances are relevant at every exponent. Let $z_c=(\lfloor L/2\rfloor,\lfloor L/2\rfloor)$, $V_c=\{v:\norm{v-z_c}\le L/16\}$, and let $\mathcal S_L$ be the set of pairs $\{a,b\}$ with $\abs{a-b}\in\{\sqrt3,2\}$ that have a common lattice neighbour in $V_c$.
+
+\begin{proposition}[Short links]\label{prop:iso:short}
+There are absolute constants $c>0$ and $L_0$ with the following property. Let $w_0>0$ and $\lambda\ge0$, and let $\mathcal E$ be an isotropic link law on $Q_L$, $q=\frac12$, with $\mathcal S_L\subset\mathcal E$ and $\Pr(\ell_e=1)\ge1-e^{-\lambda w_0}$ for $e\in\mathcal S_L$. Let $F^{\mathcal E}_L$ be the probability of a crossing from row $0$ to row $L$ in its enhanced graph. Then for $L\ge L_0$
+\[
+F^{\mathcal E}_L-\tfrac12=\Pr(E_L\setminus E^{\rm ord}_L)\ \ge\ c\min\{1,\lambda w_0L^2\pi_4(L)\}.
+\]
+Since $L^2\pi_4(L)\ge cL^a$ (\cref{lem:retune-arms}(iv)), for the power law at all distances, with $w_0=\min\{3^{-1-\sigma/2},2^{-2-\sigma}\}$, and fixed $\lambda>0$, $\liminf_{L\to\infty}(F^{\mathcal E}_L-\frac12)>0$ for every $\sigma\in\R$.
+\end{proposition}
+
+\begin{proof}
+\emph{Neighbours.} The embedding maps the six neighbour vectors to the six unit vectors $e^{ij\pi/3}$. Two neighbours of a site are at distance $1$, $\sqrt3$ or $2$; sites at distance $1$ are lattice neighbours, and two lattice points that are not neighbours are at distance at least $\sqrt3$. Two unit vectors whose difference has length $2$ are opposite, so a pair at distance $2$ has exactly one common neighbour; a pair at distance $\sqrt3$ has exactly two. Call a pair $\{a,b\}$ of sites of $Q_L$ \emph{pivotal} if there is no ordinary crossing of $Q_L$ but the ordinary graph with the edge $\{a,b\}$ added has one; then $a$ and $b$ are open, and one is joined to row $0$, the other to row $L$, by ordinary open paths of $Q_L$.
+
+\emph{Pivotal sites give pivotal short pairs.} Let $v\in V_c$, and suppose $\mathrm{Piv}_v$ occurs (\cref{lem:retune-pivotal}) and $v$ is closed. With $v$ opened there is an open top--bottom crossing; it passes through $v$, and so does a self-avoiding crossing $\gamma=(\gamma_0,\dots,\gamma_n)$ with a subset of its sites. Since $v$ lies on no side, $v=\gamma_j$ with $0<j<n$. The sites $a=\gamma_{j-1}$ and $b=\gamma_{j+1}$ are distinct open neighbours of $v$, joined to row $0$ and to row $L$ by the open paths $\gamma_0,\dots,\gamma_{j-1}$ and $\gamma_{j+1},\dots,\gamma_n$. If $a$ and $b$ were neighbours, these paths would form an open crossing with $v$ closed, contradicting $\mathrm{Piv}_v$. So $\abs{a-b}\in\{\sqrt3,2\}$, $\{a,b\}\in\mathcal S_L$, and $\{a,b\}$ is pivotal. Let $N_c$ be the number of $v\in V_c$ for which $\mathrm{Piv}_v$ occurs and $v$ is closed, and $M$ the number of pivotal pairs of $\mathcal S_L$. Each pair has at most two common neighbours, so $N_c\le2M$.
+
+\emph{First moment.} $\mathrm{Piv}_v$ does not depend on the flag of $v$, so $\E N_c=\frac12\sum_{v\in V_c}\Pr(\mathrm{Piv}_v)$. The proof of the lower bound in \cref{prop:retune-deriv} gives $\Pr(\mathrm{Piv}_v)\ge c\pi_4(L)$ for $v\in V_c$, and $\abs{V_c}\ge L^2/100$. Hence $\E N_c\ge cL^2\pi_4(L)$.
+
+\emph{Second moment.} Let $v,v'\in V_c$, $d=\norm{v-v'}\le L/8$ and $\rho=\lfloor3L/8\rfloor$. On $\mathrm{Piv}_v$ the four paths $\beta_s$ of \cref{lem:retune-pivotal}(a), two open and two closed, start at neighbours of $v$ and end at distance at least $7L/16-1\ge\rho$ from $v$. If $d\le5$, $\Pr(\mathrm{Piv}_v\cap\mathrm{Piv}_{v'})\le\Pr(\mathrm{Piv}_v)\le C\pi_4(L)$ by the bulk case of the upper bound in \cref{prop:retune-deriv}. Let $d\ge6$ and $r=\lfloor d/3\rfloor\ge2$. The initial parts of the paths $\beta_s$ up to their first visits to $\partial S_r(v)$ show that $\mathcal A_4(v;r)$ occurs, and likewise $\mathcal A_4(v';r)$. The parts from the last visit to $S_{2d}(v)$ before the first visit to $\partial S_\rho(v)$ are four disjoint monochromatic crossings of $S_\rho(v)\setminus\mathring S_{2d}(v)$, two of each colour, so $A_{4,BWBW}(v;2d,\rho)\cup A_{4,BBWW}(v;2d,\rho)$ occurs; here $2d\le L/4<\rho$. The three events depend on the sites of $S_r(v)$, of $S_r(v')$, and of $S_\rho(v)\setminus\mathring S_{2d}(v)$, which are disjoint since $2r<d$ and $d+r<2d$. By independence, \cref{lem:retune-arms}(i) and \cref{ext:arms-further}(b),
+\[
+\Pr(\mathrm{Piv}_v\cap\mathrm{Piv}_{v'})\le C\pi_4(r)^2\pi_4(2d,\rho)\le C\pi_4(d)\pi_4(2d)\pi_4(2d,\rho)\le C\pi_4(d)\pi_4(\rho)\le C\pi_4(d)\pi_4(L),
+\]
+using \cref{lem:retune-arms}(iv) for the ratios $2d/r,d/r\le12$ and $L/\rho\le3$, and \cref{ext:arms-further}(a). In both cases $\Pr(\mathrm{Piv}_v\cap\mathrm{Piv}_{v'})\le C\hat\pi_4(d)\pi_4(L)$, with $\hat\pi_4$ as in \cref{lem:retune-arms}(iv), since $\pi_4(5)>0$. Summing over $v'$ at distance $d$ (at most $8d$ sites for $d\ge1$) and using \cref{lem:retune-arms}(iv),
+\[
+\E N_c^2\le\abs{V_c}\,C\pi_4(L)\sum_{d=0}^{L}8(d+1)\hat\pi_4(d)\le C\big(L^2\pi_4(L)\big)^2 .
+\]
+
+\emph{Conclusion.} A pivotal active pair gives an enhanced crossing, while there is no ordinary one. Conditionally on the flags, the probability that no pivotal pair of $\mathcal S_L$ is active is at most $e^{-\lambda w_0M}\le e^{-\lambda w_0N_c/2}$. By the Paley--Zygmund inequality $\Pr(N_c\ge\E N_c/2)\ge c$, so $\Pr(E_L\setminus E^{\rm ord}_L)\ge c(1-e^{-c\lambda w_0L^2\pi_4(L)})\ge c'\min\{1,\lambda w_0L^2\pi_4(L)\}$. Finally, ordinary crossings are enhanced crossings, so $F^{\mathcal E}_L=\Pr(E^{\rm ord}_L)+\Pr(E_L\setminus E^{\rm ord}_L)$, and $\Pr(E^{\rm ord}_L)=\frac12$ by \cref{lem:retune-basic}(b).
+\end{proof}
+
+\begin{remark}\label{rem:isotropic:2}
+If $\Pr(\ell_e=1)=1-e^{-\lambda w_e}$ with $w_e\ge0$, write $F^{\mathcal E}_L(\lambda)$. Then $F^{\mathcal E}_L(0)=\frac12$, $F^{\mathcal E}_L$ is a polynomial in the probabilities $1-e^{-\lambda w_e}$, and $\frac{\dd}{\dd\lambda}F^{\mathcal E}_L(0)=\sum_ew_e\Pr(e\text{ pivotal})\ge w_0\E M\ge cw_0L^2\pi_4(L)$, which is $L^{3/4+o(1)}$ for fixed $w_0$ (\cref{ext:onearm}). For the links of \cref{thm:iso:band} alone the derivative lies between $cL^{2-\sigma}\pi(L)^2$ and $CL^{2-\sigma}\pi(L)^2$, that is, it is $L^{43/24-\sigma+o(1)}$, by that theorem. So at first order the short links dominate the long ones when $\sigma>25/24$. By \cref{prop:retune-deriv}, $\frac{\partial}{\partial q}\Pr_q(E^{\rm ord}_L)\le C_DL^2\pi_4(L)$ at $q=\frac12$; at first order the short links therefore raise the crossing probability at least as much as an increase of the flag density by $cw_0\lambda/C_D$. For comparison, the critical window of $Q_L$ has width $r_L=L^{-3/4+o(1)}$ (\cref{sec:retuning}).
+\end{remark}
+
+\paragraph{A tail of long links in the plane.} Let $D=\Z^2$, $R\ge2$, $\lambda>0$, $\sigma>0$, and let $\mathcal E_R$ be the set of all pairs $\{u,v\}$ with $\abs{u-v}\ge R$, with the power law of exponent $\sigma$ and strength $\lambda$. Let $s_R=\sum_{z:\abs{\iota(z)}\ge R}(1-e^{-\lambda\abs{\iota(z)}^{-2-\sigma}})$, which is $\sum_v\Pr(\ell_{\{u,v\}}=1)$ for every $u$. Let $C(o)$ be the cluster of $o=(0,0)$ in the enhanced graph, $\theta^{\rm iso}_R(q)=\Pr_q(\abs{C(o)}=\infty)$, which is nondecreasing in $q$, and $q^{\rm iso}_c(R)=\inf\{q:\theta^{\rm iso}_R(q)>0\}$. Let $\chi$ and $w_R$ be as in \cref{thm:bulk-shift}.
+
+\begin{proposition}[The isotropic tail above $43/24$]\label{prop:iso:tail}
+(a) If $q<\frac12$ and $s_R\chi(q)<1$, then $\E_q\abs{C(o)}\le\chi(q)/(1-s_R\chi(q))<\infty$; in particular $\theta^{\rm iso}_R(q)=0$.
+(b) $q^{\rm iso}_c(R)\le\frac12$, and for every $\epsilon>0$, $\frac12-q^{\rm iso}_c(R)\le R^{-18\sigma/43+\epsilon}$ for $R\ge R_0(\lambda,\sigma,\epsilon)$. For $\sigma>43/24$ this gives $(\frac12-q^{\rm iso}_c(R))/w_R\to0$.
+\end{proposition}
+
+\begin{proof}
+(a) $\chi(q)<\infty$ by \cref{ext:nearcritical}(e). Let $\tau_q(z)=\Pr_q(0\conn z)$ (ordinary connection in the plane), and for $n\ge1$ let $G_n$ be the enhanced graph of the set $S_n(o)$ with the pairs of $\mathcal E_R$ inside it. A path of the enhanced graph is finite, so $\{o\conn x\}$ is the increasing union over $n$ of the events that $o$ and $x$ are joined in $G_n$. By \cref{lem:iso:path-expansion} with $\mathcal A=\{o\}$, $\mathcal B=\{x\}$, bounding ordinary connection probabilities in $S_n(o)$ by those in the plane,
+\[
+\Pr(o\conn x\text{ in }G_n)\le\sum_{k\ge0}\sum_{u_1,v_1,\dots,u_k,v_k}\tau_q(u_1-o)\prod_{i=1}^k\Pr(\ell_{\{u_i,v_i\}}=1)\prod_{i=1}^{k-1}\tau_q(u_{i+1}-v_i)\,\tau_q(x-v_k),
+\]
+where the term $k=0$ is $\tau_q(x-o)$. Summing over $x,v_k,u_k,\dots,v_1,u_1$ in this order gives at most $\chi(q)\sum_{k\ge0}(s_R\chi(q))^k$. Letting $n\to\infty$ and summing over $x$ (monotone convergence) gives the bound on $\E_q\abs{C(o)}$.
+
+(b) For $q>\frac12$ the ordinary graph already has an infinite cluster containing $o$ with positive probability, as in the proof of \cref{thm:bulk-shift}(c); so $q^{\rm iso}_c(R)\le\frac12$. The embedded lattice points are at mutual distance at least one, so the discs of radius $\frac12$ about them are disjoint, and at most $16(j+1)$ of them have $j\le\abs{\iota(z)}<j+1$. Hence $s_R\le16\lambda\sum_{j\ge R-1}(j+1)j^{-2-\sigma}\le C_\sigma\lambda R^{-\sigma}$. As in the proof of \cref{thm:bulk-shift}(b) (``Location''), $\chi$ is continuous and nondecreasing on $[0,\frac12)$ with $\chi(0)=0$ and $\chi(q)\to\infty$ as $q\uparrow\frac12$; choose $q_-$ with $s_R\chi(q_-)=\frac12$. By (a) and monotonicity, $q^{\rm iso}_c(R)\ge q_-$. Now $\chi(q_-)=1/(2s_R)\ge R^\sigma/(2C_\sigma\lambda)\to\infty$, and by \cref{ext:nearcritical}(e), $\frac12-q=\chi(q)^{-18/43+o(1)}$ as $q\uparrow\frac12$. Hence $\frac12-q^{\rm iso}_c(R)\le\frac12-q_-\le R^{-18\sigma/43+\epsilon}$ for large $R$. Finally $w_R=R^{-3/4+o(1)}$ (\cref{ext:onearm}), and $18\sigma/43>3/4$ exactly when $\sigma>43/24$.
+\end{proof}
+
+\section{Retuning when the long links can also change time}\label{sec:iso:retune}
+
+Storage changes which connections can bypass a region with frequent
+measurements. In \cref{thm:retuning} a crossing must first traverse
+a region of height proportional to $L$ where there are no long
+links. In \cref{thm:iso:band} there is no such region. At strong
+enough coupling the change of density required to restore the
+original crossing probability can exceed the ordinary critical
+window by a diverging factor.
+
+Throughout this subsection let $\sigma>0$ and
+$0<\varrho_1<\varrho_2$ with $\varrho_1<1$. Use the isotropic band
+in $Q_L$ and write $F_L^{\rm iso}(q,\lambda)$ for its crossing
+probability at flag density $q$, restoring the density argument.
+Let $\hat q_L^{\rm iso}(\lambda)$ be the unique solution of
+$F_L^{\rm iso}(q,\lambda)=1/2$. Indeed the function is continuous
+and strictly increasing from zero to one. Use common uniform
+variables to compare two densities, with positive probability
+that all sites change. Put
+\begin{equation}\label{eq:iso:scales}
+ \begin{gathered}
+ F(l)=l^2\pi(l)^2,\qquad r_l=\frac{1}{l^2\pi_4(l)},\qquad
+ s=\lambda L^{-\sigma},\\
+ Y_L=sF(L),\qquad b=\min\big(\{l\ge1:sF(l)\ge1\}\cup\{L\}\big).
+ \end{gathered}
+\end{equation}
+All arm probabilities here are for triangular site percolation.
+The expected number of potential long links incident to any one
+site is at most $Cs$. A pair in the band has link probability
+comparable to $s/L^2$ for $s=o(1)$.
+
+\begin{theorem}[Density restoring the final entropy]\label{thm:iso:retune}
+For every fixed $\Lambda<\infty$, uniformly in $0\le\lambda\le\Lambda$
+and large $L$,
+\[
+      \tfrac12-\hat q_L^{\rm iso}(\lambda)
+                    \asymp \min(1,Y_L)\,r_b .
+\]
+For fixed $\lambda>0$ this gives
+\[
+ \tfrac12-\hat q_L^{\rm iso}(\lambda)=
+ \begin{cases}
+  L^{-18\sigma/43+o(1)}&0<\sigma<43/24,\\
+  L^{-3/4+o(1)}&\sigma=43/24,\\
+  L^{25/24-\sigma+o(1)}&\sigma>43/24 .
+ \end{cases}
+\]
+The ratio to the ordinary window $r_L$ diverges in the first
+case and tends to zero in the third.
+\end{theorem}
+
+For later use we describe a connection between large groups of
+ordinary clusters. Only independence and a lower bound on the
+link probabilities are needed.
+
+\begin{lemma}[Connecting groups of boxes]\label{lem:iso:groups}
+Let $D_1,D_2$ be disjoint regions, each with $k$ disjoint boxes
+of width $l$ and height $2l$ as in \cref{def:heavy}, where
+$3l\le L(q)$ and $l$ is large. Suppose that for every pair of
+sites in different regions there is an independent link with
+probability at least $p_0$. There are constants $c,\rho,K>0$
+such that if $k p_0 l^4\pi(l)^2\ge K$, then except with probability
+$Ce^{-ck}$ the following hold.
+\begin{enumerate}[label=(\alph*),nosep]
+\item Each side has at least $8\rho k$ boxes whose ordinary
+crossing cluster contains at least $c l^2\pi(l)$ sites. Call
+these boxes good.
+\item Every two sets of at least $\rho k$ good boxes on opposite
+sides have a link between their crossing clusters.
+\item There is a connected component using only the indicated
+clusters and links that contains all but fewer than $\rho k$
+of the good boxes on each side, in the sense of containing
+their crossing clusters.
+\end{enumerate}
+For fixed $q>1/2$ the same conclusion holds with $\pi(l)$
+replaced by one, with constants now depending on $q$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:heavy}, the expected number of heavy rows of the
+specified crossing cluster is at least $c' l$. As their number
+is at most $2l$, a box is good with probability at least a fixed
+positive constant. At $q>1/2$, for each site in the middle quarter
+of the box require an arm of radius $l/8$, a circuit about it
+between radii $l/32,l/16$ and crossings of the box in each direction
+confined to strips of width $l/64$ through the site. Each strip
+can be centred on the site. The strips' crossings meet the circuit,
+as does the arm. The arm probability is bounded below by the
+positive probability of belonging to an infinite ordinary cluster,
+and the other probabilities by critical rectangle crossings.
+Use Harris's inequality, sum over sites and argue as for heavy
+rows. Thus in both cases (a) follows from the binomial lower
+tail at small fixed $\rho$.
+
+Given the flags, any two specified sets in (b) fail with probability
+at most $\exp[-c^2\rho^2 k^2 p_0 l^4\pi(l)^2]$, with the same
+replacement for $q>1/2$. Take $K$ large enough to beat the
+$4^k$ choices. For (c) regard the good boxes as vertices. If no
+component contained at least $\rho k$ vertices on the first side,
+combine components until the union has between $\rho k$ and
+$2\rho k$ on that side. By (b) it misses fewer than $\rho k$
+on the second, contradicting (b) for the complement. A component
+having at least $\rho k$ on the first side misses fewer than
+$\rho k$ on the second and then also on the first. This proves
+the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:iso:retune}]
+By \cref{lem:tri:ratio,lem:retune-arms} there is $\delta>0$ with
+\begin{equation}\label{eq:iso:growth}
+ c(j/i)^{1+\delta}\le F(j)/F(i)\le(j/i)^2,\qquad
+ c(j/i)^\delta\le r_i/r_j\le(j/i)^2\quad (1\le i\le j).
+\end{equation}
+Thus $b\to\infty$ uniformly, $sF(b)\le4$, and if $Y_L$ is bounded
+then $b\asymp L$. If $Y_L\to\infty$ we have $b=o(L)$ and
+$1\le sF(b)\le4$.
+
+For $z\in[0,c_0r_L]$ with $c_0$ from \cref{lem:window}, put
+$q=1/2-z$. Then
+\[
+ F_L^{\rm iso}(q,\lambda)-F_L^{\rm iso}(q,0)
+                           \asymp\min(1,Y_L).
+\]
+Indeed the upper estimate in \cref{thm:iso:band} uses only upper
+bounds on ordinary connections and still applies by domination.
+In the lower estimate, the two arms and the circuits and crossings
+in \cref{lem:iso:pivotal} retain the same lower bounds up to
+constants by \cref{ext:nearcritical,ext:rsw} and $L(q)\ge L$.
+The second moment in \cref{lem:iso:second} uses only necessary
+open arms and hence the same upper bound. By
+\cref{prop:retune-deriv} the ordinary crossing loses between
+$c z/r_L$ and $C z/r_L$. Taking $z=c' r_L\min(1,Y_L)$ with small
+$c'$ gives the lower bound when $Y_L$ is bounded. For small
+enough $Y_L$ take instead $z=C' r_LY_L$ with large $C'$ for
+the matching upper bound.
+
+For an upper bound valid also for large $Y_L$, take
+$q=1/2-A r_b$ with $A$ sufficiently large. By \cref{lem:window}
+we may take $\xi=L(q)\le b/D$ for any given large $D$.
+In particular $\xi\to\infty$ for each fixed $A$.
+The probability of an ordinary crossing is at most
+$Ce^{-c L/\xi}$, and the sum of ordinary connection probabilities
+from the bottom to all sites is at most $CL\xi\pi(\xi)$, with
+the same bound for the top. Indeed a site at distance $t\le 4\xi$
+needs an arm to that distance, and for $t>4\xi$ an arm to $\xi$
+and a disjoint annulus crossing from radius $2\xi$ to $t$ suffice
+as necessary tests. The latter has probability at most
+$Ce^{-ct/\xi}$ by the four side rectangles and
+\cref{ext:nearcritical}(c). Sum using \cref{lem:arm-consequences}.
+As in the upper bound of \cref{thm:iso:band}, use $Cs/L^2$
+for each link and $\chi(q)\le C F(\xi)$ for each intermediate
+ordinary cluster. The total contribution with at least one
+link is bounded by
+\[
+                  C sF(\xi)\sum_{k\ge0}(C sF(\xi))^k .
+\]
+By \eqref{eq:iso:growth} this and the ordinary crossing probability
+sum to less than $1/2$ for $D$ large. This also gives the desired
+upper bound for $Y_L$ bounded away from zero.
+
+For the last lower bound suppose $Y_L\to\infty$. We detail how
+to fit a chain of regions inside the square, even for a narrow
+band of long lengths close to $L$. Work in units of $L$. Choose
+$\theta\in(\varrho_1,\min(1,\varrho_2))$. From height zero take
+an upward step of size $\theta$, then $m$ repetitions of a downward
+step of size $\theta-(1-\theta)/m$ and an upward step of size
+$\theta$. For fixed $m$ sufficiently large both lengths are
+strictly in the band. The final height is one and all intermediate
+heights are strictly between zero and one. If necessary perturb
+the intermediate heights a little to make them distinct. Place
+the centres on column $1/2$ and take disjoint square regions of
+small fixed side about them, using half-squares at the two ends.
+By continuity all distances between consecutive regions are
+in the band.
+
+Take $l=\lceil D b\rceil$, now with $D$ chosen sufficiently
+large for \cref{lem:iso:groups}, and $q=1/2-c r_b$ with $c>0$
+small enough that $3l\le L(q)$ by \cref{lem:window,lem:retune-arms}.
+Pack $k\asymp(L/l)^2$ boxes in each interior region with the same
+$k$ throughout. Then
+$k p_0 l^4\pi(l)^2\ge c' sF(l)$ for $p_0=c''s/L^2$, which can
+be made as large as needed by \eqref{eq:iso:growth}. The components
+of part (c) for consecutive pairs of interior regions have a
+good box in common in each shared region. With probability tending
+to one there is therefore one component containing at least
+$c k$ good crossing clusters at each interior end.
+At the bottom and top use instead $\asymp L/l$ disjoint boxes
+touching the respective terminal row. With probability tending
+to one a positive fraction are good on each side. Conditionally
+on all tests so far, the remaining links connect each such
+collection to the interior component except with probability
+at most $\exp[-c (L/l) sF(l)]$. A good terminal box meets its
+terminal row. Thus $F_L^{\rm iso}(q,\lambda)\to1$ as claimed.
+This argument for diverging $Y_L$ and the bounded cases suffice
+for uniform constants by passage to subsequences.
+Finally use \cref{ext:onearm} in \eqref{eq:iso:scales} to get
+the three powers, including $b=L^{1+o(1)}$ at equality.
+\end{proof}
+
+\section{Purification while qubits are still in storage}\label{sec:iso:time}
+
+A circuit stopped at a predetermined final row releases qubits
+which could otherwise have been used later. To measure how long
+the information lasts if storage continues, take
+$\Sigma_L=\{0,\ldots,L\}\times\Z_{\ge0}$ with the same band
+$[\varrho_1L,\varrho_2L]$ throughout the strip. Use
+\cref{lem:iso:network} with the release rule at every row, with
+no final row. Drawing the flags and links as far as
+$\lceil(\varrho_2+1)L\rceil$ rows ahead suffices by
+\eqref{eq:iso:euclid}. At time $t$ count all qubits still stored
+as part of the system. Let $\tau$ be the first step at which the
+reference qubit is pure, counting step zero. Then
+\begin{equation}\label{eq:iso:height}
+ \{\tau>t\}=\{\text{some open site of row zero connects in
+ $\Sigma_L$ to a row of height at least $t$}\}.
+\end{equation}
+Indeed, take a path up to its first such site. If the path
+overshoots row $t$, the previous site is still stored at time
+$t$. Conversely a stored site in the component of the reference
+has a link to a later open site. This proves both implications by
+\cref{rem:iso:storage}, including the case of no open bottom site,
+when $\tau=0$. Thus $\Pr(\tau>t)$ is also the mean reference
+entropy at step $t$.
+
+Keep $\sigma>0$ and $0<\varrho_1<\min(1,\varrho_2)$.
+Write $T$ for either $\E\tau$ or any fixed quantile
+$\inf\{t:\Pr(\tau\le t)\ge a\}$, $0<a<1$.
+Use \eqref{eq:iso:scales}, allowing $\lambda$ to depend on $L$, and put
+\begin{equation}\label{eq:iso:duration}
+ m=(L/b)^2,\qquad y=\min(1,Y_L),\qquad
+ K_L=\max\left(0,\ln\frac{\ln L}{1+\ln(1/y)}\right)
+\end{equation}
+with $K_L=0$ if $y=0$. The two terms in the next estimate have
+different origins. A dense connected group of crossing clusters
+can persist across very many successive regions. Even in the absence
+of such a group, a path may keep jumping forward through ordinary
+clusters of decreasing sizes.
+
+\begin{theorem}[Critical lifetime with storage]\label{thm:iso:storage}
+At $q=1/2$, uniformly as $L\to\infty$ and $s=o(1)$,
+\begin{equation}\label{eq:iso:time-bounds}
+ cL\big(K_L+\exp(c m)\big)\le T\le
+ CL\big(K_L+\exp(C m)\big).
+\end{equation}
+If $Y_L=O(1)$ and $K_L\to\infty$, then in probability and in $L^1$,
+\begin{equation}\label{eq:iso:constant}
+ \frac{\tau}{L K_L}\ \longrightarrow\
+                 \frac{\varrho_2}{\ln(91/5)} .
+\end{equation}
+In particular $T\sim\varrho_2 L\ln\ln L/\ln(91/5)$
+if $Y_L\asymp1$. For fixed $\lambda>0$ we have
+\[
+ \begin{array}{ll}
+ \ln(T/L)=L^{\,2-48\sigma/43+o(1)} & (0<\sigma<43/24),\\
+ T/L\longrightarrow\infty,\quad \ln(T/L)=L^{o(1)}
+                                      & (\sigma=43/24),\\
+ T\asymp L                             & (\sigma>43/24).
+ \end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+We prove the lower bounds first. Independent ordinary crossings
+in disjoint squares of side $\lfloor cL\rfloor$ at the bottom
+give survival to that height with probability arbitrarily close
+to one for small enough $c>0$. This handles bounded $m,K_L$.
+
+\emph{Persistence through many regions.}
+Choose $\theta\in(\varrho_1,\varrho_2)$. Place squares of side
+$\gamma L$ centred at $(L/2,j\theta L)$ for integers $j\ge1$,
+and a half-square at $j=0$, with integer roundings understood.
+Take $\gamma>0$ small so that the squares are disjoint and all
+distances between successive squares are in the band. If $m\to
+\infty$, take $l=\lceil D b\rceil$ and pack $k\asymp(L/l)^2$
+boxes in each full square. As in the last paragraph of the proof
+of \cref{thm:iso:retune}, for fixed large $D$ consecutive pairs
+satisfy \cref{lem:iso:groups} with failure probability at most
+$Ce^{-c k}$. The resulting components join through their common
+boxes, with no independence needed between consecutive tests.
+The half-square at the bottom attaches to the first component
+except with probability $Ce^{-cL/l}$, using disjoint boxes
+touching row zero and fresh links. Taking a union bound over
+$\lfloor e^{c k/2}\rfloor$ pairs proves survival to height
+$L\exp(c' m)$ with probability tending to one for small $c'>0$.
+
+\emph{Successive jumps to smaller clusters.}
+Suppose $K_L\to\infty$. Fix $0<\delta<x=5/48$ and put $X_-=x-\delta$,
+$P=(2-X_-)/X_-$. A set of mass $a_j L^2\pi(L)$ will mean
+at least this many sites in square $j$ connected to the bottom
+by the construction so far. In square zero such a set exists with
+probability at least $1-\epsilon$ for a sufficiently small fixed
+$a_0>0$. Indeed use a large fixed number of independent boxes
+of width proportional to $L$ touching the bottom and use the
+first part of the proof of \cref{lem:iso:groups}.
+
+Given this set, in square $j+1$ use disjoint boxes of width
+$l=\lfloor u L\rfloor$, where
+\[
+ u=\left(\frac{c_1 y a_j}{M(j+1)^2}\right)^{1/X_-},
+ \qquad a_{j+1}=c_2 u^{2-X_-}.
+\]
+Here $c_1,c_2>0$ are small fixed constants and $M$ is large.
+We check below that $l$ stays large. There are at least $c u^{-2}$
+boxes, each independently having a good crossing cluster reached
+by a link from the given set with conditional probability at least
+\[
+ c\min\{1,Y_L a_j u^2\pi(l)/\pi(L)\}.
+\]
+Indeed reveal only the flags in these new boxes and the indicated
+links. By \cref{lem:tri:ratio} the expected number of successes
+conditionally on the previous steps is at least
+$c\min\{u^{-2},y a_j u^{-X_-}\}\ge M(j+1)^2$.
+One success gives the required next mass by the same ratio
+bound. The conditional failure probabilities sum to less than
+$\epsilon$ when $M$ is large. Iterating the logarithm of the
+recursion gives
+\[
+ \ln(1/a_j)\le C(1+\ln(1/y))P^j
+\]
+because $\sum_{i\ge1}P^{-i}(1+\ln i)<\infty$.
+Thus up to $j=\lfloor(1-\epsilon)K_L/\ln P\rfloor$ all box
+widths are $L^{1-o(1)}$. This proves the lower bound involving
+$K_L$. Letting $\epsilon,\delta$ decrease to zero and $\theta$
+increase to $\varrho_2$ gives the lower bound in probability
+in \eqref{eq:iso:constant}, since $(2-x)/x=91/5$.
+
+\emph{Reaching a high row from one site.}
+Use the projection $h(x',t)=t+x'/2$ in the direction of the time
+axis in the Euclidean embedding. Each link increases $h$ by at
+most $\varrho_2L$. For fixed $\epsilon>0$ put
+$J=(\varrho_2+\epsilon)L$. Let $f_j$ be the supremum over
+starting sites of the probability of reaching a site at projection
+at least $jJ$ higher. We use $f_0\le1$.
+For any $1\le r\le r_*=\lfloor c_* b\rfloor$, with $c_*$ a
+sufficiently small fixed constant,
+\begin{equation}\label{eq:iso:fj}
+ f_{j+1}\le\pi(r)+C sF(r) f_j .
+\end{equation}
+In fact either the first ordinary segment reaches radius $r$
+in the grid norm or a link is needed. In the latter case the
+ordinary segment and first link gain at most $3r/2+\varrho_2L\le J$.
+For a simple path the segment, link indicator and continuation
+have disjoint witnesses. Sum the BK bound over the segment's
+endpoint using \cref{ext:arms}(c) and then over the link using
+its total weight $Cs$. The same proof works for finite paths to
+arbitrary targets by increasing finite volumes.
+
+Take $X=x+\delta<1/2$, $\omega=X/(2-X)$ and
+$H_j=\max(1,f_j/\pi(b))$. We have $sF(b)\le C y$ by
+\eqref{eq:iso:growth}. In \eqref{eq:iso:fj} take
+\[
+ r=\left\lfloor c_* b\max(1,yH_j)^{-1/(2-X)}\right\rfloor .
+\]
+This tends to infinity since $H_j\le 1/\pi(b)\le C b^X$.
+Use $\pi(r)/\pi(b)\le C(b/r)^X$ and
+$F(r)/F(b)\le C(r/b)^{2-2X}$ from \cref{lem:tri:ratio}. We get
+\[
+ H_{j+1}\le C\max(1,(yH_j)^\omega).
+\]
+For $y>0$ put $D=\ln(1/y)$. Iteration of
+$\ln H_{j+1}\le C+\omega(\ln H_j-D)_+$ gives
+\[
+ \ln H_j\le \frac{C}{1-\omega}+
+ \left(\omega^j\ln H_0-\frac{\omega(1-\omega^j)}{1-\omega}D\right)_+ .
+\]
+Since $\ln H_0\le C'\ln L$, it follows, also for $y=0$ directly,
+that
+\begin{equation}\label{eq:iso:jstar}
+ j_*=\left\lceil K_L/\ln(1/\omega)\right\rceil+C_0
+ \quad\Longrightarrow\quad f_{j_*}\le C\pi(b)
+\end{equation}
+for a sufficiently large fixed integer $C_0$.
+
+\emph{Reaching the actual bottom.}
+In the opposite direction one must hit row zero. Write $g(z)$
+for this probability and $U$ for the supremum of $\sum_z g(z)$
+over intervals of $L$ consecutive rows, extending $g$ by zero off
+the strip. Then
+\begin{equation}\label{eq:iso:g}
+ U\le C L^2\pi(b),\qquad g(z)\le C\pi(b)
+                 \quad\text{at heights greater than }r_* .
+\end{equation}
+For the first ordinary segment either pay
+$\pi(\min(t,r_*))$ at starting height $t$ (use one at zero),
+or sum over a displacement of norm at most $r_*$ followed by
+a link displacement and the remaining connection to the bottom.
+In this sum one can use the full-plane ordinary two-point function
+and the link probabilities on the full lattice. The resulting
+translation-invariant kernel has mass at most $CsF(r_*)\le1/4$
+for $c_*$ small by \eqref{eq:iso:growth}. A translate of any
+interval of rows contributes at most $U$. Summing the first
+term using \cref{lem:arm-consequences} gives
+$U\le C L^2\pi(b)+U/4$. For the pointwise bound, the link
+probability is at most $Cs/L^2$ and the possible landing sites
+are in boundedly many intervals of $L$ rows. Hence
+$g(z)\le\pi(r_*)+CsF(r_*) U/L^2$ above height $r_*$.
+This proves \eqref{eq:iso:g}. The different target conditions
+in \cref{eq:iso:jstar,eq:iso:g} account for there being only
+one factor $j_*$ in the time estimate below.
+
+\emph{Local events that obstruct a crossing.}
+Choose an integer $A>\varrho_2+3$ so every step changes the row
+by less than $AL$ in absolute value. Use a horizontal strip of
+rows with centre $v$ and half-height $2AL$, called the central
+strip. A simple path from below it to above it contains either
+an ordinary vertical crossing of this strip or a link with an
+endpoint in it. In the latter case both endpoints are within
+$3AL$ of $v$. Fix an integer $d\ge1$. At either endpoint consider
+paths starting there which reach grid radius $r_*$ from the
+beginning of one of their first $d$ ordinary segments. Require
+that each previous ordinary segment stay inside the ball of
+radius $r_*$ about its own beginning, and stop the successful
+segment at radius $r_*$. These are increasing path events, since
+the constraints refer only to the chosen path. Each has probability
+at most
+\[
+ \pi(r_*)\sum_{i=0}^{d-1}(C s F(r_*))^i\le C\pi(b),
+\]
+by the same BK expansion as in \eqref{eq:iso:fj}.
+
+Exclude the ordinary crossing, and for every link touching the
+central strip exclude disjoint occurrence of its indicator and
+these two path events from its ends. Denote the resulting event
+by $B_v$. It depends only on sites and links within $C_1dL$ rows
+of $v$. The ordinary crossing fails with probability at least a
+fixed constant by a horizontal closed crossing. Each excluded
+link event has probability at most $Cp_e\pi(b)^2$ by BK. All
+complements are decreasing, so Harris's inequality gives
+\begin{equation}\label{eq:iso:barrier}
+ \Pr(B_v)\ge c\exp[-C L^2s\pi(b)^2]\ge\exp[-C' m].
+\end{equation}
+Here every link probability tends uniformly to zero, and
+$L^2s\pi(b)^2=m sF(b)\le4m$.
+
+Place $v$ at least $C_2dL$ above the bottom and at least
+$j_*J+C_2dL$ below a target row $t$, for $C_2$ sufficiently
+large. If $B_v$ occurs but a path reaches height at least $t$
+from the bottom, take a simple such path and a link as above.
+On at least one side of this link the path must make $d$ further
+jumps with ordinary segments of radii less than $r_*$
+before them. Indeed if it stops sooner with only short segments,
+it cannot reach its target. After these jumps there is still more
+than $r_*$ to go on the bottom side, or a projection gain of at
+least $j_*J$ on the upper side, by increasing $C_2$ to allow
+also the projection error $L/2$. The two halves of the path are
+disjoint. Apply BK to the marked link, the first $d$ segments
+and jumps on the specified side, the continuation and the entire
+opposite side. By \cref{eq:iso:jstar,eq:iso:g}, summing over
+both choices of side and all marked links gives
+\[
+ \Pr(B_v,\ \tau>t)\le C L^2 s\pi(b)^2 4^{-d}\le C m4^{-d}.
+\]
+For $t=\lceil j_* J+u L\rceil$ with $u$ sufficiently large, take
+$d=\lfloor\sqrt u\rfloor$ and choose $\asymp\sqrt u$ admissible
+centres with disjoint determining regions. By independence in
+\eqref{eq:iso:barrier} and the last union bound,
+\begin{equation}\label{eq:iso:tail-bound}
+ \Pr(\tau>t)\le
+ \exp[-c\sqrt u\exp(-C m)]+C m\sqrt u\,4^{-\lfloor\sqrt u\rfloor}.
+\end{equation}
+Integration gives $\E\tau\le j_* J+CL\exp(Cm)$.
+Markov's inequality proves the upper estimate for each fixed
+quantile. For bounded $Y_L$, $m$ is bounded as well. Let
+$\epsilon,\delta\downarrow0$ in the expectation bound and use
+the lower bound in probability already proved. This gives
+\eqref{eq:iso:constant} also in $L^1$, by bounding the negative
+part of the difference from the limiting constant first.
+Finally \cref{ext:onearm} gives $b=L^{24\sigma/43+o(1)}$ below
+$43/24$, $b=L^{1+o(1)}$ and $K_L\to\infty$ at equality, and
+$b=L$, $K_L=O(1)$ above it. This proves the stated powers.
+\end{proof}
+
+\begin{corollary}[Storage above the ordinary threshold]\label{cor:iso:ordered}
+For fixed $1/2<q<1$ and $\lambda>0$,
+\[
+                         \ln T\asymp L+L^{2-\sigma}.
+\]
+\end{corollary}
+
+\begin{proof}
+A completely closed row with no potential link jumping across
+it has probability at least $\exp[-C(L+sL^2)]$. Indeed at most
+$CL^2$ possible lower endpoints have to be considered, each
+contributing at most $Cs$ to the negative log probability.
+Such tests at spacings $3AL$ are independent and each success
+blocks survival. This gives the upper bound. For the lower bound,
+ordinary vertical crossings of $L$ by $2L$ rectangles at spacings
+$L$ join through horizontal crossings of the overlaps. Their
+failure probabilities are at most $Ce^{-cL}$ by closed-site
+duality and \cref{ext:nearcritical}(c). When $\sigma<1$ repeat
+the first lower bound in \cref{thm:iso:storage} with
+$l=\lceil D/\sqrt{s}\rceil$ and the supercritical version of
+\cref{lem:iso:groups}. Now $k\asymp sL^2$ and
+$k p_0 l^4\ge cD^2$ for fixed large $D$. This gives the other
+term.
+\end{proof}
+
+\section{Rare jumps below the ordinary threshold}\label{sec:iso:rare}
+
+Keep the storage convention of \eqref{eq:iso:height}, with fixed
+$0<q<1/2$ and $\lambda>0$. Each additional jump now costs a
+factor of order $L^{-\sigma}$ in probability, but there are
+order $L$ possible starting sites. This leads to a sequence of
+changes at $\sigma=1,1/2,1/3,\ldots$ in the number of jumps
+available to the longest surviving path.
+
+Write $\mathbb H=\Z\times\Z_{\ge0}$ and set
+\[
+ B_q=\sum_{j\ge0}\Pr_q^{\mathbb H}\big((0,j)\conn\text{row zero}\big),\qquad
+ W(z)=\mathbf1_{\{\varrho_1\le\abs{\iota(z)}\le\varrho_2\}}
+                          \abs{\iota(z)}^{-2-\sigma},
+\]
+where the connections in $B_q$ are ordinary and $W$ vanishes off
+the band, including at zero. For $k\ge1$
+put $z_0=(x_0,0)$, $z_i=(x_i,t_i)$ and
+\begin{equation}\label{eq:iso:poisson}
+ \Lambda_k(u)=\lambda^k B_q \chi(q)^{k-1}q
+  \int_0^1\int_{([0,1]\times[0,\infty))^k}
+     \mathbf1_{\{t_k>u\}}\prod_{i=1}^k W(z_i-z_{i-1})
+              \,\dd z_1\cdots\dd z_k\,\dd x_0 .
+\end{equation}
+Here $\chi(q)$ is the ordinary full-plane susceptibility, with
+zero contribution for a closed starting site. Set $d_0=0$ and
+\[
+ d_k=\max_{\substack{-1\le a\le1\\3a^2\le4(k\varrho_2)^2}}
+       \left(\sqrt{(k\varrho_2)^2-3a^2/4}-a/2\right).
+\]
+This is the largest height attainable by $k$ jumps in the rescaled
+strip. Indeed a total displacement $(a,t)$ has squared Euclidean
+length $(t+a/2)^2+3a^2/4\le(k\varrho_2)^2$. Equal increments
+attain the maximum by choosing the starting column appropriately.
+The heights $d_k$ increase strictly. Decreasing the maximizing
+displacement slightly permits all increments to be strictly
+inside the band and all columns and positive heights to be interior.
+It follows that $\Lambda_k(u)>0$ for $0\le u<d_k$. These functions
+are continuous by integration over a bounded domain.
+
+\begin{theorem}[Distribution of the last occupied height]\label{thm:iso:rare}
+The following limits hold for the lifetime with storage.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $1/(k+1)<\sigma<1/k$ with integer $k\ge1$, then
+$\tau/L\to d_k$ in probability and in $L^1$.
+\item At $\sigma=1/k$ with integer $k\ge1$, $\tau/L$ converges
+in distribution, with convergence of the mean, to a variable
+with distribution function
+\[
+ G_k(u)=
+ \begin{cases}
+ 0 & u<d_{k-1},\\
+ \exp[-\Lambda_k(u)]&u\ge d_{k-1}.
+ \end{cases}
+\]
+At $\sigma=1$ quantiles of levels $a\le\exp[-\Lambda_1(0)]$
+are of order $\ln L$, and those of higher levels are of order $L$.
+\item If $\sigma>1$, every fixed quantile is of order $\ln L$,
+whereas
+\[
+ \E\tau\asymp \ln L+L^{2-\sigma},\qquad
+ \E\tau\sim L^{2-\sigma}\int_0^\infty\Lambda_1(u)\,\dd u
+                   \quad(1<\sigma<2).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Contract the ordinary open clusters. A path from row zero to a
+site of maximum height may be taken simple on this contracted
+graph and started at its last cluster touching row zero.
+Finiteness follows, for instance, from the closed-row tests in
+\cref{cor:iso:ordered}. For a path of $j$ links write $a_i,b_i$
+for the departure and arrival sites of link $i$. A chain specifies
+all $j$ oriented pairs. Its initial cluster touches row zero and
+the other $j$ clusters are distinct from it and one another and
+do not touch row zero. Require $b_i$ and $a_{i+1}$ in the same
+ordinary cluster. Count a chain once irrespective of the choice
+of ordinary paths.
+
+\emph{Exponential bounds on ordinary segments.}
+By \cref{ext:nearcritical}(c), the ordinary two-point function
+$\tau_q(z)$ in the plane satisfies
+$\sum_z e^{\kappa\norm z}\tau_q(z)<\infty$ for some $\kappa>0$.
+For every $j\ge0$, the probability of reaching height at least
+$t$ by a chain of $j$ links followed by any ordinary segment is
+at most
+\begin{equation}\label{eq:iso:chain-tail}
+              CL (Cs)^j e^{-\kappa(t-jAL)_+}.
+\end{equation}
+Here and below $A>\varrho_2+3$ is fixed. Sum from all bottom
+sites and use BK on the disjoint ordinary connections and link
+indicators, with the exponential weight on each ordinary
+displacement. The sum of the lengths of these displacements
+is at least $(t-jAL)_+$. This same estimate with $t=0$ bounds
+the expected number of chains. Requiring any ordinary segment
+to have displacement at least $r$ gives a further factor
+$e^{-\kappa r}$ in that expectation. An excursion of the
+ordinary cluster of an endpoint to radius $r$ instead costs
+$Ce^{-c r}$, for fixed $j$. Indeed on this segment use the
+minimum of the two-point and arm bounds, bounded by their
+geometric mean, before summing. This applies with a disjoint
+witness inside the cluster, also for the first or last cluster.
+In particular, for fixed $j$, with negligible error compared
+with $L^{1-j\sigma}$ we may count in a rectangle of height
+$(j+2)AL$ and ignore all clusters used by a chain with diameter
+exceeding $C\ln L$, taking $C$ large. Summing \eqref{eq:iso:chain-tail}
+over $j$ gives uniform integrability of $\tau/L$. To see this,
+keep $j\le j_0$ with $j_0>2/\sigma$ for the exponential tail above
+$j_0 AL$. Integrating the other terms in units of $L$ costs at
+most $CL\sum_{j>j_0}(j+1)(Cs)^j=o(1)$.
+
+\emph{Counting a fixed number of jumps.}
+Let $Z_k(u)$ count active chains with $t(b_k)>uL$, where $t(b)$
+denotes the row of $b$. We claim
+\begin{equation}\label{eq:iso:chain-mean}
+ \frac{\E[Z_k(u)\mid\text{flags}]}{L^{1-k\sigma}}
+            \longrightarrow \Lambda_k(u)
+      \qquad\text{in probability and in mean},\quad u\ge0.
+\end{equation}
+Here is a detailed justification of the spatial averages in this
+calculation. Restrict first to the rectangle just described and
+use ordinary clusters in that rectangle. From bottom to top the
+three relevant counting measures at positions $z/L$ are
+\[
+ \frac1L\sum_{z:\,z\conn\text{bottom}}\delta_{z/L},\qquad
+ \frac1{L^2}\sum_z |C_{\rm ord}(z)|\,\delta_{z/L},\qquad
+ \frac1{L^2}\sum_{z\ {\rm open}}\delta_{z/L}.
+\]
+The first converges to $B_q\,\dd x\,\delta_0(\dd t)$, the second
+to $\chi(q)\,\dd x\,\dd t$ and the third to $q\,\dd x\,\dd t$
+in probability against continuous functions. Use clusters
+restricted to a fixed radius $r$ first. Only $O(r)$ rows contribute
+to the first measure and, excluding $O(r)$ columns at the sides,
+each weight has its half-plane law. For the second and third
+measures the boundary contributes $O_r(1/L)$. The interior
+expectations give Riemann sums, and each weight is bounded and
+independent of all but $O_r(1)$ others. Thus the variances tend
+to zero. The tails omitted by truncation tend to zero in mean
+by exponential decay, summing also over the height for the first
+measure. The total masses have bounded moments of every fixed
+order. For the first, apply the triangle inequality in each
+$L^p$ space and sum $Ce^{-ct/p}$ over heights. For the second
+use the exponential tail for the cluster radius and the quadratic
+bound on its volume.
+
+Multiply the first measure, $k-1$ copies of the second and one
+copy of the third. Each intermediate site $b_i$ permits
+$|C_{\rm ord}(b_i)|$ choices of $a_{i+1}$, all within $o(L)$
+of $b_i$ except on an event of vanishing probability by exponential
+decay and a union bound. Each link contributes
+$\lambda L^{-2-\sigma} W((b_i-a_i)/L)$ up to a uniform relative
+error tending to zero on the band. Thus the net factor is
+$L^{1-k\sigma}$, and the remaining integral converges to
+\eqref{eq:iso:poisson}. Indeed products converge on rectangles
+whose boundaries have zero limiting mass, hence on bounded
+functions continuous except on a limiting null set by approximation.
+The band boundaries, final height equality, coincident clusters
+and extra visits to bottom clusters can be discarded this way.
+The last two exceptions are confined, with probability tending
+to one, to vanishing neighbourhoods of coincident positions or
+of height zero at a positive-index position. Uniform integrability
+follows by the moment bounds on the total masses. Passing back
+to the strip changes the normalized count negligibly in mean by
+the ordinary excursion bound. If two clusters in the rectangle
+merge outside, at least one must reach the upper edge, requiring
+such an excursion. This proves \eqref{eq:iso:chain-mean}.
+
+\emph{Fluctuations.}
+Condition on flags in the rectangle with all cluster diameters
+at most $C\ln L$. This condition has probability tending to one,
+with any prescribed polynomial rate by taking $C$ large. Chains
+with no common link are conditionally independent. For a fixed
+list of chains, consider a further chain sharing at least one of
+their unoriented links. Fix the position and orientation of such
+a link, then extend in both directions. Each already used link
+has boundedly many choices for fixed list size and $k$. For
+each new link, summing its probability given the adjoining
+cluster costs at most $C_k(\ln L)^2s=o(1)$. Thus the sum of
+conditional extension weights is bounded, and is $o(1)$ if
+at least one link must be new. In particular any second distinct
+chain overlapping the first must use a new link, since the first
+chain on distinct clusters has only one orientation starting
+at a bottom cluster.
+
+Write $\mu$ for the conditional mean in the rectangle. This gives
+$\operatorname{Var}(Z_k(u)\mid\text{flags})\le\mu(1+o(1))$
+there. If $k\sigma<1$ and $u<d_k$ the count is positive with
+probability tending to one. If $k\sigma=1$, the conditional
+factorial moments of fixed order $h$ are $\mu^h+o(1)$ whenever
+$\mu$ is bounded. Indeed order an overlapping distinct pair
+first, then sum the remaining chains at cost at most $\mu+O(1)$
+each. For the product of separate weights in $\mu^h$ the same
+bound removes overlaps, including a repeated chain which carries
+an extra factor bounded by the maximum link probability.
+The finite inclusion-exclusion bounds, first at fixed order
+and then with the order tending to infinity, yield
+$\Pr(Z_k(u)=0)\to\exp[-\Lambda_k(u)]$, using
+\eqref{eq:iso:chain-mean}. The errors from leaving the rectangle
+vanish by \eqref{eq:iso:chain-tail}.
+
+When $k\sigma>1$ there are no such chains with high probability.
+For any fixed number $j$ of jumps, with high probability every
+attained height is at most $Ld_j+o(L)$ by the diameter bound
+and the displacement calculation defining $d_j$. At a threshold
+$u>d_{k-1}$ the last ordinary segment of a $k$-jump chain changes
+the rescaled height by $o(1)$, so one can bracket the event by
+using $u\pm\epsilon$ in $Z_k$ and then send $\epsilon$ to zero.
+Together with uniform integrability these facts prove (a) and
+the distribution and mean statements in (b).
+
+\emph{One jump and the atom at zero.}
+A straight open column of height $c\ln L$ occurs with probability
+tending to one for sufficiently small $c>0$ by independence.
+With no jumps the upper tail is at most $CL e^{-\kappa t}$.
+For $\sigma>1$ at least one jump is available with probability
+$O(Ls)=o(1)$. These observations settle the quantiles in (c).
+The integrated tails with at least two jumps are $O(L^2s^2)$
+by \eqref{eq:iso:chain-tail}. For one jump the conditional mean
+in \eqref{eq:iso:chain-mean} is bounded by $Cs$ times the number
+of sites connected ordinarily to row zero. Its second moment
+is $O((Ls)^2)$ by the mass bound above. Distinct one-jump
+chains use distinct links, so the probability of at least one
+equals its mean up to $O((Ls)^2)$. The same statement holds
+for the expected maximum arrival height in units of $L$ after
+integration over $0\le u\le2A$. The part above $2A$ is exponentially
+small by \eqref{eq:iso:chain-tail}. The added ordinary height
+after one jump has expectation at most $CLs$ by summing the
+ordinary excursion bound, and the ordinary height with no jumps
+has expectation $O(\ln L)$. Thus for $1<\sigma<2$ the integrated
+first moment gives the claimed equivalent, by bounded convergence
+applied to the normalized expected counts. For $\sigma\ge2$
+the ordinary logarithm dominates the upper bound as well.
+
+At $\sigma=1$ convergence in distribution suffices for levels
+above the atom. For the exact level of the atom let
+$T_0=\lceil C_0\ln L\rceil$. Given the flags, let $V$ be the
+sum of $\lambda\abs{a-b}^{-3}$ over all eligible one-jump pairs
+from an ordinary bottom cluster to a different cluster, disjoint
+from the bottom, reaching height $T_0$ or higher. The probability
+of no such active pair is $\E e^{-V}\ge e^{-\E V}$. We claim
+\[
+             \E V\le\Lambda_1(0)-cT_0/L+O(1/L).
+\]
+For arrivals at or above $T_0$, BK bounds the flag probability
+by $q$ times the half-plane probability that the departure site
+connects to the bottom. For departures in row $j$, after summing
+over the departure column and both arrival coordinates the
+rescaled kernel gives
+\[
+ \lambda\int_0^1\int_{[0,1]\times[T_0/L,\infty)}
+       W(z-(x,0))\,\dd z\,\dd x + O((1+j)/L).
+\]
+Indeed the kernel is bounded and smooth away from the two band
+boundaries, whose neighbourhoods of thickness $v\le1$ have
+volume $O(v)$ on the bounded domain in question. The error
+allows for the shift by $j/L$ and the Riemann sum. It sums to
+$O(1/L)$ with the exponentially decaying half-plane weights.
+Removing the first $T_0/L$ of arrival heights subtracts at least
+$cT_0/L$ because $\varrho_1<\min(1,\varrho_2)$ allows a positive
+interval of horizontal lengths. For arrivals in row $i<T_0$
+use the additional arm bound $Ce^{-c(T_0-i)}$ in place of $q$.
+Each such row costs at most $C/L$ times this factor, proving
+the claim. Paths with two or more jumps cost $O(1/L)$ by
+\eqref{eq:iso:chain-tail}, and paths without jumps cost $O(1/L)$
+by taking $C_0$ large. Consequently $\Pr(\tau\le T_0)\ge
+e^{-\Lambda_1(0)}$ for all sufficiently large $L$. The straight
+columns give the matching logarithmic lower bound.
+\end{proof}
+
+\section{The displacement of both bulk thresholds}\label{sec:tri:bulk}
+
+In the two homogeneous experiments of
+\cref{thm:bulk-shift,prop:iso:tail} the lower cutoff $R$ on
+lengths tends to infinity. In either case let $s_R$ be the
+corresponding sum of link probabilities at a site of the plane,
+and $\Delta_R$ the decrease of the threshold from $1/2$.
+Put $\beta=\alpha-1$ for same-row links and $\beta=\sigma$ for
+isotropic links. In both cases $s_R\asymp\lambda R^{-\beta}$.
+For the isotropic lower bound it suffices to count displacements
+in $[2R,3R]\times[0,R]$. Use $F,r$ of \eqref{eq:iso:scales}
+and put
+\[
+ Y_R=s_RF(R),\qquad b_R=\min\{l\ge1:s_R F(l)\ge1\}.
+\]
+Unlike the definition for a finite box, $b_R$ here can exceed $R$.
+
+\begin{theorem}[Two-sided bulk shift]\label{thm:tri:bulk}
+For either geometry, fixed $\beta,\lambda>0$ and $R$ large,
+\[
+ \Delta_R\asymp
+ \begin{cases}
+ Y_R r_R &Y_R\le1,\\
+ r_{b_R}&Y_R>1 .
+ \end{cases}
+ \qquad
+ \Delta_R=
+ \begin{cases}
+ R^{-18\beta/43+o(1)}&\beta<43/24,\\
+ R^{-3/4+o(1)}&\beta=43/24,\\
+ R^{25/24-\beta+o(1)}&\beta>43/24.
+ \end{cases}
+\]
+In particular, for $\beta<43/24$ the ordinary susceptibility at
+the new threshold is comparable with $1/s_R$ in both geometries.
+\end{theorem}
+
+For a weak tail the shift comes from the effect of long links on
+connectivity at scale $R$, measured in units of the window $r_R$.
+For a strong tail one needs the smaller length $b_R$, where
+a typical cluster reached from a uniformly chosen site has
+\emph{mean} size of order $1/s_R$ if it is restricted to that
+scale. The argument for the weak tail needs a comparison that
+keeps track of connections already present before a link is
+added. We give the proof in \cref{app:nc:tri} together with this
+comparison for independent bonds.

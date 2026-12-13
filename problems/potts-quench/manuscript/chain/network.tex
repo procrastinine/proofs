@@ -1,0 +1,168 @@
+\section{The first gap in every colour charge}\label{sec:colour-gap}
+
+Here the graph need not be a ring. Let $V$ be a nonempty finite set,
+$E$ a finite list of pairs in $V$, and $q\ge2$ an integer. In the basis
+of configurations $a\in(\mathbb Z/q\mathbb Z)^V$ let
+$D_{ij}(a)=q\mathbf1_{\{a_i=a_j\}}-1$. Write $R_i$ for the matrix of
+ones on site $i$ tensored with the identity elsewhere. Consider
+\[
+ H=-\sum_{ij\in E}J_{ij}D_{ij}-\sum_{i\in V}h_i(R_i-I),
+ \qquad J_{ij}\ge0,\quad h_i>0.
+\]
+Its ground vector $\Omega$ can be chosen strictly positive and of norm
+one. Indeed after a scalar shift the negative Hamiltonian is nonnegative
+and irreducible. The positive choice is invariant under global colour
+permutations and all spatial symmetries of the couplings. Write $E_0$
+for its energy, $E_1$ for the least strictly larger energy and $\Pi_1$
+for the corresponding spectral projection.
+
+\begin{theorem}\label{thm:colour-gap}\leanmark{Lean}{thm:colour-gap}
+For every nonzero centred function $\sigma$ of one colour, real or
+complex, the uniform spin $M_\sigma(a)=\sum_{i\in V}\sigma(a_i)$ satisfies
+\[
+                 \|\Pi_1 M_\sigma\Omega\|>0 .
+\]
+Consequently $E_1$ occurs in every nontrivial charge of global cyclic
+colour addition, in the subspace invariant under every spatial symmetry
+of the couplings. In particular the first excited space has dimension
+at least $q-1$. On a uniform ring there is a zero-momentum state in each
+of these charges at the first gap.
+\end{theorem}
+
+We first give the estimate that makes all bounded diagonal measurements
+comparable with a uniform spin. On a finite classical Potts graph take
+arbitrary nonnegative edge odds $w_e$ and the spin weight
+$\prod_{e=uv}(1+w_e\mathbf1_{\{a_u=a_v\}})$. Expanding it gives the
+random-cluster law of weight $q^{k(\omega)}\prod_{e\in\omega}w_e$, where
+$k$ counts components. Given the open edges $\omega$, each component has
+one independent uniform colour. We allow an initial partition of the
+vertices, counted as identifications in both descriptions. Use $\phi$
+for the edge law and $p_{uv}=\phi(u\leftrightarrow v)$ for its
+connectivities.
+
+\begin{lemma}\label{lem:block-mixing}\leanmark{Lean}{lem:block-mixing}
+For real functions $f,g$ of the spins on lists $X=(x_i)_{i=1}^k$ and
+$Y=(y_j)_{j=1}^l$ respectively,
+\[
+ |\operatorname{Cov}(f,g)|
+ \le (2+2kl)\|f\|_\infty\|g\|_\infty
+          \sum_{i,j}p_{x_i y_j}.
+\]
+The lists may overlap and may have repeated entries.
+\end{lemma}
+
+\begin{proof}
+Write $C_{ab}=\mathbf1_{\{a\leftrightarrow b\}}$ for a connection test
+on vertices $a,b$. We claim
+\begin{equation}\label{eq:wire-cross}
+ 0\le\operatorname{Cov}_\phi(C_{ab},C_{uv})\le p_{ua}+p_{ub}.
+\end{equation}
+We recall two finite random-cluster comparisons. Given the states of
+all other edges, the odds of opening $e$ are $w_e$ if its ends are
+already connected and $w_e/q$ otherwise. The same monotonicity holds
+when only some edges have been revealed. Indeed, conditioned on a
+partial record, the remaining law uses the partition induced by the
+record. Updating the remaining edges cyclically with common uniforms
+preserves the order for two ordered partitions and converges to the
+respective conditional laws. Edges of zero odds are fixed closed, and
+on the rest the chain sampled after each sweep is strictly positive.
+The law is also positively associated, as follows by induction on the
+number of edges. Conditional covariances of increasing functions after
+one reveal are nonnegative by induction, and their conditional means
+increase by the comparison just given.
+
+Let $\phi'$ impose one further identification $a=b$. Couple the two
+laws by revealing edges incident to the component of $a$ in the upper
+record, always opening in order. At every step the two partitions agree
+off this component. When it has no more incident edges to explore, the
+remaining law is identical in both copies, because the difference within
+the explored component contributes only a constant factor to the weight.
+The test $C_{uv}$ therefore agrees unless the upper exploration reaches
+$u$. Thus
+\[
+       0\le p'_{uv}-p_{uv}\le p'_{ua}.
+\]
+The unnormalised change of density, up to a constant, is
+$W=1+(q-1)C_{ab}$. Adding the identification can also create a connection
+at fixed open edges. Since this second effect is nonnegative,
+\[
+ (q-1)\operatorname{Cov}_\phi(C_{ab},C_{uv})
+ \le \phi(W)(p'_{uv}-p_{uv})
+ \le \phi\big(W\mathbf1_{\{u\leftrightarrow a\ \mathrm{or}\ u\leftrightarrow b\}}\big)
+ \le (q-1)(p_{ua}+p_{ub}).
+\]
+For the last step, when $C_{ab}=1$ either both connections hold or
+neither does, and $q\le2(q-1)$. Otherwise $W=1$. This proves
+\eqref{eq:wire-cross}.
+
+Put $F=\mathbb E(f\mid\omega)$, $G=\mathbb E(g\mid\omega)$ and
+$U_X=\sum_{i,i'}C_{x_i x_{i'}}$, with the analogous definition of
+$U_Y$. The conditional mean $F$ depends only on the partition induced
+on $X$. Any proper coarsening of this partition increases $U_X$ by at
+least two, because both orders of a newly connected pair occur. Hence
+$\|f\|_\infty U_X\pm F$ are increasing, as are the two corresponding
+functions for $Y$. Adding the positive-association inequalities for
+equal signs, and separately for opposite signs, gives
+\[
+ |\operatorname{Cov}_\phi(F,G)|
+ \le\|f\|_\infty\|g\|_\infty\operatorname{Cov}_\phi(U_X,U_Y)
+ \le 2kl\|f\|_\infty\|g\|_\infty\sum_{i,j}p_{x_i y_j}.
+\]
+The last inequality sums \eqref{eq:wire-cross}. The conditional covariance
+vanishes if no component meets both lists, by independence of the
+component colours. Its absolute value is at most
+$2\|f\|_\infty\|g\|_\infty$ on the remaining event. A union bound and
+total covariance complete the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:colour-gap}]
+For real centred $\sigma$ put $v_\sigma=q^{-1}\sum_c\sigma(c)^2$.
+Given the open edges, the conditional mean of
+$\sigma(a_i)\sigma(a_j)$ is $v_\sigma C_{ij}$. Thus the sum on the
+right of Lemma~\ref{lem:block-mixing} is exactly the covariance of the
+two collective spins divided by $v_\sigma$.
+
+Apply the lemma to two rows of a periodic Euclidean-time mesh, separated
+by intervals $t,u>0$. To specify this step, on an interval of size $d$
+use the row with entries
+\[
+ K_d(b,a)=
+ \prod_{i\in V}\big(\mathbf1_{\{a_i=b_i\}}+d(h_i+d)\big)
+ \prod_{ij\in E}\big(1+dJ_{ij}q\mathbf1_{\{a_i=a_j\}}\big).
+\]
+Up to positive scalars these are classical ferromagnetic weights with
+vertical odds $1/(d(h_i+d))$ and horizontal odds $dJ_{ij}q$. The
+derivative at zero is $(\sum J_{ij}+\sum h_i)I-H$. Hence powers on
+either arc converge, up to scalars cancelling from expectations, to
+$U(s)=e^{-s(H-E_0)}$ at that arc length $s$. For diagonal $f,g$ the
+limiting two-row expectation is
+$\operatorname{Tr}(U(u)fU(t)g)/\operatorname{Tr}(U(u+t))$.
+The same comparison applies if the two arcs are products of such
+evolutions with different couplings. Now use constant couplings and
+send $u$ to infinity. Then $U(u)$ converges to the ground projection,
+and the uniform spin has zero ground mean by colour symmetry. For
+real $f$ with zero ground mean we obtain
+\begin{equation}\label{eq:gap-comparison}
+ v_\sigma\,|\langle f\Omega,U(t)f\Omega\rangle|
+   \le (2+2|V|^2)\|f\|_\infty^2
+                    \langle M_\sigma\Omega,U(t)M_\sigma\Omega\rangle .
+\end{equation}
+Take a real unit eigenvector $\psi$ at $E_1$ and set
+$f(a)=\psi(a)/\Omega(a)$. It is bounded at fixed size and has zero
+ground mean. Multiplying by $e^{t(E_1-E_0)}$ and sending $t$ to infinity
+proves the asserted positivity. No bound on $\|f\|_\infty$ uniform in
+volume is needed. The projection is real, so a nonzero real or imaginary
+part suffices for complex $\sigma$.
+
+If global colour addition acts on kets by $a\mapsto a+1$, take
+$\sigma(c)=\zeta^{-c}$ for any $\zeta^q=1$ with $\zeta\ne1$.
+The vector $M_\sigma\Omega$ has eigenvalue $\zeta$ under this addition,
+and all the stated spatial symmetries fix it. The same is true of its
+nonzero spectral projection since these symmetries commute with $H$.
+\end{proof}
+
+For the chains with commuting Potts transfers, take a common eigenbasis
+also diagonalizing cyclic colour addition. The projection onto $E_1$
+contains at least one such line of momentum zero and the given charge
+with nonzero spin matrix element. In particular a lower bound on the
+first charged energy is already a lower bound on every excitation.

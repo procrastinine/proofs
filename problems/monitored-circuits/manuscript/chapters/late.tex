@@ -1,0 +1,586 @@
+\chapter{Typical and average entropies}\label{sec:spectral-law}
+
+In this chapter we take the dimension limit first. At early times
+many eigenvalues share the weight. At late times the second
+eigenvalue is usually tiny, but its rare large values determine
+the mean entropy. The same law of a finite set of test vectors
+gives access to both regimes.
+
+\section{A finite matrix calculation for the limit}\label{sec:law}
+
+Fix a time $t>0$. In this section $x=x(t)$ has its unweighted
+law $\Q$. The law at this time for $r$ probes can be written
+\begin{equation}\label{eq:probes}
+           G_r=\sum_{i\ge1}x_i z_i z_i^\dagger,
+\end{equation}
+where $z_i$ are independent standard complex Gaussian vectors of
+dimension $r$, independent of $x$. Indeed this representation
+holds by diagonalizing $H_j$ before taking the limit, and the
+conditional expected trace of a tail is $r$ times its weight.
+Thus \cref{lem:replace} identifies the law of the eigenvalues of
+\eqref{eq:probes} with that from \eqref{eq:model}. Both matrix
+laws are invariant under conjugation, so they agree as matrix
+laws. We can use the same Gaussian array for all $r$ at this time.
+
+\subsection{Volumes and a density}
+
+We include details of the spectral calculation. The matrices in
+\eqref{eq:model} lead to the Gaussian drift ensemble of
+multiplicative Brownian motion studied in~\cite{ahn}. For $G>0$
+write $D_j(G)$ for the determinant of its leading $j$ by $j$
+principal submatrix, $D_0=1$, and $d_j(G)=D_j(G)/D_{j-1}(G)$.
+
+\begin{proposition}[Law of the probes]\label{prop:probes}
+The $r$ variables $\ln d_j(G_r)$ are independent Gaussians
+of means $c_j t$ and variance $t$, where $c_j=1/2-j$.
+In particular $G_r$ is positive definite almost surely.
+For $y_1>\cdots>y_r$ the ordered log eigenvalues have density
+\begin{equation}\label{eq:density}
+  \frac{\Delta(y)}{\Delta(tc)}
+       \det[\phi_t(y_i-tc_j)]_{i,j=1}^r,\qquad
+   \Delta(y)=\prod_{i<j}(y_i-y_j),\quad
+   \phi_t(v)=\frac{e^{-v^2/(2t)}}{\sqrt{2\pi t}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the martingale update \eqref{eq:alt}, which preserves
+conjugation invariance in law from the identity. If $G=C^\dagger C$,
+the new matrix has the conditional law of
+$C^\dagger(I+\sqrt h\,Y)C$ by invariance. Orthogonalize the
+columns of $C$ in order. The simultaneous multipliers of the
+$D_j$ are thus the leading principal determinants of a fresh
+$I+\sqrt h\,Y$. With $Y_j$ the leading block, the change of
+$\ln d_j$ is
+\[
+ \sqrt h\,Y_{jj}-\tfrac h2(\tr Y_j^2-\tr Y_{j-1}^2)+O_r(h^{3/2}).
+\]
+The diagonal entries have identity covariance, and $\E\tr Y_j^2=j^2$.
+Expanding the joint characteristic function to order $h$ and
+multiplying gives the stated Gaussian law. In particular the
+limiting determinant is positive. Since this holds for every $r$,
+\eqref{eq:probes} proves the infinite rank assertion of
+\cref{thm:entropy} at each fixed time.
+
+We derive the passage from these logarithms to the ordered
+spectrum. For a positive matrix with distinct eigenvalues
+$\lambda_i$ let $y_i=\ln\lambda_i$. Put $b_j=r-j$ for this
+calculation. For a uniform unitary $U$ one has
+\begin{equation}\label{eq:sphere}
+   \E_U\prod_{j=1}^r d_j(U^\dagger G U)^{s_j}
+     =\frac{\Delta(b)}{\Delta(s+b)}
+         \frac{\det[e^{(s_j+b_j)y_i}]}{\Delta(e^y)} .
+\end{equation}
+Values at coincidences are by continuity. To check the identity,
+the eigenvalues $v_i$ of the leading block of size $r-1$
+interlace $\lambda_i$ and have density
+$(r-1)!\Delta(v)/\Delta(\lambda)$ there. In fact the squared
+coordinates $w_i$ of the omitted unit vector in an eigenbasis
+are uniform on the simplex by independent exponentials, and
+\[
+ \frac{\prod_{i<r}(z-v_i)}{\prod_{i\le r}(z-\lambda_i)}
+              =\sum_i\frac{w_i}{z-\lambda_i}.
+\]
+This follows by the cofactor formula. The residues invert the map
+on the interlacing region. The Jacobian in the first $r-1$
+residues is $\Delta(v)/\Delta(\lambda)$ by differentiating them
+and using the Cauchy determinant (multiply by the common denominator,
+factor the two alternating products and compare one residue).
+Conditional on its eigenvalues the block is uniformly conjugated
+by invariance. Factor out $(\det G)^{s_r}$ and use induction with
+exponents $s_j-s_r$ for $j<r$. The factor $\Delta(v)$ cancels
+and each row integrates over $[\lambda_{i+1},\lambda_i]$.
+The antiderivatives are
+$v^{s_j-s_r+b_j}/(s_j-s_r+b_j)$. Taking adjacent differences
+in a determinant with last column one gives precisely
+\eqref{eq:sphere}, including the factor
+$\Delta(b)/\Delta(s+b)$. The case $r=1$ starts the induction.
+
+The proposed density \eqref{eq:density} is nonnegative since the
+ordered drifts are equally spaced, so factoring out exponentials
+leaves $\Delta(e^y)$. It integrates to one by expanding the
+determinants, extending the symmetric integrand to $\R^r$ with
+factor $1/r!$, and integrating monomials against the Gaussians.
+Their moments are monic polynomials in the means. To integrate
+\eqref{eq:sphere} against this density, use $c_j=b_j+1/2-r$.
+Cancellation of $\Delta(e^y)$ leaves a common Gaussian in each
+row, of centre $(1/2-r)t$, times the alternating determinant
+in \eqref{eq:sphere} and $\Delta(y)$. Completing the squares
+shifts the centres to $(c_j+s_j)t$. Relative to $s=0$, the
+Vandermonde of the new means contributes
+$\Delta(s+b)/\Delta(b)$, which cancels the prefactor. The result
+is $\exp(t\sum_j(c_js_j+s_j^2/2))$, as required.
+
+Here the transform determines the law even at repeated eigenvalues.
+Indeed the logarithms of the pivots have all exponential moments,
+so by invariance the diagonal entries have all positive moments.
+The determinant has all negative moments. Thus the extreme
+eigenvalues and their reciprocals have all positive moments.
+We may use $s_j=-b_j+i\xi_j$ in \eqref{eq:sphere}. After multiplying
+by $\Delta(s+b)/\Delta(b)$ this gives the Fourier determinant
+divided by $\Delta(e^y)$. To test any smooth compactly supported
+symmetric function $f(y)$, expand $f(y)\Delta(e^y)$ by Fourier
+inversion and antisymmetrize, replacing the exponential by the
+Fourier determinant divided by $r!$. Division by $\Delta(e^y)$
+gives $f$ also at coincidences by continuity. The exchange of
+expectation and integration follows from \eqref{eq:sphere}, since
+the absolute value of the quotient is bounded by a polynomial
+in $\xi$ times the orbital average at $s=-b$, which is integrable
+in the matrix law. This proves uniqueness and the formula.
+\end{proof}
+
+\subsection{Real powers of the unnormalized spectrum}
+
+\begin{proposition}[Mellin transform]\label{prop:mellin}
+For every real $z>0$,
+\begin{equation}\label{eq:mellin}
+        \E_\Q\sum_i x_i^z=
+             \frac{(2\sinh(zt/2))^{z-1}}{\Gamma(1+z)}.
+\end{equation}
+In particular, at any positive time,
+\begin{equation}\label{eq:vn}
+ \E_\PP S_1(t)=\E_\Q[Z(t)\ln Z(t)]-
+                       \ln(2\sinh(t/2))+1-\gamma_{\rm E}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Multiply \eqref{eq:density} by $\sum_i e^{z y_i}$. In the
+determinant expansion this amounts to shifting each Gaussian
+in turn, summing the resulting integrals. The factor from moving
+centre $tc_j$ by $zt$ is $\exp((zc_j+z^2/2)t)$, and the
+remaining factor is the ratio of Vandermondes of centres.
+Consequently, with $(a)_k=a(a+1)\cdots(a+k-1)$ and $(a)_0=1$,
+\[
+ \E\tr(G_r/r)^z=
+ \frac{e^{tz(z-1)/2}}{r^z}
+ \sum_{k=0}^{r-1} e^{-tzk}
+              \frac{(1-z)_k}{k!}
+              \frac{(1+z)_{r-1-k}}{(r-1-k)!}.
+\]
+Here $\tr(G_r/r)^z$ denotes the trace of the matrix power.
+The last factor divided by $r^z$ is bounded and tends to
+$1/\Gamma(1+z)$ at each fixed $k$ by the gamma ratio asymptotic.
+The exponential permits termwise passage to the limit. The binomial
+series produces $(1-e^{-tz})^{z-1}$, giving \eqref{eq:mellin}.
+
+For clarity, the passage to the infinite spectrum also holds for
+$z<1$. All positive moments of $Z$ are finite by conditional
+Jensen applied to the lognormal one-column probe. Hence the
+same is true uniformly for $\tr G_r/r$ by convexity. Conditional
+on $x$, the tail from $k$ of $G_r/r$ has mean at most
+$\sum_{i\ge k} x_i$ by deleting the first $k-1$ vectors.
+By \cref{lem:tail} the latter has exponentially small mean in
+$k$ at this time. For $0<z<1$ sum Jensen's bound for the $z$th
+powers of the individual entries. For $z\ge1$ use the trace
+moment bounds and truncation. Thus the limit of the left side
+is indeed $\E_\Q\sum_i x_i^z$. Differentiation at one is
+justified by the neighbouring positive moments and gives
+\eqref{eq:vn} after weighting the normalized entropy by $Z$.
+\end{proof}
+
+\section{Early entropies and the distinction from Clifford dynamics}
+
+\begin{proof}[Proof of \eqref{eq:early}]
+For small $t$, consider the random measure
+$\nu_t=\sum_i x_i\delta_{x_i/t}$. By \eqref{eq:mellin},
+\[
+    \E_\Q\int y^{z-1}\,\dd\nu_t(y)\longrightarrow
+                       z^{z-1}/\Gamma(1+z) \qquad(z>0).
+\]
+We first show concentration of each nonnegative integer moment.
+For a permutation $\pi$ of $m$ letters let $p_\pi(G)$ be the
+product of $\tr(G^k)$ over cycle lengths $k$ of $\pi$, counting
+fixed points. In the update \eqref{eq:alt}, for fixed $m,r$,
+\[
+       \E[p_\pi(G')\mid G]=p_\pi(G)
+       +h\sum_{a<b}p_{\pi(a\, b)}(G)+O_{r,m}(h^{3/2}(\tr G)^m).
+\]
+Indeed write $p_\pi$ as the sum of
+$\prod_a G_{i_a,i_{\pi(a)}}$ over all indices. Two increments
+exchange the two second indices by \eqref{eq:probe-corner}. The other
+terms either average to zero or contain at least three increments.
+Taking the limit of the finite recursion for $G/r$ gives the
+matrix exponential of this transposition sum, applied to the
+initial values $r^{\#\text{cycles}(\pi)-m}$. The moments pass
+to the limit by the trace bounds in the previous proof, first
+at fixed $r$ and then as $r\to\infty$. Hence
+\begin{equation}\label{eq:word}
+      \E_\Q p_\pi(x)=[\pi]\exp\left(t\sum_{a<b}(a\, b)\right)
+\end{equation}
+in the group algebra of permutations. Here $p_\pi(x)$ uses
+$\sum x_i^k$ for each trace, and brackets take a coefficient.
+
+A word going from $\pi$ to the identity has length at least
+$m-\#\text{cycles}(\pi)$, with equality precisely when each step
+splits a cycle. Such words consist of independently interleaved
+shortest words on the original cycles. The multinomial number
+of interleavings cancels the corresponding factorial in the
+exponential. Thus the first nonzero term of \eqref{eq:word}
+factors over cycles. Applied to two cycles of equal length this
+gives vanishing variance of each moment of $\nu_t$ after the
+stated scaling. In particular $Z(t)\to1$ in mean square.
+
+Consequently $\nu_t$ converges weakly in probability to a
+deterministic probability law. Indeed from any sequence one can
+select simultaneous almost sure convergence of the integer
+moments, use the next moment to pass each through subsequential
+weak limits, and use Stirling's formula to see that any limit has
+support in $[0,e]$ with upper endpoint $e$. On this interval the
+moments determine the measure by polynomial approximation. For
+real $z>0$, powers $y^{z-1}$ and also $\ln y$ pass to the limit in
+probability by truncation, using \eqref{eq:mellin} at neighbouring
+orders for the two tails. Their limits are the displayed moments
+and the derivative at $z=1$. For the largest entry the support
+endpoint implies a lower bound $e-o_\PP(1)$ on $x_1/t$. The
+matching upper bound follows from
+\[
+   \E_\Q [(x_1/t)^m]\le t^{1-m}\,
+              \frac{(2\sinh(mt/2))^{m-1}}{\Gamma(1+m)}
+\]
+with $m=\lceil\ln^2(1/t)\rceil$. The $m$th root of the right side
+tends to $e$.
+
+These convergences persist under the density $Z(t)$.
+Normalizing $\nu_t$ and the eigenvalues now gives
+\eqref{eq:early} in probability, including the logarithmic
+derivative for $S_1$. For any fixed order $\beta>0$ the positive
+part of $S_\beta-\ln(1/t)$ has a uniform exponential tail by
+\eqref{eq:expent} at $\alpha<\min(1,\beta)$. For the other side
+use $S_\infty$ and $\E_\PP e^{-S_\infty}/t=\E_\Q x_1/t\le C$
+by the preceding bound. This proves the moment assertion.
+\end{proof}
+
+\subsection{Why the divergence in the rotation criterion is needed}
+\label{sec:flat}
+
+\begin{proof}[Proof of necessity in \cref{thm:rotation}]
+Measure the distance of a spectrum from the flat spectra by
+\[
+    f(\lambda)=\inf_{k\ge1}\sum_i
+          \big|\lambda_i-k^{-1}\one_{\{i\le k\}}\big| .
+\]
+This is bounded by two and is $1$-Lipschitz on $\ell^1$.
+There is a universal $\eta>0$ with
+\begin{equation}\label{eq:nonflat}
+                 \liminf_{t\downarrow0}\E_\PP f(\Lambda(t))>\eta .
+\end{equation}
+Indeed the measure putting mass $\lambda_i$ at $\lambda_i/t$
+has the deterministic limit just obtained, which has first
+two moments $1$ and $3/2$ and so is not a point mass. If the
+distance approached zero along some sequence, outside mass $o(1)$
+the relevant entries would all have $k\lambda_i=1+o(1)$ for
+some common, possibly random $k$. More explicitly the mass with
+$i\le k$ and $|k\lambda_i-1|>\delta$ is bounded by
+$(1+\delta^{-1})$ times the distance to that flat spectrum,
+and the mass beyond $k$ by the distance. On a subsequence with
+almost sure convergence, tightness then forces $1/(kt)$ to be
+bounded and every further convergent subsequence of these
+locations gives a point mass. This proves \eqref{eq:nonflat}.
+
+Couple the experiment to one which rounds $\theta$ to a nearest
+multiple $\theta_0$ of $\pi/2$, using the same proposals, axes
+and rotation decisions. In the rounded experiment the state is
+always flat on its support when the weight is positive. In fact
+it starts proportional to the identity and stays proportional to
+a joint Pauli eigenspace projection. A rounded rotation permutes
+signed Paulis. A commuting measurement adds a constraint or is
+determined. For a noncommuting measurement choose one anticommuting
+generator and multiply any others which anticommute by that
+one. The remaining generators commute with the new measurement,
+which replaces the chosen generator, since its compression of
+the anticommuting term is zero. This verifies flatness directly.
+
+For the two products $K,K^0$ at step $s$ the expected normalized
+overlap is
+\[
+          \E_\Q \tr[(K^0)^\dagger K]/D
+          =\left(1-p+p\cos((\theta-\theta_0)/2)\right)^s .
+\]
+Indeed the last measurement cancels in conditional expectation
+and averaging the sign of the rotation axis gives the scalar.
+Since $(\theta-\theta_0)^2\le C\sin^2(2\theta)$,
+$\E_\Q\|K-K^0\|_\HS^2/D\le Cs p\sin^2(2\theta)$.
+Cauchy--Schwarz and the trace norm product bound therefore give
+\[
+           \E_\PP f(\lambda(s))\le C\sqrt{s p\sin^2(2\theta)}.
+\]
+For detail, $Z f(\lambda)$ is at most twice
+$\|H-H^0\|_1$, even when $Z^0=0$. The ordered eigenvalue
+distance is at most the trace norm, as one sees by adding the
+positive and negative parts of a Hermitian difference separately
+and using eigenvalue monotonicity. Expand the difference of
+Gram matrices and use the mean squared norms $D$ of the products.
+If the quantity in \eqref{eq:threshold} is bounded on a subsequence,
+take $t>0$ fixed sufficiently small. The last bound contradicts
+\eqref{eq:nonflat} for convergence to the Haar law at this $t$.
+\end{proof}
+
+\section{Typical and mean entropy at late times}\label{sec:late}
+
+The first two probes already resolve the main contribution, but
+they see a random compression of the spectrum. We first quantify
+the error from the smaller eigenvalues, then undo the compression
+in the two leading directions.
+
+\subsection{Bounds from successive projections}
+
+Let $R_k=\sum_{i\ge k}x_i$ and $Z=R_1$. For $k\ge2$ and $0<a\le1$,
+\begin{equation}\label{eq:sharp-tail}
+ \E_\PP (R_k/Z)^a=\E_\Q Z^{1-a}R_k^a
+                           \le C e^{-(ka-a^2)t}.
+\end{equation}
+To verify this, form the columns of the Gaussian test in
+\eqref{eq:probes} in the eigenbasis with variances $x_i$.
+Conditional on $x$ and the preceding columns, $d_k(G_k)$ is
+the squared residual length of column $k$. Its conditional $a$th
+moment is at least $e^{-a}R_k^a$ by the same logarithm argument
+as for \cref{lem:tail}. This applies also in the countable basis,
+by the spectral decomposition of a positive trace class covariance
+or by truncation. The conditional $(1-a)$th moment of $d_1(G_k)$
+given $x$ is at least $e^{-(1-a)} Z^{1-a}$. But these two pivots
+are independent lognormals without the conditioning, so their
+joint moment is exactly $e^{-(ka-a^2)t}$ by \cref{prop:probes}.
+This proves \eqref{eq:sharp-tail}.
+
+Write $A=x_1$, $B=x_2$, and let $F_\beta(x)=Z S_\beta(x/Z)$.
+We will use
+\begin{equation}\label{eq:trunc}
+ 0\le F_\beta(x)-F_\beta(A,B)
+ \le C_\beta Z^{1-a}\sum_{i\ge3} x_i^a,\qquad
+ a=\begin{cases}\beta,&\beta<1,\\ 3/4,&\beta\ge1.\end{cases}
+\end{equation}
+The lower bound follows since truncation to the leading two
+entries and renormalization makes the probabilities more
+concentrated, in the sense of all ordered partial sums. For
+$\beta<1$ separate the first two terms inside the logarithm,
+bounding them above by their values normalized at $A+B$.
+Use $\ln(1+u)\le u$ and $S_\beta(A,B)\le\ln2$ for the normalized
+pair. For $\beta>1$ use
+$S_\beta=\frac{\beta}{\beta-1}\ln(Z/\|x\|_\beta)$, with the
+limiting convention at infinity. The norm increases when adding
+the tail. Thus the difference is at most a constant times
+$R_3(1+\ln(Z/A))$, using $(A+B)\ln(Z/(A+B))\le R_3$.
+For $\beta=1$ direct expansion bounds the difference by
+$\sum_{i\ge3}x_i(1+\ln(Z/x_i))$, which also dominates the
+previous bound up to constants. Both give \eqref{eq:trunc}.
+By \eqref{eq:sharp-tail} the expected error under $\Q$ is
+$O_\beta(e^{-(3a-a^2)t})$ as $t\to\infty$.
+
+\subsection{The two-dimensional observation}
+
+Let $U\ge V$ be the two eigenvalues of $G_2$, and put
+$s=\tfrac12\ln(UV)$, $g=\ln(U/V)$. From \eqref{eq:density},
+$s$ and $g$ are independent, $s$ is normal with mean $-t$ and
+variance $t/2$, and $g\ge0$ has density
+\begin{equation}\label{eq:gap}
+  \frac{g}{2\sqrt{\pi}\,t^{3/2}}\left(
+       e^{-(g-t)^2/(4t)}-e^{-(g+t)^2/(4t)}\right).
+\end{equation}
+In particular for functions $f$ of the gap,
+\begin{equation}\label{eq:weighted}
+  \E_\Q[V f(g)]
+     =\frac{e^{-t}}{2\sqrt{\pi}\,t^{3/2}}
+            \int_0^\infty g (1-e^{-g})e^{-g^2/(4t)} f(g)\,\dd g ,
+\end{equation}
+where expectations include the probes. Substituting $1,g$ and
+$e^{(1-a)g}$, respectively, gives
+\begin{align}
+    \E_\Q V &\sim e^{-t}/\sqrt{\pi t},&
+    \E_\Q Vg&\sim e^{-t},\label{eq:twoasy}\\
+    \E_\Q U^{1-a}V^a &\sim 2(1-a)e^{-(2a-a^2)t}
+                                            &&(0<a<1).\label{eq:twofrac}
+\end{align}
+For the last equivalence complete the square at $g=2(1-a)t$.
+The Gaussian integral of the first factor $g$ is asymptotic to
+$2(1-a)t\sqrt{4\pi t}$ after removing the exponential factor.
+
+Let $\widetilde U,\widetilde V$ be the eigenvalues from just
+$A z_1 z_1^\dagger+B z_2 z_2^\dagger$ in dimension two.
+The equivalents above still hold with tildes. Indeed the
+two changes are nonnegative and bounded by
+$W=\sum_{i\ge3}x_i\|z_i\|^2$. Conditionally on $x$,
+$\E W=2R_3$. For $u\ge v$ the function $u^{1-a}v^a$ changes
+by at most $C(W+u^{1-a}W^a)$ when both entries increase by at
+most $W$ and $u$ is the final larger entry. Increase the larger
+one first and then the smaller. The same bound applies to
+$v\ln(u/v)$ for any $0<a<1$, by integrating the two derivatives.
+Use conditional H\"older and \eqref{eq:sharp-tail} for $k=3$,
+taking $a=3/4$ for the logarithm. For $V$ alone use $a=1$.
+
+For every fixed $\delta>0$,
+\begin{equation}\label{eq:tie}
+       \E_\Q[B\,\one_{\{B\ge\delta A\}}]
+                    =O_\delta(t^{-3/2}e^{-t}).
+\end{equation}
+To see this, the two Gaussian columns have both singular values
+in $[1/2,2]$ with probability bounded below. On that event
+$\widetilde V\ge B/4$ and $\widetilde U\le4A$.
+The part where $W>B$ costs at most a constant times $\E W$.
+On the rest $V\ge B/4$ and $g\le\ln(20/\delta)$ on the event in
+\eqref{eq:tie}. Use \eqref{eq:weighted} on this bounded interval.
+This proves the claim by independence of the first two columns
+from $x$.
+
+\begin{proof}[Proof of \eqref{eq:mean}]
+As $B/A\to0$, conditional on the two Gaussian columns,
+\begin{equation}\label{eq:undo}
+       \widetilde U/A\longrightarrow \|z_1\|^2,\qquad
+       \widetilde V/B\longrightarrow
+                    \|\operatorname{proj}_{z_1^\perp}z_2\|^2 .
+\end{equation}
+The second limit follows from the determinant. These two limits
+are independent gamma variables with shapes two and one and
+unit scale. The ratios are bounded above by $\|z_1\|^2+\|z_2\|^2$
+and $\|z_2\|^2$, respectively, the latter by testing on the
+orthogonal complement. Thus their fixed positive moments pass to
+the limit. In particular, by \eqref{eq:tie} and then sending
+$\delta\downarrow0$, \eqref{eq:twoasy} and \eqref{eq:twofrac}
+give
+\[
+ \E_\Q B\sim\frac{e^{-t}}{\sqrt{\pi t}},\qquad
+ \E_\Q A^{1-a}B^a\sim
+   \frac{2(1-a)}{\Gamma(3-a)\Gamma(1+a)}e^{-(2a-a^2)t}
+                     \quad(0<a<1).
+\]
+Indeed on $B<\delta A$ the conditional ratios of expectations
+to the displayed monomials differ from their limiting constants
+by $o_\delta(1)$, and on the complementary set the monomials
+are at most $C_\delta B$.
+
+Likewise $\E_\Q B\ln(A/B)\sim e^{-t}$. In the expression for
+$\widetilde V\ln(\widetilde U/\widetilde V)$ the coefficient of
+$B\ln(A/B)$ has conditional mean tending to one. The terms from
+the two logarithms of ratios in \eqref{eq:undo} are $O(B)$ in
+conditional absolute mean uniformly. Use $\widetilde U/A\ge
+\|z_1\|^2$ and the preceding upper bounds, together with boundedness
+of $v|\ln v|$ near zero. Again use \eqref{eq:tie} for bounded
+$A/B$. Finally, as $B/A\to0$,
+\[
+ F_\beta(A,B)\sim
+ \begin{cases}
+ A^{1-\beta}B^\beta/(1-\beta),&\beta<1,\\
+ B\ln(A/B),&\beta=1,\\
+ \beta B/(\beta-1),&\beta>1 ,
+ \end{cases}
+\]
+including the convention at infinity. The part with bounded $A/B$
+costs $O_\delta(t^{-3/2}e^{-t})$ by \eqref{eq:tie}.
+Combine with \eqref{eq:trunc} and $\E_\PP S_\beta=\E_\Q F_\beta$
+to obtain all constants in \eqref{eq:mean}.
+\end{proof}
+
+\subsection{Typical trajectories}
+
+\begin{proof}[Proof of \eqref{eq:typical}]
+On the joint space of $x$ and the two test vectors,
+use density $(U+V)/2$ relative to $\Q$. Conditional expectation
+of this density given $x$ is $Z$, so the marginal is exactly
+the Born law. From \eqref{eq:gap} the new density of $g$ is
+\[
+    \frac{g}{4\sqrt{\pi}\,t^{3/2}}\left(
+         e^{-(g-2t)^2/(4t)}-e^{-(g+2t)^2/(4t)}\right),\qquad g>0 .
+\]
+It follows that $(g-2t)/\sqrt{2t}$ tends to a standard normal
+by the substitution $g=2t+z\sqrt{2t}$.
+
+Conditional on $x$ the change of measure on the Gaussian vectors
+has second moment bounded by a universal constant, by convexity
+applied to $\sum_i (x_i/Z)\|z_i\|^2/2$. By \eqref{eq:sharp-tail}
+at $a=1/4$ we have simultaneously with probability tending
+to one
+\begin{equation}\label{eq:typ-tail}
+          R_k/Z\le e^{-(5/2+(k-3)/2)t},\qquad k\ge3 .
+\end{equation}
+The failure bounds sum geometrically. The trace $(U+V)/Z$ is tight and bounded
+away from zero in probability, since its upper moments are bounded
+and the tilt assigns probability at most $u/2$ to a value below
+$u$. Hence $V/Z=e^{-2t+O_{\PP}(\sqrt t)}$. The residual $W/Z$
+is at most $e^{-9t/4}$ with probability tending to one, by
+conditional Markov and Cauchy--Schwarz on the event
+\eqref{eq:typ-tail}. It follows that $V/\widetilde V\to1$
+in probability. Both ratios in \eqref{eq:undo} and their inverses
+are tight under this tilt. For the lower bounds use the smallest
+squared singular value of the two Gaussian columns and the
+conditional second moment of the density. We have proved
+\[
+                   \ln(A/B)=g+O_{\PP}(1).
+\]
+Also $A/Z\to1$ by \eqref{eq:sharp-tail} for $k=2$.
+By \eqref{eq:typ-tail} the contribution of all entries beyond
+the second is negligible in the two-entry entropy asymptotics.
+For $\beta<1$ use the powers $\beta$ in the geometric sum, for
+$\beta=1$ use $-v\ln v\le C v^{9/10}$, and for $\beta>1$
+use the total tail weight in the bound preceding
+\eqref{eq:trunc}. Consequently
+$\ln S_\beta=-b g+O_{\PP}(\ln t)$, proving \eqref{eq:typical}.
+\end{proof}
+
+\subsection{Rare trajectories and higher moments}
+
+The weight outside the most likely Schmidt vector,
+$R=1-\Lambda_1(t)$, determines a further change of scaling.
+
+\begin{theorem}[Moments of the discarded weight]\label{thm:rare}
+As $t\to\infty$,
+\[
+ \E_\PP R^a\sim
+ \begin{cases}
+ \dfrac{2(1-a)}{\Gamma(3-a)\Gamma(1+a)}\,e^{-(2a-a^2)t},&0<a<1,\\[4pt]
+ e^{-t}/\sqrt{\pi t},&a=1.
+ \end{cases}
+\]
+For every $a>1$, $\E_\PP R^a\asymp t^{-3/2}e^{-t}$. The latter
+order also holds for $\PP(R>\delta)$ for every sufficiently small
+fixed $\delta>0$, and for $\E_\PP S_\beta(t)^q$ whenever
+$q\min(1,\beta)>1$.
+\end{theorem}
+
+\begin{proof}
+For $a\le1$ the formulas follow from the proof of
+\eqref{eq:mean}. More explicitly the replacement of $R_2$ by
+$B$ costs at most $\E_\Q Z^{1-a}R_3^a$ in the moment.
+Replacing $Z^{1-a}$ by $A^{1-a}$ in $\E_\Q Z^{1-a}B^a$ for
+$a<1$ costs at most $\E_\Q R_2$ since
+$Z^{1-a}-A^{1-a}\le R_2^{1-a}$.
+
+Write $J=U+V$ and $r=V/J$. We keep the joint tilt $J/2$ of
+the preceding proof, denoting expectation under it by $\E_*$.
+For $a>1$, the gap density or \eqref{eq:weighted} gives
+$\E_* r^a\asymp_a t^{-3/2}e^{-t}$, since the remaining integral
+has exponential decay in $g$. The event $r>1/4$ also has this
+order. Conditionally on $x$ there is probability bounded below
+under the original Gaussian law that $V\ge c R_2$ and
+$cZ\le J\le C Z$. Indeed if $z_i$ are the two-dimensional
+vectors in \eqref{eq:probes}, then
+\[
+   UV=\sum_{i<j}x_i x_j|\det(z_i,z_j)|^2,\qquad
+   \E[UV\mid x]=Z^2-\sum_i x_i^2\ge Z R_2 .
+\]
+The second moment is at most a constant times the squared mean
+by the triangle inequality in $L^2$. Cauchy--Schwarz gives a
+positive probability of at least half the mean. Intersect with
+$J\le C Z$ by Markov, and $J\ge c Z$ by the uniform lower-tail
+bound $\E[e^{-s J/Z}\mid x]\le(1+s)^{-2}$ from convexity.
+Thus $\E_\PP R^a\le C_a\E_* r^a$.
+
+Conversely on $R\le\delta<1/2$, conditionally on $x$,
+\[
+       \E[J\one_{\{r>1/4\}}\mid x]\le
+       16\,\E[V^2/J\mid x]\le C Z R^2 .
+\]
+Indeed $V\le\sum_{i\ge2}x_i\|z_i\|^2$, while
+$J\ge A\|z_1\|^2$ and a gamma variable of shape two has finite
+inverse mean. The contribution is therefore at most
+$C\sqrt\delta\,\E_\PP R^{3/2}$ in the tilted probability.
+Choose $\delta$ small and use the upper bound just obtained.
+This proves the claimed event lower bound and all moment lower
+bounds for $a>1$.
+
+Finally $S_\beta\ge S_\infty\ge R$. For the upper bound choose
+$1/q<u<\min(1,\beta)$. Then $S_\beta\le S_u\le
+(1-u)^{-1}\sum_{i\ge2}\Lambda_i^u$ by $\ln z\le z-1$.
+The term at two is bounded by $R^u$. By \eqref{eq:sharp-tail}
+the sum of the $L^q$ norms for $i\ge3$ is $O_q(e^{-2t/q})$
+since $uq>1$. This finishes the proof.
+\end{proof}

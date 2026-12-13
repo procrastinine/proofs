@@ -1,0 +1,859 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pp}{\varphi}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\conn}{\longleftrightarrow}
+\newcommand{\sq}{\mathrm{sq}}
+\newcommand{\qu}{\mathrm{qu}}
+\newcommand{\wt}{\mathrm{w}}
+\newcommand{\fr}{\mathrm{f}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\avg}[2]{(#1,#2)_{\mathrm{col}}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sinhc}{\operatorname{sinhc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\sfX}{\mathsf X}
+\newcommand{\suppop}{\operatorname{supp}}
+
+\begin{abstract}
+At a critical point a field which tends to zero in lattice units can change a state by order one on the length being observed. We give an equilibrium criterion for two systems to agree on all finite sequences of local pulses at this strength. It uses the full hierarchy of imaginary-time correlations. Conversely, agreement of the complex return amplitudes of real-time pulses forces agreement of the entire hierarchy. In the critical two-, three- and four-state Potts chains we compare that hierarchy with the one on a row-by-row square lattice. We then treat a field applied throughout space for an infinite preparation time and switched off suddenly. For a field favouring a subset of colours we derive the scaled magnetization curve from the critical plane. The proof includes existence of the initial infinite-volume scaling limit under a test on the critical plane, its small-age loss with the sharp coefficient, and stability under changes of the applied pulses. No real-time scaling assumption or input about a massive excitation gap is required.
+\end{abstract}
+
+\section{The field sets the time of observation}\label{M:sec:intro}
+Consider a ferromagnetic Potts chain with $q=2,3,4$ colours and exchange constant one,
+\[
+ H=-\sum_j(q\one_{\{c_j=c_{j+1}\}}+q|+\rangle_j\langle+|-2),
+ \qquad |+\rangle=q^{-1/2}\sum_c |c\rangle .
+\]
+Choose any nonempty proper subset $D$ of the colours and let
+\[
+ F(c)=\frac{\one_{\{c\in D\}}-\rho}{\sqrt{\rho(1-\rho)}},
+ \qquad \rho=|D|/q.
+\]
+For one favoured colour $c_*$ this is $(q\one_{\{c=c_*\}}-1)/\sqrt{q-1}$.
+Prepare a ground state of $H-h\sum_j F_j$ with $h>0$. At time zero remove the field everywhere and measure $F_0$ under evolution by $H$. This includes either sign of a one-colour field, by using the complementary set with positive strength. The limiting curve may depend on the chosen subset.
+
+Write $G(j)$ for the ground pair of $F$ at separation $j$ at $h=0$, and put
+\[
+ a_R=G(\lfloor R\rfloor)^{1/2},\qquad
+ v=2,\ 3\sqrt3/2,\ \pi\quad\text{for }q=2,3,4\text{ respectively}.
+\]
+Given $R\to\infty$ take
+\begin{equation}\label{M:eq:scales}
+ h=\frac{z v}{R^2a_R},\qquad t=\frac{R s}{v}.
+\end{equation}
+The field integrated over a region of width $R$ and time $R/v$ has an effect of order one for fixed $z$. In particular a Taylor expansion at fixed microscopic time does not give the answer to this question.
+
+\paragraph{Equilibrium data.}
+Use the ordinary critical \emph{square} Potts model with a diagonal step of length one, and orient the two diagonals as the coordinate axes. In the following test $F_i$ may be any centred real colour functions, with centring under the uniform colour law.
+\begin{enumerate}
+\item For some $0<x<1/2$, $a_{uR}/a_R\to u^{-x}$ for every $u>0$.
+\item For each fixed $k$, at any $k$ distinct points $w_i$ of the plane, the limits
+\begin{equation}\label{M:eq:plane}
+ W_k(F_1,w_1;\ldots;F_k,w_k)=
+ \lim_{R\to\infty} a_R^{-k}
+ \E_{\sq}\prod_{i=1}^k F_i(c_{w_{i,R}}),
+ \qquad w_{i,R}/R\longrightarrow w_i
+\end{equation}
+exist independently of the approximating sites.
+\end{enumerate}
+We call these the plane data. For the three-state chain they
+follow from the
+\hyperref[C:thm:plane]{plane spin theorem in the Potts volume},
+as explained in \cref{M:sec:examples}. In \cref{M:sec:loops} we give a sufficient test in terms of uncoloured loops, reducing all orders to a single common macroscopic limit. The velocity and the normalization in \eqref{M:eq:scales} can be determined separately. The data permit slowly varying corrections, with no need to fix them in advance.
+
+For the state at positive $h$ use periodic finite-chain ground states, taking the volume limit first. The results apply to all limits along subsequences. Equivalently in estimates at each $R$ we may take arbitrarily large rings and then pass to the limit. Write $e(h)$ for the ground energy density. Its existence follows by cutting and joining intervals at bounded cost.
+
+\begin{theorem}[Removal of a homogeneous field]\label{M:thm:homogeneous}
+Given the plane data, there are a number $P>0$ and a continuous even real function $\mathcal M$ determined by those data such that
+\begin{align}
+ \lim_{R\to\infty}\frac{R^2}{v}[e(0)-e(h)]&=P z^{2/(2-x)},\label{M:eq:pressure}\\
+ \lim_{R\to\infty}\frac{\langle F_0(t)\rangle_h}{a_R}
+    &=z^{x/(2-x)}\mathcal M(s z^{1/(2-x)}).
+       \label{M:eq:curve}
+\end{align}
+Here evolution in $F_0(t)$ is by $H$. The limits are locally uniform in $z>0$ and $s\in\R$. At small age
+\begin{equation}\label{M:eq:first}
+ \mathcal M(0)=\frac{2P}{2-x},\qquad
+ \mathcal M(0)-\mathcal M(s)\sim
+ \frac{\pi^2 4^{1-x}}{\Gamma(x)^2\Gamma(3-2x)\sin(\pi x)}\,|s|^{2-2x}.
+\end{equation}
+In particular the scaling function is nonconstant.
+\end{theorem}
+
+The function in \eqref{M:eq:curve} is specified by converging equilibrium operations and bounded quantum evolutions below. We do not obtain a closed formula at large age. Its value at zero is nonlinear in the field. Even its first loss in \eqref{M:eq:first} is being taken \emph{after} a limit at fixed scaled field. A power in the critical two-point function alone specifies that first loss but need not specify the whole curve.
+
+\paragraph{Which experiments are compared?}
+We will also allow an arbitrary finite sequence of changes of a magnetic field on a bounded scaled interval, including fields concentrated at individual sites. The total absolute strength on that interval is of order $v/(R a_R)$. The limits are common whenever the plane data, colour couplings and scaled locations agree. In particular the statements will not require proximity of the two microscopic Hamiltonians in operator norm. An abstract result below states exactly when two families agree on the complex return amplitudes of \emph{all} such pulses, including the phase with the unperturbed ground energy subtracted. This is a stronger set of measurements than one uniform magnetization.
+
+
+\subsection{Assumptions and mathematical inputs}
+We give the comparison with the square lattice and the limits from plane data as separate results. We use the following inputs.
+\begin{itemize}
+\item We use the four functions theorem of Ahlswede and Daykin \cite{M:AD} on a finite distributive lattice for the comparison of preparation laws.
+\item The random-cluster representation, spatial Markov property and positive association for ferromagnetic Potts models, in the continuous-time limit as in \cite[Section 7]{M:Q}. These can be used first on finite time meshes and then in their Poisson limit. We use the finite-range Lieb--Robinson bound in the form of \cite{M:Q}.
+\item The critical crossing bounds, one-arm estimates, exact diagonal-row law and endpoint comparison of \cite[Sections 7--8]{M:Q}. If $p_r$ denotes the critical probability of an arm to radius $r\ge1$, then $a_r\asymp p_r$ and for some $0<b<1/2$,
+\begin{equation}\label{M:eq:arm}
+ a_l/a_R\le C(R/l)^b\qquad(1\le l\le R).
+\end{equation}
+We use the plane angular transfer and its low-energy estimate from \cite[Sections 2--6]{M:S}. In particular this part uses no assumption uniform in small isoradial angles. We recall the precise facts when applying them.
+\item For \eqref{M:eq:first} we use the small-field comparison on the observation scale in \cite[Theorem 10.1]{M:U} and the ground-state linear loss in \cite[Section 7]{M:S}. We will verify the smallness conditions for this application. No part of the construction of the curve at fixed $z$ uses that comparison.
+\end{itemize}
+The tests in \eqref{M:eq:plane} concern the ordinary square lattice. We separate the consequences of specific scaling-limit inputs in \cref{M:sec:examples}.
+
+\section{A criterion for nonlinear quench dynamics}\label{M:sec:pulses}
+\subsection{Preparations, pulses and observations}
+The following criterion is independent of dimension, locality and integrability of a Hamiltonian. In each system take a nonnegative self-adjoint operator $\HH$ on a Hilbert space, with a unit vector $\Omega$ at eigenvalue zero. Take a collection of bounded self-adjoint operators $\sfX_i$ indexed by the possible controls and detectors. All objects can depend on $R$. The bound on $\norm{\sfX_i}$ need not be uniform. The one estimate we require is
+\begin{equation}\label{M:eq:heat}
+ \norm{e^{-u\HH}\sfX_i e^{-u\HH}}\le C_i u^{-b},\qquad
+        0<u\le1,\quad 0\le b<1/2,
+\end{equation}
+where $C_i$ is independent of $R$. For an energy scaled by $R$, this estimate allows matrix elements at fixed microscopic energy to grow. It controls matrix elements between states of bounded scaled energy.
+
+A control is a finite real linear combination $X=\sum_i c_i\sfX_i$. A pulse of signed duration $t$ is $e^{-it(\HH+X)}$. We also allow preparation by $e^{-u(\HH+X)}$, $u\ge0$, followed by normalization. Time durations, coefficients and labels may be chosen separately at each step. The equilibrium readings are
+\begin{equation}\label{M:eq:word}
+ \langle\Omega,\sfX_{i_1} e^{-u_1\HH}\sfX_{i_2}\cdots
+       e^{-u_{m-1}\HH}\sfX_{i_m}\Omega\rangle,\qquad u_j>0 .
+\end{equation}
+The dynamical readings used in the converse are the complex amplitudes
+\begin{equation}\label{M:eq:amplitude}
+ \langle\Omega,e^{-it_1(\HH+c_1\sfX_{i_1})}\cdots
+                     e^{-it_m(\HH+c_m\sfX_{i_m})}\Omega\rangle .
+\end{equation}
+
+\begin{theorem}[Equilibrium and dynamical tests]\label{M:thm:pulses}
+Under \eqref{M:eq:heat} the following two properties are equivalent.
+\begin{enumerate}
+\item All \eqref{M:eq:word}, including the one-point readings, have limits.
+\item All \eqref{M:eq:amplitude} have limits for $t_j>0$ and for independent real $c_j$ in any fixed neighbourhood of zero.
+\end{enumerate}
+Either property implies convergence of the Gram matrices of all vectors obtained from $\Omega$ by any fixed finite number of pulses and preparations. One can insert a single $\sfX_i$ in any matrix element between these vectors. Convergence holds locally uniformly in the real coefficients and the allowed durations, including zero, and after normalizing the vectors. Two families obeying \eqref{M:eq:heat} agree in all these limits if and only if they agree on the equilibrium readings, equivalently on the amplitudes of the second test.
+\end{theorem}
+
+The return amplitude is complex. Reducing it to a return probability would lose, for instance, the effect of adding a scalar to a control. The converse does not require an ability to run time backwards. Independent switches of the couplings and durations will supply independent spectral parameters.
+
+\subsection{The high-energy error}
+Write $D=1+\HH$. Let $\PP_j$ project onto $2^j\le D<2^{j+1}$, $j=0,1,\ldots$. Taking $u=2^{-\max(j,k)}$ in \eqref{M:eq:heat} gives
+\[
+ \norm{\PP_j X\PP_k}\le C 2^{b\max(j,k)} .
+\]
+For any $b<\alpha<1/2$ the sum of these bounds multiplied by $2^{-\alpha(j+k)}$ is finite. In particular
+\begin{equation}\label{M:eq:weights}
+ \norm{D^{-\alpha} X D^{-\alpha}}\le C,\qquad
+ |\langle\xi,X\xi\rangle|\le C\norm{\xi}^{2-4\alpha}
+                               \norm{D^{1/2}\xi}^{4\alpha}.
+\end{equation}
+The second assertion uses interpolation by the spectral theorem. For $\epsilon>0$ put $X^\epsilon=e^{-\epsilon\HH}X e^{-\epsilon\HH}$. At $0<\epsilon\le1$,
+\begin{equation}\label{M:eq:remove}
+ \norm{D^{-1/2}(X-X^\epsilon)D^{-1/2}}\le C\epsilon^{1/2-\alpha}.
+\end{equation}
+Indeed expand the difference using $1-e^{-\epsilon\HH}$ once on either side and use $\norm{(1-e^{-\epsilon\HH})D^{\alpha-1/2}}\le C\epsilon^{1/2-\alpha}$.
+
+For controls in a fixed bounded set of coefficients, \eqref{M:eq:weights} and $2\alpha<1$ give constants $K,C$ independent of $R$ such that
+\begin{equation}\label{M:eq:relative}
+ \tfrac12 D\le B+K\le C D,\qquad B=\HH+X ,
+\end{equation}
+as forms. The same is true with $X^\epsilon$. By conservation of $B$ in real time, or the spectral theorem in imaginary time, each of the propagators in the theorem takes vectors of bounded $\norm{D^{1/2}\xi}$ to such vectors, uniformly for bounded durations. The same holds for their adjoints. Norms of prepared vectors starting at $\Omega$ stay bounded below for a bounded number of steps. At each heat step Jensen's inequality gives
+\[
+ \norm{e^{-uB}\xi}\ge
+ \norm{\xi}\exp\{-u\langle\xi,B\xi\rangle/\norm{\xi}^2\}.
+\]
+This bound can be iterated using the upper bound in \eqref{M:eq:relative}.
+
+Consider two evolutions with $X$ and $X^\epsilon$ and identical initial data of bounded form norm. For real time differentiate the inner product of the two evolving vectors. The derivative is bounded by $C\epsilon^{1/2-\alpha}$ by \eqref{M:eq:remove}. Since the individual norms are constant, the vector difference is $O(\epsilon^{(1/2-\alpha)/2})$ on bounded time intervals. For a heat step, pair Duhamel's formula with the difference of the final vectors. Propagating this test vector by the adjoint heat step preserves its bounded form norm. The squared difference is therefore again $O(\epsilon^{1/2-\alpha})$. These arguments can be done first on the operator domain and extended by continuity in the form norm. Telescoping over finitely many steps preserves the estimates. For a detector, \eqref{M:eq:weights} on the two sides and
+$\norm{D^\alpha\xi}\le\norm{\xi}^{1-2\alpha}\norm{D^{1/2}\xi}^{2\alpha}$
+turn the small vector error into a small error in the reading. Replacing the detector itself by its smoothed version costs \eqref{M:eq:remove}.
+
+This proof also gives a useful stability assertion. In comparing two controls on the same Hilbert space satisfying \eqref{M:eq:relative}, a difference tending to zero in the norm on the left of \eqref{M:eq:remove} gives the same conclusion for every input of bounded form norm. For a detector, retain \eqref{M:eq:weights} for the common part and require a vanishing difference in that same norm.
+
+\subsection{From equilibrium to dynamics}
+At fixed $\epsilon$, $\norm{X^\epsilon}$ is bounded uniformly in the family. The time-ordered expansion about $\HH$ for each step converges in operator norm estimates with the usual tail bounded by that of $\sum_j(C_\epsilon T)^j/j!$ for durations bounded by $T$. Strong integrals suffice. Each product with a fixed number of insertions reduces to equilibrium readings. To see this, consecutive insertions carry at least $2\epsilon$ of heat between them. Keep $\epsilon/2$ on each side in the operators and approximate
+$e^{-(\epsilon+u+it)E}$ uniformly on $E\in[0,\infty)$ by polynomials in $e^{-E}$ with zero constant term. This uses continuous approximation on $[0,1]$, with value zero at zero. A finite net suffices for bounded $u\ge0,t\in\R$ since the family is continuous in the supremum norm. The outside propagators act on the vacuum. Thus \eqref{M:eq:word} gives convergence uniformly for the time integration variables and for all parameters on the stated compact sets. Taking the cutoff away as above proves the forward implication and all assertions on vector and detector limits.
+
+\subsection{From amplitudes to equilibrium}
+For $r_j>0$ integrate \eqref{M:eq:amplitude} against $\prod_j e^{-r_j t_j}\dd t_j$ over positive durations. Pointwise convergence and unitarity give convergence of the resulting matrix element of the product of resolvents $(r_j+i(\HH+c_j\sfX_{i_j}))^{-1}$. For $r_j\ge1$ these matrix elements are bounded analytic functions of the complex $c_j$ on a common small polydisc, independent of $R$ and of the $r_j$. Indeed, between factors of $D^{-1/2}$ invert the bounded operator
+\[
+ D^{-1/2}(r_j+i\HH)D^{-1/2}
+                  +i c_j D^{-1/2}\sfX_{i_j}D^{-1/2}
+\]
+by its Neumann series. The inverse of the first term has norm at most $\sqrt2$ by the spectral theorem. This factorization agrees with the operator resolvent on the real axis by testing the form equation. Normal families and uniqueness on a product of intervals give convergence of the derivatives at zero. We may use the same argument for $r_j$ in compact subsets of $\Re r_j>0$ with a smaller polydisc.
+
+Take one derivative in each $c_j$ and strip off the known factors of $-i$ and the two external scalar resolvents. Writing $R_j=(r_j+i\HH)^{-1}$ gives convergence of
+\[
+ \langle\Omega,\sfX_{i_1} R_1 R_2\sfX_{i_2} R_2 R_3\cdots
+        R_{m-1} R_m\sfX_{i_m}\Omega\rangle .
+\]
+For $m=1$ this gives the desired one-point limit. To separate the internal parameters, insert an extra free interval of arbitrary duration between successive pulses in \eqref{M:eq:amplitude}. It is allowed by taking a zero control. Integrate each free interval independently with a rate $s_j>0$. This adds $(s_j+i\HH)^{-1}$ between $R_j$ and $R_{j+1}$. Take all $r_j=1$. Products and finite linear combinations of $(s+iE)^{-1}$ can be inserted independently at each gap, using several zero controls. Conjugate resolvents are not needed. For example taking $s$ complex with $\Re s>0$ is allowed by absolute integration, and taking $s\to i r$, $r>0$, gives constant multiples of $(r+E)^{-1}$ in uniform norm. At each gap approximate
+\[
+ (1+iE)^2 e^{-u_j E}
+\]
+uniformly by polynomials in $(1+E)^{-1}$. This continuous function vanishes at infinity. A bounded error here costs a bounded multiple of the error in the matrix element, since $D^{2\alpha}|1+i\HH|^{-2}$ is bounded and \eqref{M:eq:weights} applies at each insertion. This gives \eqref{M:eq:word}. The equivalence for two systems follows by interleaving them. This completes the proof of \cref{M:thm:pulses}.
+
+\section{How a local field acts on states of low energy}\label{M:sec:filter}
+A matrix acting on a few sites of a quantum chain need not be diagonal in the colour basis. To apply \cref{M:thm:pulses} to such matrices we show that at magnetic normalization one colour function suffices, even between two low-energy states different from the vacuum. We first give the estimate allowing the bond strength to vary. In the rest of this paper we use it at the critical coupling.
+
+\subsection{A local comparison}
+In this section only, let
+\[
+ B_j=q\ind_{\{c_j=c_{j+1}\}}-1,\qquad T_j=q|+\rangle_j\langle+|-1,
+ \qquad K_g=-\sum_j((1-g)B_j+T_j).
+\]
+Here \(g\) is real and close to zero. Suppose that up to length \(R\) the zero-magnetic-field model at this \(g\) has uniform positive lower bounds for primal and dual crossings of rectangles of fixed aspect with proportional buffers, in both directions, under arbitrary exterior edge conditions. The bounds extend to any fixed multiple of \(R\) by gluing, with constants depending on the multiple. At criticality \(R\) can be arbitrary.
+
+Choose a zero-field plane reference at the same bond coupling, with uniform colouring of components including a wired component when present. Denote the reference by \(\pp_g\) for edges and \(\omega_g\) for local quantum matrices, using the usual deterministic-cut insertion rule. Free or wired finite-box limits suffice. In the ordered case one can use the colour-symmetric average of the wired states. Write \(p_l=\pp_g(0\conn\partial Q_l)\) and \(v_l\) for the analogous dual-arm probability. Set \(p_1,v_1\) equal to one by convention for estimates. At criticality \(p_l\asymp a_l\) in the notation of \eqref{M:eq:arm}.
+
+Let \(Y\) be any fixed local matrix and \(f_Y\) the centred colour function of \cite[Section 3]{M:U}, extended complex linearly. Thus for each centred colour function \(u\),
+\[
+ q^{-1}\sum_c f_Y(c)u(c)=
+ \lim_{j\to\infty}\frac{\omega_0(Y_0 u(c_j))}{\pp_0(0\conn (j,0))}.
+\]
+In particular \(f_Y\) vanishes on invariant matrices. On the support enlarged to contain the origin put
+\[
+ Y_g^\circ=Y-\omega_g(Y)\ind,\qquad Y_g^\perp=Y_g^\circ-f_Y(c_0).
+\]
+The centring here uses the zero-field reference, even when the heat operators include a magnetic field.
+
+On a periodic chain of \(N\) sites let \(K=K_g-\sum_j w_j(c_j)\), where \(w_j\) are arbitrary real diagonal colour functions, centred in colour, with \(\|w_j\|_\infty\le h\). Locally in this section put \(H=K-\min\operatorname{spec}K\), and assume
+\begin{equation}\label{M:eq:scale}
+ h R^2 p_R\le M
+\end{equation}
+for a fixed \(M<\infty\). In particular the magnetic field can favour one specified colour.
+
+\begin{theorem}\label{M:thm:replace}
+There are \(C,\kappa>0\), uniform in \(g,R,N,h\) under the above hypotheses, such that for all \(1\le l\le\min(t,N,R)\),
+\begin{align}
+ \|e^{-tH}Y_g^\circ e^{-tH}\|&\le C p_l, \label{M:eq:ordinary}\\
+ \|e^{-tH}Y_g^\perp e^{-tH}\|&\le C p_l(l^{-\kappa}+|g|^\kappa).
+ \label{M:eq:residual}
+\end{align}
+Here \(C\) may depend on \(Y,M\) and the crossing bounds. The exponent can be chosen common to a fixed finite set of local matrices. The bounds hold also for ground-state limits of the periodic chains, with their own nonnegative Hamiltonian implementing the dynamics. The scalar \(\omega_g(Y)\) remains the zero-field plane reference chosen above.
+\end{theorem}
+
+The proof uses the critical calibration, two-arm coupling and cut representation of \cite[Section 3]{M:U}. We give the arguments needed to make them uniform in the presence of a prescribed coloured exterior and an integrated magnetic perturbation.
+
+\subsection{Uniform estimates before the magnetic tilt}
+
+\begin{lemma}\label{M:lem:arm}
+For \(1\le j\le l\le C_0R\) there are \(\alpha>0\) and \(d<1\) such that
+\begin{equation}\label{M:eq:ratio}
+ c(j/l)^d\le p_l/p_j,\ v_l/v_j\le C(j/l)^\alpha,
+\end{equation}
+where each ratio satisfies both bounds. A primal arm across the annulus from \(j\) to \(l\) has probability comparable to \(p_l/p_j\), and the dual version uses \(v_l/v_j\). In upper bounds on arm events one may use arbitrary boundary conditions beyond a fixed proportional buffer. At \(g=0\) one may take \(d<1/2\).
+\end{lemma}
+\begin{proof}
+Use the circuit and gluing arguments of the arm lemma in \cite[Section 7]{M:Q}. For example, split a long arm into one to \(j/2\) and one from \(2j\) to \(l\), with the two separated by a buffer. Changes of exterior conditions cost at most a constant for increasing events by a surrounding dual circuit and for decreasing events by a primal one, both available in this range. The upper bound on the probability of a long arm follows by conditioning outside the inner buffer. For the reverse inequality require both arms and connect them by a finite chain of rectangles and surrounding circuits, using association. This also allows any fixed changes of the radii. A sequence of disjoint annuli with obstructions of the opposite colour gives the upper power in \eqref{M:eq:ratio}.
+
+We record a short proof that a lower power strictly less than one suffices without self-duality. In a square of size comparable to \(l\) put a wired upper boundary arc and a free lower arc, with the changes in the middle of the two vertical sides. A medial interface goes from one change to the other, adjacent throughout to the two corresponding primal and dual boundary components. With probability at least a constant, the primal component contains a horizontal crossing of a compact upper band and the dual component a horizontal crossing of a compact lower band, both spanning the middle half of the square in the horizontal direction. Indeed attach the crossings to the corresponding wired sides in their own colours by vertical crossings in disjoint corridors. A crossing to a wired side costs a bounded factor by extending across the side with free exterior and stopping on first encounter, as in the Dobrushin box in \cite[Section 7]{M:Q}. Any curve joining the two boundary components meets the separating interface, so the interface visits at least \(c l/j\) of the \(O((l/j)^2)\) boxes of side \(j\) in a central rectangle between the bands. Equivalently use the vertical segments between the two crossings for each horizontal coordinate. Each visited box has both colours of arm to distance \(c'l\). By association the probability of these two opposite events together is at most \(C(p_l/p_j)(v_l/v_j)\). Taking the expectation yields \((p_l/p_j)(v_l/v_j)\ge c j/l\). Using the upper power for either ratio gives the lower power for the other. At criticality use the strict magnetic arm bound of \cite[Section 7]{M:Q}.
+\end{proof}
+
+\paragraph{Conditioning on boundary colours.}
+In a space-time box with fixed colours on the boundary, the FK description can be obtained by wiring the set of vertices with prescribed colours into one artificial class and then conditioning on the event \(D\) that no physical component joins incompatible colours. To check the event one uses only the genuine identifications, before adding this artificial wire. Indeed the colour sum gives \(q\) per component not meeting the prescribed set and one for each consistent component meeting it. The same rule applies after conditioning on exterior edges, with the induced identifications and colour prescriptions on the rim. In continuous time a prescribed exterior history along a side simply assigns the colours at the ends of bridges to that side. Equivalently all arguments may first be made on the time lattice.
+
+The event \(D\) is decreasing. Given any configuration in a small central box compatible with \(D\), a surrounding dual circuit in a buffer still has conditional probability at least \(c>0\) given \(D\). Indeed, before conditioning on \(D\), the circuit has the uniform lower bound, and both events are decreasing in the remaining edges. Thus if \(E\) is an event of the central edges, and \(G\) is such a dual shield,
+\[
+ \Pr(E\mid D)\le c^{-1}\Pr(E\cap G\cap D)/\Pr(D).
+\]
+The event \(G\cap D\) is measurable outside a smaller buffer enclosing the central box. Consequently any upper estimate on \(E\) under arbitrary ordinary FK conditions there remains true up to a constant given \(D\). In particular the joint occurrence of a primal and a dual annular arm has the same upper bound \(C(p_l/p_j)(v_l/v_j)\), by the ordinary FK association on the inner side. These estimates are valid with a fixed number of deterministic cuts in a central core. For arms around the core, condition also on that core and allow a buffer there, or absorb the bounded factor \(q\) per deleted edge.
+
+For matrix insertions at a fixed core, let \(Z_{\rm cut}\) and \(Z\) denote the partition functions with and without the deterministic cuts, with the same prescribed boundary data. Even with specified colours we have \(Z_{\rm cut}/Z\le C\). In the coloured cut law a dual circuit around the cuts has probability bounded below by the preceding argument. On this event restoring the cut lines cannot create a colour conflict and reduces the colour multiplicity by at most \(q\) per restored line. Restricting to the shield proves the assertion. This step avoids assuming a pointwise bound on the number of colourings in histories with incompatible endpoints.
+
+\paragraph{The pointed law on the detuned plane.}
+In a local cut graph, put the cut endpoints at distance at least \(s\) from a wired rim of a specified colour \(c\). Consider only rims inside the range of the crossing estimates. Let \(m_i\) denote the attachment probability of endpoint \(i\). With the cut matrix convention of \cite[Section 3]{M:U}, the mean of the noninvariant part of \(Y\) minus its diagonal comparator \(f_Y(c_0)\) is
+\begin{equation}\label{M:eq:point}
+ O\big(p_s(s^{-\kappa_0}+|g|^{\kappa_0})\big)
+\end{equation}
+uniformly in the shape of the rim and in \(c\). In this formula the comparator includes all equality constraints restoring the cuts.
+
+To prove this, put \(m\) comparable to \(\min(s/4,|g|^{-1/4})\), with the second term interpreted as infinity at criticality. Bounded scales are harmless. At the same \(g\) compare the laws conditional on \(i\) reaching the rim in the given domain and in a wired square of radius \(m\). The argument of the wired boundary calibration lemma in \cite[Section 3]{M:U} couples the partitions of the endpoints and their attachment indicators with error \(O(m^{-\rho})\), \(\rho>0\). In each fresh annulus surrounding the support search for the outermost open circuit in an auxiliary free sample. Both conditioned laws dominate the auxiliary thresholds at every query by the increasing attachment condition and the FK domain Markov property. On success the common open circuit has to be connected outwards to the rim in each pointed law. The conditional interiors are the same wired law with attachment to this common circuit. Only uniform buffered crossing estimates for the auxiliary annuli are needed.
+
+In the square of radius \(m\) the detuned and critical cut laws differ in total variation by at most \(C|g|m^2\), by differentiating the bridge rate and bounding its mean count. The attachment probability is at least \(c m^{-d}\) by Lemma~\ref{M:lem:arm} and finite energy in the fixed core. To see the latter comparison, one can connect all cut endpoints to an uncut line just outside the support and require a fixed surrounding open circuit, at bounded cost, and glue an arm. Therefore the pointed square laws differ by at most \(C|g|m^{2+d}\). This is \(O(|g|^{1/4})\). Applying the critical pointed estimate of \cite[Section 3]{M:U} gives convergence to the same critical endpoint law with the error in \eqref{M:eq:point} before multiplication by \(p_s\).
+
+For completeness, \(m_i\le C p_s\) by the buffered arm bound. Ratios \(m_i/m_*\) to a fixed endpoint obey the same approximation, by
+\(m_i\Pr^i(*\text{ attaches})=m_*\Pr^*(i\text{ attaches})\).
+The conditional probabilities in this identity are bounded below by joining all endpoints in the core. When none attaches, the noninvariant colour average vanishes. Otherwise sum according to the first attached endpoint, use these ratios and the pointed law just proved, and apply the definition of the critical comparator in \cite[Section 3]{M:U}. This proves \eqref{M:eq:point}. In an interior with free boundary the noninvariant mean is zero.
+
+For the invariant part centred by its zero-field plane value, the bound corresponding to \eqref{M:eq:point} is \(C p_s v_s\), for both a free interior and one with a specified single rim colour. The colour average depends only on the partition of the cut endpoints, since for an invariant matrix a specified common rim colour gives the same result as a uniform one. The cut comparator for the constant term restores all the cuts. Its subtraction makes the expectation zero in the plane cut law. Apply the two-arm coupling of \cite[Section 3]{M:U}, valid for arbitrary edge probabilities and a fixed modification in the core. It bounds the difference in the partition law by the product of an incoming primal and a dual arm. Lemma~\ref{M:lem:arm} bounds that product as asserted.
+
+\subsection{A box with prescribed boundary colours}
+
+Consider a box of size \(L\), with the support of \(Y\) in a fixed central core. Choose \(n\) space-time points \(z_i\) for diagonal insertions \(u_i(c)\), each centred in colour and bounded by one. Put \(z_0=0\) at the anchor. For each point let \(d_i\) be one plus a sufficiently small fixed fraction of its distance to the other points or the boundary, whichever is smaller. Assign a bounded cost when distances are microscopic. Define
+\[
+ e_j=j^{-\kappa}+|g|^\kappa .
+\]
+The following estimate is for the zero-magnetic-field colour sum with the stated insertions divided by the unmarked partition function in the same prescribed colours. It is uniform in these colours and in the positions of the points.
+\begin{equation}\label{M:eq:multi}
+ \left|\left\langle \mathcal T\,Y_g^\perp
+                   \prod_{i=1}^n u_i(c(z_i))\right\rangle_{\partial}\right|
+ \le C^{n+1} p_{d_0}e_{d_0}\prod_{i=1}^n p_{d_i}.
+\end{equation}
+For \(Y_g^\circ\) omit the factor \(e_{d_0}\). The corresponding estimate without \(Y\) omits its factors altogether.
+
+Here are the details of the uniform bound. In the cut law take disjoint buffered boxes on the indicated scales. Each large box admits an outermost surrounding circuit of either colour between its fixed core and a fixed fraction of its radius, unless both colours of arm persist through this annulus. The circuit is determined by its exterior, using the outer envelopes of the two types as in the separated insertions proposition of \cite[Section 3]{M:U}. Given a successful circuit the interior is wired with one colour or free, and cannot change the exterior partition. These interiors can be integrated first, conditioning also on the exterior colours. If the minimum distance of the circuit to its centre is on dyadic scale \(j\), the insertion costs \(C p_j\) for an ordinary insertion. For the residual the cost is
+\(C p_j(j^{-\kappa_0}+|g|^{\kappa_0}+v_j)\)
+by \eqref{M:eq:point} and the invariant estimate. On a failure retain a bounded cost. In bounding the probabilities of the indicated scales use the necessary absence of either kind of surrounding circuit outside radius \(2j\), which requires two opposite arms. This is a local event with available buffers, so its probability even given the rest of the edge data is bounded by \(C(p_{d_i}/p_j)(v_{d_i}/v_j)\) when conditioning outside the full assigned box. Near the largest \(j\) use a constant. Failure has the corresponding bound with \(j=1\). These costs multiply for the disjoint boxes, by conditioning on their complements in turn before averaging over colours. No interior colours other than the possible single rim colour are prescribed here. The bounded ratio for the cut partition function proved above accounts for the fixed matrix support.
+
+Finally \(v_D/v_j\le C(j/D)^\alpha\) and \(v_j\le C j^{-\alpha}\). Thus for sufficiently small \(\kappa>0\)
+\[
+ \sum_{j\le D\ {\rm dyadic}}(v_D/v_j)
+       (j^{-\kappa_0}+|g|^{\kappa_0}+v_j)
+ \le C(D^{-\kappa}+|g|^\kappa).
+\]
+The sum without the parenthesis is bounded. This proves \eqref{M:eq:multi} and its variants.
+
+\paragraph{Integrating the insertions.}
+Decrease \(\kappa\) if needed so that \(\gamma=d+\kappa<1\). By Lemma~\ref{M:lem:arm} the right-hand side of \eqref{M:eq:multi} is at most
+\[
+ C^{n+1}p_L^{n+1}e_L\prod_{i=0}^n(L/d_i)^\gamma.
+\]
+For the product of distance factors, with counting measure in space and Lebesgue measure in time,
+\begin{equation}\label{M:eq:integral}
+ \int\prod_{i=0}^n (L/d_i)^\gamma\prod_{i=1}^n\dd z_i
+       \le C^{n+1}n! L^{2n}.
+\end{equation}
+We include the verification because \(\gamma\) can be arbitrarily close to one. Normalize the volume of the box to one. The kernels
+\[
+ K(x,y)=\left(\frac L{1+|x-y|}\right)^\gamma,\qquad
+ B(x)=\left(\frac L{1+\operatorname{dist}(x,\partial Q)}\right)^\gamma
+\]
+have bounded \(L^2\) norm in \(x\), uniformly in \(y\), and bounded \(L^1\) norm, respectively. This follows by dyadic summation using \(2\gamma<2\) for the first and \(\gamma<1\) for the second. The denominators at unit distance cover the discrete space coordinate.
+
+Bound each variable factor by a sum over a choice of target, either the boundary, the anchor or another variable. The anchor factor itself is bounded by \(C(1+\sum_i K(z_i,0))\). There are at most \((n+1)^{n+1}\le C^{n+1} n!\) terms. In each term, each variable has one outgoing edge, and at most one variable is additionally marked with the anchor kernel. Integrate unmarked leaves first. For a marked leaf, the product with the outgoing kernel is integrable by Cauchy--Schwarz, or by separation of the boundary and the anchor if the outgoing factor is \(B\). The remaining directed cycles have length at least two. Integrate one unmarked cycle vertex by Cauchy--Schwarz for its two incident kernels, then the remaining path from its two ends, leaving a possible marked vertex last. For a two-cycle the same bound integrates the squared kernel. This proves \eqref{M:eq:integral}, also without the anchor when there is no matrix at zero.
+
+\subsection{The operator estimate}
+
+Fix a box \(Q_L\) about the insertion with \(L\) a sufficiently small fixed multiple of \(l\). Then by \eqref{M:eq:scale} and Lemma~\ref{M:lem:arm},
+\[
+ h L^2 p_L\le C M (L/R)^{2-d}.
+\]
+Make this at most a small constant by choosing the multiple in terms of \(M\). The field in this box contributes \(\exp(\int w_j(c(j,\tau))\dd(j,\tau))\) in the colour expansion. Expand this exponential only inside the box. Its \(n\)-th term in the relative partition function is bounded in absolute value by \((C hL^2p_L)^n\) by \eqref{M:eq:multi}--\eqref{M:eq:integral} without \(Y\). Thus the partition function ratio with and without the field is at least \(1/2\). The marked numerator is bounded by the geometric sum with an extra factor \(C p_L e_L\) for the residual or \(C p_L\) for the ordinary centred insertion. These estimates hold for every colour boundary and also for a real diagonal field varying with time. In finite boxes the exponential expansion is absolutely convergent before any of the estimates. Alternatively the proof can be made with discrete Trotter weights and then the time mesh sent to zero. Coincident times in the integral form a null set.
+
+To pass to matrix entries, fix the initial and final colour rows. In the colour expansion of \(e^{-tK}Y_g^\perp e^{-tK}\), first fix the exterior histories of \(Q_L\). They have nonnegative weights. Conditional on them the side interactions of the box are just interactions with their prescribed neighbouring colours. The marked and unmarked sums have the same exterior weights, as the possible deterministic cuts are only in the central core. The comparison just proved bounds the absolute entry by \(C p_L e_L\) times the corresponding entry of \(e^{-2tK}\). The scalar ground-energy shift cancels. Since the unmarked matrix has nonnegative entries and norm one after the shift, applying it to the coordinatewise absolute values of two vectors gives the operator bound. The same argument for \(Y_g^\circ\) and comparison of \(L\) and \(l\) prove \eqref{M:eq:ordinary}--\eqref{M:eq:residual}. This also covers bounded \(l\) by a direct norm estimate.
+
+For a ground-state limit of periodic chains, test the estimate on vectors \(A\Omega,B\Omega\) obtained by local matrices. Matrix elements with both heat operators pass to the limit. To justify this, extend \(x\mapsto e^{-tx}\) from \([0,\infty)\) to a continuous function on the real line vanishing at both infinities, approximate uniformly by smooth compactly supported functions and use Fourier inversion. For real times the matrix elements converge by locality of the dynamics and convergence of the local state. The Fourier transforms are integrable, so the fixed smooth approximations pass to the limit. Density then proves the norm estimates in the limiting representation.
+
+\begin{corollary}\label{M:cor:proj}
+Let \(N\ge R\), and let \(P_M=\ind_{[0,M/R]}(H)\) for \(M\ge1\). Up to constants independent of this energy cutoff, one has
+\begin{align*}
+ \|P_M Y_g^\circ P_M\|&\le C p_R M^d,\\
+ \|P_M Y_g^\perp P_M\|&\le C p_R M^{d+\kappa}(R^{-\kappa}+|g|^\kappa).
+\end{align*}
+The constant in the field hypothesis \eqref{M:eq:scale} is held fixed. For any \(d<\theta<1\), decreasing \(\kappa\) so \(d+\kappa<\theta\), the same two bounds hold with \(P_M\) replaced on both sides by \((1+RH)^{-\theta}\) and with \(M=1\) on the right. At criticality one may take \(\theta<1/2\).
+\end{corollary}
+
+\begin{proof}
+Use \(l=t=R/M\) and invert the heat factors on the spectral subspace at cost at most \(e^2\). Lemma~\ref{M:lem:arm} gives the powers. If \(M>R\), use the direct norm estimate and \(p_R\ge c R^{-d}\). For the weighted bounds split the two sides into dyadic spectral blocks and use the projector estimate with the larger of the two cutoffs. The double sum of \(2^{-i\theta-j\theta}2^{(d+\kappa)\max(i,j)}\) converges.
+\end{proof}
+
+
+
+\section{Comparison of the two planes at every fixed order}\label{M:sec:transfer}
+From now on $g=0$. We write $H$ for the critical Hamiltonian again and $H^0$ for its nonnegative ground-state generator. For a collection of centred colour functions $u_i$, let $U_i$ be multiplication by $u_i$ at spatial site $j_i$. Time is measured in units in which the speed is one, so a time gap of $m$ in the plane acts by $e^{-m H^0/v}$.
+
+\begin{theorem}[All orders of the magnetic field]\label{M:thm:plane}
+Take $k$ marks with integer time coordinates $m_1<\cdots<m_k$, with differences at least $\delta R$ where $\delta>0$. On the square lattice use the sites with diagonal coordinates $(j_i,m_i)$. Then
+\begin{multline}\label{M:eq:compare}
+ \left|\E_{\sq}\prod_i u_i(c_{j_i,m_i})-
+ \langle\Omega,U_1 e^{-(m_2-m_1)H^0/v}U_2\cdots
+                 e^{-(m_k-m_{k-1})H^0/v}U_k\Omega\rangle\right|\\
+ \le C_{k,\delta} a_R^k R^{-2}\prod_i \|u_i\|_\infty .
+\end{multline}
+Changing the quantum times by bounded amounts costs $O(a_R^k/R)$ for bounded $u_i$. Replacing the centred quantum matrices by arbitrary fixed local matrices centred in the unperturbed plane still gives $o(a_R^k)$ error if the square functions are the corresponding $f_Y$. Thus the normalized ground-state readings at separated scaled times converge under \eqref{M:eq:plane}, without any upper bound on their order.
+\end{theorem}
+
+\begin{proof}
+On the ground-state Hilbert space there is a positive contraction $A$ commuting with $H^0$ and translations such that the square expectation in \eqref{M:eq:compare} is the same word with the propagators replaced by $A^{m_{i+1}-m_i}$. Indeed use the middle angle $A=A(1/2)$ of \cite[Sections 2--6]{M:S}. We spell out the identification for several marks. Ring vectors obtained by column words belong in the limit to the closed span of local vacuum vectors. For words with sufficiently small strict arguments this follows from the convergent expansions in local conjugations of \cite[Proposition 3.3]{M:S}. At each fixed order the coefficients stabilize, since the local propagation rule there stops after a number of sites bounded in terms of the order, once the circumference is sufficiently large. The span for small arguments is dense by analytic uniqueness. Conversely all local vacuum vectors belong to the column space by \cite[Section 6]{M:S}. Its two endpoint operators are the spatial shifts, with convergence in norm on each word, so colour multiplication at any fixed site is obtained by conjugation. The square array of \cite[Section 2]{M:S} with these diagonal marks gives the asserted word, by taking the two periods to infinity. All these identifications are made with $R$ fixed.
+
+In the joint spectral representation put $d=-\log A$, allowing $+\infty$, and $e=H^0/v$. By \cite[Lemma 4.1]{M:S}, if either variable is small then $d=e+O(e^3)$. Choose a small fixed cutoff $e_*$, and denote the projection onto $e\le e_*$ by $P_*$. The part of either propagator on $1-P_*$ costs $O(e^{-cR})$, since there $d$ as well as $e$ is bounded away from zero. On $P_*$ write either propagator with gap $m$ as
+\[
+ e^{-\eta R e} D_m e^{-\eta R e}
+\]
+for small fixed $\eta$ depending on $\delta$. Both middle operators have norm at most one, and their difference has norm at most $C_\delta R^{-2}$ by the bound $C m e^3\exp(-me/4)$ on its multiplier. In this notation $e^3$ is the cube of the energy variable. Rounding a quantum time changes the middle multiplier by $O(R^{-1})$ by the same argument with one power of $e$.
+
+Place a further heat factor at each end, which fixes the vacuum. Each $U_i$ with the two adjacent heat factors has norm at most $C_\delta a_R\|u_i\|_\infty$ by \cref{M:thm:replace}. This is why the absolute error for a single propagator does not accumulate powers of $a_R^{-1}$ with the order. Telescoping proves \eqref{M:eq:compare}, using \eqref{M:eq:arm} to absorb the exponential errors. Apply the second estimate of \cref{M:thm:replace} in the same way on the quantum side for the last assertion.
+\end{proof}
+
+\paragraph{Uniform integrability in imaginary time.}
+Write $X_i=U_i/a_R$ with $\|u_i\|_\infty\le1$ and use the scaled generator $\HH=RH^0/v$. We will also use the same notation with $\HH$ the nonnegative generator at field \eqref{M:eq:scales}, including on sufficiently large rings. By \cref{M:thm:replace} and \eqref{M:eq:arm} we have \eqref{M:eq:heat} uniformly on bounded sets of $z$. For microscopic heat times use the direct bound $C/a_R\le C R^b$. If the scaled imaginary times are $s_1<\cdots<s_k$, put $d_i=\min(1,s_{i+1}-s_i)$, $d_0=d_k=1$. At mark $i$ reserve heat time $\min(d_{i-1},d_i)/3$ on both sides. Since $\min(d_{i-1},d_i)\ge d_{i-1}d_i$, the absolutely bounded reading satisfies
+\begin{equation}\label{M:eq:simplex}
+ \left|\left\langle\mathcal T\prod_{i=1}^k X_i(s_i)\right\rangle\right|
+       \le C^k \prod_{i=1}^{k-1} d_i^{-2b}.
+\end{equation}
+Here and below $\mathcal T$ denotes Euclidean ordering, with heat propagators, and $X_i(s_i)$ in this notation is a mark. In particular for any interval of length $T$ the integral of the right side over the ordered simplex is bounded by
+\[
+ \frac{C_T^k}{\Gamma(2+(k-1)(1-2b))}.
+\]
+This follows by the Dirichlet integral for the gaps including the two end intervals. The constants may be taken uniform for bounded $T$. Thus integration in time alone suffices, including when the spatial field is a point mass. For classical colour histories in the ground-state path measure these bounds give uniform bounds on all moments and on the exponential moments of every real linear statistic with bounded time weight and bounded total absolute spatial weight at each time. To see the exponential bound, expand first in finite volume at fixed $R$, bound the ordered integrals and sum the displayed series, also at the opposite sign for an absolute value.
+
+
+\section{Recovering the hierarchy from uncoloured interfaces}\label{M:sec:loops}
+This section gives an alternative to separate convergence theorems for every spin correlation. It also explains an issue at four or more marks. A simultaneous pair connection seen in two places may refer to a primal cluster at one pair and a dual cluster at the other. Treating the two choices as independent would give incorrect moments.
+
+\begin{theorem}[One test for the plane data]\label{M:thm:loops}
+Suppose the complete uncoloured square-lattice medial loop collections have a common limit in the spherical matching topology as the mesh tends to zero. Then \eqref{M:eq:plane} holds, and $a_R$ is regularly varying with index $-x$ for some $0<x<1/2$. If the limit is Möbius invariant, then for every Möbius map $\psi$ taking the marks to finite points,
+\[
+ W_k\big((u_i,\psi(w_i))_i\big)
+  =\prod_i |\psi'(w_i)|^{-x}\, W_k\big((u_i,w_i)_i\big).
+\]
+In either case, the same existence conclusion holds for the probability of any specified partition of the marked vertices into clusters with no singleton block, divided by $a_R^k$.
+\end{theorem}
+
+The topology here matches individual macroscopic loops up to uniform spherical distance and a reparametrization allowing reversal, keeping multiplicity. At each positive diameter only finitely many larger loops are allowed and all must be matched as the error tends to zero. The definition is given in \cite[Section 1.2]{M:O}. The proof below uses this topology without any description of a possible limiting law.
+
+\subsection{Replacing a site by a disc}
+Use macroscopic coordinates, with diagonal step $1/R$. For a partition $\pi$ without singletons let $J_R(\pi)$ be the probability that all vertices of each block belong to a common primal cluster. Additional joins are allowed. Define $P_R(\pi;\mathbf r)$ by replacing each vertex by a disc of radius $r_i$ about it and asking for a single primal cluster hitting all discs in each block. For simplicity $c r\le r_i\le C r$ with $r$ small compared to the minimum separation. Write $B_R(t)$ for the primal pair version at radius $t$ about the reference row pair at $0,\lfloor R\rfloor/R$. Constants may depend on the limiting marks and on $c,C,k$. For fixed small $r$ and large $R$,
+\begin{equation}\label{M:eq:replacepoints}
+ \frac{J_R(\pi)}{a_R^k}
+   =\frac{P_R(\pi;\mathbf r)}{\prod_i B_R(r_i)^{1/2}}\,(1+O(r^\rho))
+\end{equation}
+for some $\rho>0$. Both sides are bounded above and below by positive constants independent of $r$. Indeed each marked set needs an arm to a fixed small distance. The costs are comparable to $a_R$ at a point and to $a_R/a_{r_iR}$ at a disc. Upper bounds multiply by disjoint buffers. For a lower bound join all arms by surrounding circuits and a fixed chain of crossings, using positive association and the arm estimates of \cite[Sections 7--8]{M:Q}.
+
+To prove the relative estimate, replace one mark at a time. Require an open circuit surrounding its disc in at least one of the disjoint fixed-ratio annuli between radii $2\sqrt r$ and $r^{1/4}$. Omitting this requirement costs a relative $O(r^\rho)$ both for a point and a disc. This follows from buffered crossings and positive association since each join event is increasing. On success explore the outermost such circuit from outside. The rest of the join test is exterior with this circuit wired. In fact the other marks of the block must attach to the circuit on the outside, and connections among exterior marks can use the circuit in place of any interior excursion. The only interior test is attachment of the point or disc to the circuit.
+
+The ratio of these two interior probabilities is independent of the explored circuit up to a relative $O(r^\rho)$. This is the regeneration argument of \cite[Lemmas 8.5--8.6]{M:Q}, applied with the circuit as target. Wiring the target has no effect on the proof. To see this, in each of two interiors condition on the disc attaching. Query from outside in using the same auxiliary free circuit search in each of order $\log(1/r)$ fresh annuli between $C' r$ and $\sqrt r$. Both conditional laws dominate the free opening probabilities along this search by the domain Markov property and positive association with the attachment. On finding a common open circuit, its interior has in both experiments the wired law conditioned on the disc reaching this circuit. On failure, of probability $O(r^\rho)$, each remaining conditional point probability is at most $C a_{r_iR}$ by the two-scale bound of \cite[Lemma 8.5]{M:Q}, since all revelations are outside the buffer of the disc. The unconditional ratio is at least $c a_{r_iR}$ by the same bound. This proves the relative estimate uniformly. Using it twice at the reference pair identifies the factor at mark $i$ as $a_R/B_R(r_i)^{1/2}$ up to the stated relative error. This proves \eqref{M:eq:replacepoints}.
+
+\subsection{Determining the relative colours}
+Round the two turns in each medial tile apart, as in \cite[Section 8.3]{M:Q}, to obtain disjoint Jordan loops. The complementary components, called territories, correspond to primal or dual clusters and alternate across each loop. Intersection with a disc can be tested using the territory rather than the vertices at a cost $O(1/R)$ in radius in both directions. All comparisons below allow this adjustment. A territory meets two discs precisely when no loop disjoint from both separates them, by \cite[Lemmas 8.9--8.10]{M:Q}. The criterion refers to existence of a common territory, without specifying its colour.
+
+Require this uncoloured connection for every pair within each block. Additionally, for every $i$ count the loops of spherical diameter greater than $\eta$ separating the centre of disc $i$ from that of disc $1$. Require all the counts to be even. Choose $\eta>0$ sufficiently small in terms of the minimum spherical separation of the limiting marks. Denote the combined event by $Y_R$. We may move centres by a vanishing amount or test exact limiting centres in the loop description. If a centre happens to be on a rounded loop one may perturb it infinitesimally.
+
+Here is the comparison of this test to the primal probability. Whenever the uncoloured joins occur, each disc has at least one colour of arm to a fixed distance. Except on an event of probability at most
+\begin{equation}\label{M:eq:goodarms}
+ C r^\rho \prod_i(a_R/a_{r_iR}),
+\end{equation}
+each such arm has a surrounding circuit of its own colour between radii $C' r$ and $\sqrt r$. Indeed, specify one arm colour at each disc, first choosing a failing arm at a disc of failure, and take disjoint buffered neighbourhoods of fixed radius. The probability of each local arm given the exterior edges is at most $C a_R/a_{r_iR}$. At the failing disc the extra absence of circuits costs $O(r^\rho)$ by opposite monotonicity to that arm, also for the dual choice. The local events can be taken up to the boundaries of smaller neighbourhoods inside the buffers, so their uniform upper bounds multiply. There are only finitely many choices of colours.
+
+On success each disc has just one territory there reaching any other disc. Indeed any arm from it to macroscopic distance must cross the circuit and join it, and an arm of opposite colour is excluded. The uncoloured pair tests now force a single territory for each block. Also every loop of diameter greater than $\eta$ avoids the discs once $r$ is small enough. The circuit keeps any loop touching a disc inside a region of diameter $O(\sqrt r)$. Any loop separating two of the distinguished territories has diameter greater than $\eta$, since each side contains a connected set meeting two separated discs. A Jordan loop of smaller diameter is contained in a spherical ball of radius $\eta$, with one side wholly in that ball. Thus the parity test is exactly equality of the colours of all distinguished territories. For example, to count separating loops one may follow the path between the two territories in the tree of complementary components of the disjoint loops. Only finitely many loops separate fixed interior points at fixed lattice mesh. Moving the points from the territories inside the discs to the disc centres does not cross any counted loop.
+
+It follows that up to \eqref{M:eq:goodarms}, and allowing the indicated changes of radius, $Y_R$ is the disjoint union of the all-primal and all-dual tests. The two probabilities agree after a dual translation by a mesh displacement, by square self-duality. In particular at continuity radii of subsequential disc probabilities the limiting probability of $Y_R$ agrees with twice that of $P_R(\pi;\mathbf r)$ to relative error $O(r^\rho)$. This factor is two irrespective of the number of blocks.
+
+
+\subsection{Matching, and changes of scale}
+We detail why the comparisons can be made using weak convergence of the loops. Couple two sequences to a common limiting law with matching distance tending to zero in probability, or use partitions of that law into small continuity sets up to a remainder of arbitrarily small mass. Rounding the turns changes the distance by $O(1/R)$. Almost surely no positive-diameter limiting loop goes through a given deterministic mark. In fact occurrence of a macroscopic loop entering a small neighbourhood requires an arm from a slightly larger neighbourhood to a fixed distance, whose probability tends to zero by the annular bounds. Use matching with strict margins first and then a countable set of positive diameters. Choose $\eta$ avoiding atoms of the loop diameters. Since there are only finitely many loops above any positive diameter, the parities are then stable in probability. Separation modulo two is unchanged under a small uniform perturbation of a traversal avoiding the two points, by homotopy in the twice-punctured sphere.
+
+For the uncoloured pair test, a loop separating the two closed discs and missing them has spherical diameter bounded below in terms of the smaller radius. It still separates the discs shrunk by any fixed small amount after sufficiently good matching. This applies simultaneously to the finitely many tests. More explicitly, extract subsequences on which the probabilities of the uncoloured tests with the parity constraint, and of the primal tests, have monotone limits at continuity points, increasing the common parameter $r$ with $r_i=c_i r$. Keep the centres fixed for these extractions. Changes of centre by $o(1)$ change the disc bounds by $o(1)$ and preserve the parities in probability. Shrinking and enlarging at common continuity points shows that the two limits for $Y_R$ agree there. This also justifies the adjustments of radii above. The argument works for each of a finite list of configurations, including the reference pairs.
+
+We can now compare any two subsequential limits on the left of \eqref{M:eq:replacepoints}. The right sides agree to relative error $O(r^\rho)$ at arbitrarily small common continuity radii. The limits must agree, and are strictly positive. Inverting over coarser partitions gives the limits for exact partitions. Colouring the clusters independently gives \eqref{M:eq:plane}, since any singleton would have zero colour average. The regular variation follows from \cite[Section 7]{M:S}, or by applying the pair result to distances $y$ along the row. The positive ratios are nonincreasing and multiplicative, using monotonicity to handle rounding. The arm bounds place the exponent strictly between zero and $1/2$.
+
+For the covariance assertion, first note that for fixed $c>0$,
+\begin{equation}\label{M:eq:radius}
+ \frac{B_R(cr)}{B_R(r)}= c^{2x}(1+O(r^\rho))+o_R(1)
+\end{equation}
+at common continuity radii along the extractions. Indeed compare the first pair by dilation to a pair of discs of radius $r$ at separation $1/c$. Dilation preserves the limiting uncoloured tests and hence the probabilities to relative error $O(r^\rho)$ by the previous comparisons. There is no need for a parity constraint for one block. Apply \eqref{M:eq:replacepoints} to that pair at separation $1/c$ and use regular variation.
+
+Now apply $\psi$ to the loops in the original test and match in the sphere. For this comparison count the diameters for the parity constraint in the image sphere on both sides. The previous proof of \eqref{M:eq:goodarms} still applies on the original side. Choose the threshold small compared to the separations of the images. By uniform continuity, loops of the counted size in the image have size bounded below on the original side, and the two through territories on opposite sides of a separator have well separated points also after mapping. For any fixed $\epsilon>0$ smaller than all $\lambda_i=|\psi'(w_i)|$, disc images are squeezed by discs at the image centres of radii $(\lambda_i\pm\epsilon)r$ for small $r$, with room for matching. Use the comparison of $Y_R$ with $2P_R$ at both ends of this squeeze, then \eqref{M:eq:replacepoints} and \eqref{M:eq:radius}. Sending $r$ to zero and then $\epsilon$ to zero gives the factor $\prod_i\lambda_i^{-x}$ for each join probability, and hence for the moments. This proves \cref{M:thm:loops}.
+
+\subsection{An independent input for the Ising case}\label{M:sec:CHI}
+For $q=2$ the hypotheses in \cref{M:thm:homogeneous} follow already from the diagonal determinant and the bounded-domain theorem of Chelkak, Hongler and Izyurov \cite[Theorem 1.2]{M:CHI}. Here is the passage to the plane, including uniformity for approximating marks. Take a square containing the marks with a fixed positive margin and compare the plane with plus boundary conditions on a square larger by a factor $L$. Explore the outer wired cluster in the larger square jointly with a sample under the exterior partition from the plane, using ordered FK conditionals. Stop when the exploration hits the inner square or exhausts the outer cluster. In the latter case the unqueried graph containing the marks has free exterior in both samples. Indeed every queried edge leading from the outer cluster into this graph is closed even in the upper sample. The colours there can be made identical.
+
+The hit probability is $O(L^{-\rho})$ by successive dual circuits. Given the edge exploration on a hit, in either sample the conditional expectation of the product can only receive a contribution if each mark has an arm to the boundary of its own small disjoint neighbourhood. This follows by independent colouring of the isolated clusters, with the plus colour prescribed only at the outer rim. These necessary arms have joint conditional probability at most $C a_R^k$ by the inner buffers. Thus the error divided by $a_R^k$ is $O(L^{-\rho})$. At fixed $L$ the positive-boundary limit exists by \cite{M:CHI}, since $a_R$ is asymptotic to a positive constant times $R^{-1/8}$. Letting $L$ increase proves the required plane limit. We use the normalization by the diagonal correlation to avoid a choice of convention for the spacing of the square grid.
+
+\section{A field throughout the plane}\label{M:sec:pressure}
+The preceding results give the readings of compact pulses in the critical vacuum. A homogeneous field changes the state even far outside the region being measured, and acts for an infinite time in the ground-state preparation. We first treat its pressure without any assumed massive-phase limit.
+
+\subsection{An order on the measured spins}
+Write $I_j=\one_{\{c_j\in D\}}$. In any ferromagnetic Potts graph with nonnegative couplings the joint law of the $I_j$ satisfies the FKG lattice condition, also in arbitrary fields on the $I_j$. Here the graph may be a space-time torus. To see this, for $s\ge1$ colours let $Z_s(A)$ be the partition function on the subgraph induced by vertex set $A$. Then
+$Z_s(A)/s^{|A|}$ is log-supermodular in $A$. On the full vertex set start with no edges and turn on precisely those with both ends in $A$. The multiplier for adding an edge of strength $J$ is
+\[
+ 1+(e^J-1)\left[\frac1s+(1-1/s)\Pr(\text{its two ends are connected})\right].
+\]
+This increases when other couplings increase, by random-cluster monotonicity, and is at least one. Thus adding a vertex has increasing multiplier, by adding the common incident edges first. The weight for the set $A$ of ones is proportional to
+$Z_{|D|}(A)Z_{q-|D|}(A^c)$ times an exponential linear in its indicators. This proves the claim, including the case where one factor uses a single colour. In particular, the binary histories are positively associated and increase stochastically on increasing any field. We use this first on the time mesh. Bounded increasing functions of finitely many coordinates, and bounded continuous functions of time integrals that are increasing, pass to the Poisson path law by approximation. The same reasoning works with a fixed finite number of integrated fields. We use the usual finite ordered coupling, or its limit for a finite vector of integrated spins.
+
+\subsection{From a finite square to the pressure}
+Write $s=v\tau/R$ for scaled imaginary time. For a rectangle $B$ in the scaled plane put
+\[
+ W_R(B)=\int \frac1R\sum_{j:(j/R,s)\in B}\frac{F_j(s)}{a_R}\dd s .
+\]
+We use half-open intervals for tilings. In the unperturbed quantum plane set
+\[
+ B_L=[0,L)^2,\qquad
+ p_{R,L}(z)=L^{-2}\log\E_0 \exp(z W_R(B_L)),\qquad
+ p_R^*(z)=\frac{R^2}{v}[e(0)-e(zv/(R^2a_R))].
+\]
+Spatial rounding in $B_L$ is understood. At fixed $L$ the first function has a limit $p_L(z)$ determined by \eqref{M:eq:plane}, locally uniformly with its first derivative. Indeed expand the exponential and use \cref{M:thm:plane} at distinct times. The sequential convergence at arbitrary approximating sites gives continuity and uniformity on compact sets of separated marks. Riemann integration in space and \eqref{M:eq:simplex} in time prove the assertion, with the denominator bounded below by one by Jensen. The same convergence holds if the side lengths approach $L$.
+
+\begin{lemma}[Uniform comparison of pressures]\label{M:lem:press}
+For bounded $z$, $0<\epsilon<1/4$ and $L\ge2$,
+\[
+ \limsup_{R\to\infty}|p_R^*(z)-p_{R,L}(z)|
+       \le C(\epsilon+L^{-1})+C_\epsilon L^{-2}.
+\]
+The bound is uniform over each bounded real interval. In particular the two pressures tend to the same function $p(z)$ as first $R$ and then $L$ tend to infinity.
+\end{lemma}
+
+\begin{proof}
+The effect on a log partition function of tilting a small square of side $l$ in scaled units is bounded by a constant, uniformly in all exterior colours. Here $l>0$ can be fixed sufficiently small for the chosen field range. Indeed the expansion of \cref{M:sec:filter} without the central insertion has ratio between $1/2$ and $2$, since $|h|(lR)^2 a_{lR}\le C |z|l^{2-b}$. This works with the tilt restricted to any part of that small square and with bounded changes of its aspect. We may cut lengths into pieces between $l/2$ and $l$ and round spatial boundaries by one lattice spacing. Conditional expectations thus bound the cost of adding a union of these squares, one at a time. All other weights are exterior to the square being tested.
+
+In a tile of side $L$, remove an outer strip of width $\epsilon L$, rounding its width and the side of the tile to the spatial grid. For large $L$ at fixed $\epsilon$, the cost in the logarithm is at most $C(\epsilon L^2+L)$, using such a subdivision of the strip. If necessary enlarge the strip to the next subdivision edge, keeping the width comparable to $\epsilon L$ once $\epsilon L\ge 2l$. Smaller $L$ at fixed $\epsilon$ can be included by increasing $C_\epsilon$. For the remaining central weight, \cite[Lemma 9.1]{M:S} bounds its conditional expectation in the critical law given arbitrary exterior spin histories of the tile above and below by constants times its plane expectation. Here the constants depend on $\epsilon$, independently of size. This comparison applies to every nonnegative weight. Restoring the strip in the plane gives, for the entire tile, a conditional logarithm equal to the unconditioned plane value up to
+$C(\epsilon L^2+L)+C_\epsilon$.
+
+Tile a much larger space-time torus with copies of the rounded tile. At each step the other exponential weights depend only on the exterior, so the preceding conditional bounds multiply. The normalized logarithm of the tilted partition function divided by the unperturbed one, per scaled area, therefore obeys the desired estimate. For a torus of $N$ sites and physical time circumference $\beta$ the area is $Nv\beta/R^2$, and the numerator is the logarithm of the trace ratio for $H-h\sum F_j$ and $H$. At fixed $R,L$ take the time length to infinity first, then the spatial length, both through multiples. This gives precisely $p_R^*$ by the ground-energy formula. The rounded tile area tends to $L^2$ as $R\to\infty$. This proves the estimate. Take $L$ large and then $\epsilon$ small in the bound on the oscillation of $p_R^*$, using the fixed-$L$ limit. It gives existence and local uniform convergence, including convergence of $p_L$ as $L\to\infty$.
+\end{proof}
+
+\begin{proposition}[Equation of state]\label{M:prop:equation}
+For $z>0$,
+\[
+ p(z)=P z^{2/(2-x)},\qquad P=\lim_{L\to\infty}p_L(1)>0 .
+\]
+Writing $m(z)=p'(z)$, the magnetization of every periodic ground-state limit at \eqref{M:eq:scales} satisfies
+\begin{equation}\label{M:eq:mag0}
+ \frac{\langle F_j\rangle_h}{a_R}\longrightarrow m(z)
+\end{equation}
+locally uniformly for $z>0$. The mean of $F/a_R$ averaged over a tile tilted only on that tile tends to the same number, first as $R\to\infty$ and then $L\to\infty$.
+\end{proposition}
+\begin{proof}
+Use the same physical field with $R'=R z^{-1/(2-x)}$ and strength $z'=z(R'/R)^2a_{R'}/a_R\to1$. This proves the power law by \cref{M:lem:press}. To see strict positivity, tile by unit squares and use positive association in the unperturbed plane to obtain $p_n(1)\ge p_1(1)$ for positive integers $n$, passing to the limit after rounding. The unit tile variable has zero mean and strictly positive limiting variance. Its limiting pair integrand at separated times is $|w-w'|^{-2x}$ by \cite[Theorem 1.1]{M:S}. By \eqref{M:eq:simplex} the limiting law has all exponential moments, so strict Jensen gives $p_1(1)>0$. Finally $\langle F_j\rangle_h/a_R$ is a subgradient of $p_R^*$ by the variational principle and translation invariance, including at a possible corner. The normalized tile mean is its finite-tile counterpart $p_{R,L}'(z)$ up to rounding. Convergence of slopes follows by bounding them by secants and using the differentiability of the limit. The same argument works along every converging sequence of positive strengths, proving the uniformity.
+\end{proof}
+
+
+\section{The state at the instant of release}\label{M:sec:state}
+We now determine every equilibrium reading required for the nonlinear dynamics of the measured field. A one-point limit suffices for the passage from a large compact tilt to a homogeneous tilt, because it bounds the error in an ordered coupling. The compact tilt itself uses all orders of the critical spin.
+
+\begin{theorem}[Homogeneous preparation]\label{M:thm:state}
+Suppose that the plane data exist. In the ground state at field \eqref{M:eq:scales}, with Hamiltonian $K=H-h\sum_j F_j$, take $\HH=R(K-E_0(K))/v$ in the sense of its ground-state generator. At any list of distinct scaled imaginary times all readings \eqref{M:eq:word} of the operators $F_j/a_R$ have limits determined by $z$ and the plane data. Sites can vary with $j/R$ tending to any finite coordinates. Convergence holds along converging sequences of positive $z$, sites and separated times. It suffices to know \eqref{M:eq:plane} with every $u_i=F$. If $D$ consists of one colour and the full plane data are given, the conclusion holds jointly for all centred colour functions.
+\end{theorem}
+
+\begin{proof}
+First apply the field only on $[-L,L)^2$ in the unperturbed quantum plane. For a finite list of sites $j_i/R\to y_i$ and bounded nonnegative time weights $g_i$ of compact support, consider
+\[
+ T_{i,R}=\int g_i(s)\frac{F_{j_i}(s)}{a_R}\dd s .
+\]
+Their joint moments under this compact tilt have limits for fixed $L$, by expanding the weight as in \cref{M:lem:press}. In detail, \eqref{M:eq:simplex} applies also to the additional inserted marks on their fixed sites. The number of ways to order a fixed number of them among the integrated field marks adds only a polynomial to the series bound after accounting for the factorial. Alternatively use exponential integrability of the sum of the fields with arbitrary fixed coefficients. The same reasoning gives the joint limiting distribution, by the moment generating functions.
+
+The compactly tilted binary histories are stochastically below the homogeneous ones. For this comparison one may first put both fields on the same large torus and then take the ground and spatial limits. Locally the compact tilt passes to its plane definition, since at fixed $R,L$ its exponential is bounded. For a point in a fixed bounded central set and $L$ large, its mean under the compact tilt is at least the spatial and temporal average of means in a smaller square of side $L/2$ with the field applied only there. Indeed, translate the smaller square so that any specified point of it is the observation point. The whole translated field is below the larger one. Averaging this comparison and using \cref{M:prop:equation} gives
+\begin{equation}\label{M:eq:squeeze}
+ \lim_{L\to\infty}\limsup_{R\to\infty}
+ \sup_{(j/R,s)\text{ in a fixed compact set}}
+ \left|\frac{\langle F_j\rangle_h-\langle F_j(s)\rangle_{[-L,L)^2}}{a_R}\right|=0 .
+\end{equation}
+All these arguments allow $z$ approaching a positive value.
+
+In an ordered coupling of the two vectors $T_{i,R}$, \eqref{M:eq:squeeze} bounds their expected absolute differences. The limiting law of the homogeneous vector is therefore unique and is given by the successive limits of the compact tilts. Its moments converge by \eqref{M:eq:simplex} for the homogeneous state. Finite signed weights follow by taking differences. In particular this proves convergence against any product of smooth time tests supported on disjoint intervals.
+
+For the last assertion identify the colours with $\Z/q\Z$, putting the favoured one at zero. Let $\chi_a(c)=\exp(2\pi i a c/q)$. In the random-cluster representation connect field sites to a vertex of prescribed colour zero by the ferromagnetic bonds which produce the field. Conditional on all edges, the mean of any product of characters is the indicator that on each component missing this vertex the sum of the indices is zero modulo $q$. This event is increasing under adding edges. Consequently each such expectation increases with the field on any set. For all $a_i\ne0$, the increase of the character product is bounded by $(q-1)^{k/2}$ times the increase of the corresponding $F$ product, since $F=(q-1)^{-1/2}\sum_{a\ne0}\chi_a$. This argument applies on the time mesh and passes to the indicated path laws. For products integrated with nonnegative weights the difference for $F$ tends to zero in the successive limits just considered. To justify it also on the compact side, the integrated $F$ variables with nonnegative tests are ordered between their untilted and homogeneous laws, so both tails have uniform moments of every order. This proves the assertion for characters and then for all centred colour functions by linearity.
+
+Finally the unsmeared normalized readings are uniformly equicontinuous while the time gaps are bounded below. At a gap derivative reserve a fixed amount of heat for $\HH e^{-u\HH}$ in addition to the heat on the marks in \eqref{M:eq:heat}. This bounds the derivative uniformly, and the values are bounded by the same heat estimate. Approximate point evaluations by the separated time tests. The one-point statement follows as well, by stationarity. This finishes the proof.
+\end{proof}
+
+\section{Dynamics at finite scaled strength}\label{M:sec:dynamics}
+We give the limiting prescription with a little more generality than needed in \cref{M:thm:homogeneous}. It specifies which changes in the controls and measurements are allowed. For any fixed matrices $Y$ write $Y^\circ=Y-\omega_0(Y)\one$ and use $f_Y$ of \cref{M:sec:filter}.
+
+\begin{theorem}[Pulses after preparation]\label{M:thm:controls}
+Start in the state of \cref{M:thm:state}, or in the critical vacuum. Permit finitely many pulses of physical duration $R t/v$ relative to the preparing Hamiltonian. In each pulse add
+\begin{equation}\label{M:eq:fieldarray}
+ \frac{v}{R a_R}\sum_Y\sum_j c_{Y,j,R}Y_j^\circ .
+\end{equation}
+Use a fixed finite collection of local Hermitian matrices and real signed measures
+$\sum_j c_{Y,j,R}\delta_{j/R}$ supported in a fixed compact set with bounded total variations and weak limits. The same arrays divided by $a_R$, without the factor $v/R$, can serve as a detector. At a positive preparation field for a general subset $D$, require all $f_Y$ to be multiples of $F$. There is no such restriction in the one-favoured-colour case or the critical vacuum.
+
+All the amplitudes, preparations in imaginary time, and detector readings of \cref{M:thm:pulses} have limits, locally uniformly in durations. They depend on the fields only through the colour-valued limiting measures obtained by weighting the spatial measures by $f_Y$. One may also switch the homogeneous field off, or change its strength homogeneously, during real-time pulses when measuring a local detector or an array of such detectors in the evolved state.
+\end{theorem}
+\begin{proof}
+The heat and weighted form estimates follow from \cref{M:thm:replace,M:cor:proj} by summing total variations. In the scaled units of \cref{M:thm:pulses}, replacing each matrix by $f_Y$ costs $o(1)$ in the norm of \eqref{M:eq:remove}, by \cref{M:cor:proj}. At separated times \cref{M:thm:state}, or \cref{M:thm:plane} in the vacuum, gives convergence for point insertions. The sequential statement in the positions gives continuity and uniform convergence on compact sets. Thus the same holds on integrating against the spatial arrays, using approximation by sums of products of continuous functions for the limiting integrand. Apply \cref{M:thm:pulses}, including its stability estimate. The statement for a homogeneous change in real-time evolution follows by restricting its support to a large scaled interval. Indeed the Lieb--Robinson bound makes the error at the detector exponentially small in $R$ even after division by $a_R$, once the buffer exceeds a fixed constant times the sum of the absolute scaled durations. The microscopic interactions have uniformly bounded range and strength by \eqref{M:eq:arm}. Summing the exterior tails gives the same comparison on all sufficiently large rings or on the line. Here one computes a local expectation by conjugation, so no extensive phase is part of the assertion.
+\end{proof}
+
+\begin{proof}[Proof of \cref{M:thm:homogeneous}]
+Equation \eqref{M:eq:pressure} is \cref{M:prop:equation}. Removing the field amounts to adding \eqref{M:eq:fieldarray} with $Y=F$ and $c_{F,j,R}=z/R$ on a sufficiently large scaled interval. Thus \cref{M:thm:controls} gives a unique continuous limiting function at $z=1$, denoted by $\mathcal M$. The same holds for all $z>0$ along converging sequences. Reality of the preparation and of both Hamiltonians gives evenness. The change from $R$ to $R'=R z^{-1/(2-x)}$ in the proof of \cref{M:prop:equation} changes the scaled age to $s R/R'$ and the normalization by the factor $a_{R'}/a_R\to z^{x/(2-x)}$. This gives \eqref{M:eq:curve}, with $\mathcal M(0)=p'(1)$ by \eqref{M:eq:mag0}.
+
+For clarity we check the order of limits in the first loss. The critical excess energy density of the prepared state is
+\[
+ \epsilon_h=e(h)-e(0)+h\langle F_j\rangle_h
+          =\frac{v}{R^2}\big[z m(z)-p(z)+o(1)\big].
+\]
+It is homogeneous and stationary for the preparing Hamiltonian. The ground-state limit is understood after taking volume to infinity at the chosen $h$. If $|t|\to\infty$ and $|t|/R\to0$, then $t^2\epsilon_h\to0$ and $h t^2 a_{|t|}\to0$ by \eqref{M:eq:arm}. Hence \cite[Theorem 10.1]{M:U} and \cite[Section 7]{M:S} give
+\[
+ \langle F_0\rangle_h-\langle F_0(t)\rangle_h
+       \sim h v t^2 a_{v|t|}^2 D_x,\qquad
+ D_x=\frac{\pi^2 4^{1-x}}{\Gamma(x)^2\Gamma(3-2x)\sin(\pi x)} .
+\]
+For any sequence $s_n\ne0$ tending to zero use $z=1$ and choose $R_n$ sufficiently large that $R_n|s_n|\to\infty$, the two errors in the normalized endpoint readings for $0,s_n$ are $o(|s_n|^{2-2x})$, and
+$a_{R_n|s_n|}/a_{R_n}=|s_n|^{-x}(1+o(1))$. These choices use pointwise convergence at each fixed $s_n$ and regular variation, with no uniform approximation assumed at a shrinking age. Substitution proves \eqref{M:eq:first}.
+\end{proof}
+
+
+\section{Changing the microscopic preparation}\label{M:sec:real}
+We now change the operator that prepares the state. This is a different question from varying a pulse in a bounded region. For instance the norm of the perturbation over a long chain may diverge even at fixed $R$.
+
+\begin{theorem}[Calibration of the preparing field]\label{M:thm:prep}
+Let $Y$ be any fixed finite-range real symmetric matrix in the colour basis, including matrices that change several colours at once, with $f_Y=F$. Prepare a periodic ground-state limit of
+\[
+ K_Y=H-h\sum_j Y_j^\circ
+\]
+at \eqref{M:eq:scales}. Assume the plane data for $F$ alone. Then \eqref{M:eq:pressure} holds with the new energy density, and \eqref{M:eq:curve}--\eqref{M:eq:first} hold for release to $H$ with the same $\mathcal M$ and $P$. All the compact pulse and detector conclusions of \cref{M:thm:controls} relative to the new preparation hold for projections proportional to $F$, with the same limits as for $K$. In particular one may measure a different local matrix, with the corresponding calibration and subtraction of its critical mean.
+\end{theorem}
+
+A nonzero scalar in $f_Y=c F$ is absorbed into the field and its sign into the choice of subset. This theorem concerns ground states in the specified order of limits. The reality restriction on the preparation will be used for a positive probability measure on rows separated by one unit of microscopic time. The measurement and the subsequent pulses may be complex Hermitian.
+
+\subsection{One unit of microscopic time}
+The generator of the perturbed heat flow need not have one sign off the diagonal. The following observation avoids imposing that restriction.
+
+\begin{lemma}[Positive transfer for small local perturbations]\label{M:lem:unit}
+On intervals or rings add to $-H$ a sum of local matrices $w_i V_i$ of uniformly bounded norms, range and number per site. On intervals allow fixed exterior colour paths in the nearest-neighbour bonds. For any prescribed initial and final colour rows, let $B(\mathbf w)$ be the corresponding entry of the heat evolution for duration one, with time ordering if necessary. There is a size-independent $\epsilon_0>0$ such that
+\[
+ L(\mathbf w)=\log\frac{B(\mathbf w)}{B(0)}
+\]
+is analytic for $\max|w_i|<\epsilon_0$, with branch zero at the origin. In a smaller polydisc,
+\begin{equation}\label{M:eq:logder}
+ |\partial_i L|\le C,\qquad
+ |\partial_i\partial_j L|\le C e^{-c\,\mathrm{dist}(i,j)} .
+\end{equation}
+Cutting the spatial graph at a bounded number of bonds changes $L$ by at most $C\max|w_i|$, allowing removal of the added terms across the cuts and arbitrary fixed exterior paths there. In the cut graph use the sum of the logarithms of its pieces. In particular $B(\mathbf w)>0$ for real data and real matrices in this range.
+\end{lemma}
+
+\begin{proof}
+We give the short-interval expansion behind the uniformity in this statement. With fixed end colours the one-site unperturbed transverse evolutions have positive entries bounded above and below at time one. Use their path measures as independent column measures, normalized to probability, with the scalar endpoint factors kept separately. Each spatial interaction is a kernel of two neighbouring paths between constants $c_0,C_0>0$. Exterior paths just give bounded positive end weights. A matrix insertion at a specified time uses the deterministic cuts of \cref{M:sec:filter}. On a prescribed set of sites of bounded size, the total absolute path weight with $k$ such insertions is at most $C^{k+1}$ after removal of the endpoint factors. Indeed expand into matrix units, bound each site evolution between cuts by its bounded entry norm at times in $[0,1]$, and bound the spatial interactions over the whole unit interval. The same estimate per site and per mark holds on longer segments, giving $C^{m+k}$ on $m$ sites.
+
+Choose separator columns at distances between $J$ and $2J$, with $J$ large and fixed relative to the range. On bounded short graphs the assertion follows directly by the expansion, so assume there are several separators. Between consecutive separator paths $x,y$, summing the unmarked segment gives a kernel
+\[
+ K_i(x,y)=l_i(x)r_i(y)(1+E_i(x,y)),\qquad
+                  |E_i|\le C e^{-cJ}.
+\]
+One can take $l_i(x)=K_i(x,y_0)$ and $r_i(y)=K_i(x_0,y)/K_i(x_0,y_0)$ with fixed reference paths. To see the ratio estimate, propagate two end weights from the left. Their ratio after the first bond lies between positive constants when started from two fixed paths. At a subsequent step the new ratio is an average of the old one with weights proportional to the second propagated measure times the bond kernel. The averaging probabilities for any two output paths have a common part of mass at least $c_0/C_0$. The oscillation of the ratio therefore contracts by a fixed factor at every step. This also proves the end version with a prescribed boundary. Bounded end pieces may be absorbed exactly into the end separator measures. All scalar factors, $l_i,r_i$ and their inverses cost at most $C^{O(J)}$ per segment.
+
+For detail on the expansion, take as reference the product of separator measures reweighted by their adjacent $l,r$ factors and normalized. There are two ways a segment can differ from its product contribution.
+\begin{itemize}
+\item It is unmarked and uses $E_i$ in the expansion of $1+E_i$.
+\item It contains a mark. Assign a mark touching a separator to both incident segments, including any mark that straddles it. The marked segments are summed exactly with their separator cuts. No other segment can then have a cut on its boundary.
+\end{itemize}
+Call such segments active. Adjacent active segments are grouped into intervals, allowing the whole cycle. The weight for any collection of mutually nonadjacent intervals factors. Their separator variables are disjoint, and the ordered time integrals for separate marks factor on summing the interleavings. For a specified interval of $k$ active segments, $p$ of them marked, the total absolute weight is bounded by
+\[
+ (C e^{-cJ})^{k-p} C_J^p
+       \sum_{m\ge p/2}\frac{(C_J p\epsilon_0)^m}{m!}
+\]
+for a fixed choice of the marked segments, using the convention of one for the last two factors when $p=0$. Indeed a mark activates at most two marked segments. On the marked set use the path bound above, dividing out the product factors only there. Every error kernel elsewhere has the uniform small bound, even when evaluated at a separator bordering the marked region. The exponential sum costs at most $(C'_J\sqrt{\epsilon_0})^p$ after including $C_J^p$, by extracting $\epsilon_0^{m/2}$ or the factorial bound $m!\ge(m/e)^m$. Hence after summing the choices the interval activities are bounded by $\delta^k$ for arbitrarily small fixed $\delta$, choosing $J$ first and $\epsilon_0$ second.
+
+Here are details of the elementary logarithm estimate for this interval expansion. Give each connected interval $I$ a variable activity $u_I$, incompatible with intervals meeting or adjacent to it. For any allowed subset of segments take the partition sum of compatible intervals contained in it. The ratio of this sum to the one with a single segment deleted differs from one by at most $1/2$ for $|u_I|\le(2\delta)^{|I|}$. Induct on the size. The terms using the deleted segment are indexed by an interval of length $k$ containing it, with at most $k$ choices, and after selecting it at most $k+1$ further segments must be removed. The inductive bound gives $\sum_{k\ge1} k(2\delta)^k 2^{k+1}<1/2$. This proof works on cycles too. Thus the logarithm of a deletion ratio is analytic and uniformly bounded. Its Taylor terms involve only connected collections meeting the deleted segment. This follows by setting other activities to zero, since disjoint incompatible-graph components factor and cancel in the ratio if they miss that segment. Multiplying all activities by $\zeta^{|I|}$ gives analyticity and a uniform bound through $|\zeta|=2$. The total contribution of degrees at least $k$ at $\zeta=1$ is therefore $O(2^{-k})$.
+
+In particular changes of input in a single segment affect the logarithm by a bounded amount. One can delete that segment and its neighbours first. The remaining sums are independent of the change. For two distant inputs the mixed difference of these first deletion logarithms requires connected terms spanning the distance and thus decays exponentially. This argument also applies to changing an endpoint, or cutting at a bond, by using the same segmentation away from a bounded neighbourhood of the cuts and deleting this neighbourhood first. The product normalization factors involve only individual segments and their incident columns and cancel in $L$. All these bounds hold on the complex polydisc. Cauchy's inequalities give \eqref{M:eq:logder}, and the bounded change of $L$ at cuts vanishes at zero, giving the asserted factor $\max|w_i|$ by applying the disc estimate along the radial line. Finally for real matrices the real entry is nonzero throughout this connected neighbourhood and positive at zero.
+\end{proof}
+
+
+We will use also the local version of the cutting bound. If one additional term, of coefficient $\lambda$, is a distance $s$ from the cuts and the other coefficients are bounded by $h_0$, the cost is
+\begin{equation}\label{M:eq:farcut}
+ C(h_0+|\lambda|e^{-cs}).
+\end{equation}
+Indeed the derivative in this term of the difference of deletion logarithms in the proof requires an interval collection reaching the term. Apply Cauchy's inequality to the tail of degree at least a constant times $s$ and integrate the derivative.
+
+\subsection{Energy bounds for the perturbed Hamiltonian}
+\begin{lemma}[Tests in a slab]\label{M:lem:slab}
+On rings of $N\ge C R$ sites put $\HH_Y=R(K_Y-\min K_Y)/v$. For any fixed Hermitian $X$, uniformly in bounded $z$ and $0<u\le1$,
+\begin{align}
+ \|e^{-u\HH_Y}X^\circ e^{-u\HH_Y}\|&\le C a_R u^{-b},\label{M:eq:yslab}\\
+ \|e^{-u\HH_Y}(X^\circ-f_X)e^{-u\HH_Y}\|
+        &\le C a_R R^{-\kappa} u^{-b-\kappa},\label{M:eq:yres}
+\end{align}
+with $\kappa>0$ sufficiently small that $b+\kappa<1/2$. These bounds pass to ground-state limits.
+\end{lemma}
+\begin{proof}
+We give a pressure estimate for an additional field on just one local support. First take $X$ real. Write $V=X^\circ$ or $V=X^\circ-f_X$ and denote the corresponding extra exponent by $\sigma=0$ or $\kappa$. For a large integer $l\le c_0 R$, we claim
+\begin{equation}\label{M:eq:slabperturb}
+ \big|\min(K_Y-\lambda V)-\min K_Y\big|\le C/l,\qquad
+ |\lambda|\le c_1/(l a_l l^{-\sigma}).
+\end{equation}
+Here $c_0,c_1$ will be small fixed constants. In particular all microscopic coefficients are small in \cref{M:lem:unit}.
+
+Take an interval of length comparable to $l$ about the support and a time slab of length $l$ with fixed colour rows at its ends. We need a bound on the partition ratio in this box with arbitrary exterior colour paths on the spatial sides. Use the unperturbed box and expand in both perturbations inside, retaining only translates fully supported there. For $k$ insertions with locations $z_i=(j_i,t_i)$ put $d_i$ equal to one plus a small fixed fraction of the minimum distance to the other insertions and to the walls. With $\sigma_i=\sigma$ for $V$ and zero for $Y^\circ$, the absolute ordered coefficient is bounded by
+\begin{equation}\label{M:eq:manycuts}
+ C^k\prod_i a_{d_i}d_i^{-\sigma_i}.
+\end{equation}
+
+Here are the modifications to the proof of \eqref{M:eq:multi}. There may now be many deterministic cuts and arbitrary prescribed colours at the boundary. Their partition ratio is at most $C^k$. Indeed divide the slab into unit time intervals, with no cuts at the intervening times, which excludes a null set of insertion times. In each interval condition on its two end rows and on the histories of all sites without cuts in that interval. The bonds incident on sites with cuts cost only a bounded factor per site over unit time. The uncut transverse kernel at each such site has entries bounded below, and the cut weights have total absolute value at most exponential in the number of cuts by the single-site bound in \cref{M:lem:unit}. This proves the ratio after summing the unaffected paths. In the joint cut law use the proof of \eqref{M:eq:multi} at each insertion with a large enough $d_i$ for its fixed support. There are no other cuts in its assigned box. Given the complements of the assigned boxes the same primal and dual arm estimates hold with the exterior identifications and possible colour conflicts, by the decreasing compatibility event and the dual shield in \cref{M:sec:filter}. The outermost successful circuits separate the interior colour sums, also when their rim colours are shared. Small $d_i$ cost only constants. Thus the dyadic sums there give \eqref{M:eq:manycuts} with a common $\kappa$.
+
+Set $\gamma=b+\kappa<1/2$. After factoring out $\prod_i a_l l^{-\sigma_i}$ it remains to integrate $\prod_i(l/d_i)^\gamma$. Normalize the volume measure for the $Y^\circ$ marks and the single time line for the $V$ marks to probabilities. The integral is bounded by $C^k k!$. Indeed use the directed graph expansion in \eqref{M:eq:integral}, now without an anchor. Every pair kernel is bounded by $C(l/(1+|t_i-t_j|))^\gamma$, with uniformly bounded squared integral in either variable. The boundary factor is integrable for either measure since the line is in the spatial middle. Deleting leaves and integrating cycles proves the bound also for mixed lists. The time-ordered expansion summed over all labels can be written on the full time cube with factor $1/k!$. Hence the absolute contribution of positive orders is at most
+\[
+ \sum_{k\ge1}\left[C\big(|h|l^2 a_l+|\lambda|l a_l l^{-\sigma}\big)\right]^k .
+\]
+Make this at most $1/2$ by choosing $c_0,c_1$ using \eqref{M:eq:arm}. Both ratios, with or without the extra source, are then between $1/2$ and $3/2$ for every prescribed exterior.
+
+To apply this inside the whole ring, express each full entry of the duration-$l$ kernel by integrating against the unperturbed critical path weight with the given end rows. Multiply by the product over unit layers of $\exp L$ in \cref{M:lem:unit} for their successive row pairs. This is exact by the transfer formula. All these factors are positive. In each layer replace $L$ by the sum of its interior and exterior versions, using as fixed side data the actual adjacent paths of the other part. By \eqref{M:eq:farcut} the total logarithmic cost is at most $C l(|h|+|\lambda|e^{-cl})=O(1)$. For the exterior version choose instead any \emph{fixed} side paths independent of the interior, at total cost $O(l|h|)$ by the same boundary estimate. Now condition on the exterior critical paths. The exterior factor is common to the two kernels and the product of the interior ratios integrates exactly to the perturbed box weight just bounded, with the given exterior paths. Thus the full entries with and without the extra source are comparable by fixed positive constants. Taking operator norms proves \eqref{M:eq:slabperturb}.
+
+For an imaginary Hermitian part $iW$ with $W$ real antisymmetric, $\omega_0(iW)=0$ and $f_{iW}=0$ by the real critical state and the distant-colour calibration. In \cref{M:lem:unit} the derivative of the log entry in this direction at the real background is purely imaginary. Hence the absolute entries at duration one are bounded by the positive background entries times $\exp(C\lambda^2)$ by \eqref{M:eq:logder}. Applied to both signs, the upper bound on the operator norm alone gives
+$\min(K_Y-\lambda iW)\ge\min K_Y-C\lambda^2$.
+The square of the largest $\lambda$ in \eqref{M:eq:slabperturb} is $O(1/l)$ since $b+\kappa<1/2$.
+
+Testing both signs on unit vectors gives in either case
+\[
+ |\langle V\rangle|\le C a_l l^{-\sigma}
+                      (1+l\langle K_Y-\min K_Y\rangle).
+\]
+For a general Hermitian matrix add the real and imaginary estimates. Taking $l$ comparable to a small multiple of $u R$ gives \eqref{M:eq:yslab}--\eqref{M:eq:yres} by the spectral theorem and \eqref{M:eq:arm}. When $uR$ stays bounded use the direct norm estimate. Passage to the limit is as in \cref{M:sec:filter}.
+\end{proof}
+
+
+\subsection{An entropy comparison on the row grid}
+Let the torus have $N$ sites and integer physical time circumference $T_0$. Write $\mathcal A=N T_0 v/R^2$ for its scaled area. Use rows at integer times. Denote the two probability laws with consecutive kernels $e^{-K_Y}$ and $e^{-K}$ by $\mu_Y$ and $\mu_F$, including the last step back to the first row. We always take $T_0\to\infty$ first and $N\to\infty$ second for fixed $R$ before letting $R\to\infty$. Estimates with a limsup allow arbitrary subsequences in this order.
+
+\begin{lemma}[Relative entropy per scaled area]\label{M:lem:ysmall}
+For $Y$ as in \cref{M:thm:prep}, with $\mathcal D$ the classical relative entropy,
+\[
+ \limsup_{R\to\infty}\limsup_{N\to\infty}\limsup_{T_0\to\infty}
+       \mathcal A^{-1}\mathcal D(\mu_Y\Vert\mu_F)=0 .
+\]
+The two scaled ground-energy shifts have difference tending to zero.
+\end{lemma}
+\begin{proof}
+Interpolate by $K_\theta=K-\theta h\sum_j(Y_j^\circ-F_j)$, $0\le\theta\le1$. For a one-step entry the second derivative of its logarithm in $\theta$ has absolute value at most $C N h^2$ by \eqref{M:eq:logder}. Consequently the log likelihood ratio of the unnormalized paths is its derivative at $\theta=1$ up to $O(NT_0h^2)$, pathwise. Under $\mu_Y$ the expectation of this derivative is
+\[
+ \partial_\theta\log\tr e^{-T_0 K_\theta}\big|_{\theta=1}
+       =T_0 h\left\langle\sum_j(Y_j^\circ-F_j)\right\rangle_Y
+\]
+by the trace derivative. By convexity the log of the ratio of the partition functions lies between the analogous endpoint derivatives. Each derivative divided by $\mathcal A$ tends to zero by \cref{M:lem:slab,M:thm:replace} on ground vectors, because $Y^\circ-F$ is a residual and $R^2 h a_R$ stays bounded. At fixed volume the positive one-step kernel gives the unique ground vector by Perron's theorem. Finally $R^2h^2=O(R^{-2+2b})$. Subtracting the logarithm of the normalization proves the entropy assertion and the same secants prove the energy assertion.
+\end{proof}
+
+Small entropy per area need not control local observables in a state with phase coexistence. We will use the binary order and the differentiability of the homogeneous pressure to obtain the required estimate. For this purpose define the total normalized spin on the row grid and its continuous counterpart in the field-$F$ path measure by
+\[
+ S_{\rm g}=\frac{v}{R^2a_R}\sum_{j,k} F_j(k),\qquad
+ S_{\rm c}=\frac{v}{R^2a_R}\int_0^{T_0}\sum_j F_j(t)\dd t .
+\]
+Here $k$ runs over the integer time rows and $t$ is physical imaginary time.
+
+\begin{proposition}[A pressure inequality for projected laws]\label{M:prop:entropy}
+Let $\mu,\nu$ be probability laws on a finite set, $\mu$ strictly positive. Suppose the marginal of $\mu$ under some map to a finite distributive lattice satisfies the FKG lattice condition. On that lattice take real functions $S,G$ such that
+$|G(y)-G(x)|\le S(y)-S(x)$ whenever $x\le y$. Pull both functions back to the original set. For $t\ge0$,
+\begin{equation}\label{M:eq:entr}
+ t|\E_\nu G-\E_\mu G|
+ \le \mathcal D(\nu\Vert\mu)+\log\E_\mu e^{t S}+\log\E_\mu e^{-t S}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For arbitrary $x,y$, bound $G(x)-G(y)$ along the two paths by way of the meet and by way of the join, then average the bounds. This gives
+$G(x)-G(y)\le S(x\vee y)-S(x\wedge y)$. Multiplying its exponential at $t$ by the lattice inequality for the marginal weights $w$ and applying the four functions theorem \cite{M:AD} to
+$w e^{tG},w e^{-tG},w e^{-tS},w e^{tS}$ gives
+\[
+ (\E_\mu e^{tG})(\E_\mu e^{-tG})
+       \le (\E_\mu e^{-tS})(\E_\mu e^{tS}).
+\]
+Jensen gives $t\E_\nu G\le\mathcal D(\nu\Vert\mu)+\log\E_\mu e^{tG}$ by change of measure, and $-t\E_\mu G\le\log\E_\mu e^{-tG}$. Add and repeat with the opposite sign. This proves \eqref{M:eq:entr}.
+\end{proof}
+
+\begin{lemma}[Concentration of local binary statistics]\label{M:lem:orderconc}
+Let $G$ be any real function of the row indicators $I_j(k)$ such that
+\begin{equation}\label{M:eq:lip}
+ |G(\eta)-G(\xi)|\le C(S_{\rm g}(\eta)-S_{\rm g}(\xi))
+            \qquad(\eta\ge\xi)
+\end{equation}
+with $C$ uniform. Then in the successive limits
+\[
+ \mathcal A^{-1}\left|\E_{\mu_Y}G-\E_{\mu_F}G\right|\longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+First the pressure with a further grid tilt $\lambda S_{\rm g}$ under $\mu_F$ has asymptotic slopes $m(z)$ at zero in the following precise sense. Write $\Lambda(\lambda)=\mathcal A^{-1}\log\E_{\mu_F}e^{\lambda S_{\rm g}}$. For fixed $\lambda$ near zero,
+\begin{equation}\label{M:eq:gridslope}
+ p(z+\lambda)-p(z)
+ \ \le\ \liminf\Lambda(\lambda)
+ \ \le\ \limsup\Lambda(\lambda)
+ \ \le\ \tfrac12[p(z+2\lambda)-p(z)] .
+\end{equation}
+For the lower bound average over the time origin in $[0,1]$ and use Jensen and invariance. For the upper bound use Cauchy--Schwarz with $S_{\rm g}=S_{\rm c}+(S_{\rm g}-S_{\rm c})$. The log moment of $2\lambda(S_{\rm g}-S_{\rm c})$ divided by area has limsup at most zero. Indeed by Jensen it suffices to bound the difference between the grid and a shift by $u\in[0,1]$. Put $D=2\lambda v\sum F_j/(R^2 a_R)$. The corresponding numerator is
+\[
+ \tr\left[\big(e^D e^{-uK}e^{-D} e^{-(1-u)K}\big)^{T_0}\right]
+\]
+with the sites summed over the whole ring. The Hermitian part of $e^D K e^{-D}$ differs from $K$ in norm by at most $C N \lambda^2/(R^4 a_R^2)$. Each transverse term changes by the even part of a one-site exponential, and all diagonal terms commute. The elementary semigroup norm estimate obtained by differentiating squared norms therefore bounds the ratio by
+$q^N\exp(C N T_0\lambda^2/(R^4a_R^2))$.
+After the successive limits this gives the required log bound, proving \eqref{M:eq:gridslope}. Now apply \cref{M:prop:entropy} with $S=C S_{\rm g}$ and the marginal on the binary row histories, which satisfies the lattice condition by summing out the intermediate variables using the same four functions theorem. Indeed for fixed projected configurations apply it on the hidden coordinates to the two corresponding slices and the slices at their meet and join. The property passes from the time mesh to the row law by limits. Divide \eqref{M:eq:entr} by $t\mathcal A$ with $t>0$ fixed. By \cref{M:lem:ysmall} and \eqref{M:eq:gridslope} the limsup of the absolute mean difference per area is at most
+\[
+ \frac{p(z+2Ct)+p(z-2Ct)-2p(z)}{2t}.
+\]
+This tends to zero by differentiability at $z$.
+\end{proof}
+
+
+\subsection{Back to the quantum readings}
+\begin{proof}[Proof of \cref{M:thm:prep}]
+For sites $j_i$ as in \cref{M:thm:state} and smooth compactly supported weights $g_i$, use the grid averages
+\[
+ T_{i,R}^{\rm g}=\frac vR\sum_k g_i(vk/R)\frac{F_{j_i}(k)}{a_R}
+\]
+with the torus extended periodically. For a bounded Lipschitz function of finitely many such variables, form $G$ by summing the function over all spatial and temporal integer translates, with multiplier $v/R^2$. Summing the absolute coefficients for each individual coordinate proves \eqref{M:eq:lip}. Translation invariance and \cref{M:lem:orderconc} now give equality in the limit of expectations of every bounded Lipschitz function of the grid averages in the two preparations. Each such expectation passes first to a ground vector by positivity of the one-step kernel. Products of finitely many diagonal grid values are exactly the corresponding quantum readings at the grid times, by the transfer identity.
+
+These grid averages have uniformly bounded moments of every fixed order in both ground states. For distinct times use \eqref{M:eq:simplex} with \cref{M:lem:slab}. For coincident times use the direct bound $C/a_R$ at a mark touching a zero gap, reserving no heat there. Thus replace $d_i$ in \eqref{M:eq:simplex} by $\max(d_i,v/R)$, increasing constants for small $R$. The resulting grid bounds are summable uniformly at every fixed order since
+\[
+ \frac1R\sum_{0\le j\le\delta R}((1+j)/R)^{-2b}
+                  \le C(\delta+1/R)^{1-2b}.
+\]
+This proves uniform integrability of all the products and passage from bounded Lipschitz functions to moments. For separated time windows the grid sums and ordinary integrals give the same limit by the uniform gap derivative estimate of \cref{M:thm:state}, valid also by \cref{M:lem:slab}. Shrinking the windows consequently gives equality of the limiting unsmeared readings for $F/a_R$.
+
+Finally the new heat estimates imply the same weighted form bounds as \cref{M:cor:proj} by the dyadic argument there. Thus \cref{M:thm:pulses} applies in the new ground representation. In particular to return to $H$ add $+hY_j^\circ$ throughout a large scaled interval. The pulse can be replaced by $+h F_j$ there by \eqref{M:eq:yres} and the weighted comparison. The limiting readings are precisely the ones with preparation $K$ by the equilibrium agreement just proved. Localization is as in \cref{M:thm:controls}. This proves the assertions on the entire curve and the other pulses. The energy assertion was proved in \cref{M:lem:ysmall}.
+\end{proof}
+
+\paragraph{An example with a composite order parameter.}
+In the critical Ising chain take $Y=(4/3) Z_0 Z_1 Z_2$ where $Z$ is the colour spin. Its projection is $Z_0$ by the bond determinant in \cite[Section 3]{M:U}. Thus replacing the field by a sum of these three-spin interactions in the initial Hamiltonian gives exactly the same scaled curve, even with no further matching of its initial height. Also one can add any fixed real symmetric colour-invariant local matrix to the preparing density, with its critical mean subtracted. Its magnetic projection is zero, even when it fails to commute with the one-site field.
+
+\section{What is universal?}\label{M:sec:examples}
+\subsection{The numerical powers}
+For the Ising chain \cref{M:sec:CHI} gives the plane data from published results. The scale $a_R$ is asymptotic to a constant times $R^{-1/8}$, so a field of order $R^{-15/8}$ produces the magnetization curve at time of order $R$. The initial scaled loss has power $7/4$.
+
+For $q=3$, take $\omega=e^{2\pi i/3}$ and label the colours by
+$0,1,2$. Every centred colour function is a linear combination of
+$\omega^c$ and $\omega^{-c}$. Expand each product in \eqref{M:eq:plane}
+in this basis. The
+\hyperref[C:thm:plane]{three-state plane theorem}
+gives the limit of each term at every list of distinct points in
+diagonal coordinates. Its normalizing pair agrees with the chain
+pair by the
+\hyperref[C:cor:quantum-row]{row identity}.
+The same theorem gives regular variation with pair exponent
+$-4/15$. Thus \cref{M:thm:homogeneous} applies with $x=2/15$ without
+requiring a limit theorem for random loops. If the field is to
+be specified by an absolute power of the length instead of by
+the measured $a_R$, the
+\hyperref[A:thm:main]{amplitude theorem}
+gives $a_R\sim C R^{-2/15}$ for some $C>0$.
+
+An alternative uses the complete loop input of \cref{M:thm:loops},
+including M\"obius invariance as in \cite[Theorem 1.1(ii)]{M:O}.
+For three states one can then identify $x$ from
+\cite[Lemma 5.4]{M:Occ} and the diagonal-row identity. For four
+states use this loop input and the logarithmic exponent
+$a_R=R^{-1/8+o(1)}$ from \cite{M:Chen}. Indeed regular variation
+from the loop test fixes $x$ once the logarithmic exponent is
+known. In these respective settings the powers are as follows.
+\[
+\begin{array}{c|cccc}
+ q & x & 2/(2-x) & x/(2-x) & 2-2x\\ \midrule
+ 2 &1/8  &16/15 &1/15 &7/4\\
+ 3 &2/15 &15/14 &1/14 &26/15\\
+ 4 &1/8  &16/15 &1/15 &7/4
+\end{array}
+\]
+The middle two powers concern the pressure and magnetization as functions of $z$. A slowly varying factor in the four-state row can affect the conversion between $h$ and $R$ and is retained in \eqref{M:eq:scales}. None of the estimates comparing quantum and square correlations, the preparation argument from plane data, or \cref{M:thm:pulses} requires a result about the limit of the loops.
+
+\subsection{A test that distinguishes nonlinear responses}
+The plane hierarchy can contain information absent even from an exact lattice two-point function. Here is a simple counterexample to a two-point criterion for the full release. Take $k$ independent copies of one of the chains, with the Hamiltonians added and the field
+\[
+ F^{(k)}=k^{-1/2}\sum_{j=1}^k F^{[j]} .
+\]
+The unperturbed space-time pair is identical for every $k$, as are the velocity, $a_R$ and all linear responses of this field. But each copy is prepared with $z/\sqrt{k}$. At $z=1$ the limiting curve for the sum is
+\begin{equation}\label{M:eq:copies}
+ \mathcal M^{(k)}(s)=
+ k^{(1-x)/(2-x)}\mathcal M\big(s k^{-1/(2(2-x))}\big).
+\end{equation}
+Thus the height at zero distinguishes the copies. Even after division by their respective heights the curves differ, since the first fractional-loss coefficient is multiplied by $k^{-(1-x)/(2-x)}$. The unnormalized first loss agrees, exactly as \eqref{M:eq:first} predicts. This example changes the number of independent critical degrees of freedom, while \cref{M:thm:prep} changes the microscopic field within one and the same critical system.
+
+More generally, for the controlled experiments the necessity statement in \cref{M:thm:pulses} applies to any two families obeying the heat estimate. It specifies the entire set of equilibrium readings that must agree. For one homogeneous release we have a sufficient test. Equality of a single real curve need not recover all the complex amplitudes required in the converse.
+
+
+\begin{thebibliography}{99}
+\bibitem{M:Q} \hyperref[chap:potts-quench]{Chapter~Q, \emph{Thermal response, ordered states and tests of gap scaling}}.
+\bibitem{M:Occ} OpenAI, \emph{Natural Occupation Measures for Critical Square-Lattice FK Interfaces}, \href{https://github.com/openai/math/tree/main/preprints/Natural-Occupation-Measures-for-Critical-Square-Lattice-FK-Interfaces-October-5-2026}{preprint} (October 5, 2026).
+\bibitem{M:Chen} H.-B.~Chen, H.~Duminil-Copin, T.~He, F.~Jacopin, D.~Krachun, I.~Manolescu and J.~Xia, \emph{Critical exponents for planar random-cluster model with cluster-weight $q=4$}, \href{https://arxiv.org/abs/2605.30030}{arXiv:2605.30030v1} (2026).
+\bibitem{M:U} \hyperref[chap:quench-universality]{Chapter~U, \emph{Calibration of local fields and loss from cold states}}.
+\bibitem{M:O} OpenAI, \emph{Conformal Limits of Critical Square-Lattice Random-Cluster Interfaces}, \href{https://github.com/openai/math/tree/main/preprints/Conformal-Limits-of-Critical-Square-Lattice-Random-Cluster-Interfaces-October-5-2026}{preprint} (October 5, 2026).
+\bibitem{M:S} \hyperref[chap:potts-spacetime]{Chapter~S, \emph{Rotation of the space-time plane and the response at short wavelengths}} in \emph{Potts models}.
+\bibitem{M:AD} R.~Ahlswede and D.~E.~Daykin, \emph{An inequality for the weights of two families of sets, their unions and intersections}, Z.\ Wahrscheinlichkeitstheorie verw.\ Gebiete \textbf{43} (1978), 183--185, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/30.pdf}{article}.
+\bibitem{M:CHI} D.~Chelkak, C.~Hongler and K.~Izyurov, \emph{Conformal invariance of spin correlations in the planar Ising model}, Ann.\ of Math.\ \textbf{181} (2015), 1087--1138, \href{https://arxiv.org/abs/1202.2838}{arXiv:1202.2838}.
+\end{thebibliography}

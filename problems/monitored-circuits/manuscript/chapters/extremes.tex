@@ -1,0 +1,513 @@
+\chapter{The last surviving qudits}\label{sec:extremes}
+
+When a large ring purifies in logarithmic time, what happens in
+the last few layers? By then the memory consists of a small number
+of well separated connections. One might expect them to die
+independently. There are two reasons to be cautious. A connection
+can branch, so one cluster could transmit several qudits. And the
+numbers of gates and measurements are fixed across the whole ring.
+
+Both effects disappear from the law of the final losses. We prove
+this for a class of distance laws that includes nearest neighbours
+and the entire logarithmic regime of the fixed power law. Each
+surviving connection typically passes through a row in which it
+uses just one site. Such rows also separate the successive pieces
+of a cluster in the infinite system and allow us to compute the
+dependence on time, including a constant prefactor.
+
+\section{A discrete law for the last losses}
+
+Choose any probability distribution $(w_r)_{r\ge1}$ with
+$\sum r^a w_r<\infty$ for some $0<a\le1$. As in
+\cref{def:block-circuit}, choose the separation with these weights
+restricted to $r\le L/2$ and normalized. Fix $g>0$ and $0<p<1$,
+and use both exact counts. In the plane, make all bonds independent
+with horizontal probabilities $1-\exp(-gw_r)$ and vertical
+probability $v=1-p$. Assume
+\begin{equation}\label{eq:last:chi}
+ \chi=\sum_{z\in\Z^2}\psi(z)<\infty,\qquad
+ \psi(z)=\Pr(0\conn z).
+\end{equation}
+This is a condition on the mean number of sites in the cluster
+of the origin. For nearest neighbours it holds for $p>1-e^{-g}$
+by \cref{ext:ac:gm}. For $w_r=r^{-\alpha}/\zeta(\alpha)$ it
+holds when $\alpha>1$ and $p>\pH(g)$ by \cref{lem:ac:subcritical}.
+
+Let $C_t$ be the minimum cut in the ordered circuit of
+\cref{sec:nn:capacity}. Recall that $C_t$ counts the number of
+qudits of Hartley entropy for Haar gates and a maximally mixed
+input. Define the inverse correlation time
+\[
+  \kappa_\ast=\lim_{t\to\infty}-\frac1t\ln\psi((0,t)).
+\]
+
+\begin{theorem}[Final losses of rank]\label{thm:last:process}\leanmark{step}{thm:last:process}
+Under \eqref{eq:last:chi}, $0<\kappa_\ast\le-\ln v$.
+There is a constant $b>0$ depending only on the plane law.
+Start at any integer $m=\kappa_\ast^{-1}\ln L+O(1)$ with
+\[
+  Y_0\sim{\rm Poisson}(b L e^{-\kappa_\ast m}),\qquad
+  Y_{j+1}\mid Y_j\sim{\rm Bin}(Y_j,e^{-\kappa_\ast}),
+\]
+using fresh independent trials at each step. Then
+\[
+  d_{\rm TV}\big(\mathcal L((C_{m+j})_{j\ge0}),
+                  \mathcal L((Y_j)_{j\ge0})\big)\longrightarrow0 .
+\]
+For a fixed $k\ge1$, write $\tau_k=\min\{t:C_t<k\}$, as in
+\cref{sec:nn:capacity}. Uniformly in integers $t\ge0$,
+\begin{equation}\label{eq:last:tail}
+ \Pr(\tau_k\le t)=e^{-z}\sum_{i=0}^{k-1}\frac{z^i}{i!}+o(1),
+ \qquad z=b L e^{-\kappa_\ast t}.
+\end{equation}
+For some $c>0$ the centered times
+$\tau_k-\kappa_\ast^{-1}\ln L$ have uniformly bounded absolute
+exponential moments of order $c$ as $L\to\infty$.
+\end{theorem}
+
+\begin{corollary}[Logarithmic time with bounded fluctuations]\label{thm:ac:log-coefficient}
+For Haar gates and a Haar encoder, the exact purification time
+of one qubit satisfies
+\[
+ \Pr(\tau\le t)=\exp(-b L e^{-\kappa_\ast t})+o(1),\qquad
+ \E\tau=\kappa_\ast^{-1}\ln L+O(1),\qquad
+ \tau^{(q)}=\kappa_\ast^{-1}\ln L+O_q(1)
+\]
+for every fixed $0<q<1$. Its variance is bounded.
+The upper bounds on the time hold for arbitrary gate labels
+and encoders.
+\end{corollary}
+
+\begin{proof}
+For Haar gates and encoder $\tau=\tau_1$ almost surely by
+\cref{thm:generic-rank}. For arbitrary gates and encoder
+$\tau\le\tau_1$ by \cref{lem:cut-bound}.
+Apply \cref{thm:last:process} and the exponential moment bound.
+\end{proof}
+
+For example take $m=\lfloor\kappa_\ast^{-1}\ln(b L)\rfloor$.
+The probability of complete purification by $m$ approaches
+$\exp(-e^{\kappa_\ast u})$ along a sequence where the fractional
+part of $\kappa_\ast^{-1}\ln(b L)$ tends to $u$. The oscillation
+is physical in the sense that it survives at arbitrarily large
+$L$ when time is measured in whole layers.
+
+\section{From one point to a whole row}
+
+For $n\ge1$ restrict the plane to rows $0,\ldots,n$, omitting
+horizontal bonds in the two boundary rows. Call this the slab of
+height $n$. Removing those bonds does not affect the existence
+of a crossing, since one can run from the last visit to the bottom
+to the first subsequent visit to the top. Write $Z_i$ for the
+number of vertices of the cluster of $(0,0)$ on row $i$ in the
+slab, and put
+\[
+ A_n=\sum_x\psi((x,n)),\quad B_n=\E Z_n,\quad q_n=\Pr(Z_n>0).
+\]
+Thus $A_n$ allows paths that leave the slab. We need the decay
+of an entire row mass to within constant factors.
+
+\begin{lemma}[Exact temporal rate]\label{lem:ac:kappa}
+There is $\mu>0$ such that
+\[
+ q_n\asymp B_n\asymp A_n\asymp e^{-\mu n},\qquad
+ \E[Z_n(Z_0+Z_n)]\le C e^{-\mu n}.
+\]
+Moreover $\mu=\kappa_\ast=\inf_{n\ge1}-n^{-1}\ln\psi((0,n))$.
+\end{lemma}
+
+\begin{proof}
+A simple path to row $n+j$ splits at row $n$. Applying the
+van den Berg--Kesten inequality to the two pieces and summing
+the intermediate and final vertices gives $A_{n+j}\le A_n A_j$.
+The same inequality at the last bottom visit before the first
+top visit gives $A_n\le \chi^2 B_n$, by summing over the first
+and last pieces of the path. These uses of disjoint occurrence,
+also below for several pieces, follow by finite approximation.
+As $A_n\ge v^n$ and $\sum A_n<\infty$, submultiplicativity gives
+\[
+ \mu=\lim -n^{-1}\ln A_n=\sup_{n\ge1}-n^{-1}\ln A_n
+       \in(0,-\ln v],\qquad A_n\ge e^{-\mu n}.
+\]
+Meanwhile $q_{n+j}\ge q_n q_j$. Choose a reached site at row $n$
+using only the first slab, then continue in the next independent
+slab. In particular $q_n^k\le A_{kn}$ for every $k$, so
+$q_n\le e^{-\mu n}$.
+
+To bound the second moment, join the origin and two reached
+top vertices by a tree, splitting the tree at its branch point.
+Empty branches are allowed. Summing its three disjoint connections
+gives
+\begin{equation}\label{eq:last:tree}
+ \E Z_n^2\le\sum_{j=0}^n A_{n-j} A_j^2.
+\end{equation}
+By reversing the slab and translating the marked top vertex to
+the origin, $\E[Z_0 Z_n]=\E Z_n^2$. To see this identity, sum over
+a second bottom site and a top site, then exchange top and bottom.
+
+Choose $n$ at which $e^{\mu n} A_n$ attains its maximum so far,
+including $A_0$. The right side of \eqref{eq:last:tree} is at
+most $A_n\sum_{j\ge0} e^{\mu j} A_j^2\le C A_n$, since
+$A_j=\exp(-\mu j+o(j))$. Consequently
+\[
+ A_n^2/\chi^4\le B_n^2\le q_n \E Z_n^2\le C e^{-\mu n} A_n .
+\]
+This bounds every successive maximum, hence all the $A_n$.
+Substitution in \eqref{eq:last:tree} proves the moment estimate
+for every $n$ and then also the lower bound on $q_n$.
+
+To identify the point exponent, mark a horizontal bond of a
+simple path and sum the two pieces on either side of it. Since
+the $a$-power of the displacement is at most the sum of the
+$a$-powers of the horizontal steps,
+\begin{equation}\label{eq:last:space}
+ \sum_x |x|^a\psi((x,n))
+ \le 2g\left(\sum_{r\ge1} r^a w_r\right)
+                   \sum_{j\in\Z} A_j A_{n-j}
+ \le C(1+n)e^{-\mu n}.
+\end{equation}
+Here $A_{-j}=A_j$. Thus at least half the row mass lies within
+a polynomial distance from the origin, and some point $(x,n)$
+has probability at least $e^{-\mu n}/\operatorname{poly}(n)$.
+Reflection and positive association give
+$\psi((0,2n))\ge\psi((x,n))^2$. The sequence
+$\psi((0,n))$ is supermultiplicative by the same association,
+so its exponential rate exists and equals $\mu$.
+\end{proof}
+
+\section{A row with just one contact}
+
+Count a crossing cluster once, however many sites it reaches on
+the two boundaries. Per site on the bottom row its intensity is
+\begin{equation}\label{eq:last:intensity}
+ \lambda_n=\E\left[\frac{\one_{\{Z_n>0\}}}{Z_0}\right].
+\end{equation}
+Indeed each of its bottom vertices contributes the reciprocal
+of their number. We call a row \emph{single} for this cluster
+when the cluster contains just one vertex there. This condition
+allows many other unrelated clusters in the same row.
+
+Here is the renewal argument in a form that requires no information
+about the tails of the first return. We record it separately
+because bounds on $u_n$ are often easier to obtain than estimates
+on $f_n$, the weight of first returns.
+
+\begin{lemma}[A bounded renewal sequence]\label{lem:last:limit}\leanmark{full}{lem:last:limit}
+Let $u_0=1$, $f_0=0$, $f_n\ge0$ and $f_1>0$. Suppose
+\begin{equation}\label{eq:last:renew}
+ u_n=\sum_{j=1}^n f_j u_{n-j}\quad(n\ge1),\qquad
+ 0<c\le u_n\le C\quad(n\ge0).
+\end{equation} Then $\sum_{j\ge1} f_j=1$,
+$H=\sum_{i\ge0}(1-\sum_{j\le i}f_j)<\infty$ and
+$u_n\to1/H$. If $l_i\ge0$ and $(l*u)_n$ is bounded above,
+then $\sum_i l_i<\infty$ and
+\[
+ r_n+\rho\,(l*l*u)_n\longrightarrow
+                 \rho\left(\sum_i l_i\right)^2/H
+ \qquad (r_n\to0).
+\]
+Here $*$ denotes convolution of sequences on the nonnegative integers.
+\end{lemma}
+
+\begin{proof}
+Put $h_i=1-\sum_{j\le i}f_j$. Summing the recurrence gives
+$\sum_{i=0}^n h_i u_{n-i}=1$. If some $h_i$ were negative, the
+remaining terms would be bounded above by a fixed negative
+number, while the initial terms stay bounded. Hence $h_i\ge0$.
+This identity also gives $H\le1/c$, so $h_i\to0$ and the $f_j$ sum
+to one. To get convergence without a regularity assumption, use
+\[
+ f_1(u_{n-1}-u_n)^2
+ \le\sum_{j=1}^n f_j(u_{n-j}-u_n)^2
+ \le\sum_{j=1}^n f_j u_{n-j}^2-u_n^2.
+\]
+Summing from $1$ to $N$ gives a bound of $u_0^2$ for the sum on
+the left. Hence $u_{n-i}-u_n\to0$ for every fixed $i$.
+Dominated convergence in the identity for $h*u$ now gives
+$1-Hu_n\to0$. Finally $c\sum_{i\le n}l_i\le(l*u)_n$,
+and dominated convergence twice gives the last assertion.
+\end{proof}
+
+\begin{lemma}[Renewal of a crossing cluster]\label{lem:last:renew}\leanmark{step}{lem:last:renew}
+For some $0<b<\infty$,
+\[
+       \lim_{n\to\infty}e^{\mu n}\lambda_n=b .
+\]
+The probability that the cluster of $(0,0)$ reaches row $n$
+without a single interior row is $o(e^{-\mu n})$.
+\end{lemma}
+
+\begin{proof}
+Sum over the top site $y$ of a connection from $(0,0)$ to
+$(y,n)$ in the slab. Its two ends are now distinguished.
+Write $D_n$ for this sum with both boundary rows required to
+be single, and $I_n$ for the same quantity with no single
+interior row. At an interior single row $j$, cut the cluster
+at its unique vertex. Each resulting slab must have a single
+contact at this junction. In addition all horizontal bonds
+incident to the contact in row $j$ must be closed, an event of
+probability $\rho=e^{-2g}$. These independent requirements are
+also sufficient. No path from the vertex can reach the rest
+of its row in either slab or by a horizontal first step.
+After summation over the junction site the two slab weights
+therefore multiply, with the extra factor $\rho$.
+
+We claim $D_n\asymp e^{-\mu n}$. The upper bound follows from
+$D_n\le B_n$. In $B_n$, discard the terms with $Z_0+Z_n>K$.
+The lost mass is at most $C e^{-\mu n}/K$ by
+\cref{lem:ac:kappa}. For the remaining terms add one row on
+each side. Require the two distinguished sites to continue
+vertically and close all other vertical continuations from this
+cluster. Close the newly available horizontal bonds incident
+to its old boundary contacts. This costs a factor at least
+$v^2(1-v)^K e^{-2gK}$ and counts towards $D_{n+2}$. For each
+fixed pair of new endpoints the two old endpoints are specified,
+so no multiplicity is lost. Take $K$ large and fixed.
+
+Put $u_0=1$ and, for $n\ge1$,
+\[
+ u_n=\rho e^{\mu n} D_n,\qquad f_n=\rho e^{\mu n} I_n.
+\]
+Splitting at the first single row after the bottom, possibly
+the top, gives \eqref{eq:last:renew}. Since $f_1=\rho e^\mu v>0$,
+\cref{lem:last:limit} gives $u_n\to u_\infty=1/H$ and
+$\sum f_n=1$.
+
+We next allow arbitrary boundary clusters. Denote by $R_n$ the
+sum for distinguished ends with no single interior row and no
+restriction on the boundary rows. The preceding extension by two
+rows costs at least a fixed factor on $Z_0+Z_n\le K$. It produces
+a cluster with single boundary rows whose only possible single
+interior rows are $1$ and $n+1$. Splitting according to which
+of these occur shows, for $n\ge2$,
+\[
+ e^{\mu n} R_n\le C/K+
+ C_K(f_{n+2}+2 f_1 f_{n+1}+f_1^2 f_n).
+\]
+Let $n$ and then $K$ tend to infinity. This also proves the
+probability assertion, because a cluster reaching the top
+contributes at least one distinguished pair for the given origin.
+
+To recover \eqref{eq:last:intensity}, weight each distinguished
+pair by $1/(Z_0Z_n)$. Let $l_j$ be $e^{\mu j}$ times the
+distinguished sum with the top row single, no single interior
+row, and bottom weight $1/Z_0$. Reversal gives the same sequence
+for the other end. It is summable. Indeed in a slab of height
+$n$ require the top single and give weight $1/Z_0$ at the bottom.
+After multiplication by $e^{\mu n}$ this sum is bounded by
+$e^{\mu n} B_n$, and its part with first interior single row at
+$j$ is $l_j u_{n-j}$. Now use $\inf u_i>0$.
+
+Finally split at the first and last single interior rows, which
+may coincide. We obtain
+\[
+ e^{\mu n}\lambda_n=o(1)+
+  \rho \sum_{\substack{i,j\ge1\\i+j\le n}} l_i u_{n-i-j} l_j
+  \ \longrightarrow\
+  b=\rho u_\infty\left(\sum_{j\ge1}l_j\right)^2 .
+\]
+The omitted part is bounded by $e^{\mu n}R_n$. The constant is
+positive since $l_1>0$.
+\end{proof}
+
+A single interior row connects the two descriptions of the memory.
+In the independent model it separates two pieces of a cluster.
+In an ordered circuit it forces every crossing in that cluster
+to use the one unmeasured vertical wire entering the contact.
+This is why a Poisson law for clusters will count qudits.
+
+\section{Putting the two budgets back}
+
+We give the estimates for boxes on the ring, including the
+errors for a long horizontal jump and for the fixed numbers of
+gates and measurements. Their sizes matter here because one
+specified site has only order $1/L$ chance of survival.
+
+Couple the exact schedule by \cref{lem:ac:coupling} between
+the independent ring laws with $g_\pm=g\pm L^{-1/4}$ and
+$v_\pm=v\pm L^{-1/4}$. For $n\le K_1\ln L$ the probability
+of a failed inclusion is at most $4n e^{-c\sqrt L}$ by the
+same Chernoff bounds. This uses only the pair law, so applies
+to all our $w_r$. The truncated normalization differs from
+one by $O(L^{-a})$. Thus for any fixed
+$0<\gamma<\min(a,1/4)$, the upper ring clusters can be explored
+inside the independent plane with parameters $g+L^{-\gamma}$
+and $v+L^{-\gamma}$, as in \cref{lem:ac:cylinder}. For each
+starting vertex the lift of its cluster preserves row numbers
+and dominates distances from that vertex. This is a coupling
+for one exploration at a time.
+
+\begin{lemma}[Localization at a logarithmic height]\label{lem:last:local}
+In the plane, and under either independent ring law, let a site
+on the bottom reach the top of a slab of height $1\le n\le K_1\ln L$.
+The probability of this event is at most $C e^{-\mu n}$.
+The probability that it occurs and the same cluster also reaches
+horizontal distance at least $W$ from the site is at most
+\[
+                C(1+\ln L)^4 W^{-a} e^{-\mu n}.
+\]
+The distance on the ring is the shorter distance. The constants
+may depend on $K_1$ and the fixed model.
+\end{lemma}
+
+\begin{proof}
+Use the enlarged plane just described. With
+$s=\mu-1/\ln L>0$ put $\chi_s=\sum_{j\in\Z} e^{s|j|}A_j$ for
+the original law, so $\chi_s=O(\ln L)$ by \cref{lem:ac:kappa}.
+Realize the enlargement by independent additional bonds. Their
+probabilities, summed from one vertex with weight $e^{s|\Delta t|}$,
+are $D=O(L^{-\gamma})$. Split a simple path at these bonds,
+use disjoint occurrence on the original pieces and sum the
+convolutions with the same exponential weight. With a plus sign
+denoting the enlarged plane this gives
+\[
+ \chi_s^+\le\chi_s/(1-D\chi_s),\qquad
+ A_n^+\le A_n+e^{-s n}\frac{D\chi_s^2}{1-D\chi_s}
+             \le C e^{-\mu n}.
+\]
+The argument of \eqref{eq:last:space} gives
+$\sum_{x,j}|x|^a e^{s|j|}\psi^+((x,j))=O((\ln L)^2)$.
+If the two connections occur together, take the three branches
+from the origin, the top vertex and the distant vertex to their
+common branch point. Weight the route from origin to top by
+$e^{s n}$ and the route to the distant vertex by $W^a$.
+The former is bounded by the product of the exponential weights
+of the branches. The latter is bounded by the sum of the
+$a$-powers of their horizontal displacements. Disjoint occurrence
+and summation give at most $C(\ln L)^2(\chi_s^+)^2$ for the
+weighted probability. Since $e^{-s n}\le e^{K_1}e^{-\mu n}$,
+this proves the lemma.
+\end{proof}
+
+Choose $0<\eta<\gamma$, set $R=\lfloor L^\eta\rfloor$ and
+$W=\lfloor\sqrt R\rfloor$, and partition the ring into intervals
+of lengths $r$ between $R$ and $2R$. A strip uses only bonds within
+one interval, again omitting horizontal bonds on the boundary
+rows. Strips are independent under each comparison law.
+
+\begin{lemma}[One surviving wire in a strip]\label{lem:last:strip}
+For either independent ring law, uniformly for
+$n=\mu^{-1}\ln L+O(1)$, the probability of a strip crossing is
+\[
+                 (b+o(1))r e^{-\mu n}.
+\]
+The probability of a crossing with no vertical edge common to
+all crossings of that strip is $o(r e^{-\mu n})$.
+For $1\le n\le K_1\ln L$ the crossing probability is bounded
+below by $c\min(1,r e^{-\mu n})$.
+\end{lemma}
+
+\begin{proof}
+First use the original plane probabilities within the strip.
+Write $M$ for its number of distinct crossing clusters. For each
+bottom vertex, count as in \eqref{eq:last:intensity}. At distance
+at least $W$ from either side its expected contribution differs
+from $\lambda_n$ by at most $C(1+\ln L)^4 W^{-a}e^{-\mu n}$
+by \cref{lem:last:local}, since the cluster is unchanged unless
+it reaches a side. The total for sites nearer a side is
+$O(W e^{-\mu n})$. Consequently
+\[
+ \E M=r\lambda_n+o(r e^{-\mu n}),\qquad
+ \E[M(M-1)]\le r^2 q_n^2 .
+\]
+For the second bound choose bottom vertices in distinct clusters
+and use disjoint occurrence. Since $\lambda_n\asymp e^{-\mu n}$
+by \cref{lem:last:renew} and positivity at each finite $n$,
+Cauchy--Schwarz gives the asserted lower bound. When
+$n=\mu^{-1}\ln L+O(1)$, the second factorial moment is
+$o(r e^{-\mu n})$. This proves the asymptotic for $\Pr(M\ge1)$.
+The probability that any one of these clusters lacks a single
+interior row is $o(r e^{-\mu n})$, by summing the second assertion
+of \cref{lem:last:renew} with the same error near or reaching the
+sides. With one crossing cluster and such a row the vertical edge
+entering its unique vertex must occur in every crossing.
+
+To pass to either comparison law within a strip, expose the
+independent Poisson multiplicities on internal pairs and the
+vertical flags. The Poisson intensities all change by a common
+factor $1+O(L^{-\gamma})$, with zero intensities unchanged, and
+the flag parameters change by $O(L^{-\gamma})$. When the total
+multiplicity is at most $C r n$, the log likelihood ratio has
+absolute value at most $C' r n L^{-\gamma}=o(1)$. The complement
+has probability $\le e^{-c r n}$ under both laws for $C$ large,
+since the total intensity is at most $C''r n$. This error is
+smaller than any fixed inverse power of $L$. All the comparisons
+therefore persist, including the bound on exceptional crossings.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:last:process}]
+Work first at height $n=m+j$ with $j$ bounded. Except with
+probability $o(1)$, every crossing of the upper comparison slab
+is contained in a strip. Indeed the union bound over bottom sites
+within $W$ of an interval endpoint costs $O(W/R)$, and for the
+others \cref{lem:last:local} gives a total of
+$O((1+\ln L)^4 W^{-a})$. By \cref{lem:last:strip} every successful
+upper strip has a vertical edge common to its crossings, again
+except with probability $o(1)$.
+
+Let $S_n^\pm$ count the successful strips of the two comparison
+laws. On the event just described and the event of successful
+coupling,
+\[
+                        S_n^-\le C_n\le S_n^+ .
+\]
+For the lower bound take one crossing in each successful lower
+strip and apply \cref{lem:ac:lift}. For the upper bound any
+ordered wire path projects to a row walk with a crossing subpath
+between its last bottom and first top visits. This subpath uses
+one of the prescribed vertical edges, and a vertical edge lifts
+to just one unmeasured wire. Cutting these wires separates the
+two terminals regardless of the order of the gates. No assertion
+about monotonicity of the number of clusters is needed.
+The comparison schedules are nested and
+$\E S_n^\pm=b L e^{-\mu n}+o(1)$, so the two counts agree with
+probability tending to one.
+
+For a fixed horizon $J$, a strip that reaches height $m$ has
+one of $J+1$ outcomes, its last successful height among
+$m,\ldots,m+J$. Success is nested in height by taking initial
+subpaths. Put $q=e^{-\mu}$. In the lower comparison process the
+probabilities of these outcomes in a strip of width $r$ are
+\[
+      b r e^{-\mu m}
+       \big((1-q),q(1-q),\ldots,q^{J-1}(1-q),q^J\big)+o(r/L)
+\]
+componentwise. Replace the indicator vector by independent
+Poisson variables with the same means. The cost in total
+variation is $O((r/L)^2)$, by comparing the chance of zero,
+one and at least two arrivals. The sum of the costs over strips
+tends to zero. Summing the independent variables in each category
+now gives precisely the claimed thinning law up to $o(1)$ in
+total variation, since the total means differ by $o(1)$ and
+Poisson variables can be coupled by adding the excess.
+Both processes stay at zero after extinction. The probability
+of surviving to $m+J$ is at most $C e^{-\mu J}+o(1)$ for fixed
+$J$, so sending $J$ to infinity proves the full path comparison.
+
+The one-time law gives \eqref{eq:last:tail} within every fixed
+distance of $\mu^{-1}\ln L$. Outside such a window, monotonicity
+and the two endpoint estimates give uniform convergence by
+increasing the width of the window.
+
+We finish with uniform tail bounds. Put $m_0=\mu^{-1}\ln L$.
+For $m_0\le n\le K_1\ln L$ the upper comparison and a union
+bound over the $L$ possible starting sites give
+\[
+ \Pr(\tau_k>n)\le C L e^{-\mu n}+4n e^{-c\sqrt L}.
+\]
+Choose $K_1>3/\mu$. At height $n_1=\lfloor K_1\ln L\rfloor$ the
+right side is at most $L^{-1}$ for large $L$. Survival to height
+$j n_1$ requires a crossing of each of the $j$ disjoint blocks of
+layers. By independence this costs at most $L^{-j}$ and supplies
+an exponential upper tail in $n-m_0$ for all later times.
+
+For $1\le n\le m_0$, the lower comparison has a sum of independent
+success indicators of mean at least
+$c\min(L/R,L e^{-\mu n})$ by \cref{lem:last:strip}. The probability
+of fewer than $k$ successes is at most
+$e^k\exp(-c'\min(L/R,L e^{-\mu n}))$ by applying Markov's
+inequality to the exponential of minus the sum. Add
+$4n e^{-c\sqrt L}$ for the coupling. Since $L/R$ is at least a
+constant times $e^{(1-\eta)\mu(m_0-n)}$, these bounds yield
+the stated exponential moments, and complete the proof.
+\end{proof}

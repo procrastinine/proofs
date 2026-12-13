@@ -1,0 +1,824 @@
+\section{How a directional vote removes errors}\label{sec:intro}
+
+\subsection{A bit at positive temperature}\label{sec:question}
+
+Take a large system in contact with a bath at temperature $T>0$ and prepare it in one of two macroscopically distinct states, call them $+$ and $-$. Can it remember which one for ever? For a finite system this means for a time that grows exponentially with its linear size; on the infinite lattice it means for all time. The question has two parts. The first is whether the thermal fluctuations, which create local defects at a nonzero rate per unit volume and time, are removed faster than they are created and spread. The second is whether the answer survives every small change of the dynamics: a memory that disappears when the couplings are changed slightly, or when a weak field is switched on, is not a robust property of the system.
+
+In thermal equilibrium the two-dimensional Ising magnet answers the first part. Below its critical temperature the two phases coexist on the infinite lattice, and a magnet magnetized up stays magnetized up. It fails the second part. A small magnetic field $h$ that favours the down phase gives a droplet of that phase a bulk energy gain proportional to $h$ times its area, against a cost proportional to its perimeter. Droplets larger than a critical radius of order (surface tension)$/h$ therefore grow, thermal fluctuations create such droplets at a small but positive rate, and the memory of the up phase is lost after a time that grows as $h$ decreases but is finite for every $h\ne0$. In the language of statistical mechanics, the Gibbs state in a field is unique. Memory in equilibrium thus requires a symmetry that protects it, here the symmetry between up and down. The mechanism is general: in equilibrium the stationary state is fixed by a free energy, and a small perturbation can tilt it, so coexisting phases are generically fragile.
+
+\subsection{A rule that erases islands of either sign}\label{sec:rule}
+
+The obstruction above concerns equilibrium. Out of equilibrium there is a simple local rule without it. Put a value $\pm1$ on every site of the square lattice $\Z^2$ and update all sites at once, at every time step, by the \emph{north-east-centre (NEC) majority rule}, which we call \emph{Toom's rule}: the new value at $x$ is the majority of the old values at $x$, at its eastern neighbour $x+e_1$ and at its northern neighbour $x+e_2$ (\cref{fig:nec}(a)). The coupling is one-way, or \emph{non-reciprocal}: a site is influenced by its northern and eastern neighbours and influences its southern and western ones, never the other way round.
+
+Consider a finite island of wrong values in a sea of correct ones (\cref{fig:nec}(b)). A wrong site on the north-east boundary of the island sees correct values to its north and to its east, so it is corrected at the next step. A correct site to the south-west of the island may see wrong values to its north and to its east and become wrong, so the island also creeps toward the south-west. But it loses more than it gains, and the following elementary argument shows that it disappears in a time proportional to its diameter. Write $x=(i,j)$. A site east of the island's easternmost column, or north of its northernmost row, has at most one wrong input and stays correct; so does a site west of its westernmost column or south of its southernmost row, since of its three inputs only one can lie in the island. So the island never leaves its bounding rectangle. And a wrong site with the largest value of $i+j$ on the island has correct eastern and northern neighbours, while no site with this or a larger value of $i+j$ can become wrong; so the largest value of $i+j$ on the island drops by at least one at every step. An island in a rectangle of width $w$ and height $\ell$ is therefore gone after at most $w+\ell-1$ steps, whatever its shape. The argument does not depend on the sign of the island, because the majority is symmetric under exchanging $+$ and $-$. The preferred direction matters: under the symmetric majority of a site and its four nearest neighbours every rectangle of wrong values with both sides at least $2$ is a fixed point (\cref{fig:nec}(c)). In the Ising magnet, by contrast, the boundary of a large droplet moves only through its curvature, at a speed that decreases with the size of the droplet, and a small field is enough to make large droplets of the favoured phase grow. Under Toom's rule the boundary moves at a fixed speed, and a small bias in the noise cannot reverse it.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+\begin{scope}[xshift=-3.3cm,yshift=0.1cm]
+\draw[thick,fill=black!8] (0,0) rectangle (0.8,0.8);
+\draw[thick,fill=black!8] (1.2,0) rectangle (2.0,0.8);
+\draw[thick,fill=black!8] (0,1.2) rectangle (0.8,2.0);
+\node at (0.4,0.4) {$x$};
+\node at (1.6,0.4) {\small $x{+}e_1$};
+\node at (0.4,1.6) {\small $x{+}e_2$};
+\draw[->,thick] (1.2,0.4) -- (0.82,0.4);
+\draw[->,thick] (0.4,1.2) -- (0.4,0.82);
+\draw[->,thick] (0.1,0.0) .. controls (-0.5,-0.5) and (-0.6,0.4) .. (0,0.55);
+\node[below] at (1.0,-0.45) {\small (a)};
+\end{scope}
+\begin{scope}[xshift=0cm]
+\begin{scope}[xshift=0.00cm]
+\fill[black!8] (0,0) rectangle (2.16,1.92);
+\fill[red!70!black] (0.00,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,1.44) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.24) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,1.44) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (1.20,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (1.20,0.96) rectangle +(0.24,0.24);
+\draw[black!30,step=0.24] (0,0) grid (2.16,1.92);
+\node[below] at (1.08,0) {\small $t=0$};
+\end{scope}
+\begin{scope}[xshift=2.50cm]
+\fill[black!8] (0,0) rectangle (2.16,1.92);
+\fill[red!70!black] (0.00,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.00,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.00,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.24) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.24) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.24) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.72) rectangle +(0.24,0.24);
+\draw[black!30,step=0.24] (0,0) grid (2.16,1.92);
+\node[below] at (1.08,0) {\small $t=2$};
+\end{scope}
+\begin{scope}[xshift=5.00cm]
+\fill[black!8] (0,0) rectangle (2.16,1.92);
+\fill[red!70!black] (0.00,0.24) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.00,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.00,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.00,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.24) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.24) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.24) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.48) rectangle +(0.24,0.24);
+\draw[black!30,step=0.24] (0,0) grid (2.16,1.92);
+\node[below] at (1.08,0) {\small $t=4$};
+\end{scope}
+\begin{scope}[xshift=7.50cm]
+\fill[black!8] (0,0) rectangle (2.16,1.92);
+\fill[red!70!black] (0.00,0.24) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.00,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.00,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.24) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.24) rectangle +(0.24,0.24);
+\draw[black!30,step=0.24] (0,0) grid (2.16,1.92);
+\node[below] at (1.08,0) {\small $t=6$};
+\end{scope}
+\begin{scope}[xshift=10.00cm]
+\fill[black!8] (0,0) rectangle (2.16,1.92);
+\fill[red!70!black] (0.00,0.24) rectangle +(0.24,0.24);
+\draw[black!30,step=0.24] (0,0) grid (2.16,1.92);
+\node[below] at (1.08,0) {\small $t=8$};
+\end{scope}
+
+\node[below] at (6.1,-0.45) {\small (b)};
+\end{scope}
+\begin{scope}[yshift=-3.05cm]
+\begin{scope}[xshift=0.00cm]
+\fill[black!8] (0,0) rectangle (2.16,1.92);
+\fill[red!70!black] (0.00,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,1.44) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.24) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,1.44) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (1.20,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (1.20,0.96) rectangle +(0.24,0.24);
+\draw[black!30,step=0.24] (0,0) grid (2.16,1.92);
+\node[below] at (1.08,0) {\small $t=0$};
+\end{scope}
+\begin{scope}[xshift=2.50cm]
+\fill[black!8] (0,0) rectangle (2.16,1.92);
+\fill[red!70!black] (0.24,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,1.44) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,1.44) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (1.20,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (1.20,0.96) rectangle +(0.24,0.24);
+\draw[black!30,step=0.24] (0,0) grid (2.16,1.92);
+\node[below] at (1.08,0) {\small $t=1$};
+\end{scope}
+\begin{scope}[xshift=5.00cm]
+\fill[black!8] (0,0) rectangle (2.16,1.92);
+\fill[red!70!black] (0.24,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.24,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.48,1.44) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.72,1.44) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.48) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,0.96) rectangle +(0.24,0.24);
+\fill[red!70!black] (0.96,1.20) rectangle +(0.24,0.24);
+\fill[red!70!black] (1.20,0.72) rectangle +(0.24,0.24);
+\fill[red!70!black] (1.20,0.96) rectangle +(0.24,0.24);
+\draw[black!30,step=0.24] (0,0) grid (2.16,1.92);
+\node[below] at (1.08,0) {\small $t=8$};
+\end{scope}
+\node[below] at (3.58,-0.45) {\small (c)};
+\end{scope}
+\end{tikzpicture}
+\caption{The north-east-centre majority rule. (a) The new value at $x$ is the majority of the old values at $x$, at its eastern neighbour $x+e_1$ and at its northern neighbour $x+e_2$; a site does not influence the neighbours it reads. (b) Exact evolution of an island of wrong sites (dark) under the rule, at times $t=0,2,4,6,8$; it disappears at $t=9$. The island stays inside its bounding rectangle, and its north-east edge recedes by one diagonal per step. (c) The same island under the symmetric majority of a site and its four nearest neighbours, a rule without a preferred direction: it loses its two tips at the first step and is a fixed point from then on.}\label{fig:nec}
+\end{figure}
+
+Toom proved that this rule keeps both ordered states for ever, on the infinite lattice, when every site at every step errs with a small probability $\epsilon$~\cite{toom80}, also when the errors favour one value. The proof needs only that errors occur at all points of a finite set $A$ of space-time points with probability at most $\epsilon^{|A|}$. Independent errors of probability $\epsilon$ satisfy this \emph{product bound} with equality. The bound also allows correlated errors, but it forbids the noise to create $n$ errors together more cheaply than $\epsilon^n$. This is what Toom's proof needs, since it sums $\epsilon^n$ over the ways in which $n$ errors can explain a wrong site. Such a memory needs no symmetry and no fine tuning. G\'acs~\cite{gacs21} and Swart, Szab\'o and Toninelli~\cite{sst22,sst25} gave new proofs and extensions of Toom's theorem.
+
+\subsection{From cellular automata to physical systems}\label{sec:physical}
+
+Physical realizations of this mechanism are less developed than its probability theory. He, Jayaprakash and Grinstein~\cite{hjg90} studied noisy Langevin equations with spatially anisotropic domain-wall kinetics, nonequilibrium generalizations of time-dependent Ginzburg--Landau theories, and gave analytic and numerical arguments that they are non-ergodic in the same robust way as Toom's automata. Bennett, Grinstein, He, Jayaprakash and Mukamel~\cite{bennett90} observed that Toom's rule stabilizes temporally periodic order. Machado, Zhuang, Yao and Zaletel~\cite{machado} built on this a classical time crystal at positive temperature: a periodically driven lattice of Langevin oscillators that carries out Toom's rule followed by a global flip, the ``$\pi$-Toom'' rule, whose response has twice the period of the drive. The flip alone makes an ideal bit alternate. What makes the response a time crystal is that it stays locked to twice the drive period when the drive is noisy or perturbed, also by perturbations that are not periodic, because Toom's rule removes the errors that the noise and the perturbation create. Machado et al.\ called such order \emph{absolutely stable}, since it should survive every small perturbation of the Hamiltonian, including perturbations that break the time-translation symmetry of the drive, and they supported it by simulations. Non-reciprocal interactions produce phase transitions of a different kind in active and driven matter~\cite{fruchart21}, and a non-reciprocal Ising model has an oscillating phase without equilibrium counterpart~\cite{avni25}. Stahl, Lake and Khemani~\cite{stahl26} showed that a static Hamiltonian coupled to a hot and a cold bath simulates local active dynamics of discrete spins, including a ``Toom ratchet'' memory, which they studied numerically.
+
+The difficulty in turning Toom's theorem into a statement about such a physical system is that an oscillator is not a bit. The errors of an automaton are redrawn at every step, while an oscillator that the noise has left near the top of the barrier between its two wells carries no definite value, is not reset by the next step, and can pass an intermediate value to its neighbours. The errors of the physical system are therefore correlated in space and time through hidden states, and the product bound $\epsilon^{|A|}$ that Toom's theorem needs is not available directly. The way around this, used throughout the paper, is to prove the product bound for a random set of \emph{faults}, which is defined from the noise in the classical systems and from environment records in the quantum systems, and to show that off the faults the system does at least as well as Toom's rule.
+
+On the quantum side, the stability of phases of open quantum systems is less well defined than for closed ones, because the generators are not Hermitian and their spectra need not control relaxation in large systems. Rakovszky, Gopalakrishnan and von Keyserlingk~\cite{rgvk} proposed \emph{uniformity} as a criterion for a stable phase of an open system: the steady states of nearby dynamics should be related by a finite-time dissipative evolution. They proved it for a one-dimensional classical automaton and argued that fast eroders such as Toom's rule should be stable against arbitrary local perturbations of the channel. (In the absence of noise an eroder removes every finite island of wrong values from either ordered state; Toom's rule does so in a time proportional to the diameter of the island, which makes it a fast eroder.) Drechsler, Oreg and Aharonov~\cite{doa} related quantum memories under Pauli noise to classical ones and obtained a four-dimensional quantum memory based on Toom's rule; D\"unnweber, Styliaris and Trivedi~\cite{dst} constructed autonomous quantum memories in two dimensions with a hierarchical automaton; Pastawski, Clemente and Cirac~\cite{pcc} and McGinley, Roy and Parameswaran~\cite{mrp} studied dissipative and measurement-based Toom-type dynamics numerically. For noise that is not a random mixture of classical errors, such as coherent rotations, Toom's theorem does not apply directly: the expansion of a noisy quantum evolution produces signed weights, and Toom's proof is a union bound over positive ones.
+
+In one dimension G\'acs constructed rules with the same robustness as Toom's rule~\cite{gacs86,gacs01}; the second construction answers negatively, for discrete-time automata, the \emph{positive-rates problem} of whether every one-dimensional system with local, strictly positive transition rates is ergodic~\cite{liggett85}, and his 2001 paper is accompanied by Gray's guide to its structure~\cite{gray01}. Gray extended Toom's theorem to a class of monotone interacting particle systems in continuous time~\cite{gray99}.
+
+We first illustrate how Toom's mechanism gives a memory at positive temperature, robust against every sufficiently weak local perturbation of the classes considered, in four physical settings. In this comparison the dynamics is classical (Langevin oscillators) or quantum (an open system), and it is periodically driven or time-independent. All four cells rest on one reduction. Off a random set of faults that obeys a product bound, the physical system is dominated by Toom's rule: a site that the rule would make correct is correct, possibly after a bounded delay. \Cref{sec:domination} proves a stability theorem that completes this reduction when the response takes several steps. It gives the memory of the time-independent oscillators, and its explanation lemma is also the core of the time-independent quantum memory. The driven systems, the quantum circuit and the Floquet Lindbladian respond within one step, and for them we use forms of Toom's theorem from the literature: the Peierls bound of Swart, Szab\'o and Toninelli, and G\'acs's explanation trees in a form checked in Lean (\cref{sec:mechanism}).
+
+\subsection{Results}\label{sec:results}
+
+\Cref{tab:grid} lists the four cells, the perturbations allowed, the main bound in each case and where its proof is. All bounds are uniform in time and hold on the infinite lattice $\Z^2$, except for the purely quartic pin of the published protocol, for which they hold up to times exponentially long in $1/T$; on tori the bounds acquire a term that grows with time and is exponentially small in the linear size.
+
+\paragraph{Classical, time-independent (\cref{sec:autonomous}, \cref{part:sl}).} The model is a two-dimensional array of overdamped oscillators in quartic double wells $V(q)=\frac{q^4}4-\frac{q^2}2$, at temperature $T$, in which the oscillator at $x$ feels a force $\frac12$ toward the sign of each of its eastern and northern neighbours, saturated outside $|q|<\frac1{10}$, and exerts no force on them (\cref{fig:wells}):
+\[
+dq_x=\Big[q_x-q_x^3+\tfrac12\big(\chi(q_{x+e_1})+\chi(q_{x+e_2})\big)+g_x(t,q)\Big]dt+\sqrt{2T}\,dB_x ,\qquad\chi(s)=\max\big(-1,\min(1,10s)\big).
+\]
+The force field is time-independent and not a gradient; the only source of non-equilibrium is the one-way coupling. The perturbing force $g$ is arbitrary within a class: bounded by $\frac1{10}$, of finite range and Lipschitz in $q$ (the last two only for existence), with any time dependence and no symmetry; it may favour the minus phase uniformly. A site counts as correct when $q_x\ge\frac12$. From the all-plus start, $\Pr(q_x(t)<\frac{29}{60})\le2925\,e^{-1/(216000\,T)}$ for every site, every time and every such $g$, whenever $T\le1.22\cdot10^{-7}$ (\cref{thm:autonomous}); the level $\frac{29}{60}$ is the threshold $\frac12$ lowered by the largest noise excursion $\frac1{60}$ in a time slot that is not a fault. The barrier is $\frac14$, so the exponent $1/(216000\,T)$ is $54000$ times smaller than the exponent $1/(4T)$ of a single activation over the barrier, and the temperature threshold is about $5\cdot10^{-7}$ barrier heights. None of the constants is optimized (\cref{rem:auto-constants}). \Cref{sec:autonomous} gives the complete proof. The same system on an $m\times m$ torus keeps the bit for a time that grows exponentially in $m/T$. On every finite torus its stationary law is unique, so there the bit is lost eventually, as in a finite ferromagnet, but not before that time (\cref{sec:finite-volume}). With inertia and friction $\gamma$ it keeps the bit for every $\gamma\ge\frac9{10}$, about a third of critical damping. For $\gamma\le\frac7{10}$ no argument based on a hold set for a single oscillator can work; a hold set is a region in the phase plane of one oscillator, inside $\{q>0\}$, that it cannot leave under any forcing that one correct input allows. For $\gamma\le\frac3{40}$, about three percent of critical damping, the memory itself fails against this class of perturbations: a spatially uniform force of size at most $\frac1{10}$, switched in phase with the swing of the oscillators, drives the all-plus state into the minus well. For $\gamma\le\frac1{30}$ a time-independent force does the same: a change of friction of size at most $3\gamma$, anti-damping in the plus well and damping in the minus well (\cref{sec:torus-langevin,sec:inertia}; proofs in \cref{part:sl}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+\foreach \i in {0,1,2,3} {
+  \foreach \j in {0,1,2} {
+    \begin{scope}[shift={(2.2*\i,1.6*\j)}]
+      \draw[thick,black!70] plot[domain=-1.42:1.42,samples=41,smooth] (0.38*\x,{0.9*(\x*\x*\x*\x/4-\x*\x/2)});
+      \pgfmathsetmacro{\side}{(\i==1 && \j==1) ? -1 : 1}
+      \fill[red!70!black] ({0.38*\side},{-0.225+0.09}) circle (0.09);
+    \end{scope}
+  }
+}
+\foreach \i in {0,1,2} {
+  \foreach \j in {0,1,2} {
+    \draw[->,thick,blue!60!black] ({2.2*\i+1.65},{1.6*\j+0.25}) -- ({2.2*\i+0.6},{1.6*\j+0.25});
+  }
+}
+\foreach \i in {0,1,2,3} {
+  \foreach \j in {0,1} {
+    \draw[->,thick,blue!60!black] ({2.2*\i},{1.6*\j+1.25}) -- ({2.2*\i},{1.6*\j+0.45});
+  }
+}
+\draw[->] (7.9,-0.2) -- (8.5,-0.2) node[right] {\small $e_1$ (east)};
+\draw[->] (7.9,-0.2) -- (7.9,0.4) node[above] {\small $e_2$ (north)};
+\end{tikzpicture}
+\caption{The time-independent classical memory. Every site carries an oscillator in a double well, and the sign of its position is the stored bit (dark ball; one site holds the wrong value). An arrow from one site to another means that the oscillator at the tail pushes the one at the head toward its own sign: every oscillator is pushed by its eastern and northern neighbours and exerts no force on them. Inertia, noise and an arbitrary weak perturbing force are added in \cref{sec:autonomous,part:sl}.}\label{fig:wells}
+\end{figure}
+
+\paragraph{Classical, driven (\cref{part:la,part:tq}).} In the protocol of~\cite{machado} each site carries two oscillators with inertia (\cref{fig:protocol}). In each half-period one of them, the \emph{memory oscillator}, holds the bit in a quartic double well of height $\vpin$, the \emph{pin}. The other, the \emph{active oscillator}, is tied by a spring of strength $v_I$ to a \emph{target}: the majority of the values held by the memory oscillators at the site and at its eastern and northern neighbours, written as a smooth function of their positions. Then both oscillators are pinned, and the active one settles in the well on the side where the spring left it. The two oscillators exchange roles, and in every second half-period the target carries a global flip. The spring also pulls on the memory oscillators that it reads; this \emph{back-action} is the main difficulty of \cref{part:tq}. The simulations of~\cite{machado} use $v_I=\frac14\vpin$.
+
+\Cref{part:la} proves the time crystal at one fixed drive for all temperatures below a threshold (\cref{la:thm:fixed}). It does so for a modified protocol in which the pinning step is split into an amplify stage, on an inverted parabola, and a catch stage, in a double well (\cref{la:sec:differences} lists all differences). The result survives every weak perturbing force that depends on the positions (\cref{la:cor:fixed-pert}). \Cref{part:la} also proves the product bound for the errors of the automaton, for every rule, when the amplify stage lengthens on cooling (\cref{la:thm:det}), and shows that at a fixed drive the best constant in that bound does not tend to zero with $T$ (\cref{la:thm:lowT}), although over the sets of at most $T^{-\beta}$ space-time points, for every $\beta<\frac32$, it does (\cref{la:cor:small}); some sets of order $T^{-3}$ points keep it bounded below (\cref{la:cor:small-lower}). \Cref{part:tq} proves the time crystal at one fixed drive for the published two-step protocol with multilinear interpolation of the majority: uniformly in time for the pin continued by a parabola beyond $|q|=2$, and up to times exponentially long in $1/T$ for the purely quartic pin. It reaches the published ratio $v_I=\frac14\vpin$ for several choices of the interpolation and of the frictions. With the friction schedule of the simulations and the spring energy interpolated linearly between the wells, it covers every $v_I$ up to the published ratio $v_I=\frac14\vpin$ (\cref{tq:thm:capped,tq:cor:flat,tq:cor:fs-quarter-all}). At the published ratio the move and relax steps may then be as short as $7\,\vpin^{-1/2}$, which covers both step lengths of the simulations, $\sqrt{50}\,\vpin^{-1/2}$ and $10\,\vpin^{-1/2}$ (\cref{tq:thm:fs-seven}); for $\frac4{25}\vpin\le v_I\le\frac14\vpin$ move steps of length $11\,\vpin^{-1/2}$ and relax steps of length $7\,\vpin^{-1/2}$ suffice (\cref{tq:thm:fs-short}). With the same frictions and the target, instead of the spring energy, interpolated linearly between the wells, it covers every $v_I\le\frac1{13}\vpin$ (\cref{tq:thm:fs-target}); at $v_I=\frac14\vpin$ and $v_I=\frac{81}{400}\vpin$ the hold argument that serves the interpolated energy there fails for the interpolated target, as an explicit solution shows (\cref{tq:cor:target-route}). For $\frac1{13}\vpin<v_I\le\frac14\vpin$ the order is proved instead with a weaker hold, which assumes that the four neighbours of the held oscillator in one half-plane stay held, and with a Peierls bound for the rule that adds to Toom's rule the contagion of lost holds: on $\Z^2$ the probability of an error is at most $C\,e^{-c/T}$, uniformly in time, with explicit constants of which $C$ is astronomically large (\cref{tq:thm:refined-rate}). At $v_I=\frac14\vpin$ move and relax steps of length $10\,\vpin^{-1/2}$, one of the two step lengths of the simulations, suffice (\cref{tq:thm:refined-short}); below $\frac14\vpin$ the proved steps are longer than those of the simulations (\cref{tq:thm:refined-kappa,tq:cor:refined-all}). The other step length of the simulations, a move step of length $\sqrt{50}\,\vpin^{-1/2}$, is provably out of reach of this route (\cref{tq:prop:sqrt50-route}). \Cref{tq:sec:tq-results} and \cref{tq:tab:intro} give the exact ranges.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.55cm,y=0.55cm,>={Stealth[length=1.6mm]}]
+\newcommand{\tkzpin}[1]{\draw[thick,black!70] plot[domain=-1.5:1.5,samples=41,smooth] ({#1+\x},{0.6*(\x*\x-1)*(\x*\x-1)});}
+\newcommand{\tkzspring}[1]{\draw[thick,blue!60!black] plot[domain=-1.5:1.5,samples=31,smooth] ({#1+\x},{0.45*(\x-0.6)*(\x-0.6)});}
+\tkzpin{0}\tkzspring{3.6}
+\fill[red!70!black] (1,0.17) circle (3.2pt);
+\fill[red!70!black] (2.9,0.93) circle (3.2pt);
+\draw[->,thick] (3.15,1.05) -- (3.85,0.55);
+\draw (4.2,-0.12) -- (4.2,0.12); \node[below] at (4.2,-0.1) {\scriptsize $\Tt$};
+\node at (0,-1.2) {\scriptsize A, memory};\node at (3.6,-1.2) {\scriptsize B, active};
+\node at (1.8,2.75) {\small move step};
+\tkzpin{8.4}\tkzpin{12}
+\fill[red!70!black] (9.4,0.17) circle (3.2pt);
+\fill[red!70!black] (12.6,0.42) circle (3.2pt);
+\draw[->,thick] (12.75,0.66) -- (13.05,0.4);
+\node at (8.4,-1.2) {\scriptsize A};\node at (12,-1.2) {\scriptsize B};
+\node at (10.2,2.75) {\small relax step};
+\tkzspring{16.8}\tkzpin{20.4}
+\fill[red!70!black] (17.8,0.24) circle (3.2pt);
+\fill[red!70!black] (21.4,0.17) circle (3.2pt);
+\node at (16.8,-1.2) {\scriptsize A, active};\node at (20.4,-1.2) {\scriptsize B, memory};
+\node at (18.6,2.75) {\small next half-period};
+\tkzpin{25.2}
+\fill[red!70!black] (25.2,0.77) circle (3.2pt);
+\draw[<->] (24.7,1.3) -- (25.7,1.3); \node[above] at (25.2,1.3) {\scriptsize $\sqrt T$};
+\node at (25.2,2.75) {\small undecided};
+\draw[black!30] (6,-1.5) -- (6,3.1); \draw[black!30] (14.4,-1.5) -- (14.4,3.1); \draw[black!30] (22.8,-1.5) -- (22.8,3.1);
+\end{tikzpicture}
+\caption{The two-step protocol of~\cite{machado} at one site, which carries two oscillators, A and B, with inertia. Move step: the memory oscillator (here A) holds the bit in the quartic pin, and the active oscillator (B) is pulled by a spring of strength $v_I$ toward the target $\Tt$, the majority of the values of the memory oscillators at the site and at its eastern and northern neighbours, interpolated smoothly in their positions. The spring also pulls on these memory oscillators: this is the back-action. Relax step: both oscillators are pinned, and B settles in the well on its side. In the next half-period the roles are exchanged, and in every second half-period the target carries a global flip. Right: an oscillator left near the top of the barrier is undecided, and only noise of size $\sqrt T$ pushes it off. In the protocol of \cref{part:la} the relax step is replaced by an amplify stage, on an inverted parabola, and a catch stage, in a double well.}\label{fig:protocol}
+\end{figure}
+
+\paragraph{Quantum (\cref{part:qt}).} The quantum systems have no temperature. Their noise is an arbitrary weak local perturbation of strength $\varepsilon$, coherent or dissipative, and $\varepsilon$ plays the role that $e^{-c/T}$ plays for the oscillators. \Cref{part:qt} runs Toom's rule as a quantum circuit, as a Floquet Lindbladian, which is switched periodically between stages in each of which every site of one register is reset at rate $\gamma$ to the majority of its inputs in the other, and as one time-independent Lindbladian, in which every site is reset at rate $\gamma$ to the majority of itself and its two neighbours. It perturbs them by arbitrary local channels or Lindbladians of strength $\varepsilon$, which may be coherent, correlated or non-unitary. In each case the probability that the readout of a site is wrong is at most a constant times $\varepsilon$ (circuit), $\varepsilon\tau+e^{-\gamma\tau}$ (Floquet, stages of length $\tau$, rate $\gamma$; $e^{-\gamma\tau}$ is the probability that a site is not updated during a stage) or $\varepsilon/\gamma$ (time-independent), uniformly in time, in boxes held at the correct boundary values and on $\Z^2$. On a torus of side $m$ the time-independent Lindbladian keeps the bit, with error $O(\varepsilon/\gamma)$, for a time exponential in $m$, at a much smaller threshold for $\varepsilon/\gamma$ than in a box (\cref{qt:thm:async-torus}). With a flip at every second stage the Floquet Lindbladian on $\Z^2$ is a dissipative time crystal. The deterministic part of the proof for the time-independent Lindbladian also proves a classical result: the automaton that applies NEC majority with probability $\alpha$ and keeps its value otherwise is stable for every $\alpha>0$, against arbitrary errors of probability $\delta\le1.3\cdot10^{-9}\alpha$. This is the NEC case of a conjecture of Swart, Szab\'o and Toninelli (\cref{qt:thm:nec-id}).
+
+\paragraph{Stationary states (\cref{sec:stationary}).} For every weak, local, time-independent perturbation, including one that favours one phase, the time-independent Toom Lindbladian on $\Z^2$ has at least two stationary states, one with every site wrong with probability at most $c_Q=O(\varepsilon/\gamma)$ relative to the all-$0$ state and one with the same property relative to the all-$1$ state. The overdamped lattice, under every time-independent perturbation of its class, has two invariant measures with the analogous property. For the period-doubled Floquet Lindbladian the two-period map has two ordered invariant states that one drive period exchanges. On every finite torus, by contrast, noise on every degree of freedom (depolarizing noise on every qubit in the quantum case) leaves exactly one stationary state, as in a finite ferromagnet (\cref{sec:finite-volume}).
+
+\begin{table}[tp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+System & Perturbations & Main bound (all sites, all times) & Proof\\\hline
+\multicolumn{4}{@{}l}{\emph{Classical, driven}}\\
+$\pi$-Toom time crystal of Langevin oscillators, modified protocol, one fixed drive for all $T\le T_{\rm f}$ & forces of finite range that depend on positions, $|g|\le\frac1{16}\min(v_I,\ka)$ & $\Pr(\text{a site is wrong})\le\delta(144\,e^{-c_1/(2048T)})$; violations: $\Pr(\cA\subset E)\le\rho_\beta(T)^{|\cA|}$, $\rho_\beta\to0$, for $|\cA|\le T^{-\beta}$, $\beta<\frac32$ (\cref{la:cor:small}) & \cref{la:thm:fixed,la:cor:fixed-pert}\\
+Published two-step protocol, quartic pin continued by a parabola beyond $|q|=2$, $v_I\le\frac14\vpin$, also with the frictions of the simulations and the spring energy interpolated linearly between the wells, at $v_I=\frac14\vpin$ with both of their step lengths & forces of finite range that depend on positions, $|g|\le\frac1{100}v_I$ & $\Pr(\text{a site is wrong})\le\delta(896\,e^{-c_{\rm N}\vpin/56T})$, with the frictions of the simulations for $v_I\le\frac1{13}\vpin$ also with the target interpolated; with the target interpolated for $\frac1{13}\vpin<v_I\le\frac14\vpin$, at $\frac14\vpin$ with steps of length $10$: $\le896\,C_r\,e^{-c_{\rm N}\vpin/56T}$, $C_r>10^{10^6}$ & \cref{tq:thm:capped,tq:cor:flat,tq:cor:fs-quarter-all,tq:thm:fs-seven,tq:thm:fs-target}, \cref{tq:sec:refined}\\[2pt]
+\multicolumn{4}{@{}l}{\emph{Classical, time-independent}}\\
+Overdamped quartic wells, one-way coupling, $T\le1.22\cdot10^{-7}$ & forces $|g|\le\frac1{10}$ of finite range, any time dependence & $\Pr(q_x(t)<\frac{29}{60})\le2925\,e^{-1/(216000\,T)}$ & \cref{thm:autonomous}\\
+Torus $T_m$, $m\ge670$ & as above & memory lifetime at least $\frac{237}{m^2}\exp\big(\frac{m-1338}{2.89\cdot10^8\,T}\big)-1$, non-trivial for $m>1338$ & \cref{sl:cor:torus-lifetime}\\
+Inertia, friction $14\le\gamma\le10^5$, $T\le4.75\cdot10^{-8}$ & forces $|g|\le\frac1{10}$, which may depend on momenta & $\Pr(q_x(t)<\frac38)\le4100\,e^{-1/(540000\,T)}$ & \cref{sl:thm:inertial-main}\\
+Inertia, $\frac9{10}\le\gamma\le14$, $T\le6.39\cdot10^{-12}$ & as above & $\Pr(q_x(t)<0.3495)\le6.94\cdot10^5\,e^{-3.82\cdot10^{-10}/T}$ (computer-assisted) & \cref{sl:thm:crit-main}\\
+Inertia, $0<\gamma\le\frac3{40}$, all $T\ge0$ & uniform $|G(t)|\le\frac1{10}$ & fails: $\Pr(q_x(t_*)\le-\frac12)\ge1-Ce^{-c/T}$ & \cref{sl:part:small}\\[2pt]
+\multicolumn{4}{@{}l}{\emph{Quantum, driven}}\\
+Circuit & arbitrary channels within $\varepsilon$ of the ideal ones in diamond norm & $\Pr(\text{wrong readout})\le C\varepsilon$ & \cref{qt:thm:circuit}\\
+Floquet Lindbladian; with flips, a dissipative time crystal on $\Z^2$ & local Hamiltonian and jump terms of strength $\varepsilon$ & $\Pr(\text{wrong readout})\le C_F(\varepsilon\tau+e^{-\gamma\tau})$ & \cref{qt:thm:floquet,qt:thm:floquet-Z2,qt:rem:crystal-Z2}\\[2pt]
+\multicolumn{4}{@{}l}{\emph{Quantum, time-independent}}\\
+One Lindbladian in which every site is reset to the majority of itself and its two neighbours at rate $\gamma$ & local Hamiltonian and jump terms of strength $\varepsilon$ & $\Pr(\text{wrong readout})\le2000\,b\,\cB^{b-1}\varepsilon/\gamma$; on the torus $T_m$ up to an additive $\delta$, for times of order $\delta m^{-2}e^{cm}/\gamma$ & \cref{qt:thm:async,qt:thm:async-Z2,qt:thm:async-torus}\\[2pt]
+\multicolumn{4}{@{}l}{\emph{Stationary states}}\\
+Time-independent Lindbladian; Floquet; overdamped lattice & time-independent perturbations as above & Lindbladian: at least two stationary states with $\omega(\Pi_x)\le c_Q$ and $\omega(\one-\Pi_x)\le c_Q$; Floquet: two ordered states exchanged by one period; Langevin: invariant measures $\mu^\pm$ & \cref{thm:q-stationary,prop:floquet-stationary,sl:thm:two-measures}
+\end{tabular}
+\caption{The results. Here $\delta(\epsilon)=\epsilon+3^7\epsilon^{4/3}/(1-3^7\epsilon^{1/3})^2=\epsilon+O(\epsilon^{4/3})$, so $\delta(\epsilon)\approx\epsilon$ for small $\epsilon$; $c_1$ and $c_{\rm N}$ are constants of the protocols; $b=(2r+1)^2$ for perturbations of range $r$, $\cB\approx6.6\cdot10^{10}$, and $c_Q=2000\,b\,\cB^{b-1}\varepsilon/\gamma$; $\Pi_x$ is the projector on the value $1$ at $x$. For the purely quartic pin the bound of the second row holds up to times exponentially long in $1/T$ (\cref{tq:thm:quartic}). The perturbation classes, hypotheses and constants are those of the theorems cited in the last column.}\label{tab:grid}
+\end{table}
+
+\subsection{One reduction behind all four cells}\label{sec:mechanism}
+
+All positive results above are proved by the same reduction, one of them in a variant described below. Coarse-grain time into steps, and call a site \emph{wrong} at a step if it is not in a well-defined set of states that represent the correct value. Toom's rule enters only through two local properties of the dynamics, which hold off a random set $\Theta$ of \emph{faults}:
+\begin{enumerate}[label=(D\arabic*)]
+\item[(D1)] \emph{(stay)} a correct site, one of whose two neighbour inputs is correct, is correct one step later;
+\item[(D2)] \emph{(bounded response)} a site whose two neighbour inputs have been correct for $d+1$ consecutive steps is correct, whatever its own state was.
+\end{enumerate}
+Faults are the points at which the dynamics is allowed to misbehave. In the classical systems they are defined from the noise alone, for example as the time slots in which a Brownian increment is unusually large. In the quantum systems they are the updates whose environment records are inconsistent with the rule. In a cellular automaton the response is immediate, $d=0$. An oscillator pushed far from its wells needs several steps to come back, and $d$ counts them. Nothing is assumed about a wrong site until both its neighbour inputs have been correct for $d+1$ steps, or about a correct site whose two neighbour inputs are wrong, and wrong sites at time $0$ count as faults. \Cref{thm:domination} shows that if faults obey the product bound $\Pr(A\subseteq\Theta)\le\epsilon^{|A|}$ with $72\cdot48^4(d+1)^5\epsilon\le\frac12$, then every site is wrong with probability at most $\frac{96}{47}(d+1)\epsilon$ at every time. For $d=0$ the two properties together say that off the faults a site with two correct inputs is correct. We then say that the system is \emph{dominated} by Toom's rule: it may do better than the rule, never worse. This domination form of Toom's synchronous rule is what the driven systems and the quantum circuit provide.
+
+The proof of \cref{thm:domination} follows Toom's argument in the form given by G\'acs~\cite{gacs21}. By (D1), a wrong point that is not a fault has a wrong input one step earlier. Following wrong inputs backward in time leads to faults, and G\'acs's construction organizes the points it visits into a tree whose leaves are faults, the \emph{explanation} of the wrong point. For Toom's rule the explanation can be chosen so that its size is controlled by its number $n$ of leaves: it has at most $4(n-1)$ nodes that are not leaves. The number of explanations with $n$ leaves is then at most $\frac{48}{47}(d+1)\,C^{n-1}$, with $C=72\cdot48^4(d+1)^5$, and summing $\epsilon^n$ over them gives $\frac{96}{47}(d+1)\epsilon$ when $C\epsilon\le\frac12$. Bounded response adds one feature. A wrong site whose two neighbour inputs have become correct may stay wrong for up to $d$ steps before it responds. We say that it \emph{idles}: it keeps its value instead of applying the rule. The explanation lemma with idle points, \cref{thm:records}, allows such idle stretches, and (D2) bounds each of them by $d$, so they multiply the count by at most $d+1$ for each node of the explanation. The same lemma is the core of the time-independent quantum memory. There sites idle at random times, and the idle stretches are paid for by their probability.
+
+\Cref{thm:domination} completes the reduction for the time-independent oscillators (\cref{sec:autonomous,part:sl}; on tori in the form of \cref{sl:thm:torus-domination}). The driven oscillators use the Peierls bound of Swart, Szab\'o and Toninelli~\cite{sst22}, in the form of \cref{la:prop:toom-reduction}, and \cref{cor:sync} gives them a second bound (\cref{cor:fixed-dom}). At couplings between $\frac1{13}\vpin$ and the published one with the target interpolated, the published protocol is dominated instead by Toom's rule preceded by a bounded number of steps of a contagion of lost holds; this rule is a monotone cellular automaton that erodes every finite island, and Toom's stability theorem for such eroders~\cite{toom80}, in the form stated by G\'acs~\cite{gacs23}, gives a bound that tends to zero with $T$ (\cref{tq:thm:refined}), which the Peierls bound for Toom contours of~\cite{sst22} makes explicit (\cref{tq:thm:refined-rate}). The quantum circuit and the Floquet Lindbladian use the form of G\'acs's argument that has been checked in Lean (\cref{qt:prop:lean}). The time-independent Lindbladian uses the explanation lemma with idle points, \cref{thm:records}, directly.
+
+The physics of each setting goes into three questions: what the set of correct states is, why (D1) and (D2) hold, and why the faults obey a product bound.
+
+In the overdamped time-independent lattice the answers are short (\cref{sec:autonomous}, \cref{fig:tilt}). A correct oscillator with one correct neighbour feels a forcing of at least $-\frac1{10}$, which cannot push it out of $[\frac12,\infty)$ (stay). With two correct neighbours the forcing is at least $\frac9{10}$, larger than the static threshold $\frac2{3\sqrt3}\approx0.385$ of the well, and the cubic restoring force brings the oscillator from any position, however far, to the correct well within a bounded time (bounded response). The coupling enters only through these two bounds on the forcing; the rest of the argument is about one oscillator. Faults are time slots in which the Brownian increment at a site exceeds a fixed threshold. They are independent, and each fault is allowed to spoil a bounded number of grid points; we say that it \emph{excuses} them. Non-reciprocity enters only through (D1) and (D2): nothing else in the proof uses a potential, detailed balance or the sign of the perturbation.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.25cm]
+\begin{scope}
+\fill[black!7] (0.5,-1.45) rectangle (1.75,0.8);
+\draw[->] (-1.6,-1.45) -- (1.9,-1.45) node[right] {\small $q$};
+\foreach \t/\l in {-1/-1,0/0,0.5/\frac12,1/1} \draw (\t,-1.45) -- (\t,-1.53) node[below] {\scriptsize $\l$};
+\begin{scope}
+\clip (-1.6,-1.45) rectangle (1.8,0.8);
+\draw[thick,blue!60!black] plot[domain=-1.55:1.75,samples=100,smooth] (\x,{\x*\x*\x*\x/4-\x*\x/2+0.1*\x});
+\end{scope}
+\fill (0.9456,-0.1526) circle (1.6pt) node[below] {\scriptsize $0.95$};
+\fill (0.1010,0.0050) circle (1.6pt) node[above] {\scriptsize $0.10$};
+\fill (-1.0467,-0.3524) circle (1.6pt);
+\node at (0.1,1.1) {\small one correct input, $f=-\frac1{10}$};
+\end{scope}
+\begin{scope}[xshift=6.3cm]
+\fill[black!7] (0.5,-1.45) rectangle (1.75,0.8);
+\draw[->] (-1.6,-1.45) -- (1.9,-1.45) node[right] {\small $q$};
+\foreach \t/\l in {-1/-1,0/0,0.5/\frac12,1/1} \draw (\t,-1.45) -- (\t,-1.53) node[below] {\scriptsize $\l$};
+\begin{scope}
+\clip (-1.6,-1.45) rectangle (1.8,0.8);
+\draw[thick,blue!60!black] plot[domain=-1.55:1.75,samples=100,smooth] (\x,{\x*\x*\x*\x/4-\x*\x/2-0.9*\x});
+\end{scope}
+\fill (1.3007,-1.3010) circle (1.6pt) node[above] {\scriptsize $1.30$};
+\node at (0.1,1.1) {\small two correct inputs, $f=\frac9{10}$};
+\end{scope}
+\end{tikzpicture}
+\caption{The one-site picture behind (D1) and (D2) in the overdamped lattice: the tilted potential $U_f(q)=\frac{q^4}4-\frac{q^2}2-fq$ for a constant forcing $f$. The settled set $q\ge\frac12$, which represents the correct value, is shaded. Left: one correct input gives $f\ge-\frac1{10}$. At the worst value $f=-\frac1{10}$ the plus well survives, with its minimum at $q\approx0.95$ and the barrier top at $q\approx0.10$, below the settled set, so a settled oscillator stays settled. Right: two correct inputs give $f\ge\frac9{10}$, more than the static threshold $\frac2{3\sqrt3}\approx0.385$. The minus well is gone, the single minimum is at $q\approx1.30$, and the oscillator reaches the settled set from any position in a bounded time.}\label{fig:tilt}
+\end{figure}
+
+With inertia the response time is no longer uniform in the starting state, because friction forgets an injected energy $E$ only after a time of order $\log E$. Faults then come in levels, a fault of level $\ell$ excusing a time window that grows with $\ell$. A fault of level $\ell$ is much rarer than a fault of level $1$, so the product bound survives.
+
+In the driven protocols an oscillator can be left balanced near the top of its barrier. It carries no definite value, and only noise of size $\sqrt T$ pushes it off, so at a fixed drive such undecided oscillators become more persistent as $T$ decreases. A droplet of them is a fixed point of the noiseless dynamics, and the noise keeps it near the barrier tops with a probability per site and step that does not depend on $T$. So at a fixed drive the constant in a product bound for the violations of the rule cannot tend to zero with $T$ (\cref{la:thm:lowT}), although each single violation becomes rare (\cref{la:cor:fixed-E}), and so does every set of at most $T^{-\beta}$ violations, $\beta<\frac32$ (\cref{la:cor:small}). We count undecided oscillators as wrong. Under majority voting a site with two correct inputs is written correctly whatever the third input does, so undecided oscillators do no more harm than flipped ones, and the time crystal holds at one fixed drive for all low temperatures (\cref{la:thm:fixed}). For a rule in which one input can change the output, an undecided oscillator passes its state on, and the results for such rules go through the product bound, with an amplify stage that lengthens on cooling.
+
+In the quantum systems the environment of every ideal update keeps a record of the values it read. Measuring these records yields classical histories that follow the majority rule off a set of inconsistent records, whose product bound comes from a signed expansion over a bounded set of operations near each record. (These environment records are unrelated to the explanation records of \cref{sec:records-statement}.)
+
+\subsection{Scope}\label{sec:scope}
+
+The oscillator proofs rely on computation for explicit inequalities, invariant regions in the phase plane of one oscillator and bounds on single swings, which are verified in exact rational interval arithmetic, and the families of polygons of \cref{tq:prop:cert-cells,tq:prop:cert-raised,tq:prop:rh-cert,tq:thm:rh-kappa}, which are verified in floating-point interval arithmetic with outward rounding (\cref{app:checks}, \cref{tq:sec:cert-cells,tq:sec:cert-raised,tq:sec:refined-cert}). Published inputs include the Peierls bound for Toom contours of Swart, Szab\'o and Toninelli~\cite{sst22} and Toom's stability theorem for eroders in the form stated by G\'acs~\cite{gacs23}, listed with the steps supplied here (\cref{la:sec:assumptions}). We describe the scope of these results for the square lattice.
+
+\emph{Time-independent oscillators.} On every finite torus at $T>0$ the stationary law is unique, so no bound uniform in time holds there for both phases (\cref{sec:finite-volume}); for the overdamped lattice the lifetime is at least $\exp(cm/T)$, and no upper bound on it is proved. With inertia the memory is not proved for friction $\frac3{40}<\gamma<\frac9{10}$ at $T>0$ or $\frac3{40}<\gamma<\frac{39}{50}$ at $T=0$, and against time-independent perturbations alone it is neither proved nor disproved for $\frac1{30}<\gamma\le\frac3{40}$. For $\gamma\le\frac7{10}$ the method that treats one oscillator at a time provably fails, for $\gamma\le\frac3{40}$ the memory itself fails against the perturbations considered, through a uniform force in resonance with the synchronized motion of all sites, and for $\gamma\le\frac1{30}$ it fails already against a time-independent change of friction that depends on the momentum. Whether time-independent forces $g_x(q)$ that depend on the positions only can destroy the memory at small friction is open, and so is whether the Toom dynamics itself produces the in-phase neighbours that defeat the one-site method; the friction below which uniform forces of size $\gb$ defeat the memory is only known to be at least $\gb/3$. At $T>0$ only the all-plus and all-minus starts are treated with inertia; the inertial memory results are not proved on tori, and invariant measures with inertia on $\Z^2$ are not constructed. Perturbing forces larger than $\frac1{10}$, unbounded changes of the on-site force, and changes of the noise (coloured, correlated, multiplicative, or violating the fluctuation--dissipation relation) are not covered.
+
+\emph{Driven oscillators.} The protocol of \cref{part:la} modifies the published one: the pinning step is split into separate amplify and catch stages, the double well is piecewise quadratic of class $C^{1,1}$, and the interpolation of the rule has plateaus. For the published two-step protocol, \cref{part:tq} proves the order at one fixed drive, and the product bound for the errors is not proved. With the friction schedule of the simulations and an interpolation of the majority that is linear between the wells, the published protocol is covered for every $v_I\le\vpin/4$ when the spring energy is interpolated. At $v_I=\vpin/4$ the proved steps may be as short as $7\,\vpin^{-1/2}$, which covers both step lengths of the simulations; steps shorter than $7\,\vpin^{-1/2}$ are not covered. For $\frac4{25}\vpin\le v_I<\frac14\vpin$ the proved durations are $11\,\vpin^{-1/2}$ for the move step and $7\,\vpin^{-1/2}$ for the relax step, and longer below $\frac4{25}\vpin$, so there the move step of length $\sqrt{50}\,\vpin^{-1/2}$ of the simulations is not proved. When the target is interpolated, with the same frictions and interpolation, the order is proved for every $v_I\le\vpin/4$, but for $v_I>\vpin/13$ in this part only on $\Z^2$ and with very large constants, for $\vpin/13<v_I<\vpin/4$ only with stages longer than the steps of the simulations, move steps of length at least $30\,\vpin^{-1/2}$ to $66\,\vpin^{-1/2}$, depending on the pin and on $v_I$, and relax steps of length at least $260\,\vpin^{-1/2}$; at $v_I=\vpin/4$ also with move and relax steps of equal length at least $\frac{43}5\,\vpin^{-1/2}$, which includes the step length $10\,\vpin^{-1/2}$ of the simulations, or with a move step of length $10\,\vpin^{-1/2}$ followed by a relax step of length $\sqrt{50}\,\vpin^{-1/2}$. Steps of the lengths of the simulations for $\vpin/13<v_I<\vpin/4$, in particular at $81\vpin/400$, are not covered. The move step of length $\sqrt{50}\,\vpin^{-1/2}$ at $v_I=\vpin/4$ is also open. A bound with polynomial dependence on the spread of lost holds and a torus extension are in~\cref{cr:sec:propagation}. At $v_I=\vpin/4$ and $v_I=81\vpin/400$ the route that covers the interpolated energy, a hold of each memory oscillator together with its three readers whose other inputs are arbitrary, provably fails, and at $v_I=\vpin/4$ the route through the refined hold provably cannot reach the move step of length $\sqrt{50}\,\vpin^{-1/2}$. For a target interpolated linearly between the wells, with the memory oscillators critically damped in the pin, the order is proved only up to $v_I=3\vpin/20$ ($\chiA$) and $v_I=\vpin/5$ ($\chi_\varepsilon$). For the purely quartic pin the order is proved only up to times exponentially long in $1/T$. That the period map on a finite torus has a unique invariant law is proved for the protocol of \cref{part:la} with $s_h=(-1)^h$ (\cref{fv:thm:driven}), not for the published protocol. For one fixed drive the argument of this part gives order at all low temperatures for Toom's rule. For other rules the constant of the product bound is small at a fixed drive only in a window of temperatures, except for a site that reads itself and for the chain in which every site reads its neighbour. The one-dimensional result starts from G\'acs's structured configurations and rests on his 1986 theorem. The statement on finite tori in \cref{part:la} rests on the Explanation Tree Lemma of~\cite{gacs21}, in a form that follows from a theorem checked in Lean~4, whose proof is not reproduced here. At a fixed drive the violations of Toom's rule are proved to obey a product bound with a constant that tends to zero only on sets of at most $T^{-\beta}$ points, $\beta<\frac32$; a construction in~\cref{sec:ge} shows that the exponent $3/2$ is sharp for a family of these drives. This result rests on an explanation lemma checked in Lean~4 (\cref{qt:prop:lean}), whose proof is not reproduced here. For rules with two or more inputs the comparison principle used for one input fails (\cref{la:prop:noncoop}). A different smooth drive gives a uniform bound for every fixed finite local rule~\cref{sec:sd}. Forces that depend on momenta, and changes of the bath, are not treated. \Cref{sec:open-la,sec:open-tq} list these limits in detail.
+
+\emph{Quantum systems.} The main estimates here use a channel at each circuit location or a time-dependent Lindbladian. A circuit may also interact repeatedly with a common bath under the gate norm conditions of~\cref{rc:sec:q}. On a torus the time-independent Lindbladian is proved to keep the bit for times at least exponential in the linear size, and no upper bound on this lifetime is proved. With depolarizing noise of any positive strength on every qubit the stationary state on the torus is unique and attracting, so no bound uniform in time holds over the class of perturbations (\cref{sec:finite-volume}); without such noise uniqueness can fail, as for the unperturbed Lindbladian, and which perturbations make the stationary state unique is not characterized. No infinite-volume dynamics is constructed for circuits whose updates within a layer are ordered arbitrarily; for circuits the box bounds transfer to $\Z^2$ for layers made of finitely many rounds of locations with disjoint supports, and for the two Lindbladians they transfer to $\Z^2$ in general. In a box the boundary values follow the ideal pattern, which with flips has period $4$, so the box statements by themselves are not statements about period doubling; the period-doubled order without boundary is proved on $\Z^2$ at all times and on the torus for times exponential in its linear size. For purely Hamiltonian perturbations the error bound can be made quadratic in the strength~\cref{cr:sec:poisson}. The stored information in each of these systems is classical.
+
+\emph{Stationary states.} The existence proofs here control single-site occupations. For weak short-range perturbations, the states selected by ordered preparations and their response to switching the dynamics are studied in~\cref{sec:pr,sec:lp}. Those estimates depend on the assumptions on the generator or on the variation of the force. The classification of all stationary states remains open. On a finite torus the uniqueness results are in \cref{sec:finite-volume}.
+
+\emph{Constants.} The constants and temperature thresholds are far from physical, none of them is optimized, and the comparison estimates need not predict the observed rate. Exact low-temperature asymptotics for a class of overdamped lattices are in~\cref{sec:re}. For perturbations of range one the quantum constants are about $10^{90.8}$ for the time-independent Lindbladian (\cref{qt:thm:async}), $10^{368.2}$ for the Floquet Lindbladian (\cref{qt:thm:floquet}) and $10^{372.5}$ for the circuit (\cref{qt:thm:circuit}). On the torus the time-independent Lindbladian is treated only for $\varepsilon/\gamma\le10^{-632.09}$, against $10^{-100.59}$ in a box (\cref{qt:rem:async-torus-threshold}). The open questions are collected in \cref{sec:open}.
+
+
+\subsection{Organization and conventions}\label{sec:organization}
+
+For the square lattice the common step is to pass from bad physical updates to a bound on the probability of a wrong sign. The middle column of \cref{tab:map} identifies the models. The last column explains which form of stability each proof needs. \Cref{sec:cr} then shows how to control a vote over the entire system. For the chain we will need a different stability result and, for a long message, a different hypothesis on the faults (\cref{rc:sec:scope,rc:sec:string}).
+
+For a self-contained example, \cref{sec:intro,sec:domination}, \cref{sec:model,sec:comparison,sec:onesite,sec:T0,sec:Tpos} and \cref{app:records,app:wellposed} contain the reduction, the stability theorem and a complete proof of the memory of the overdamped lattice. \Cref{part:sl} continues \cref{sec:autonomous}. The time-independent Lindbladian of \cref{part:qt} uses \cref{sec:records-statement} and \cref{app:records}, and on tori also the webs, the tree separator and the tree counting of \cref{sl:sec:records,sl:sec:trees}; the circuit and periodically driven models use forms of Toom's theorem from the literature (\cref{qt:prop:lean,la:prop:toom-reduction}) and can be read after \cref{sec:intro}. \Cref{part:tq} takes Toom's theorem in the form of \cref{part:la} (\cref{la:prop:toom-reduction}), and at the published coupling with the target interpolated Toom's stability theorem for eroders, cited from~\cite{gacs23};
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.5\textwidth}@{}}
+Part & Systems & Form of Toom's theorem that completes the reduction\\\hline
+\ref{part:main} & overdamped lattice on $\Z^2$ & stability theorem with bounded response, \cref{thm:domination}\\
+\ref{part:sl} & tori; inertia; invariant measures & \cref{thm:domination}; on tori its torus form, \cref{sl:thm:torus-domination}\\
+\ref{part:qt} & quantum circuit; Floquet Lindbladian & G\'acs's explanation trees, checked in Lean, \cref{qt:prop:lean}\\
+\ref{part:qt} & time-independent Lindbladian & explanation lemma with idle points, \cref{thm:records}; idle stretches paid for by their probability; on tori G\'acs's separator, \cref{sl:lem:separator}, on a web coarse-grained into time slots, with idle slots counted as faults\\
+\ref{part:la} & driven protocol that runs a cellular automaton & Peierls bound of Swart, Szab\'o and Toninelli, \cref{la:prop:toom-reduction}; a second bound from \cref{cor:sync} (\cref{cor:fixed-dom})\\
+\ref{part:tq} & published two-step protocol & the same (\cref{tq:prop:toom-input,cor:fixed-dom}); for the target interpolated up to the published coupling, Toom's stability theorem for eroders~\cite{toom80,gacs23} or the Peierls bound of~\cite{sst22}, applied to Toom's rule with a contagion of lost holds (\cref{tq:ext:toom-eroder,tq:thm:refined,tq:thm:refined-rate})
+\end{tabular}
+\caption{Which estimate turns a bound on local faults into a bound on a wrong sign?}\label{tab:map}
+\end{table}
+
+Throughout, $e_1=(1,0)$ and $e_2=(0,1)$; the neighbour inputs of a site $x$ are $x+e_1$ (east) and $x+e_2$ (north), and its own input is $x$. The norm $|\cdot|$ on $\Z^2$ is the $\ell^\infty$ norm. A site is \emph{wrong} when its state does not represent the correct value; an \emph{error}, or violation of the rule, is a step at which the state does not follow the rule; and a \emph{fault} is a point at which the dynamics is allowed to misbehave. Several letters have different meanings in different parts: $T$ is a temperature in the classical parts and a time in \cref{part:qt}; $\varepsilon$ is the strength of a quantum perturbation in \cref{part:qt,sec:stationary} and $\epsilon$ (or $\eps$) the constant of a product bound elsewhere; $\gamma$ is a friction for oscillators and a rate for Lindbladians; and $\kappa$ is a flipping margin in \cref{sec:autonomous,part:sl} and a ratio of couplings in \cref{part:tq}. Each part recalls its notation.
+
+\section{The stability theorem}\label{sec:domination}
+
+This section contains the combinatorial core of all results. It is stated for space-time sets and makes no reference to any dynamics.
+
+\subsection{Statement}\label{sec:dom-statement}
+
+Points are $p=(k,x)\in\{0,\dots,K\}\times\Z^2$, with \emph{time} $\tim(p)=k$ and \emph{site} $\site(p)=x$. For $k\ge1$ the \emph{neighbour inputs} of $(k,x)$ are $(k-1,x+e_1)$ and $(k-1,x+e_2)$, and its \emph{own input} is $(k-1,x)$. A set $W$ of \emph{wrong} points and a set $\Theta$ of \emph{faults} are given; points not in $W$ are \emph{correct}. A random set $\Theta$ obeys the \emph{product bound} with constant $\epsilon$ if
+\begin{equation}\label{eq:product}
+\Pr(A\subseteq\Theta)\le\epsilon^{|A|}\qquad\text{for every finite set }A\text{ of points.}
+\end{equation}
+Nothing is assumed about the dependence between the indicators of different points.
+
+\paragraph{Hypotheses.} For an integer $d\ge0$:
+\begin{itemize}[leftmargin=3.2em]
+\item[\hyp{D0}] if $(0,x)\in W$ then $(0,x)\in\Theta$;
+\item[\hyp{D1}] \emph{(stay)} for $k\ge1$: if $(k,x)\notin\Theta$, $(k-1,x)\notin W$ and $(k-1,x+e_i)\notin W$ for some $i\in\{1,2\}$, then $(k,x)\notin W$;
+\item[\hyp{D2}] \emph{(bounded response)} for $k\ge d+1$: if $(k,x)\notin\Theta$ and $(j,x+e_1),(j,x+e_2)\notin W$ for all $j\in\{k-d-1,\dots,k-1\}$, then $(k,x)\notin W$.
+\end{itemize}
+Nothing else is assumed. A wrong site whose neighbour inputs are wrong may stay wrong for ever, and a correct site whose two neighbour inputs are wrong may do anything.
+
+In the applications $W$ is the set of points at which the coarse-grained state is not in the correct set, and $\Theta$ is a set of faults that obeys the product bound; \hyp{D0} says that wrong points at time $0$ are faults. \Cref{sec:mechanism} sketches the idea of the proof.
+
+The bound below is stated in terms of \emph{explanation records}, which are defined in \cref{sec:records-statement}: a record consists of a \emph{compressed shape}, a rooted plane tree with labelled nodes and edges, and a \emph{chain length} $m_w\ge0$ for each of its nodes.
+
+\begin{theorem}[Toom stability with bounded response time]\label{thm:domination}
+Let $d\ge0$ and $K\ge0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{(Deterministic part.)} Assume \hyp{D0}--\hyp{D2} and $(K,x_0)\in W$. Then $\Theta$ contains $n\ge1$ distinct points that form the leaf set of an explanation record, which consists of a compressed shape with $n$ leaves and $\na\le4(n-1)$ non-trivial nodes and of chain lengths $m_w\in\{0,\dots,d\}$, one for each of the $\na+n$ nodes of the shape. The leaf set is a function of the shape, the chain lengths and $(K,x_0)$. The number of such pairs (shape, chain lengths) with $n$ leaves is at most
+\[
+\tfrac{48}{47}\,(d+1)\,\big[72\cdot48^4(d+1)^5\big]^{n-1}.
+\]
+\item \emph{(Probabilistic part.)} Let $W,\Theta$ be random sets, with any joint law, that satisfy \hyp{D0}--\hyp{D2} almost surely, and let $\Theta$ obey~\eqref{eq:product}. If $72\cdot48^4(d+1)^5\,\epsilon\le\frac12$, then for every $x_0\in\Z^2$
+\[
+\Pr\big((K,x_0)\in W\big)\le\tfrac{96}{47}\,(d+1)\,\epsilon .
+\]
+If the events $\{A\subseteq\Theta\}$ or $\{(K,x_0)\in W\}$ are not measurable, \eqref{eq:product} and the conclusion are read in outer probability, and ``almost surely'' means off a null set.
+\end{enumerate}
+\end{theorem}
+
+The bound does not depend on $K$: it holds uniformly in time, on the infinite lattice. For $d=0$ the hypotheses \hyp{D1} and \hyp{D2} together say that a point outside $\Theta$ is correct when at least two of its three inputs are correct, which is the domination form of synchronous NEC majority.
+
+\begin{corollary}[Synchronous domination]\label{cor:sync}
+Let $W,\Theta$ be random sets of points such that almost surely $W$ has no point in layer $0$ and every point $(k,x)\notin\Theta$, $k\ge1$, at least two of whose inputs $(k-1,x)$, $(k-1,x+e_1)$, $(k-1,x+e_2)$ are correct, is correct. If $\Theta$ obeys~\eqref{eq:product} with $72\cdot48^4\epsilon\le\frac12$, which holds for $\epsilon\le1.308\cdot10^{-9}$, then $\Pr((K,x_0)\in W)\le\frac{96}{47}\,\epsilon$ for all $K$ and $x_0$.
+\end{corollary}
+
+\begin{proof}
+\hyp{D0} holds with any $\Theta$, and \hyp{D1} and \hyp{D2} with $d=0$ are special cases of the hypothesis. Apply \cref{thm:domination}(b) with $d=0$.
+\end{proof}
+
+\subsection{Explanation records}\label{sec:records-statement}
+
+The proof of \cref{thm:domination} reduces it to an explanation lemma for a dynamics in which every site at every step either applies NEC majority or keeps its value. This lemma is also the combinatorial core of the time-independent quantum memory of \cref{qt:sec:async}; it is proved in \cref{app:records}.
+
+\paragraph{Setting.} Fix a finite $\Lambda\subset\Z^2$ and $K\in\N$. The data are a set $W\subseteq\{0,\dots,K\}\times\Lambda$ of wrong points (points with site outside $\Lambda$ count as correct), a \emph{clock} $c:\{1,\dots,K\}\times\Lambda\to\{\Ring,\Idle\}$ (at a ring point the site applies the rule; at an idle point it keeps its value), under which all points of layer $0$ count as rings, and a set $\Theta$ of ring points, layer $0$ included. The hypotheses are:
+\begin{itemize}[leftmargin=4.6em]
+\item[\hyp{H0}] if $(0,x)\in W$ then $(0,x)\in\Theta$;
+\item[\hyp{H-ring}] if $k\ge1$, $(k,x)$ rings, $(k,x)\notin\Theta$ and at least two of the three inputs of $(k,x)$ are correct, then $(k,x)\notin W$;
+\item[\hyp{H-idle}] if $k\ge1$, $(k,x)$ idles and $(k-1,x)\notin W$, then $(k,x)\notin W$.
+\end{itemize}
+
+\paragraph{Shapes.} A \emph{compressed shape} is a rooted plane tree in which every node that is not a leaf has a distinguished first child, the \emph{centre}, and carries a label in a set of twelve elements, and every edge to a child other than the centre carries a label in a set of eighteen elements. A node is \emph{non-trivial} if it is not a leaf. An \emph{explanation record} is a compressed shape together with integers $m_w\ge0$, the \emph{chain lengths}, one for each node $w$. The precise labels and the geometric meaning of the records are given in \cref{app:records}; what is used below is the following theorem.
+
+In words, the following theorem says that a wrong point at time $K$ is explained by $n$ faults, at most $4(n-1)$ further ring points outside $\Theta$, and stretches of idle points at single sites; all these points are distinct, and the faults are determined by a combinatorial object whose number grows exponentially in $n$, with the lengths of the idle stretches as the only free parameters. The bound $\na\le4(n-1)$ rests on a second linear functional besides G\'acs's~\cite{gacs21}: a linear function of the poles of the explanation which, like G\'acs's, enters an inequality whose right side is the number of faults minus one; together the two inequalities bound the number of non-trivial nodes (\cref{lem:spans} in \cref{app:records}). It is what lets the idle stretches enter only through their lengths.
+
+\begin{theorem}[Explanation lemma with idle points]\label{thm:records}
+There are maps, which do not depend on $W$, $c$ or $\Theta$, that assign to every explanation record $\varrho$ whose shape has $n$ leaves and $\na$ non-trivial nodes, and to every point $\mathbf r$, an $n$-tuple $N_\varrho$ of points (the \emph{leaves}), an $\na$-tuple $R_\varrho$ of points, and for each node $w$ a point $(t_w,y_w)$ and the points $(t_w+i,y_w)$, $i=1,\dots,m_w$ (the \emph{chain} above $w$), with the following property; where the construction of \cref{app:records} is undefined, which happens only for records that do not arise from an explanation tree, the maps take the value $\mathbf r$. Assume \hyp{H0}, \hyp{H-ring} and \hyp{H-idle}, and let $\mathbf r=(K,x_0)\in W$. Then there is an explanation record $\varrho$ whose shape has $n\ge1$ leaves and $\na\le4(n-1)$ non-trivial nodes such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the entries of $N_\varrho$, of $R_\varrho$ and of all chains are pairwise distinct;
+\item the entries of $N_\varrho$ lie in $\Theta$;
+\item the entries of $R_\varrho$ ring and are not in $\Theta$;
+\item the points of the chains idle.
+\end{enumerate}
+The number of compressed shapes with $n$ leaves and $\na$ non-trivial nodes is at most $4^{\na+n-1}\,12^{\na}\,18^{n-1}$.
+\end{theorem}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:domination}}{the stability theorem}}\label{sec:dom-proof}
+
+\emph{Step 1 (light cone).} Fix $K$ and $x_0$. Let
+\[
+\cC=\{(k,y):0\le k\le K,\ y-x_0\in[0,K-k]^2\},\qquad W'=W\cap\cC,\qquad\Lambda=x_0+[0,K]^2 .
+\]
+If $(k,x)\in\cC$, then every point in the premises of \hyp{D1} or \hyp{D2} at $(k,x)$ lies in $\cC$: for $j\le k-1$, $x+e_i-x_0\in[0,K-k+1]^2\subseteq[0,K-j]^2$, and likewise for $(k-1,x)$. On these points $W'$ and $W$ agree, so \hyp{D1} and \hyp{D2} hold for $W'$ at the points of $\cC$. At points outside $\cC$ their conclusions hold trivially, since $W'\subseteq\cC$. \hyp{D0} holds for $W'\subseteq W$. Moreover $W'\subseteq\{0,\dots,K\}\times\Lambda$ and $(K,x_0)\in W'$.
+
+\emph{Step 2 (a clock built from $W$).} On $\{1,\dots,K\}\times\Lambda$ define $c(k,x)=\Idle$ if and only if
+\[
+(k-1,x)\in W',\quad(k,x)\in W',\quad(k,x)\notin\Theta,\quad(k-1,x+e_1)\notin W',\quad(k-1,x+e_2)\notin W',
+\]
+and $c(k,x)=\Ring$ otherwise. Put $\Theta_\Lambda=\Theta\cap(\{0,\dots,K\}\times\Lambda)$. Every point of $\Theta_\Lambda$ in a layer $k\ge1$ rings, by the definition of the clock. We check the hypotheses of \cref{sec:records-statement} for $(W',c,\Theta_\Lambda)$, with sites outside $\Lambda$ correct.
+\begin{itemize}
+\item \hyp{H0} is \hyp{D0}.
+\item \hyp{H-ring}: let $(k,x)$ ring, $(k,x)\notin\Theta$, and let at least two of $(k-1,x)$, $(k-1,x+e_1)$, $(k-1,x+e_2)$ lie outside $W'$. If $(k-1,x)\notin W'$, some neighbour input lies outside $W'$, and \hyp{D1} gives $(k,x)\notin W'$. If $(k-1,x)\in W'$, both neighbour inputs lie outside $W'$; since $(k,x)$ does not idle and $(k,x)\notin\Theta$, the definition of the clock forces $(k,x)\notin W'$.
+\item \hyp{H-idle} is vacuous: idle points have $(k-1,x)\in W'$.
+\end{itemize}
+
+\emph{Step 3 (idle runs have length at most $d$).} Suppose that $(k+1,y),\dots,(k+d+1,y)$ all idle. Each idle point $(k+i,y)$ has both neighbour inputs $(k+i-1,y+e_1)$ and $(k+i-1,y+e_2)$ correct. So $(k+d+1,y)$ is a point of layer at least $d+1$, not in $\Theta$, whose neighbour inputs are correct at the times $k,\dots,k+d$, that is at $(k+d+1)-d-1,\dots,(k+d+1)-1$. By \hyp{D2} it is correct, but idle points lie in $W'$: a contradiction.
+
+\emph{Step 4 (record).} \Cref{thm:records} applies to $(W',c,\Theta_\Lambda)$ and $\mathbf r=(K,x_0)$. It gives a record whose $n\ge1$ leaves are distinct points of $\Theta_\Lambda\subseteq\Theta$, with $\na\le4(n-1)$ non-trivial nodes. The chain above a node $w$ consists of $m_w$ consecutive idle points at one site, so $m_w\le d$ by Step~3. The leaf set is determined by the record and $\mathbf r$.
+
+\emph{Step 5 (count and sum).} By \cref{thm:records} there are at most $4^{\na+n-1}12^{\na}18^{n-1}$ compressed shapes, and each of their $\na+n$ nodes has $d+1$ possible chain lengths. With $D=d+1$,
+\[
+\sum_{\na\le4(n-1)}4^{\na+n-1}12^{\na}18^{n-1}D^{\na+n}=D^n\,72^{n-1}\sum_{\na\le4(n-1)}(48D)^{\na}\le\tfrac{48}{47}\,D\,\big[72\cdot48^4D^5\big]^{n-1}.
+\]
+This proves (a). For (b), off the null set on which \hyp{D0}--\hyp{D2} may fail, the event $\{(K,x_0)\in W\}$ is contained in the countable union, over records, of the events that the leaf set of the record lies in $\Theta$; outer probability is monotone and countably subadditive. A record whose computed leaf set does not consist of $n$ distinct points is never realized. So, by~\eqref{eq:product} and $72\cdot48^4D^5\epsilon\le\frac12$,
+\[
+\Pr\big((K,x_0)\in W\big)\le\sum_{n\ge1}\tfrac{48}{47}\,D\,\big[72\cdot48^4D^5\big]^{n-1}\epsilon^n\le\tfrac{48}{47}\,D\epsilon\sum_{n\ge1}2^{-(n-1)}=\tfrac{96}{47}\,D\epsilon .\qquad\qed
+\]
+
+\subsection{Remarks}\label{sec:dom-remarks}
+
+\begin{remark}[Why the clock is built from $W$]\label{rem:clock}
+The hypotheses are stated in terms of $W$ alone because an adversarial clock does not work directly: if a clock is given, a wrong site with wrong neighbours may idle for ever, and the chains of \cref{thm:records} are then unbounded. The clock of Step~2 is chosen so that idle points have correct neighbour inputs, and \hyp{D2} bounds those runs. No clock probabilities enter, in contrast with the time-independent Lindbladian (\cref{qt:sec:async-model}), where idling has a probability and the chains are paid for by it.
+\end{remark}
+
+\begin{remark}[Asynchronous delays]\label{rem:ga}
+Gharavi and Anantharam~\cite{ga92} consider monotone cellular automata in which each update reads its inputs with delays of up to $d$ steps chosen by an arbitrary scenario, and show that Toom's criterion for the \emph{dominant} automaton, which applies the rule to the disjunctions of each input over the window of delays, is equivalent to stability for all scenarios. With $1$ standing for wrong, \hyp{D1} and \hyp{D2} imply, for $k\ge d+1$ and $(k,x)\notin\Theta$: if the dominant output
+\[
+\maj\Big(\textstyle\bigvee_{j=k-d-1}^{k-1}w(j,x),\ \bigvee_jw(j,x+e_1),\ \bigvee_jw(j,x+e_2)\Big)
+\]
+vanishes, then $(k,x)\notin W$; indeed two of the three disjunctions vanish, and \hyp{D1} applies at time $k-1$ if these are those of $x$ and $x+e_i$, and \hyp{D2} applies if they are those of $x+e_1$ and $x+e_2$. The dominant rule satisfies Toom's criterion for every $d$: its three cones are $\{(\mu e_1,-t'):0\le\mu\le t'\}$, $\{(\mu e_2,-t'):0\le\mu\le t'\}$ and $\{(\mu_1,\mu_2,-t'):\mu_i\ge0,\ t'/(d+1)\le\mu_1+\mu_2\le t'\}$, whose intersection is $\{0\}$. The implication goes one way only: \hyp{D1} concludes from correct inputs at the last step alone, so \hyp{D1}--\hyp{D2} is a stronger hypothesis than domination by the dominant rule, and Step~2 of the proof uses \hyp{D1} in this stronger form. \Cref{thm:domination} is self-contained and explicit, and the route through~\cite{ga92} is not used.
+\end{remark}
+
+\begin{remark}[The constants]\label{rem:dom-constants}
+The factor $72^{n-1}48^{4(n-1)}$ counts compressed shapes, and $(d+1)^{5(n-1)+1}$ counts chain lengths, one per node. For $d=0$ the threshold $72\cdot48^4\epsilon\le\frac12$ and the bound $\frac{96}{47}\epsilon$ coincide with those of the theorem on NEC majority or identity (\cref{qt:thm:nec-id}) at $\delta/\alpha=\epsilon$.
+\end{remark}
+
+\paragraph{A machine-checked form.} A form of \cref{cor:sync} with other constants has been checked in Lean~4 with Mathlib, as the theorem \texttt{Gacs.toom\_nec\_defects\_dominated} of the Lean project described in \cref{la:rem:lean-toom} (Lean~4 v4.36.0, Mathlib commit \texttt{fc4f59e}; the audit file uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}). In the Lean statement ``good'' means correct and ``defect'' means wrong.
+
+\begin{theorem}[Synchronous domination, machine-checked form]\label{thm:lean}
+Let $\Theta$ be a random set of space-time points of $\Z^2$ with $\Pr(A\subseteq\Theta)\le\epsilon^{|A|}$ for every finite $A$, and let a random field assign to every space-time point one of the values ``good'' and ``defect'', with all points good at time $0$, such that almost surely a point $(x,h+1)$ is good whenever $(x,h)\notin\Theta$ and at least two of $(x,h)$, $(x+e_1,h)$, $(x+e_2,h)$ are good. If $\epsilon<1/(2\cdot26^8)$, then every point is a defect with probability at most $4\epsilon$. No measurability of $\Theta$ or of the field is assumed.
+\end{theorem}
+
+The project also proves a torus version: on $\Z_m^2$, $m\ge2$, with inputs taken modulo $m$ and $\epsilon<1/(2\cdot26^8)$, a site at time $t$ is a defect with probability at most $4\epsilon+2(t+m-1)\,m^2\,26^{m-1}\epsilon^{\lceil m/12\rceil}$ (\cref{la:rem:lean-toom}). The range of \cref{cor:sync} is more than $500$ times larger and its constant smaller; \cref{thm:lean} has a machine-checked proof.
+
+\subsection{Tori}\label{sec:dom-torus}
+
+On the torus $T_m=(\Z/m\Z)^2$ the hypotheses \hyp{D0}--\hyp{D2} are read with inputs modulo $m$. A uniform-in-time bound cannot hold there in general when faults occur at all times (for example, let each layer lie entirely in $\Theta$, independently with probability $\epsilon^{m^2}$; this obeys the product bound, and once a full layer is wrong \hyp{D0}--\hyp{D2} allow $W$ to stay full). The torus form of the stability theorem, \cref{sl:thm:torus-domination}, gives instead the bound of \cref{thm:domination} plus a term that grows linearly in the number of layers in which faults can occur and is exponentially small in $m$.
+
+\emph{Idea of the proof.} Lift $W$ and $\Theta$ periodically to $\Z^2$, where \hyp{D0}--\hyp{D2} still hold, and build the explanation of the proof of \cref{thm:domination}. The space-time points through which the explanation passes, joined as in G\'acs's construction, form a connected subgraph, its \emph{web}, of a fixed graph of degree $12$ used by G\'acs; it contains the wrong point and all faults of the explanation. Because idle stretches have length at most $d$, the web has at most $\lambda n$ edges, $\lambda=15d+13$. A web with at most $m$ vertices wraps onto the torus without overlap, and the count of \cref{thm:domination} applies. A larger web contains a subtree with at most $m-1$ edges that carries at least $m/(3\lambda)$ faults, whose images on the torus are distinct. Such a subtree has probability exponentially small in $m$, and it is counted by one of its faults, which sits in one of $|S|m^2$ positions, where $S$ is the set of layers in which faults can occur. If faults occur only in layer $0$, the bound is uniform in $K$.
+
+
+\section{One-way coupled double wells}\label{sec:autonomous}
+
+This section proves that a time-independent lattice of overdamped oscillators keeps a bit for all time at small positive temperature, under every weak perturbing force (\cref{thm:autonomous}), and describes its extensions to tori and to inertial dynamics, which are proved in \cref{part:sl}.
+
+\subsection{The model}\label{sec:model}
+
+\paragraph{Dynamics.} Every site $x\in\Z^2$ carries one position $q_x\in\R$. With independent standard Brownian motions $B_x$ and temperature $T\ge0$,
+\begin{equation}\label{eq:model}
+dq_x=\Big[h(q_x)+J\,m_x(q)+g_x(t,q)\Big]dt+\sqrt{2T}\,dB_x,
+\end{equation}
+where
+\[
+h(q)=q-q^3=-V'(q),\qquad V(q)=\tfrac{q^4}4-\tfrac{q^2}2,
+\]
+\[
+m_x(q)=\tfrac12\big(\chi(q_{x+e_1})+\chi(q_{x+e_2})\big),\qquad\chi(s)=\max\big(-1,\min(1,s/c_\chi)\big),
+\]
+with $J=1$ and $c_\chi=\frac1{10}$. The wells are at $\pm1$ and the barrier is $\frac14$. Each oscillator feels the force $\frac J2$ toward the sign of each of its eastern and northern neighbours, saturated outside $|q|<c_\chi$, and exerts no force on them. The drift is not a gradient, even for $g=0$: $\partial(Jm_x)/\partial q_{x+e_1}=5$ on $|q_{x+e_1}|<\frac1{10}$, while $\partial(Jm_{x+e_1})/\partial q_x=0$, so the Jacobian of the drift is not symmetric on an open set. For $g=0$ the dynamics is time-independent.
+
+\paragraph{Perturbations.} The perturbation $g=(g_x)$ is any family of Borel functions with
+\begin{itemize}
+\item $|g_x(t,q)|\le g_0=\frac1{10}$;
+\item finite range: $g_x$ depends on $q$ only through $(q_y)_{|y-x|\le R_g}$;
+\item Lipschitz in $q$: $|g_x(t,q)-g_x(t,q')|\le L_g\max_{|y-x|\le R_g}|q_y-q'_y|$.
+\end{itemize}
+The constants $R_g,L_g<\infty$ are arbitrary and are used only for existence and uniqueness; the estimates use only $|g|\le g_0$. The dependence on time is arbitrary (measurable), and $g$ need not respect $q\mapsto-q$. The class contains uniform fields of either sign, site-dependent fields, and every small bounded Lipschitz change of the coupling. The proofs below never use the law of $g$: the fault set is built from $B$ alone, and \hyp{D1}--\hyp{D2} hold for every realization. So a random $g$ that is independent of $(q(0),B)$ and lies in the class almost surely, a quenched random field for example, is covered by conditioning on it.
+
+\paragraph{Forcing.} For a solution put $f_x(t)=Jm_x(q(t))+g_x(t,q(t))$, so that $dq_x=[h(q_x)+f_x]dt+\sqrt{2T}\,dB_x$.
+
+\begin{lemma}[The forcing]\label{lem:forcing}
+Always $f_x\in[-J-g_0,J+g_0]$. If $q_{x+e_i}(t)\ge c_\chi$ for some $i$, then $f_x(t)\ge-g_0$. If $q_{x+e_1}(t),q_{x+e_2}(t)\ge c_\chi$, then $f_x(t)\ge J-g_0$.
+\end{lemma}
+
+\begin{proof}
+$|\chi|\le1$, and $\chi(s)=1$ for $s\ge c_\chi$, so $m_x\ge\frac12(1-1)=0$ in the second case and $m_x=1$ in the third.
+\end{proof}
+
+This is the only place where the coupling enters. The rest of the argument is about one oscillator under a forcing with these bounds.
+
+\begin{lemma}[Existence and uniqueness]\label{lem:wellposed}
+Let $T\ge0$, $\sigma=\sqrt{2T}$, and let $g$ be as above. Let the initial condition $q(0)$ be independent of $B$ with $\sup_x|q_x(0)|\le M_0<\infty$. Then almost surely, for every $\tau>0$, \eqref{eq:model} has a unique continuous solution on $[0,\tau]$; uniqueness holds among all continuous solutions. The solution is adapted to the filtration $\cF_t=\sigma(q(0),B(s):s\le t)$, completed, and
+\[
+|q_x(t)|\le M_0+2\beta_x(\tau)+1+F\qquad\text{on }[0,\tau],\qquad F=J+g_0,\quad\beta_x(\tau)=\sup_{s\le\tau}\sigma|B_x(s)| .
+\]
+\end{lemma}
+
+The proof is in \cref{app:wellposed}. The difficulty is that the on-site drift is cubic, hence not globally Lipschitz, on an infinite lattice.
+
+\paragraph{Sets and constants.} An oscillator is \emph{settled correct} if $q\ge a$, with $a=\frac12$. The pessimistic convention is that a site is \emph{wrong} unless it is settled correct; the upper end of $[a,\infty)$ plays no role. The static threshold of a well is $f_c=\max_{w\le0}(-h(w))=\frac2{3\sqrt3}=0.38490$: a constant forcing above $f_c$ removes the left well. The constants are listed in \cref{tab:constants}.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lll}
+symbol & value & role\\\hline
+$J,\ g_0,\ c_\chi,\ a$ & $1,\ \frac1{10},\ \frac1{10},\ \frac12$ & model\\
+$\kappa=J-g_0-f_c$ & $0.51510$ & flipping margin\\
+$\delta,\ d$ & $\frac13,\ 14$ ($T>0$);\quad $\frac4{11},\ 10$ ($T=0$) & grid mesh, response steps\\
+$\nu_s,\ \nu_w=(d+1)\nu_s$ & $\frac1{60},\ \frac14$ & slot and window noise thresholds\\
+$\mu=h(a-2\nu_s)-g_0$ & $h(\frac7{15})-\frac1{10}=0.26504$ & hold margin\\
+$\tau_w=1+(a+2\nu_w+1)/\kappa$ & $4.8827\le(d+1)\delta=5$ & response time with noise\\
+$\tau_0=1+(a+1)/\kappa$ & $3.9121\le11\cdot\frac4{11}=4$ & response time at $T=0$
+\end{tabular}
+\caption{Constants of the overdamped model.}\label{tab:constants}
+\end{table}
+
+The conditions used below, all satisfied by these values, are:
+\begin{itemize}[leftmargin=3.2em]
+\item[\hyp{K1}] $\kappa>0$ and $J-g_0>\frac23\sqrt{2/3}=0.5443$;
+\item[\hyp{K2}] $0<\nu_s\le c_\chi<a$, $a+2\nu_s\le1/\sqrt3$ and $a+2\nu_w\le1$;
+\item[\hyp{K3}] $a-(J+g_0)\delta-\nu_s\ge c_\chi$;
+\item[\hyp{K4}] $\mu>0$ and $\mu\delta\ge\nu_s$;
+\item[\hyp{K5}] $(d+1)\delta\ge\tau_w$.
+\end{itemize}
+Indeed: $f_c=0.384900$ and $\kappa=0.515100$; \hyp{K2}: $a+2\nu_s=0.5333\le0.5774$ and $a+2\nu_w=1$; \hyp{K3}: $\frac12-\frac{11}{30}-\frac1{60}=\frac7{60}\ge\frac1{10}$; \hyp{K4}: $\mu=0.265037$ and $\mu\delta=0.0883\ge\frac1{60}$; \hyp{K5}: $\tau_w\le1+2/\kappa=4.8827\le5$, and $\tau_0\le1+1.5/\kappa=3.9121\le4$.
+
+\subsection{Two comparison lemmas}\label{sec:comparison}
+
+\begin{lemma}[One-sided comparison]\label{lem:compare}
+Let $m,\ell$ be absolutely continuous on $[s,s']$ with $m(s)\ge\ell(s)$, and let $\eta_0>0$. Suppose that $m'(t)\ge\ell'(t)$ for almost every $t$ with $\ell(t)-\eta_0<m(t)<\ell(t)$. Then $m\ge\ell$ on $[s,s']$. The mirror statement, with all inequalities reversed, follows by applying this to $-m,-\ell$.
+\end{lemma}
+
+\begin{proof}
+$\varphi=(\ell-m)_+$ is absolutely continuous with $\varphi(s)=0$. If $\varphi(t_2)>0$ for some $t_2$, let $t_1=\sup\{t\le t_2:\varphi(t)=0\}$ and $t_3=\inf\{t>t_1:\varphi(t)\ge\min(\eta_0/2,\varphi(t_2))\}$. On $(t_1,t_3)$ we have $0<\varphi<\eta_0$, so $\varphi'=\ell'-m'\le0$ almost everywhere there. Hence $\varphi(t_3)\le\varphi(t_1)=0$, which contradicts $\varphi(t_3)>0$.
+\end{proof}
+
+\begin{lemma}[Crossing time]\label{lem:crossing}
+Let $Y$ be absolutely continuous on $[s,s']$, $L\in\R$, and $\phi:(-\infty,L]\to(0,\infty)$ continuous with $\Phi=\int_{-\infty}^Ldz/\phi(z)<\infty$. If $Y'(t)\ge\phi(Y(t))$ for almost every $t$ with $Y(t)<L$, then $Y(t)\ge L$ for every $t\in[s,s']$ with $t\ge s+\Phi$.
+\end{lemma}
+
+\begin{proof}
+$G(z)=-\int_z^Ldu/\phi(u)$ is $C^1$ on $(-\infty,L]$, with $-\Phi\le G\le0$ and $G'=1/\phi$. Let $t_h=\inf\{t\ge s:Y(t)\ge L\}$. On $[s,t_h)$, $G\circ Y$ is absolutely continuous with $(G\circ Y)'=Y'/\phi(Y)\ge1$ almost everywhere, so $0\ge G(Y(t))\ge-\Phi+(t-s)$ there, and $t_h\le s+\Phi$ if $s+\Phi\le s'$. On $[t_h,s']$ apply \cref{lem:compare} with $\ell\equiv L$ and any $\eta_0>0$: where $Y<L$, $Y'\ge\phi(Y)>0=\ell'$.
+\end{proof}
+
+\subsection{One-site estimates}\label{sec:onesite}
+
+A \emph{forced path} on $I=[s,s+\tau]$ is $q=Y+e$, where $Y$ is absolutely continuous with $Y'=h(q)+f$ almost everywhere, $f$ is measurable, $e$ is continuous with $e(s)=0$, and $\sup_I|e|\le\nu$. A solution of~\eqref{eq:model} restricted to $I$ is a forced path with $f=f_x$ and $e(t)=\sigma(B_x(t)-B_x(s))$; at $T=0$, $e\equiv0$. So the noise enters only as a shift of the argument of $h$.
+
+\begin{lemma}[Speed]\label{lem:speed}
+Let $q$ be a forced path with $f\ge-(J+g_0)$ and $q(s)\ge a$, and suppose $a-(J+g_0)\tau-\nu\ge c_\chi$ and $a+\nu\le1$. Then $q(t)\ge a-(J+g_0)(t-s)-\nu\ge c_\chi$ on $I$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell(t)=a-(J+g_0)(t-s)$, so $Y(s)=q(s)\ge\ell(s)$, and fix $\eta_0\in(0,c_\chi)$. If $\ell-\eta_0<Y<\ell$, then $w=Y+e\in(\ell-\eta_0-\nu,\ \ell+\nu)\subseteq(c_\chi-\eta_0,\ a+\nu)\subseteq[0,1]$, using $\ell\ge c_\chi+\nu$. There $h(w)\ge0$, so $Y'\ge-(J+g_0)=\ell'$. \Cref{lem:compare} gives $Y\ge\ell$, and $q\ge\ell-\nu$.
+\end{proof}
+
+\begin{lemma}[Hold]\label{lem:hold}
+Let $q$ be a forced path with $f\ge-g_0$, $q(s)\ge a$ and $\nu\le\nu_s$, and assume \hyp{K2} and \hyp{K4}. Then $q\ge a-\nu$ on $I$, and $q(t)\ge a$ for $t\in I$ with $t\ge s+\nu/\mu$. In particular, at $T=0$, $q\ge a$ on $I$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell(t)=\min(a+\mu(t-s),\,a+\nu)$ and $\eta_0=\nu_s$. If $\ell-\nu_s<Y<\ell$, then $Y\in(a-\nu_s,a+\nu)$ and $w=Y+e\in(a-2\nu_s,a+2\nu_s)\subseteq[-1/\sqrt3,1/\sqrt3]$, since $a-2\nu_s>-a\ge-1/\sqrt3$ by \hyp{K2}. There $h$ is increasing, so $Y'\ge h(a-2\nu_s)-g_0=\mu\ge\ell'$. \Cref{lem:compare} gives $Y\ge\ell$, so $q\ge\ell-\nu$, which is at least $a$ once $\ell=a+\nu$.
+\end{proof}
+
+\begin{lemma}[Response]\label{lem:response}
+Let $q$ be a forced path with $f\ge J-g_0$ and $\nu\le\nu_w$, with $q(s)$ arbitrary, and assume \hyp{K1} and \hyp{K2}. Then $q(t)\ge a$ for all $t\in I$ with $t\ge s+\tau(\nu)$, where for every $u_0>0$
+\[
+\tau(\nu)\le\frac1{u_0^2}+\frac{a+2\nu+u_0}{\kappa}.
+\]
+With $u_0=1$: $\tau(\nu_w)\le\tau_w=4.8827$ and $\tau(0)\le\tau_0=3.9121$.
+\end{lemma}
+
+\begin{proof}
+$Y'=h(Y+e)+f\ge D(Y):=\min_{|e'|\le\nu}h(Y+e')+J-g_0$. For $z\le a+\nu$ the window $[z-\nu,z+\nu]$ lies in $(-\infty,1]$ by \hyp{K2}, and $h\ge-f_c$ there, so $D(z)\ge\kappa$. For $z\le-\nu$ the window lies in $(-\infty,0]$, where
+\[
+h(w)+J-g_0=|w|^3-|w|+J-g_0\ge\tfrac12|w|^3,
+\]
+since $\min_{u\ge0}(\frac12u^3-u)=-\frac23\sqrt{2/3}$ and \hyp{K1} holds; and $|w|\ge|z+\nu|$ on the window. So $D\ge\phi$ on $(-\infty,a+\nu]$, where $\phi(z)=\max(\kappa,\frac12|z+\nu|^3)$ for $z\le-\nu$ and $\phi=\kappa$ otherwise; $\phi$ is continuous and positive. By \cref{lem:crossing} with $L=a+\nu$, $Y(t)\ge a+\nu$ for $t\ge s+\Phi$, and then $q=Y+e\ge a$. Finally,
+\[
+\Phi\le\int_{-\infty}^{-\nu-u_0}\frac{2\,dz}{|z+\nu|^3}+\int_{-\nu-u_0}^{a+\nu}\frac{dz}\kappa=\frac1{u_0^2}+\frac{a+2\nu+u_0}\kappa .\qedhere
+\]
+\end{proof}
+
+The bound does not depend on $q(s)$. This is where the quartic well is used: the cubic restoring force brings solutions down from infinity in finite time. With a linear tail the time from $q(s)=-r$ would grow like $\log r$. The exact crossing times from $-\infty$, computed numerically with the exact widened drift, are $3.618$ for $\nu=\frac14$ and $2.621$ for $\nu=0$, consistent with the bounds.
+
+\subsection{Zero temperature}\label{sec:T0}
+
+\begin{proposition}[Stay and bounded response at $T=0$]\label{prop:T0}
+Let $T=0$ and let $g$ be any perturbation of \cref{sec:model}. For every solution of~\eqref{eq:model}:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{(stay)} if $q_x(s)\ge a$ and $q_y(s)\ge a$ for some $y\in\{x+e_1,x+e_2\}$, then $q_x\ge a$ on $[s,s+\frac4{11}]$; more generally $q_x\ge a$ on every interval $[s,s']$ on which $q_y\ge c_\chi$;
+\item \emph{(bounded response)} if $q_{x+e_1},q_{x+e_2}\ge c_\chi$ on $[s,s+\tau_0]$, then $q_x\ge a$ on $[s+\tau_0,s']$ for every $s'$ up to which both inputs stay at least $c_\chi$, whatever $q_x(s)$ is;
+\item \emph{(discrete form)} let $\delta_0=\frac4{11}$, $W=\{(k,x):q_x(k\delta_0)<a\}$, and let $\Theta$ be the set of points of $W$ in layer $0$. Then \hyp{D0}, \hyp{D1}, and \hyp{D2} with $d=10$ hold.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By \cref{lem:speed} with $\nu=0$, $\tau=\frac4{11}$ and $f_y\ge-(J+g_0)$ (\cref{lem:forcing}), $q_y\ge a-\frac{11}{10}\cdot\frac4{11}=c_\chi$ on $[s,s+\frac4{11}]$. On every interval on which $q_y\ge c_\chi$, \cref{lem:forcing} gives $f_x\ge-g_0$, and \cref{lem:hold} with $\nu=0$ gives $q_x\ge a$.
+(ii) By \cref{lem:forcing}, $f_x\ge J-g_0$; apply \cref{lem:response} with $\nu=0$.
+(iii) \hyp{D0} holds by definition. \hyp{D1}: the neighbour that is correct at $(k-1)\delta_0$ stays at least $c_\chi$ on $[(k-1)\delta_0,k\delta_0]$ by \cref{lem:speed}, as in (i), and then $q_x\ge a$ there by \cref{lem:forcing,lem:hold}. \hyp{D2}: each of the two inputs is at least $a$ at the grid times $(k-11)\delta_0,\dots,(k-1)\delta_0$, so it is at least $c_\chi$ on each following interval of length $\delta_0$, by \cref{lem:speed}. Hence it is at least $c_\chi$ on $[(k-11)\delta_0,k\delta_0]$, an interval of length $4\ge\tau_0$, and (ii) gives $q_x(k\delta_0)\ge a$.
+\end{proof}
+
+\begin{corollary}[The noiseless dynamics erodes product-bounded initial errors]\label{cor:T0}
+Let $T=0$ and $g$ as in \cref{sec:model}, and let the initial condition be random with $|q_x(0)|\le M_0$ and $\Pr(\{x:q_x(0)<a\}\supseteq A)\le\epsilon_0^{|A|}$ for all finite $A$. If $72\cdot48^4\cdot11^5\,\epsilon_0\le\frac12$, for which $\epsilon_0\le8.12\cdot10^{-15}$ suffices, then for all $x$ and $t\ge0$
+\[
+\Pr\big(q_x(t)<\tfrac12\big)\le\tfrac{2112}{47}\,\epsilon_0\le45\,\epsilon_0,
+\]
+and $\Pr(q_x(k\delta_0)<\frac12)\le\frac{1056}{47}\epsilon_0$ at the grid times.
+\end{corollary}
+
+\begin{proof}
+\Cref{lem:wellposed} gives the solution. \Cref{thm:domination} with \cref{prop:T0}(iii) and $d=10$ gives the grid bound ($72\cdot48^4\cdot11^5=6.1555\cdot10^{13}$). For $t\in[k\delta_0,(k+1)\delta_0)$: if $(k,x),(k,x+e_1)\notin W$, then $q_x\ge a$ on that interval by \cref{prop:T0}(i). So $\Pr(q_x(t)<a)\le2\cdot\frac{1056}{47}\epsilon_0$.
+\end{proof}
+
+So for every bounded perturbing force of size at most $\frac1{10}$, in particular a uniform field favouring the minus phase, the noiseless dynamics restores the plus phase from a sparse random set of defects on the infinite lattice.
+
+\subsection{Positive temperature}\label{sec:Tpos}
+
+\paragraph{Faults.} Fix $\delta=\frac13$, $d=14$, $\nu_s=\frac1{60}$ and $\sigma=\sqrt{2T}$. A \emph{slot} is a pair $(i,y)$, $i\in\Z_{\ge0}$, $y\in\Z^2$, with \emph{amplitude}
+\[
+\nu(i,y)=\sup_{t\in[i\delta,(i+1)\delta]}\sigma\,|B_y(t)-B_y(i\delta)| .
+\]
+It is \emph{faulty} if $\nu(i,y)>\nu_s$. Slots are functionals of disjoint increments of independent Brownian motions, so their fault indicators are independent. By the reflection principle and $\Pr(N\ge z)\le\frac12e^{-z^2/2}$ for a standard normal $N$, $\Pr(\sup_{t\le\delta}|\beta_t|\ge r)\le4\Pr(\beta_\delta\ge r)\le2e^{-r^2/(2\delta)}$ for a standard Brownian motion $\beta$, so
+\[
+p:=\Pr(\text{a slot is faulty})\le2\exp\Big(-\frac{\nu_s^2}{4T\delta}\Big)=2\,e^{-1/(4800\,T)} .
+\]
+The \emph{fault set} of grid points is
+\[
+\Theta=\big\{(k,x):k\ge1,\ \exists\text{ faulty }(i,y)\text{ with }y\in\{x,x+e_1,x+e_2\},\ \max(0,k-d-1)\le i\le k-1\big\}.
+\]
+
+\begin{lemma}[Product bound for the faults]\label{lem:faults}
+For every finite $A$, $\Pr(A\subseteq\Theta)\le\epsilon^{|A|}$ with
+\[
+\epsilon=b\,\min(1,p)^{1/b},\qquad b=3(d+1)=45,
+\]
+so that $\epsilon\le45\cdot2^{1/45}\,e^{-1/(216000\,T)}\le45.70\,e^{-1/(216000\,T)}$.
+\end{lemma}
+
+\begin{proof}
+A slot $(i,y)$ covers the points $(k,x)$ with $x\in\{y,y-e_1,y-e_2\}$ and $k\in[i+1,i+d+1]$, at most $b$ points, and each point is covered by at most $b$ slots. On $\{A\subseteq\Theta\}$ let $\varphi(z)$ be the first faulty slot covering $z$, in a fixed order. For each of the at most $b^{|A|}$ maps $\varphi$, the slots in $\varphi(A)$ are distinct, at least $|A|/b$ in number, and all faulty, which has probability at most $\min(1,p)^{|A|/b}$ by independence. Sum over $\varphi$. Finally $45\cdot2^{1/45}=45.6985$.
+\end{proof}
+
+\begin{theorem}[Memory without drive]\label{thm:autonomous}
+Let $T>0$ and let $g$ be any perturbation of \cref{sec:model}. Let the initial condition be independent of $B$, with $|q_x(0)|\le M_0$ and $\Pr(\{x:q_x(0)<\frac12\}\supseteq A)\le\epsilon_0^{|A|}$ for all finite $A$; for the all-plus start $q_x(0)\ge\frac12$, $\epsilon_0=0$. Let $\epsilon=\epsilon(T)$ be as in \cref{lem:faults}. If
+\[
+72\cdot48^4\cdot15^5\,(\epsilon+\epsilon_0)\le\tfrac12\qquad(\text{for which }\epsilon+\epsilon_0\le1.72\cdot10^{-15}\text{ suffices}),
+\]
+then for every $x\in\Z^2$, every $k\ge0$ and every $t\ge0$
+\[
+\Pr\big(q_x(k/3)<\tfrac12\big)\le\tfrac{1440}{47}(\epsilon+\epsilon_0),\qquad\Pr\big(q_x(t)<\tfrac{29}{60}\big)\le64\,(\epsilon+\epsilon_0).
+\]
+For the all-plus start the condition holds for all $T\le T_0=1.22\cdot10^{-7}$, and then
+\[
+\Pr\big(q_x(t)<\tfrac{29}{60}\big)\le2925\,e^{-1/(216000\,T)}\qquad\text{for all }x\in\Z^2,\ t\ge0 .
+\]
+From the all-minus start, $q_x(0)\le-\frac12$, the same bound holds for $\Pr(q_x(t)>-\frac{29}{60})$ under the same perturbation.
+\end{theorem}
+
+So the sign of any single oscillator at any time identifies the initial phase, with error at most $2925\,e^{-1/(216000T)}$: the bit is kept for all time on $\Z^2$, for every perturbation of the class.
+
+\begin{proof}
+\Cref{lem:wellposed} gives the solution. Put $W=\{(k,x):q_x(k\delta)<a\}$, a random set, $W_0=\{(0,x):q_x(0)<a\}$ and $\Theta'=\Theta\cup W_0$. Since the initial condition is independent of $B$, and $W_0$ lies in layer $0$ while $\Theta$ lies in layers $k\ge1$,
+\[
+\Pr(A\subseteq\Theta')\le\sum_{A_0\subseteq A}\Pr(A_0\subseteq W_0)\,\Pr(A\setminus A_0\subseteq\Theta)\le(\epsilon+\epsilon_0)^{|A|}.
+\]
+We show that \hyp{D0}--\hyp{D2} hold for $(W,\Theta')$ for every realization. \hyp{D0} holds by definition.
+
+\hyp{D1}: let $(k,x)\notin\Theta'$, $q_x((k-1)\delta)\ge a$ and $q_y((k-1)\delta)\ge a$ for some $y\in\{x+e_1,x+e_2\}$. The slots $(k-1,x)$ and $(k-1,y)$ are not faulty. On $I=[(k-1)\delta,k\delta]$, $q_y$ is a forced path with $f_y\ge-(J+g_0)$ and $\nu\le\nu_s$. \Cref{lem:speed} applies with $\tau=\delta$ and $\nu=\nu_s$, by \hyp{K3} and \hyp{K2}, so $q_y\ge c_\chi$ on $I$. \Cref{lem:forcing} then gives $f_x\ge-g_0$ on $I$, and \cref{lem:hold}, with $\delta\ge\nu_s/\mu$ by \hyp{K4}, gives $q_x(k\delta)\ge a$.
+
+\hyp{D2}: let $k\ge d+1$, $(k,x)\notin\Theta'$, and let both neighbour inputs be at least $a$ at the grid times $j\delta$, $j=k-d-1,\dots,k-1$. All slots $(j,y)$ with $y\in\{x,x+e_1,x+e_2\}$ and $j$ in this range are not faulty. As in \hyp{D1}, each input is at least $c_\chi$ on each $[j\delta,(j+1)\delta]$, hence on the window $I=[(k-d-1)\delta,k\delta]$, and \cref{lem:forcing} gives $f_x\ge J-g_0$ on $I$. Summing the slot increments, $\sup_I\sigma|B_x(t)-B_x((k-d-1)\delta)|\le(d+1)\nu_s=\nu_w$. \Cref{lem:response} with $\nu=\nu_w$ and \hyp{K5}, $|I|=(d+1)\delta=5\ge\tau_w$, gives $q_x(k\delta)\ge a$.
+
+\Cref{thm:domination}(b) with $d=14$ gives the grid bound, since $\frac{96}{47}\cdot15=\frac{1440}{47}$ and $72\cdot48^4\cdot15^5=2.9024\cdot10^{14}$. For $t\in[k\delta,(k+1)\delta)$: if $(k,x),(k,x+e_1)\notin W$ and the slots $(k,x)$, $(k,x+e_1)$ are not faulty, the argument of \hyp{D1} on $[k\delta,t]$ (\cref{lem:speed}, then the first conclusion of \cref{lem:hold}) gives $q_x(t)\ge a-\nu_s=\frac{29}{60}$. Hence
+\[
+\Pr\big(q_x(t)<\tfrac{29}{60}\big)\le2\cdot\tfrac{1440}{47}(\epsilon+\epsilon_0)+2p\le64\,(\epsilon+\epsilon_0),
+\]
+using $p\le\epsilon$, which holds since $\epsilon=45\min(1,p)^{1/45}$, and $\frac{2880}{47}+2=63.28\le64$. For $\epsilon_0=0$: $45.70\,e^{-1/(216000T)}\le1.7227\cdot10^{-15}$ if and only if $T\le1.2242\cdot10^{-7}$, and $64\cdot45.70\le2925$.
+
+The map $q\mapsto-q$, $B\mapsto-B$, $g_x(t,q)\mapsto-g_x(t,-q)$ maps solutions to solutions, since $h$ and $\chi$ are odd, and it preserves the class of perturbations. This gives the statement for the all-minus start.
+\end{proof}
+
+\subsection{Remarks}\label{sec:auto-remarks}
+
+\begin{remark}[Where non-reciprocity enters]\label{rem:nonrecip}
+Only through \hyp{D1}--\hyp{D2}, that is, through Toom's north-east-centre geometry in \cref{thm:records}. Nothing in \cref{sec:comparison,sec:onesite,sec:T0,sec:Tpos} uses a potential or detailed balance, and the proof gives the same bound for $g\equiv-g_0$, a uniform field that favours the minus phase. This is the robustness that the equilibrium Ising magnet lacks (\cref{sec:question}).
+\end{remark}
+
+\begin{remark}[Why the quartic well]\label{rem:quartic}
+\Cref{lem:response} is uniform in the starting position. Any large excursion caused by the noise is therefore forgotten within one window of $d+1$ slots, and a single level of faults suffices. With linear tails one needs faults with levels, as in \cref{part:la,part:tq} and in the inertial case below, a fault of level $\ell$ excusing a window that grows with $\ell$.
+\end{remark}
+
+\begin{remark}[The constants]\label{rem:auto-constants}
+The rate is $c=1/216000$ against the barrier $\frac14$, and $T_0\approx1.2\cdot10^{-7}$, about $5\cdot10^{-7}$ barrier heights. The losses come from the exponent $1/b$, $b=45$, in \cref{lem:faults}, from the small slot threshold $\nu_s=\frac1{60}$, which is fixed by \hyp{K3} and $\nu_w=15\nu_s\le\frac14$, and from the factor $(d+1)^5$ in \cref{thm:domination}. None of this was optimized; the numerically exact flip time is $3.62$ against the bound $4.88$.
+\end{remark}
+
+\subsection{Tori}\label{sec:torus-langevin}
+
+On the torus $T_m$ the model is~\eqref{eq:model} with indices modulo $m$. A perturbation on the torus is any family of Borel functions $g_x:[0,\infty)\times\R^{T_m}\to\R$ with $|g_x|\le\frac1{10}$ that is Lipschitz in $q$; no range condition is needed. The faults and $\epsilon(T)$ are as in \cref{lem:faults}, with indices modulo $m$.
+
+A finite memory cannot keep its bit for ever, and the physical content of a memory in finite volume is its lifetime. \Cref{sl:thm:torus-main,sl:cor:torus-lifetime} show that the lifetime grows exponentially in $m/T$: for $m\ge670$, from the all-plus start and for $T\le T_1/2$, where $T_1=1/(216000\cdot874.202)\approx5.295\cdot10^{-9}$, every site satisfies $\Pr(q_x(t)<\frac{29}{60})\le5850\,e^{-1/(216000T)}$ for all times
+\[
+0\le t\le\frac{237}{m^2}\exp\Big(\frac{m-1338}{N\,T}\Big)-1,\qquad N=669\cdot432000=2.89008\cdot10^8 .
+\]
+So on $T_m$ the memory lifetime is at least $\exp(cm/T)$, up to the prefactor $m^{-2}$ and the shift $m\to m-1338$, with $c=1/N$. At $T=0$ a product-bounded set of initial errors stays sparse uniformly in time (\cref{sl:cor:torus-T0}). The proof is that of \cref{thm:autonomous}, with the torus form of the stability theorem (\cref{sl:thm:torus-domination}) in place of \cref{thm:domination}: the local arguments for \hyp{D0}--\hyp{D2} involve only the sites $x,x+e_1,x+e_2$ and hold verbatim modulo $m$, with $d=14$, $\lambda=223$ and $S=\{0,\dots,k\}$. At $T=0$ faults occur only in layer $0$, so $S=\{0\}$ and the bound does not grow with $t$.
+
+\subsection{Inertia}\label{sec:inertia}
+
+With inertia and friction $\gamma$ the model is
+\begin{equation}\label{eq:inertial}
+dq_x=p_x\,dt,\qquad dp_x=\Big[-\gamma p_x+h(q_x)+J\,m_x(q)+g_x(t,q,p)\Big]dt+\sqrt{2\gamma T}\,dB_x ,
+\end{equation}
+with $h$, $m_x$, $\chi$, $J$ and $c_\chi$ as in \cref{sec:model}. The noise has the fluctuation--dissipation amplitude. The perturbations are Borel, bounded by $g_0=\frac1{10}$, of finite range, Lipschitz in $(q,p)$, with arbitrary time dependence; they may depend on momenta. The well frequency is $\sqrt{V''(\pm1)}=\sqrt2$, so critical damping is $\gamma_c=2\sqrt2=2.83$.
+
+\paragraph{Large friction.} \Cref{sl:thm:inertial-main} proves the memory for every $\gamma\ge14$. From the all-plus state $(q_x,p_x)(0)=(1,0)$, for $14\le\gamma\le10^5$ and $T\le4.75\cdot10^{-8}$, every site satisfies $\Pr(q_x(t)<\frac38)\le4100\,e^{-1/(540000\,T)}$ at every time and under every perturbation of the class; for every $\gamma\ge14$ a bound of the form $C(\gamma)e^{-c(\gamma)/T}$ holds at small $T$. At $T=0$ product-bounded initial errors stay sparse (\cref{sl:cor:in-T0}).
+
+\emph{Idea of the proof.} The slow coordinate $z=q+p/\gamma$ follows the overdamped equation on the time scale $\gamma$, and $q$ stays close to $z$ while the force is bounded, so the one-site arguments of \cref{sec:onesite} carry over with a widened drift. From a state of large mechanical energy this slaving fails, and an injected energy $E$ is forgotten only after a number of slots of order $\log E$. So \hyp{D2} needs an a priori bound on the state at the start of its window. Faults therefore come in levels: a noise event of large amplitude excuses a stretch of time that grows with its amplitude, off the excused set \hyp{D1} and \hyp{D2} hold, and the excused set obeys the product bound by \cref{sl:lem:levels}. \Cref{thm:domination} concludes. The condition on $\gamma$ is that the slaving error is small at the positions allowed by the a priori bound (\cref{sl:part:inertial}; the method is summarized in \cref{sl:sec:methods}).
+
+\paragraph{Friction of order one.} \Cref{sl:thm:crit-main} extends the memory to $\frac9{10}\le\gamma\le14$: from the all-plus state, for $T\le6.39\cdot10^{-12}$, $\Pr(q_x(t)<0.3495)\le6.94\cdot10^5\,e^{-3.82\cdot10^{-10}/T}$ for all $x\in\Z^2$ and $t\ge0$, with better constants on subintervals of $\gamma$ (\cref{sl:tab:crit-thm}). With \cref{sl:thm:inertial-main}, a uniform bound holds for every $\gamma\in[\frac9{10},10^5]$. At $T=0$ the noiseless dynamics erodes product-bounded initial errors for $\gamma\in[\frac{39}{50},14]$ (\cref{sl:cor:crit-T0}).
+
+\emph{Idea of the proof.} Below $\gamma\approx14$ slaving fails, and a neighbour that flips in phase with the oscillation can pump energy into an oscillator. With one correct input the worst forcing is bang-bang pumping, which for $\gamma$ above about $0.73$ saturates on a closed orbit inside $\{q>0\}$. A convex polygon in the phase plane, slightly larger than that orbit, cannot be left under any admissible forcing, also with a small momentum noise; it is verified in exact rational arithmetic and replaces the settled set as the hold set. With two correct inputs the forcing lies in $[0.9,1.1]$, which removes the barrier, and an energy function of the tilted well brings the oscillator into the polygon, which gives the response. At $\gamma$ of order one the momentum noise is remembered over several slots, so slots are grouped in blocks, and blocks with large noise amplitude are faults with levels. \Cref{thm:domination} concludes (\cref{sl:part:critical}; the method is summarized in \cref{sl:sec:methods}).
+
+\paragraph{Small friction.} The threshold $\frac9{10}$ is close to optimal for any argument that treats one oscillator at a time. For $0<\gamma\le\frac7{10}$, at $T=0$, a forcing with values in $\{-g_0,J+g_0\}$ and at most $8$ switches drives the oscillator from the equilibrium $(q_*,0)$ of the tilted well to $q=0$ (\cref{sl:prop:crit-sharp}), so no set $S\subseteq\{q>0\}$ containing $(q_*,0)$ is forward invariant under all admissible forcings, and for no slot length is there such a set with both the hold and the speed property (\cref{sl:cor:crit-nohold}). This is a one-site statement. On $\Z^2$ its forcing requires one neighbour to stay plus while the other flips in phase with the oscillation, and $g$ to sit at $\pm g_0$; it limits the method and says nothing about the memory. Numerically the expelling protocol stops at $\gamma\approx0.727$.
+
+At smaller friction the memory itself fails against the perturbations of the class. For every $0<\gamma\le\frac3{40}$, about $0.027\,\gamma_c$, a spatially uniform force $G(t)$ with $|G|\le\frac1{10}$, piecewise constant and computed once in advance, drives the all-plus state into the minus well, exactly at $T=0$ and with probability $1-O(e^{-c/T})$ at each site at $T>0$ (\cref{sl:thm:sf-T0,sl:cor:sf-T0,sl:thm:sf-Tpos}); for forces of any size $\gb\le\frac1{10}$ the same holds for $\gamma\le\gb/3$ (\cref{sl:thm:sf-field}). For $\gamma\le\frac1{30}$, about $0.012\,\gamma_c$, the time dependence is not needed. The site-local force $g_x=\frac32\gamma\,s(q_x)\,[p_x]_2$, where $s$ is a smoothed sign and $[p]_2$ is $p$ clipped to $[-2,2]$, is a change of friction of size at most $3\gamma$ and Lipschitz constant $9\gamma$; it turns the friction into an anti-damping at the rate $\frac\gamma2$ in the plus well and a damping at the rate $\frac52\gamma$ in the minus well. For all values but at most one of a small bump in $s$ it drives the all-plus state into the minus well, exactly at $T=0$ and with probability $1-O(e^{-c/T})$ at each site at $T>0$ (\cref{sl:thm:fb-T0,sl:thm:fb-Tpos}). If all sites are in the same state, the one-way coupling acts on each site as a self-coupling, which deepens the wells to the depth $1.38$, and a force switched in phase with the motion pumps this uniform mode over the barrier. The mechanism is resonant forcing of the uniform mode, not the in-phase neighbour of \cref{sl:prop:crit-sharp}: it shows that the class of perturbations of size $\frac1{10}$ is too large at small friction, even without time dependence, and it does not show that the Toom dynamics produces in-phase neighbours (\cref{sl:part:small}).

@@ -1,0 +1,444 @@
+\section{The low levels of the three-state chain}\label{sec:charged}
+
+We now specialize to $q=3$. The transfer has additional identities at this value of $q$. They lead to a restriction on every low level with nontrivial colour charge. The restriction involves no count of Bethe roots or assumptions on the patterns of their zeros.
+
+Let $G$ add one modulo three to all colours. Call a simultaneous eigenvector charged if its $G$ eigenvalue is a nontrivial cube root of unity and neutral otherwise. Define the conformal energy and momentum in circumference units by
+\[
+            h_N=\frac{N e}{2\pi},\qquad l_N=\frac{N p}{2\pi}.
+\]
+Here $l_N$ is an integer. We keep $h$ without a subscript for the constant satisfying $hv=\pi/2$.
+
+\begin{theorem}[Offsets and the ground energy]\label{thm:charged}\leanmark{Lean}{thm:charged}
+As $N\to\infty$ through all integer lengths,
+\begin{equation}\label{eq:casimir}
+                E_{0,N}=N e_\infty-\frac{\pi v}{6N}\frac45
+                                       +o(1/N) .
+\end{equation}
+For any sequence with $h_N$ bounded, $l_N$ stays bounded. Every limit $(h_*,l_*)$ satisfies $h_*\ge |l_*|$. On the two types of eigenline the respective restrictions are
+\begin{equation}\label{eq:twofamilies}
+   \frac{h_*\pm l_*}{2}\in
+   \begin{cases}
+    \{1/15,2/3\}+\Z &\text{on charged lines},\\
+    \{0,2/5\}+\Z &\text{on neutral lines}.
+   \end{cases}
+\end{equation}
+\end{theorem}
+
+The argument uses a dilogarithm on the three coupled functional equations of the transfer. We give the finite algebra, analytic bounds and contour calculation. The contour will keep track of an integral modulo $4\pi^2$. This is sufficient to obtain both offsets in \eqref{eq:twofamilies}, and allows all zeros between the lines of integration.
+
+\subsection{Three equations on the ring}
+
+A sign $\sigma_N=(-1)^N$ will appear when we multiply the auxiliary matrices around the ring. We first use a complex variable $t$ in the original angle units. On a fixed eigenline put
+\[
+ V(s)= e^{-ip/2}a(s)^{2N}\Lambda_\chi(s),\qquad
+ f(t)=(2\sin(\pi t/6))^{2N}.
+\]
+Then $V$ has period six and $V(1-\bar s)=\overline{V(s)}$. Define the meromorphic functions
+\begin{align}
+ Y(t)&=\frac{V(t)V(t+1)}{f(t-1)f(t+1)}-1,\qquad
+ Z(t)=Y(t+3),\notag\\
+ W(t)&=\sigma_N\frac{V(t+1/2)V(t+7/2)}{f(t-3/2)f(t+3/2)} .
+ \label{eq:fused}
+\end{align}
+All three are real on the imaginary axis. For use with $Z$, put $U_N(t)=\sigma_N\tan(\pi t/2)^{2N}$. The first is the eigenvalue of $\Theta_N(t)$ in \cref{lem:invert} by \eqref{eq:ends}.
+
+\begin{lemma}\label{lem:fusion}\leanmark{Lean}{lem:fusion}
+The following identities hold.
+\begin{align}
+        Y(t)&=U_N(t) Z(t),\notag\\
+        Z(t-1/2)Z(t+1/2)&=1+W(t).
+        \label{eq:twofusion}
+\end{align}
+In particular on $|\Re t|\le1/2$ we have $|Z|\le2$. As $\Im t\to+\infty$ at bounded real parts,
+\begin{equation}\label{eq:farfusion}
+ Z(t)\longrightarrow
+ \begin{cases}
+  2&\text{on a neutral line},\\
+ -1&\text{on a charged line}.
+ \end{cases}
+ \qquad
+ W(t)\longrightarrow
+ \begin{cases}
+  3&\text{on a neutral line},\\
+  0&\text{on a charged line}.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the auxiliary matrices $M_{ab}(t)$ in \eqref{eq:unit} with $q=3$. On the real mean-zero plane of colours choose a rotation $J$ by a right angle. Directly
+\[
+ M_{ab}(t+3)=-\cot(\pi t/2)^2 J M_{ab}(t) J^{\mathsf T}.
+\]
+For example, when $a\ne b$ the two factors $u g_a+r g_b$, $r g_a+u g_b$ in \eqref{eq:unit} rotate to their perpendiculars, with opposite signs for the two proportionality factors. This follows by writing $\sqrt3\,r(t)=\sin(\pi t/6)/\sin(\pi(1-t)/6)$ and using $\langle g_a,g_b\rangle=\delta_{ab}-1/3$. Multiplication around the ring gives $\sigma_N$ from the $N$ minus signs. Taking the auxiliary trace proves the first identity, so the bound follows from \cref{lem:invert}.
+
+Here are details of the second identity. They also specify a small matrix verification of the finite fusion rule. Write
+\[
+ d(s)=2\sin(\pi s/6),\quad a(s)=d(1-s),\quad
+ L_{ka}(s)=a(s)\delta_{ka}+d(s)/\sqrt3,\quad
+ H_{ka}(s)=a(s)+\sqrt3\,d(s)\delta_{ka}.
+\]
+In the following matrices $k,j$ are auxiliary colours. Put $s_1=1/2-t$, $s_2=t+7/2$ and
+\begin{align*}
+ (R_{ab})_{kj}
+    &=\frac{H_{ka}(s_1)H_{kb}(s_2)L_{ja}(s_1)L_{jb}(s_2)}
+           {(2\cos(\pi t/3))^2},\\
+ D_{ab}&=\sum_c M_{ac}(t+5/2)\otimes M_{cb}(t+7/2),\qquad
+ P e_a=Jg_a\otimes g_a .
+\end{align*}
+The trace of a product of the $R_{ab}$ gives the matrix entry for $\sigma_N W(t)$, by the transposition in \eqref{eq:ends} as in \cref{lem:invert}. The trace with $D_{ab}$ gives the entry for $Z(t-1/2) Z(t+1/2)$. The elementary identities on their auxiliary spaces are
+\begin{equation}\label{eq:fusecheck}
+            D_{ab}P=-P R_{ab},\qquad
+            \tr D_{ab}+\tr R_{ab}=\delta_{ab}.
+\end{equation}
+For a verification in rational polynomials use the basis $g_0,g_1$ of the auxiliary plane, so $g_2=-g_0-g_1$ and the Gram matrix is
+$K=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)/3$.
+We may multiply $P$ by a scalar and take
+$P e_a=(g_{a-1}-g_{a+1})\otimes g_a$ cyclically.
+Write $u=\sqrt3\tan(\pi(t-1/2)/6)$ and $D_0=(3+u)^2(1-u)^2$. Then
+\begin{align*}
+ D_0(R_{ab})_{kj}
+ &=3(1+u-2u\delta_{ka})(-2+(3-u)\delta_{kb})\\
+ &\hspace{12mm}\cdot((1+u)\delta_{ja}-2u/3)(-2\delta_{jb}+(3-u)/3),\\
+ D_0D_{ab}&=\sum_{c\ne a,b}
+       (A B^{\mathsf T}K)\otimes(C E^{\mathsf T}K),\\
+ A&=(3+u)g_a+(3-u)g_c,\quad B=(3-u)g_a+(3+u)g_c,\\
+ C&=2g_c+(1-u)g_b,\qquad E=(1-u)g_c+2g_b.
+\end{align*}
+These formulas follow from angle addition in \eqref{eq:unit}, since for the two arguments there the pairs of coefficients $(r(-s),r(s))$ equal
+$(-2/(3-u),-2/(3+u))$ and
+$(-(3-u)/(3(1-u)),-(3-u)/6)$.
+Multiplying the displayed polynomials for $(a,b)=(0,0),(0,1)$ gives $D_0(D_{ab}P+PR_{ab})=0$ and $D_0\tr(D_{ab})+D_0\tr(R_{ab})=\delta_{ab}(9-12u-2u^2+4u^3+u^4)$. These are \eqref{eq:fusecheck}. Simultaneous permutation of the colours changes $J$ at most by a sign, so the two cases suffice.
+The columns of $P$ are independent. Thus on their span the matrices are $-R_{ab}$ and on the one-dimensional quotient they are $\delta_{ab}$. On taking the trace of a product the quotient contributes the identity. The invariant subspace contributes $\sigma_N$ times the product trace for $R_{ab}$, giving $W(t)$ at every length.
+
+Finally as $\Im t\to+\infty$ we have $r(t+3)\to-1/2+i/(2\sqrt3)$ and $r(-t-3)$ tends to its conjugate. In the two Fourier coordinates of the mean-zero plane, with rows $3^{-1/2}(e^{\pm 2\pi i a/3})_{a=0}^2$, the limiting $M_{ab}(t+3)$ is the first coordinate projection if $b-a=1$ modulo three and the second if $b-a=-1$ modulo three, and zero otherwise. Its product trace is the entry of $G+G^{-1}$. This gives \eqref{eq:farfusion} using the second identity.
+\end{proof}
+
+
+\subsection{Two normalized transfers}
+
+Set
+\begin{equation}\label{eq:PQ}
+ \begin{aligned}
+ P(t)&=\exp(\Phi(1/2+t)),&
+ Q(t)&=\frac{(2\cos(\pi t/3))^2}{P(t)},\\
+ B(t)&=\frac{V(1/2+t)}{P(t)^N},&
+ C(t)&=\sigma_N\frac{V(7/2+t)}{Q(t)^N}.
+ \end{aligned}
+\end{equation}
+Here $P$ is a scalar, unrelated to the auxiliary map in \eqref{eq:fusecheck}. We have
+\begin{equation}\label{eq:bulkshift}
+ P(t-1/2)P(t+1/2)=(2\cos(\pi t/3)-1)^2 .
+\end{equation}
+In fact on the imaginary axis this is the boundary condition for $\Re\Phi$ in \eqref{eq:boundary}, using reflection, and the functions have local analytic continuation along the two sides. The identity continues $P$ without zeros to $|\Re t|<3/2$. It also continues it meromorphically everywhere, without zeros or poles on the upper half-plane. For $1/2\le\Re t\le2$, write
+\[
+ Q(t)= P(t-1)\left(\frac{2\cos(\pi t/3)}
+                             {2\cos(\pi(t-1/2)/3)-1}\right)^2 .
+\]
+Both numerator and denominator have simple zeros at $t=3/2$, so $Q$ is analytic and nonvanishing on $|\Re t|\le2$, using evenness for the other side. On its outer edge,
+\begin{equation}\label{eq:outerQ}
+                         |Q(2+iy)|=|P(1+iy)|
+\end{equation}
+because the squared moduli in the ratio are both $1+4\sinh^2(\pi y/3)$.
+
+It follows from \eqref{eq:fused} and \eqref{eq:bulkshift} that
+\begin{align}
+ B(t-1/2)B(t+1/2)&=1+Y(t),\notag\\
+ C(t-1/2)C(t+1/2)&=1+Z(t),\qquad B(t)C(t)=W(t).
+ \label{eq:BCshift}
+\end{align}
+Indeed $Q(t-1/2)Q(t+1/2)=(2\cos(\pi t/3)+1)^2$. The functions $B,C$ are real on the imaginary axis by reflection of $V$. Thus on $|\Re t|\le1/2$ we have
+\begin{equation}\label{eq:BCbound}
+                           |B|,|C|\le\sqrt3.
+\end{equation}
+This holds on the two edges by \eqref{eq:BCshift} and \cref{lem:fusion}, and hence throughout by the maximum principle. The logarithmic growth at both ends is at most linear for fixed $N$ from the trigonometric formulas and the Poisson integral. For later use, as $\Im t\to+\infty$, the logarithms of the nonzero functions $B,C$ on each vertical line can be chosen of size $O_N(1+|\Im t|)$ with derivatives $O_N(1)$. Indeed $\log |P(t)|=\pi\Im t/3+O(1)$ uniformly on the initial strip by the Poisson formula, and the same estimate continues on fixed wider strips by \eqref{eq:bulkshift}. Interior harmonic estimates bound the derivatives after subtraction of the linear part. The other factors in \eqref{eq:PQ} are fixed trigonometric polynomials, each with a nonzero leading term at this end.
+
+\subsection{The bounded limits at low energy}
+
+The next step determines the internal functions $C,Z$ at fixed arguments for a low level. Positivity of $B,C$ on all real angles is not required.
+
+\begin{lemma}\label{lem:plateau}\leanmark{Lean}{lem:plateau}
+Along any sequence with $h_N$ bounded we have $B\to1$ locally uniformly on the closed strip $|\Re t|\le1/2$. After passage to a subsequence, $C$ tends locally uniformly on $|\Re t|<2$ to a constant and $Z$ tends locally uniformly on $|\Re t|<3/2$ to the same constant. Its possible values are
+\[
+                 \varphi,\ -1/\varphi,\qquad
+                              \varphi=(1+\sqrt5)/2 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $B$ we record a more precise estimate, using the coordinate $t=iz/\pi$. On compact sets in $|\Im z|\le\pi/2$ we have a logarithm
+\begin{equation}\label{eq:blog}
+ \log B(iz/\pi)=
+  \left(\kappa_N-\tfrac12 e\right)\cosh z
+                      -\tfrac12 p\sinh z+O(N^{-3}),\qquad
+        \kappa_N=-h(E_{0,N}-N e_\infty)/\pi .
+\end{equation}
+The error holds also through any fixed number of derivatives. Indeed $B(t)^2=G_\chi(1/2+t)$ in the notation of \eqref{eq:first}. Use $p=O(1/N)$ by \eqref{eq:speed}, and choose the square root from $B(-1/2)=e^{-ip/2}$. This proves \eqref{eq:blog}.
+
+We next extend the bound on $C$ beyond the first strip.
+By the trigonometric identity
+\[
+ \frac{P(t-3/2)}{Q(t+3/2)}=\tan^2(\pi t/2),
+\]
+obtained by using \eqref{eq:bulkshift} twice in \eqref{eq:PQ}, and the
+periodicity of $V$, we have
+\[
+ C(t+3/2)=B(t-3/2)U_N(t).
+\]
+Multiplying by $B(t-1/2)$ and applying \eqref{eq:BCshift} and
+\eqref{eq:twofusion} gives the useful identity
+\begin{equation}\label{eq:affineC}
+ B(t-1/2)C(t+3/2)=Z(t-1)+U_N(t).
+\end{equation}
+These are meromorphic identities. In particular no division by an
+eigenvalue is required in \eqref{eq:affineC}.
+
+Let $H=\pi^{-1}\log(N/K)$, where $K$ is a sufficiently large fixed
+constant. Since $\Delta_\chi=O(1/N)$, \eqref{eq:julias} and
+\eqref{eq:contraction} imply $|B(iy)|\ge1/2$ for $|y|\le H$.
+At $t=1/2+iy$ we have $|U_N(t)|=1$ and $|Z(t-1)|\le2$.
+Thus \eqref{eq:affineC} gives
+\[
+                       |C(2+iy)|\le6\qquad (|y|\le H).
+\]
+To control the horizontal sides of the rectangle we use a slightly
+wider strip. By the formula following \eqref{eq:bulkshift},
+$Q$ is analytic and nonzero for $|\Re t|<5/2$, and also at
+$|\Re t|=5/2$ if $\Im t\ne0$. Write $t=x+iy$. For $|y|\ge1$
+and $1/2\le x\le5/2$,
+\[
+             \log |C(t)|\le C_1 N (1+|y|)
+\]
+by the trigonometric row formula and the linear growth bound on
+$\log|P|$ continued by \eqref{eq:bulkshift}. On the outermost side
+there is the stronger estimate
+\[
+ |C(5/2+iy)|=|B(-1/2+iy)|\,\coth(\pi |y|/2)^{2N}
+           \le \sqrt 3\,\exp(C_2 N e^{-\pi |y|}).
+\]
+Indeed the equality follows by taking $t=1+iy$ in the first
+transfer identity above.
+
+For $1/2\le x\le5/2$ and $1\le y\le4H$, a harmonic majorant for
+$\log|C|$ is
+\[
+ \log 6+C_3N\cos\!\left(\tfrac43(x-\tfrac32)\right)
+       \left(e^{-4y/3}+e^{4(y-3H)/3}\right).
+\]
+The cosine is bounded below by $\cos(4/3)>0$, and the preceding
+bounds and \eqref{eq:BCbound} give the comparison on all four sides for
+$C_3$ sufficiently large. The same estimate holds with $y$ replaced
+by $|y|$ in the lower rectangle. Applying the maximum principle again,
+now on $1/2\le x\le2$, $|y|\le H$, gives
+\[
+ \log|C(t)|\le \log 6+C_4 N e^{-10H/3}
+         \cos\!\left(2(x-\tfrac54)\right)\cosh(2y).
+\]
+Indeed the cosine here is at least $\cos(3/2)>0$ and the excess
+on the horizontal sides is $O(Ne^{-4H/3})$ by the first comparison.
+Since $10/3>\pi$, the excess tends to zero on every compact set.
+Reflection gives the corresponding estimate in the left half of
+the strip.
+
+Normality and \eqref{eq:BCshift} now give simultaneous locally
+uniform limits $C_*,Z_*$ on the strips in the statement along a
+subsequence, with $|C_*|\le6$ and $|Z_*|\le37$. Set $\Re t=1/4$
+in \eqref{eq:affineC}. Since $U_N(t)\to0$ and $B(t-1/2)\to1$,
+\[
+                      Z_*(w)=C_*(w+5/2)\qquad(\Re w=-3/4).
+\]
+This equality holds on the whole overlap by analytic continuation,
+and reflection gives $Z_*(w)=C_*(w-5/2)$ on the opposite overlap.
+Alternating translated copies of the two functions therefore gives
+a bounded entire function of period five. Liouville's theorem and the
+second identity of \eqref{eq:BCshift} give a common constant $c$ with
+$c^2=1+c$, as claimed.
+\end{proof}
+
+\subsection{An integral which permits zeros}
+
+We detail the contour argument because moving a logarithm through zeros without its change of branch can alter the offsets in \eqref{eq:twofamilies}. Throughout this argument identities for the integrals take values in $\C/(4\pi^2\Z)$.
+
+Let $\gamma$ be an oriented path from $p$ to $q$ on which two holomorphic functions $f,g$ do not vanish. At the two ends choose logarithms $L_f,L_g$, independently at the two points. Continue $L_f(p)$ along the path to get $\widetilde L_f$. Write
+\begin{equation}\label{eq:integral}
+ \mathcal I_\gamma(f,g)=\int_\gamma\widetilde L_f\,\frac{\dd g}{g}
+          -\big(\widetilde L_f(q)-L_f(q)\big)L_g(q)
+                                \pmod {4\pi^2}.
+\end{equation}
+The logarithms for a product are always chosen as sums. The integral is additive under concatenation and multiplicative in each function in the sense that products give sums of integrals. Integration by parts gives
+\begin{equation}\label{eq:parts}
+ \mathcal I_\gamma(f,g)+\mathcal I_\gamma(g,f)
+                     =[L_f L_g]_p^q .
+\end{equation}
+These formulas follow by direct substitution, as a product of two branch differences is zero modulo $4\pi^2$. For a positive small circuit around a zero of order $m$ of $f$ where $g$ is nonzero, with identical starting and ending choices, the integral is $-2\pi i m\log g$ evaluated at that zero. This follows by shrinking the circuit, since the integral term tends to zero and the correction in \eqref{eq:integral} remains. The value for a zero of $g$ is the opposite with $f,g$ interchanged. These circuit rules also apply when reaching the small circle from another point by a path and then returning along it, by additivity.
+
+The special case $\mathcal I_\gamma(1-X,X)$ has a primitive which we denote by $\mathcal L(X)$, including the choice of both endpoint logarithms. Indeed the two circuit values about $X=0,1$ vanish. On the real interval $X<1$ take
+\begin{equation}\label{eq:Li}
+ \mathcal L(X)=-\operatorname{Li}_2(X)
+       =\int_0^X\log(1-u)\frac{\dd u}{u}
+\end{equation}
+when the logarithm of $1-X$ is real. Continue locally with these choices. Changing $\log(1-X)$ at the endpoint by $2\pi i m$ adds $2\pi i m\log X$, while changing just $\log X$ has no effect modulo $4\pi^2$. These assertions follow from \eqref{eq:integral} and define the primitive on all choices. In particular the difference of the two corresponding endpoint values always equals $\mathcal I_\gamma(1-X,X)$.
+
+Use the coordinate $z$ with $t=iz/\pi$ and write $d=i\pi/2$, $f^\pm(z)=f(z\pm d)$. On the half-plane $\Re z>0$ set
+\begin{equation}\label{eq:rfields}
+ \begin{aligned}
+  r_0(z)&=U(z)=\tanh(z/2)^{2N},&
+  r_1(z)&=B(iz/\pi),\\
+  r_2(z)&=-Z(iz/\pi),&
+  r_3(z)&=-C(iz/\pi),
+ \end{aligned}
+ \qquad r_{-1}=r_4=1,\quad
+               X_i=r_{i-1}r_{i+1}\quad(0\le i\le3).
+\end{equation}
+Thus $X_0=r_1$. All the $r_i$ are holomorphic on this half-plane, and $r_0$ is nonvanishing there. Here it matters that the third auxiliary function is the shifted transfer $-C$, so no poles are introduced at zeros of $B$. By \eqref{eq:twofusion} and \eqref{eq:BCshift},
+\begin{equation}\label{eq:rr}
+ r_0^-r_0^+=1,\qquad
+ r_i^-r_i^+=1-X_i\qquad(1\le i\le3).
+\end{equation}
+Here $U_N(iz/\pi)=\sigma_N i^{2N}\tanh(z/2)^{2N}=U(z)$. In particular the drive in the contour integral is the same for both parities.
+
+For a path as above put
+\[
+            \mathcal A(\gamma)=
+                    \sum_{i=0}^3\mathcal I_\gamma(r_i,X_i^-).
+\]
+For fixed endpoints and their logarithms this depends only on the endpoints. To check the claim, at a zero of $r_i$ with $i\ge1$ the factor $X_i^-$ equals one by \eqref{eq:rr}, so the contribution of this zero in the first slot is zero. A zero of $r_j^-$ in the second slot, necessarily $j\ge1$, contributes a multiple of $2\pi i$ times the sum of the logarithms of its neighbours $r_i$ there. Their product $X_j$ is one at that point by the same identity, so the contribution is again zero modulo $4\pi^2$. There are no common zeros within any pair of slots. Since the half-plane is simply connected, the circuit rules prove the claim for any paths avoiding the discrete zero sets.
+
+At $x>0$ choose logarithms $L_i$ of $r_i$ at $x$ and at $x\pm d$, denoting the latter choices by $L_i^\pm$. Choose them only at points where all these values are nonzero. Use $L_{-1}=L_4=0$ and the same convention at shifted arguments. Take $L_0^++L_0^-=0$, possible by \eqref{eq:rr}. For $\mathcal L(X_i)$ use the logarithms
+\[
+       \log X_i=L_{i-1}+L_{i+1},\qquad
+       \log(1-X_i)=L_i^-+L_i^+\qquad(1\le i\le3).
+\]
+Define
+\begin{equation}\label{eq:constant}
+ \mathcal D(x)=\sum_{i=1}^3\mathcal L(X_i(x))
+             -\sum_{i=0}^3 L_i^-(L_{i-1}+L_{i+1})
+             -\mathcal A([x,x+d]),
+\end{equation}
+using a detour if needed in the last term.
+
+\begin{lemma}\label{lem:constant}\leanmark{(Lean)}{lem:constant}
+The value of $\mathcal D(x)$ is independent of $x$ and the allowed logarithm choices, modulo $4\pi^2$.
+\end{lemma}
+
+\begin{proof}
+Take a path $\gamma$ from one such point to another, avoiding the zero sets also at the two translated arguments. By the primitive property and \eqref{eq:rr} the change of the first sum is
+\[
+ \sum_{i=0}^3\left(\mathcal I_\gamma(r_i^+,X_i)
+                          +\mathcal I_\gamma(r_i^-,X_i)\right).
+\]
+The $i=0$ pair is zero by the logarithm choice. The positive shifts give $\mathcal A(\gamma+d)$. By \eqref{eq:parts} the negative shifts give the change of the second sum in \eqref{eq:constant} minus $\mathcal A(\gamma)$, since each neighbour occurs in both orders. Finally $\mathcal A(\gamma+d)-\mathcal A(\gamma)$ equals the change of the last term by its endpoint property. The endpoint choices in this calculation were independent.
+\end{proof}
+
+\subsection{Calculating the two endpoint values}
+
+It is convenient to abbreviate
+\[
+          Z_0=r_2,\qquad W_0=r_1r_3,\qquad B_0=r_1.
+\]
+In \eqref{eq:constant} the three $X_i$ with $i\ge1$ are $U Z_0,W_0,Z_0$. Use the logarithm notation $u,b,a,c$ for $U,B_0,Z_0,W_0$ in this calculation only. The second sum and the contour term respectively become
+\begin{align}
+ Q_*&=u^- b+b^- u+a^- c+c^- a,\notag\\
+ \mathcal A&=\mathcal I(U,B_0^-)+\mathcal I(B_0,U^-)
+                   +\mathcal I(Z_0,W_0^-)+\mathcal I(W_0,Z_0^-).
+ \label{eq:pairs}
+\end{align}
+The logarithms of $1-X_i$ are $b^-+b^+$, $a^-+a^+$ and $c^-+c^+-b^--b^+$ in order. All these expressions use the choices in \cref{lem:constant}.
+
+First let $x\to+\infty$ with $N$ fixed. On each vertical segment in \eqref{eq:pairs}, $u$ and its derivative tend to zero exponentially, whereas $b$ grows at most linearly with bounded derivative. Thus all terms in \eqref{eq:pairs} involving $U,B_0$ vanish in the limit. Here and below, for the indicated functions the endpoint logarithms can be continued along those short segments once $x$ is large, except for fixed multiples of $2\pi i$ as specified. In the terms involving $U$ even a bounded such difference in $b$ costs $o(1)$ by \eqref{eq:integral}.
+
+On a charged line, $Z_0\to1$ and $W_0\to0$ by \eqref{eq:farfusion}. Take $a\to0$, and for $c$ use a continued logarithm of at most linear growth. All terms in \eqref{eq:pairs} then vanish, since convergence of these rational trigonometric functions is exponential and their logarithmic derivatives are bounded at the end. The first and third primitives tend to $-\pi^2/6$ each. Indeed the arguments tend to one with logarithms tending to zero exponentially, so a bounded branch difference in $\log(1-X_i)$ costs $o(1)$. The second primitive tends to zero since its argument tends to zero and $\log(1-W_0)=a^-+a^+\to0$. Thus
+\begin{equation}\label{eq:chargedvalue}
+                       \mathcal D_{\chi}=-\pi^2/3
+                            \pmod {4\pi^2}.
+\end{equation}
+
+On the vacuum and every neutral line, $Z_0\to-2$, $W_0\to-3$. Take $a\to\log 2+i\pi$, $c\to\log3+i\pi$ also at the translated arguments. Take $b^-+b^+\to\log3$, by \eqref{eq:rr}. The contour term tends to zero and $Q_*\to 2(\log2+i\pi)(\log3+i\pi)$. The logarithm of $1-X_i$ differs in the limit from the real choice by $0,2\pi i,2\pi i$ respectively. Consequently
+\begin{align}
+ \mathcal D_\Omega
+   &=-2\operatorname{Li}_2(-2)-\operatorname{Li}_2(-3)
+                                 -2\log2\log3-2\pi^2\notag\\
+   &=-5\pi^2/3\pmod {4\pi^2}.
+ \label{eq:vacvalue}
+\end{align}
+
+
+Now let $N$ tend to infinity along a subsequence of \cref{lem:plateau} with $h_N$ bounded and a limiting value of $N\kappa_N$, $h_N$ and $l_N$. Keep $x>0$ fixed. All endpoint choices and short vertical continuations can be taken near nonzero values for $Z_0,W_0,B_0$, which tend to $z_*,z_*,1$ respectively, with $z_*=-\varphi$ or $1/\varphi$. Take $b$ as in \eqref{eq:blog} and $u=2N\log\tanh(z/2)$ with the branch tending to zero as $\Re z\to+\infty$. This gives $u^++u^-=0$. The first primitive in \eqref{eq:constant} tends to zero because $U Z_0\to0$ and $b^-+b^+\to0$. The two contour terms involving $Z_0,W_0$ tend to zero by local uniform convergence with derivatives. The limiting contribution of the other two primitives minus $a^-c+c^-a$ is
+\begin{equation}\label{eq:centralD}
+ D_*=\begin{cases}
+ -2\operatorname{Li}_2(-\varphi)-2\log^2\varphi-2\pi^2
+                                  =-9\pi^2/5,&z_*=-\varphi,\\
+ -2\operatorname{Li}_2(1/\varphi)-2\log^2\varphi
+                                  =-\pi^2/5,&z_*=1/\varphi .
+ \end{cases}
+\end{equation}
+For the first case take $a,c\to\log\varphi+i\pi$ on both segments. Each of the two logarithms of $1-X_i$ then has the extra $2\pi i$. In the second case use real limiting logarithms.
+
+For completeness the evaluations in \eqref{eq:vacvalue} and \eqref{eq:centralD} follow from the elementary real identities for
+\[
+ \mathcal R(t)=\operatorname{Li}_2(t)+\tfrac12\log t\log(1-t)
+                     \qquad(0<t<1).
+\]
+Namely
+\begin{align*}
+ \mathcal R(t)+\mathcal R(1-t)&=\pi^2/6,\\
+ 2\mathcal R(t)&=\mathcal R(t^2)+2\mathcal R(t/(1+t)),\\
+ \mathcal R(s/(1+s))&=-\operatorname{Li}_2(-s)
+                             -\tfrac12\log s\log(1+s)\quad(s>0).
+\end{align*}
+The identities follow by differentiation and the value at zero, once
+the constant in the first is fixed. To see the constant directly, use
+principal logarithms and differentiate on $\Re z<1$ to obtain
+\[
+ \operatorname{Li}_2(z)+
+ \operatorname{Li}_2\!\left(\frac{-z}{1-z}\right)
+              =-\tfrac12\log^2(1-z).
+\]
+Both sides vanish at zero. At $z=e^{i\pi/3}$ the second argument
+is $1-z$ and $\log(1-z)=-\log z$. Thus the constant
+$\operatorname{Li}_2(z)+\operatorname{Li}_2(1-z)+\log z\log(1-z)$
+on $0<\Re z<1$ is $\pi^2/6$. In the second real identity use $1/2$
+and $1/\varphi$ to obtain
+$2\mathcal R(2/3)+\mathcal R(3/4)=\pi^2/3$ and
+$\mathcal R(1/\varphi)=\pi^2/10$.
+
+It remains to calculate the terms with $U,B_0$ in \eqref{eq:pairs}.
+Keep $x>0$ fixed throughout. Integrating the term with $\dd b^-$ by
+parts and using $u^++u^-=0$, we obtain the exact cancellation
+\[
+ -u^-b-b^-u-\int_x^{x+d}(u\dd b^-+b\dd u^-)
+     =\int_x^{x+d}(b^-\dd u-b\dd u^-).
+\]
+Put $w=e^{-z}$, so $w^-=iw$. On the two short segments,
+\[
+ \frac{u'(z)}N=\frac{4w}{1-w^2},\qquad
+ Nb(z)\longrightarrow A/w+B'w
+\]
+uniformly by \eqref{eq:blog}, where
+\[
+ A=\lim_N N\left(\frac{\kappa_N}2-\frac{e+p}4\right),\quad
+ B'=\lim_N N\left(\frac{\kappa_N}2-\frac{e-p}4\right).
+\]
+The limiting integrand is
+\[
+ -8i\,\frac{A-B'w^4}{1-w^4}\dd z
+   =\dd\!\left[-8iAz-2i(A-B')\log(1-w^4)\right].
+\]
+Since $|w|<1$, the principal logarithm has the same value at the
+two endpoints. The integral thus tends to $4\pi A$, giving
+
+\begin{equation}\label{eq:sumrule}
+       \mathcal D_\chi
+       \equiv D_*+\lim_N \left(2\pi N\kappa_N-\pi N(e+p)\right)
+                               \pmod{4\pi^2}.
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:charged}]
+For $q=3$ we have $0\le2\pi N\kappa_N\le \pi$ by \eqref{eq:insert}. Apply \eqref{eq:sumrule} to the vacuum. Of the two choices in \eqref{eq:centralD} only $-9\pi^2/5$ is compatible with \eqref{eq:vacvalue} and this interval. Hence $\lim 2\pi N\kappa_N=2\pi^2/15$ along every such subsequence. This gives \eqref{eq:casimir} since $h v=\pi/2$.
+
+On either sector, $|p|=O(1/N)$ when $h_N$ is bounded. In fact the determinant bound in the proof of \eqref{eq:speed} reads $e+2\epsilon_N/\pi\ge |1-e^{ip}|$, so every limit has $h_*\ge |l_*|-1/(2\pi)$. In the charged case, from \eqref{eq:chargedvalue}, \eqref{eq:centralD} and \eqref{eq:sumrule} it follows that
+\[
+              (h_*+l_*)/2\in\{1/15,2/3\}+\Z .
+\]
+The same holds with $-l_*$ since $l_*$ is an integer. This is the charged case. On a neutral line the far limits are those of the vacuum, since $G+G^{-1}=2$ there. Thus use \eqref{eq:vacvalue} instead of \eqref{eq:chargedvalue} in \eqref{eq:sumrule}. It gives $(h_*\pm l_*)/2\in\{0,2/5\}+\Z$. The preliminary lower bound excludes negative values of either half-sum in both cases. This proves \eqref{eq:twofamilies}.
+\end{proof}

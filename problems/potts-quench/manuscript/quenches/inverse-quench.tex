@@ -1,0 +1,746 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\conn}{\longleftrightarrow}
+\newcommand{\sq}{\mathrm{sq}}
+\newcommand{\qu}{\mathrm{qu}}
+\newcommand{\wt}{\mathrm{w}}
+\newcommand{\fr}{\mathrm{f}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\avg}[2]{(#1,#2)_{\mathrm{col}}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sinhc}{\operatorname{sinhc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\mR}{\mathcal R}
+\newcommand{\mB}{\mathcal B}
+\newcommand{\mX}{\mathcal X}
+\newcommand{\mY}{\mathcal Y}
+\newcommand{\D}{\Delta}
+\newcommand{\la}{\lambda}
+\newcommand{\om}{\omega}
+\newcommand{\grad}{\nabla}
+
+\begin{abstract}
+Consider two Gibbs preparations whose sources can vary throughout an infinite system. At the instant the fields are removed, can the local means of the same observables tell the two preparations apart? We prove an injectivity theorem for systems with analytic local response on a line or a plane. It suffices to check that the static susceptibility at one reference state detects all nonzero sources. No bound away from zero on that susceptibility is needed. The proof uses symmetry of the susceptibility at nonuniform fields and spatial cutoffs of arbitrarily small Dirichlet energy. We apply it to the critical three-state quantum Potts chain in the low-temperature scaling limit. A vector and a scalar at each position determine all the experiments considered here, and their equality is necessary even for agreement of the initial local readings at a single choice of the field strengths. In that chain we prove equivalence also to convergence in trace norm on each interval of fixed length in thermal units, which allows every bounded detector on the interval. For a weak magnetic release we also solve an inverse problem from signed time traces. Two positions suffice to determine a finite source, and three with incommensurate spacings suffice for sources of bounded variation per unit interval. For positive sources the onset of the loss determines the power of the mass near first arrival.
+\end{abstract}
+
+\section{An inverse question for a quench}
+
+A Gibbs state with exponent $-A+X$ has larger expectation of $X-Y$ than the state with exponent $-A+Y$, unless $X-Y$ is a scalar. On a finite spin system this follows by strict convexity, or simply by adding the two relative entropies. The inference can fail in a limit. For example, two different local matrices can give the same leading magnetic field near criticality. The experiment then sees only their projections onto the critical spin. Also, a measurement per unit volume can miss a field supported on a sparse set.
+
+We ask for a test that survives the limit, including for preparations which have a positive free energy cost per unit volume. We permit all compactly supported spatial profiles in the readout. The question is whether two fixed preparations agree on all such readouts. One need not measure any derivatives by varying either preparation. A derivative at a reference state is used in the \emph{criterion} for a model.
+
+A second experiment trades the freedom to move the detector for
+the ability to resolve a time trace. After a weak magnetic release,
+measure the loss at a few prescribed positions. In
+\cref{J:sec:source-recovery} we give an explicit inversion of these
+data and show that even the first change of a positive signal
+determines how the field is distributed near its first arrival.
+
+\subsection{Sources and local observations}
+
+Use cells indexed by $i\in\Z^D$, $D=1,2$, with the lattice distance. In each cell there is a real normed space of sources, possibly infinite dimensional. Write $\mX$ for their product with the supremum norm restricted to bounded elements, and $\mY$ for sources occupying only finitely many cells. Thus the word local refers to finitely many cells. For a background $\la\in\mX$, write $\mR_\la(\nu)$ for the local reading linear in $\nu\in\mY$. In a Gibbs model $\la$ is added with a plus sign in the exponent and $\nu$ denotes a measurement of the corresponding observable. A scalar independent of $\la$ can be subtracted from each reading.
+
+Here are the assumptions. Local tests will be denoted by $u_i,v_j,w_k$ when they have norm at most one and are supported in the indicated cell. The constants below are uniform for backgrounds in each bounded ball.
+\begin{enumerate}
+\item The readings $\mR_\la(u_i)$ are uniformly bounded, real analytic in any fixed finite number of real directions, and agree up to $C e^{-cr}$ when the backgrounds agree within distance $r$ of $i$.
+\item Write $\mB_\la(u,v)=\partial_v\mR_\la(u)$, differentiating in the background. On local arguments it is symmetric and positive semidefinite. The first and second derivatives satisfy
+\begin{align}
+ |\mB_\la(u_i,v_j)|&\le C e^{-c|i-j|},\notag\\
+ |\partial_{w_k}\mB_\la(u_i,v_j)|&\le C e^{-c\max(|i-j|,|i-k|)} .
+                                                     \label{J:eq:decay}
+\end{align}
+Derivatives in a bounded direction in $\mX$ are given by summing over its cells.
+\item At $\la=0$ the susceptibility separates bounded sources. This means
+\begin{equation}\label{J:eq:separate}
+       \mB_0(\mu,\D)=0\ \text{for every }\mu\in\mY
+                              \quad\Longrightarrow\quad \D=0\ \text{in }\mX .
+\end{equation}
+\end{enumerate}
+In the last assumption $0$ can be replaced by any one fixed background by a change of origin.
+
+For the first two conditions a useful sufficient estimate is uniform holomorphy, boundedness and exponential locality in a common complex neighbourhood of the real coefficients for any bounded fixed number of bounded profile directions. Indeed the derivative at a distant cell is also the derivative of the difference after omitting its variable. Cauchy's formula gives \eqref{J:eq:decay}, using the more distant variable in the second line. Truncation and the same formula justify cell summation. Symmetry and positivity follow separately, for instance from finite-volume Gibbs pressures by local convergence. These conditions concern whole cells and do not require bounded microscopic observables in the scaling limit.
+
+\begin{theorem}[Distinguishing preparations]\label{J:thm:inverse}\leanmark{(Lean)}{J:thm:inverse}
+Under these assumptions, if $\la,\kappa\in\mX$ and
+\[
+                    \mR_\la(\nu)=\mR_\kappa(\nu)\qquad(\nu\in\mY)
+\]
+then $\la=\kappa$.
+\end{theorem}
+
+The restriction on dimension in this theorem can be replaced by a condition on a connected graph of cells. Assume uniform polynomial volume growth of balls and the existence of finitely supported $0\le f_i\le1$ tending pointwise to one along a sequence, with $\sum_{i\sim j}(f_i-f_j)^2\to0$. The same conclusion holds. In the proof below we use just this condition. We do not assume translation invariance, even for the background used in \eqref{J:eq:separate}.
+
+\section{From two preparations to the reference susceptibility}\label{J:sec:proof}
+
+\subsection{Spatial cutoffs}
+
+On the line take a function equal to one on $[-L,L]$, vanishing outside $[-2L,2L]$ and linear in between. In two dimensions take $r_i=1+|i|$ and
+\[
+              f_i=\min\{1,\max\{0,2-\log r_i/\log L\}\}.
+\]
+The sums of squared edge differences are $O(1/L)$ and $O(1/\log L)$ respectively, the latter by summing $O(1/(r\log L)^2)$ over shells with $O(r)$ edges. On any of the graphs under consideration, for each $c>0$ one therefore has
+\begin{equation}\label{J:eq:dir}
+          \mathcal E_c(f)=\sum_{i,j} e^{-c|i-j|}(f_i-f_j)^2\longrightarrow0 .
+\end{equation}
+Indeed fix a shortest path for each pair. Cauchy--Schwarz bounds the squared difference by its length times the sum of the squared edge differences on that path. Each edge occurs for at most polynomially many ordered pairs of a given length by the ball growth assumption.
+
+\subsection{An entire line of equal readings}
+
+Suppose the readings in \cref{J:thm:inverse} agree. Set $\D=\kappa-\la$, $\la_a=\la+a\D$, and abbreviate $\mB_{\la_a}$ by $\mB_a^*$ in this proof. Let $\D_i$ be the source in cell $i$, extended by zero. The notation $f\D$ means multiplication cell by cell. By the agreement and the fundamental theorem of calculus,
+\[
+ \int_0^1\mB_a^*(f^2\D,\D)\dd a=0 .
+\]
+Symmetry gives the exact identity
+\begin{equation}\label{J:eq:ims}
+ \mB_a^*(f\D,f\D)=\mB_a^*(f^2\D,\D)
+       -\frac12\sum_{i,j}(f_i-f_j)^2\mB_a^*(\D_i,\D_j).
+\end{equation}
+The integrated left side is nonnegative and bounded by $C\mathcal E_c(f)$. For any fixed $\mu\in\mY$,
+\[
+  \int_0^1|\mB_a^*(\mu,f\D)|^2\dd a
+       \le \sup_{0\le a\le1}\mB_a^*(\mu,\mu)
+                      \int_0^1\mB_a^*(f\D,f\D)\dd a .
+\]
+Let the cutoffs grow. By \eqref{J:eq:decay}, $\mB_a^*(\mu,\D)=0$ first for $0\le a\le1$, using continuity, then for all real $a$ by analyticity. In particular every local reading is constant along this line of backgrounds.
+
+\subsection{Changing the common background}
+
+It does not yet follow that $\D$ is invisible at the reference state. We first permit an arbitrary local perturbation of the whole line just found. For $V\in\mY$ let
+\[
+     P_\la(V)=\int_0^1 \mR_{\la+tV}(V)\dd t.
+\]
+This is finite. Symmetry of the derivatives gives $\partial_W P_\la(V)=\mR_{\la+V}(W)$ for $W\in\mY$, by integrating the derivative of $t\mR_{\la+tV}(W)$. Thus $P_\la$ is convex on local directions.
+
+For any fixed $A<\infty$ we claim that
+\begin{equation}\label{J:eq:flat}
+  0\le P_\la(a f\D)-a\mR_\la(f\D)\le C_A\mathcal E_c(f),
+                      \qquad |a|\le A .
+\end{equation}
+Here $c>0$ can depend on $A$ and the two backgrounds. To see this, test in cell $i$ at the slowly varying background $\la+a f\D$, comparing with the background $\la+a f_i\D$ on the line. Taylor expansion with \eqref{J:eq:decay} gives
+\begin{align}
+  \mR_{\la+a f\D}(\D_i)-\mR_\la(\D_i)
+       &=a\sum_j (f_j-f_i)\mB^*_{a f_i}(\D_i,\D_j)+r_i,\notag\\
+   |r_i|&\le C_A\sum_j e^{-c|i-j|}(f_j-f_i)^2 .
+                                                 \label{J:eq:taper}
+\end{align}
+The constant term vanishes by the preceding subsection. In the quadratic remainder use $2|xy|\le x^2+y^2$ and sum the second exponential of \eqref{J:eq:decay} over one index, decreasing $c$.
+
+Multiply by $f_i$ and sum. The linear term becomes
+\[
+   \frac a2\sum_{i,j}(f_j-f_i)
+    \big(f_i\mB^*_{a f_i}(\D_i,\D_j)
+                  -f_j\mB^*_{a f_j}(\D_i,\D_j)\big).
+\]
+The expression in parentheses is bounded by $C_A e^{-c|i-j|}|f_i-f_j|$ by differentiating along the line and summing \eqref{J:eq:decay}. Thus the derivative in $a$ of the middle expression in \eqref{J:eq:flat} is bounded in absolute value by $C_A\mathcal E_c(f)$. Integration and convexity prove \eqref{J:eq:flat}.
+
+Now keep $V$ fixed and consider the convex functions on the whole real plane
+\[
+       (a,b)\longmapsto P_\la(a f\D+bV)-a\mR_\la(f\D).
+\]
+They converge pointwise to $P_{\la_a}(bV)$. Indeed \eqref{J:eq:flat} treats $b=0$, and the difference from that value is $P_{\la+a f\D}(bV)$, which converges by locality and convergence on the finitely many cells in every fixed neighbourhood. The limiting function is finite, convex and zero along $b=0$. Such a function $F$ is independent of $a$. For $0<t<1$ and arbitrary $a'$,
+\[
+   F(a,b)\le t F(a',b/t)+(1-t)F((a-ta')/(1-t),0)
+            =t F(a',b/t).
+\]
+Let $t\uparrow1$ and interchange the two points. It follows that $P_{\la_a}(V)$ is independent of $a$ for every local $V$. Differentiating in any local direction $\mu$ shows that $\mR_{\la_a+V}(\mu)$ is independent of $a$ too.
+
+Finally take $V=-\la$ on an increasing sequence of finite balls and zero elsewhere. By locality $\mR_{a\D}(\mu)$ is independent of $a$. Differentiation at zero and \eqref{J:eq:separate} give $\D=0$, proving \cref{J:thm:inverse}.
+
+\begin{corollary}\label{J:cor:finite}
+For any two backgrounds differing by a nonzero local source $\nu$ one has
+\[
+           \mR_{\la+\nu}(\nu)>\mR_\la(\nu).
+\]
+\end{corollary}
+\begin{proof}
+If equality held, positivity would give $\mB_{\la+a\nu}(\nu,\nu)=0$ on $0\le a\le1$. Cauchy--Schwarz would give zero with every local test in the first slot. Integration contradicts \cref{J:thm:inverse}.
+\end{proof}
+
+For sources of finite total support there is also a direct argument in arbitrary dimension. Equality in the corollary makes $P_\la(a\nu)$ affine on $[0,1]$, hence on $\R$ by analyticity. The convexity argument in two variables then applies without cutoffs and gives the same conclusion after changing the background. For an infinite difference the two uses of the sum of squares in \eqref{J:eq:ims} and \eqref{J:eq:taper} are what allow this argument to work.
+
+\section{Which static measurements suffice?}
+
+Consider sources on a continuum line with finitely many real components. A component is a signed measure $\mu$ with a uniform local bound
+\begin{equation}\label{J:eq:ball}
+        |\mu|([x-r,x+r])\le C r^\gamma,\qquad 0< r\le1 .
+\end{equation}
+Here $|\mu|$ is the total variation measure, and $0\le\gamma\le1$ may differ among components. Use cells $[i,i+1)$ and the least $C$ for the measure restricted to each cell as the norm. The supremum norm over cells and the least global constant in \eqref{J:eq:ball} are equivalent. This convention includes point sources at $\gamma=0$. Local readings include integration against arbitrary smooth compactly supported densities.
+
+\begin{proposition}\label{J:prop:static}
+Suppose that after a fixed invertible linear choice of components the reference susceptibility is diagonal, with one kernel per component of the form
+\[
+  K_d(r)=\frac1{2\pi}\int_0^{2\pi}\!
+       [2(\cosh r-\cos\theta)]^{-d}\dd\theta,\qquad 0<d<1 ,
+\]
+times a positive constant. If $2d<1+\gamma$ for each corresponding source, this susceptibility is finite for every local test of the same class and satisfies \eqref{J:eq:separate}. In the separation test smooth compactly supported densities suffice.
+\end{proposition}
+
+\begin{proof}
+The kernels have exponential tails. Near zero each is bounded by a constant times $1$, $1+|\log|r||$, or $|r|^{1-2d}$ according as $d$ is below, at, or above $1/2$. This follows by comparison with the integral of $(r^2+\theta^2)^{-d}$. The local mass bound gives integrability uniformly about any centre by dyadic summation. For $r\ne0$ expand the two binomial factors and take the zero angular coefficient. This gives
+\begin{align}
+ K_d(r)&=\sum_{m\ge0}\left(\frac{(d)_m}{m!}\right)^2
+                        e^{-(d+2m)|r|},\notag\\
+ \widehat K_d(p)&=2\sum_{m\ge0}\left(\frac{(d)_m}{m!}\right)^2
+                    \frac{d+2m}{(d+2m)^2+p^2}>0 .
+                                  \label{J:eq:transform}
+\end{align}
+Here $(d)_m$ is the rising factorial. The first sum converges in $L^1$ by positivity and integrability, and all moments are finite. Convolution with a nonzero source cannot give the zero distribution. Indeed the bounded mass per cell makes the source tempered. Convolution of $K_d$ with a Schwartz test is Schwartz since all absolute moments are finite, so Fourier transformation gives the product with the smooth multiplier in \eqref{J:eq:transform}. Division on each compact set of momenta is legitimate. Thus a vanishing response would make each source zero.
+\end{proof}
+
+This argument also works for a positive matrix of integrable kernels with all absolute moments and a nonsingular Fourier matrix at every real frequency. For the scalar kernels above the reference response measures a precise weak norm of a local source. With constants depending on $d$,
+\[
+              \widehat K_d(p)\asymp (1+|p|)^{2d-2}.
+\]
+Indeed $(d)_m/m!\asymp(1+m)^{d-1}$ by the gamma ratio. Split the sum at $1+|p|$, bounding the two ranges above separately and taking a comparable interval about that scale for the lower bound. In particular for a compact source the susceptibility paired with the source itself is comparable to its squared Sobolev norm of order $d-1$. For measures this follows termwise from \eqref{J:eq:transform} by Fourier inversion for the individual exponentials and monotone convergence on the Fourier side. On the spatial side use absolute integrability for the variation measures. This is a reference-state estimate. It does not assume a comparable lower bound at finite sources.
+
+\section{Three-state quenches of finite strength}\label{J:sec:potts}
+
+We use the critical chain
+\[
+ H=-\sum_j(B_j+T_j),\quad
+ B_j=3\one_{\{c_j=c_{j+1}\}}-1,\quad
+ T_j=3|+\rangle_j\langle+|-1,\qquad
+ |+\rangle=3^{-1/2}\sum_{a=1}^3|a\rangle .
+\]
+Choose an orthonormal basis $F_1,F_2$ of the centred real functions of one colour, with the uniform probability measure. Put $X_j=B_j-\langle B_j\rangle_\infty$ using the unperturbed ground state on the line. Write
+\[
+ R=\beta/(2\pi),\qquad n=vR,\quad v=3\sqrt3/2,\qquad
+ b_m=\sqrt{\langle F_1(c_0)F_1(c_{\lfloor n\rfloor})\rangle_\infty},
+ \qquad b_e=\sqrt{\langle X_0 X_{\lfloor n\rfloor}\rangle_\infty}.
+\]
+The subscripts $m,e$ stand for magnetic and energy measurements. By \cite[Theorem 1.1]{J:A} the two scales are asymptotic to positive constants times $n^{-2/15}$ and $n^{-4/5}$ respectively. Only their regular variation and the comparisons to boundary influences are needed here.
+
+A source has two magnetic components $\mu_1,\mu_2$ and an energy component $\mu_3$. On the lattice these are measures on $j/n$ with the bound \eqref{J:eq:ball} for $1/n\le r\le1$ and
+\[
+                 \gamma_1=\gamma_2=0,\qquad 3/5<\gamma_3\le1.
+\]
+We assume convergence against continuous functions of compact support as $\beta\to\infty$, using the same notation for the limiting measures. Every triple satisfying the continuum bound occurs, for example by nearest-site rounding. Write
+\begin{equation}\label{J:eq:field}
+   Y_\beta(\mu)=\sum_j
+     \left(\sum_{a=1}^2
+           \frac{\mu_a(\{j/n\})}{b_m} F_a(c_j)
+               +\frac{\mu_3(\{j/n\})}{b_e}X_j\right) .
+\end{equation}
+The Gibbs exponent for the preparation is $-\beta H+Y_\beta(\mu)$. A compact detector has the same form with a profile $\nu$ supported on a fixed bounded interval. We take the volume limit first. Thus a reading at release is the expectation of $Y_\beta(\nu)$ in this Gibbs state. All results concern the scaling limit of these measurements.
+
+More generally, each summand of \eqref{J:eq:field} can be supplied by any fixed local Hermitian matrix, taken from a finite list and centred in the unperturbed ground state. At scale $b_m$ the matrix contributes the two components of its colour projection in the basis $F_1,F_2$. These are obtained by dividing its ground-state correlations with the corresponding distant spins by the spin pair and taking the large-distance limit \cite[Section 3]{J:U}. At scale $b_e$ use matrices invariant under colour permutations. The coefficient is the limiting ratio of their wired minus free differences to that for $B_0$, as in \cite[Theorem 12.1]{J:B}. For example $B_0$ contributes $1$ and $T_0$ contributes $-1$. Add all contributions to get the three measures. It is the microscopic source profiles that must obey the indicated local variation bounds, even when they cancel after taking these projections.
+
+\begin{theorem}[A necessary and sufficient calibration]\label{J:thm:potts}\leanmark{(Lean)}{J:thm:potts}
+Take two such preparations, possibly with different local matrices. The following conditions are equivalent.
+\begin{enumerate}
+\item Their three limiting source measures agree.
+\item All their limiting compact readings agree after every common finite drive and at every fixed scaled age. A drive uses the scaled Hamiltonian $\beta H$ with a fixed finite list of fields of the form \eqref{J:eq:field} and coefficients of bounded variation on a bounded time interval, with time measured in units of $\beta$. This includes abrupt releases, spatially inhomogeneous drives and sources of unbounded spatial support.
+\item At the instant of release their limiting means agree for the three individual observables in \eqref{J:eq:field} integrated against all smooth compactly supported densities.
+\end{enumerate}
+All the stated readings have limits. The comparison permits different microscopic representatives also in the common drive and the readout, with the same limiting calibrated measures. In condition 3 the two preparations are tested at their actual strengths, with no variation of the strengths. One can also use free readings at a sequence of positive scaled ages tending to zero.
+\end{theorem}
+
+\begin{proof}
+By \cite[Theorem 1.1]{J:V} all separated spin and energy correlations on the infinite thermal cylinder have scaling limits. The cylinder coordinates are $j/n,2\pi\tau/\beta$, with imaginary time $\tau$. The normalizations above give unit leading plane pair for each of the three components. For the energy this follows from the pair amplitude in that theorem and the comparison to the plane. The estimates of \cite[Sections 6 and 7]{J:P} therefore give convergence of all the readings and the implication $1\Rightarrow 2$, since $2(2/15)<1$ and $2(4/5)<1+\gamma_3$. In particular a coefficient of order one in the exponent is allowed for measure profiles of bounded mass on every unit interval after the division by $b_m$ or $b_e$ in \eqref{J:eq:field}. The compact-source convergence in \cite[Theorem 1.1]{J:P} is locally uniform in age and the approximation by compact sources in \cite[Theorem 7.1]{J:P} is uniform on bounded intervals of age. Thus $2\Rightarrow3$, also in the version using ages decreasing to zero.
+
+For the converse write $\mR_\mu(\nu)$ for the limiting reading at release. It is linear and continuous under local weak convergence of the detector on fixed bounded supports with a common bound \eqref{J:eq:ball}. Continuity follows also by a diagonal choice of the lattice approximations since the limit theorem applies to every converging sequence. Rounding the restrictions of a source to the chosen cells makes no ambiguity at atoms, since the sum of the rounded restrictions is the rounded source. Smooth compactly supported measures are dense for these tests by convolution with a nonnegative approximate identity, preserving \eqref{J:eq:ball}. Consequently agreement in condition 3 extends to all local tests.
+
+The complex neighbourhood and exponential locality estimates of \cite[Theorem 7.1]{J:P} apply at every bounded set of real backgrounds with the specified variation bounds, to every fixed number of bounded directions. Their holomorphic extensions pass to the limit by normal families and uniqueness from real coefficients. The first two assumptions of \cref{J:thm:inverse} follow by the argument after \eqref{J:eq:separate}. For symmetry and positivity one differentiates the finite-ring log partition function in local directions, passing first to the line and then to the scaling limit using those same estimates. This also proves symmetry for singular profiles with overlapping supports.
+
+At zero source the cross terms between the energy and either spin vanish by permutation symmetry, and the two spin components are orthogonal by the choice of basis. Each diagonal term is the integral of the connected pair over one imaginary-time period with normalized angular measure. Indeed this is the first derivative in the preparing strength, with the limit given by \cite[Corollary 7.2]{J:P}. The energy one-point function after ground centring has zero scaling limit on this cylinder by \cite{J:D,J:V}. Thus the kernels are precisely $K_d$ of \cref{J:prop:static}, with $d=2/15,2/15,4/5$. This verifies \eqref{J:eq:separate}, so \cref{J:thm:inverse} gives $3\Rightarrow1$.
+\end{proof}
+
+The same identification gives the limits of the relative partition functions and complex pulse amplitudes of \cite[Theorem 1.1]{J:P} for compact profiles, with finite strengths and signed durations there. Indeed the same Euclidean limits apply at positive angular gaps. These two global measurements involve a finite change of the Gibbs exponent and require the spatial restriction in this statement.
+
+\subsection{Finite tests at prescribed resolution}
+
+\begin{corollary}\label{J:cor:resolution}
+Fix $\gamma_3>3/5$ and a bound on the three local variations as in \eqref{J:eq:ball}, using open intervals in this corollary. Let $D_0$ be any metric for local weak convergence of triples on this bounded set. Given $\delta>0$ there are finitely many smooth compactly supported detector profiles and an $\epsilon>0$ such that if the limiting readings at release differ by less than $\epsilon$ on those detectors, the limiting triples have $D_0$ distance less than $\delta$.
+\end{corollary}
+\begin{proof}
+The triples form a compact metrizable space for this topology. Use the uniform variation bounds on compact intervals, diagonal extraction on a countable dense family of continuous tests and lower semicontinuity of variation on open intervals. The open-interval bounds imply the closed-interval bounds with at most a fixed factor by covering each closed interval by two open ones of the same radius. The reading of each fixed detector is continuous by the convergence assertion in the proof of \cref{J:thm:potts}. Every pair at distance at least $\delta$ is distinguished by some detector by that theorem. The open sets where a reading difference exceeds a positive number thus cover this compact set of pairs. Take a finite subcover and the smallest of the corresponding positive numbers.
+\end{proof}
+
+For example, one can take the sum of the absolute differences against a dense sequence of unit tests, each clipped at one and weighted by $2^{-j}$ for test $j$. This compactness result is uniform on the bounded class but gives no estimate on the number of tests. It concerns spatial averages. Arbitrarily fine oscillations at fixed total variation need not have detectable strength in this topology.
+
+\section{Agreement for all bounded measurements}\label{J:sec:trace}
+
+The tests of \cref{J:thm:potts} use the local fields at particular normalizations. We now allow a detector to use \emph{every} matrix of norm at most one on a region containing order $\beta$ spins, with the matrix allowed to change with $\beta$. Even the dimension of the space of a single detector can then grow exponentially. Agreement is naturally expressed as convergence of the trace distance of the two reduced density matrices to zero. We use the trace norm itself, with maximum two.
+
+For an interval $I$ of the scaled line write $I_n=\{j:j/n\in I\}$ and denote the two preparations by $\rho_\beta,\sigma_\beta$. For a state $\rho$, $\rho|_{I_n}$ is its density matrix on those sites. We also use this notation after evolution. We retain the bounds and fixed finite lists of local matrices from Section~4. Vague convergence below means convergence against every continuous compactly supported function. Individual profiles need not have limits.
+
+\begin{theorem}[Local trace norm]\label{J:thm:trace}
+In the three-state scaling of \eqref{J:eq:field} the following conditions are equivalent.
+\begin{enumerate}
+\item The differences of the three calibrated preparation measures tend vaguely to zero.
+\item On every fixed bounded interval $I$,
+\begin{equation}\label{J:eq:agree}
+        \|\rho_\beta|_{I_n}-\sigma_\beta|_{I_n}\|_1\ \longrightarrow\ 0 .
+\end{equation}
+\item The same convergence holds after a common finite drive of \cref{J:thm:potts}, uniformly for bounded scaled durations, strengths and total variation with common bounds on the spatial profiles. Corresponding driving fields may use different local matrices and different profiles, provided the differences of their calibrated triples tend vaguely to zero and the time coefficients are common.
+\end{enumerate}
+In part 3 a single choice of the drive and final time suffices if the comparison is made on all bounded intervals. It may be chosen separately at each temperature under the stated uniform bounds. The conclusion for identical microscopic drives extends to arbitrary common time-dependent finite-range interactions with uniform range and norm per site, for duration $O(\beta)$ in physical units.
+\end{theorem}
+
+Here uniformity with respect to matching of spatial profiles means a sequential assertion. Any two sequences with the indicated vanishing differences and uniform bounds give convergence. The theorem compares the states on the \emph{same} underlying chain. In particular there is no identification of arbitrary high-energy matrices on different Hilbert spaces.
+
+\subsection{A locality estimate in trace norm}
+
+We give the argument also for the other critical chains of \cite[Sections 6 and 7]{J:P} with the strict inequalities there. Use their calibration and growth bounds for every field present. Only for concluding \cref{J:thm:trace} will we need the full identification from Section~4.
+
+\begin{lemma}\label{J:lem:matrix}
+Fix a bound on the length of $I$. Under the local preparation bounds of \cite[Section 7]{J:P}, the reduced Gibbs matrix on $I_n$ changes in trace norm by at most $C e^{-cM}$ if the preparing profiles are changed outside the scaled distance $M$ neighbourhood of $I$, $M$ sufficiently large. This includes comparison to any periodic continuation containing that neighbourhood unchanged. Constants are independent of the choice of detector of norm one. At the same temperature the joint reduced matrix on a fixed number $k$ of such intervals, separated by at least $M$ in the scaled coordinates, differs from the tensor product of their reductions by at most $C_k e^{-cM}$. On a ring all intervening gaps including the last one are to have this length.
+\end{lemma}
+
+\begin{proof}
+We spell out how to use the block estimates of \cite[Section 7]{J:P} for arbitrary matrices. Put each measured interval in the interior of a single block of width comparable to $n$, with constants depending on the bound on the interval length. Use the ordinary critical spatial transfer on the interfaces, with an extra summand for lists of terms crossing the cuts. Choose cuts in windows of comparable width so that the crossing mass of each profile is $O(1/n)$, as in that proof. The ordinary block kernels after conjugation by the critical Perron vector have uniformly bounded $L^p$ norms along with their reciprocals for every fixed $p$ when only the diagonal calibrated representatives internal to the block are retained. The full kernels are within $O(n^{-\eta})$ of these in Hilbert--Schmidt norm for some $\eta>0$. The normalizations per block and their reciprocals in the positive-product estimate are uniformly bounded. These are precisely the unmarked estimates of that proof. They use the one-block heat estimates of \cite[Section 6]{J:P}, comparison of cuts in \cite[Lemma 8.3]{J:U} and the product lemmas of \cite[Section 5]{J:Ring}.
+
+An operator $O$ of norm at most one on the indicated spins in a block can be inserted at time zero. Its kernel has Hilbert--Schmidt norm bounded by a constant independent of $O$. Indeed reflect the block against its complex conjugate. The two operators, acting on disjoint intervals of the doubled ring, form one matrix of norm at most one at that angle. For real diagonal representatives with no terms crossing the cuts, the bound follows at once by trace H\"older in the doubled Gibbs state, with the same normalization as for the unmarked kernel. For general matrices use the absolutely convergent expansion of \cite[Section 7]{J:P} on the doubled block. A matrix of norm at most one at a fixed angle is a bare insertion. The trace H\"older bound used there costs just its norm. The angular integral for the remaining marks is bounded by the same estimate with one more angle because fixing one of the angles instead of integrating it leaves the gap integral unchanged by rotation. For a term of total degree $j$ this costs at most an additional polynomial in $j+1$, absorbed by the convergent series of \cite[Lemma 2.1]{J:P}. The factors for lists of crossing terms and the gains for calibrated differences are unchanged.
+
+For $k$ measured blocks use the kernel on the tensor products of their left and right interface spaces. In its squared Hilbert--Schmidt norm, reflection gives a disjoint union of $k$ doubled rings and a single bare insertion $O$ tensored with its reflected conjugate. Here $O$ can act jointly across the $k$ intervals. The reference density matrix is a product of the $k$ thermal matrices. In the expanded trace the heat bounds for marks in each component remain valid after taking the tensor product with the other identities. Equivalently apply the equal-gap Schatten bound of \cite{J:P} with the product density matrix, for which the spectator factors have normalized trace one. The sum over choices of component costs at most $k^j$ in degree $j$. The same angular argument therefore bounds this joint kernel by $C_k$. This step avoids expanding a detector into exponentially many product matrices.
+
+For a single block use the normalized trace ratio estimate of \cite[Section 5]{J:Ring}, with the measured kernel in place of that block. It gives the first assertion uniformly over the unit ball. A common sequence of cut windows can be used on the region of agreement. For the second assertion, each long unmarked gap, divided by its block normalizations, differs by $O(e^{-cM})$ in trace norm from the outer product of its two boundary vectors. Contract their tensor product, with the cyclic permutation of the interfaces, against the joint measured kernel. The error is at most $C_k e^{-cM}$ by trace norm duality and the uniform bounds. The unmarked denominator is $1+O(e^{-cM})$ with the same normalization. With all gaps replaced, the functional on product matrices is a product of the individual rank-one boundary evaluations, hence agrees with that product functional on arbitrary joint matrices by linearity. Each boundary functional differs in norm from the corresponding true marginal by $O(e^{-cM})$, again by the single-block estimate. This proves the claimed trace bound on rings and hence on the line.
+\end{proof}
+\subsection{Comparing states and drives}
+
+\begin{proof}[Proof of \cref{J:thm:trace}, sufficiency]
+First work on a fixed large scaled circle, say with $N/n\to A$ through even $N$. Given the two preparations on the line, multiply their profiles by the same smooth cutoff which is one on $[-A/4,A/4]$ and zero near the seam, and make them periodic. Do the same for any common drives. The local bounds are unchanged up to fixed factors. At this fixed $A$ the complete finite list of microscopic fields satisfies the thermal bounds of \cite[Theorem 6.1]{J:P}. Along any subsequence extract joint weak limits of the microscopic profile measures on the circle. The calibrated triples agree pairwise by the hypothesis.
+
+All the separated equilibrium words of this enlarged list have limits depending only on the individual calibrated triples. For the diagonal representatives this follows from the fixed-aspect torus correlations of \cite[Theorem 1.1]{J:V}. The normalizations agree in the limit by \cite{J:A}. Weak convergence of the measures suffices, since distinct time angles keep the insertions apart even at equal spatial coordinates. For a replacement error use the equal-angle norm estimate for the residual in \cite[Theorem 6.1]{J:P} and the separated bound of its Lemma 2.1. Thus any word containing a difference of corresponding fields has limit zero.
+
+Write $X,X'$ for the two preparing terms in the exponent and $\rho,\sigma$ for the Gibbs states on the circle. Then
+\[
+  D(\rho\Vert\sigma)+D(\sigma\Vert\rho)=\tr(\rho-\sigma)(X-X')\to0
+\]
+by \cite[Theorem 1.1]{J:P} applied to the enlarged list and the vanishing difference words. For instance the limiting detector expectation with the difference inserted is the same as with a zero detector. Hence $\|\rho-\sigma\|_1\to0$ by Pinsker's inequality. For corresponding piecewise constant drives use the signed-duration amplitude of the same theorem,
+\[
+          \|(U-U')\rho^{1/2}\|_{\HS}^2
+                   =2-2\Re\tr\rho\,U^* U'\to0 .
+\]
+The total signed duration is zero, and in the comparison where each primed label is replaced by the matching unprimed one the product is the identity. Consequently
+\[
+        \|U\rho U^*-U'\sigma (U')^*\|_1
+          \le \|\rho-\sigma\|_1+2\|(U-U')\rho^{1/2}\|_{\HS}\to0 .
+\]
+For bounded variation, use a common mesh. The $L^1$ error of a step approximation is at most the mesh times the variation, and the squared displacement is bounded by a constant times this error by \cite[Section 3]{J:P}. At each fixed mesh the signed-duration assertion is uniform, including for the varying schedules in the theorem. This proves the comparison on the circle along the full sequence by subselection.
+
+For a norm-one detector in $I_n$, the Lieb--Robinson estimate \cite{J:LR} allows the drive to be restricted to a fixed enlarged scaled interval with error $O(n^C e^{-c n})$. The enlargement depends only on the time bound and interaction bound. Indeed the additional physical couplings at a site are $O(1/(\beta b_m)+1/(\beta b_e))=o(1)$, and the support of our detector costs at most a factor of order $n$. This iteration of local commutators applies also to bounded time-dependent interactions by using the supremum of each term in the time integrals. The restricted drive is identical to its own cut-off-circle version for $A$ large. Apply \cref{J:lem:matrix} to the enlarged interval at preparation, with error $C e^{-cA}$ uniformly over the detector. Taking $\beta\to\infty$ at fixed $A$ and then $A\to\infty$ proves parts 2 and 3. For arbitrary identical microscopic drives, part 2 alone suffices by the same local restriction.
+
+Conversely, agreement at a single final time under identical drives implies agreement at release by the inverse evolution and the same propagation estimate. For distinct realizations of a matched drive one may first use the sufficiency just proved with two copies of the \emph{same} initial preparation and the two realizations. This reduces the reverse implication to identical dynamics.
+\end{proof}
+
+\subsection{A bounded measurement of the required means}
+
+There is a point to check in the remaining implication. The norm of the test $Y_\beta(\nu)$ used in \cref{J:thm:potts} can diverge. We will recover its limiting mean from a local unitary with a short duration. The main requirement is an estimate growing at most polynomially in the length of a comparison circle.
+
+\begin{lemma}[A short pulse on a long ring]\label{J:lem:clock}
+Let $A=N/n$ be sufficiently large and let $\rho$ be one of the Gibbs preparations with the local bounds of Section~4 on this ring. Write $H_0=\beta H$ and let $Y$ be a fixed test of \eqref{J:eq:field} with smooth compact profile. There exist $C,p<\infty$ and $\alpha>0$ independent of $A,\beta$ such that for $|s|\le1$,
+\begin{equation}\label{J:eq:echoerr}
+ \left|\tr\rho e^{isH_0}e^{-is(H_0+Y)}-1+is\tr\rho Y\right|
+       \le C(1+A)^p |s|^{1+\alpha}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\rho\propto e^{-H_0+X}$ and let $D$ denote entropy relative to the unperturbed state on the same ring. Split $X$ into $O(1+A)$ fields supported on unit scaled cells, each satisfying the bounds of \cite[Theorem 6.1]{J:P} with constants independent of $A$. The thermal estimates of that theorem hold on long rings since a single insertion uses a box of radius at most a fixed fraction of the thermal circumference, and each cell has bounded profile variation. There is no count of global states in the normalized equal-gap trace bound. The entropy reading estimate of \cite[Section 3]{J:P} consequently gives, for some $b<1/2$,
+\[
+       |\tr \eta Y|+(1+A)^{-1}|\tr\eta X|
+                          \le C(1+D(\eta))^b
+\]
+for every state $\eta$. The Gibbs variational inequality gives
+$D(\rho)\le \tr\rho X-\tr\rho_0 X$ with $\rho_0$ unperturbed, hence $D(\rho)$ is polynomially bounded in $1+A$. The same is true under the evolutions by $H_0,H_0+Y,H_0-X$, using conservation of the entropy plus the expectation of the added term. All polynomial bounds below allow a change of the exponent $p$.
+
+Represent $\rho$ by $\xi=\rho^{1/2}$ and use the three unit vectors in Hilbert--Schmidt space
+\[
+       v(t)=e^{-itH_0}\xi,\quad
+       w(t)=e^{-it(H_0+Y)}\xi,\quad
+       u(t)=e^{-it(H_0-X)}\xi .
+\]
+The last has left state $\rho$. For $O=X,Y$, matrix elements between these vectors are bounded by $C(1+A)^p$. If one vector is replaced by a difference $\Delta$ of two of them the bound gains $\|\Delta\|_{\HS}^{1-2b}$. These are the polarization estimates of \cite[Section 3]{J:P}. Their constants are polynomial here because for a fixed number of vectors with maximum relative entropy $D_*$ the entropy of a normalized coherent combination $\zeta/\|\zeta\|_{\HS}$ with bounded coefficients is at most $C(1+D_*)/\|\zeta\|_{\HS}^2$, by the mixture bound there.
+
+Differentiate the overlaps with $u(t)$. The common generator cancels and the preceding estimates give
+\[
+        \|v(t)-u(t)\|_{\HS}+\|w(t)-u(t)\|_{\HS}
+                    \le C(1+A)^p |t|^{1/2}.
+\]
+But $\partial_t\langle v(t),w(t)\rangle=-i\langle v(t),Yw(t)\rangle$. Replacing both vectors by $u(t)$ in this derivative costs $C(1+A)^p |t|^{1/2-b}$ by the difference estimate. Integration proves \eqref{J:eq:echoerr}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{J:thm:trace}]
+Suppose \eqref{J:eq:agree}. In the interaction picture the pulse in \eqref{J:eq:echoerr} is generated by the unperturbed evolution of $Y$. For $|s|\le1$ it can be confined to a fixed enlargement of the support of $Y$ with norm error $O(n^C e^{-cn})$. This follows by finite propagation term by term followed by Duhamel for unitaries, since the total bare norm grows at most polynomially. Use the two comparison circles as before. By \cref{J:lem:matrix} the two pulse readings there have limiting difference in absolute value at most $C e^{-cA}$, with constants independent of $s$. The means on these circles differ from their line counterparts by $O(e^{-cA})$ by \cite[Theorem 7.1]{J:P}. Thus at release on the line,
+\[
+ \limsup_{\beta\to\infty}
+   |\tr(\rho_\beta-\sigma_\beta)Y|
+       \le C e^{-cA}(1+1/|s|)+ C(1+A)^p |s|^\alpha .
+\]
+Take $s=(1+A)^{-m}$ with $m>p/\alpha$, and then $A\to\infty$. Every required mean agrees in the limit. If a calibrated difference did not tend vaguely to zero, we could extract convergent profiles retaining that difference by the common variation bounds. This contradicts \cref{J:thm:potts}. In particular at a fixed nonzero difference in the limiting triples, some bounded interval has trace norm difference bounded away from zero for all large $\beta$.
+\end{proof}
+\subsection{Detectors separated by many thermal lengths}
+
+There is a useful uniform version. Allow the centre of a detector interval to move with temperature. Require, for each $a=1,2,3$ and each compactly supported continuous $u$,
+\begin{equation}\label{J:eq:uniform}
+  \sup_{y\in\R}
+   \left|\int u(x-y)\dd(\mu_{\beta,a}-\mu'_{\beta,a})(x)\right|\to0 .
+\end{equation}
+Translations may equally be restricted to lattice displacements $y=j/n$ by uniform continuity and the local variation bounds.
+
+\begin{corollary}[Bounded and growing numbers of regions]\label{J:cor:many}
+Condition \eqref{J:eq:uniform} is necessary and sufficient for \eqref{J:eq:agree} uniformly on moving intervals of every fixed bounded length. It also gives uniform agreement on the union of any fixed number of such intervals, without any condition on their separations.
+
+Conversely, suppose for some $u,a$ and $\delta>0$ the expression inside the supremum in \eqref{J:eq:uniform} is at least $\delta$ at $k_\beta\to\infty$ centres with mutual distances at least one. There is a fixed $L$ such that on the union of the intervals of radius $L$ about those centres the trace norm difference tends to two. Both assertions hold also after any common drive of the indicated microscopic range, norm and duration bounds, with the observation intervals enlarged by a fixed amount when necessary.
+\end{corollary}
+\begin{proof}
+Translate a chosen centre to the origin on each lattice and apply \cref{J:thm:trace}. For finitely many intervals pass to a subsequence on which each pair of centres stays at bounded distance or diverges in separation. Groups at bounded distance fit inside individual intervals of fixed length. The groups become independent in trace norm by \cref{J:lem:matrix}. The triangle inequality for tensor products proves the assertion.
+
+Under the discrepancy assumption some fixed $L$ and $\epsilon>0$ ensure a trace difference at least $\epsilon$ about each indicated centre at large $\beta$. Otherwise choose a sequence of failures with radii increasing to infinity and trace difference tending to zero. Translation would contradict the necessity in \cref{J:thm:trace}. Retain at least $c_L k_\beta$ centres at a fixed large separation by greedy selection in spatial order. In each of the disjoint regions choose a Hermitian matrix of norm at most one with difference of means at least $\epsilon$, reversing the sign if needed. In either preparation the variance of the sum is at most a constant times the number of retained regions. Indeed correlations of two of the matrices are exponentially small in separation by \cref{J:lem:matrix}, and the resulting bounds are summable over the separated centres. The spectral projection of the sum above the midpoint of the two means thus has probabilities tending to one and zero by Chebyshev's inequality. Testing with twice this projection minus the identity proves the limit two.
+
+For a common drive the upper bound on a fixed number of regions follows by enlarging them before applying finite propagation. For the lower bound one can first keep a number tending slowly to infinity, at most $n$, and approximate each evolved matrix on its own enlarged region, taking the centres sufficiently separated. The error per matrix is exponentially small in $n$, so the variance and mean comparisons persist under this restriction.
+\end{proof}
+
+In particular two homogeneous preparations with distinct limiting calibrated triples become perfectly distinguishable on any interval whose length in thermal units diverges. This is compatible with the finite local criterion. Matching the leading triples alone gives no general estimate uniform in a diverging observation length.
+
+\section{Recovering a magnetic source from the time traces of a few spins}\label{J:sec:source-recovery}
+
+In \cref{J:thm:potts} the field can have finite scaled strength and the
+observer can vary the spatial profile of the detector. If we can repeat
+a weak release and vary the time of observation, how much spatial
+resolution can we give up? We will recover a magnetic field from
+measurements at two or three positions. There is also local
+information in the signal at a single position. The way it first
+changes determines how much of the field lies close to the detector
+or to the nearest point reached by the field.
+
+\subsection{The signal and its normalization}
+
+Consider any system with the following limiting law, where $0<x<1/2$.
+Write
+\[
+ I_x=\int_{\R}\int_0^{2\pi}
+           [2(\cosh r-\cos\theta)]^{-x}\dd\theta\dd r,\qquad
+ A_x=\frac{2\sin(\pi x)}{I_x}.
+\]
+For a signed real Radon measure $\mu$ with
+$\sup_u|\mu|([u,u+1])<\infty$, a detector at $a$ gives the signed
+reading
+\begin{equation}\label{J:eq:source-reading}
+ S_a(T)=\int_{\R} P_x(r-a,T)\,\dd\mu(r),\qquad
+ P_x(r,T)=A_x\int_{\max(|r|,|T|)}^\infty
+                 [2(\cosh u-\cosh r)]^{-x}\dd u .
+\end{equation}
+The normalization has $\int_\R P_x(r,0)\dd r=1$, as in
+\hyperref[R:thm:thermal]{the thermal criterion in Chapter~R}.
+The integral defining $I_x$ is finite since $2x<2$. For $P_x$
+use $u=|r|+s$. Then
+\[
+  2(\cosh u-\cosh r)=4\sinh(s/2)\sinh(|r|+s/2)
+                      \ \ge\ 4 e^{|r|}\sinh^2(s/2).
+\]
+Thus $P_x$ is continuous by dominated convergence and bounded by
+$C_x e^{-x|r|}$. Here the restriction $2x<1$ allows an atom exactly
+at the detector.
+
+For example, the
+\hyperref[Ring:thm:profilesweak]{weak release theorem of the Potts volume}
+gives \eqref{J:eq:source-reading} for the three-state chain with
+$x=2/15$. In its units let
+\[
+ R=\beta/(2\pi),\quad n=vR,\quad b_\beta^2=\chi_\beta/(nR),
+ \quad H_z=H-\frac{z}{nR b_\beta}\sum_{Y,j} c_{j,Y}Y_j .
+\]
+Here $\chi_\beta$ is the uniform susceptibility of a spin of unit
+colour variance. Prepare with $H_z$, evolve with $H$ and read $X$
+at a site whose coordinate divided by $n$ tends to $a$. Use the
+thermodynamic limit first. Divide the change from the unperturbed
+mean by $z b_\beta$ and take $\beta\to\infty$ with $0<|z|\to0$
+and $t/R\to T$. With the magnetic calibration $Y\mapsto f_Y$ of
+\cite[Section 3]{J:U}, the scalar measure in the limit is the vague limit of
+\begin{equation}\label{J:eq:source-projection}
+ \mu_\beta=\frac1n\sum_{Y,j}c_{j,Y}\avg{f_X}{f_Y}\,\delta_{j/n}.
+\end{equation}
+The hypotheses include a uniform bound on
+$n^{-1}\sum_{Y,j:\,j/n\in[u,u+1]}|c_{j,Y}|$ for all $u$. If only
+the scalar projections converge, take vague subsequences of the
+vector measures. They all give the same scalar answer. Translation
+to the detector preserves the bounds, and the rounding of its
+position is immaterial by uniform continuity of each compact test.
+The sign of the field is retained in this experiment. Taking the
+absolute value of the reading would lose information.
+
+\subsection{A local inverse without differentiating the data}
+
+Let $Y(r)=2(\cosh r-1)$ for $r\ge0$, so that
+$\dd Y/\dd r=\sqrt{Y(Y+4)}$. Set
+\[
+    D_a(U)=S_a(0)-S_a(Y^{-1}(U)),\qquad
+    \nu_a=(r\mapsto Y(|r-a|))_*\mu .
+\]
+Both sides of the next formula involve only distances
+$|r-a|\le Y^{-1}(V)$ or times $0\le T\le Y^{-1}(V)$.
+
+\begin{theorem}[Recovery about one detector]\label{J:thm:source-recovery}
+For $V>0$ put $w_V(U)=(V-U)^x\sqrt{U(U+4)}$ on $[0,V]$. Then
+\begin{equation}\label{J:eq:source-inverse}
+  B_a(V):=\int_{[0,V]}(V-y)\,\dd\nu_a(y)
+       =-\frac{I_x}{2\pi x}\int_0^V w_V'(U)D_a(U)\,\dd U .
+\end{equation}
+The left and right derivatives of $B_a$ at $V$ are the masses in
+the open and closed intervals about $a$ of radius $Y^{-1}(V)$,
+respectively. The right derivative at zero gives $\mu(\{a\})$.
+If the uniform error in $D_a$ on $[0,V]$ is at most $\epsilon$,
+the resulting error in $B_a(V)$ is at most
+$I_x\epsilon\max w_V/(\pi x)$.
+\end{theorem}
+
+\begin{proof}
+Only $|r-a|<T$ contributes to $S_a(0)-S_a(T)$. Changing the
+integration variable to $U=Y(u)$ gives, for almost every $U>0$,
+\begin{equation}\label{J:eq:source-Abel}
+ \sqrt{U(U+4)}\,D_a'(U)
+    =A_x\int_{[0,U)} (U-y)^{-x}\dd\nu_a(y).
+\end{equation}
+Indeed $D_a$ is the integral from zero of the indicated derivative.
+The change of order is absolutely convergent on each bounded
+interval by \eqref{J:eq:source-reading} with $|\mu|$, so $D_a$ is
+locally absolutely continuous up to zero. In particular a point
+mass at the first arrival requires no value of the integrand
+at that endpoint.
+
+Multiply \eqref{J:eq:source-Abel} by $(V-U)^x$ and integrate. A mass
+at $y<V$ contributes the factor
+\[
+ \int_y^V (V-U)^x(U-y)^{-x}\dd U
+   =(V-y)\,\mathrm B(1-x,1+x)
+   =(V-y)\frac{\pi x}{\sin(\pi x)} .
+\]
+This also proves absolute integrability against the total
+variation. A mass at $V$ contributes zero. Since $w_V$ is absolutely
+continuous and vanishes at both ends, integration by parts gives
+\eqref{J:eq:source-inverse}. The left and right difference quotients
+of $(V-y)_+$ converge to $\one_{\{y<V\}}$ and $\one_{\{y\le V\}}$
+and are bounded by one. Finally $w_V$ increases to one maximum and
+then decreases, by strict concavity of its logarithm in the interior.
+Its total variation is twice that maximum.
+\end{proof}
+
+\begin{corollary}[How many positions suffice]\label{J:cor:source-probes}
+A complete trace of the loss at $a$ determines exactly the part
+of $\mu$ even about $a$. Two distinct positions determine every
+finite signed measure. For measures with bounded variation per
+unit interval, three positions $a,b,c$ with
+$(b-a)/(c-a)$ irrational suffice. The numbers of positions in
+these two assertions are sharp for the corresponding classes.
+
+The same statements hold for agreement in the limit. For two
+sequences with a common bound on total variation, or on variation
+per unit interval, their difference tends vaguely to zero if
+and only if their losses at the indicated positions agree up
+to $o(1)$ at each fixed positive rational age. In that case the
+agreement is uniform on compact age intervals.
+\end{corollary}
+
+\begin{proof}
+The intervals recovered by \cref{J:thm:source-recovery} determine the
+pushforward by $r\mapsto|r-a|$. Conversely the kernel is a function
+of this distance. For the difference of two sources, invisibility
+therefore means oddness as a measure under reflection about $a$.
+Oddness about both $a$ and $b$ implies invariance under translation
+by $2(b-a)$. A finite measure with this nonzero period vanishes,
+as is seen by summing its variation over translates of a half-open
+period. With two incommensurate periods, continuity against compact
+tests gives invariance under all translations. A locally finite
+translation-invariant measure is a constant multiple of Lebesgue
+measure, and oddness forces that constant to vanish. For sharpness
+take $\delta_{a+1}-\delta_{a-1}$ at a single detector and the
+density $\sin(\pi(r-a)/(b-a))$ at two detectors. Pairs of nonnegative
+sources with these differences give the same obstructions.
+
+For sequences, the loss kernel is continuous with compact support
+in space. For bounded ages these kernels have common compact support
+and form a compact family in the uniform norm. Thus vague agreement
+gives uniform agreement of losses there. Conversely, the variation
+bounds give vague subsequential compactness by applying weak-star
+compactness and a diagonal argument on increasing intervals.
+A limit in the finite case has the same global bound. In the other
+case it still has bounded variation per unit interval. Every
+subsequential difference limit is invisible at rational ages and
+therefore at all ages by continuity, so must vanish.
+\end{proof}
+
+In the three-state chain use two independent centred colour directions
+at each chosen position to recover the vector of magnetic measures.
+The last assertion applies to the microscopic weak readings even
+if neither preparation has a unique limit. Indeed the same
+subsequence argument gives \eqref{J:eq:source-reading} on every
+common convergent subsequence. The number of positions refers to
+scaled positions. Two fixed lattice sites collapse to a single
+position as $\beta$ diverges.
+
+\subsection{The onset measures the local concentration of the field}
+
+A converse from a power of the loss to a power of the source
+requires a restriction on cancellation. Suppose $\mu$ is nonzero
+and nonnegative. Put $d=\operatorname{dist}(a,\supp\mu)$ and
+\[
+ M_d(\delta)=\mu\{r:d\le |r-a|\le d+\delta\},\qquad
+ L_d(\delta)=S_a(0)-S_a(d+\delta),\qquad \delta>0 .
+\]
+Thus the signal is unchanged up to age $d$, and $L_d(\delta)>0$
+for every $\delta>0$. A positive function $f$ is regularly varying
+at zero with index $p$ if $f(c\delta)/f(\delta)\to c^p$ for every
+$c>0$ as $\delta\downarrow0$.
+
+\begin{theorem}[Local mass and first loss]\label{J:thm:local-dimension}
+For $s\ge0$, regular variation of $M_d$ with index $s$ is
+equivalent to regular variation of $L_d$ with index
+$1+s-2x$ if $d=0$, or $1+s-x$ if $d>0$. The following
+equivalents retain the slowly varying factor in the mass.
+\begin{align}
+ L_0(\delta)&\sim
+   A_x\,\frac{\Gamma(1+s/2)\Gamma(1-x)}
+                {(1+s-2x)\Gamma(1+s/2-x)}
+                 \delta^{1-2x} M_0(\delta), && d=0,\label{J:eq:source-near}\\
+ L_d(\delta)&\sim
+   A_x\,\frac{\Gamma(1+s)\Gamma(1-x)}
+         {(2\sinh d)^x\Gamma(2+s-x)}
+                 \delta^{1-x} M_d(\delta), && d>0.\label{J:eq:source-away}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+First assume regular variation of the mass. On the observed layer,
+let $t=(|r-a|-d)/\delta$. Normalize the restriction of $\mu$ by
+$M_d(\delta)$ and push it to $[0,1]$ by this map. The resulting
+probabilities tend weakly to the law with cumulative distribution
+$t^s$ on $0<t\le1$, interpreted as a unit atom at zero if $s=0$.
+
+In the integral for the loss write $u=d+\delta w$, $t<w\le1$.
+For $d=0$,
+\[
+    2(\cosh(\delta w)-\cosh(\delta t))
+       =\delta^2(w^2-t^2)(1+O(\delta^2))
+\]
+uniformly by the product of the two hyperbolic sines. After
+removing $\delta^{1-2x}$ the kernel therefore converges uniformly
+to
+\[
+   \int_t^1 (w^2-t^2)^{-x}\dd w
+       =\int_0^{1-t} [h(h+2t)]^{-x}\dd h .
+\]
+This is bounded and continuous even at $t=0$, by comparison with
+$h^{-2x}$. Integrate against the limiting probability. For $s>0$
+interchange the integrals, put $t=w\sqrt{z}$, and obtain
+\[
+ \frac{s}{2}\mathrm B(s/2,1-x)\int_0^1 w^{s-2x}\dd w .
+\]
+For $s=0$ the integral is $1/(1-2x)$. This gives
+\eqref{J:eq:source-near}. When $d>0$, the corresponding difference
+of hyperbolic cosines, including the factor two, is
+$2\delta\sinh(d)(w-t)(1+O_d(\delta))$ by the mean value theorem.
+Averaging $(1-t)^{1-x}/(1-x)$ against the limiting law gives
+$\Gamma(1+s)\Gamma(1-x)/\Gamma(2+s-x)$, including $s=0$.
+This proves \eqref{J:eq:source-away}.
+
+For necessity put $U_0=Y(d)$,
+$F(v)=D_a(U_0+v)$ and $M(v)=\nu_a([U_0,U_0+v])$.
+The functions $F,M$ are nondecreasing. If $L_d$ has the indicated
+index, then $F$ has index $\rho=(1+s-2x)/2$ for $d=0$ and
+$\rho=1+s-x$ for $d>0$. Indeed $Y^{-1}(U_0+v)-d$ is asymptotic to
+$\sqrt v$ or $v/(2\sinh d)$, respectively, and monotonicity permits
+squeezing between fixed dilations. Both values of $\rho$ are positive.
+By \eqref{J:eq:source-inverse} before integration by parts,
+\begin{align*}
+ \int_0^V M(u)\dd u
+ &=B_a(U_0+V)\\
+ &=\frac{I_x}{2\pi x}
+ \int_0^V (V-u)^x\sqrt{(U_0+u)(U_0+u+4)}\,\dd F(u).
+\end{align*}
+After $u=Vt$ the probability $\dd F(Vt)/F(V)$ tends weakly to
+the law with distribution function $t^\rho$. When $U_0=0$ divide
+the square root by $\sqrt V$ to obtain the uniform limit $2\sqrt t$.
+Otherwise its limit is the positive constant $2\sinh d$. Hence
+the integral on the left varies regularly at zero with index
+$1+s/2$ or $1+s$, respectively, since the remaining limiting
+integral is finite and strictly positive.
+
+If $B(V)=\int_0^V M(u)\dd u$ has index $p$ and $M$ is
+nondecreasing, comparison of $M(V)$ to its averages on
+$[V/c,V]$ and $[V,cV]$, first for fixed $c>1$ and then as
+$c\downarrow1$, gives $VM(V)/B(V)\to p$. Thus $M$ has index
+$s/2$ or $s$. Returning to $\delta$ by the same monotone squeeze
+proves the converse.
+\end{proof}
+
+For the three-state spin an atom at the detector gives loss power
+$11/15$, whereas a continuous spatial density positive there gives
+$26/15$. An isolated atom a positive distance away gives a delay
+followed by power $13/15$. More generally the excess of the
+observed power over the relevant atomic power measures $s$.
+These statements concern the onset in the limiting signal.
+They do not require a microscopic response to have a singularity
+at a finite time.
+
+\appendix
+\section{Formal statements}\label{J:sec:formal}
+
+% BEGIN LEAN TABLE
+In the margin, \textsf{Lean} links to a proof of the stated result
+and \textsf{(Lean)} to a partial result. For each partial result
+we specify what is checked. Names omit the prefix \texttt{Quench.}
+A dash indicates a statement for which this table gives no Lean proof.
+
+\begin{longtable}{@{}p{.22\textwidth}p{.12\textwidth}>{\raggedright\arraybackslash}p{.59\textwidth}@{}}
+\toprule
+Statement & Scope & Lean declarations\\
+\midrule
+\endfirsthead
+\toprule
+Statement & Scope & Lean declarations\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\hypertarget{lean:J:thm:inverse}{\cref{J:thm:inverse}} & Partial & \ld{Identification.\allowbreak identify} \\
+\multicolumn{3}{@{}p{.98\textwidth}@{}}{\small The inverse implication from integrated positive responses, local Taylor estimates, a recurrent family of cutoffs and local convergence of convex pressure differences. ChainIdentification proves the cutoff estimates on the line. The analytic estimates for the physical model are separate.}\\
+\addlinespace[3pt]
+\hypertarget{lean:J:cor:finite}{\cref{J:cor:finite}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:J:prop:static}{\cref{J:prop:static}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:J:thm:potts}{\cref{J:thm:potts}} & Partial & \ld{Identification.\allowbreak identify{\char95}\allowbreak chain} \\
+\multicolumn{3}{@{}p{.98\textwidth}@{}}{\small The identification argument for arbitrary cells of a chain, conditional on the analytic and reference susceptibility data. The Potts-specific estimates are on paper.}\\
+\addlinespace[3pt]
+\hypertarget{lean:J:cor:resolution}{\cref{J:cor:resolution}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:J:thm:trace}{\cref{J:thm:trace}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:J:lem:matrix}{\cref{J:lem:matrix}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:J:lem:clock}{\cref{J:lem:clock}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:J:cor:many}{\cref{J:cor:many}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:J:thm:source-recovery}{\cref{J:thm:source-recovery}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:J:cor:source-probes}{\cref{J:cor:source-probes}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:J:thm:local-dimension}{\cref{J:thm:local-dimension}} & --- &  \\
+\addlinespace[3pt]
+\end{longtable}
+% END LEAN TABLE
+
+\begin{thebibliography}{99}
+\bibitem{J:P} \hyperref[chap:thermal-protocols]{Chapter~P, \emph{Finite thermal protocols and equilibrium correlations}}.
+\bibitem{J:V} \hyperref[chap:potts-fields]{Chapter~V, \emph{The complete spin and energy matrices at three colours}} in \emph{Potts models}.
+\bibitem{J:D} \hyperref[chap:potts-energy]{Chapter~D, \emph{Energy measurements and their relaxation in the three-state chain}} in \emph{Potts models}.
+\bibitem{J:Ring} \hyperref[chap:potts-thermal]{Chapter~Ring, \emph{Changing the lattice angles and the thermal preparation}} in \emph{Potts models}.
+\bibitem{J:B} \hyperref[chap:potts-boundaries]{Chapter~B, \emph{The leading effect of a distant boundary}} in \emph{Potts models}.
+\bibitem{J:U} \hyperref[chap:quench-universality]{Chapter~U, \emph{Calibration of local fields and loss from cold states}}.
+\bibitem{J:A} \hyperref[chap:potts-amplitudes]{Chapter~A, \emph{Lattice amplitudes for the three-state spin and bond}} in \emph{Potts models}.
+\bibitem{J:LR} E.~H.~Lieb and D.~W.~Robinson, \emph{The finite group velocity of quantum spin systems}, Commun.\ Math.\ Phys.\ \textbf{28} (1972), 251--257.
+\end{thebibliography}

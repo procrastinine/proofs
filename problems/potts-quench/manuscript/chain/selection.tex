@@ -1,0 +1,404 @@
+\section{Recovering separate bounds in the two light-cone coordinates}\label{sec:recover}
+
+On the cylinder we obtained a series with two different offsets and a reality condition in a square. The following calculation identifies all its weights. Write $\beta$ for the higher offset in this
+section. After taking Fourier coefficients, the gap between the offsets
+gives a Markov chain with a summable invariant law. Its moments allow us
+to control the two chiral indices separately.
+
+\begin{theorem}\label{thm:offsetnew}\leanmark{Lean}{thm:offsetnew}
+Let
+\[
+ 0<\alpha,\qquad \tfrac12+\alpha<\beta<1-\alpha,\qquad
+ p=2\beta-1,\quad B=\alpha+\beta.
+\]
+For $\lambda=\alpha,\beta$ let $C^\lambda=(C^\lambda_{mn})_{m,n\in\mathbb N_0}$ be symmetric real matrices with \emph{nonnegative entries}. Assume that for some $u<\min(2p,B)$,
+\begin{equation}\label{eq:offsetgrowth}
+ \sum_{\lambda}\sum_{m+n\le R} C^\lambda_{mn}\le C(1+R)^u .
+\end{equation}
+Suppose that on the open square $0<x,y<2\pi$ the following distribution is real.
+\begin{equation}\label{eq:offsetlocal}
+       \sum_{\lambda,m,n} C^\lambda_{mn}
+                    e^{i(m+\lambda)x-i(n+\lambda)y}.
+\end{equation}
+Then $C^\beta=0$ and for a constant $A_0\ge0$,
+\begin{equation}\label{eq:offsetproduct}
+ C^\alpha_{mn}=A_0\,
+ \frac{\Gamma(m+2\alpha)}{m!}\frac{\Gamma(n+2\alpha)}{n!}.
+\end{equation}
+In particular, for $M,N\ge1$,
+\begin{equation}\label{eq:offsetseparate}
+       \sum_{m<M,\ n<N} C^\alpha_{mn}\le C'(MN)^{2\alpha} .
+\end{equation}
+\end{theorem}
+
+For $\alpha=1/15$ and $\beta=2/3$ this allows every $u<2/3$.
+
+\subsection{Fourier coefficients}
+
+Write
+\[
+ \delta=\beta-\alpha,\quad c=1-\delta,\quad d=1-B,\quad
+ k=\sin(\pi c)/\pi,\quad \gamma=1-2c=p-2\alpha>0 .
+\]
+In particular $0<c<1/2$, $B=p+c$, $d>0$. Use indices $i,j,m,n\ge0$. Define
+\[
+ l_i=\frac{\Gamma(i+c)}{\Gamma(i+B)}\asymp(i+1)^{-p},\qquad
+ \nu^\lambda_{mn}=l_m C^\lambda_{mn}l_n.
+\]
+All matrices below act on masses by multiplication on the left, so a transition from $i$ to $j$ has the initial index in the column. Set
+\begin{align}
+ D^\lambda_{ji}
+   &= k\,\frac{\Gamma(j+c)}{j!}\,
+       \frac{\Gamma(i+1+2\lambda-B)\Gamma(i+B)}
+            {\Gamma(i+2\lambda)\Gamma(i+c)}\,
+       \frac{1}{i+j+2\lambda},
+       & P&=D^\alpha,\quad Q=D^\beta,\label{eq:offsetDP}\\
+ E_{ji}
+   &= k\,\frac{\Gamma(j+c)}{j!}\,
+       \frac{\Gamma(i+1+\delta)\Gamma(i+B)}
+            {\Gamma(i+2\beta)\Gamma(i+c)}\,
+       \frac1{i-j+\delta}. \label{eq:offsetE}
+\end{align}
+
+\begin{lemma}\label{lem:offsetinter}\leanmark{(Lean)}{lem:offsetinter}
+The following identities hold with absolute convergence in every entry.
+\begin{align}
+       D^\lambda\nu^\lambda
+          &=\nu^\lambda(D^\lambda)^{\mathsf T}
+                      \qquad(\lambda=\alpha,\beta),\label{eq:offsetinter}\\
+       P\nu^\alpha P^{\mathsf T}-\nu^\alpha
+          &=E\nu^\beta E^{\mathsf T} . \label{eq:offsetsource}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $a=\alpha$ or $\beta$ and $j\ge0$ use the test
+\[
+ f_j^a(x)= e^{i(1-a)x}(1-e^{ix})^{B-1}L_j(e^{ix}),
+ \qquad
+ L_j(t)=\sum_{r=0}^j\frac{(B-1)_r}{r!}\,t^{j-r} ,
+\]
+with rising factorials and branch from inside the disk. In products of such tests and their conjugates one may remove smooth cutoffs at the ends of the two intervals. Indeed the Fourier integrals at $\pm(i+\lambda)$ are $O_j((i+1)^{-B})$ uniformly in the cutoff. Integrate absolutely within distance $1/(i+1)$ of the ends and by parts on the rest, using cutoffs with transition widths comparable to their endpoint distances. Thus \eqref{eq:offsetgrowth} with $u<B$ gives absolute convergence.
+
+To check the coefficients, a real frequency $v$ multiplying $(1-e^{ix})^{B-1}L_j(e^{ix})$ gives the integral with measure $\dd x/(2\pi)$
+\begin{equation}\label{eq:offsetbeta}
+ e^{i\pi v}\frac{\sin\pi v}{\pi}
+       \frac{\Gamma(j+B)}{j!}
+       \frac{\Gamma(v)}{\Gamma(v+B-1)}
+       \frac1{j+v+B-1}.
+\end{equation}
+Use removable values at exceptional parameters. For $v>0$ deform the circle to the two sides of the positive radius. The remaining real integral is
+$\int_0^1 t^{v-1}(1-t)^{B-1}L_j(t)\dd t$. Its generating function in $j$ is the integral with $L_j$ replaced by $(1-z)^{1-B}/(1-tz)$. The substitution $s=(1-t)/(1-tz)$ reduces it to
+$\int_0^1 s^{B-1}(1-s)^{v-1}(1-zs)^{1-v-B}\dd s$.
+Expanding proves \eqref{eq:offsetbeta}, which extends by analyticity.
+
+Let $U^\pm_{ji}(a,\lambda)$ denote the integral of $f_j^a(x)e^{\pm i(i+\lambda)x}$, with the first $i$ in the exponent denoting the imaginary unit. Write $\widehat U_{ji}=l_j U_{ji}/l_i$. For $\lambda\ne a$, \eqref{eq:offsetbeta} with $v=1-a\pm(i+\lambda)$ gives
+\[
+   \widehat U^+(a,\lambda)
+       = e^{i\pi(\lambda-a)}
+             \operatorname{sgn}(\lambda-a)D^\lambda,
+      \qquad
+   \widehat U^-(a,\lambda)=-e^{-i\pi B}\mathrm{Id}.
+\]
+For $\lambda=a$ the positive coefficient vanishes, and for $a=\beta$ the negative one is $-e^{-2i\pi\beta}E$. In fact the negative coefficient before conjugation by $l$ is
+\[
+ -e^{-i\pi(a+\lambda)}
+ \frac{\sin\pi(B-a-\lambda)}{\pi}
+ \frac{\Gamma(j+B)}{j!}\,
+ \frac{\Gamma(1+i+a+\lambda-B)}{\Gamma(i+a+\lambda)}
+ \frac1{j-i+B-a-\lambda}
+\]
+by reflection of gamma. Testing reality in \eqref{eq:offsetlocal} against $f_j^a(x) f_r^a(y)$ removes the $a$ family and gives \eqref{eq:offsetinter} after multiplication by $l_j l_r$. Using $f_j^\beta(x)\overline{f_r^\beta(y)}$ instead gives \eqref{eq:offsetsource}.
+\end{proof}
+
+\subsection{Exact moments of the transitions}
+
+Write $I=i+1$ and $J=j+1$. For $-c<r<\delta$ put
+\[
+ v_r(i)=\frac{\Gamma(i+c+r)}{\Gamma(i+c)}\asymp I^r,\qquad
+ \Lambda(r)=\frac{\sin\pi c}{\sin\pi(c+r)}.
+\]
+Thus $v_0=1$ and $v_r$ is increasing for $r>0$. We use the elementary sum
+\begin{equation}\label{eq:offsetsum}
+ \sum_{j\ge0}\frac{\Gamma(j+d')}{j!(j+a)}
+   =\frac{\pi}{\sin\pi d'}\frac{\Gamma(a)}{\Gamma(a+1-d')},
+   \qquad 0<d'<1,\quad a\notin-\mathbb N_0.
+\end{equation}
+For $a>0$ integrate the binomial series against $t^{a-1}\dd t$ from
+zero to one. For other $a$ use $aS(a)=(a+1-d')S(a+1)$, where $S$
+denotes the sum. The difference telescopes because the consecutive
+numerator weights have ratio $(j+d')/(j+1)$, and these weights tend to
+zero. A pole of the denominator gamma function gives zero.
+
+Apply \eqref{eq:offsetsum} with $d'=c+r$. On observables the action is
+by the transpose. For $\lambda=\alpha,\beta$ we obtain
+\begin{align}
+ (D^\lambda)^{\mathsf T}v_r(i)&=q^\lambda_r(i)v_r(i),\nonumber\\
+ q^\lambda_r(i)&=\Lambda(r)
+ \frac{\Gamma(i+1+2\lambda-B)\Gamma(i+B)}
+      {\Gamma(i+2\lambda+1-c-r)\Gamma(i+c+r)}
+ \longrightarrow \Lambda(r).\label{eq:offsetmoment}
+\end{align}
+In particular $q^\alpha_0=1$, so $P$ is stochastic. For $Q$ abbreviate
+$q_r=q^\beta_r$. When $r<p$ the sequence $q_r(i)$ is strictly increasing
+in $i$. Indeed the ratio $q_r(i+1)/q_r(i)$ has numerator minus denominator
+equal to
+\[
+ (1+\delta-c-r)(B-c-r)>0.
+\]
+Consequently
+\begin{equation}\label{eq:offsetkilled}
+ q_r(i)<\Lambda(r)<1\qquad(0<r<\gamma),
+\end{equation}
+whereas $\Lambda(r)\ge1$ for $-c<r\le0$.
+
+For the signed transition, use $a=-i-\delta$ in \eqref{eq:offsetsum}
+and reflect the gamma functions. For $0\le r<\delta$,
+\begin{equation}\label{eq:offsetsigned}
+ -(E^{\mathsf T}v_r)(i)=
+ \frac{\sin\pi r}{\sin\pi(c+r)}
+ \frac{\Gamma(i+1+r)\Gamma(i+B)}
+      {\Gamma(i+2\beta)\Gamma(i+c+r)}\,v_r(i).
+\end{equation}
+Thus the columns of $E$ sum to zero, and for $r>0$ the left side is
+bounded below by a positive constant times $v_r(i)$. As the entries
+are positive through $j=i$ and negative above it, $E^{\mathsf T}f\le0$
+for increasing bounded $f$. Subtract $f(i)$ in each column to see this.
+
+We will also need the absolute bound
+\begin{equation}\label{eq:offsetEtail}
+ \sum_j |E_{ji}|v_r(j)\le C_{r,s}v_s(i),
+ \qquad 0\le r<s<\delta.
+\end{equation}
+The summand is at most $C I^{1-c}J^{c+r-1}/(1+|i-j|)$. Sum first over
+$J<I/2$ and $J>2I$, obtaining $O(I^r)$ on each part. The intervening
+range gives $O(I^r\log(2I))$.
+
+\subsection{A first moment bound for the upper family}
+
+For a matrix $\nu$ write $\langle f,g\rangle_\nu=\sum_{i,j}\nu_{ij}f(i)g(j)$.
+We first establish that some positive moment of $\nu^\beta$ is finite.
+The issue is that the bound on the sum of the levels allows mass very
+far from the diagonal.
+
+\begin{lemma}\label{lem:offsetmoment}\leanmark{(Lean)}{lem:offsetmoment}
+For some $0<\eta<\gamma$,
+$\langle v_\eta,v_\eta\rangle_{\nu^\beta}<\infty$.
+\end{lemma}
+
+\begin{proof}
+Set $\mu=\nu^\beta$. Choose
+\[
+ \max(0,u)<v<\min(2p,B),\qquad
+ -c<b<a<\min(0,p-v),\qquad
+ 0<\epsilon<\min(\gamma,p-v/2).
+\]
+Write $g=v_\epsilon$, $M=1+\max(i,j)$, $N=1+\min(i,j)$, and define the
+symmetric weight $W_f(i,j)=f(M-1)g(N-1)$. By
+\eqref{eq:offsetgrowth}, $\sum_{i,j}C^\lambda_{ij}M^{-v}<\infty$,
+as one sees by summing over powers of two. It follows that
+\begin{equation}\label{eq:offsetweights}
+ \sum_{i,j}\mu_{ij}W_{v_a}(i,j)<\infty,\qquad
+ \sum_{i,j}\mu_{ij}M^b N^{2\epsilon-b}<\infty.
+\end{equation}
+For the second assertion the factor multiplying $C^\beta_{ij}$ is of
+order $M^{b-p}N^{2\epsilon-b-p}$. If the exponent of $N$ is nonpositive,
+use $N\ge1$, and otherwise use $N\le M$.
+
+Suppose $a\le s\le0$ and the first bound in \eqref{eq:offsetweights}
+holds at order $s$. We will increase the order to $t$ whenever
+\[
+ s\le t\le\epsilon,\qquad
+ t-s\le\kappa(s-b),\qquad
+ \kappa=\frac{1-\Lambda(\epsilon)}{4\Lambda(b)}>0 .
+\]
+Use $f(i)=\min(v_t(i),L v_s(i))$ for $L\ge1$. The quotient $f/g$ is
+decreasing and $f/v_b$ is increasing. For every $i,j$,
+\begin{equation}\label{eq:offsetgain}
+ \frac{f(j)}{f(i)}
+ \ge \frac{v_s(j)}{v_s(i)}-\kappa\frac{v_b(j)}{v_b(i)} .
+\end{equation}
+Indeed the left side is at least the smaller of the ratios at $s$ and
+$t$. When $j\ge i$ the smaller is at $s$. For $j<i$ the function
+\[
+ R(r)=\frac{v_r(j)}{v_r(i)}
+      =\prod_{m=j}^{i-1}\frac{m+c}{m+c+r}
+\]
+is decreasing and convex, as is clear by taking logarithms. Thus
+$R(s)-R(t)\le (t-s)(R(b)-R(s))/(s-b)\le\kappa R(b)$.
+
+Now use the antisymmetric test
+\[
+ F(i,j)=\operatorname{sgn}(i-j)W_f(i,j),\qquad
+ H(i,j)=\sum_k Q_{ki}F(k,j)+\sum_k Q_{kj}F(k,i).
+\]
+By \eqref{eq:offsetinter},
+\begin{equation}\label{eq:offsettest}
+                 \sum_{i,j}\mu_{ij}H(i,j)=0.
+\end{equation}
+All changes of order are justified for fixed $L$. Indeed
+$|F(i,j)|\le\min(f(i)g(j),f(j)g(i))$, so
+\eqref{eq:offsetmoment} and $f\le L v_s$ bound each absolute column sum
+in $H$ by a constant times $L W_{v_s}(i,j)$. With this absolute
+convergence each sum in \eqref{eq:offsettest} pairs the antisymmetric
+test against the symmetric matrix $Q\mu$.
+
+We claim the bound, uniform in $L$,
+\begin{equation}\label{eq:offsetaway}
+ H(i,j)\ge \tfrac12(1-\Lambda(\epsilon))W_f(i,j)
+                    -C M^b N^{2\epsilon-b}.
+\end{equation}
+Take $i\ge j$. In the first column sum, replacing $F(k,j)$ by
+$f(k)g(j)$ costs at most
+\[
+ 2\sum_{k\le j} Q_{ki} f(k)g(j)
+ \le 2 q_b(i)v_b(i)\frac{f(j)g(j)}{v_b(j)}
+ \le C I^b J^{2\epsilon-b}.
+\]
+Here $f/v_b$ is increasing. The second sum is bounded below by
+$-q_\epsilon(j)g(j)f(i)$. By \eqref{eq:offsetgain} we therefore have
+\[
+ H(i,j)\ge
+ \big(q_s(i)-\kappa q_b(i)-q_\epsilon(j)\big) f(i)g(j)
+              -C I^b J^{2\epsilon-b}.
+\]
+Since $q_s(i)\to\Lambda(s)\ge1$,
+$\kappa q_b(i)\le(1-\Lambda(\epsilon))/4$ and
+$q_\epsilon(j)<\Lambda(\epsilon)$, the bracket is at least
+$(1-\Lambda(\epsilon))/2$ for all sufficiently large $i$. The remaining
+pairs $j\le i$ form a finite set, on which $f\le v_t$ uniformly. This
+proves \eqref{eq:offsetaway}.
+
+Combining \eqref{eq:offsetweights}, \eqref{eq:offsettest} and
+\eqref{eq:offsetaway} bounds $\sum\mu_{ij}W_f(i,j)$ independently of
+$L$. Let $L\to\infty$. This proves the step from $s$ to $t$. We can
+reach zero in finitely many steps of size at most $\kappa(a-b)$, then
+make one more step to $0<\eta\le\epsilon$. Since $v_\eta\le Cg$, the
+resulting estimate proves the lemma.
+\end{proof}
+
+\subsection{The lower transition and its invariant law}
+
+By direct substitution $P_{ji}\pi_i=P_{ij}\pi_j$ with the probability
+\begin{equation}\label{eq:offsetstationary}
+ \pi_i=Z^{-1}\frac{\Gamma(i+c)\Gamma(i+2\alpha)}{i!\,\Gamma(i+B)}
+        \asymp I^{-1-\gamma}.
+\end{equation}
+Write $T=P^{\mathsf T}$ and $\pi(f)=\sum_i\pi_i f(i)$. The operator $T$
+preserves monotonicity. Indeed if $l>i$ the ratio $P_{jl}/P_{ji}$ is
+increasing in $j$ by the Cauchy denominator. As both columns sum to
+one, their difference changes sign at most once, from negative to
+positive.
+
+For bounded decreasing $f$ put
+\[
+ g_n=T^n f,\qquad d_n(i)=g_n(0)-g_n(i)\ge0 .
+\]
+Since $g_n(0)$ decreases with $n$, we have $d_{n+1}\le T d_n$.
+For each $0<\theta<\gamma$,
+\begin{equation}\label{eq:offsetpotential}
+ \sum_{n\ge0}d_n(i)\le C_{\theta,f}v_\theta(i).
+\end{equation}
+In fact there is a nonnegative $V\le C v_\theta$ with $V-TV\ge1$ off
+zero. By \eqref{eq:offsetmoment} this holds for $v_\theta$ outside a finite
+set, since $\Lambda(\theta)<1$ and $v_\theta(i)\to\infty$. Adding a
+large multiple of $\mathbf1_{\{i>0\}}$ increases the difference at every
+$i>0$ by that multiple of $P_{0i}>0$. Now induction gives
+$\sum_{n<k} d_n\le 2\|f\|_\infty V$ for all $k$. The sum is zero at
+state zero, and elsewhere the recursion bounds the next sum by
+$2\|f\|_\infty(1+TV)$. This proves \eqref{eq:offsetpotential}.
+
+In particular $T^n f(i)$ has the same limit for every $i$. Invariance
+of $\pi$ and bounded convergence identify the limit as $\pi(f)$. The
+same conclusion holds for bounded increasing $f$ by negation, and
+for indicators of single states by subtraction.
+
+\subsection{Finiteness of the lower family}
+
+Write $\nu=\nu^\alpha$, $\mu=\nu^\beta$. By \eqref{eq:offsetinter}
+and \eqref{eq:offsetsource} we have
+\begin{align}
+ \langle Tf,g\rangle_\nu&=\langle f,Tg\rangle_\nu,\nonumber\\
+ \langle Tf,Tg\rangle_\nu&=\langle f,g\rangle_\nu+
+                \langle E^{\mathsf T}f,E^{\mathsf T}g\rangle_\mu .
+                    \label{eq:offsetpair}
+\end{align}
+These identities hold first for $|f|,|g|\le C v_a$ with the negative
+order $a$ in \eqref{eq:offsetweights}. Indeed the count gives
+$\langle v_a,v_a\rangle_\nu<\infty$ because $p-a>v$.
+By \eqref{eq:offsetmoment}, $T$ preserves this class, while
+\eqref{eq:offsetEtail} and \cref{lem:offsetmoment} give absolute
+convergence for the signed term.
+
+Take $f=\mathbf1_{\{0\}}$. Moving all iterates to the first index and
+then telescoping \eqref{eq:offsetpair} gives
+\begin{equation}\label{eq:offsetpot}
+ \langle T^n f,T^n f\rangle_\nu
+ =\langle f,f\rangle_\nu+
+ \left\langle \sum_{k<n} E^{\mathsf T}T^{2k}f,\ E^{\mathsf T}f
+ \right\rangle_\mu .
+\end{equation}
+Choose $0<\theta<\eta$ as in \cref{lem:offsetmoment}. Since
+$E^{\mathsf T}1=0$, the first argument in the last term at index $i$
+is $-\sum_j E_{ji}\sum_{k<n}d_{2k}(j)$. Its absolute value is at most
+$C v_\eta(i)$ by \eqref{eq:offsetpotential} and \eqref{eq:offsetEtail}.
+The second argument has the same bound. Thus \eqref{eq:offsetpot} is
+bounded uniformly in $n$. By Fatou's inequality its left side has
+lower limit at least $\pi_0^2 A$, where $A=\sum_{i,j}\nu_{ij}$.
+This proves $A<\infty$ and makes \eqref{eq:offsetpair} valid for
+arbitrary bounded observables.
+
+\subsection{Exclusion and the exact weights}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:offsetnew}]
+For nonnegative bounded increasing $f$, every $T^n f$ is increasing,
+so $E^{\mathsf T}T^n f$ is nonpositive. Thus by \eqref{eq:offsetpair}
+the sequence $\langle T^n f,T^n f\rangle_\nu$ is nondecreasing. It
+converges to $A\pi(f)^2$ by bounded convergence. Its first increment
+therefore satisfies
+\[
+ \langle E^{\mathsf T}f,E^{\mathsf T}f\rangle_\mu\le A\pi(f)^2.
+\]
+Take $f(i)=v_r(\min(i,L))$ with $0<r<\gamma$. By
+\eqref{eq:offsetstationary}, $\pi(v_r)<\infty$. As $L\to\infty$ each
+signed column sum converges by \eqref{eq:offsetEtail}. Using
+\eqref{eq:offsetsigned} and Fatou's inequality gives
+\begin{equation}\label{eq:offsetfull}
+                 \langle v_r,v_r\rangle_\mu<\infty
+                           \qquad(0<r<\gamma).
+\end{equation}
+
+Now take $0<r<s<\gamma$ with $r+s=\gamma$. Then
+$\Lambda(r)=\Lambda(s)$, but
+\[
+                      q_s(i)>q_r(i)\qquad(i\ge0).
+\]
+Indeed by \eqref{eq:offsetmoment} the ratio $q_s(i)/q_r(i)$ tends to
+one and decreases strictly. In the recurrence for this ratio the
+denominator minus the numerator is
+$(s-r)(2\beta+1-2c-s-r)=2\beta(s-r)>0$.
+Test \eqref{eq:offsetinter} for $Q$ against $v_s$ and $v_r$. By
+\eqref{eq:offsetfull}, \eqref{eq:offsetmoment}, and $v_r\le C v_s$,
+all sums converge absolutely. Hence
+\[
+   \sum_{i,j}\mu_{ij} v_s(i)v_r(j)
+                     \big(q_s(i)-q_r(j)\big)=0.
+\]
+For $i\ge j$ the bracket is positive and
+$v_s(i)v_r(j)\ge v_s(j)v_r(i)$. Replacing the larger product by the
+smaller one before adding the transposed summand gives a strictly
+positive coefficient, since $q_s>q_r$ at both indices. Thus $\mu=0$.
+
+It remains to identify $\nu$. Now \eqref{eq:offsetpair} says that
+$\langle T^n f,T^n g\rangle_\nu=\langle f,g\rangle_\nu$ for every $n$.
+Use indicators of single states and pass to the limit to obtain
+$\nu_{ij}=A\pi_i\pi_j$. Removing the weights $l_i,l_j$ proves
+\eqref{eq:offsetproduct} with $A_0=A/Z^2$. Finally for positive
+integers $M$ the gamma recurrence gives
+\[
+ \sum_{m<M}\frac{\Gamma(m+2\alpha)}{m!}
+       =\frac{\Gamma(M+2\alpha)}{2\alpha\Gamma(M)}
+       \le C M^{2\alpha}.
+\]
+Applying this in the two indices separately proves
+\eqref{eq:offsetseparate}, rounding up when necessary.
+\end{proof}

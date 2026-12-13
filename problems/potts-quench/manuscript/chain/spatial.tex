@@ -1,0 +1,163 @@
+\section{A finite-size criterion for spatial decay}\label{sec:spatial-test}
+
+Consider a periodic ferromagnetic Potts chain on $N$ sites with
+the Hamiltonian $H_N$ in \eqref{eq:T} through \eqref{eq:ends}.
+The following estimates use just the local matrix entries, so they
+apply for every integer number of colours $q\ge 2$. For $\beta\ge0$
+and any choice of energy per site $e$ put
+\[
+ U_N(t)=\exp[t(Ne-H_N)],\qquad
+ Z_N=\operatorname{Tr} U_N(\beta),\qquad
+ r_n=\frac{Z_n^2}{Z_{2n}}-1 .
+\]
+Let $f,g$ be real functions of a colour with supremum norms $F,G$.
+For $0\le t\le\beta$ and $0\le j<N$ write
+\[
+ C_N(j,t)=Z_N^{-1}\operatorname{Tr}
+             [f_0 U_N(t)g_j U_N(\beta-t)] .
+\]
+The factors involving $e$ cancel from both $r_n$ and $C_N$.
+
+\begin{theorem}\label{thm:spatial-test}\leanmark{Lean}{thm:spatial-test}
+For fixed $\beta$, $r_n\ge0$ and $r_n\to0$. For each $j,t$ the
+infinite-volume pair $C(j,t)=\lim_{N\to\infty}C_N(j,t)$ exists.
+Every $n\ge1$ with $r_n<1$ gives the following bounds, uniformly
+in the time $t$,
+\begin{align*}
+ |C_N(j,t)-C(j,t)|&\le 2FG\, r_n^{\lfloor(N-j)/n\rfloor}
+                                        &&(N\ge j+n),\\
+ |C(j,t)|&\le FG\, r_n^{\lfloor j/n\rfloor}
+                                        &&\left(\sum_c f(c)=0\right).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Set $u=\beta-t$. We use $k$ steps of length $t/k$ followed by
+$k$ steps of length $u/k$, writing $d_i$ for the successive spacings.
+For a rectangular mesh step from a row $a$ to a row $b$ use the weight
+\[
+ \prod_j(\delta_{a_j,b_j}+d_i)
+           (1+qd_i\delta_{a_{j+1},a_j}) .
+\]
+The matrix at spacing zero is the identity and its derivative there
+is $2N-H_N$. Multiplication by the scalar $\exp[(e-2)Nd_i]$ gives
+the desired heat evolution in the product limit, separately on both
+arcs. This prescription places the spin insertions at exactly the
+specified times and allows an arc of length zero.
+
+Transpose the array, writing $a,b$ now for columns of $2k$ colours,
+with periodic indices. Define
+\[
+ w(a)=\exp[(e-2)\beta/2]\!
+       \sqrt{\prod_i(\delta_{a_{i+1},a_i}+d_i)},\qquad
+ A(a,b)=w(a)w(b)\prod_i(1+qd_i\delta_{a_{i+1},b_{i+1}}).
+\]
+The factor $w(a)$ has been divided equally between neighbouring
+column interactions. Thus $\operatorname{Tr} A^N\to Z_N$ for
+every $N$, and the pair at mesh size $k$ is the ratio
+\[
+ \frac{\operatorname{Tr}\bigl[f A^j g A^{N-j}\bigr]}
+      {\operatorname{Tr} A^N}
+\]
+where $f,g$ read the spins at coordinates $0,k$ of a column.
+In particular $A$ is the same for all ring sizes at fixed mesh.
+Each horizontal factor is a positive semidefinite matrix on
+colours. Taking tensor products and multiplying on both sides by
+the diagonal $w$ shows that $A$ is positive semidefinite.
+
+Write $\lambda>0$ for the largest eigenvalue of $A$, choose a
+unit eigenvector $v$, and let $\mu_i$ be the other eigenvalues of
+$P=A/\lambda$, including multiplicities. Define
+$D_l=\sum_i\mu_i^l=\operatorname{Tr}P^l-1$. Since all the
+$\mu_i$ are in $[0,1]$,
+\[
+ 0\le D_n\le s_n:=
+       \frac{(\operatorname{Tr} A^n)^2}{\operatorname{Tr} A^{2n}}-1,
+ \qquad
+ D_l\le s_n^{\lfloor l/n\rfloor}\quad(l\ge n).
+\]
+Indeed $\operatorname{Tr} P^{2n}\le\operatorname{Tr} P^n$, and
+$D_l$ is decreasing and submultiplicative. In the other direction
+$s_n\le(1+D_n)^2-1$ since $\operatorname{Tr}P^{2n}\ge1$.
+
+For completeness these bounds always give a useful scale at fixed
+temperature. Put $R=\exp(q\beta)$. Entrywise
+$ww^{\mathsf T}\le A\le Rww^{\mathsf T}$ by the product formula.
+Consequently $\lambda\ge\|w\|^2$ and $\operatorname{Tr} A\le
+R\|w\|^2$. For any $y\perp w$, with $|y|$ interpreted entrywise,
+\[
+ y^{\mathsf T}Ay
+ \le |y|^{\mathsf T}(A-ww^{\mathsf T})|y|
+ \le(1-R^{-1})|y|^{\mathsf T}A|y|
+ \le(1-R^{-1})\lambda\|y\|^2 .
+\]
+Every two-dimensional subspace meets $w^\perp$ in a nonzero vector.
+It follows that $\mu_i\le 1-R^{-1}$ for all $i$ and
+$D_n\le(R-1)(1-R^{-1})^{n-1}$. This estimate is uniform in the
+refinement and division of the time circle. As $k\to\infty$,
+$s_n\to r_n$, proving $r_n\ge0$ and $r_n\to0$.
+
+Fix a scale with $r_n<1$. For sufficiently fine meshes $s_n<1$,
+so the leading eigenvalue is simple. In the normalized trace the
+error from replacing the exterior $P^{N-j}$ by $vv^{\mathsf T}$
+is at most $2FGD_{N-j}$. The numerator error is at most $FGD_{N-j}$
+by expansion in the eigenbasis and $\|P^j\|\le1$, while the
+denominator differs from one by $D_N\le D_{N-j}$. The projected
+answer $v^{\mathsf T} f P^j g v$ is the same for all circumferences.
+Subtracting at two sizes and then taking the mesh limit gives a
+Cauchy bound, proving existence and the asserted finite-size error.
+
+When $f$ is centred, colour permutation symmetry gives
+$\operatorname{Tr}(f P^l)=0$ for every $l$. Sending $l$ to infinity
+yields $v^{\mathsf T}f v=0$, so the projected answer has modulus at
+most $FGs_n^{\lfloor j/n\rfloor}$ by the estimate on the remaining
+eigenvalues. Taking the mesh limit in the resulting finite-ring
+inequality, then sending the exterior to infinity, proves the second
+bound.
+\end{proof}
+
+\subsection{The length needed at low temperature}
+
+Write $T=v\beta$ in the spatial estimates of this section. For
+three colours, when $n/T\to A>0$ and $T\to\infty$, we have
+\[
+   r_n\longrightarrow
+     \frac{Q_\infty(A)^2}{Q_\infty(2A)}-1
+               \sim 4 e^{-4\pi A/15}\qquad(A\to\infty).
+\]
+Indeed take $e=e_\infty$. The limiting bulk-subtracted trace at
+circumference $n$ is $Z(i/A)=Z(iA)$ by \cref{thm:characters},
+\eqref{eq:casimir} and inversion. The exponential ground factor
+cancels between $n$ and $2n$. Only the leading terms in
+\cref{cor:odd} are needed for the last equivalence.
+
+Thus for any fixed $0<d<4\pi/15$ we may choose $A$ large enough
+and $n=\lfloor AT\rfloor$ so that $r_n<e^{-dA}$ eventually.
+For integer $j\ge0$ this gives
+\begin{equation}\label{eq:spatialdecay}
+           r_n^{\lfloor j/n\rfloor}\le e^{dA}e^{-dj/T}.
+\end{equation}
+In particular the conclusion of \cref{thm:spatial-test} has
+exponential bounds on the thermal scale, uniformly in how the
+time circle is divided.
+
+There is a useful estimate for the pressure as well. With the same
+bulk subtraction let $L(\beta)=\lim_{N\to\infty}N^{-1}\log Z_N$
+as in \cref{cor:specific}. The defects
+$\Delta_N=\log Z_N-NL(\beta)$ are nonnegative and decreasing.
+Indeed the power sums on a mesh have decreasing $N$th roots and
+increasing consecutive ratios, properties preserved in the limit.
+The density is bounded below by zero, and the consecutive slopes
+of the logarithm tend to the limiting density. Hence
+$\Delta_N\le2\Delta_N-\Delta_{2N}=\log(1+r_N)$.
+On taking the mesh limit in the estimates for $D_N$ above, we get
+for $N\ge n$ and all sufficiently large $\beta$
+\begin{equation}\label{eq:pressuredefect}
+  0\le \log Z_N-N L(\beta)
+    \le \log(1+r_N)
+    \le 2\log(1+r_n^{\lfloor N/n\rfloor})
+    \le 2 e^{dA} e^{-d N/T}.
+\end{equation}
+This proves the finite-size estimate used in the derivative
+argument of \cref{cor:specific} without any input about spatial
+mixing in the plane. In particular $T L(T/v)\to 2\pi/15$.

@@ -1,0 +1,1008 @@
+\chapter{Spreading through virtual motion}\label{ch:exchange}
+
+\section{Logarithmic spreading from a strictly finite-range interaction}\label{sec:jacdyn}
+
+We now allow the mobile occupations to move along the whole chain.
+Each of $r\ge2$ classes at a site has two occupations as in Theorem~\ref{th:jacmob}.
+The conserved classes have no motion, but changing a class can change the motion of the particles.
+In particular we allow the potential and the exchange on every bond to depend on the classes.
+This gives logarithmic propagation between distant spins even though the problem at fixed classes is a free hopping problem.
+
+Keep \eqref{main:model} and the assumptions of Theorem~\ref{th:jacmob}, with exchange only between nearest neighbors in the physical order.
+
+Take the one-particle matrix in \eqref{jacmobe} to have real entries
+\begin{equation}\label{jacdynrule}
+ \begin{split}
+     v_i(\tau)&=v_i^0(\tau)+a_i(\tau_i)h_i+
+                            \sum_{a=1}^{r-1}s_i(\tau_i,a)J_{i,a},\\
+     t_i(\tau)&=\g\big(b_i^0(\tau)+b_i(\tau)g_i\big).
+ \end{split}
+\end{equation}
+Here the superscript zero denotes fixed bounded contributions from the finite-range interactions.
+The longitudinal field and the additional $r-1$ on-site coordinates $J_{i,a}$ can vary the $r$ potentials at $i$ separately.
+More precisely the matrix with first column $a_i$ and remaining columns $s_i$ has a uniformly bounded inverse.
+We require $|b_i(\tau)|$ bounded away from zero.
+The coefficients are fixed and bounded, and the scalar $c(\tau)$ is affine in the random coordinates.
+Require \eqref{main:holder} for all $h_i,J_{i,a},g_i$ conditionally on all the others.
+We continue to take open restrictions.
+One may also have more on-site coordinates with a uniformly bounded right inverse in the potential condition, or several exchange coordinates at a bond with a coefficient bounded away from zero for at least one of them at each fixed class configuration.
+Each additional exchange coordinate varies only the indicated bond and possibly the scalar, and the fixed coefficients in \eqref{jacdynrule} are independent of all these random variables.
+There is no lower bound on the resulting exchange magnitudes.
+
+For example use two Pauli spins at a site, the field coupled to $(2Z_i^{\rm c}+Z_i^{\rm m})/3$, a random $J_i Z_i^{\rm c} Z_i^{\rm m}$ and random exchange of the mobile spins with amplitude $\g g_i$.
+The potential changes at the two values of the conserved spin are given by $(2/3)h_i+2J_i$ and $(2/3)h_i-2J_i$.
+Thus three independent bounded-density coordinates per site suffice, and the exchange may be identical in every class configuration.
+
+Use $I_L,J_L,t_L$ of Section~\ref{sec:deph}, and let $D_-,D_+$ be the two strips there at distances in $[L/3,3L/4]$ from the cut.
+For a product input let $p_i(a)$ be its one-site probability of class $a$ and $p'_i(b')$ its probability of occupation $b'$ in a basis measurement.
+The two variables at a site need not be independent.
+Consider inputs satisfying, for some fixed $\eta_0>0$,
+\begin{equation}\label{jacdyninput}
+       \prod_{i\in D_\pm}\max_a p_i(a)\le e^{-\eta_0 L},
+       \qquad
+       \max_{b'\in\{0,1\}}\prod_{i\in I_L}p'_i(b')
+                                             \le e^{-\eta_0 L}.
+\end{equation}
+For example the occupation string can be fixed with both an occupied and an empty site near the cut, even just a single particle at the cut.
+The classes in the strips must have uncertainty in the input.
+
+\begin{theorem}\label{th:jacdyn}
+For \eqref{jacdynrule} at sufficiently small fixed coupling the following assertions hold.
+\begin{enumerate}
+\item The conclusions of Theorem~\ref{th:ent} hold for product inputs satisfying \eqref{jacdyninput} at the scale in question, and on the line for inputs satisfying it at every sufficiently large scale.
+\item Theorem~\ref{th:speed} holds with $F_x$ the cyclic shift of the $r$ classes at site $x$, leaving the mobile occupation unchanged.
+\item All conclusions of Theorem~\ref{th:fract} hold, in particular purely singular continuous spectrum off the invariant subspace at infinite temperature.
+\end{enumerate}
+\end{theorem}
+
+The input dependence in the first assertion is important.
+For instance, in the absence of particles the Hamiltonian acts on the classes alone by a finite-range diagonal interaction.
+We will obtain the lower bound by proving that whenever the mobile occupations are not locally constant in the one-particle eigenbasis, changing a class on each side of the cut produces a frequency detectable on the stated time scale.
+
+\subsection{The signed frequencies}
+
+Write $K=K_0'$, $n=2KL$, $W=e^{A L}$.
+We will choose $K$ large \emph{after} the exponent in the next estimate.
+All constants in powers of $W$ in its proof are independent of $K$.
+We take $A$ sufficiently large depending on $K$, so any fixed factor $C^n$ can be absorbed by $W$.
+For a class string $\tau$ on $J_L$ write $\lambda_\alpha(\tau),u_\alpha(\tau)$ for the eigenvalues and real unit eigenvectors of $T_\tau$.
+Call a mode central if
+\[
+                 \max_{i\in I_L}|u_\alpha(\tau)(i)|\ge W^{-1}.
+\]
+There are at least $L$ central modes, by summing the squares over $i\in I_L$ and all modes and using the bound $2Ln W^{-2}$ on the noncentral contribution.
+
+\begin{lemma}\label{lem:jacfreq}
+There is $b_1$ independent of $K$ such that, except at probability $Ce^{-c A L}$, the following holds simultaneously on $J_L$.
+Take $1\le m\le4$ class strings $\tau^a$, and numbers $k_a,d^a_\alpha\in\{-1,0,1\}$.
+Suppose that at two sites $x<y$ in $I_L$ the pair $(\tau^1_x,\tau^1_y)$ differs from every pair $(\tau^a_x,\tau^a_y)$ with $a>1$.
+If $d^1$ is nonconstant on the central modes of $\tau^1$, then
+\begin{equation}\label{jacdynfreq}
+          \left|\sum_{a=1}^m\left(k_a c(\tau^a)
+                       +\sum_\alpha d^a_\alpha\lambda_\alpha(\tau^a)
+                      \right)\right|\ge W^{-b_1}.
+\end{equation}
+\end{lemma}
+
+We first give preparation estimates for this lemma.
+All spectral tests in the proof are simultaneous in $\tau$.
+For fixed $\tau$ suppress it from the notation and let $P(z)=\det(z-T)$ as in Section~\ref{sec:jacobi}.
+Outside probability $C^n W^{-c}$ we can require
+\begin{equation}\label{jacdyngood}
+ \min_\alpha |P'(\lambda_\alpha)|\ge W^{-1},
+ \qquad
+ \dist(\spec T_{<i},\spec T_{>i})\ge W^{-1}\quad (i\in I_L),
+ \qquad
+ \prod_{j,j+1\in I_L}|t_j|\ge W^{-4}.
+\end{equation}
+Here $T_{<i}$ and $T_{>i}$ are the left and right principal restrictions excluding $i$.
+The first assertion is \eqref{jacder}.
+For the second apply Theorem~\ref{th:jacobi} to the direct sum of the two restrictions with zero exchange between them.
+Both estimates follow by first fixing the additional variables and using the conditional law of the $h_i$.
+For the last, remove the factors $\g$ and use the conditional negative moment of order $\beta/2$ on the $g$ variables as in \eqref{jacnested}.
+These estimates allow the exponential count of strings.
+
+In particular the minimum one-particle spacing is at least $W^{-C}$, by bounding all other factors of $P'$ by constants.
+For every central mode,
+\begin{equation}\label{jacdynamp}
+                        \min_{i\in I_L}|u_\alpha(i)|\ge W^{-C}.
+\end{equation}
+Indeed for $i\in I_L$ at least one of the two restrictions in \eqref{jacdyngood} has spectrum at distance at least $1/(2W)$ from $\lambda_\alpha$.
+The norm of the eigenvector on that side is at most $CW |u_\alpha(i)|$ by the eigenvalue equation.
+At $i$ the equation bounds the value at the other neighbor times its hopping by the same quantity up to a constant.
+Continue on this other side by the tridiagonal recurrence, dividing by one hopping at each new step.
+Up to the ends of $I_L$ the total amplification is at most $C^n W^5$ by \eqref{jacdyngood}, using $|t_j|\le1$.
+This gives \eqref{jacdynamp} by centrality.
+In particular only the length of $I_L$ occurs in the cost from inverse hoppings.
+
+We need a spacing bound also for overlapping restrictions.
+At the same probability cost, for all $x<y$ in $I_L$,
+\begin{equation}\label{jacdynoverlap}
+                    \dist(\spec T_{>x},\spec T_{<y})\ge W^{-C}.
+\end{equation}
+Every normalized eigenvector of $T_{>x}$ has a coordinate of modulus at least $W^{-C_2}$ on $[y,\infty)\cap J_L$.
+Indeed from a bound on this entire tail the recurrence back to $x+1$ costs at most $C^n W^4$ by \eqref{jacdyngood}.
+At that coordinate the derivative in $h_j$ of the eigenvalue has modulus at least $\kappa W^{-2C_2}$, whereas $T_{<y}$ is independent of $h_j$.
+Conditioning on all other variables and applying Proposition~\ref{prop:pcol} to the two restrictions, a difference of modulus less than $W^{-2C_2-2}$ with that derivative costs at most $C^n W^{-\beta}$.
+The same argument applies with the inequalities in \eqref{jacdyngood} imposed only at the tested point.
+Taking the union proves \eqref{jacdynoverlap}.
+
+\subsection{Recovering a row of a commuting matrix from mixed derivatives}
+
+Write $F$ for the sum in \eqref{jacdynfreq}.
+Fix $\tau=\tau^1$ and put $d=d^1$.
+At a point satisfying \eqref{jacdyngood} and \eqref{jacdynoverlap}, suppose all partial derivatives of $F$ in the random coordinates of orders one through six have absolute value at most $\epsilon$, with $0<\epsilon\le1$.
+We will show that $\epsilon\ge W^{-C}$ if $d$ is nonconstant on the central modes.
+
+Use $G=(z-T)^{-1}$ and $\mathcal L$ from \eqref{jacresponse} for this $\tau,d$.
+For an interval $S$ let $G^S=(z-T_S)^{-1}$ extended by zeros, and use $G^\varnothing=0$.
+If a product with $G^S$ is used in a residue, all polynomial cancellations are understood before taking the residue.
+
+Put $Y=G_{xy}^2$.
+A bounded combination of the on-site derivatives at $x$ varies just the potential for class $\tau_x$ there, and likewise at $y$.
+The mixed derivative in these two directions is precisely $\mathcal L(Y)$.
+In fact it acts on just the first one-particle sum, by the assumption on the two classes at $x,y$, and the scalar parts are affine.
+After these differentiations we can vary any one entry $v_j,t_j$ in the first sector, with a cost at most $C\g^{-1}$ for changes in a hopping.
+Consequently
+\begin{equation}\label{jacdynsmall}
+    |\partial_{v_x}^k \mathcal L(Y)|
+       +\max_{\partial}\,|\partial_{v_x}^k\partial\mathcal L(Y)|
+                      \le W^C\epsilon,\qquad 0\le k\le3,
+\end{equation}
+where $\partial$ is any one entry derivative in the $v_j,t_j$.
+All such derivatives can be computed on fixed small circles about the eigenvalues at the point under study.
+
+Let $S_-=J_L\cap(-\infty,x)$, $S_+=J_L\cap(y,\infty)$ and define
+\[
+        B=\mathcal L(YG),\qquad B^\pm=\mathcal L(YG^{S_\pm}),
+        \qquad D=B-B^--B^+ .
+\]
+The cofactor formula gives
+\begin{align}
+        \partial_{v_j}\mathcal L(Y)&=2 D_{jj},\notag\\
+        t_j\partial_{t_j}\mathcal L(Y)&=
+               2\mathbf 1_{\{x\le j<y\}}\mathcal L(Y)
+                                       +4t_j D_{j,j+1}.\label{jacdyndiag}
+\end{align}
+Indeed the numerator of $Y$ over $P^2$ is the squared hopping product from $x$ to $y$ times the squared determinants on $S_-$ and $S_+$.
+The determinant derivative gives precisely the subtractions above.
+These are polynomial identities after clearing denominators.
+
+For a scalar or entry $f$ use $[f]_3=\sum_{k=0}^3|\partial_{v_x}^k f|$.
+Write $w_{ij}=\prod_{i\le j'<j}|t_{j'}|$ for $i\le j$.
+We have the a priori estimate
+\begin{equation}\label{jacdynweight}
+                       [D_{ij}]_3\le W^C w_{ij}.
+\end{equation}
+To see it, use circles of radius $W^{-C_1}$ about the eigenvalues with $C_1$ sufficiently large.
+By \eqref{jacdyngood} and the spacing bound we have $|P|\ge W^{-C}$ on the circles, since each factor other than the closest is at least half its value at the enclosed root.
+In any term containing $G^S$ its denominator cancels with a determinant in the numerator of $Y$.
+Every remaining cofactor of a resolvent contributing entry $i,j$ contains the product of the intervening hoppings.
+The other determinants and their first three derivatives have size at most $C^n$ on the circles by the entry bounds and tridiagonal form.
+These estimates persist under differentiation of the full denominators at cost $W^C$.
+This proves \eqref{jacdynweight}.
+
+Since $B$ commutes with $T$ and $B^\pm$ with their respective restrictions, $[T,D]$ vanishes on each of $S_-\times S_-$ and $S_+\times S_+$.
+For $i+2\le j\le x$ the recurrence \eqref{jaccomm} for the entries of $D$ multiplied by intervening hoppings uses only the commutator entry at $i,j-1$, which vanishes.
+Apply it also to the first three $v_x$ derivatives, bounding derivatives of coefficients by constants.
+The second index decreases at every step.
+By \eqref{jacdynsmall} and \eqref{jacdyndiag} on the first two diagonals, for $i\le j\le x$,
+\begin{equation}\label{jacdynrecover}
+       w_{ij}[D_{ij}]_3\le W^C\epsilon,\qquad
+          [D_{ij}]_3\le W^C\epsilon^{1/2}.
+\end{equation}
+The recurrence costs at most $C^n$, and the second estimate follows by multiplying the first by \eqref{jacdynweight}.
+The same statements hold for $y\le i\le j$ by reflection, still differentiating in $v_x$.
+In particular we have bounded $[B_{ix}]_3$ for $i\le x$ and $[B_{jy}]_3$ for $j\ge y$.
+
+For the remaining entries of the $x$-row we use both ends of the interval $[x,y]$.
+Form the rectangular matrix
+\[
+              M_{ij}=\mathbf 1_{\{i>j\}} B_{ij}
+                   \qquad(i>x,\ j<y).
+\]
+We claim that all entries of $T_{>x}M-M T_{<y}$, with their first three $v_x$ derivatives, are bounded by $W^C\epsilon^{1/2}$.
+For $i\ge j+2$ the equation is just the $i,j$ entry of $[T,B]=0$ apart from omitted terms in row $x$ or column $y$.
+These cost at most $|t_x B_{xj}|$ for $j<x$ or $|t_{y-1} B_{iy}|$ for $i>y$, with the analogous derivative bounds.
+For $i=j+1$ one must also omit diagonal entries of $B$ between $x$ and $y$ inclusive.
+These are entries of $D$ and satisfy \eqref{jacdyndiag}.
+For $i=j$ only nearest entries multiplied by their hopping remain, again controlled by \eqref{jacdyndiag}.
+For $i<j$ every term vanishes.
+
+By \eqref{jacdynoverlap} this Sylvester equation has inverse norm at most $W^C$ in Hilbert--Schmidt norm, by diagonalizing both restrictions.
+Differentiate the equation up to three times and use this same inverse successively, since the two matrices are affine with derivatives of bounded norm.
+Thus every $[M_{ij}]_3$ is at most $W^C\epsilon^{1/2}$.
+Taking column $x$, using symmetry and combining with \eqref{jacdynrecover} proves
+\begin{equation}\label{jacdynB}
+              [B_{xj}]_3\le W^C\epsilon^{1/2}
+                            \qquad(j\in J_L).
+\end{equation}
+In particular the cost does not contain inverse hoppings out to the ends of $J_L$.
+
+\subsection{A polynomial test for three possible coefficients}
+
+For each eigenvalue and $1\le j\le4$ put
+\[
+                    M_{\alpha j}
+                 =\mathcal L\left(\frac{Y(z)}{(z-\lambda_\alpha)^j}\right).
+\]
+We claim that
+\begin{equation}\label{jacdynmoment}
+         |u_\alpha(x)|^{2j-1}|M_{\alpha j}|
+                                     \le W^C\epsilon^{1/2}.
+\end{equation}
+To verify it vary $v_x$ by $s$ and apply the resulting row in \eqref{jacdynB} to the \emph{fixed} vector $u_\alpha$.
+The resolvent identity divides the $x$-row of $G$ by $1-sG_{xx}$ and $Y$ by its square.
+Thus the entry of the product is the original contour integral with integrand
+\[
+       \frac{u_\alpha(x)Y(z)}{(z-\lambda_\alpha)(1-sG_{xx}(z))^3}.
+\]
+Here the contours and the integer weights are fixed and the poles remain inside their respective contours for sufficiently small $s$.
+The coefficient of $s^{j-1}$ gives the bound $W^C\epsilon^{1/2}$ for
+\[
+              u_\alpha(x)\mathcal L
+                    \left(\frac{Y(z)G_{xx}^{j-1}}{z-\lambda_\alpha}\right).
+\]
+Expand $G_{xx}$ in its simple poles.
+Choosing the pole $\lambda_\alpha$ in every factor gives precisely the quantity in \eqref{jacdynmoment} up to sign and absolute values.
+For every other term separate the denominators into partial fractions.
+The coefficients of this separation cost at most $W^C$ by the spacing bound and the bounded order.
+Only powers $j'<j$ occur.
+For a pole $\lambda_\nu$ with resulting power $j'$, the original coefficient contains at least $2j'-1$ factors of $u_\nu(x)$, counting the initial $u_\alpha(x)$ if $\nu=\alpha$.
+Induction proves \eqref{jacdynmoment}.
+
+Let $h$ be the sum of the principal parts of $Y$ at the eigenvalues, weighted by $d_\alpha$.
+Thus $h$ and $Y$ are proper rational functions with denominators dividing $P^2$.
+Near $\lambda_\alpha$ the function $h-d_\alpha Y$ is regular, and its Taylor coefficients of degrees $j-1$, $1\le j\le4$, are $-M_{\alpha j}$.
+Indeed $h(z)=\mathcal L_\xi(Y(\xi)/(z-\xi))$ off the poles, and subtracting $d_\alpha Y$ replaces every weight by $d_\nu-d_\alpha$.
+The principal part of $Y$ at $\lambda_\alpha$ has double-pole coefficient $u_\alpha(x)^2 u_\alpha(y)^2$ and simple-pole coefficient bounded by $W^C |u_\alpha(x)|$ by the spectral expansion of $G_{xy}$.
+All Laurent coefficients of any of $h,Y$ through degree three are bounded by $W^C$ by the same expansion and spectral separation.
+
+Consider
+\[
+             R(z)=\prod_{a\in\{-1,0,1\}}(h(z)-aY(z)).
+\]
+At each eigenvalue at least one factor is regular and each other factor has pole order at most two.
+Thus every principal-part coefficient of $R$ uses only the four Taylor coefficients just estimated for the regular factor.
+If $|u_\alpha(x)|\ge\epsilon^{1/32}$, their absolute values are at most $W^C\epsilon^{1/32}$ by \eqref{jacdynmoment}.
+Otherwise every singular term contains a principal-part coefficient bounded by $W^C\epsilon^{1/32}$.
+It follows in both cases that all principal-part coefficients of $R$ have this bound with a changed $C$.
+Since $R$ vanishes at infinity, summing the principal parts bounds it by $W^C\epsilon^{1/32}$ on a fixed circle $|z|=R_0$ enclosing all spectra at distance at least one.
+
+For $a=-1,0,1$ put $Q_a=P^2(h-aY)$, a polynomial of degree at most $2n$.
+If $d$ is nonconstant on the central modes, for each $a$ choose a central mode with $d_\alpha\ne a$.
+Then
+\[
+       |Q_a(\lambda_\alpha)|=
+       |P'(\lambda_\alpha)|^2 |d_\alpha-a|\, u_\alpha(x)^2 u_\alpha(y)^2
+                                                        \ge W^{-C}
+\]
+by \eqref{jacdyngood} and \eqref{jacdynamp}.
+Consequently on the circle the supremum of $|\prod_a Q_a|$ is at least $2^{-6n} W^{-C}$.
+Indeed for a polynomial of degree $d'$ its supremum on that circle is at most $2^{d'}$ times its geometric mean there, by factoring and using the geometric mean $\max(R_0,|z_0|)$ for $|z-z_0|$.
+The means multiply and each supremum bounds the value at an interior point.
+On the other hand $\prod_a Q_a=P^6 R$, so the same supremum is at most $W^C\epsilon^{1/32}$.
+This proves the claimed lower bound on $\epsilon$.
+
+\subsection{Converting the response into separation}
+
+Choose a fixed $B_1$ sufficiently large in terms of the preceding constants.
+Under \eqref{jacdyngood}, \eqref{jacdynoverlap} and the hypotheses of Lemma~\ref{lem:jacfreq} some derivative of $F$ of order one through six has modulus greater than $W^{-B_1}$.
+Use successive thresholds $W^{-B_1-6+j}$ for orders $j=0,\ldots,6$.
+If the value is below the first threshold, there is a derivative $f$ of order at most five, allowing $F$ itself, below or at its threshold in modulus with a first derivative above the next threshold.
+
+Apply Proposition~\ref{prop:resjet} with the last coordinate singled out and conditional law \eqref{main:holder}.
+As after that proposition, use exterior powers for each of the at most four signed sums and take their tensor sum, including the affine scalar parts.
+This has dimension at most $C^n$ and is affine in every random coordinate, jointly.
+Each chosen sum has a smooth eigenvector locally wherever the constituent one-particle matrices are simple.
+Coincidences in the tensor sum therefore impose no further condition.
+The probability bound is $C^n W^{-\beta}$.
+There are at most $C^n$ choices of the strings, coefficients, sites and derivatives.
+Including the failure probabilities in \eqref{jacdyngood} and \eqref{jacdynoverlap} proves Lemma~\ref{lem:jacfreq} with $b_1=B_1+6$ for $A$ large enough depending on $K$.
+
+
+\subsection{Applications to the dynamics}
+
+We prove Theorem~\ref{th:jacdyn}.
+Choose $b_0>4b_1$, increasing $b_1$ if necessary, and then take $K$ large enough for the comparison of Section~\ref{sec:dephlarger}.
+Use the order of constants before Section~\ref{sec:dephspatial} and take $A$ large enough also for Lemma~\ref{lem:jacfreq}.
+Use that lemma, \eqref{jacdyngood}, and the spatial event of Section~\ref{sec:dephspatial} with $T=1$.
+These hold together except at probability $C_\g e^{-c_\g L^\vartheta}$ by the lemma and Theorem~\ref{th:jacmob}.
+The spatial estimates apply conditionally on the interaction matrices since the $h_i$ have \eqref{main:holder}.
+Work first in $J_L$, with its exact diagonalizer $U$ preserving the classes and total occupation.
+
+Each product label $\sigma$ now has two occupation descriptions.
+Its classes are unchanged by $U$.
+At these classes let $m_\alpha(\sigma)\in\{0,1\}$ be the occupations of the one-particle eigenmodes in the corresponding eigenstate, as in \eqref{jacmobe}.
+This uses simplicity.
+For fixed classes the map to the mode occupations is a bijection, since every subset of modes gives an eigenstate.
+We need no agreement between this bijection and any ordering of one-particle eigenvalues.
+
+Call a label exceptional if all its central modes have the same occupation.
+Its eigenvector has squared norm at most $2Ln W^{-2}$ outside the subspace with that same physical occupation throughout $I_L$.
+Indeed in an exterior product the expected occupation at $i$ is
+$\sum_\alpha m_\alpha(\sigma)|u_\alpha(i)|^2$.
+The total contribution or deficit from noncentral modes is at most $nW^{-2}$ per site.
+Taking a union bound proves the claim.
+Let $P_{\rm exc}$ project onto these exceptional eigenvectors and $P_{\rm const}$ onto configurations of constant physical occupation in $I_L$.
+By the Hilbert--Schmidt bound,
+\[
+               \|(1-P_{\rm const})P_{\rm exc}\|
+                        \le (2Ln q^n)^{1/2} W^{-1}.
+\]
+Hence for any input $\psi$ of \eqref{jacdyninput},
+\begin{equation}\label{jacdynexc}
+          \|P_{\rm exc}\psi\|\le
+                 (2e^{-\eta_0 L})^{1/2}+(2Ln q^n)^{1/2} W^{-1}
+                                                        \le e^{-cL}
+\end{equation}
+for sufficiently large $L$, by taking $A$ large compared with $K$.
+
+\paragraph{Purity.}
+Use the complete left and right strings $a,b$ in $J_L$ and write $c_{ab}$ for the entries of $U^*\psi$.
+In the purity expansion of Section~\ref{sec:dephdynamics} there is now no exterior to measure.
+Terms with equal class strings of $a,a'$ on $D_-$ cost at most the largest marginal probability of a class string there, by the same Cauchy--Schwarz bound.
+The class projections commute with $U$, so this is at most $e^{-\eta_0 L}$ by the product law.
+The other side has the same estimate.
+Terms with $ab$ exceptional have sum of absolute coefficients at most $\|P_{\rm exc}\psi\|$, by Cauchy--Schwarz between $|c_{ab}c_{a'b'}|$ and $|c_{a'b}c_{ab'}|$ and \eqref{jacdynexc}.
+In every remaining rectangle take the two sites of differing classes in the two strips.
+They distinguish the class pair of $ab$ from those of the other three strings, and its mode occupations are nonconstant on the central modes.
+Thus \eqref{jacdynfreq} applies to \eqref{dephrect}.
+The remaining time average costs at most $2W^{b_1}/t_L$ since the sum of absolute coefficients is at most one.
+The cost $e^{C(1+\sqrt L)}$ of returning to the physical vector and the larger-volume comparison of Section~\ref{sec:dephlarger} now give all the purity and entropy assertions as in Theorem~\ref{th:ent}.
+
+\paragraph{Commutators.}
+Take ordinary sites $x,y$ in the two strips.
+As in Section~\ref{sec:dephdynamics} it suffices to bound the mean square of the normalized sum of $e^{itG_\sigma}$, where
+\[
+                  G_\sigma=E_\sigma-E_{x\sigma}
+                                  -E_{y\sigma}+E_{xy\sigma}
+\]
+uses the two class shifts.
+This time hold all the classes of $\sigma$ fixed and average over the mobile labels.
+For two independent such labels $\sigma,\sigma'$ the difference $G_\sigma-G_{\sigma'}$ has four distinct class strings and is of the form in \eqref{jacdynfreq}.
+In the first sector the coefficients are $m_\alpha(\sigma)-m_\alpha(\sigma')$.
+These are independent over the modes, with maximum single-value probability $1/2$, by the bijection above.
+The probability of a constant difference on the central modes is at most $3\cdot 2^{-L}$.
+In every other case \eqref{jacdynfreq} applies with $x,y$.
+Consequently the mean square costs at most $3\cdot 2^{-L}+2W^{b_1}/t_L$, also after averaging the classes by convexity.
+The approximation of the shifts, time estimate and comparison to larger volumes in Section~\ref{sec:dephdynamics} prove the speed assertion.
+
+\paragraph{Nonzero frequencies.}
+Use the truncated expansion in the proof of Theorem~\ref{th:fract}.
+Write its coefficients as $w_{\sigma,\sigma'}=q^{-n} O'_{\sigma\sigma'}\overline{B'_{\sigma\sigma'}}$ for $\sigma\ne\sigma'$.
+The truncated matrices can be taken to be contractions by using normalized partial trace.
+Thus the sum of absolute coefficients in any row or column is at most $q^{-n}$ by Cauchy--Schwarz.
+Each contributing pair agrees off $I_{\lfloor L/4\rfloor}$.
+
+We check a consequence of locality for a contributing pair with identical classes.
+If $\sigma$ is not exceptional, the difference of mode occupations is nonconstant on the central modes.
+Indeed a constant difference of $1$ or $-1$ would make $\sigma$ exceptional.
+A zero difference there would allow passage between the two eigenvectors by flipping only noncentral modes.
+In this sector, for a real unit eigenvector $u_\alpha$ the unitary
+\[
+        M_\alpha=\sum_j u_\alpha(j)
+               \left(\prod_{k<j}(1-2N_k)\right)(S_j^++S_j^-)
+\]
+flips its mode up to a sign.
+Under the exterior-power identification the two summands are insertion of $u_\alpha$ and its adjoint, so their sum interchanges presence and absence in the exterior-product basis.
+
+At a differing label site inside $I_{\lfloor L/4\rfloor}$, conjugate the projection onto its first value by $U$.
+Its expectations in the two eigenvectors differ by one.
+It commutes with total occupation and the classes.
+By locality it is within $Ce^{-c l A L}$ of a contraction on $I_L$ with the same symmetries, using normalized partial trace onto that interval.
+Within the fixed classes the contraction commutes with the parity of occupation on $I_L$.
+Consequently in its commutator with $M_\alpha$ all terms with $j$ outside $I_L$ vanish, since on the right the string contains this entire parity and on the left the supports are disjoint.
+For a noncentral mode the commutator thus costs at most $4L/W$.
+Even for $n$ such flips this is incompatible with the unit difference of expectations.
+This proves the claimed nonconstancy.
+
+Consider two contributing ordered pairs in the mean square.
+The sum of products of absolute coefficients for which the first label $\sigma$ of the first pair is exceptional is at most $2^{1-L}$, by the row bound and uniform counting over mode occupations at fixed classes.
+Pairs of pairs with the same conserved string on $D_+$ cost at most $r^{-|D_+|}$ by the same row bound.
+Otherwise choose $y\in D_+$ where the first pair has a different class from the second, remembering that within each pair both labels agree there.
+If the first pair has distinct class strings choose $x$ in $I_{\lfloor L/4\rfloor}$ where they differ.
+The two sites now distinguish the first class string from every other one and its mode occupations are nonconstant on central modes.
+If the first pair has identical classes, combine its two terms into a single signed sum in that sector and take any $x$ in $I_{\lfloor L/4\rfloor}$.
+The site $y$ already distinguishes that sector from the other pair, and the preceding argument gives the required nonconstant coefficients.
+In both cases \eqref{jacdynfreq} separates the two signed frequencies by at least $W^{-b_1}$.
+The mean square of the nonconstant part of the truncated correlation is therefore at most
+\[
+                 2^{1-L}+r^{-|D_+|}+2W^{b_1}/t_L .
+\]
+With this estimate in place of the count of distinct frequencies, the comparison of constant parts, the limiting time bound and all spectral conclusions follow from the proof of Theorem~\ref{th:fract}.
+This completes the proof of Theorem~\ref{th:jacdyn}.
+
+\section{Logarithmic spreading with deterministic exchange}\label{sec:jacconst}
+
+The proof of Theorem~\ref{th:jacdyn} used exchange derivatives only in \eqref{jacdyndiag}, to obtain entries next to the diagonal.
+When the hopping is constant, derivatives in the diagonal disorder alone suffice to recover these entries.
+The key is that on a short interval, diagonal derivatives determine differences between consecutive hopping responses.
+Although they may leave an additive constant undetermined, the two physical ends and an identity from rescaling the matrix determine the missing constants.
+
+\begin{theorem}\label{th:jacconst}
+All conclusions of Theorem~\ref{th:jacdyn} hold if the exchange in \eqref{jacdynrule} is replaced by $t_i(\tau)=\g$ on every bond.
+In particular the model with two spins per site can have fixed exchange, a field $h_i(2Z_i^{\rm c}+Z_i^{\rm m})/3$ and an interaction $J_i Z_i^{\rm c} Z_i^{\rm m}$ with just the two random coordinates $h_i,J_i$ satisfying \eqref{main:holder}.
+\end{theorem}
+
+We prove two finite algebraic facts first.
+The sizes of the matrices used to verify two rank lower bounds are independent of the length of the chain.
+We include the polynomials, the evaluation points and an exact integer calculation in \texttt{jacobi\_rank.py}.
+
+\subsection{Solutions of a local recurrence}
+
+On a patch $[-m,n]$ use the recurrence
+\begin{equation}\label{jacreclocal}
+              f_{i+1}=(z-v_i)f_i-f_{i-1}
+\end{equation}
+at its interior sites.
+All algebraic assertions below are for generic real diagonal entries, meaning outside the zeros of a fixed nonzero polynomial.
+For initial data $f_0,f_1$ each $f_i$ is a linear form in these two numbers, polynomial in $z$.
+Let $R$ be the solution with $R_0=0,R_1=1$ and put
+\[
+          \Delta_{ij}=(f_i R_j-R_i f_j)/f_0\qquad (i\le j).
+\]
+These are polynomials in $z$ independent of $f$ since the numerator vanishes at $f_0=0$.
+For any second solution $g$, writing $w=f_1g_0-f_0g_1$, we have $f_jg_i-f_i g_j=w\Delta_{ij}$.
+In particular $\Delta_{i,i+1}=1$.
+
+We will bound dimensions of spaces of polynomials by expanding at $z=\infty$.
+Choose two solutions $U,V$ normalized by $U_0=V_0=1$, with
+\[
+               U_i=z^i(1+O(z^{-1})),\qquad
+               V_i=z^{-i}(1+O(z^{-1})).
+\]
+For $U$ start with values $0,1$ at $-m-1,-m$ and continue to the right, then normalize.
+For $V$ use $0,1$ at $n+1,n$ and continue to the left.
+In particular $\Omega=U_1-V_1=z+O(1)$ and $U-V=\Omega R$.
+All bounds at infinity in the finite algebraic argument are just statements about powers in Laurent expansions.
+
+For real coefficients $h_{ij}$ with $i\le j$, use the symmetric bilinear form
+\[
+       h[a,b]=\tfrac12\sum_{i\le j}h_{ij}(a_i b_j+a_j b_i),
+       \qquad F_h(f)=h[f^2,f^2]
+\]
+with componentwise multiplication of vectors.
+The space of $F_h$ has dimension at most
+\begin{equation}\label{jacquartdim}
+                              8(m+n)-11
+\end{equation}
+for the two patches $(m,n)=(6,7),(9,10)$.
+To verify this write $F_h(aU+bV)=\sum_{j=0}^4 a^j b^{4-j}F_j(z)$.
+The upper bounds on the degrees at infinity of these coefficients, in order, are
+\[
+                   4m,\quad 2m,\quad 2(m+n),\quad 2n,\quad 4n .
+\]
+Retaining just the powers of $z$ at least $j$ in $F_j$ is injective on quartics polynomial in $z$ satisfying these bounds.
+Indeed for fixed initial data one has $a=(f_1-f_0 V_1)/\Omega=O(z^{-1})$, $b=f_0-a=O(1)$.
+A quartic in the kernel is then a polynomial tending to zero.
+This count gives $8(m+n)-5$.
+
+The top four coefficients of $F_4$ have dimension at most two, since only the pairs $(n,n)$ and $(n-1,n)$ contribute.
+The same bound applies at the other end to $F_0$.
+The top two coefficients of $F_2$ use only $(-m,n)$.
+Thus five dimensions can be subtracted.
+One further linear condition is that the coefficient of $z^{-1}$ in $F_2/\Omega^2$ vanish.
+Indeed
+\[
+       F_2/\Omega^2=
+         \sum_{i\le j}h_{ij}\Delta_{ij}^2+6h[UV,UV]/\Omega^2 ,
+\]
+the sum of a polynomial and a term $O(z^{-2})$.
+This condition is independent of the preceding ones on the space of polynomial quartics under consideration.
+The quartic $f_0^3 f_1$ satisfies all the preceding bounds and top coefficient constraints but gives coefficient 3 at $z^{-1}$.
+This proves \eqref{jacquartdim}.
+
+If $F_h=0$, the form $h$ vanishes on the whole span of $U^2,UV,V^2$ paired with itself, over rational functions of $z$.
+In fact the formula for $F_2/\Omega^2$ then has both terms identically zero, so $h[UV,UV]=0$.
+The five coefficients $F_j=0$ give all remaining pairings.
+Equivalently one can take the three componentwise products of any basis of solutions.
+
+We will use also the following elementary description of quadratic forms.
+Let $H(f)$ be quadratic in $f_0,f_1$, polynomial in $z$, with
+\begin{equation}\label{jacquadtest}
+       H(U)=O(z^{2n}),\qquad H(V)=O(z^{2m}),\qquad
+                                    H(U,V)=O(z^{-1}).
+\end{equation}
+Here $H(U,V)$ is the polarized bilinear form.
+Then with coefficients independent of $z$,
+\begin{equation}\label{jacquad}
+            H(f)=\sum_i a_i f_i^2+\sum_{i=-m}^{n-1} b_i f_i f_{i+1},
+                   \qquad \sum_i b_i=0 .
+\end{equation}
+To see it, cancel the positive powers in $H(U)$ in descending order by $f_i^2$ for $i>0$ and $f_i f_{i+1}$ for $i\ge0$.
+They have all successive leading degrees, and they have negative degree at $V$.
+Use the reflected list to cancel the positive powers at $V$.
+The remaining form is bounded at $U,V$ separately and its polarization there is $O(z)$.
+Thus its value at $U-V$ is $O(z)$, which forces the polynomial coefficient of $f_1^2$ to vanish because $U_1-V_1=\Omega$.
+Subtracting the values at $U,V$ now forces the coefficient of $f_0 f_1$ to vanish, leaving a constant multiple of $f_0^2$.
+Finally the coefficient of $z$ in the original polarization is $\sum_i b_i/2$, proving the sum rule.
+
+For $F_h=0$ a particular example is
+\[
+                      H_h(f)=\sum_{i\le j}h_{ij}\Delta_{ij} f_i f_j .
+\]
+The polarization at $U,V$ is
+$\sum h_{ij}(U_j^2 V_i^2-U_i^2 V_j^2)/(2\Omega)$.
+The sum with a plus instead of a minus vanishes by $h[U^2,V^2]=0$, and $U_i^2 V_j^2=O(1)$ for $i\le j$.
+Moreover,
+\[
+               H_h(U)=-2\sum_{i\le j} h_{ij} U_i^2 U_j V_j/\Omega
+\]
+by $h[U^2,UV]=0$.
+The coefficients $h_{nn},h_{n-1,n}$ vanish by the leading powers of $F_4$.
+The next two powers force $h_{n-2,n}=h_{n-1,n-1}=0$ since
+\[
+     \frac{U_{n-2}U_n}{U_{n-1}^2}
+                =1+\frac{v_{n-2}-v_{n-1}}{z}+O(z^{-2})
+\]
+and the two potentials are distinct.
+Hence $H_h(U)=O(z^{2n-5})$, and similarly $H_h(V)=O(z^{2m-5})$.
+In \eqref{jacquad} the first two and last two bond coefficients $b_i$ may therefore be omitted.
+
+\subsection{A patch within one of the three intervals}
+
+For $(m,n)=(6,7)$ take the following columns with entries in a pair of polynomial spaces,
+\[
+        (0,f_i^2),\qquad (f_i^2 f_j^2,\Delta_{ij}f_i f_j)\quad(i\le j).
+\]
+Their span has dimension at most $93+14+8=115$ by \eqref{jacquartdim} and the description of $H_h$.
+The same upper bound applies after adjoining
+\begin{equation}\label{jacordinarycol}
+          (0,f_i f_{i+1}-f_{i-1} f_i)
+                              \qquad(-m+3\le i\le n-3),
+\end{equation}
+since these eight differences already obey the sum and support restrictions.
+
+The original columns have rank at least 115 for generic diagonal entries.
+For reproducibility, for this test use the first 14 entries of
+\begin{equation}\label{jacrankpoint}
+               (0,7,10,17,11,14,17,4,1,15,8,4,16,11,8,13,0,17,4,3)
+\end{equation}
+from left to right.
+Use $z=1,\ldots,150$, $f_0=1$, $f_1=z^{101}$, recording the two components on separate rows.
+Elimination modulo 65521 gives 115 unit pivots, as computed in \texttt{jacobi\_rank.py}.
+A minor nonzero modulo this integer is nonzero over the reals, so the same minor is a nonzero polynomial in the potentials.
+Consequently every column in \eqref{jacordinarycol} belongs to the original span for generic entries, with coefficients rational in the potentials by solving on this minor.
+
+
+Here is how we will use this rank calculation.
+Suppose that on the patch the full resolvent has entries $f_i g_j$ for $i\le j$ with $w=1$.
+We have in mind unit hopping, as in \eqref{jacreclocal}.
+Use either $C_{ij}=0$ or $C_{ij}=f_i(g_j-c f_j)$ throughout the patch for some scalar function $c$.
+Put
+\begin{equation}\label{jackernels}
+ A_{ij}=f_i g_j-C_{ij},\qquad
+ K_{ij}=2 A_{ii} A_{jj}+(f_i g_j)^2-C_{ij}^2 .
+\end{equation}
+Then
+\begin{equation}\label{jacdiff}
+        A_{i,i+1}-A_{i-1,i}
+                \in\operatorname{span}\{A_{jj},K_{jk}:j\le k\}
+                              \qquad(-m+3\le i\le n-3),
+\end{equation}
+with coefficients rational in the potentials alone.
+Indeed for $F_h=0$ and $C_{ij}=0$,
+\[
+                       \sum h_{ij}K_{ij}=-H_h(f,g).
+\]
+This follows by polarization, subtracting half the vanishing sum of
+$f_i^2 g_j^2+4 f_i g_i f_j g_j+f_j^2 g_i^2$ with coefficients $h_{ij}$.
+In the second case $\sum h_{ij}K_{ij}=-c H_h(f)$, by expanding and using the first polarization of $F_h=0$.
+Thus the representation of \eqref{jacordinarycol} gives \eqref{jacdiff}, since the polarization of $f_i f_{i+1}$ differs from $f_i g_{i+1}$ by the same constant $1/2$ on every bond.
+All these identities allow rational functions of $z$ for the initial data.
+
+\subsection{A patch containing an endpoint of the tested separation}
+
+For $(m,n)=(9,10)$ place the endpoint at site zero, with the exterior on the left.
+For $i\le j$ take
+\[
+     c=g_0/f_0,\qquad C_{ij}=
+        \begin{cases}
+           f_i(g_j-c f_j)&j<0,\\
+           0& j\ge0 ,
+        \end{cases}
+\]
+and define $A,K$ by \eqref{jackernels}.
+Use the columns
+\begin{equation}\label{jacintcols}
+                      w^2,\qquad w A_{ii},\qquad K_{ij}\quad(i\le j)
+\end{equation}
+as rational functions of the initial data and $z$, allowing arbitrary $w$.
+We claim that their span includes
+\begin{equation}\label{jacsidediff}
+        w(A_{i,i+1}-A_{i-1,i})\qquad(-m<i<n,\ i\ne0)
+\end{equation}
+with coefficients rational in the potentials alone.
+We prove the dimension upper bound 208 also for the enlarged list.
+
+For this purpose we need a refinement of \eqref{jacquartdim}.
+Use the vectors
+\[
+             e_-= \mathbf 1_{i<0} R_i^2,\qquad
+             e_+= \mathbf 1_{i>0} R_i^2,\qquad
+             L_\pm=h[e_\pm,e_\pm].
+\]
+We claim the joint map $h\mapsto(F_h,L_-,L_+)$ has rank at most $170$.
+Since the first component costs at most 141 dimensions, suppose $F_h=0$.
+We have
+\begin{equation}\label{jacLRdeg}
+                 \deg L_-\le2m-4,\qquad \deg L_+\le2n-4 .
+\end{equation}
+Indeed $E_+=\Omega^2 e_+=U^2+\delta_+$ and $E_-=\Omega^2 e_-=V^2+\delta_-$ with both remainders bounded at infinity.
+For example on $i>0$, $(U_i-V_i)^2-U_i^2=O(1)$, and on $i\le0$ we have $U_i^2=O(1)$.
+Since $h[U^2,U^2]=0$, this gives $h[E_+,E_+]=O(z^{2n})$.
+The other estimate follows by reflection.
+
+There are three additional scalar relations on these polynomials.
+Write $d=z-v_0$, $a=U_1=d-U_{-1}$, $b=V_1$, so $a-b=\Omega$.
+With $[z^{-1}]$ denoting the Laurent coefficient at infinity, they are
+\begin{equation}\label{jacLRres}
+    [z^{-1}](a L_--b L_+)=
+    [z^{-1}]z(a L_--b L_+)=
+    [z^{-1}](a^2 L_--b^2 L_+)=0 .
+\end{equation}
+To verify these relations let $P$ just here be the solution with $P_0=1,P_1=0$.
+Thus $P+aR=U$ and $P+bR=V$.
+Define
+\[
+     X=a e_-+b e_+,\quad Y=a^2 e_-+b^2 e_+,\quad
+     D=PR+X,\quad J=P^2-Y .
+\]
+Then $D=O(z^{-1})$, $J=O(1)$ entrywise.
+For instance to the left the entries are $U_i R_i$ and $U_i^2-2a U_i R_i$, and the right side uses $V,b$.
+The form $h$ vanishes on every pairing of $R^2,PR,P^2$.
+In particular $h[e_-,e_+]=-(L_-+L_+)/2$.
+Expansion gives, with $p=h[e_-,PR]$,
+\[
+ \frac{h[D,D]}{\Omega}=2p+aL_--bL_+=O(z^{-3}).
+\]
+This proves the first two relations since $p$ is polynomial.
+Similarly
+\begin{align*}
+ \frac{h[D,J]}{\Omega}
+    &=h[e_-,P^2]-(a+b)p
+           -(a^2+ab/2)L_-+(b^2+ab/2)L_+\\
+    &=h[e_-,P^2]-\tfrac12(a^2 L_--b^2 L_+)+O(z^{-2}).
+\end{align*}
+The left side is $O(z^{-2})$, proving the third.
+The three conditions are independent even on $L_-$ alone.
+Indeed the coefficient vectors there are equivalent by row operations to those for $s,zs,s^2$ with $s=U_{-1}$.
+On testing against $1,z,z^2$ their determinant is $v_{-1}-v_{-2}$, since
+\[
+       s=z^{-1}+v_{-1}z^{-2}+(v_{-1}^2+1)z^{-3}
+                    +(v_{-1}^3+2v_{-1}+v_{-2})z^{-4}+O(z^{-5})
+\]
+by \eqref{jacreclocal}.
+Thus the extra dimensions are at most $(2m-3)+(2n-3)-3=29$, proving the claim.
+
+It remains to show that if $F_h=L_-=L_+=0$, then $\sum h_{ij}K_{ij}$ already belongs to the span of the diagonal columns $w A_{ii}$ and the differences \eqref{jacsidediff}.
+Write $u=f_0$, $\chi_i=\mathbf 1_{i>0}$, so $g=c f-w R/u$.
+Expanding \eqref{jackernels} gives
+\begin{align}
+  \sum h_{ij}K_{ij}
+       &= 3 c^2 F_h(f)-2 c w S(f)/u+w^2 T(f)/u^2,\label{jacintdecomp}\\
+  S(f)&=\sum_{i\le j}h_{ij} f_i^2 f_j R_j
+                                       +2h[\chi f R,f^2],\notag\\
+  T(f)&=\sum_{i\le j}h_{ij}
+           \left(\chi_j f_i^2 R_j^2
+                +2\chi_i f_i R_i f_j R_j\right).\notag
+\end{align}
+At $u=0$, $f$ is a multiple of $R$, and $S,T$ vanish since all pairings of $e_-,e_+$ are zero.
+Thus $H=-2S/u$ is quadratic and $T/u$ is linear, both polynomial in the initial data and $z$.
+
+We show that $H$ satisfies \eqref{jacquadtest}.
+The first sum in $S$ equals $uH_h(f)/2$ by polarization of $F_h=0$.
+For the second use $f=\alpha U+\beta' V$, $u=\alpha+\beta'$ and
+\[
+            \Omega\chi f R=\alpha E_+ +u\,Z,
+                \qquad Z=\chi (U-V)V=O(1).
+\]
+The polynomial in $\alpha,\beta'$ given by $h[E_+,f^2]$ has bounded coefficients at infinity.
+In fact $h[E_+,U^2]$ is bounded by expanding $0=h[E_+,E_+]$ and using $E_+=U^2+\delta_+$.
+We get the same assertion for $h[E_-,V^2]$.
+Since $\delta_++\delta_-=-2UV$, the vanishing pairings of $U^2,UV,V^2$ then bound $h[E_+,V^2]$.
+The mixed term $h[E_+,UV]=h[\delta_+,UV]$ is bounded directly.
+Also $h[E_+,f^2]$ vanishes at $u=0$, so division by $\alpha+\beta'$ preserves boundedness of the coefficients.
+Consequently
+\[
+            h[\chi f R,f^2]/u
+                    =\Omega^{-1}h[Z,f^2]+O(z^{-1})
+\]
+coefficientwise.
+This has mixed coefficient $O(z^{-1})$ since $UV=O(1)$, and the other coefficients satisfy the required degree bounds.
+This proves \eqref{jacquadtest} for $H$.
+
+Take $a_i,b_i$ in \eqref{jacquad} for $H$.
+Subtract $\sum_i a_i w A_{ii}+\sum_i b_i w A_{i,i+1}$ from \eqref{jacintdecomp}.
+The $cw$ terms cancel, leaving $w^2 P_1(f)/u$ with $P_1$ linear and polynomial.
+Use $f=U$, $g=V/\Omega$.
+Here $w=1$, the $A$ entries used in the subtraction are $O(z^{-1})$, and $K_{ij}=O(z^{-2})$ since $U_i V_j/\Omega=O(z^{-1})$ for $i\le j$.
+Thus $P_1(U)=O(z^{-1})$.
+
+Next use $f=V$, $g=-R$, again with $w=1$ but now $c=0$.
+We have $T(V)=O(z^{-2})$.
+Indeed the second sum there uses only $i,j>0$, where $V_i R_i=O(z^{-1})$.
+For the first one use boundedness of $h[V^2,E_+]$ and
+\[
+        V_j^2(E_+)_i=O(1)\qquad (i\le j),
+\]
+then divide by $\Omega^2$.
+All diagonal $A$ entries are $O(z^{-1})$.
+For each bond to the right, including the first, $A_{i,i+1}=-V_i R_{i+1}=-1+O(z^{-1})$, and on the left these entries vanish.
+This proves $P_1(V)=\sum_{i\ge0} b_i+O(z^{-1})$.
+Since $U_1-V_1=\Omega$, boundedness of the difference $P_1(U)-P_1(V)$ forces the coefficient of $f_1$ to vanish.
+The remaining polynomial is zero by the bound at $U$.
+It follows also that $\sum_{i\ge0} b_i=0$, hence $\sum_{i<0} b_i=0$ by \eqref{jacquad}.
+Thus on each side the sum of the bond terms is a combination of the differences \eqref{jacsidediff}, as required.
+
+The enlarged list now has dimension at most $170+20+17+1=208$.
+For the original columns \eqref{jacintcols} use all 20 entries of \eqref{jacrankpoint}, $z=1,\ldots,300$, $f_0=g_0=1$, $f_1=z^{101}$, $g_1=z^{401}$.
+The same modular elimination gives 208 unit pivots.
+This proves \eqref{jacsidediff} belongs to the original span with rational coefficients, as claimed.
+
+
+\subsection{Recovering the missing exchange tests}
+
+We prove Theorem~\ref{th:jacconst} by the argument of Theorem~\ref{th:jacdyn}.
+For Lemma~\ref{lem:jacfreq} take $y-x\ge40$.
+In the entanglement argument these two sites are in opposite strips. For the commutator they are at the prescribed separation, and for the frequency measures one lies in $I_{\lfloor L/4\rfloor}$ and the other in $D_+$. In all three uses their distance eventually exceeds 40.
+The preparation estimates \eqref{jacdyngood}, \eqref{jacdynoverlap} still hold, with the product of the central hoppings now deterministic.
+As before write $W=e^{AL}$, with $K=K_0'$ to be chosen large after all fixed exponents of $W$.
+
+We give the probability control of the rational coefficients just obtained.
+Apply the two patch calculations in either orientation with diagonal entries $v_i/\g$, so the hopping after division by $\g$ is one.
+Require the nonzero minors used there to have modulus at least $W^{-1}$ and remove the null sets of the genericity conditions.
+The failure probability is at most $C^{|J_L|} W^{-c}$, simultaneously for all patches and class strings.
+Indeed for each minor we have a fixed nonzero polynomial in the scaled diagonal entries by the modular calculation.
+For fixed classes these variables obey \eqref{main:holder} with a uniform constant since the longitudinal coefficients are bounded away from zero and scaling is by $1/\g$.
+A nonzero polynomial of fixed degree in a fixed number of such variables has probability at most $C s^c$ of modulus below $s$ for $0<s\le1$.
+To verify this use induction on the number of variables.
+Except on the event that its leading coefficient in a chosen variable has modulus below $\sqrt s$, factor the polynomial in that variable over $\C$.
+A sublevel point is within $s^{1/(2d')}$ of one of the $d'$ roots if the degree in that variable is $d'>0$.
+Apply \eqref{main:holder} conditionally and the induction bound to the leading coefficient.
+Constants are uniform here since the polynomials are fixed.
+On the required event the rational coefficients and their entry derivatives through order three are bounded by $W^C$ by the fixed sizes, the minor bounds and boundedness of the unscaled entries.
+
+Suppose all derivatives of orders one through seven of the sum $F$ in \eqref{jacdynfreq} in the available coordinates are at most $\epsilon=W^{-B_1}$ in modulus.
+Use $B,D,Y,\mathcal L$ and $[\cdot]_3$ from the proof of Lemma~\ref{lem:jacfreq}, so the derivatives in $[\cdot]_3$ are only in $v_x$.
+In place of the derivatives in $t_j$ we have for all $i,j$
+\begin{equation}\label{jacdonly}
+       [\mathcal L(Y)]_3+[D_{ii}]_3+
+          [\partial_{v_i}\partial_{v_j}\mathcal L(Y)]_3
+                                                    \le W^C\epsilon .
+\end{equation}
+Indeed the same two on-site changes isolate $\mathcal L(Y)$, and all subsequent derivatives in the potentials of this sector are available.
+
+The kernels underlying these estimates are exactly \eqref{jackernels}.
+For the unscaled resolvent write $C^0=G^{S_-}+G^{S_+}$ with $S_-,S_+$ as in \eqref{jacdyndiag}.
+Polynomial cancellation and differentiation on the fixed contours give
+\begin{align*}
+ D_{ij}&=\mathcal L\big(Y(G_{ij}-C^0_{ij})\big),\\
+ \partial_{v_i}\partial_{v_j}\mathcal L(Y)
+  &=2\mathcal L\big(Y\big[2(G_{ii}-C^0_{ii})(G_{jj}-C^0_{jj})
+                                  +G_{ij}^2-(C^0_{ij})^2\big]\big).
+\end{align*}
+In fact $\partial_{v_i}Y=2Y(G_{ii}-C^0_{ii})$ by the two exterior determinants, and the two restrictions are disjoint.
+For the scaled problem use $\g G,\g C^0$ at argument $z/\g$.
+The tridiagonal cofactor formula gives $\g G_{ij}=f_i g_j$ for $i\le j$ with $w=1$, by using the prefix and suffix solutions and their determinant identity at a cut.
+On the left of $x$ the left exterior resolvent uses the same left solution and the right solution vanishing at $x$, namely $g_j-(g_x/f_x)f_j$.
+This proves the form of $C$ used above, first as an identity off the zeros of the denominators and then as a rational identity.
+The right exterior uses the reflected convention.
+Inside $[x,y]$ the exterior matrix is zero.
+
+Put $J_i=\g D_{i,i+1}$ for the moment, unrelated to the on-site disorder coordinates.
+For every site $i$ with three neighbors on each side in any one of the intervals ending at $x$, from $x$ to $y$, or beginning at $y$, we obtain
+\begin{equation}\label{jacdeltaJ}
+                       [J_i-J_{i-1}]_3\le W^C\epsilon .
+\end{equation}
+Indeed slide the patch of length 14 within that interval so the site is at least three places from either end of the patch.
+Apply \eqref{jacdiff} inside the residues and use \eqref{jacdonly}.
+At $x$ the exterior formula for a patch ending there still gives the correct entries since the subtracted solution vanishes there.
+For sites within two places of $x$ or $y$, except the two endpoints themselves, \eqref{jacdeltaJ} follows by the patch of length 20 placed at that endpoint and \eqref{jacsidediff}.
+All estimates include three entry derivatives by the bounds on the rational coefficients and ordinary product differentiation.
+
+At the two physical ends the first and last few $J_i$ are already negligible.
+For example for $i\le j<x$ we have
+\[
+          G_{ij}-C^0_{ij}=t_{x-1} G^{S_-}_{i,x-1} G_{xj}.
+\]
+The exterior determinant cancels against one in $Y$.
+Thus the contour proof of \eqref{jacdynweight} gives $[D_{ij}]_3\le W^C\g^{2x-i-j}$.
+Use this on the first three bonds and the reflected bound on the last three.
+Taking $K$ sufficiently large compared with $B_1$ gives $[J_i]_3\le\epsilon$ there.
+Consequently by \eqref{jacdeltaJ} all the bonds to the left of $x$ and all those to the right of $y$ satisfy $[J_i]_3\le W^C\epsilon$.
+
+Only a common value between $x$ and $y$ remains to be estimated.
+Consider $\mathcal L(Y)$ as a function of all $v_i,t_i$ whether or not the latter are random.
+It is homogeneous of degree $-1$ under simultaneous positive scaling by change of variable in the residues.
+Hence by \eqref{jacdyndiag}
+\[
+       4\sum_i J_i
+               =-(1+2(y-x))\mathcal L(Y)-2\sum_i v_i D_{ii}.
+\]
+The right side satisfies the bound $W^C\epsilon$ including three derivatives.
+The same is now true of the mean of the $J_i$ between $x$ and $y$, hence of every $J_i$ by \eqref{jacdeltaJ}.
+
+This proves all the initial diagonal and neighboring bounds used in \eqref{jacdynrecover}.
+The rest of the argument up through \eqref{jacdynB} and the polynomial test is unchanged.
+In particular it yields $\epsilon\ge W^{-C}$ with an exponent independent of $B_1$ and $K$.
+Choose $B_1$ larger than this exponent, then $b_1=B_1+7$, then $b_0$ and $K$ as in the proof of Theorem~\ref{th:jacdyn}, ensuring also the required comparison of $K$ with $B_1$.
+The conversion to probability for \eqref{jacdynfreq} uses seven orders of derivatives instead of six and has the same bound with changed constants.
+Since the spectral estimates, patch tests and spatial conditions have the stated probability costs for sufficiently large $A$ after these choices, this proves Theorem~\ref{th:jacconst}.
+
+\section{One longitudinal field per physical spin and fixed exchange}\label{sec:jaccell}
+
+We now give a class in which the only random terms are the individual longitudinal fields on a chain of two-state spins.
+The exchange can change several of the physical spins in a single step and preserves their total magnetization.
+There are conserved local functions of the spins.
+We start with the conditions on groups of adjacent spins that allow such an example.
+
+Use a fixed cell alphabet with $r\ge2$ two-element classes as in Section~\ref{sec:jacdyn}.
+At cell $i$ replace $h_i Z_i$ by $\sum_{c=1}^d h_{i,c} Z_{i,c}$ with fixed $d$ and diagonal contractions.
+Let $z_i(\tau,\mu)\in\R^d$ be the vectors of their joint values.
+Use the line segments $S_i(\tau)$ joining the two values in each class and the directions $a_i(\tau)=z_i(\tau,1)-z_i(\tau,0)$.
+Assume for a fixed $\kappa>0$ that
+\begin{enumerate}
+\item different segments at a cell have distance at least $\kappa$,
+\item for any two different classes at a cell, the matrix with the two directions as rows has smaller singular value at least $\kappa$.
+\end{enumerate}
+Take \eqref{main:holder} for every $h_{i,c}$ conditionally on all other coordinates.
+Keep the fixed diagonal interactions of Section~\ref{sec:jacmob}, and exchange of the mobile occupations on consecutive cells with constant amplitude $\g$.
+In particular the diagonal of the one-particle matrix has entries $a_i(\tau_i)\cdot h_i+v_i^0(\tau)$, where $h_i$ now denotes the vector of fields in the cell.
+The interactions are independent of the fields.
+
+\begin{theorem}\label{th:jaccell}
+The localization and spacing conclusions of Theorem~\ref{th:jacmob} hold with $n$ counting cells, using all the individual field derivatives in \eqref{jacmoblla}.
+All the dynamical and spectral conclusions of Theorem~\ref{th:jacdyn} hold with cell distances and inputs as in \eqref{jacdyninput}.
+\end{theorem}
+
+\begin{proof}
+For two levels in one sector choose in each cell a coordinate where $|a_i(\tau_i)_c|\ge\kappa/\sqrt d$.
+Conditioning on all unchosen coordinates, Theorem~\ref{th:jacobi} gives the assertion as in Theorem~\ref{th:jacmob}.
+For different sectors take a cell with different classes.
+At a simple level within either sector the vector of expectations of the field matrices lies in the segment of the corresponding class.
+These vectors therefore differ by at least $\kappa/\sqrt d$ in some coordinate.
+For the value test sum over this coordinate, using the one-variable argument of \eqref{jacsub} for the two one-particle sums and their scalar parts as in the proof of Lemma~\ref{lem:jacfreq}.
+The cost is $C^n w^\beta$.
+The spectra within each sector have already been shown simple almost surely, which suffices for that argument.
+This proves \eqref{jacmoblla} with all the indicated derivatives.
+
+The proof of localization now uses all the coordinates at a cell in the grids.
+At an ordinary differing cell one can choose a field with difference of bare coefficients at least $\kappa/\sqrt d$ by the two assumptions.
+The same applies at the ordinary starting points for the comparisons in the wings.
+At the center use the derivative bound in \eqref{jacmobtests}, where a field now refers to one of these coordinates.
+The number of coordinates per assignment and the sum of their norm bounds increase by at most a fixed factor, and the proof of Theorem~\ref{th:jacmob} applies unchanged with adjusted constants.
+
+For the dynamics we use Lemma~\ref{lem:jacfreq} with the following specification at $x,y$, still with $y-x\ge40$.
+There must be classes $c_x\ne\tau^1_x$, $c_y\ne\tau^1_y$ such that for every $a>1$
+\begin{equation}\label{jactwoclass}
+                       \tau^a_x=c_x\quad\text{or}\quad\tau^a_y=c_y .
+\end{equation}
+By the second assumption a bounded linear combination of the derivatives at $x$ varies the potential for $\tau^1_x$ at unit speed and leaves that for $c_x$ fixed.
+Do likewise at $y$.
+The mixed derivative still isolates the desired sector, which is all that was needed from the simultaneous variations of the different potentials.
+For further derivatives in that sector use a single coordinate per cell as in the first paragraph.
+The same choice proves all the spectral and patch probability estimates by conditioning, including \eqref{jacdynoverlap} and the polynomial sublevel tests of Section~\ref{sec:jacconst}.
+Thus the proof of Lemma~\ref{lem:jacfreq} for constant exchange applies with \eqref{jactwoclass}.
+
+The four configurations of the purity and commutator calculations have just two possible classes at each selected cell.
+For the mean square of correlations use $c_y$ equal to the common class of the second pair at the exterior site of disagreement.
+For $c_x$ take the other class of the first pair at its differing site, or any different class if the first pair shares its entire class string and its two sums were combined.
+This verifies \eqref{jactwoclass} also for that use of the lemma and proves the assertions.
+\end{proof}
+
+\subsection{A number-conserving spin chain}
+
+Divide a chain of two-state spins into consecutive triples.
+Label the physical spins by bits with Pauli sign $2b'-1$ for bit $b'$.
+Take four classes on each triple with the indicated states of mobile occupation zero and one,
+\begin{equation}\label{jaccubepair}
+        000\longrightarrow001,\qquad
+        010\longrightarrow101,\qquad
+        011\longrightarrow111,\qquad
+        100\longrightarrow110 .
+\end{equation}
+Let $S_i^+$ send each left state in cell $i$ to its right state and annihilate the right states, $S_i^-=(S_i^+)^*$.
+For physical sites $j$ with Pauli signs $Z_j$ use
+\begin{equation}\label{jaccube}
+       H=\sum_j h_j Z_j + D
+             +\g\sum_i(S_i^+ S_{i+1}^-+S_i^- S_{i+1}^+),
+\end{equation}
+where $D$ can be zero or any of the fixed finite-range diagonal interactions on cells above. Thus at fixed classes the diagonal energy is affine in the mobile occupations.
+Assign each interaction on cells to its whole interval of physical spins.
+In particular an exchange term acts on an interval of six physical spins.
+Both orientations of each exchange preserve the number of physical ones, since every arrow increases that number by one.
+Every physical spin can change under the exchange.
+
+\begin{corollary}\label{cor:jaccube}
+For \eqref{jaccube} with \eqref{main:holder}, Theorem~\ref{th:jaccell} applies.
+In the commutator lower bound one can use actual one-spin Pauli $X$ operators on the two sides, with a positive fraction of the sites in each strip.
+In particular one can take independent longitudinal fields at the individual physical spins and all interactions deterministic.
+\end{corollary}
+
+\begin{proof}
+In bit coordinates the segments are three edges in distinct coordinate directions and one body diagonal.
+The edges are disjoint and the body diagonal meets the boundary only at its two remaining vertices.
+All directions are pairwise nonparallel.
+This proves both assumptions by finiteness and the invertible change from bits to Pauli signs.
+
+For each position in a triple the physical Pauli $X$ permutes the eight symbols.
+In exactly one of the four classes it stays within the class, exchanging the two symbols.
+In the other three it changes the class at either occupation.
+Use ordinary cells $x,y$ in opposite strips.
+In the commutator proof keep the initial classes fixed and also fix the two mobile labels at $x,y$.
+This fixes the two shifted classes.
+Whenever both classes change, the previous phase comparison applies with \eqref{jactwoclass}.
+Under two independent uniform mobile strings conditioned on these two labels, the probability of an exceptional difference of mode occupations is at most $16\cdot 3\cdot 2^{-L}$, by the unconditioned bound and the cost of conditioning.
+
+Thus the part of the normalized four-factor trace from changing both classes has exponentially small mean square, by convexity over these choices.
+The remaining part has modulus at most $1-(3/4)^2=7/16$ at all times.
+Except for an exponentially small fraction of times the first part has modulus at most $1/64$ simultaneously for all the pairs considered, by Markov's inequality and a union bound.
+Hence the squared commutator in normalized trace is at least $2-2(7/16+1/64)>1$ before the errors from conjugation and larger volumes.
+These errors can be made smaller than the fixed margin as in Theorem~\ref{th:speed}.
+
+For intervals ending partway through a triple the incomplete triples contribute just their independent on-site terms in the sense of tensor factors, by the assignment rule.
+A differing label on one of these spins gives an immediate field derivative for a spacing test.
+For the other comparisons the common incomplete labels cancel.
+The localization estimates pass to physical sites by multiplying lengths by three and adjusting fixed constants.
+Moving a cut within a triple changes the bounds on Schmidt norms by just a fixed factor, by decomposing into the at most four basis values of the spins moved across the cut and using the triangle inequality for Schatten norms in both directions.
+The left energy changes by at most two field terms, already controlled by the spin motion bounds.
+Thus the incomplete ends or a cut within a cell do not affect the asserted length scales.
+\end{proof}
+
+
+\subsection{Poisson statistics on complete triples}
+
+\begin{corollary}\label{cor:jaccubepois}
+For \eqref{jaccube} with fixed $D$ and iid bounded-density fields on the individual spins, all conclusions of Theorem~\ref{th:fixedindpois} hold on $n$ complete triples at sufficiently small fixed coupling.
+Use the full spectrum or a sector of $k_n$ physical ones with $k_n/(3n)\to p\in(0,1)$.
+Use the normalization of Section~\ref{sec:genpois} per cell, with charge the number of ones in the cell, and in the conditional statement use the fields of the first $\lceil L^7\rceil$ complete cells for the initial bins.
+\end{corollary}
+
+\begin{proof}
+We give the modifications to Theorem~\ref{th:jacpois}.
+In the full spectrum put $p=1/2$.
+For a sector the biased law on cells is the product of three bit laws of parameter $k_n/(3n)$.
+The charge differences generate $\mathbb Z$ and the density is interior.
+The reference and second-draw proof uses all three fields in each cell, with at most a fixed change in the counts of coordinates.
+In particular require the initial cells used for integration to have usable bins in all three fields.
+The probability of unusability of any of the three can be made less than $1/10$ by the bin estimates of Section~\ref{sec:tinyref}, decreasing the fixed lower bound on bin averages there if necessary.
+The proof of \eqref{tinysecant} applies to the three individual Pauli derivatives.
+The full covariance and the Schur complement are uniformly nondegenerate as in Section~\ref{sec:genpois}, by the positive contribution of the independent fields to the expected variance of the energy.
+In the phase estimate \eqref{genphase} use all pairs for the charge argument and any one pair differing in a single bit and its corresponding field for the interval bound \eqref{tinyinverse}.
+This proves the same small-interval formula with the new alphabet.
+
+For the rank argument take a fixed positive vector $\omega\in\R^3$ such that the eight values $\omega\cdot z_a$ are distinct and none equals $(2p-1)\sum_c\omega_c$.
+Such a choice avoids finitely many proper hyperplanes since $0<p<1$.
+At each ordinary cell take the linear combination with coefficients $\omega_c$ of the three gradient entries there.
+A skipped row on the actual coordinates gives an approximation on these combinations with the same coefficients and error multiplied by at most $\sum_c\omega_c$.
+Thus the alphabet and opposite-pattern argument of Section~\ref{sec:genpois} applies with these scalar values and their actual mean.
+For \eqref{tinydetect} and \eqref{tinyouter} use the original gradient entries themselves, with the pivots in Theorem~\ref{th:jaccell}.
+In particular the copy case has the same exclusion.
+The constant case is absent.
+Reflection about the mean can occur only for $p=1/2$ and is then the bitwise complement.
+
+To exclude reflection use \eqref{fieldrankexp} at regular cells, now taking the same linear combination of derivatives in \eqref{genR}.
+The isolated perturbation proof applies to each of the three coordinates.
+On three consecutive cells centered at $i$ use the two patterns
+\[
+                (001,001,000),\qquad (001,001,001).
+\]
+Only the first has a possible exchange touching $i$, and only on its right.
+For both bitwise complements neither bond permits exchange, by \eqref{jaccubepair}.
+The sum of the two reflected second-order responses therefore changes in magnitude by
+$2\omega_3/|D_{\sigma}-D_{\sigma'}|^2$ between the patterns, using the strong diagonal energies of the first pattern and its permitted exchange.
+The denominator is bounded above by a fixed constant because only a bounded number of sites change.
+At regular cells it is nonzero.
+This gives the separation in the rank proof of Theorem~\ref{th:jacpois}, uniformly also over the diagonal interaction within the stated bounds.
+
+Finally, the extreme-pattern bound in the initial prefix for the scalar combinations implies the same lower bound up to a constant on the maximum over the actual field columns there.
+Use these original columns for the minor and the integration of Section~\ref{sec:tinyend}.
+The proof with the first $J$ usable cells may replace all three fields in each such cell by uniform redraws with total variation cost at most $3J\epsilon_n$.
+The remaining summability, conditioning, marking and empirical arguments are unchanged.
+\end{proof}
+
+The mechanism throughout \eqref{jaccube} uses the conserved partition of each triple.
+It gives interactions between moving particles and conserved local variables in an original spin chain of strictly finite range.
+It leaves open the case of unrestricted collisions between moving particles.

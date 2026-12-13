@@ -1,3 +1,4 @@
+import Kpz.Inputs.PositiveDefinite
 import TauCeti.Analysis.Bochner.CharFun.Bochner
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 
@@ -14,17 +15,6 @@ import Mathlib.MeasureTheory.Measure.LevyConvergence
 
 open MeasureTheory Filter Topology
 open scoped ComplexConjugate ComplexOrder
-
-namespace Kpz.Inputs
-
-/-- Positive definiteness in the textbook sense: `Σ_{i,j} z_i \bar z_j φ(t_i - t_j)` is real
-and nonnegative for all finite families. -/
-def IsPosDef (φ : ℝ → ℂ) : Prop :=
-  ∀ (n : ℕ) (z : Fin n → ℂ) (t : Fin n → ℝ),
-    0 ≤ (∑ i, ∑ j, z i * conj (z j) * φ (t i - t j)).re ∧
-      (∑ i, ∑ j, z i * conj (z j) * φ (t i - t j)).im = 0
-
-end Kpz.Inputs
 
 namespace Kpz.Inputs
 

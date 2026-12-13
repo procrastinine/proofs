@@ -1,0 +1,688 @@
+\chapter{An arbitrary junction of exchange chains}\label{ch:junction}
+
+\section{Several exchange chains at an arbitrary finite system}\label{sec:star}
+
+We now bound transport out of a finite system without any assumption on its dynamics, level spacing or energy scale.
+For instance one can take a completely arbitrary Hamiltonian on $L$ spins, with no constraint on the strength or support of its terms within those spins.
+Attach disordered exchange chains to it.
+For sufficiently weak hopping on the chains, only $O(1+L/A)$ further spins need be included in the interacting system, up to a random error with an exponential tail.
+The total charge and energy that can move across a more distant cut are small in expectation, uniformly for \emph{all} times and lengths.
+Charge here refers to the occupation on the outer part of a chain, and the finite system can create or destroy particles.
+
+There are two changes to the hypotheses on the arms.
+We allow conditional field distributions as in \eqref{main:holder}, including singular distributions, and the hopping need only satisfy an upper bound.
+We first give a one-particle estimate with both these features.
+
+\subsection{One event for all positions of the endpoints}
+
+For a Jacobi matrix $T_\Lambda$ on a finite interval of a path use
+\[
+ G_\Lambda(i,k)=\sum_a |u_a(i)u_a(k)|,\qquad
+ G_*(i,k)=\sup_{\Lambda\ni i,k}G_\Lambda(i,k).
+\]
+Here $u_a$ are normalized eigenvectors.
+All restrictions are taken from one sample.
+The fields are bounded with \eqref{main:holder}, and $|t_i|\le 2\g$ with any fixed hopping profile, including zero.
+Phases can be removed on a path.
+
+\begin{lemma}\label{lem:starall}
+For any $0<\epsilon<1$, at sufficiently large $A$, for $D=|i-k|\ge1$,
+\begin{equation}\label{starall}
+       \Prob\{G_*(i,k)>e^{-(1-\epsilon)A D}\}
+                      \le C e^{-c A D}.
+\end{equation}
+In particular $\E G_*(i,k)\le C e^{-c A D}$.
+
+In fact the same event suffices for every finite Hermitian enlargement of any interval of the form $[i-l,k+r]$ with $0\le l,r\le D$, writing $i<k$.
+Allow changes in an old row only at sites of distance at least $D$ from both $i$ and $k$.
+Each such row may differ from its extension by zero by a vector of norm at most $e^{\epsilon A D/4}$.
+The estimate on $G$ holds for every orthonormal eigenbasis of the enlarged matrix, even at degeneracies.
+\end{lemma}
+
+\begin{proof}
+There are at most $(D+1)^2$ indicated short intervals, of lengths $m\le 3D+1$.
+Choose $0<\delta_1<\epsilon/1000$.
+By \eqref{jacder} and \eqref{jaclla}, except at cost $C e^{-c A D}$, simultaneously in these intervals,
+\begin{align}
+ \gap(T_\Lambda)&\ge e^{-\delta_1 A m},\notag\\
+ G_\Lambda(a,b)&\le e^{\delta_1 A m}
+                          \prod_{\min(a,b)\le j<\max(a,b)}|t_j|.
+                                                    \label{starcof}
+\end{align}
+In fact take $\xi=e^{-\delta_1 A m/2}$ in \eqref{jacder}.
+At each pole the residue of the resolvent entry is the corresponding cofactor divided by the derivative of the characteristic polynomial.
+The cofactor contains the indicated hopping product, times two determinants of size at most $C^m$ in absolute value.
+This proves the second bound, including the sum over poles.
+
+Write $u_a,\lambda_a$ for the old modes and energies, extending $u_a$ by zero, and $v_b,E_b$ for the new ones.
+Write $o_{ab}=\la u_a,v_b\ra$.
+For each changed old row $j$ denote its difference applied to $v_b$ by $q_{jb}$.
+The equation
+\[
+                 (E_b-\lambda_a)o_{ab}=\sum_j \overline{u_a(j)}q_{jb}
+\]
+implies, for $a\ne a'$,
+\[
+   \sum_b|o_{ab}o_{a'b}|
+       \le \sum_j\frac{\norm{q_{j\cdot}}_2}{|\lambda_a-\lambda_{a'}|}
+                        \big(|u_a(j)|+|u_{a'}(j)|\big).
+\]
+Indeed multiply by the difference of the old eigenvalues, subtract the two equations after multiplication by the other overlap, and use Cauchy--Schwarz.
+The norm of $q_{j\cdot}$ equals that of the row difference by Parseval.
+For $a=a'$ the sum of absolute products is one.
+Expanding the two new components in the old basis therefore bounds the increase in $G(i,k)$ by
+\[
+ \sqrt m\, e^{\delta_1 A m}\sum_j\norm{q_{j\cdot}}_2
+                   \big(G_\Lambda(i,j)+G_\Lambda(k,j)\big).
+\]
+All the distances on the right are at least $D$.
+Thus by \eqref{starcof}, including also the old $G_\Lambda(i,k)$, the result is at most $e^{-(1-\epsilon)A D}$ for sufficiently large $A$.
+
+Every finite interval containing $i,k$ is an allowed enlargement of its intersection with $[i-D,k+D]$.
+This proves \eqref{starall}, and $G_*\le1$ gives the expectation bound.
+\end{proof}
+
+We will use a cut after site $x$ in an arm numbered from one.
+Define, also at $x=0$,
+\begin{equation}\label{starZ}
+            Z_x=\sum_{1\le i\le x<k}\sqrt{k-i}\,G_*(i,k),
+                     \qquad \E Z_x\le C\g^c.
+\end{equation}
+To explain the weight, let $Q$ put the modes on successive sites in the layer order of Section~\ref{sec:impurity}, with any choice of $\xi\in[1/4,3/4]$.
+Use $P$ for the coordinate projection through $x$.
+Then in every arm length at least $x$,
+\begin{equation}\label{starcross}
+                         \norm{[P,Q]}_1\le C Z_x .
+\end{equation}
+For a mode $u$ provisionally assigned to the left by its layer, write $a=\sum_{i\le x}|u(i)|^2$.
+We claim that $\sqrt{1-a}\le C\sum_{i\le x<k}\sqrt{k-i}|u(i)u(k)|$.
+For $a\ge1/2$ use the lower bound $\sqrt{a(1-a)}$ on the sum.
+Otherwise, since the center is at most $x+3/4$,
+\[
+             \sum_{i\le x}(x+1-i)|u(i)|^2\ge 1/4.
+\]
+Multiply by $1-a$ and take square roots.
+The reflected argument applies on the other side, since a center assigned there is at least $x+1/4$.
+Thus the sum of norms of the components on the wrong side under this assignment is at most $C Z_x$.
+By tracing $P$, the count assigned to the left differs from $x$ by no more than the sum of the squares of these norms.
+Switch just this many assignments to get the actual cut in layer order.
+The trace norm of the commutator is bounded by the resulting sum of column norms, proving \eqref{starcross}.
+
+
+\subsection{The radius depends on dimension alone}
+
+Let $p$ be any fixed positive number of arms.
+At their common end place a system of dimension $d$ with any Hermitian Hamiltonian $K$.
+For each arm $a$ take the free spin chain $H_a^0$ of \eqref{grainH}, with its own fields and hoppings.
+We use lengths $\mathbf n=(n_1,\ldots,n_p)$, allowing zero, and take
+\begin{equation}\label{starH}
+        H_{\mathbf n}= K+\sum_a H_a^0+
+             \sum_{a:n_a>0}(B_a S^+_{a,1}+B_a^\dagger S^-_{a,1}).
+\end{equation}
+The $B_a$ are arbitrary matrices on the common system, with $\norm{B_a}\le1$ for the moment.
+There is no bound on $\norm K$.
+Take any $|t_{a,i}|\le 2\g$ and bounded fields with the uniform conditional concentration bound \eqref{main:holder} on the whole collection.
+We can condition on all the other data of the Hamiltonian, provided this concentration hypothesis still holds.
+Write $d(x)$ for the distance of a site to the common system, treated as site zero, and use graph distance for balls.
+
+\begin{theorem}\label{th:star}
+Fix $0<b\le10^{-3}$.
+There are constants $C,c,r_0>0$ depending only on $p,b$ and the disorder bounds such that for all sufficiently large $A$ the following holds.
+There is a positive integer $R$ with
+\begin{equation}\label{starR}
+    \Prob\{R>r\}\le C e^{-c A r}
+              \qquad\left(r\ge r_0+C\,\frac{\log d}{A}\right).
+\end{equation}
+Almost surely, simultaneously in all lengths, a change of basis $U$ leaves an inner system consisting of the original one and at most $C R$ spins on each arm.
+In label coordinates,
+\begin{equation}\label{starnormal}
+     U^* H_{\mathbf n} U =\sum_{\textup{exterior }k}\lambda_k n_k+ M(\eta).
+\end{equation}
+Here $\lambda_k$ are the corresponding free energies of the arms, and $M(\eta)$ is an inner matrix controlled by the exterior occupation list.
+The spectra for lists differing last in layer $j$ are at distance at least $7e^{-b A j}$.
+For $l\ge R$ the matrix $M$ can be approximated, to error $e^{-.99 A l}$, using only the occupations through layer $l$.
+All modes through $l$ occupy positions at distance at most $4(l+1)$ from the center on their respective arms.
+Both conjugations satisfy \eqref{imploc} with $p_x=2+d(x)$, allowing sample dependent constants.
+At a specified arm site with $d(x)\ge C(r_0+C\log d/A)$, the all-time occupation estimate \eqref{impmem} holds simultaneously in all lengths containing the site except at cost $C\g^c$.
+
+One may allow an arbitrary Hermitian contact on the common system and all the first sites jointly, of \emph{any} norm.
+In this case absorb these sites into the common system.
+The estimates hold outside the enlarged system, increasing $r_0$ by a constant.
+\end{theorem}
+
+\begin{proof}
+We give the details of the changes to the reduction in Sections~\ref{sec:impurity} and \ref{sec:grain}.
+All constants below can be chosen independently of $K$.
+For the last assertion of the theorem, absorption increases $d$ by at most $2^p$ and leaves only the weak hopping across the next bonds.
+There are just $2^p$ choices of arms present.
+Conditioning on the absorbed site fields preserves the required bounds.
+
+Fix an integer $r$ in \eqref{starR}.
+Use
+\[
+                   b_1=\beta b/100,\qquad \delta=10^{-6} b_1 .
+\]
+On each arm impose \eqref{impfinite} from length $\lfloor r/4\rfloor$ with this $\delta$, for the unshifted matrix.
+This is possible at cost $C e^{-c A r}$ by the cofactor argument of \eqref{starcof}, using also its product bound in each such length.
+Choose $\xi$ and the layer ordering as before.
+We have \eqref{imptailmatch} without a lower bound on hopping.
+Indeed for each pair of consecutive lengths the comparison first gives the match up to sign.
+Choose the sign in each new length to agree with its predecessor for every matched mode, and any real sign for new modes.
+Then the errors sum as before.
+The upper bound in \eqref{impampl} for the absolute amplitude, the concentration \eqref{impcenter} with $b_1$, and both upper tail estimates following it apply unchanged.
+They use only upper bounds on hopping.
+On different arms use separate Jordan--Wigner orders starting at the common system, so the operators of different arms commute.
+Even for completely arbitrary $B_a$, the terms truncated through layer $j$ act on the union of the corresponding prefixes and the common system.
+
+For separation \eqref{impsep}, use the same truncation $h=\lfloor j/3\rfloor$ and shortening at $8j$ on every arm.
+Vary a field in an arm with a discrepancy in layer $j$.
+Take the two tests \eqref{jacnested} and \eqref{impsteep} with $\delta,b_1$ in place of $\delta,b$.
+The conditional estimate \eqref{jacsub} gives the required exponentially small cost.
+As in the proof of \eqref{impsteep}, failure to find a slope of size $e^{-b_1 A j/6}$ at $i\ge j/2$ bounds every weighted entry of the signed spectral sum $B$ on this terminal interval by
+\[
+       C^{16j} e^{\delta A j-b_1 A j/12}.
+\]
+For $i,k$ in this interval write $T_{ik}$ for the product of the absolute hoppings between them.
+If $T_{ik}\ge e^{-b_1 A j/30}$, divide the bound by $T_{ik}$.
+Otherwise use \eqref{starcof} in the shortened arm, with exponent $\delta A m$ in length $m\le8j$, giving
+$|B_{ik}|\le e^{8\delta A j}T_{ik}$ directly.
+Thus even at a zero bond all entries of this submatrix have modulus at most $e^{-b_1 A j/40}$.
+By concentration of the discrepant mode this is impossible.
+
+Use bins of length $e^{-b_1 A j/3}$ for the selected field.
+The derivatives of the inner matrix through $h$ have the same bound as before with $b_1$ in place of $b$, since $K$ is constant and only the contact amplitudes and free energies vary.
+For each selection of the sets and indices in \eqref{impdiff}, two eligible points within one bin giving modulus at most $10e^{-b A j}$ are consequently within $C e^{-(b-b_1/6)A j}$ of one another.
+This comparison uses the min--max principle and works also at a multiple inner level.
+The total cost of these tests for the layer is bounded by
+\[
+        C d^2 \exp\!\big(Cj+A j[b_1/3-\beta(b-b_1/6)]\big).
+\]
+Indeed the number of modes is at most $4p(j+1)$, the number of possible shortened length tuples is polynomial, and each of the two inner indices costs at most $d e^{Cj}$.
+Choosing $C$ sufficiently large in the lower bound on $r$ makes the sum at most $C e^{-c A r}$.
+This proves \eqref{impsep} simultaneously for the lengths in question.
+
+It remains to control the change in the inner matrix without a norm bound on $K$.
+On a prefix write $H_0$ for the Hamiltonian just before the step and $\Delta$ for the attachment increment.
+Write $P_i,P'_i$ for the corresponding spectral groups before and after the step and $T=\sum_i P'_i P_i$.
+By the projection comparison in \eqref{smallstep}, using $d e^{Cj}$ for dimension and $\norm\Delta\le e^{-.997 A j}$, we have
+$\norm{T-1}\le e^{-.994 A j}$, decreasing the exponent slightly if necessary to allow fixed factors.
+Moreover
+\[
+          [H_0,T]=-\sum_i [\Delta,P'_i]P_i,\qquad
+          \norm{[H_0,T]}\le 2d e^{Cj}\norm\Delta .
+\]
+The inverse square root series on $\norm{T^*T-1}<1/2$ gives
+$\norm{[H_0,(T^*T)^{-1/2}]}\le C\norm{[H_0,T]}$ by the product rule.
+Thus for the polar unitary $W_j$,
+\[
+ \norm{W_j^*(H_0+\Delta)W_j-H_0}
+              \le \norm{[H_0,W_j]}+\norm\Delta
+              \le C d e^{Cj}\norm\Delta .
+\]
+This proves the inner estimate of \eqref{impnormal}, with room to spare.
+The unitary estimate follows by \eqref{impV} as before, taking $A$ and the constant in \eqref{starR} sufficiently large.
+Comparison \eqref{impcompare} for $V_j$ follows from the same projection argument since the two systems share $K$.
+For convergence of each fixed inner prefix as lengths increase it suffices to use continuity at this fixed $K$.
+Summing the uniform tails gives \eqref{starnormal} and its asserted approximation.
+The last differing layer estimate follows by summing the attachment norms after the separation test.
+
+We can take $R$ to be the first successful $r$ from the indicated threshold.
+The construction uses only countably many tests, with choices of signs and rounding as above.
+Enlarging constants for rounding gives \eqref{starR}.
+The basis change is the product of the separate $\Gamma(Q)$ on the arms followed, in the order of factors, by the rotation $V$ of \eqref{impnormal}.
+For \eqref{impQ} use \eqref{starall} with $\epsilon=1/10$ and sum over pairs with $|i-k|\ge(C/A)\log(2+\max(i,k))$.
+The argument by centers in Section~\ref{sec:impcode} then applies to each arm.
+The spin locality proof there uses just a single arm for the strings, while $V$ has approximants on balls of radius $4(l+1)$.
+The same composition proof works, since a ball of radius $l$ has at most $C p(l+1)$ spin sites and the factor $d^2$ for the common system can be included in the random prefactor.
+
+Finally for the site assertion choose a fixed $r$ at the threshold.
+By Lemma~\ref{lem:starall}, except at cost $C\g^c$, the sum of $G_*(x,i)$ for $i\ne x$ along its arm is at most $C\g^c$, by Markov's inequality.
+There is then a normalized mode with squared component at $x$ at least $1-C\g^c$.
+Indeed $\sum_u |u(x)|^2(1-|u(x)|^2)\le\sum_{i\ne x}G_*(x,i)$.
+The center of this mode is at distance at least $d(x)/2$.
+It is exterior for the stated choice of $x$.
+The comparison at both times in Theorem~\ref{th:lead} proves the result.
+\end{proof}
+
+
+\subsection{Energy, occupation and entanglement at a cut}
+
+Fix one arm and a cut after $x\ge0$ of its sites.
+The outer side consists of its sites strictly beyond $x$.
+Let $N_{>x}$ be their total occupation and $H_{>x}^0$ the sum of the free terms supported there, omitting the crossing bond.
+For either observable $F$ define
+\[
+      \mathcal J_x(F)=\sup_{\mathbf n,t}\norm{e^{itH_{\mathbf n}} F e^{-itH_{\mathbf n}}-F}.
+\]
+The supremum uses all finite lengths containing the cut.
+The estimate is on the net change, so oscillations can occur without increasing the bound.
+
+\begin{theorem}\label{th:starflow}
+In Theorem~\ref{th:star} one can use the same $R$ for the following bounds at every cut.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For both choices of $F$,
+\begin{equation}\label{starflow}
+         \mathcal J_x(F)\le C\big(Z_x+R\one_{\{x\le C R\}}
+                                          +e^{-c A (x+1)}\big).
+\end{equation}
+In particular, with $R_0=r_0+C\log d/A$ for suitable constants,
+\begin{equation}\label{starflowmean}
+          \E \mathcal J_x(F)\le C\big(\g^c+R_0\one_{\{x\le C R_0\}}\big).
+\end{equation}
+\item For every eigenvector in all lengths and every entropy order at least $1/2$, the entropy across this cut is at most
+\[
+              C\big(Z_x+R\one_{\{x\le C R\}}+e^{-c A(x+1)}\big).
+\]
+For any pure input, let $S_{1/2}(t)$ denote the order $1/2$ entropy after evolution for time $t$.
+For $|t|\le T$, with $L=\max(R,\lceil C\log(2+T)/A\rceil)$, we have
+\begin{equation}\label{starent}
+  S_{1/2}(t)-S_{1/2}(0)
+        \le C\big(Z_x+L\one_{\{x\le C L\}}+e^{-c A (x+1)}\big).
+\end{equation}
+In particular, from a product across the cut, the entropy of every order at least $1/2$ is bounded in expectation by $C(1+(\log d+\log(2+T))/A)$, uniformly over inputs, lengths and times up to $T$.
+At $x\ge C R_0$, for $T\le e^{c A x}$, the expectation of this supremum is at most $C\g^c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First work before the rotation $V$.
+Let $P'$ project onto the sites after $x$ on this arm and put $\widetilde P=Q P' Q^*$.
+By \eqref{starcross}, $\norm{P'-\widetilde P}_1\le C Z_x$.
+For occupation compare $P'$ with $\widetilde P$, and for energy compare $P'T P'$ with $\widetilde P T\widetilde P$, where $T$ is the free one-particle matrix on the arm.
+Its norm is bounded by a fixed constant, so the trace norm errors in both comparisons are at most $C Z_x$.
+The corresponding sums on the fermion space differ in norm by at most this much, by diagonalizing their one-particle difference and using that each occupation is a projection.
+Thus working in mode coordinates one may replace $F$ at cost $C Z_x$ by
+\[
+                    \sum_{k>x} f_k n_k ,
+             \qquad f_k=1\ \text{or}\ \lambda_k ,
+\]
+where the indices now refer to positions on the arm in layer order.
+
+Discard the inner terms at cost $C R\one_{\{x\le C R\}}$.
+For each remaining term replace $n_k$ by $V n_k V^*$, which commutes with the Hamiltonian in these coordinates.
+The error is at most $2\norm{V-V_{\ell(k)-1}}$.
+Since $k\le 4(\ell(k)+1)$ and $\ell(k)>R$, the errors sum to at most $C e^{-c A(x+1)}$.
+Comparison at both times proves \eqref{starflow}.
+For $x>C R_0$ use \eqref{starR} to bound the mean of $R\one_{\{x\le C R\}}$ by $C e^{-c' A x}$, enlarging the threshold constant.
+For all $x$ the mean of $R$ is at most $C R_0$.
+This and \eqref{starZ} give \eqref{starflowmean}.
+
+For the entropy argument use the sum of the Schmidt coefficients as in Section~\ref{main:sec:consequences}.
+We first show that $\Gamma(Q)$ and its inverse multiply this sum by at most $e^{C Z_x}$.
+In the one-particle space use separate basis changes on the two sides of the cut to reduce $Q$ to disjoint two-dimensional rotations of angles $0\le\theta_j\le\pi/2$ and identities.
+For clarity, diagonalize the compression of $Q^*P'Q$ to the initial left subspace.
+The images of the resulting orthonormal basis have separately orthogonal left and right components, of lengths $\cos\theta_j,\sin\theta_j$.
+Normalize the nonzero components and complete bases on each side.
+Each mixed image has an orthogonal partner in its plane in the image of the initial right subspace.
+A wholly transferred left vector is paired with an unused left direction, and the remaining unmixed directions can be matched by side-preserving basis changes.
+It follows that
+\[
+                   \sum_j\theta_j\le \tfrac{\pi}{2}\norm{P' Q(1-P')}_1
+                                      \le C Z_x.
+\]
+The side-preserving changes give tensor products on spins.
+The generator of each second-quantized rotation is a difference of two products of contractions across the cut, since the fermion sign string factors there.
+Its exponential therefore multiplies the Schmidt sum by at most $e^{2\theta_j}$, by the series and the triangle inequality.
+This proves the claim even when the input is entangled with the common system and the other arms.
+
+For a matrix on the prefixes through layer $j$, a matrix-unit expansion on just the outer side bounds its multiplier on the Schmidt sum by $e^{C j}$ times its norm.
+If $x\ge4(j+1)$ that matrix acts entirely on the other side.
+In particular the factors $W_j$ of $V$ cost no increase for $x\ge4(j+1)$, and otherwise cost at most $1+e^{Cj}\norm{W_j-1}$.
+By \eqref{impV} the multiplier of $V$ or $V^*$ is at most $\exp(C e^{-c A(x+1)})$.
+In \eqref{starnormal} an eigenvector has a fixed exterior list by separation and can involve at most $C R$ spins on the outer side in its remaining part.
+If $x>C R$ the latter part is entirely on the inner side.
+This proves the eigenvector estimate after returning to physical coordinates.
+
+For evolution the exterior sum in \eqref{starnormal} commutes with $M$ and gives only on-site phases.
+Use $e^{-it M_L}$ followed by the corrections $e^{-it M_{j+1}} e^{it M_j}$ for $j\ge L$.
+The first unitary costs $e^{C L}$ in the Schmidt sum if $x<4(L+1)$ and one otherwise.
+The corrections are within $2 T e^{-.99 A j}$ of identity by Duhamel's inequality.
+Again they cost no increase unless $x<4(j+2)$.
+For $C$ sufficiently large in $L$, their total multiplier is at most $\exp(C e^{-c A(x+1)})$.
+Taking twice the logarithm, including the two changes of basis, proves \eqref{starent}.
+The asserted expectations follow by \eqref{starZ}, \eqref{starR} and the same tail summation as in (i).
+\end{proof}
+
+\begin{corollary}\label{cor:starweak}
+In Theorems~\ref{th:impurity} and \ref{th:impconst}, suppose all hoppings have modulus at most $2\g$.
+For either outer arm and any cut on it, including its contact, $\E\mathcal J_x(F)\le C\g^c$ for both occupation and energy.
+One also has this estimate for a cut inside $I$, using the total occupation or the sum of the terms wholly on one side for any fixed decomposition of the central diagonal interaction into diagonal terms.
+\end{corollary}
+
+\begin{proof}
+For the arm cuts use the proof of Theorem~\ref{th:starflow}, with a fixed threshold for $R$ since $I$ is fixed.
+For the finitely many inner modes one can improve the cost of discarding them.
+Take the fixed initial radius and the additional finite bare gap event of the proof of \eqref{impmem}.
+Outside probability $C\g^c$ we can choose this radius in the reduction, and in the mode coordinates every inner occupation has a conserved replacement within $C\g^c$, by the final rotation there.
+On the exceptional set the cost for the inner terms is at most $C R$, of expectation on this set at most $C\g^{c'}$ by \eqref{starR} and Cauchy--Schwarz.
+For a cut inside $I$ use the whole outer arm on that side and add the finitely many remaining terms.
+Every central occupation has the motion bound in \eqref{impmem}, so each fixed product satisfies it, by telescoping.
+The norm of each remaining hopping term is $O(\g)$.
+This proves the corollary.
+\end{proof}
+
+\section{Infinite chains, low frequencies and the time scale of propagation}\label{sec:infstar}
+
+The distinction between a rotation and a change of energy is useful in these systems.
+An amplitude of order $e^{-A j}$ for a mode in layer $j$ costs an error of nearly this size in a basis change.
+The effective interaction with its occupation is much smaller, of order at most $e^{-(2-o(1))A j}$.
+This distinction gives explicit coefficients for the logarithmic time scale and for a bound on the dimension of the spectrum.
+
+Use either the junction of Theorem~\ref{th:star}, the chain with collisions of Theorems~\ref{th:impurity} and \ref{th:impconst}, or the end system of Theorems~\ref{th:grain} and \ref{th:grainband}.
+For the latter two settings keep the original interacting region or bath as the common system.
+Then $p=2$ or $p=1$ and the constants can depend on its fixed data.
+In the collision model one can order each arm outwards, since its exchange terms are the same physical spin matrices.
+Equivalently use the number-preserving rotations of Section~\ref{sec:impcode} in a single fermion order.
+Passing between orders of disjoint blocks uses only the sign $(-1)^{n_1 n_2}$ on blocks with occupations $n_1,n_2$.
+In particular the separate mode changes on the arms preserve the particle number on each arm and give the same spin operators in both descriptions.
+
+\subsection{The second power of the amplitude}
+
+\begin{lemma}\label{lem:starim}
+Given $0<\epsilon<1$, for all sufficiently large $A$ the reduction can be chosen with
+\begin{equation}\label{starquad}
+   \sup_\eta \norm{M(\eta)-M_j(\eta)}
+                   \le e^{-(2-\epsilon)A j}\qquad (j\ge R)
+\end{equation}
+in all lengths, with $R$ as in \eqref{starR} in the junction case.
+In the other two cases one can take any sufficiently large successful initial radius.
+\end{lemma}
+
+\begin{proof}
+Decrease the separation exponent $b$ if needed so that $b<\epsilon/1000$, and let $\delta\le10^{-6}b$ be as in the respective constructions.
+In \eqref{impfinite} one can replace $.999$ by $1-\epsilon/1000$, by the cofactor estimate \eqref{starcof} applied separately in each length with $\delta$ in the exponent.
+The failure probabilities are still summable from a prescribed initial radius at the indicated cost.
+At a maximum of a mode in layer $j$ in length at most $8j$, the distance to $j$ is at most $24\delta j+2$ as in the proof of \eqref{imptailmatch}.
+Apply the improved estimate from there to site one, and \eqref{imptailmatch} at length $8j$ for longer arms.
+After increasing the initial threshold we get
+$\norm{\Delta}\le e^{-(1-\epsilon/20)A j}$ for the attachment increment at every step $j>R$.
+All earlier smallness requirements can be retained by taking the stronger of this estimate and the original one.
+
+Use the notation $H_0,\Delta,P_i,P'_i,T,W_j$ in the proof of Theorem~\ref{th:star}.
+The new terms flip one of the newly attached occupations, so $P_i\Delta P_i=0$ for every old group.
+Write $W=W_j$ and $a=\max_i\norm{P_i-P'_i}$.
+The previous projection and commutator bounds give
+\[
+          a+\norm{W-1}+\norm{[H_0,W]}
+                     \le e^{\epsilon A j/10}\norm\Delta .
+\]
+Here the factors are bounded by a fixed power of the prefix dimension times $C e^{b A j}$, from the cross-projection estimate, the sum over groups and the polar series.
+They are absorbed by enlarging $A$ and the constant multiplying $(\log d)/A$ in \eqref{starR}.
+
+For $P=P_i,\ P'=P'_i$, on the range of $P$ the compression of the polar unitary is
+\[
+               P W P=(P P' P)^{1/2}
+                    =\big(P-P(P-P')^2P\big)^{1/2}.
+\]
+Since $P$ commutes with $H_0$ and $[H_0,P']=-[\Delta,P']$, the commutator of $H_0$ with the expression under the square root is bounded by $4a\norm\Delta$.
+The square root series around the identity on this range therefore gives
+$\norm{P[H_0,W]P}\le C a\norm\Delta$.
+In the comparison
+\[
+      W^*(H_0+\Delta)W-H_0
+        =(W^*-1)[H_0,W]+[H_0,W]+W^*\Delta W
+\]
+the left side is block diagonal with respect to the old groups.
+Compressing the right side to any group, the last term costs at most $2\norm{W-1}\norm\Delta$.
+Thus the whole difference is at most $C e^{\epsilon A j/5}\norm\Delta^2$.
+This is also a bound on the change of the inner matrices after conjugation by the previous rotations and subtraction of the same free energies.
+Summing over later layers gives \eqref{starquad}.
+\end{proof}
+
+\subsection{An automorphism of the spin algebra}
+
+Take any nonempty subset of arms to infinite length and keep the others fixed.
+By a spin algebra we mean the norm closure of the matrices of finite support, with tensoring by identities understood.
+A change of coordinates in this algebra will mean a $*$-automorphism, so both it and its inverse are defined in norm on local observables.
+For convergence of finite systems, extend each change of coordinates by the identity on omitted sites.
+Write $\tau_t$ for Heisenberg evolution.
+
+\begin{theorem}\label{th:infstar}
+Almost surely in each of the settings of this section, the conjugations $U(\cdot)U^*$ of the reduction \eqref{starnormal} converge on the spin algebra, as do their inverses.
+One can choose them so that the limits are inverse automorphisms, with the locality \eqref{imploc} in both directions.
+In these coordinates the limiting dynamics is the product of the exterior on-site phases of frequencies $\lambda_k$ and conjugation by $e^{it M}$.
+Convergence of the dynamics on each observable is uniform on compact time intervals.
+
+The fixed observables in these coordinates are exactly the continuous inner matrices $F(\eta)$ satisfying
+\begin{equation}\label{starfixed}
+                 [F(\eta),M(\eta)]=0
+                   \qquad\text{at every exterior list }\eta .
+\end{equation}
+The same description with bounded measurable matrices and almost everywhere equality applies in the tracial von Neumann algebra.
+Every stationary state is given by a probability measure on the exterior lists and a measurable family of inner density matrices commuting with $M(\eta)$ almost everywhere for this measure.
+Moreover every local traceless Hermitian observable with nonzero local energy overlap \eqref{localoverlap} has strictly positive infinite-time averaged autocorrelation in the tracial state.
+
+For Theorems~\ref{th:impurity}, \ref{th:impconst}, \ref{th:grain} and \ref{th:grainband} one can include the final inner diagonalization in the convergent changes of coordinates.
+The resulting fixed algebra is exactly the diagonal algebra.
+Each stationary state is specified by a probability measure on all labels, with a unique state for each measure.
+In particular the extreme stationary states are the pure states obtained from individual lists.
+The all-time estimates for a specified spin on the indicated events hold also in the limit.
+\end{theorem}
+
+\begin{proof}
+For a given sample choose the common rounding and initial successful radius.
+On each growing arm extend $Q$ by the identity beyond its last site.
+By \eqref{imptailmatch} every column converges in norm.
+By \eqref{impQ} the same holds for the adjoints, since at any fixed row the tails are uniformly summable.
+These two strong limits are inverse unitaries.
+
+For the induced conjugations on spins, first fix a site and use the string calculation of Section~\ref{sec:impcode} in the order from the center out along its arm.
+The projection $P_0$ before that site has finite rank independent of the length.
+Thus $Q P_0 Q^*$ converges in trace norm, as does the corresponding expression for $Q^*$.
+The bound for $\Gamma(B)$ there and the norm convergence of the columns give convergence on spin lowering and raising operators.
+This argument includes operators that change particle number.
+Products, linear combinations and norm approximation give convergence on the spin algebra.
+In the collision model the separate spin changes are the mode changes in the previous reduction because each is even and supported on its own arm.
+
+The prefix rotations are spin operators supported on finite sets.
+For fixed $j$, \eqref{impcompare} and the convergence of the attached matrices give convergence of $V_j,M_j$ after identification of the first layers, with the rotations chosen by the specified polar parts.
+For the single fermion order in the collision model, each prefix operator is even on its interval, hence is the same spin matrix after adjoining further sites.
+The uniform tails then give norm convergence of $V,M$ themselves.
+The two limiting conjugations are inverse by isometry and convergence on each fixed observable.
+Their locality follows by taking limits in the finite bounds.
+On every local observable the exterior phases converge uniformly on compact time intervals because only finitely many frequencies are involved.
+They commute with $M$, which converges in norm.
+This proves the assertions for the dynamics, including convergence after returning to the physical coordinates, by approximation on compact sets.
+In particular norm bounds for a specified spin uniform in the finite lengths and time pass to every real time in the limit.
+
+To determine the fixed algebra, first consider a matrix changing the occupations on a nonempty finite set of exterior modes.
+More explicitly, take two different strings on a finite prefix and a matrix unit between them, with a continuous inner matrix as coefficient depending on the remaining exterior bits.
+In each fiber over these remaining bits the evolution is multiplication from the left and right by opposite time exponentials of two finite matrices, including the two different free energies on the prefix.
+The common infinite exterior energy is absent.
+Their spectra are separated uniformly by the last differing layer estimate, which passes to limits by \eqref{impcompare} and the uniform tails.
+Diagonalizing both matrices in that fiber shows that the norm of the time average tends to zero uniformly, at most a constant times the inverse of the averaging time.
+Indeed each matrix entry has a frequency of absolute value at least the stated separation and the inner dimension is fixed.
+
+Averaging over the separate exterior phase rotations gives the conditional expectation onto continuous inner matrices depending diagonally on the exterior occupations.
+It is defined by first averaging on finite sets and then taking the norm limit on the spin algebra.
+It commutes with the dynamics.
+Its kernel is the closed span of the changing terms just considered, by local approximation.
+Their time averages converge to zero, so a fixed element is exterior diagonal and must satisfy \eqref{starfixed}.
+For the tracial assertion the same changing terms span the orthogonal complement of the exterior diagonal space in trace $L^2$.
+Their averages tend to zero there as well.
+In that diagonal space the inner matrix acts by pointwise multiplication, proving the measurable statement.
+
+For a stationary state this averaging argument also proves factorization through exterior diagonal expectation.
+The density matrix representation and converse follow exactly as in Proposition~\ref{prop:remain}, by taking Radon--Nikodym derivatives of the matrix entries.
+For the tracial memory assertion, keep $M$ and all exterior free terms through layer $l$, and map this bounded conserved observable back to physical coordinates.
+Its trace overlap with a fixed local observable tends to \eqref{localoverlap} as $l$ increases.
+Indeed the overlap with the omitted terms is absolutely summable with exponentially small tail by \eqref{imploc} and the center count, since one may approximate each of them away from the support of the traceless observable.
+The comparison follows first in finite lengths and passes to the limit at fixed $l$ by the convergence just proved.
+For $l$ large the conserved observable has nonzero overlap, giving positive tracial memory by the orthogonal projection onto the invariant subspace in trace $L^2$.
+
+In the cases with complete diagonalization the common inner gap from the respective proofs applies also to all limiting lists.
+On the limit space choose $R(\eta)$ as in \eqref{impR}, using the ordered inner projections, separately by number when required.
+The finite inner matrices, extended trivially in any unused controls, converge uniformly on the full space of lists.
+Here we use the labeling by positions on each arm, since every fixed collection of initial layers stabilizes.
+Their corresponding spectral projections converge uniformly as well.
+Use the polar maps from the limit projections to the finite ones to transport the chosen bases.
+Equivalently use the same fixed reference bases for all of them on each cylinder in the proof of \eqref{impR}.
+This latter construction gives the uniform estimate \eqref{impR} and norm convergence of the controlled unitaries.
+Only sufficiently large lengths in the chosen exhaustion are needed for this comparison.
+For a simultaneous choice over varying lengths one may use the same construction on the compact space of lengths and lists, as detailed below.
+
+Thus the full diagonal fixed algebra is obtained.
+The time averages converge in norm to diagonal expectation, since the remaining off-diagonal inner entries average to zero uniformly by the inner gap.
+Every stationary state must factor through this expectation.
+Conversely each probability measure on the compact product of label alphabets gives such a state.
+The extreme measures are point masses, and their states in the diagonalizing coordinates are pure products.
+
+For the simultaneous basis choice, compactify each length set by adjoining infinity, with finite lengths isolated.
+The numbers of inner modes on each arm are locally constant there by \eqref{imptailmatch}.
+Pad missing label positions by a fixed extra symbol.
+Every sequence has a subsequence along which the lengths and each fixed prefix of labels converge, and the set of admissible padded lists is closed.
+The limiting matrix on each clopen set of fixed inner dimensions is continuous by the prefix and tail estimates.
+A finite partition into cylinders therefore suffices to choose reference bases with the polar maps defined uniformly.
+Within each fixed length tuple, agreeing on layers through $l$ implies agreement on the prescribed initial label positions for all sufficiently large $l$, uniformly, by the center count in the proof of \eqref{impQ}, with all available positions used on shorter arms.
+Consequently \eqref{impR} holds on these choices too.
+\end{proof}
+
+
+\subsection{Time scales and tracial spectrum}
+
+For the dynamics on the infinite spin algebra use the product of normalized traces.
+In its Hilbert space of square-integrable observables, tracial spectral measures refer to the generator of the unitaries $X\mapsto\tau_t X$.
+In the following dimension bound a measure is carried by a set if it gives zero mass to the complement.
+The closure of that set can be larger.
+
+\begin{theorem}\label{th:starspec}
+Fix $0<\epsilon<1$ and take $A$ sufficiently large.
+The following statements hold almost surely in the settings of Theorem~\ref{th:infstar}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In the limit with $p_\infty$ infinite arms, the frequency measures of all observables in all stationary states are carried by a common countable union of compact sets of Hausdorff dimension at most
+\begin{equation}\label{stardim}
+              \frac{p_\infty\log 2}{(2-\epsilon)A}.
+\end{equation}
+In particular they are singular.
+Atoms are allowed.
+\item At each fixed cut on an arm,
+\begin{equation}\label{starcoef}
+ \limsup_{T\to\infty}
+ \frac{\displaystyle\sup_{\mathbf n,\psi,\ |t|\le T}
+                  (S_{1/2}(t)-S_{1/2}(0))}{\log T}
+          \le \frac{\log 2}{(2-\epsilon)A}.
+\end{equation}
+The supremum includes all finite lengths and all pure input vectors.
+\item For single-site contractions $X,Y$ at sites $x,y$ at graph distance $D$, write $m=\max(d(x),d(y))$.
+For all lengths, finite or infinite,
+\begin{equation}\label{starcone}
+ \sup_{|t|\le e^{(2-\epsilon)A m}}
+           \norm{[\tau_t(X),Y]}
+          \le C_\omega(2+m)^C e^{-c_\epsilon A D}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use \eqref{starquad} with $\epsilon/4$ and work in the coordinates before the final inner diagonalization.
+The exterior spin matrices times their diagonal controls decompose the trace Hilbert space into countably many invariant spaces.
+For instance, specify the finite set of sites at which a matrix unit changes a bit and the ordered values there, using diagonal functions on all remaining sites.
+Include the empty change and allow all inner matrices.
+These orthogonal spaces have dense sum by the finite tensor bases.
+In each the generator is multiplication by a finite self-adjoint matrix on the space of inner matrices, with the Hilbert--Schmidt norm.
+Its eigenvalues are the free energy difference plus differences of ordered eigenvalues of $M$ on the two lists.
+This description follows first for the bounded time exponentials, hence for the spectral projections by finite-dimensional functional calculus in each fiber.
+The ordered differences are continuous in the remaining list.
+Their images on a cylinder through layer $j$ have diameter at most $4e^{-(2-\epsilon/4)A j}$ by \eqref{starquad} and min--max, for $j$ past the changed sites.
+There are at most $2^{p_\infty j+o(j)}$ such cylinders by the center count after \eqref{impQ}, for each fixed change and pair of inner indices.
+The Hausdorff covering estimate gives \eqref{stardim} for this union.
+For any other stationary state integrate the single-change correlation against the exterior measure with its commuting inner densities as in Proposition~\ref{prop:remain}.
+Its frequencies are in the same compact images.
+The spectral projection onto their countable union is the identity on a dense span, giving (i).
+
+For (ii), the two changes of basis cost bounded factors on the sum of Schmidt coefficients at this cut, by the proof of Theorem~\ref{th:starflow}.
+A controlled inner matrix $B$ depending on the occupations through $j$ has multiplier at most
+\[
+                     C_\omega\,2^{(j+o(j))/2}\norm B.
+\]
+Indeed the number of exterior bits on the outer side that occur as controls is at most $j+o(j)$ uniformly over the lengths.
+Resolve these controls into orthogonal projections.
+In each block expand on the outer inner-system sites using matrix units, at bounded cost since their number is at most $C R$.
+All controls on the other side can be kept inside the coefficients of this expansion, each of norm at most $\norm B$.
+On a product vector the sum of the norms of its projections is bounded by the square root of their number by Cauchy--Schwarz.
+Now use a Schmidt expansion of an arbitrary input.
+This proves the multiplier bound.
+
+Put $\alpha_0=(2-\epsilon/4)A$.
+Use the additive telescoping expansion of $e^{-itM}$ starting with $e^{-it M_J}$ for
+$J=\max(R,\lceil\log(2+T)/\alpha_0\rceil)$.
+The norm of each difference from $j$ to $j+1$ is at most $2T e^{-\alpha_0 j}$.
+For any $0<\delta<1$ the resulting multiplier is bounded by
+\[
+  C_{\omega,\delta}\left(2^{(1+\delta)J/2}
+             +T\sum_{j\ge J}2^{(1+\delta)(j+1)/2}e^{-\alpha_0 j}\right)
+                       \le C'_{\omega,\delta}2^{(1+\delta)J/2}.
+\]
+The exterior phases do not change Schmidt coefficients.
+Twice the logarithm and then $\delta\downarrow0$ prove \eqref{starcoef}.
+
+For (iii) we can take $d(x)=m$ by reversing time and interchanging the observables.
+In the label coordinates first truncate both to balls of radius $\lfloor\delta D\rfloor$ for a small $\delta>0$.
+The errors have the required form by \eqref{imploc}, and the balls are disjoint for $D>0$.
+Take $j=\lfloor(1-\epsilon/8)m\rfloor$.
+By the center count, for $m$ sufficiently large depending on the sample and $\epsilon$, the support of $M_j$ has radius at most $j+o(m)$.
+Since $D\le 2m$, for $\delta<\epsilon/64$ this is disjoint from the truncated first observable.
+Thus evolution with $M_j$ and the exterior phases keeps its support disjoint from the second.
+For the specified times the additional norm error in its evolution is at most
+\[
+              2 e^{(2-\epsilon)A m-(2-\epsilon/4)A j}
+                       \le C_\omega e^{-c_\epsilon A m}.
+\]
+Bounded $m$ can be included in $C_\omega$.
+This proves (iii).
+\end{proof}
+
+\subsection{Low frequencies in the absence of an unresolved inner spectrum}
+
+The gap for a pair of different label strings depends on the last change in the strings.
+An observable that probes smaller frequencies must therefore change labels farther away.
+There is a quantitative conclusion for the original local observables, without any assumption on small gap probabilities for the whole system.
+
+\begin{corollary}\label{cor:starlow}
+Fix a positive integer $s$ and take $A$ sufficiently large in the collision models and the end systems with complete diagonalization in Theorem~\ref{th:infstar}.
+Let $X$ be any observable supported in a fixed finite set.
+Use $\mathcal E X$ for the diagonal expectation in the conserved labels, expressed back in physical coordinates.
+In all finite lengths containing the support and in the limit, there are observables $Y_1,\ldots,Y_s$ with
+\begin{equation}\label{starprim}
+     Y_0=X-\mathcal E X,\qquad
+      \frac{d}{dt}\tau_t(Y_j)=i\tau_t(Y_{j-1})\quad(1\le j\le s).
+\end{equation}
+They have bounded norms and exponential approximation by observables on balls about the center, uniformly in the lengths, with sample and support dependent constants proportional to $\norm X$.
+Consequently for $T>0$,
+\[
+        \left\|\frac1T\int_0^T\tau_t X\,dt-\mathcal E X\right\|
+                   \le C_{\omega,X}/T ,
+       \qquad
+        \mu_X(\{u:0<|u|\le w\})\le C_{\omega,X} w^{2s},
+\]
+where $\mu_X$ is the tracial spectral measure.
+\end{corollary}
+
+\begin{proof}
+In the full diagonal coordinates the conjugated $X$ has approximants on balls of radius $l$ with error at most $C_{\omega,X}e^{-c A l}$.
+One can use a numerical $c>0$ independent of how small $b$ is taken.
+Indeed \eqref{impQ} uses the estimate with rate $.90$, the prefix errors of $V,R$ have exponents at least $.9 A$, and the prefix size bound is numerical for these models.
+The conversion to spin operators and composition in Section~\ref{sec:impcode} lose only fixed factors in the exponential rate.
+The starting radius and the sample prefactor may depend on $b$.
+Expand by successive differences of the approximants, removing their diagonal parts.
+Each term is a sum of at most $C_\omega e^{C l}$ matrix units, of coefficients at most $C_{\omega,X}e^{-c A l}$.
+We include all the inner sites from the start, increasing the prefactors as needed.
+
+For a matrix unit the frequency as a function of the unchanged labels has modulus at least $c_\omega e^{-2 b A l}$.
+Indeed the last changed layer is at most $2l+C_\omega$ by the center count, and for changes only in the inner index use the common inner gap.
+The frequency changes by at most $C_\omega e^{-.9 A k}$ when the unchanged exterior lists agree through layer $k\ge 2l+C_\omega$, by the inner eigenvalue estimate.
+Use the ordered labels within each inner number sector where appropriate.
+For $Y_j$ divide the matrix unit by the $j$th power of its frequency, retaining the reciprocal as a diagonal control.
+This costs at most $C_{\omega,s}e^{2s b A l}$ in norm.
+Completing the controls beyond layer $k$ by zeros incurs error at most
+$C_{\omega,s} e^{2(s+1)b A l-.9 A k}$ by the difference of inverse powers.
+
+Take $2(s+1)b<c/4$, and then $A$ large.
+The norm sums converge uniformly in volume.
+Keeping $l\le k/4$ and truncating controls at $k$ gives exponentially small error on a ball of radius $O(k)$, increasing constants for small $k$.
+Returning to physical coordinates retains exponential approximation by the same tensor expansion used for \eqref{imploc}.
+The identity \eqref{starprim} holds on each term and passes to the limit by integration in time and uniform convergence.
+The first bound follows by integration with $j=1$.
+On the tracial Hilbert space, away from zero the spectral measure of $X$ is $|u|^{2s}$ times that of $Y_s$ by \eqref{starprim}.
+This proves the second bound.
+\end{proof}

@@ -1,0 +1,1153 @@
+\begingroup
+
+\section{How long a majority stays right}\label{sec:cr}
+
+\subsection{Reading a memory}\label{cr:sec:intro}
+
+Toom's rule replaces a bit by the majority of itself and its neighbours
+to the north and east. Suppose every bit initially records the same
+message. Even if the probability of reading a given bit incorrectly
+stays small, a single measurement need not be reliable at large size.
+The question is what can be gained by reading more cells. The answer
+depends on how many cells one fluctuation can spoil. For example, a
+single row and column of forced errors can eventually change the
+whole two-dimensional memory. Thus the perimeter scale in the
+following result has a dynamical origin.
+
+\begin{theorem}[Toom readout]\label{cr:thm:main}
+On $(\Z/m\Z)^2$, $m\ge2$, start ordered. At every step apply
+north-east-centre majority, optionally followed by a prescribed
+uniform bit flip. Outside a random set $\Theta$ require only that
+two correct inputs give a correct output, where correctness is
+relative to the ordered trajectory. Suppose
+\begin{equation}\label{cr:prod}
+   \PP\{H\subseteq\Theta\}\le\rho^{|H|}
+       \qquad\text{for every finite set of updates }H .
+\end{equation}
+For every fixed $\theta\in(0,1)$ there are $\rho_0,c_1,c_2>0$
+such that if $0<\rho\le\rho_0$, $b=\log(1/\rho)$ and
+$1\le t\le\exp(c_1 b m)$, then
+\begin{align}
+ \PP\{\text{at least a fraction }\theta\text{ wrong at time }t\}
+    &\le \exp[-c_2 b\max(m,m^2/t)],\label{cr:main-full}\\
+ \PP\{\text{at least a fraction }\theta\text{ wrong in a fixed row at }t\}
+    &\le \exp[-c_2 b m].\label{cr:main-row}
+\end{align}
+These bounds include majority with ties counted as failures.
+They hold for a column as well. With smaller constants they also hold
+for failure at some step up to $t$, even if one inspects every row.
+For the full-array estimate in this last statement the fraction is
+taken over the whole array at each step.
+\end{theorem}
+
+We prove this in \cref{cr:sec:sync}, give the physical implementations
+in \cref{cr:sec:applications,cr:sec:poisson}, and show optimality up to
+constants in \cref{cr:sec:sharp}. We distinguish a final Born experiment
+from a protocol that measures repeatedly. The latter includes the
+back action of every indicated measurement. Statements about
+simultaneous failures always refer to one joint law.
+
+\paragraph{Inputs from the literature.}
+The geometric characterization of monotone eroders is Toom's
+criterion~\cite{toom80,sst22}. We prove the bounds below directly from
+its convex-hull condition. Our construction of a connected graph
+follows the explanation method of G\'acs~\cite{gacs21}. The argument
+with several linear forms and the treatment of intervals between
+updates are given here. Only the one-dimensional application uses
+the hierarchical construction in G\'acs~\cite[Sections 4 and 11,
+proof of Theorem 1]{gacs86}, specified in \cref{cr:sec:hierarchy}.
+For Poisson processes we use the factorial moment formula, recalling
+its finite-volume proof. The statements about the physical models
+use the reductions proved in \cref{sec:domination,sec:rc}.
+
+\subsection{A concentration bound from disjoint explanations}\label{cr:sec:packing}
+
+There are $N$ queries, called roots. An explanation $W$ for a
+root has a cost $n(W)\in\{1,2,\ldots\}$, a nonempty support in
+a set of marks, an event $A_W$ and a weight $v_W\ge0$. There may
+be countably many choices at each root. Suppose that apart from
+an exceptional event $E$, every wrong root has at least one
+explanation whose event occurs. We will use the following hypotheses.
+\begin{enumerate}
+\item For explanations with pairwise disjoint supports,
+$\PP(\bigcap_W A_W)\le\prod_W v_W$ for every finite such family.
+\item For one root the weights at cost $n$ sum to at most $A q^n$.
+\item For each $W$ of cost $n$, the number of roots admitting an
+explanation of cost at most $n$ that intersects its support is at most
+$g(n)$. This count includes its own root.
+\end{enumerate}
+The first requirement can be satisfied even when the marks belong
+to a highly correlated random set, by \eqref{cr:prod}. Supports will
+sometimes be coarse time slots, while events concern particular
+occurrences within the slots.
+
+\begin{lemma}[Packing and exponential moments]\label{cr:lem:pack}
+Write $D$ for the number of wrong roots, and set $D'=D$ off $E$,
+$D'=0$ on $E$. For $h>0$ and $g_N(n)=\min\{N,g(n)\}$,
+\begin{equation}\label{cr:mgf}
+  \E e^{hD'}\le
+  \exp\left[NA\sum_{n\ge1} q^n(e^{h g_N(n)}-1)\right].
+\end{equation}
+Suppose $g(n)\le Bn^s$ with $B\ge1$ and $s\ge1$. Put
+$\kappa=\sup_{n\ge1}g_N(n)/n$. For $a>0$ satisfying
+\begin{equation}\label{cr:qsmall}
+   AB\sum_{n\ge1} n^s(qe^a)^n\le\theta/2
+\end{equation}
+one has
+\begin{equation}\label{cr:packing}
+ \PP\{D\ge\theta N\}\le\PP(E)+
+ e^{-a\theta N/(2\kappa)}
+ \le \PP(E)+\exp[-(a\theta/2)(N/B)^{1/s}] .
+\end{equation}
+One may take $a=\frac12\log(1/q)$ at sufficiently small $q$.
+\end{lemma}
+\begin{proof}
+Off $E$, choose one occurring explanation per wrong root in a fixed
+enumeration. Inspect them in decreasing order of cost, keeping an
+explanation if it is disjoint from the ones already kept. Assign
+each discarded root to the first kept explanation that blocked it.
+A kept explanation of cost $n$ is charged at most $g_N(n)$ roots.
+On $E$ keep none. Thus with $\mathcal P$ denoting the selection,
+\[
+ e^{hD'}\le\prod_{W\in\mathcal P}
+       \big[1+(e^{h g_N(n(W))}-1)\big].
+\]
+Expand the product. Every selected subfamily has disjoint supports
+and distinct roots. In its expected contribution replace selection by
+joint occurrence, then apply the disjoint-support bound. Only now
+drop the disjointness restriction. Summing independently over the
+choice of at most one explanation per root gives \eqref{cr:mgf} by
+$1+u\le e^u$. All terms are nonnegative. Keeping the subtraction
+of $1$ in this expansion allows an extensive number of small
+explanations.
+
+Take $h=a/\kappa$, with the claim immediate if there are no
+explanations. Since $e^u-1\le ue^u$ for $u\ge0$, the exponent
+in \eqref{cr:mgf} is at most $Nh\theta/2$. Markov's inequality gives
+the first bound and $\min(N,Bn^s)\le B^{1/s}N^{1-1/s}n$
+gives the second.
+\end{proof}
+
+\subsubsection{Counting on a periodic lattice}\label{cr:sec:walk}
+The following elementary observation deals with explanations that
+can wrap around a torus. Work in lifted space and integer layers.
+Suppose a wrong root gives a finite connected graph containing that
+root and $n\ge1$ marks at its vertices, with at most $C n$ edges.
+Each edge belongs to a fixed finite list of increments of spatial
+sup norm at most $R\ge1$. The marks may have finitely many types
+and may have multiplicity at a vertex. Assume the following probability
+bound whenever the indicated marks have distinct identities on the
+physical lattice. The event of seeing specified mark types and
+multiplicities has weight at most $u^n$, also for joint lists on
+disjoint supports. For example, a multiplicity of three can require
+three distinct faulty updates within the same time slot. It must be
+possible to retain any sublist of the marks as necessary conditions.
+Let $H$ bound the number of layers in which the graph can start a walk.
+On a torus the number of spatial starting sites is $m^d$.
+
+\begin{lemma}[Short walks and a common exception]\label{cr:lem:walk}
+Suppose the marks at distinct lifted vertices remain distinct on
+projection whenever the spatial span in each coordinate is less
+than $m$. Set $J=2\lceil C\rceil+1$. Let $K\ge2$ bound the number
+of possible instructions at a walk step, including mark types.
+For roots in a fixed layer one can use the packing lemma with
+\[
+   A=2,\qquad q=K^J u,\qquad
+   g(n)=\sup_x\#\{\text{sample sites in the ball of radius }2RJn
+                                             \text{ about }x\}.
+\]
+In infinite space the exception is empty. On a torus with $m\ge4R$
+one exception works for all roots through the given horizon, with
+\begin{equation}\label{cr:exception}
+ \PP(E)\le 2 H m^d\,(K u^{1/(2J)})^{L},
+       \qquad L=\lfloor m/(2R)\rfloor,\quad 0<u\le1 .
+\end{equation}
+If every explanation used has spatial span less than $m$ in each
+coordinate, no exception is needed.
+\end{lemma}
+\begin{proof}
+Traverse a spanning tree from the root and back. On the first visit
+to each marked vertex pause for one instruction per mark, specifying
+its type. The walk has length $\le J n$. If its marks project without
+collisions, keep the projected mark specification as an explanation,
+using the marked vertices for support. The number at cost $n$ is
+at most $\sum_{i=0}^{Jn}K^i\le2K^{Jn}$. An intersecting explanation
+of at most that cost starts within distance $2RJn$, also in the
+torus metric.
+
+Otherwise the walk has length $l\ge L$. Split it into consecutive
+pieces of length $L$ with a possible shorter last piece. At least one
+piece contains $\ge n/\lceil l/L\rceil\ge L/(2J)$ marks.
+Its spatial span is at most $RL<m$ so these marks project without
+collisions. Start the piece anywhere in the allowed layers and reduce
+its starting cell modulo the torus. A union bound over these starts
+and at most $2K^L$ instruction lists gives \eqref{cr:exception}. No
+root had to be chosen for this event.
+\end{proof}
+
+For roots in many layers, use the same argument with the count of
+roots in the corresponding space-time ball, provided edge increments
+also have bounded time component. If all marks for a given root are
+in a shorter causal cone, intersect this distance bound with the one
+from the cone.
+
+
+\subsection{A geometric class of rules}\label{cr:sec:sync}
+
+We work with the predicate that an input or output is correct. For
+a nonempty finite set $P\subset\Z^d$, call $P$ sufficient if
+correctness at all inputs with offsets in $P$ forces a correct
+output at an unmarked update. The rule itself may depend on time,
+on the cell and on other variables. It suffices to have sets
+$P_1,\ldots,P_k$ and linear forms $L_1,\ldots,L_k$ on $\R^d$ with
+\begin{equation}\label{cr:geom}
+  \sum_j L_j=0,\qquad
+  \Delta:=\sum_j \min_{v\in P_j}L_j(v)>0.
+\end{equation}
+This is equivalent to empty intersection of the convex hulls of
+the $P_j$. One implication follows by evaluating at a common
+point. For the other, the compact product of the hulls is disjoint
+from the diagonal in $(\R^d)^k$. Strict separation from this
+subspace gives the required forms. For a nonconstant monotone binary
+rule protecting ones, take all minimal sets of inputs that force a
+one. By Toom's criterion~\cite[Proposition 3]{sst22} this treats every
+eroder, that is, every such rule that removes every finite island of
+zeros in a background of ones in finite time. To store either bit,
+check the condition separately for both backgrounds.
+
+We will also consider layers with two kinds of updates. An idle cell
+keeps correctness if it was correct. A ringing cell applies the
+sufficient-set condition unless marked. Layer zero has all wrong cells
+marked, and later marks are at rings. We use the following stronger
+geometry for this case, rescaling the forms if necessary,
+\begin{equation}\label{cr:async-geom}
+ \sum_j L_j=0,\qquad L_j(v)\ge1\quad(v\in P_j\setminus\{0\}),
+ \qquad 0\notin P_{j_*}\quad\text{for some }j_* .
+\end{equation}
+For north-east-centre majority, denoted by NEC below, take
+\begin{align*}
+ P_1&=\{0,e_2\},& P_2&=\{0,e_1\},&P_3&=\{e_1,e_2\},\\
+ L_1(x)&=-2x_1+x_2,& L_2(x)&=x_1-2x_2,& L_3(x)&=x_1+x_2 .
+\end{align*}
+Here $j_*=3$. More generally one may replace $e_1,e_2$ by any
+two linearly independent lattice vectors and use linear coordinates
+on their span. Condition \eqref{cr:async-geom} allows choices of
+sufficient sets varying with the ringing rule if the forms, strict
+index and finite list of offsets are common. We make no inference
+that all synchronous eroders tolerate arbitrary idle times.
+
+\subsubsection{A connected graph with few edges}\label{cr:sec:tree}
+
+\begin{lemma}\label{cr:lem:graph}
+Under \eqref{cr:geom} with synchronous updates, a wrong root has a
+connected graph as in \cref{cr:lem:walk} with $n\ge1$ distinct
+marked points and at most $Cn$ edges, for a rule-dependent $C$.
+For rings and idles under \eqref{cr:async-geom} the same holds if
+idle runs have length at most $d_0$, with $C=O(1+d_0)$.
+For unrestricted idles there is a graph consisting of $O(n)$
+edges together with $O(n)$ groups of parallel vertical runs.
+Each group consists of $k$ runs over the same interval of layers,
+one of them through a run of idle points. The sets of these idle
+points for different groups are disjoint.
+\end{lemma}
+
+\begin{proof}
+Unroll a torus into its periodic lift if needed. Restrict attention
+to the finite backward cone of the root down to layer zero, using
+all allowed offsets including zero. At a wrong unmarked ringing
+point choose for each $j$ a wrong predecessor at an offset in $P_j$.
+At a wrong idle use the vertical predecessor for every $j$.
+Draw these arrows only from wrong unmarked points. At any layer
+two wrong points are in the same cluster if connected by arrows
+traversed either way using only that layer and earlier ones.
+A marked wrong point is alone in its cluster, since it has no outgoing
+arrows and no incoming ones from those layers.
+
+Start with the cluster of the root and $k$ distinguished points
+$v_1,\ldots,v_k$ all equal to the root. At each node of a recursion
+we have a cluster with such distinguished points. For a singleton
+marked cluster stop, giving a leaf. Otherwise let $u_j$ be the end
+of the $j$th arrow of $v_j$. Form a graph on the clusters one
+layer earlier, linking two when one point of the current cluster
+has an arrow into both. In this graph the clusters containing all
+$u_j$ are connected to each other. Indeed, break any connecting
+path in the current and earlier layers at visits to the current
+layer. Its lower portions lie within single earlier clusters, and
+a visit to the current layer links the adjacent lower portions.
+
+Choose a finite subtree connecting these terminal clusters, a
+single vertex if they coincide. For each tree edge fix the two
+predecessor points witnessing its link and join them by a horizontal
+edge. Each cluster of this subtree becomes a child. In the child
+containing $u_j$ use $u_j$ as distinguished point of color $j$.
+In every other child use, for color $j$, the endpoint in that child
+of the first edge on the tree path toward $u_j$'s child. Recurse
+one layer earlier. No cluster appears twice. Children of distinct
+clusters in the same layer must be disjoint since a shared lower
+cluster would connect their parents. Layer zero has only marked
+wrong points, so all branches terminate at distinct marks.
+
+At each node retain the $k$ arrows from its distinguished points
+and the horizontal tree edges. The resulting graph is connected
+and contains the root and all leaf points. To see this, proceed
+upward from the leaves. An endpoint of a retained horizontal edge
+is among its child's distinguished points if the opposite side
+contains a terminal cluster. We may and do prune any branches
+without terminals before choosing the points. Thus both endpoints
+are present and the child graphs join together. The arrows join
+the parent's points to this connected graph. If there are $n$ leaves
+the total number of horizontal edges is $n-1$, by summing the
+number of children minus one over internal nodes.
+
+For a node write $B=\sum_j L_j(v_j)$, evaluating forms on space.
+The sum of the children's $B$ values minus the parent's is
+\begin{equation}\label{cr:eq:balance}
+  \sum_j L_j(u_j-v_j)+
+  \sum_{\text{tree edges }e}\ \sum_j L_j(p_{e,j}) .
+\end{equation}
+Here $p_{e,j}$ is the endpoint of $e$ on the side away from the
+terminal of color $j$. Indeed each nonterminal child for a fixed
+color contributes once at the edge leading toward its terminal.
+For each edge the second sum is bounded in modulus by a constant
+$C_0$ per edge, since $\sum_j L_j=0$ allows subtraction of either
+endpoint and the difference is between two offsets in a fixed finite
+set. Sum \eqref{cr:eq:balance} over internal nodes. The root and leaf
+values of $B$ vanish, so the total of the first terms is at most
+$C_0(n-1)$.
+
+In the synchronous case each such term is at least $\Delta$, which
+proves the edge bound. Under \eqref{cr:async-geom} every nonvertical
+arrow costs at least one. There are also at most $n-1$ branching
+nodes. All remaining internal nodes with a single child and vertical
+arrows form chains. Passing through such a node moves all $k$
+points down one layer at unchanged sites. Its $j_*$ point idles,
+since a ring there would require a nonzero offset. These idle
+points are distinct by distinctness of the clusters. Contracting
+the chains leaves $O(n)$ nodes and hence $O(n)$ chains, including
+a possible chain above the first branching node or leaf. This gives
+the assertion for unbounded idles. A bound $d_0$ on idle runs gives
+the stated bound for the original graph.
+\end{proof}
+
+For NEC the per-edge cost in \eqref{cr:eq:balance} is at most three,
+since a proper nonempty subset of the three forms sums to one form
+or its negative. Thus at most $4(n-1)$ internal nodes remain after
+contraction. The argument uses the number of different leaves,
+even when several branches of the original backward cone merged.
+
+\subsubsection{Consequences for sampled sets}
+
+\begin{theorem}[Sample geometry]\label{cr:thm:geometry}
+Under either of the bounded-edge hypotheses in \cref{cr:lem:graph}
+and \eqref{cr:prod}, sample $N\ge1$ distinct sites at a common layer
+$t$. Suppose every spatial sup ball of radius $r\ge1$ contains at
+most $B r^s$ samples, $s\ge1$. On the infinite lattice
+\[
+ \PP\{D\ge\theta N\}\le \exp[-c\log(1/\rho)N^{1/s}]
+\]
+at sufficiently small $\rho>0$. On a torus of side $m$ add
+$(t+1)m^d\exp[-c'\log(1/\rho)m]$ to the bound. The constants may
+depend on $\theta$, the rule, $B,s$ and the idle bound. The
+exceptional event giving the added term is common to all tests
+up to the stated horizon. If $2Rt<m$ no added term is needed,
+with $R$ chosen to bound all offsets and their differences.
+\end{theorem}
+\begin{proof}
+Apply \cref{cr:lem:walk} with $u=\rho$, $H=t+1$ and one type of
+mark, then \cref{cr:lem:pack} with the ball count enlarged by the
+fixed factor $(2RJ)^s$. At small $\rho$ the logarithm of $1/q$
+is at least half the logarithm of $1/\rho$, and \eqref{cr:exception}
+has the indicated form after decreasing $c'$. For the finitely many
+$m<4R$, use a union bound over all marks through layer $t$, since
+without any mark all cells stay correct. For short times the cone
+of a root has spatial span at most $2Rt$, so projection within it
+is injective. The same proof for roots at different times works
+with a space-time ball count.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cr:thm:main}]
+In a row or column the ball count is at most $3r$, and on the full
+array it is at most $9r^2$. These give exponent proportional to $bm$
+in both cases. For $2Rt<m$ the supports also lie in cones of radius
+$Rt$. In \cref{cr:lem:pack} for the array we can take
+$g_N(n)\le C\min(n,t)^2\le Cnt$. Thus $\kappa\le Ct$,
+giving exponent proportional to $bm^2/t$ with no exception.
+For $2Rt\ge m$ one has $m^2/t\le2Rm$. Choose $c_1$ sufficiently
+small and $\rho_0$ sufficiently small that the exceptional term in
+\cref{cr:thm:geometry} can be absorbed by reducing $c_2$.
+The same choices, shrunk once more, absorb a union over the
+$t$ observation times and the $m$ rows, since the bound at earlier
+times is no larger. All polynomial prefactors can be absorbed
+uniformly for $m\ge2$ because $\log m/m$ is bounded.
+\end{proof}
+
+\paragraph{An explicit bound checked in Lean.}
+In \texttt{Gacs/Collective.lean} the Lean project~\cite{lean}
+proves a version of the exponential estimates for NEC. For
+$\rho\le52^{-12}$ the probability of a wrong majority or tie on
+one prescribed site per column at step $t+1$ is at most
+\[
+    (199/200)^m+(t+m)m^2 2^{-m}.
+\]
+For a full-array majority multiply just the first term by $m$.
+For a single history, the probability that the full array or
+any row fails at any of steps $1,\ldots,H$ is at most
+\[
+    Hm(199/200)^m+(H+m)m^2 2^{-m}.
+\]
+These are respectively \texttt{toom\_nec\_torus\_probe\_majority},
+\texttt{toom\_nec\_torus\_majority} and
+\texttt{toom\_nec\_torus\_majority\_until} in namespace
+\texttt{Gacs}. That proof uses the existing NEC walk bound of
+$8(n-1)$ steps through $n$ marks. A witness of size $n$ can
+intersect smaller or equal witnesses from at most $32n$ sampled
+columns, by the displacement bound. Thus failure needs at least
+$m/64$ marks in disjoint witnesses or a common separator.
+The formal proof sums over these choices by induction, using
+$2\rho$ in the geometric series and $2(99/100)^{64}\ge1$ to pay
+for the size constraint. The more general geometry and the
+short-time exponent above are analytic arguments.
+
+For the two-bank circuit of~\cref{rc:sec:q}, the same
+Lean project proves the last two estimates directly for the
+squared norm of the selected output, including its records.
+The declarations are \texttt{Gacs.Hybrid.Experiment.majority}
+and \texttt{Gacs.Hybrid.Experiment.majority\_until}. Use the
+local budget of that section with weight $52^6$. These bounds
+refer to the ordered all-one start and use the ideal matrix
+entries of the rule, together with contraction and gate
+difference bounds. No independent classical errors are assumed.
+
+One may replace the row by any sampled curve with the indicated
+linear ball count. For a full $d$-dimensional box of side $m$
+the same argument gives the short-time exponent $bm^d/t^{d-1}$
+and the long-time lower bound $cbm$ on the exponent. The latter
+need not be optimal for every rule. The same proof on the
+infinite lattice for a time record at one cell gives an exponential
+bound in the number of distinct sampled layers, for histories
+subject to \eqref{cr:prod}.
+
+
+\subsection{Synchronous physical implementations}\label{cr:sec:applications}
+
+\paragraph{Oscillators.}
+In the notation of \cref{part:la}, apply \cref{cr:thm:main}
+directly to the sign violations of the deterministic-rules theorem
+in \cref{la:thm:det} whenever its $\epsilon$ is sufficiently small.
+For the fixed-drive domination statements use instead the thermal
+faults and declare a cell correct only if it is in its prescribed
+good region. Then a wrong sign implies an incorrect cell. A union
+of a thermal set and its one-step time translate has product rate
+at most $2\sqrt\epsilon$ if the original rate was $\epsilon$,
+by choosing the cause of each test and noting that at most two tests
+can choose the same cause. The more general hold condition with
+propagation during one stage is treated in \cref{cr:sec:propagation}.
+
+For the autonomous classical systems of \cref{sec:autonomous,part:sl} use their sampled
+stay and bounded response estimates. Explicitly, off the faults
+a correct cell with at least one correct north or east input
+stays correct, and $d_0+1$ consecutive previous layers with both
+these neighbours correct force correctness at the present unmarked
+cell. Initially all wrong cells are marked. Declare an idle precisely
+when a wrong cell stays wrong off the faults although both neighbour
+inputs were correct. Every other cell can be declared ringing,
+because for an unmarked cell with two correct inputs the stay
+property or the definition of idling forces correctness at a ring.
+Consecutive idles have length at most $d_0$ by bounded response.
+Thus \cref{cr:thm:geometry} applies to the full array and to a row at
+the sampled times. When correctness is defined on a whole time
+interval it bounds all the corresponding sign errors in that
+interval at once.
+
+\paragraph{Quantum circuits and two-bank drives.}
+For a circuit with dephasing and classical basis updates, or the
+Lindblad drive that performs them at independent Poisson rings in
+each stage, use the history theorem of~\cref{rc:sec:q}.
+In the circuit one may perturb every update and idle by an arbitrary
+sufficiently small channel in diamond norm on a fixed neighbourhood.
+For the drive take a sufficiently large fixed product $\gamma\tau$
+of ring rate and stage duration and then sufficiently weak added
+local Lindblad terms, including Hamiltonians. The theorem there
+gives \eqref{cr:prod} for the update violations at any prescribed
+small rate, uniformly in volume and time. A computational-basis
+readout in the final bank has exactly the history's final law.
+Hence \cref{cr:thm:main} applies to majority and its flipped version,
+and \cref{cr:thm:geometry} to the other rules. The result holds for
+each possible final time of an unmeasured evolution. The same
+history theorem allows specified intermediate basis measurements,
+so the union over observation times in \cref{cr:thm:main} holds
+also for a single experiment making all these measurements.
+
+\subsection{Continuous time and a single quantum register}\label{cr:sec:poisson}
+
+We next use one qudit at each site and update in place. A rule takes
+the basis labels in a fixed finite neighbourhood, including the
+central cell, to a new label for that cell. Let $E_x$ have Kraus
+operators
+\[
+      \ket{a[x\leftarrow f_x(a)]}\bra a
+\]
+on the neighbourhood. Thus at an ideal ring the input labels are
+recorded, the central label is replaced and the others are returned
+unchanged. Start in a prescribed basis configuration of correct
+cells. Assume a fixed criterion of correctness for each cell
+such that the sufficient sets in \eqref{cr:async-geom} work at each
+ring. On a torus consider
+\begin{equation}\label{cr:gen}
+   \mathcal L(v)=\gamma\sum_x(E_x-\id)+
+         \sum_X \mathcal K_X(v),\qquad
+   |X|\le k_0,\qquad
+   \sup_{v,y}\sum_{X\ni y}\|\mathcal K_X(v)\|_\diamond\le\eps.
+\end{equation}
+The perturbations are piecewise continuous local Lindblad generators.
+They may vary with time and may couple distant sites. For Hamiltonian
+perturbations alone use $\mathcal K_X=-i[H_X,\cdot]$ and one can
+instead bound the sum of $\norm{H_X}$ by $\eps$. Write $a_0=1$
+in the general case and $a_0=2$ in this Hamiltonian case.
+Put $\delta=\eps/\gamma$. We allow any predetermined finite
+list of additional basis measurements of any subsets of cells,
+without feedback. Joint readout estimates will refer to this
+instrument, including the measurements themselves.
+
+\begin{theorem}[Autonomous quantum readout]\label{cr:thm:poisson}
+For sufficiently small $0<\delta<1$, at a fixed observation time
+$T$ the probability of at least a fraction $\theta>0$ wrong among
+$N$ sites satisfying the ball count of \cref{cr:thm:geometry} is at
+most
+\begin{equation}\label{cr:auto}
+ \exp[-c\log(1/\delta)N^{1/s}]
+   +(2+\gamma T)m^d\exp[-c'\log(1/\delta)m].
+\end{equation}
+For NEC, on a row or the whole torus this is exponentially small
+in $m$ through times exponential in $m$ in units of $\gamma^{-1}$.
+On the infinite lattice the second term is absent. In addition the
+one-site error on the infinite lattice is $O(\delta^{a_0})$, uniformly
+in $T$. In finite volume this last bound holds with an added term
+$(2+\gamma T)m^d e^{-c''m}$.
+\end{theorem}
+
+\subsubsection{Segments between rings}\label{cr:sec:segments}
+Generate the ideal instruments with independent rate-$\gamma$
+Poisson clocks. Between rings apply the perturbation propagator.
+This has average generator \eqref{cr:gen}. Fix a schedule, up to
+a terminal time $T$, with no coincidences, an event of probability
+one. Each site has a segment starting at zero and another starting
+just after each of its own rings, ending at its next ring or the
+terminal time. Give a segment the expected label dictated by its
+opening update record, or by its starting state at zero. Call it
+bad if any subsequent read of that site in the segment disagrees
+with this label. Include the input read at its closing ring, if
+present, and the actual observations. A site need not be read at
+all in a segment.
+
+Assign a correct value of the correctness predicate throughout a
+segment precisely if the label is correct and the segment is not bad.
+This is a mathematical assignment using the whole record. At each
+ring that opens a segment which is not bad, all previously correct
+inputs were read correctly. Thus the prescribed sufficient sets work
+for the assignment, with marks at the beginnings of bad segments.
+At other sites the assignment simply idles. Every observed wrong value
+is at an assigned wrong point. This construction makes only one charge
+for a discrepancy that affects many subsequent reads.
+
+\begin{lemma}[Probability of bad segments]\label{cr:lem:segments}
+Conditional on the clocks, fix $l$ distinct segments of total length
+$V$. For any $z\ge1$,
+\begin{equation}\label{cr:badseg}
+   \PP\{\text{all bad}\mid\text{clocks}\}
+      \le z^{-a_0 l}\exp(a_0\eps z^{k_0} V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At time $v$ expand by Duhamel's formula just the perturbations
+touching a specified segment currently open. Leave the others in
+the propagators. For general perturbations these propagators and
+the ideal instruments with their output records are channels.
+In the Hamiltonian case use vectors instead, with unitary
+propagators and ideal isometries writing fresh records. For a fixed
+record the opening output and all input projections at the site of a
+specified segment must agree unless an insertion acted there during
+the segment. Between such projections other ideal reads preserve
+the basis label and all maps away from that qudit commute with its
+projections. Thus for the joint event of bad segments each segment
+must be touched. One insertion can touch at most $k_0$, and the
+time integral of the sum of relevant norms is at most $\eps V$.
+The ordered series starting at order $\lceil l/k_0\rceil$ is
+bounded by $z^{-l}\exp(\eps z^{k_0}V)$. This bounds the
+event probability for the expansion of maps. For vectors it bounds
+the norm after projection on the bad records, so we square it.
+\end{proof}
+
+\subsubsection{Summing over unknown times}\label{cr:sec:slots}
+Partition time into slots of length $L/\gamma$ with a possible
+short final slot. Keep time zero as its own slot. A mark of the
+first type requests a bad segment starting in a specified site-slot.
+At zero it must start at zero. Otherwise it starts at a ring.
+Repeated requests within a site-slot must use distinct rings.
+A mark of the second type requests no ring at a specified site
+throughout a full positive slot. These requests are distinct.
+
+\begin{lemma}\label{cr:lem:request}
+If there are $l$ requests of the first type and $j$ of the second,
+and $L\ge1$, $2a_0\eps z^{k_0}\le\gamma/2$, the probability of
+meeting them is at most
+\begin{equation}\label{cr:charge}
+     (\sqrt2 L z^{-a_0})^l e^{-Lj/2}.
+\end{equation}
+The bound also applies to the union of any lists on disjoint
+site-slots.
+\end{lemma}
+\begin{proof}
+Sum over ordered choices of the requested distinct rings and use
+the Poisson factorial moment formula. This inserts the chosen rings
+at deterministic times, integrates each against $\gamma\,dv$ on its
+slot and averages over the remaining independent clocks. To see
+the formula, for each site expand its Poisson expectation as a sum
+over $n$ points with density $e^{-\gamma T}\gamma^n/n!$ on
+$[0,T]^n$. Choosing $i$ ordered distinct points replaces $n!$
+in the denominator by $(n-i)!$, leaving the Poisson sum on the
+others. The integral for each requested ring costs at most $L$.
+No integral is needed at zero.
+
+For the augmented schedule, the no-ring event has probability at
+most $e^{-Lj}$, possibly zero because of the insertions. At each
+site, order all specified starts, including any at zero. The length
+of the segment after such a start is the waiting time to the next
+ordinary ring truncated at the next specified start or $T$. These
+waiting times after truncation are independent because they use
+disjoint deterministic intervals of independent clocks. Thus
+\[
+  \E\exp(2a_0\eps z^{k_0}V)\le
+    (1-2a_0\eps z^{k_0}/\gamma)^{-l}\le2^l .
+\]
+Apply Cauchy--Schwarz to the no-ring indicator and the exponential
+in \eqref{cr:badseg}, before integrating the inserted times. This gives
+\eqref{cr:charge}. No independence between a long segment and an
+idle slot has been used.
+\end{proof}
+
+
+\begin{proof}[Proof of \cref{cr:thm:poisson}]
+Turn the ordered rings into layers with one site ringing at a time,
+and insert idle layers at observations and at each slot end. This
+includes an idle tick even in an empty slot. Lift these layers
+periodically in space on a torus. For a wrong observation apply
+\cref{cr:lem:graph} and map each vertex to its site-slot, collapsing
+edges with equal endpoints. Edges still have bounded spatial
+increments, and can change the slot by at most one. There are
+$n$ leaf requests for bad segments. For each group of vertical
+runs, record a no-ring request for every full slot all of whose
+ticks are in its distinguished idle run. These requests are distinct
+on the lift, since the idle points are distinct and every slot
+contains a tick. If a run crosses $b$ slot boundaries, at least
+$b-1$ whole slots are included, as the final partial slot cannot
+be an interior slot. Thus all $k$ parallel runs together cost at
+most $k$ times one plus the number of requests in that group.
+The resulting connected graph has at most $C(n+j)$ edges for
+$j$ no-ring requests. A site-slot can have several leaf requests,
+but their starting rings are distinct, and at layer zero the
+multiplicity is at most one. In a walk piece of spatial span less
+than $m$ the same facts hold after projection. This verifies the
+hypotheses of \cref{cr:lem:walk} with two mark types, using
+\cref{cr:lem:request} for their probabilities.
+
+Choose $z=(4a_0\delta)^{-1/k_0}$ and $L=2\log(1/\delta)$.
+Then $u=\max\{\sqrt2 L z^{-a_0},e^{-L/2}\}$ is bounded by a
+positive power of $\delta$ for small $\delta$. The number of
+slots including zero is at most $2+\gamma T$. Now
+\cref{cr:lem:walk,cr:lem:pack} give \eqref{cr:auto}. For the finitely many
+small side lengths omitted by \cref{cr:lem:walk}, the expected number
+of bad segments is at most $C m^d(1+\gamma T)z^{-a_0}$ by the proof
+of \cref{cr:lem:request} with a single specified start integrated over
+the full time interval. Decrease $c'$ to cover these sizes.
+
+To see the stronger one-site estimate, take $L$ a sufficiently
+large constant and $z=(4a_0\delta_*)^{-1/k_0}$ for a sufficiently
+small fixed $\delta_*$, with $\delta\le\delta_*$. In the proof of
+\cref{cr:lem:segments} a list with at least one bad segment requires
+at least one insertion. Bound the series at $\delta_*$ and extract
+a factor $(\delta/\delta_*)^{a_0}$ before summing it. This can
+be done by bounding each ordered integral by its norm majorant,
+leaving the contractive propagators unchanged. The factor survives
+the averaging in \cref{cr:lem:request}. Every full explanation has
+a bad segment, so summing the convergent geometric series of
+rooted walks gives $O(\delta^{a_0})$. Only the exceptional walk
+piece can consist entirely of no-ring requests, giving the stated
+extra term.
+
+Finally, for infinite space take boxes with the correct exterior
+frozen and omit perturbations not contained in the box.
+The same proof needs no exception, since every wrong predecessor
+chosen in the construction is interior to the box in the sense of
+belonging to it. The finite-time adjoint expansion of
+\cref{rc:sec:q} gives convergence of local readouts. Its
+absolute majorant also applies to the boundary updates, which
+eventually agree with the interior updates on every fixed finite
+set. This proves both infinite-volume assertions.
+\end{proof}
+
+For homogeneous-in-time generators the uniform-in-time collective
+bounds have a direct implication for the stationary states. Average
+the infinite-system orbit of each initial bit in continuous time
+and take a weak-* limit along a subsequence. The endpoint argument
+gives stationarity under every positive time. The probability that
+a row of length $l$ decodes that bit incorrectly is at most
+$e^{-cl}$ in the limit, by \eqref{cr:auto}. The restriction of each
+state to the commuting algebra of the readout basis on a half-row
+is a classical probability measure. By summability, the row
+majorities of increasing lengths eventually give the specified bit
+almost surely. Thus these two restrictions are mutually singular.
+The same argument for the period map works for the synchronous
+memories and, taking times in a fixed phase, for the alternating
+readouts. It needs no assumption of a finite correlation length.
+
+
+\subsection{When loss of a well can spread before the vote}\label{cr:sec:propagation}
+
+In some driven oscillators, the cells being read can leave their
+wells during the writing stage. A deterministic bound on speed
+allows $r$ local steps of possible propagation before the majority
+vote. The value of $r$ can be hundreds of thousands even for a
+nearest-neighbour model. Treating the combined operation as a single
+rule of radius $r+1$ gives very large constants. Here we obtain a
+threshold proportional to $(1+r)^{-2}$ for the one-site estimate,
+and prove a bound on the torus even when the neighbourhood wraps.
+We will retain the cost of each vote in the explanation and count
+only the net displacements between successive votes and branches.
+
+Write $S=\{0,e_1,e_2\}$, $\Delta_0=S-S$ and
+\[
+ H_a=\{v\in\Delta_0\setminus\{0\}:v_2\le0\},\quad
+ H_b=\{v\in\Delta_0\setminus\{0\}:v_1\le0\},\quad
+ H_c=\{v\in\Delta_0\setminus\{0\}:v_1+v_2\ge0\}.
+\]
+From a set $B$ of defects, a propagation step keeps $B$ and adds
+$x$ if $x+H$ meets $B$ for each of the three $H$'s. Call this
+map $F$. Write $M(B)$ for the sites with at least two members of
+$x+S$ in $B$. Consider the domination
+\begin{equation}\label{cr:spread}
+   D_0=\varnothing,\qquad
+   D_{h+1}\subseteq U_h\ \cup\ M(F^r(D_h\cup U_h)),
+\end{equation}
+where $U$ is a space-time set satisfying \eqref{cr:prod} at rate
+$\epsilon$. The actual defects $D_h$ may be arbitrary subject to
+this inclusion. Fewer propagation steps in any stage are allowed.
+
+\begin{theorem}[A polynomial bound in the propagation distance]\label{cr:thm:spread}
+Put $R=\max(2,r)$ and $q=2^{28} R^2\epsilon$. If $q<1$, on $\Z^2$
+\begin{equation}\label{cr:spreadsite}
+    \PP\{x\in D_h\}\le q/(1-q).
+\end{equation}
+On the torus of side $m\ge2$ add
+\begin{equation}\label{cr:spreadexc}
+     (h+1)m^2\,q^{\max(1,m/(744R))}/(1-q).
+\end{equation}
+One exception of this probability bound suffices for all observations
+through $h$. Off it, the hypotheses of \cref{cr:lem:pack} hold with
+$A=1$, this $q$, and ball radius $92Rn$ in the sample count for
+$g(n)$. In particular the row and full-array estimates have exponential
+accuracy and duration in $m$ at fixed $r$ and sufficiently small
+$\epsilon$.
+\end{theorem}
+
+\begin{proof}
+First dominate $D_h\cup U_h$ by a process with $U_{-1}=\varnothing$,
+$B_0=U_0$ and
+\[
+ B_{h+1}=U_h\cup U_{h+1}\cup M(F^r(B_h)).
+\]
+The assertion follows by induction. At the intermediate propagation
+layers use no marks. At the output of a vote, and at the initial
+layer, a mark can be charged to the same site of $U$ in the same or
+preceding whole layer.
+
+Use the cluster construction of \cref{cr:lem:graph} on all intermediate
+layers, with the three forms $-x_2,-x_1,x_1+x_2$. At propagation
+a previously bad site may use the vertical arrow for all three
+colors. A newly bad one can choose a wrong predecessor in
+$H_a,H_b,H_c$ respectively. Thus every arrow has nonnegative
+increment in its form. At a vote use the sufficient sets
+$\{0,e_1\},\{0,e_2\},\{e_1,e_2\}$, so the sum of increments is
+at least one. Every horizontal link in the construction is between
+two points whose difference belongs to $\Delta_0-\Delta_0$.
+In \eqref{cr:eq:balance} the cost of such a link is at most two,
+since the sum of the forms on either nonempty proper subset of
+colors is up to sign one form. With $n$ leaves there are at most
+$2(n-1)$ internal vote nodes and at most $n-1$ branching nodes.
+
+Retain the leaves, votes and branching nodes. There are at most
+$4n-3$ such nodes. The chain just above each retained node, including
+a possible chain above the highest one, consists of at most $r$
+unbranched propagation steps. Along this chain each of the three
+distinguished points follows a path of length at most $r$.
+Replace each such path by one edge and use the whole layer as
+time coordinate, so that only a vote changes time. These replacements
+preserve connectivity of the retained abstract graph, since the
+internal vertices of the three paths are needed only along their
+respective paths. Coincident points on different paths can be
+treated as separate copies. The resulting graph has at most
+\[
+  3\cdot3(n-1)+(n-1)+3\cdot4n \ \le\ 22n
+\]
+edges. Its spatial steps are bounded by $R$ and its time steps by
+one. Connect each leaf to its chosen cause in $U$ by at most one
+time step. The $w$ distinct causes on the lift satisfy $n\le2w$,
+since each cause can mark only two layers and leaves were distinct.
+We now have a rooted connected graph with at most $46w$ edges and
+$w$ marks, each requiring one distinct occurrence of $U$ on the lift.
+
+Here is a more economical count than the instruction bound of
+\cref{cr:lem:walk}. In a walk traversing a spanning tree and returning,
+record the marks in order of first visit. Allow one pause per mark.
+The length is at most $93w$. For the displacement from the start to
+the first listed mark and between successive listed marks, use the
+distance
+\[
+    d_R(i,y)=\max(|i|,\lceil\|y\|_\infty/R\rceil)
+\]
+for time displacement $i$ and spatial displacement $y$. The sum of
+these distances is at most $93w$. From any given start the number
+of lists of $w$ marks with sum at most $186w$ is bounded by
+\begin{align*}
+ &\left[e^{186/64}\sum_{i,y}\exp(-d_R(i,y)/64)\right]^w\\
+ &\qquad\le
+ \left[e^{186/64}\frac{48 R^2}{(1-e^{-1/64})^3}\right]^w
+ \le (2^{28}R^2)^w.
+\end{align*}
+Indeed the ball of integer radius $j$ contains
+$(2j+1)(2Rj+1)^2\le48R^2\binom{j+3}{3}$ points. Sum the ball
+counts with their geometric weights and multiply by $1-e^{-1/64}$.
+The last bound uses $(1-e^{-1/64})^{-1}\le65$ and $e^3<20.1$.
+Thus collision-free lists have total weight at most $q^w$, giving
+\eqref{cr:spreadsite}. Any listed mark is within spatial distance
+$46Rw$ from the root by connectivity, which gives the packing claim.
+
+If two causes coincide after periodic projection, cut the walk as
+in \cref{cr:lem:walk}, with $L=\lfloor m/(2R)\rfloor$ for $m\ge2R$.
+Some piece of length at most $L$ has $w'\ge L/186$ marks and their
+projections are distinct. Their distances from the piece's start
+and one another in order sum to at most $186w'$. Use the same count
+with $w'$ and sum over all $(h+1)m^2$ starts and all
+$w'\ge\max(1,m/(744R))$. When $m<2R$, use the union bound over all
+causes through the horizon, which is smaller than \eqref{cr:spreadexc}.
+This proves the theorem.
+\end{proof}
+
+\begin{corollary}[Refined hold for the oscillator drive]\label{cr:cor:refined}
+Under the capped-pin hypotheses of the refined hold theorem of
+\cref{tq:thm:refined} (including its shorter-stage
+specializations), \cref{cr:thm:spread} applies with
+$\epsilon=\epsilon_N(T)$ there, and with any integer $r$ for
+which $r$ times the hold margin divided by the speed bound is at
+least the maximum writing duration. It holds also on tori $m\ge13$.
+For the purely quartic pin include the additional probability of a
+catastrophic kick. On the torus this costs at most
+$2(h+1)m^2p_{\rm cat}(T)$ through $h$. On the plane the extra
+one-site term is at most
+$2(h+1)(h(2r+1)+3)^2 p_{\rm cat}(T)$.
+\end{corollary}
+\begin{proof}
+The deterministic conclusion of the refined hold theorem is
+\eqref{cr:spread} with $U$ the thermal set, because two inputs outside
+the propagated bad set guarantee a correct well. On the torus lift
+each realization periodically for this deterministic argument.
+The local oscillator equations and speed estimates are the same,
+and the induction on propagation steps commutes with lifting even
+when $r>m$. Use the product estimate on the physical torus from
+\cref{tq:lem:product} before any lift of random marks.
+For the quartic pin the same domination holds until a catastrophic
+kick enters the relevant region. A union bound over both banks and
+the torus, or over the enlarged backward cone in the plane as in
+the refined hold theorem, gives the stated terms.
+\end{proof}
+
+For example, at coupling ratio $1/4$ the bounds of
+\cref{tq:cor:rate-quarter} allow $r\le675954$ in all
+the examples of that corollary, and $r\le25501$ in the shorter
+examples. In the former range $2^{28}R^2<1.23\cdot10^{20}$.
+With the specified kick threshold $N_0=1/400$, the thermal bound
+there is $896\exp[-N_0^2/(112e^2 T)]$ for $T\le T_N$.
+Thus at $T\le\min(T_N,10^{-10})$ one has $q<2\cdot10^{-10}$
+in units of the pin strength. For instance, use $e^2<7.39$ to
+bound the exponent in magnitude from below by $75.5$, and
+$e^{75.5}>6\cdot10^{32}$. This scale is a sufficient low-temperature
+bound. It gives no estimate of a transition temperature.
+
+
+\subsubsection{Which combinations of clean readers suffice?}\label{cr:sec:patterns}
+
+The three readers of $y$ are $y-a$ for $a\in S$. Their pairs
+of other inputs are $y+(S\setminus\{a\})-a$. Write a requirement
+as a decreasing triple of numbers in $\{0,1,2\}$, allowing any
+permutation of the readers. Thus $(2,1,1)$ asks for one pair
+entirely good and at least one good member of each other pair.
+In a propagation step, add every site whose requirement fails
+to the current bad set. Denote the map by $F_{\mathbf b}$ for
+requirement $\mathbf b$. A reader is clean if both other inputs
+are good.
+
+\begin{proposition}[Classification for these predicates]\label{cr:prop:patterns}
+With at least one propagation step before a vote, the map
+$M F_{\mathbf b}^r$ erodes every finite bad island exactly when
+the second entry of $\mathbf b$ is at most one. All these eroding
+cases satisfy \cref{cr:thm:spread} for the corresponding domination.
+For $(2,0,0)$, requiring a single clean reader, the bound can use
+$r=1$ for every $r\ge1$, even for propagation to closure.
+In the remaining cases two adjacent defects suffice for growth
+that fills every finite torus.
+\end{proposition}
+\begin{proof}
+Each of $H_a,H_b,H_c$ contains one whole pair and one member of
+each other pair. Thus when the second requirement is at most one,
+$F_{\mathbf b}(B)\subseteq F(B)$ and the bounds follow by
+monotonicity. For erosion, every triangle
+\[
+    \{(x_1,x_2): x_1\ge a,\ x_2\ge b,\ x_1+x_2\le c\}
+\]
+is preserved as an upper bound by $F$, since each of its half-planes
+is, by the definition of the three $H$'s. A vote reduces the upper
+bound $c$ by one while preserving the two lower bounds, so every
+finite island disappears. For a single clean reader the exact map is
+$F_{200}(B)=\{y:y-S\subseteq B-S\}$. In particular
+$F_{200}(B)-S=B-S$ by both inclusions. This proves idempotence.
+
+For two clean readers,
+$F_{220}(B)=\{y:|(y-S)\cap(B-S)|\ge2\}$ on the plane, and
+a stronger requirement only adds more sites. With $B=\{0,e_1\}$,
+the propagation adds $e_1-e_2$, so the vote contains $S-e_2$.
+With $B=S$, propagation adds $e_1-e_2,e_2-e_1,e_1+e_2$.
+Taking the vote gives at least
+$S\cup(S-e_1)\cup(S-e_2)$. These inclusions can be checked by
+taking the two members of $x+S$ in the displayed propagated sets.
+Translation and monotonicity now give every translate
+$S-e_2-i e_1-j e_2$ with $i,j\ge0$, $i+j\le t-1$ at vote $t$
+from the original pair. The inclusions project to any torus by
+periodic lifting, proving the claim.
+\end{proof}
+
+This is a classification of the comparison rules. Failure to hold a
+site by one particular sufficient criterion does not assert that the
+physical oscillator actually escapes its well.
+
+\subsection{One-dimensional collective decoding}\label{cr:sec:hierarchy}
+
+The concentration lemma also applies when a single error explanation
+can extend over distances much larger than its cost. We give the
+result for the 1986 construction of G\'acs. Only this section uses
+properties of the construction beyond the existence of two stable
+trajectories.
+
+\paragraph{Deterministic input.}
+Use the constants $P,T_0>1$ and $w\ge1$ of the hierarchy
+in~\cite{gacs86}, for space, time and window size respectively.
+Write $V_j=[0,T_0^j)\times[0,P^j)$ on the integer lattice and
+multiply both side lengths by $w$ for $wV_j$. A set is
+$0$-sparse if empty. It is $j$-sparse, $j\ge1$, if in every
+translate of $wV_j$ it is $(j-1)$-sparse after removal of some
+translate of $3wV_{j-1}$. Sparsity on a rectangle is sparsity
+of the intersection.
+
+We use the deterministic implication in the proof of Theorem 1
+of~\cite[Section 11, p.~54]{gacs86}. From the prescribed initial
+trajectory, for each queried point there is a sequence of rectangles
+$R_{j+1}$ containing it with time and space side lengths at most
+$C T_0^{j+1}$ and $C P^{j+1}$. If the update errors are $j$-sparse
+on $R_{j+1}$ for every $j\ge0$, then the point agrees with the
+trajectory. These are the nested rectangles there, using the
+deterministic descent by Lemma 11.2. Extend the history with its
+ideal past. The second trajectory in that construction is the first
+advanced one step, so a noiseless first step gives the same
+implication for the second, after shifting time. We prove the
+probability estimate directly under \eqref{cr:prod}. We use neither
+independence between rectangles nor a probabilistic sparsity bound
+from the paper.
+
+\begin{lemma}\label{cr:lem:sparse}
+Every wrong point has, for some $j\ge0$, a witness of
+$n=2^j$ distinct update errors all within spatial distance $C'P^j$
+and temporal distance $C'T_0^j$. The number of possible witnesses
+at this scale for a fixed root is at most $A^n$ for a fixed $A$.
+\end{lemma}
+\begin{proof}
+Here is the disjoint splitting argument, also proved for the sparsity
+lemma of \cref{la:sec:sparsity} and in the Lean project~\cite{lean}.
+Use overlapping level-$i$ tiles of dimensions $2wT_0^i,2wP^i$,
+with origins on the grid of spacings $wT_0^i,wP^i$. Every window
+of level $i$ lies in such a tile. A set sparse at level $i$ on
+each of these tiles is sparse at that level globally, by applying
+the definition inside a tile containing the window. Sparsity is
+hereditary by induction.
+
+If a set is not $(i+1)$-sparse, there exist two disjoint tiles
+of level $i$ on which it is not $i$-sparse. Otherwise all bad
+tiles intersect pairwise. Their grid indices in each coordinate
+differ by at most one, so one translate of $3wV_i$ contains
+them all. Removing it leaves a set $i$-sparse on every tile and
+hence everywhere, a contradiction. If no tile is bad the same
+argument works without removing anything.
+
+Start on a rectangle $R_{j+1}$ where sparsity fails. Recursively
+split the restricted error set by disjoint bad tiles, intersecting
+with the current set at every split. After $j$ splits on each
+branch choose a point in each nonempty terminal set. The resulting
+$2^j$ errors are distinct. At every internal node the number
+of choices of the two tiles is bounded independently of the
+level, since the ratio of the parent's side lengths to the child
+grid spacings is bounded in both coordinates, also at the top
+rectangle. At the bottom each terminal set has bounded size.
+There are $2^j-1$ internal nodes, proving the count. All points
+are in the original rectangle, proving the distance bounds.
+\end{proof}
+
+\begin{theorem}[A hierarchical memory]\label{cr:thm:gacs}
+Under the product bound \eqref{cr:prod}, from either of the prescribed
+starts, the probability that a fixed fraction $\theta>0$ of
+$N$ distinct probes is wrong is at most
+\[
+   \exp[-c\log(1/\rho)N^\alpha]
+\]
+for sufficiently small $\rho>0$, uniformly in the observation times.
+One may take
+\[
+ \begin{array}{c|c}
+ \text{probes} & \alpha\\ \hline
+ \text{cells in one time layer}&\log_P 2\\
+ \text{times at one cell}&\log_{T_0}2\\
+ \text{arbitrary space-time points}&\log_{PT_0}2 .
+ \end{array}
+\]
+For a suitable set of $N$ cells in a spatial interval of length
+$O(N^{\log_2 P})$, one may take $\alpha=1$. In each case the
+single-site error is $O(\rho)$.
+\end{theorem}
+\begin{proof}
+Take supports to be the distinct update errors of
+\cref{cr:lem:sparse}, with weights $\rho^n$ by \eqref{cr:prod}.
+The sum of weights at one root is at most $\sum_{n\ge1}(A\rho)^n$.
+Any intersecting witness of no greater cost has root within
+$2C'P^j$ in space and $2C'T_0^j$ in time. Thus the functions
+$g(n)$ can be bounded by constants times $n^{\log_2 P}$,
+$n^{\log_2 T_0}$ and $n^{\log_2(PT_0)}$ respectively.
+Apply \cref{cr:lem:pack} with no exception.
+
+For the last spatial claim take any $N$ integers among those with
+$\lceil\log_2 N\rceil$ base-$P$ digits in $\{0,1\}$, in one time
+layer. Every aligned interval of length $P^j$ contains at most
+$2^j$ such integers. The intersection test above needs only a
+bounded number of these intervals, giving $g(n)\le C''n$.
+The largest chosen position is less than
+$P^{\lceil\log_2 N\rceil}$.
+\end{proof}
+
+For the bit and clocks of~\cref{rc:sec:registers}, an incorrect comparison
+requires an error on at least one of the two trajectories being
+compared. At fixed time the same two moving paths are used for
+every spatial probe. Split the error fraction between these two
+paths and use a union bound, so the spatial exponents are unchanged.
+For different times split among the finitely many moving paths for
+a fixed period. Only a product bound for each path is needed.
+This applies to all the implementations in~\cref{sec:rc} that use
+the 1986 rule. A temporal experiment in the quantum case requires
+the indicated intermediate readouts to be included. In particular,
+for the stationary bit stored by comparison, almost sure majority
+recovery on growing intervals follows by summability, including in
+the stationary limits of~\cref{rc:sec:states}.
+
+\paragraph{What this proves on a ring.}
+A periodic initial trajectory has not been assumed. On a ring of
+size $m$ load a length-$m$ patch of the prescribed initial state.
+For a nearest-neighbour rule, at step $t$ the central $m-2t$
+cells still admit these estimates when $2t<m$. Indeed in their
+backward cone take the actual ring violations and the actual
+symbols written at them, and evolve on the line from the uncut
+start with only these violations. Each cone layer projects injectively,
+so \eqref{cr:prod} is preserved, and induction identifies the symbols.
+For special circumferences and starts the direct construction
+of~\cref{sec:ho} gives much longer lifetimes under the
+product bound. A separate finite-ring information estimate
+in~\cref{rc:sec:coding} uses the later string theorem and a
+bound conditional on the past.
+
+\subsection{Matching mechanisms for failure}\label{cr:sec:sharp}
+
+The following attacks on a stored bit are ordinary noisy update
+laws. They establish limits on guarantees uniform over the allowed
+perturbations. They need not describe the typical failure of a
+symmetric bath.
+
+\begin{proposition}[Optimal synchronous scale]\label{cr:prop:sharp}
+For unflipped NEC, there is an independent local perturbation
+satisfying \eqref{cr:prod} for which the all-zero start gives the
+all-one configuration at a specified time $t\ge1$ with probability
+at least
+\[
+    \rho^{C\max(m,m^2/t)} .
+\]
+A specified row alone can be wrong with probability at least
+$\rho^m$. For the two-bank circuit the same exponents hold, with
+one-sided update noise of diamond distance at most $2\rho$.
+\end{proposition}
+\begin{proof}
+Independently at each update, force a one with probability $\rho$
+and otherwise use the rule. A full row of ones persists by the
+central and east inputs, a full column by the central and north
+inputs. A vertical and horizontal grid of ones whose successive lines
+are at most $l$ apart fills the array in at most $2(l-1)$ further
+steps. Indeed, within a grid rectangle induct on the sum of the
+eastward and northward distances to the next lines, using those
+two predecessors. All subsequent faults only help.
+
+At step one force a grid with
+$l=\min(m,\lfloor(t-1)/2\rfloor+1)$ and at most
+$2m\lceil m/l\rceil$ cells. This proves the first bound,
+including $t=1$. For a row force just that row. The circuit can
+mix the ideal channel with the channel reading the same inputs
+and writing one, giving precisely this law and the indicated
+diamond distance. For both banks to be one at readout one may
+allow one more step. An all-one preparation always stays ordered.
+\end{proof}
+
+In particular a forced cross of $2m-1$ sites at any one step
+suffices for complete conversion within $2m$ further steps.
+Independent opportunities give expected conversion time at most
+$\rho^{-(2m-1)}+2m$. Once the whole physical state agrees for
+the two possible starts, a decoder with access only to that state
+cannot recover which start was used. More precisely, in this
+diagonal example a probability $p$ of coinciding with the all-one
+output forces average error at least $p/2$ for a fair initial bit,
+even for an arbitrary final measurement. Thus both the exponent
+and the exponential lifetime in \cref{cr:thm:main} are sharp up to
+constants in this worst-case sense.
+
+\begin{proposition}[Continuous-time scale]\label{cr:prop:sharpasync}
+In the autonomous NEC memory one-site resets to one of rate
+$\eta>0$ suffice for a mean conversion time at most
+\[
+   \frac1\gamma\left\{
+      [e^{-1}(1-e^{-\eta/\gamma})]^{-(2m-1)}+m^2
+   \right\}.
+\]
+For the Floquet memory at fixed $\gamma\tau>0$ there is likewise
+an upper bound exponential in $m$ at any fixed positive reset rate.
+\end{proposition}
+\begin{proof}
+The diagonal process has independent ideal and reset clocks.
+In one time interval of length $1/\gamma$, require at every
+site of a given cross no ideal ring and at least one reset.
+The event has the stated probability, with independent trials on
+successive intervals. The cross then persists. Fill the remaining
+cells in the same order of increasing sum of distances as before,
+waiting for one ideal ring at each in turn. Each filled cell
+thereafter has two permanently correct predecessors for the new
+phase. The extra expected waiting time is at most $m^2/\gamma$.
+
+For two banks add independent reset clocks of rate $\eta$ to both.
+During one stage require no ideal ring on the cross and at least
+one reset in each bank there. This costs
+$[e^{-\gamma\tau}(1-e^{-\eta\tau})^2]^{2m-1}$ and makes
+the cross permanent in both banks. For each further site, in the
+same order, wait for a pair of successive stages in which it rings
+in both, using disjoint pairs of stages. The mean extra number
+of stages is at most $2m^2/(1-e^{-\gamma\tau})^2$.
+\end{proof}
+\endgroup

@@ -1,0 +1,1289 @@
+\chapter{The rate of change of macroscopic crossings}\label{sec:motion}
+
+\section{From particle motion to dynamical percolation}
+
+On the triangular lattice with mesh $\eta$, start with independent
+open sites of density $1/2$. Each particle occupies one open site.
+In ordinary dynamical percolation every site gets an independent
+fresh colour at rate
+\begin{equation}\label{eq:gps-time}
+      r(\eta)=\frac{\eta^2}{\alpha_4^\eta(\eta,1)},
+\end{equation}
+where $\alpha_4^\eta$ is the alternating four-arm probability
+in the convention of Garban, Pete and Schramm \cite{gps-time}.
+We use this exact normalization for the continuum process.
+In particular $r(\eta)=\eta^{3/4+o(1)}$. With this convention
+ordinary dynamical percolation converges to a random evolution
+of the set of crossed quadrilaterals \cite{gps-time}.
+
+Consider instead independent clocks for particle moves.
+On an ordered pair $i,j$, at rate $a_{ij}$ try to move a
+particle from $i$ to $j$, succeeding just when $i$ is occupied
+and $j$ is vacant. Multiply all rates by $r(\eta)$ when observing
+the process in continuum time. Suppose the total incoming rate
+equals the total outgoing rate at each site and these totals
+are uniformly bounded before rescaling. Such a process is
+stationary in the same product measure, since the difference
+of exit and entrance rates in a configuration $x$ is
+$\sum_{ij}a_{ij}(x_i-x_j)=0$. On an infinite lattice apply this
+identity in the integral of the generator on a local function,
+subtracting the mean of each $x_i$ and retaining only the terms
+with an endpoint in its support.
+
+The following theorem includes arbitrary spatial pairings, as
+well as one-way particle currents. For two sites of displacement
+$z$ in lattice units write $\rho(z)$ for the conditional
+probability in \eqref{eq:clock:rho}. It measures the chance that,
+given one site can change the partition of a distant boundary,
+it still can after we flip the other site.
+
+\begin{theorem}[A continuum clock for exclusion]\label{thm:gps-clock}
+Suppose that for some constant $v\ge0$,
+\[
+ \sup_i\left|\sum_{j\ne i}\frac{a_{ij}+a_{ji}}2\,
+                         \rho(j-i)-v\right|\longrightarrow0 .
+\]
+Then on every bounded domain in the plane and every bounded
+time interval the exclusion process in continuum time converges
+in the Skorokhod topology on paths in the quad-crossing space to
+ordinary continuum dynamical percolation run at speed $v$.
+In particular this holds in each of the following cases.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For a translation-invariant kernel $a_{i,i+z}=a(z)$
+of finite total rate the speed is $\sum_z a(z)\rho(z)$.
+It is positive if any off-diagonal rate is positive.
+\item At rate one within each pair of an arbitrary pairing by
+nearest neighbours the speed is the same constant
+$\rho_{\rm nn}\in(0,1)$. The same speed applies to one-way
+motion at rate one in a fixed lattice direction.
+\item For total incoming and outgoing rates one, if for every
+fixed $M$ the total rate at distances at most $M$ lattice
+steps tends uniformly to zero at each site, the speed is one.
+The jumps may still vanish in physical units.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Stationary local rules]\label{thm:gps-general}
+More generally, at every translate of each of finitely many
+finite sets of sites, apply a prescribed stochastic update of
+the sites in the set at rate $\lambda_a r(\eta)$, with $a$
+labelling the rule. The updates may read every bit in their
+set. Assume their sum preserves the product law. Then the
+same convergence holds with
+\[
+                         v=\sum_a\lambda_a v_{i(a)}(Q_a),
+\]
+where $Q_a$ is the rule and $v_{i(a)}(Q_a)$ is the limit in
+\eqref{eq:clock:speed} for any designated site in the set.
+The speed can be zero, in which case the limiting configuration
+is constant in time.
+\end{theorem}
+
+Broman, Garban and Steif \cite{bgs-noise} introduced exclusion
+sensitivity and proved it for crossings under several
+longer-range processes. Garban and Vanneuville \cite{gv-noise}
+studied exceptional times under exclusion, in particular for
+power-law kernels. Here we ask for the law of the evolution
+on the time scale of a macroscopic change. The hypotheses of
+\cref{thm:gps-general} include updates with no monotonicity or
+reversibility, and no mixing within the set of configurations of
+a given particle number is assumed. On the square lattice the
+comparison of finite observations in \cref{thm:clock,cor:clock:quenched}
+requires neither conformal invariance nor the existence of a
+continuum limit.
+
+The speed has a simple origin. A microscopic patch usually
+cannot influence a crossing. When it can, the surrounding sample
+typically gives it just two ways to connect to distant sites.
+Any stationary update acts between these two possibilities at
+equal rates of probability flow in both directions. For rules
+which are stationary only in combination we obtain the same
+conclusion after a local cancellation. This reduces the question
+to the rate at which an update changes the two possibilities.
+The proof that this rate is independent of the exterior uses
+a coupling across successive annuli, in the spirit of the pivotal
+measure construction in \cite{gps-pivotal}.
+
+\section{A comparison on the lattice}\label{sec:clock}
+
+How does the microscopic rule for moving particles enter a
+movie of percolation crossings? We will compare the laws of
+the entire movies, including the times of the changes. We
+first describe the static experiment that determines the rate
+of the comparison process.
+
+\section{Local changes of connectivity}\label{sec:clock:statement}
+
+Use either critical site percolation on the triangular lattice
+or independent bonds on the square lattice with horizontal
+probability $h\in(0,1)$ and vertical probability $1-h$.
+Call this product measure $\mu$. We refer to a site or bond
+as a bit $i$ of mean $p_i$. Use lattice coordinates on the
+triangular lattice, with its two coordinate axes at angle
+$60$ degrees. Distances and squares can be taken in the
+maximum norm in these coordinates.
+
+Let $W$ be a fixed finite set of bits, $i\in W$, and $Q$ a
+stochastic matrix on assignments to $W$. An update draws
+a new assignment according to the row of $Q$ at the old one.
+The update can use some bits merely to decide what to change.
+In a square of radius $R$ about $i$, record the partition
+$\Pi_R$ of its boundary vertices into open connected components
+using only the square. Record also the colours on the boundary
+for sites. A closed site can be represented by a singleton.
+Round the centre to a lattice vertex by a fixed convention.
+For a single bit $i$ let $D_i$ denote replacement by a fresh
+bit of its own mean. Define
+\begin{equation}\label{eq:clock:speed}
+ v_i(Q)=\lim_{R\to\infty}
+ \frac{\Pr_\mu(\Pi_R\text{ changes in an update by }Q)}
+      {\Pr_\mu(\Pi_R\text{ changes in an update by }D_i)}.
+\end{equation}
+Each experiment uses one sample and one update. No stationarity
+of this single update is required.
+
+Write $A(r)$ for the alternating four-arm probability from a
+fixed small neighbourhood to distance $r$, extending it by
+positive constants at small radii. We use
+\[
+                 H(N)=N^2 A(N).
+\]
+Choose a fixed finite collection of crossings of polygonal
+quadrilaterals of scale $N$, with sides parallel to the coordinate
+axes. The boundary consists of a simple closed polygon with four
+marked points specifying the arcs, and the event asks for an
+open connection between two opposite arcs. We allow sides made
+of several segments. One can take lattice approximations to
+fixed polygons enlarged by $N$, with a bounded rounding error.
+We also allow a cylinder of circumference $N$, with embedded
+rectangles and crossings from rim to rim of full slabs. All
+heights and side lengths for these rectangles and slabs are
+between fixed positive multiples of $N$. A spatial interval
+of a rectangle on the cylinder can approach the full width.
+Paths in it must stay in the specified rectangle. Write $F$
+for the vector of crossing indicators, using the same sample
+for all its components.
+
+An update process has Poisson clocks indexed by $a$ with rates
+$\lambda_a\ge0$, independent of one another and of the starting
+configuration. At each ring it performs the update $Q_a$ on
+$W_a$. Suppose the following conditions hold.
+\begin{enumerate}[label=(\roman*),nosep]
+\item The process is stationary under $\mu$. The individual
+updates may break stationarity.
+\item The sizes of $W_a$ and $\sup_i\sum_{a:\,i\in W_a}\lambda_a$
+are bounded by fixed constants.
+\item The diameters of $W_a$ are bounded by a fixed constant
+except for arrows between two bits of equal density. An arrow
+$i\to j$ acts only on the assignment $10$, which it changes
+to $01$ in the order $i,j$.
+\end{enumerate}
+Finite systems may include any extra bits of the lattice.
+On an infinite lattice the same bounds apply, with stationarity
+tested on local functions. We treat arbitrary rates satisfying
+these bounds, including rates depending on $N$. In a cylinder
+use local lifts for bounded sets and a shortest displacement
+for an arrow.
+
+\begin{theorem}[Effective rates for a movie of crossings]\label{thm:clock}\leanmark{step}{thm:clock}
+The limits \eqref{eq:clock:speed} exist, are finite and
+are unchanged by a bounded shift of the centre of the square.
+For each update of bounded diameter choose an anchor $i(a)\in W_a$
+and assign rate $\lambda_a v_{i(a)}(Q_a)$ to that bit.
+For arrows of arbitrary length, use the following equivalent
+rule. For $i\ne j$ of the same density define
+\begin{equation}\label{eq:clock:rho}
+ \rho(i,j)=\lim_{R\to\infty}
+ \Pr_\mu\big(i\text{ is pivotal for }\Pi_R\text{ at both values of }j
+              \mid i\text{ is pivotal for }\Pi_R\big).
+\end{equation}
+Here pivotal means that the two settings give different
+partitions. For each arrow of rate $\lambda$ between $i,j$
+assign $\lambda\rho(i,j)/2$ to $i$ and $\lambda\rho(j,i)/2$
+to $j$, in either direction. These limits exist and satisfy
+\begin{equation}\label{eq:clock:rho-bounds}
+ 0<c\le\rho(i,j)\le1,\qquad
+ 1-\rho(i,j)\le C A(1+\operatorname{dist}(i,j)).
+\end{equation}
+In particular, $\rho(i,j)<1$ for adjacent sites on the
+triangular lattice.
+
+Sum the assigned rates at each bit. Start both the update process
+$X$ and independent refreshes $Y$ at these summed rates in the
+product law. For each fixed $K<\infty$ we have
+\begin{equation}\label{eq:clock:tv}
+ d_{\rm TV}\left(
+  \mathcal L((F(X_s))_{0\le s\le K/H(N)}),
+  \mathcal L((F(Y_s))_{0\le s\le K/H(N)})\right)\longrightarrow0.
+\end{equation}
+The convergence is uniform subject to the fixed geometric
+and rate bounds. Thus \eqref{eq:clock:tv} includes equilibria
+with arbitrarily many local conservation laws.
+\end{theorem}
+
+For two opposite arrows of rate $\lambda$ the sites exchange
+at rate $\lambda$. Their effective rates are
+$\lambda\rho(i,j)$ and $\lambda\rho(j,i)$. For a fixed pairing
+by nearest neighbours on the triangular lattice, the slower
+clock is the same everywhere by lattice symmetry. With a
+fixed pairing for which the minimum separation tends to infinity,
+the original rate itself can be used in \eqref{eq:clock:tv}.
+In fact one can change all the independent rates by $o(1)$
+uniformly. The proof below also shows why a local motion
+which cannot change any boundary partition can have zero
+speed.
+
+We prove the theorem in stages. Four alternating arms allow
+a change inside a microscopic region to affect distant
+connectivity. First we show that, given this possibility,
+the microscopic details become independent of the way the
+arms meet a distant boundary. Next we compare the generators
+during a short interval between observation times. Finally we
+recover the continuous jump times. We give the details of the
+first step because the comparison needs the \emph{same} factor
+for several observations with different exteriors.
+
+\section{Static information}\label{sec:clock:arms}
+
+Open paths are black and separating paths are white. For sites
+the white paths use closed sites. For bonds they use the duals
+of closed bonds. One can work with a triangulation by colouring
+primal vertices black, face centres white and edge midpoints
+according to the corresponding bits, joining incident vertices,
+midpoints and centres. Thus either model has the crossing
+alternative in a disc with four boundary arcs, with the usual
+one-step adjustments at the boundary. A change of an open
+crossing at one bit gives two black paths to the target sides
+and two white paths to the other sides, alternating around the
+bit. Indeed the successful path and the separating path in the
+other setting have to meet, and can do so only at the bit in
+question. On a cylinder a separator between the two rims is a
+dual circuit that winds around the cylinder. It supplies the
+two white branches. The circuit can be obtained by tracing the
+boundary of the open component of a wired rim.
+
+\paragraph{Published inputs.}
+Write $\alpha(r,R)$ for the probability of four alternating
+arms across a square annulus. For some $c,\epsilon>0$ and
+$1\le r\le R$ we use
+\begin{gather}
+ \alpha(r,R)\asymp A(R)/A(r),\qquad
+ c(R/r)^\epsilon\le H(R)/H(r)\le C(R/r)^{1-\epsilon},
+ \label{eq:clock:arms}\\
+ \Pr(\text{one arm of a fixed colour from }r
+                  \text{ to }R)\le C(r/R)^\epsilon .
+ \label{eq:clock:one}
+\end{gather}
+We use fixed minimum radii for arm events if necessary.
+In a half-annulus with a straight side parallel to an axis the
+upper bound for three alternating arms is $C(r/R)^{1+\epsilon}$.
+
+For sites these are the box crossing, arm separation and exponent
+estimates of \cite{nolin-2008,sw-clock}. For square bonds use
+box crossing on the critical line \cite{grimmett-manolescu-2013},
+which also gives \eqref{eq:clock:one} by independent circuits,
+and the four-arm upper bound \cite[Appendix B]{ss-garban}.
+At density $1/2$ use the arm and five-arm bounds of
+\cite[Propositions 6.3 and 6.6]{dcmt-fractal}.
+The five-arm event of colours $10101$ requires disjoint
+occurrence of four alternating arms and an extra arm. Reimer's
+inequality \cite{reimer-2000} gives the lower bound on $H(R)/H(r)$.
+Likewise six alternating arms require disjoint occurrence of
+five arms and an extra arm, costing at most $C(r/R)^{2+\epsilon}$.
+The four- and six-arm estimates pass to the critical anisotropic
+lattice by \cite[Theorem 1.4]{dclm-isoradial}. For the half-annulus
+reflect an independent copy and interchange black and white.
+The reflected dual lattice can be translated by a bounded amount
+to agree with the first and has its law since the two parameters
+sum to one. Prescribe the same order in the two original copies.
+After reflection and interchange the six paths alternate in
+a full annulus, shrinking the range by a constant factor.
+This bounds the square of the probability for either order.
+Decrease $\epsilon$ in these bounds as necessary.
+
+We record two consequences for the vector $F$. For a set of
+bits $D$ write $J_D$ for the event that every member of $D$
+can change at least one answer for some setting of the other
+members. The settings and answers can be different for different
+members. Write $I_i=\Pr(J_{\{i\}})$. Then
+\begin{equation}\label{eq:clock:budget}
+  \sum_i I_i\le C H(N),\qquad
+  \sum_{i\ne j}\Pr(J_{\{i,j\}})\le C H(N)^2 .
+\end{equation}
+Moreover, the portion of the first sum from bits within a fixed
+distance of \emph{any} of the polygon sides or slab rims is
+$o(H(N))$.
+
+Here and below the constants can depend on the fixed number
+and shapes of the tests. We give details also useful for
+excluding parts of a neighbourhood from the arm tests. For each
+test and a bit $i$ in it, let $a_i$ and $b_i$ be one plus its
+distance to the nearest side and nearest corner, both capped
+at $N$. Marked arc endpoints count as corners. For a slab take
+$b_i=N$. In a rectangle on the cylinder take distances
+in the lift of that rectangle. Define the contribution of this
+test to $\Psi_i(l)$ by
+\begin{equation}\label{eq:clock:profile}
+      A(\min(l,a_i))
+       \left(\frac{\min(l,a_i)}{\min(l,b_i)}\right)^{1+\epsilon}.
+\end{equation}
+Sum over tests using the bit and take $1\le l\le N$.
+In any square of radius $l$ one has
+\begin{equation}\label{eq:clock:sum}
+             \sum_i \Psi_i(l)\le C H(l)
+\end{equation}
+where the sum is restricted to that square. Indeed for
+$\min(l,a_i)$ of dyadic size $u$ and $\min(l,b_i)$ of dyadic
+size $v$, there are $O(uv)$ possible bits, lying in a strip
+near a side and, when $v<l/2$, near a corner. Their cost is
+$O(H(u)(u/v)^\epsilon)$. Sum by \eqref{eq:clock:arms}.
+An intersection across the periodic seam uses only a bounded
+number of lifts.
+
+Pivotality requires four arms to a small multiple of $a_i$.
+Above a constant times $a_i$ and up to a small multiple of $b_i$
+use the projection to a nearest side. Either the branch to
+that side leaves the half-box before meeting it, giving four
+arms in a full annulus, or there are three alternating arms
+in the half-annulus. To see the order, trace the two branches
+of the colour reaching toward the two other arcs, stopped at
+the outer boundary of the half-box. They divide the box so
+the path toward the far side is between them, on the side
+opposite the short path ending at the flat boundary. This
+also works with the separating circuit at a slab rim.
+One can shift the flat side out by a lattice spacing to avoid
+contacts and extend the field independently. In the cylinder
+use radii less than $N/20$. Restricting to first exits and
+last entrances in these annuli gives the specified arms.
+Use sufficiently small fixed upper fractions depending on
+the polygon, so other sides do not intervene before the
+corner cutoff.
+
+Thus the tests up to distance $l$ cost at most $C\Psi_i(l)$,
+by using disjoint annuli with constant gaps. If the second
+range is split, one may make the choice between three and four
+arms separately on each part. The same bound holds after
+omitting a bounded number of ranges of bounded radius ratio.
+For $d=1+\operatorname{dist}(i,j)$, capped at $N$, omit scales
+from $d/C_1$ to $C_1d$ around $i$, with $C_1$ large, and test
+at $j$ to a small multiple of $d$ in the space set aside.
+All the tests avoid $i,j$ and the supports at the two centres
+are disjoint. The projection to a side can be arranged to move
+each centre by at most a quarter of the corresponding inner
+radius. This proves
+\begin{equation}\label{eq:clock:two}
+ I_i\le C\Psi_i(N),\qquad
+ \Pr(J_{\{i,j\}})\le C\Psi_i(N)\Psi_j(d),
+\end{equation}
+including bounded $d$ by constant adjustments. Sum over $j$
+dyadically with \eqref{eq:clock:sum}, then over $i$, to get
+\eqref{eq:clock:budget}. In fact a strip of width $\delta N$
+along any one of the specified lines can be covered by
+$O(1/\delta)$ squares of side $O(\delta N)$. To bound its
+contribution, first remove the bits within $\gamma N$ of the
+sides of their \emph{own} test. The preceding dyadic sum makes
+the removed cost at most $C H(\gamma N)$, for $\gamma N\ge1$.
+Each other bit costs $C_\gamma A(N)$. Taking $\delta$ small
+and then $\gamma$ small proves the assertion about strips.
+
+We will also use
+\begin{equation}\label{eq:clock:exterior}
+ \sum_i\Pr(F\text{ can change by varying a square of radius }l
+                      \text{ about }i)\le C H(N)/A(l)
+\end{equation}
+for fixed $l$ as $N$ grows, with $C$ independent of $l$.
+Indeed choose a pivotal bit in some filling by changing the
+bits one by one. Outside a radius $Cl$ use the same tests
+about $i$. For bits within $Cl$ of a side we may simply use
+the following bound with distances truncated below at $l$.
+Replace $u,v$ in the preceding sum by the dyadic sizes of
+$\max(l,a_i),\max(l,b_i)$ and the cost per bit by
+$C A(u)(u/v)^{1+\epsilon}/A(l)$. The initial $O(l)$ shifts
+of the centres are absorbed by the fixed gaps. The same
+count $Cuv$ applies also just outside the polygons. This gives
+\eqref{eq:clock:exterior}.
+
+Only these static tests outside fixed neighbourhoods are needed
+from the sample of size $N$. In particular the proof will apply
+also to product measures $\mu_N$ whose bit probabilities converge
+uniformly to those of $\mu$, provided that in the sample the
+four-arm upper bound in \eqref{eq:clock:arms} and the half-annulus
+upper bound above hold up to some fixed positive multiple of
+$N$. Use these bounds on plane patches, allowing independent
+extensions a little beyond the boundary. Always use stationarity
+and refreshes for $\mu_N$, with equal bit probabilities along
+arrows. The limits defining the speeds still use the unperturbed
+$\mu$.
+
+\section{Forgetting the information inside four arms}\label{sec:clock:mix}
+
+We now work in the unperturbed plane. The separation and coupling
+of four arms are central to the construction of pivotal measures
+by Garban, Pete and Schramm \cite{gps-pivotal}. We use a version
+in which the information to be coupled is the whole connectivity
+partition on a distant boundary. We give a proof using a
+conditional variance to keep track of how much of the initial
+information is left.
+
+Fix a square about the origin containing a nonempty set $W$
+of bits strictly inside. Reveal all bits outside $W$ in growing
+concentric squares. At radius $r$, write
+\[
+ S_r=(\Pi_r(u):u\in\{0,1\}^W),\qquad
+ E_r=\{S_r\text{ is nonconstant in }u\}.
+\]
+This is a finite Markov chain in the radius. One obtains the
+new partitions from the old ones and the additional bits by
+joining boundary classes. For bonds include the bonds along
+each rim at the first radius containing both ends. For sites
+use the recorded boundary colours. The events $E_r$ decrease.
+
+A bit being pivotal for the partition gives four alternating
+arms, starting immediately at that bit. In the closed setting
+two distinct black components adjacent to the bit must reach the
+rim and in the open setting they merge. For bonds, follow the
+dual boundary of one component on both sides of the bit until
+the rim. A closed separating curve through the bit could not
+trap a component reaching the rim. For sites, use the two gaps
+between distinct black components around the site and the white
+separators extending in those gaps to the rim. Equivalently cut
+the punctured square along one black path in each component.
+In each of the two resulting sectors either the two black paths
+are joined, or there is a white path from the puncture to the
+rim. This also proves the converse for arms starting alternately
+at neighbours of the site or at the two ends of the bond and
+the two dual ends. We can stop the arms a bounded distance
+earlier for upper bounds and continue them a bounded distance
+farther for lower bounds. Thus
+\begin{align}
+ \Pr(E_r)&\asymp_W A(r),\label{eq:clock:alive}\\
+ \Pr(E_R\mid S_r)&\le C A(R)/A(r)\quad(R\ge r).
+ \label{eq:clock:extension}
+\end{align}
+For the upper bounds some bit must be pivotal in some assignment,
+and the outer parts of the arms do not use that assignment.
+For the lower bound use any specified bit of $W$, joining four
+arms to it. We include the joining details next.
+
+\paragraph{Landing the arms.}
+We use the following elementary form of arm separation. For
+four alternating paths ending at a square rim of radius $l$
+from one side, each coming from distance at least $l/4$,
+one can discard an event of arbitrarily small probability in
+the collar of width $l/3$ on that side. The contacts can then
+be chosen in four small boxes a positive fraction of $l$ apart
+and away from corners, with each path avoiding larger concentric
+boxes about the contacts of the opposite colour. The boxes are
+chosen from a bounded list depending on the discarded probability.
+We use this for arms across an annulus and arms from a pivotal
+bit. The contacts are initially obtained by stopping on first
+hitting the rim.
+
+For details, exclude an arm from within distance $10 b l$
+of a corner to distance $l/5$ of the corner, taking $b$ small
+by \eqref{eq:clock:one}. At a flat side exclude three alternating
+arms in a half-annulus on the chosen side from $a l$ to $b'l$,
+where $b'\le b$ is fixed and $a$ is sufficiently small depending
+on it. This can be done simultaneously along the side outside
+the corner neighbourhoods. A net of $O(1/a)$ points costs
+$C a^{-1}(a/b')^{1+\epsilon}$ by doubling the inner radius and
+halving the outer. Use this exclusion successively as follows.
+First no three consecutive contacts can lie within $20 s l$
+of one another, for $s$ small compared with $b$, by following
+their three paths out to distance $b l$. Thus pairs closer than
+$\eta l$, with $\eta\ll s$, are isolated and have opposite
+colours. In the half-annulus of radii $3\eta l,s l$ centred at
+the left member of such a pair, look on the left of the two
+radial paths. Either the left path connects in its own colour
+to the left flat interval of the half-annulus or a path of
+the other colour crosses radially on its left, by the crossing
+alternative. The latter is an excluded triple. The former lets
+us move that contact to the flat interval. Use the portions to
+the first outer exit after the last inner exit. Their order
+follows by tracing them back to the two contacts. Distinct
+pairs use disjoint boxes.
+
+Finally take radii $2b''l,\eta l/4$ about each separated
+contact, with $b''$ small in terms of $\eta$. For a visit of
+an opposite-colour path to the inner box, its incoming and
+outgoing portions either join in their own colour within
+the half-annulus or have a radial path of the other colour
+between them. The second case would again give an excluded
+triple. In the first case reroute to avoid the inner box.
+Loops can be removed, and the two arms of the same colour
+remain separated by the other arms. The constructions also
+work on the outside of the rim, since the exclusions take
+place away from the corners. Allowing a fixed lattice margin
+in each annulus only changes the excluded probabilities by
+a constant factor. Round the contacts to a net of mesh
+$b'' l/100$ and use boxes of radius $b'' l/20$, with avoidance
+of the concentric boxes of radius $b''l/2$ by the opposite
+colour.
+
+For two such lists of contacts on separated rims of comparable
+size, one can join them in colour order through the free annulus
+at a positive cost in probability, bounded below independently
+of $l$. Put a circuit of the indicated colour about each
+contact box between radii $b''l/10,b''l/3$ at its own scale.
+Join the corresponding boxes by disjoint tubes of width a fixed
+fraction of $l$, entering the circuits on the free side. The
+tubes can be drawn by interpolating the ordered angles on the
+two rims. There are finitely many lists after scaling, so the
+width can be chosen uniformly. Fill the tubes by overlapping
+rectangles of bounded aspect ratios, with crossings in both
+directions in the overlaps. These requirements have a constant
+positive probability by box crossing and Harris's inequality.
+Where the circuits enter previously used regions the landing
+events are increasing in their own colour since the opposite
+paths avoid those boxes. Conditioning off these mutually
+disjoint regions and applying Harris's inequality there gives
+the claimed cost. This argument attaches paths reaching the
+boxes, without requiring a connection to a specified vertex
+on a large rim.
+
+In particular the arms for \eqref{eq:clock:alive} can be taken
+from a large fixed radius $l$ to $r$ and joined to a prescribed
+four-arm pattern about one bit. The loss for the separation
+at $l$ is at most the chosen small constant times
+$C A(r)/A(l)$, since an arm event from $2l$ to $r$ is
+still needed. The prescribed pattern in a fixed box has positive
+probability by independence. Use straight black paths along
+the axis of a bond and dual paths in the perpendicular direction,
+or two opposite black rays and two separating white rays
+at a triangular site. For sites take the rays to start
+at four distinct neighbours in alternating order. Opposite
+black neighbours are nonadjacent.
+
+\paragraph{When only two states are visible.}
+In an annulus crossed by four alternating arms, the probability
+of having those arms and an additional disjoint black arm is at
+most $C\alpha(r,R)(r/R)^\epsilon$, by Reimer's inequality
+and \eqref{eq:clock:one}. Use disjointness of bits, taking
+paths with disjoint vertices for sites and disjoint edges for
+bonds. In the absence of the extra arm, there are just two
+black components spanning the annulus. Indeed the white arms
+separate the two black arms and a third component would give
+the extra arm. The same conclusion holds if we restrict to
+a slightly shorter annulus with its own no-extra-arm test.
+
+Consider two different interiors sharing such an annulus.
+Every black path from the outer rim into the hole must come
+through one of these two components. The only possible change
+of the outer partition from filling the hole is to merge the
+two classes. In particular when each interior gives a nonconstant
+map from $W$ to partitions, the two possible partitions agree
+as a pair for both interiors. This conclusion is unaffected
+by adding a common outer region, provided both maps are still
+nonconstant there. In using this argument take the annulus
+strictly between the two radii where interiors and outputs
+are specified. Any possible change at the outer radius implies
+the four arms across this annulus.
+
+On $E_r$ the partitions therefore take just two values except
+on an event of conditional probability $o(1)$ as $r\to\infty$.
+To see this use the annulus from a fixed radius containing $W$
+to $r/2$ and \eqref{eq:clock:alive}. Call the two values the
+lower and upper partition, in order of increasing connectivity.
+The Boolean map $q$ on $W$ specifying the upper one is increasing.
+Once there are just two values, the map $q$ stays the same
+at all larger radii as long as the partitions remain different.
+Write $Z_r=(\Pi_r(0),\Pi_r(1))$ for the two extreme partitions,
+where $0,1$ here set all the bits in $W$.
+
+\begin{lemma}[Microscopic law and outer partition]\label{lem:clock:mix}\leanmark{step}{lem:clock:mix}
+For each such $W$ there is a distribution $\gamma_W$ on
+nonconstant increasing Boolean maps on $W$. With $q$ given
+an extra value on the exceptional event of more than two
+partitions, we have
+\begin{equation}\label{eq:clock:mix}
+ d_{\rm TV}\big(\mathcal L(q,Z_R\mid E_R),
+       \gamma_W\otimes\mathcal L(Z_R\mid E_R)\big)\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first show that the outer pair forgets any bounded function
+$Y\in[0,1]$ of the bits off $W$ in a fixed initial square.
+For this purpose $Z_r$ alone is Markov, and $E_r$ means its
+two entries differ. Work conditionally on $E_R$ and put
+$Y_r=\E[Y\mid Z_r]$. For $r$ beyond the initial square this
+conditional expectation at any surviving state is unchanged
+by conditioning on $E_R$, by the Markov property. The variance
+of $Y_r$ under this conditioning decreases in $r$. In fact
+$\E[Y_r\mid Z_l,E_R]=Y_l$ if $r\le l\le R$.
+
+Here is a uniform amount of overlap between transition laws.
+Call a state at $r$ good if $\Pr(E_{2r}\mid Z_r)\ge b$.
+Under $E_R$, for $R\ge 2r$, the bad states have probability
+at most $C b$ by \cref{eq:clock:alive,eq:clock:extension}.
+For any fixed $b>0$ there are a fixed integer $M>16$ and
+$\delta>0$ such that whenever $R\ge 2Mr$ and $r$ is large,
+the laws of $Z_{Mr}$ from any two good states, conditioned
+on $E_R$, have a common submeasure of mass at least $\delta$.
+
+To prove this, start with any two interior realizations of the
+states. Independently generate the two annuli from $r$ to $8r$,
+and use identical bits beyond $8r$. At $2r$ in either sample
+we have probability at least $b$ of nonconstancy. For some
+assignment a bit of $W$ is pivotal. Use the four arms from that
+bit, with separated contacts on the rim at $2r$, discarding
+probability at most $b/2$. The discarded event depends only
+on the annulus outside $r$. One choice of bit, assignment
+and contact list thus has probability at least $c_b>0$.
+On the common exterior use four alternating arms from $8r$ to
+$R$, separating their contacts at $8r$. As above, these cost
+at least $c A(R)/A(r)$ even after the separation, and we
+can fix one contact list at constant cost.
+
+Apply the joining construction in each of the free regions.
+The circuits at $8r$ use the same outside portions in both
+copies. This causes no loss since in the shared region the two
+requirements in each contact box are increasing in the same
+colour. Equivalently require both circuits along with the
+outside landing event using Harris's inequality on the
+overlap. This gives probability at least $c'_b A(R)/A(r)$
+that both maps are still nonconstant at $R$. The construction
+uses only arms to $2r$ for the inner events, so this lower
+bound is uniform over the initial realizations. The joining
+preserves the cyclic order of the four paths. In particular
+the two black paths still belong to different components in
+the closed setting of the pivotal bit, because the white
+paths joined through the bit separate them.
+
+Subtract the event of an extra disjoint black arm along with
+four alternating arms between $10r$ and $Mr/2$, with four arms
+continuing from $Mr$ to $R$. Its probability is at most
+$C M^{-\epsilon} A(R)/A(r)$ by disjointness of the annuli
+and \eqref{eq:clock:arms}. Choose $M$ sufficiently large in
+terms of $b$. On the remaining event the two pairs $Z_{Mr}$
+are identical by the partition argument above. Their common
+distribution restricted to this event is dominated by each
+unnormalized surviving law. Divide it by the larger survival
+probability, which is at most $C A(R)/A(r)$ by
+\eqref{eq:clock:extension}. This proves the overlap claim.
+
+If $\Var(Y_r\mid E_R)\ge\eta>0$, choose $b$ so small that the
+bad states have probability less than $\eta/4$. Draw two
+independent starting states under $E_R$. Their squared
+difference in $Y_r$ has mean at least $2\eta$, with contribution
+at least $\eta$ from pairs of good states. Couple their next
+states at $Mr$ using the common part just proved. On an
+agreement the two values of $Y_{Mr}$ coincide. Since
+$(x-z)^2+(y-z)^2\ge(x-y)^2/2$, averaging shows
+\[
+ \Var(Y_r\mid E_R)-\Var(Y_{Mr}\mid E_R)
+   =\E[(Y_r-Y_{Mr})^2\mid E_R]\ge\delta\eta/4 .
+\]
+The number of available steps tends to infinity. Consequently
+$\Var(Y_R\mid E_R)\to0$. Also $\E[Y\mid E_R]$ converges, since
+for $l\ge R$ the conditional law of $Z_R$ given $E_l$ has
+density bounded by a constant relative to its law given $E_R$,
+by \cref{eq:clock:alive,eq:clock:extension}. The difference
+of the two conditional means is therefore bounded by
+$C\sqrt{\Var(Y_R\mid E_R)}$.
+
+Finally take $Y$ to indicate a specified Boolean map at a
+large fixed radius $r_0$. Under $E_R$ the chance of more than
+two values at $r_0$ tends to zero as $r_0$ grows, uniformly in
+$R\ge r_0$, by the same density bound for the whole inner
+sample. Otherwise this map is preserved. Approximation by
+these finitely many indicators gives both convergence of the
+map probabilities and \eqref{eq:clock:mix}.
+\end{proof}
+
+\section{Computing the rates}\label{sec:clock:value}
+
+For a Boolean map $q$ on $W$ put
+\[
+ \mathcal E_Q(q)=\tfrac12\E_{\mu_W,Q}[(q(u)-q(u'))^2],
+ \qquad
+ \overline{\mathcal E}_Q=\sum_q\gamma_W(q)\mathcal E_Q(q).
+\]
+The sum uses the law from \cref{lem:clock:mix}.
+The partition changes in \eqref{eq:clock:speed} with probability
+\[
+            2\Pr(E_R)\big(\overline{\mathcal E}_Q+o(1)\big).
+\]
+The corresponding expression for $D_i$ has a strictly positive
+leading coefficient by \eqref{eq:clock:alive} applied to $\{i\}$
+and to $W$. Hence
+\begin{equation}\label{eq:clock:value}
+                    v_i(Q)=
+ \overline{\mathcal E}_Q/\overline{\mathcal E}_{D_i}.
+\end{equation}
+It is bounded for bounded diameters of $W$, uniformly over
+stochastic matrices. The value is independent of a bounded shift
+of centre. Indeed go first to a concentric square of half the
+radius. Given survival there, survival to the shifted rim has
+probability bounded below by \eqref{eq:clock:alive} and nesting,
+and depends only on $Z_{\lfloor R/2\rfloor}$ and the exterior.
+The limiting law of $q$ is unchanged by \eqref{eq:clock:mix}.
+This proves also invariance under changing to any uniformly
+comparable enclosing shape between concentric squares of radii
+$cR$ and $CR$, using its corresponding boundary partition.
+
+For two sites the assignment has a simple finite formula.
+Write $\gamma_i,\gamma_j,\gamma_\wedge,\gamma_\vee$ for the
+probabilities, under any law of nonconstant increasing Boolean
+maps on $W=\{i,j\}$, of the two coordinate projections, the
+conjunction and the disjunction. These exhaust the possibilities.
+
+\begin{lemma}[Rates for a directed move]\label{lem:clock:pair}\leanmark{full}{lem:clock:pair}
+For a common density $p$ and either direction of the arrow,
+write $\rho(i,j)$ for the probability that $i$ is pivotal at
+both values of $j$ divided by its overall probability of being
+pivotal, with quotient zero when the denominator vanishes. Then
+\begin{equation}\label{eq:clock:two-maps}
+ \rho(i,j)=
+ \frac{\gamma_i}{\gamma_i+p\gamma_\wedge+(1-p)\gamma_\vee},
+ \qquad
+ \overline{\mathcal E}_{Q_{\rm arrow}}
+  =\tfrac12\big(\rho(i,j)\overline{\mathcal E}_{D_i}
+                +\rho(j,i)\overline{\mathcal E}_{D_j}\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $q=u_i$ an arrow in either direction has energy $p(1-p)/2$,
+while $D_i$ has energy $p(1-p)$. The same applies to $u_j$ with
+$D_j$. The other two maps are invariant under the arrow, and
+$i$ is pivotal on them with probabilities $p$ and $1-p$.
+Substituting these values proves the identities.
+\end{proof}
+
+For the limiting law the denominator of the fraction is the limiting
+conditional probability that $i$ is pivotal given $E_R$,
+and the numerator requires pivotality at both values of $j$.
+This proves \eqref{eq:clock:rho} and explains the symmetric
+assignment of rates even for a directed arrow.
+
+For each fixed distinct pair, $\gamma_i>0$. In the construction
+for \eqref{eq:clock:alive}, start four arms at $i$ avoiding
+$j$. For sites use four rays in cyclic order from among six
+neighbours, alternating in colour and missing $j$. For a
+horizontal bond take the two straight black rays along its
+line and two perpendicular white rays on the dual line through
+its midpoint. If $j$ is used by one ray, detour around its
+edge or dual edge along the other three sides of a face.
+This detour uses no bit of the other rays, also for the first
+step. Rotate for a vertical bond. Now $i$ is pivotal regardless
+of $j$, at cost at least $c_{i,j} A(R)$, giving the assertion.
+For adjacent triangular sites we can also start with a straight
+open line through both sites in a fixed large box and close
+all other sites there. Give the two ends black arms and give
+the two sides of the line white arms to the distant rim, as
+above. The line connects the two black arms exactly when both
+sites are open. Otherwise the white arms join through a closed
+site on the line. The two portions ending at the break are
+dead ends, so neither can change a boundary partition on its
+own. This gives $\gamma_\wedge>0$.
+
+Finally put $d=1+\operatorname{dist}(i,j)$. For $R\ge 20d$,
+if $i$ is pivotal and changing $j$ destroys that pivotality,
+both bits are influential for some settings of the other one.
+Use four arms at each bit to radius $d/8$ and at $i$ from
+$2d$ to $R/2$. Their cost is $C A(d) A(R)$. Since pivotality
+of $i$ alone has probability at least $c A(R)$ independently
+of $j$, this proves \eqref{eq:clock:rho-bounds}, using finitely
+many displacements for bounded $d$.
+
+\section{An identity for stationary updates}\label{sec:clock:current}
+
+We next explain why a local update that is part of a stationary
+process can be compared using its probability of changing a
+partition. This includes updates which individually would change
+the equilibrium measure. Work first on a finite set of bits.
+Throughout this part write $\nu$ for the product equilibrium
+of the current sample, possibly $\mu_N$ as at the end of
+\cref{sec:clock:arms}. All its individual probabilities are
+bounded away from zero and one.
+
+Let $L=\sum_a\lambda_a L_a$ with $L_a=I-Q_a$, so that $-L$
+is the generator on functions.
+\begin{lemma}[Balancing the local updates]\label{lem:clock:balance}\leanmark{full}{lem:clock:balance}
+If $\nu$ is stationary for the sum, we can replace each $L_a$ by
+an
+operator $B_a$ on the same set $W_a$ such that
+\begin{align}
+ \sum_a\lambda_a B_a=L,\qquad B_a1=B_a^*1&=0,\label{eq:clock:zero}\\
+ \langle q,B_a q\rangle_\nu&=
+          \tfrac12\E_{\nu,Q_a}(q(u)-q(u'))^2
+ \label{eq:clock:quadratic}
+\end{align}
+for every real $q$.
+\end{lemma}
+
+\begin{proof}
+Indeed put $b_a=L_a^*1$ and expand $b_a$ in the orthogonal
+product basis of constants and centred bits as
+$\sum_{\emptyset\ne V\subseteq W_a} b_{a,V}$, grouped by
+support. Stationarity gives $\sum_a\lambda_a b_{a,V}=0$
+separately for each $V$ by uniqueness. For a term $b=b_{a,V}$
+let $M_b$ multiply by $b$, and $P_V$ integrate over $V$.
+Set
+\[
+ C_{a,V}=\tfrac12(M_b+P_VM_b-M_bP_V),\qquad
+ B_a=L_a-\sum_V C_{a,V}.
+\]
+The corrections cancel on summation with the rates. Since
+$P_V b=0$, we have $C_{a,V}1=0$, $C_{a,V}^*1=b$ and
+$C_{a,V}+C_{a,V}^*=M_b$. Subtracting
+$\tfrac12\E_\nu[b_a q^2]$ from $\langle q,L_a q\rangle_\nu$
+gives exactly \eqref{eq:clock:quadratic}. Bounded size and
+the lower bound on the masses of local assignments give the
+entry bounds. This construction uses only the support of an
+update, regardless of its diameter. For fixed patch size and
+a uniform lower bound on the local masses, all the entries are
+uniformly bounded. We need no positivity of $B_a$.
+\end{proof}
+
+For a bounded function $G$ of two configurations and a local
+operator $B$ define
+\[
+ [B,G]=\int (B_y G)(x,x)\,\nu(\dd x)
+\]
+where the second argument is acted upon before setting it
+equal to the first. Given the exterior off $W$, if $B1=B^*1=0$
+the local average vanishes whenever $G$ is a sum of functions
+of the two assignments separately. In particular if its
+dependence on those assignments $u,v$ is $g(q(u),q(v))$ for
+one Boolean map $q$, the local average is
+\begin{equation}\label{eq:clock:projection}
+ (g(1,1)-g(1,0)-g(0,1)+g(0,0))\,\langle q,Bq\rangle_{\nu_W}.
+\end{equation}
+This identity follows by expanding a function of two binary
+variables. It is the reason that a current can disappear from
+a comparison of entire trajectories.
+
+\section{Comparison at finitely many times}\label{sec:clock:times}
+
+Let $L'$ be the negative generator of the proposed independent
+refreshes, written $\sum_a\lambda_a L'_a$ with each $L'_a$
+supported on $W_a$. Thus for an update with one anchor we take
+$L'_a=v_{i(a)}(Q_a)(I-D_{i(a)})$, where the refresh uses the
+actual marginal. Use the two terms in \eqref{eq:clock:two-maps}
+for an arrow. Fix $m$ observation times in $[0,t]$ with
+$t\le K/H(N)$, and a function with values in $[0,1]$ of the
+$m$ observed vectors. Replace the dynamics in each intervening
+interval, varying the length of the original process before
+switching to the independent one. At the switching time generate
+the past from $x$ by reversed updates and the future independently
+from $y$ by forward updates. Let $G(x,y)$ be the expectation
+of the test on the resulting observations.
+
+Differentiating the two transition matrices adjacent to the
+switch shows that the derivative in the length of the original
+process is $[L'-L,G]$. Indeed the contribution from lengthening
+the past is $-L^*$ acting on the first input under the diagonal
+average, which transfers to $-L$ on the second. The contribution
+from shortening the future is $L'$ on the second. We will prove
+\begin{equation}\label{eq:clock:generator}
+          \sum_a\lambda_a\big|[B_a-L'_a,G]\big|=o(H(N))
+\end{equation}
+uniformly for fixed $m,K$. This suffices by integration. Use
+common random maps for the different inputs on each side of
+the switch, generating a stochastic update from a clock and
+an independent uniform mark. Reversal has the same kind of
+representation with bounded rates. Indeed the reversed rate
+of a change $v\to u$ on $W_a$ is
+$\lambda_a\nu_{W_a}(u)Q_a(u,v)/\nu_{W_a}(v)$.
+Total rates on a support are bounded by $C\lambda_a$, so add
+null attempts to use fixed Poisson rates.
+
+\paragraph{The cost of a nearby clock.}
+Fix a radius $l$ and call an update $a$ disturbed if some
+clock of either history touches the $l$-neighbourhood of
+$W_a$ in the time under consideration. The switching point
+itself is a generator insertion, not a clock. We claim that
+the contribution to the left of \eqref{eq:clock:generator}
+from disturbed updates is at most
+\begin{equation}\label{eq:clock:disturb}
+                   C_m(1+l)^2 t H(N)
+\end{equation}
+for $t$ sufficiently small. Simply counting all disturbed
+updates would give an error proportional to the volume.
+
+We give the argument for arbitrary stochastic local maps.
+A contribution requires that varying the input on $W_a$
+can change at least one observation on the past side, since
+the operator kills constants on the left as well as on the
+right. We may use a union bound over the $m$ observations.
+Run the histories first from an unmodified common product
+sample. At the selected observation let $\xi$ be the sample.
+Changes from varying $W_a$ are confined to its descendants,
+obtained by starting with $W_a$ and adding the support of
+every clock encountered from the switch towards that observation
+which touches the set accumulated so far.
+
+Conditional on $\xi$, all clock locations and times are
+dominated by Poisson clocks independent of $\xi$, with at most
+a constant multiplier on their rates. To see this, run the
+segment from the switch to the selected observation in reverse,
+retaining labels even for null attempts. A transition with
+label $b$ from $v$ to $u$ now has the forward intensity of
+$u\to v$ times the ratio of the two local probabilities,
+also for $u=v$. These are the reversed intensities by Bayes'
+rule in stationarity. Their sum over assignments for each
+label is bounded by $C\lambda_b$ or the corresponding rate
+bound for refreshes. They can be generated by thinning.
+The portions attached to either end have their usual forward
+or reversed clock construction. This argument also works
+across finitely many changes of rule since every interval
+has the same equilibrium.
+
+Enlarge the descendant set using these dominating clocks,
+and call the resulting set $U$. If the selected vector can
+change, some $i\in U$ is pivotal after a choice of the
+bits of $U$. Given the dominating clocks this costs at most
+\[
+                 C_1^{|U|}\sum_{i\in U}I_i
+\]
+by the minimum probability of each assignment. The disturbance
+and the enlarged set now involve clocks independent of $\xi$.
+
+Here is a summation bound to include this exponential factor.
+Let $k$ bound the size of every support, and $D$ bound all
+incident rates of dominating clocks. A list of $n$ additions
+starts at $W_a$ and each new support meets the preceding union.
+Give it weight $\lambda_a$ times the product of its $n$ clock
+rates. For each fixed bit $i$ the sum of weights over all such
+ordered lists whose union contains $i$, including all starting
+labels, is at most $C^{n+1}(n+1)!$. Indeed if $i$ was already
+present, a new support costs at most $Dkn$. If $i$ is in the
+new support, sum first over supports containing $i$, then over
+at most $k$ choices of a bit of overlap, and use the previous
+bound there. This proves the induction. The ordered time
+integrals cost at most $t^n/n!$, by the factorial moments of
+Poisson clocks, also when a label repeats. The list can count
+only clocks adding a new bit. Thus $C_1^{|U|}\le C_1^{k(n+1)}$
+and summing $n\ge1$ costs $O(t)$ for each fixed $i$. With no
+additions use the probability $C(1+l)^2 t$ of disturbance
+itself. Multiply by $I_i$ and sum, using
+\eqref{eq:clock:budget}. All local matrix factors were bounded,
+so this proves \eqref{eq:clock:disturb}.
+
+\paragraph{A bounded update.}
+First fix a bound $d$ on the diameter, including for now the
+arrows of length at most $d$. For each such update use a
+square of large fixed radius $R$ around its anchor, or one
+of its ends, and discard disturbances with $l=3R$.
+Take $R>10(d+1)$. The terms for squares meeting a side of
+any test have total cost $o(H(N))$ for fixed $R$. Indeed
+without disturbance a change in an observation from varying
+$W_a$ requires a pivotal bit there for some setting of $W_a$.
+The cost is bounded by a constant times the sum of its pivotal
+probabilities, by product marginals at that observation.
+Now use the strip estimate following \eqref{eq:clock:two}
+and the incident rate bound.
+
+In any remaining term the bits of the square are unchanged
+throughout both histories. Condition on the clocks, their marks
+and the sample outside the square. The sample inside is still
+product. Each observation uses the square only through its
+boundary partition, since no terminal or polygon boundary is
+in the square. An observation may also ignore the square.
+Thus in the local average at the switch the only possible
+contribution comes from $E_R$. With just two partitions the
+dependence on the two assignments to $W_a$ has exactly the form
+in \eqref{eq:clock:projection}. Its scalar factor depends on
+$Z_R$ and the outside data, and has absolute value at most
+two. It has no dependence on $q$ beyond these data.
+
+In the critical product law, \cref{lem:clock:mix} and
+\eqref{eq:clock:alive} now give, conditionally on these outside
+data, an absolute difference of at most $\eta_d(R) A(R)$,
+where $\eta_d(R)\to0$. Indeed the contribution after replacing
+the conditional law of $q$ by $\gamma_{W_a}$ is zero by
+\cref{eq:clock:quadratic,eq:clock:value,eq:clock:two-maps}.
+The exceptional case of more than two partitions is included
+in the error. There are only finitely many shapes at fixed $d$
+and all local matrices are bounded. The same estimate, with
+an added $o_N(1)$ at fixed $R$, holds for $\mu_N$ by convergence
+on fixed squares, including the local matrix coefficients in
+\eqref{eq:clock:zero}.
+
+To sum this error, it is essential that some observation allow
+a change by varying the entire square. This is an event of
+the outside data on the undisturbed part. Its probability is
+bounded by the sum of the corresponding single-time probabilities
+in stationarity, without any conditioning on clocks. Indeed
+under the unmodified sample the exterior of each such observation
+is precisely the one used in the test. By
+\eqref{eq:clock:exterior} the total error divided by $H(N)$
+has limsup at most $C_{m,d}\eta_d(R)$. Let $R$ tend to infinity.
+
+\paragraph{Distant arrows.}
+To obtain uniformity in the range, fix a large $l$ and consider
+arrows longer than $20l$. For these replace the coefficients
+$\rho/2$ in the assignment by $1/2$, at total cost
+$C_m A(l)H(N)+o(H(N))$. Indeed after discarding disturbances
+the cost per endpoint is bounded using the single-time
+pivotal probabilities as above, and
+\eqref{eq:clock:rho-bounds} applies. If the dependence of all
+observations on the two endpoints involves only one of them,
+the corrected arrow and the two half-rate refreshes now give
+exactly the same local average. Use \eqref{eq:clock:projection}
+for the coordinate bit and \eqref{eq:clock:quadratic}, since
+one directed arrow has half the energy of a refresh on that bit.
+
+It remains to bound the case where both endpoints can matter,
+possibly at different observation times and for different
+fillings. At the first endpoint $i$ take the tests for a pivotal
+bit at the relevant observation, omitting the scales about
+the distance to $j$ as in \eqref{eq:clock:two}. At $j$ take
+only tests to a small multiple of $l$. The latter can be read
+at the \emph{same} observation as the first tests, since its
+whole neighbourhood is unchanged throughout, and neither test
+uses either endpoint. Their joint probability without the clock
+restriction at this one time is bounded by
+$C\Psi_i(N)\Psi_j(l)$, using disjoint supports. We used here
+the unmodified sample of that time, which has law $\nu$.
+Unless $j$ is within $l$ of a corner we have
+$\Psi_j(l)\le C l^{-1-\epsilon}$ by
+\cref{eq:clock:arms,eq:clock:profile}. Near the finitely many
+corners the total incident rate is $O(l^2)$. Thus the
+contribution divided by $H(N)$ has limsup at most
+$C_m l^{-1-\epsilon}$. For the other arrows use the bounded
+argument with $d=20l$, then let $l$ grow. This proves
+\eqref{eq:clock:generator} and the comparison at any fixed
+number of times.
+
+\section{Keeping the actual jump times}\label{sec:clock:jump}
+
+We give a general bound that will also be useful for laws with
+fixed counts. Suppose the clock supports have size at most $k$
+and total incident rates at most $B$, and the system is stationary.
+Write $J_D$ for the ability of every bit in $D$ to affect the
+observation vector under some filling of $D$, as above. For a
+clock $a$ let $R_a$ be the event that the vector can change by
+varying $W_a$. For disjoint $W_a,W_b$ let $R_{ab}$ be the event
+that, on varying their union, there is dependence on at least
+one member of each support. Suppose
+\begin{align}
+ \sum_a\lambda_a\Pr(R_a)&\le C J,\qquad
+ \sum_{a,b:\,W_a\cap W_b=\emptyset}\lambda_a\lambda_b\Pr(R_{ab})
+      \le C J^2,\qquad J\ge1 .\label{eq:clock:marks}
+\end{align}
+Assume also that given the final state, the expected number
+of attempts meeting any one fixed support in the preceding
+interval of length $u$ is at most $C u$. These assumptions hold
+here with $J=H(N)$ by \eqref{eq:clock:budget} and the reversed
+clock bound. Indeed a dependence in a block or a pair of
+blocks uses $J_{\{i\}}$ or $J_{\{i,j\}}$ after filling the
+other bits in the blocks. There are at most $2k$ bits to fill,
+of probabilities bounded below. Sum with the incident rates.
+
+\begin{lemma}[Reconstruction between observations]\label{lem:clock:grid}
+Under these assumptions take a grid of $n$ equal intervals
+of total length $t$. Whenever the two observations at the ends
+of an interval differ, put one change at an independent
+uniform time in it, going from the first vector to the second.
+Use a constant path in every other interval. The resulting law
+differs in total variation from the original path law by at most
+\begin{equation}\label{eq:clock:grid}
+                           C (tJ)^2/n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $u=t/n$. In one interval call an attempt isolated
+if no other attempt in that interval has overlapping support.
+Conditional on the list of labels with all their random maps,
+and the times of the nonisolated attempts, the times of
+isolated attempts are independent uniforms. Here label the
+points without reference to time, as one can by generating
+the Poisson counts first. The state at the end of the interval
+is independent of the placement of these isolated times,
+since the corresponding maps commute with all the others.
+
+Predict each isolated attempt's change of the vector by applying
+its map to the state at the start of the interval. Ignore
+nonisolated attempts. We claim that except at probability
+$O(u^2 J^2)$ there is at most one predicted change and all
+the changes are predicted correctly with their actual times.
+First, two disjoint attempts which can both matter at the
+starting state require $R_{ab}$ there. Their expected number
+as ordered pairs is bounded by $C u^2 J^2$ by the Poisson
+second factorial moment. Second, a nonisolated attempt which
+changes the vector requires $R_a$ just before its time and a
+meeting attempt elsewhere in the interval. Insert the specified
+attempt at a fixed time and integrate over that time with
+intensity $\lambda_a$. This Poisson identity follows by marking
+one of the points and summing the count probabilities. The
+pre-attempt state has the stationary law. Conditional on it
+the earlier meeting attempts cost at most $C u$ by hypothesis,
+and later ones cost at most $kBu$. Thus this possibility costs
+$C u^2 J$.
+
+Finally consider an isolated attempt $a$ and its signed vector
+increment, meaning the new vector minus the old one. Compare its
+increment at the start of the interval and just before it occurs
+by telescoping over earlier attempts $b$. Its increment can
+change at a step only if $R_{ab}$ holds just before that step,
+since the maps are on disjoint supports. Insert $b$ and then
+$a$ at fixed times, dropping the isolation condition except
+for their disjointness. The state before $b$ has the stationary
+law. The same factorial moment calculation gives $C u^2 J^2$.
+
+For a coupling with the reconstruction on all intervals,
+condition on the information above in every interval and the
+initial state. All grid states and the identities of predicted
+changes are then determined. When an interval has a unique
+predicted change use its isolated time for the reconstruction,
+and otherwise choose a new uniform. These times are independent
+uniforms given the grid. On the event of correct predictions
+with at most one change in each interval the two paths agree
+everywhere. A union bound proves \eqref{eq:clock:grid}.
+\end{proof}
+
+\begin{proof}[Completion of \cref{thm:clock}]
+For a finite system apply \cref{lem:clock:grid} to both
+processes and use the comparison at the finitely many grid
+times in between. The limsup of the distance is at most
+$C K^2/n$ for each $n$. Let $n$ tend to infinity. The assertion
+about a uniform $o(1)$ change of independent rates follows by
+coupling the common attempts. Alternatively the derivative
+argument at the switch bounds the effect of the excess rates
+by $o(1)O_m(H(N))$ per unit time, by the disturbance estimate
+and \eqref{eq:clock:budget}. Then apply the grid lemma.
+For the coupling argument, once an unmatched refresh occurs
+its discrepancy persists only until the next common refresh
+at its bit. At a fixed observation its probability is bounded
+by $t$ times the rate difference. Conditional on the clock
+locations each marginal sample is still product and pairs at
+different bits are independent. Switching the two samples one
+bit at a time and summing $I_i$ proves agreement at any fixed
+number of times with probability tending to one.
+
+For infinite systems exhaust the bits by finite subsets.
+For a label straddling the boundary, average its input bits
+outside the subset independently from their equilibrium and
+keep only the output inside. Each finite process is stationary,
+by applying the full stationarity identity to functions of the
+subset. The incident rate bounds hold. A truncated two-site
+arrow is a one-site stochastic update, with bounded speed
+by \eqref{eq:clock:value}. For fixed $N$ the law of the full
+path on a finite list of bits is approximated by these
+processes. Indeed exploring all attempts on the list and then
+their possible predecessors gives an almost surely finite
+set on a bounded interval, by comparison with a pure birth
+process of linear rate and bounded increment. Couple until this
+exploration leaves the subset. The independent rates on the
+list converge as well by summability, keeping the same anchor
+choices on wholly retained supports. Pass to the limit in the
+uniform estimates. This proves \eqref{eq:clock:tv}.
+\end{proof}
+
+\section{Prediction from the same initial sample}\label{sec:clock:quench}
+
+There is a stronger sense in which one can replace the dynamics.
+One can reveal the entire starting configuration before predicting
+the movie. For $Z=X,Y$ let $\mathcal P_Z(x)$ be the law of the
+path of the vector of crossings through time $K/H(N)$ when
+started at $x$.
+
+\begin{corollary}[Conditional path law]\label{cor:clock:quenched}
+In \cref{thm:clock}, also for the varying product laws $\nu$
+of \cref{sec:clock:arms},
+\[
+             \E_{x\sim\nu}d_{\rm TV}(\mathcal P_X(x),
+                                     \mathcal P_Y(x))\longrightarrow0.
+\]
+\end{corollary}
+
+\begin{proof}
+First restrict to a fixed time grid. For each event $E$ in the
+finite set of possible grid answers, put $f_Z(x)=\mathcal P_Z(x)(E)$.
+The expectation of $f_Z f_{Z'}$ is a probability for two
+independent continuations from the same initial sample. Read
+the first one backwards. This gives a stationary sample
+evolving first by reversed $Z$ and then by forward $Z'$.
+The finite-time proof applies without change across the
+junction. Reversal gives the same assigned rates. Indeed the
+local rates for $u\to v$ in reversed motion are
+$\lambda_a \nu_{W_a}(v) Q_a(v,u)/\nu_{W_a}(u)$ for $u\ne v$.
+Use a fixed multiple of $\lambda_a$ as attempt rate if needed.
+The local energy including the attempt rate is unchanged by
+exchanging $u,v$ in the sum of squares. For $\nu$ varying,
+its replacement by the critical local law costs $o(1)$
+uniformly at bounded diameter. Reversed arrows have exactly
+the same assignment by \eqref{eq:clock:two-maps}. The resulting
+independent rates can thus be taken identical in all four
+comparisons. Consequently $\E_\nu(f_X-f_Y)^2=o(1)$.
+Sum the absolute differences over the finitely many atoms of
+the grid law, using Cauchy--Schwarz.
+
+The reconstruction in \cref{lem:clock:grid} uses uniforms
+independent of the initial state conditionally on the grid,
+as is clear from the coupling there. Its error bound therefore
+holds for the \emph{mean conditional} distance as well. Apply
+the same reconstruction to the two grid laws and then refine
+the grid. This proves the corollary.
+\end{proof}
+
+\section{Passage to the scaling limit}\label{sec:continuum}
+
+\begin{proof}[Proof of \cref{thm:gps-clock,thm:gps-general}]
+Take $N=\lfloor1/\eta\rfloor$. By the box and arm estimates
+$r(\eta)\asymp H(N)^{-1}$. For an arrow the rate assignment in
+\cref{thm:clock} gives the expression in \cref{thm:gps-clock}.
+The speed $\rho$ is invariant under lattice symmetries since
+the choice of enclosing shape does not change the limiting
+ratios. For a translation-invariant local rule choose the same
+anchor in every translate. Each site receives exactly one
+contribution per rule. Changing the anchor does not affect
+the limit since the single-site denominators agree asymptotically,
+since the ratio for a pair of sites has a limit independent of
+the enclosing shape and a half-turn about their midpoint
+interchanges them. Thus in both theorems
+\cref{thm:clock} compares the histories of fixed polygon
+crossings to those of independent refreshes at rate $v r(\eta)$,
+including the assertion about a uniform $o(1)$ change before
+rescaling.
+
+We recall the compactness argument that lets us compare the
+whole configurations. In the space $\HH_D$ of
+Schramm and Smirnov \cite[Theorem 3.10]{ss-garban}, a configuration
+is a closed hereditary set of quads in the domain $D$. If a quad
+is crossed then all strictly easier quads are crossed. Here a
+strict comparison means that every crossing of the harder quad
+contains a crossing of the easier one even after sufficiently
+small perturbations of both. Absence of a specified quad is open
+in $\HH_D$, as is presence of some quad in a given open family.
+The space is compact and metrizable.
+
+Fix a compatible metric and $\delta>0$. There is a finite list
+of polygon quads such that agreement of the discrete answers
+implies configuration distance less than $\delta$ for all
+small enough meshes. Indeed for any pair at distance at least
+$\delta$, take a quad $Q$ in one set and absent from the other.
+Choose two successively strictly easier quads close enough to
+$Q$ that even the easier of the two is absent from the latter
+set. One can do this by moving the two target arcs inwards and
+widening the other two arcs in a parametrization extended to
+a collar, then approximating by polygons. Polygons with segments
+parallel to the two lattice axes are dense, by the grid
+approximation of quads in \cite[Section 3]{gps-time}, also after
+a fixed invertible linear change of coordinates. Use the
+intermediate polygon for the test. A neighbourhood of the
+first configuration contains a quad sufficiently close to $Q$,
+and a neighbourhood of the other still lacks the easier quad.
+Thus the test separates the two neighbourhoods. The strict
+gaps allow the discrete test to use the lattice approximations
+of the sides, since these have vanishing mesh error. In the
+hexagonal representation a path can be read as a chain of
+touching open hexagons, with a one-mesh margin at the boundary.
+A finite subcover of the compact set of separated pairs gives
+the assertion.
+
+Couple the laws of the finite list of histories to agree with
+probability tending to one by \eqref{eq:clock:tv}, then sample
+the remaining data conditionally. The paths in $\HH_D$ are
+then within $\delta$ uniformly in time with probability tending
+to one. This bounds the Skorokhod distance as well. The
+independent convergence theorem of \cite{gps-time} and
+arbitrariness of $\delta$ prove the conclusions for $v>0$.
+For $v=0$ use the static marginal of the same convergence theorem.
+The three cases follow from symmetry and
+\eqref{eq:clock:rho-bounds}.
+\end{proof}

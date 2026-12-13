@@ -1,0 +1,523 @@
+\chapter{Local states in narrow energy windows}\label{ch:windows}
+
+The memory test in Chapter~\ref{ch:insulators} used a central spectral window with a sufficiently large fixed half-width. How small can that window be? In the XXZ chain the answer depends on how far a local spin can be observed to change before the ends of a long interval can affect it. We give three ranges of resolution. The first holds for arbitrary bounded longitudinal fields. The second uses a regular probability density, and the third uses the slow propagation at strong disorder proved in Chapters~\ref{ch:rotation} and~\ref{ch:joint}.
+
+\section{Shrinking energy windows from local tests}\label{sec:choi-shell}
+
+Proposition~\ref{prop:shell} gives a comparison with a product state
+on windows of sufficiently large fixed width. To decrease the width,
+we have to control the characteristic function farther from zero.
+A useful test is whether the dynamics moves a local observable on
+many disjoint intervals at the frequency in question. We first give
+a general statement, then verify the test for \eqref{shell:XXZ} at
+times up to a constant times $\log N$ for \emph{every} bounded field
+profile.
+
+Use either setting of Proposition~\ref{prop:shell}, with its notation
+$k,\sigma,E,d,P$ and its uniform variance assumption. In case (ii)
+the filling is $a=n/N\in[\zeta,1-\zeta]$. Put
+\[
+           U(t,s)=\exp(\mathrm i tH+\mathrm i s Q),
+                \qquad -\pi\le s\le\pi,
+\]
+omitting $s,Q$ in case (i). Write $\rho$ for the density matrix of
+$\sigma$. For any nonzero positive $D$ supported on an interval $I$
+of $\ell\le N/2$ sites define the state
+\[
+ \sigma_D(B)=\frac{\Tr(\rho^{1/2}D\rho^{1/2}B)}{\sigma(D)} .
+\]
+It is a product between $I$ and its complement and equals $\sigma$
+on the complement. Whenever $B$ commutes with $\rho$, in particular
+for $B=U(t,s)$ or $B=P$, we have
+$\sigma_D(B)=\sigma(DB)/\sigma(D)$. There is no commutation
+requirement on $D$.
+
+\begin{theorem}[A comparison down to inverse time]\label{th:choi-shell}
+There is a fixed $t_*>0$ depending only on the uniform bounds in
+Proposition~\ref{prop:shell} with the following property. Suppose
+$T_N\ge1$ and
+\begin{equation}\label{eq:choi-high}
+ |\sigma_D(U(t,s))|\le (N T_N)^{-4}
+           \qquad(t_*\le |t|\le T_N)
+\end{equation}
+for every $D$ as above and every allowed $s$. For fixed $B<\infty$,
+uniformly for large $N$ and
+\[
+        |E-\sigma(H)|\le B\sqrt N,\qquad C_B/T_N\le d\le\sqrt N ,
+\]
+the bounds \eqref{shell:volume} and \eqref{shell:dom} hold. In addition,
+\begin{align}
+ \left|\frac{\Tr(PD)}{\Tr P}-\sigma(D)\right|
+   &\le C_B\left[\frac{\sigma(D)}{d T_N}
+       +\min\left\{\frac{\ell+1}{\sqrt N}\,\sigma(D),
+                    \sqrt{\frac{\ell+1}N}\,\|D\|\right\}\right].
+ \label{eq:choi-equivalence}
+\end{align}
+In particular if $dT_N\to\infty$, the reduced density matrices of
+the uniform mixture in the window and of $\sigma$ approach each other
+in trace norm on every interval of $o(N)$ sites.
+\end{theorem}
+
+\begin{proof}
+We adapt the argument of Proposition~\ref{prop:shell}. The first step
+keeps the factor $\sigma(D)$ even when it is very small.
+
+\paragraph{Small frequencies with a local insertion.}
+Write $u=(t,s)$, $A=tH+sQ$, and let $A_J$ be its open restriction,
+using the interval hull of every term as its assigned support.
+For $J$ an interval write $Z_J=\sigma_J(\ee^{\mathrm i A_J})$.
+Let $Z_{\rm out}$ be the product of these quantities on the two
+intervals outside $I$, using one for an empty interval. For $|u|$
+sufficiently small we claim
+\begin{equation}\label{eq:choi-insertion}
+ \left\|(\mathrm{id}_I\otimes\sigma_{I^c})(\ee^{\mathrm i A})
+                  -Z_{\rm out}\ee^{\mathrm i A_I}\right\|
+           \le C|u|\,|Z_{\rm out}|.
+\end{equation}
+Keep the connected words in the proof of \eqref{shell:log} as matrices
+before taking the expectation. Thus the exponential is the sum over
+disjoint interval collections of the products of their matrix weights.
+The norm of the weight on an interval $J$ is at most $C|u|8^{-|J|}$
+after decreasing the frequency threshold. Indeed the same factorial
+estimate holds in operator norm and every nonempty word has at least
+one power of $|u|$.
+
+Collections with no interval crossing an end of $I$ give precisely
+the second term in \eqref{eq:choi-insertion}. Fix the crossing intervals
+in any other collection. There are at most two, possibly just one
+spanning both ends. On the remaining sites within $I$, summing the
+disjoint collections gives a unitary. On the remaining exterior sites,
+the expectation gives the corresponding product of shortened $Z$'s.
+Deleting one site at an end costs a factor at most two in their
+moduli by the ratio estimate in the proof of \eqref{shell:log}, applied
+also with the order reversed. Thus if the total length of the crossing
+intervals is $m$, the exterior factor has modulus at most
+$2^m|Z_{\rm out}|$. The partial expectation of the crossing matrices
+is contractive. There are at most $j$ intervals of length $j$ crossing
+a given end. Summing these bounds proves \eqref{eq:choi-insertion}.
+
+At least one exterior interval has length at least $N/4$, so its
+variance bound and \eqref{shell:log} give
+$|Z_{\rm out}|\le C\exp(-cN|u|^2)$. Consequently
+\begin{align}
+ |\sigma_D(U(t,s))|&\le C\ee^{-cN|u|^2},\label{eq:choi-small}\\
+ |\sigma(DU(t,s))-\sigma(D)\sigma(U(t,s))|
+   &\le C |u|\ee^{-cN|u|^2}
+       \min\{(\ell+1)\sigma(D),\sqrt{\ell+1}\,\|D\|\}.
+ \label{eq:choi-small-diff}
+\end{align}
+Indeed, for the second bound in the term without crossings subtract
+the scalar $\ee^{\mathrm i\sigma_I(A_I)}$ from the interior unitary.
+The difference has operator norm at most $C\ell |u|$ and norm in
+the product-state inner product at most $C\sqrt{\ell}|u|$, by
+the upper variance bound. Use the state $\sigma_D$ for the first
+estimate and Cauchy--Schwarz for the second. The errors in
+\eqref{eq:choi-insertion} are multiplied by at most $2\sigma(D)$.
+
+In case (ii), for $s_*\le |s|\le\pi$ and $|t|\le t_*$ we still
+have $|\sigma_D(U)|\le\ee^{-cN}$. In the proof of \eqref{shell:high}
+the untouched exterior sites give the bound
+$b^{N-\ell}\exp(CN |t| b^{-r})$ for a constant $b<1$ and interaction
+range $r$. Since $\ell\le N/2$, choose first $s_*>0$ small and then
+$t_*>0$ sufficiently small that this estimate and
+\eqref{eq:choi-small} cover the strip $|t|\le t_*$. Use just
+\eqref{eq:choi-small} in case (i).
+
+\paragraph{Smoothing and removal of the smoothing.}
+Write $T=T_N$. Take $f$ proportional to
+$(\sin(y/4)/(y/4))^4$, normalized to integral one, and
+$f_T(y)=T f(Ty)$. Then
+$f_T(y)=\int_{-T}^T g(t/T)\ee^{\mathrm i t y}\,\dif t$
+for a continuous bounded $g$ with $g(0)>0$.
+Let $\mu_D$ be the spectral measure of $H$ in the state $\sigma_D$,
+inserting also $\one_{\{Q=n\}}$ in case (ii) without normalizing.
+Write $m_D=f_T*\mu_D$ and use subscript $\one$ for the original state.
+Uniformly for all $z$,
+\begin{align}
+ 0\le m_D(z)&\le C N^{-k/2},\label{eq:choi-density}\\
+ \sigma(D)|m_D(z)-m_{\one}(z)|
+   &\le C N^{-(k+1)/2}
+           \min\{(\ell+1)\sigma(D),\sqrt{\ell+1}\,\|D\|\}.
+ \label{eq:choi-density-diff}
+\end{align}
+These follow by Fourier inversion as in Proposition~\ref{prop:shell}.
+Integrate \eqref{eq:choi-small} and \eqref{eq:choi-small-diff} on
+the small neighborhood. The rest of the low-time strip contributes
+$O(\ee^{-cN})$, and \eqref{eq:choi-high} costs at most
+$C T(NT)^{-4}$. In the difference bound the last two errors have
+the additional factor $\sigma(D)$.
+
+For $|z-\sigma(H)|\le(B+1)\sqrt N$,
+$m_{\one}(z)\ge c_B N^{-k/2}$. Indeed the same rescaling
+$u=v/\sqrt N$ as in the proof of \eqref{shell:volume} gives the same
+positive Gaussian transform with this $g(0)$. On every fixed ball
+$g(v_1/(T\sqrt N))\to g(0)$ uniformly in $T\ge1$, and the tail
+bounds just proved justify truncation uniformly.
+
+Since $f_T(y)\ge cT$ for $|y|\le1/T$, every interval of length
+$1/T$ has $\mu_D$-mass at most $C N^{-k/2}/T$. For
+$J=[E-d,E+d]$ we have
+\[
+  \left|\one_J(y)-\int_J f_T(z-y)\,\dif z\right|
+             \le C(1+T\operatorname{dist}(y,\partial J))^{-3}
+\]
+by the fourth-power decay of $f$. Summing on successive intervals of
+length $1/T$ from the two endpoints shows
+\[
+          \left|\mu_D(J)-\int_J m_D(z)\,\dif z\right|
+                           \le C N^{-k/2}/T.
+\]
+This bound includes atoms exactly at an endpoint. For $dT\ge C_B$
+with a sufficiently large constant, the lower estimate for
+$m_{\one}$ gives \eqref{shell:volume} and the upper estimate for
+$m_D$ gives \eqref{shell:dom}, using
+$\Tr(PD)/\Tr P=\sigma(D)\mu_D(J)/\mu_{\one}(J)$.
+The difference bound gives \eqref{eq:choi-equivalence} after the
+same division. Taking the supremum over positive contractions on $I$
+proves the trace norm assertion.
+\end{proof}
+
+\subsection{Testing a phase on disjoint intervals}\label{sec:choi-test}
+
+A local test can be sensitive to the global phase generated by $Q$
+as well as to the ordinary dynamics. Here is a bound using only the
+evolution of the selected observables.
+
+\begin{lemma}[Local tests on a purification]\label{lem:choi-test}
+Let $U$ be a unitary in the box, and let $B_j\subseteq B_j^+\subseteq I^c$
+with the $B_j^+$ pairwise disjoint. Choose nonzero observables $A_j$
+on $B_j$, not necessarily Hermitian, and matrices $C_j$ on $B_j^+$
+with $\|C_j\|\le\|A_j\|$. Put
+\[
+ b_j=\|A_j\|+\|\rho_{B_j}^{-1/2}A_j\rho_{B_j}^{1/2}\|,\qquad
+ e_j=\|U^*A_jU-C_j\|,\qquad
+ \|F\|_{2,\sigma}^2=\sigma(F^*F).
+\]
+Then
+\begin{equation}\label{eq:choi-defect}
+ |\sigma_D(U)|^2\le
+   \exp\left(-\sum_j\frac{\|C_j-A_j\|_{2,\sigma}^2}{b_j^2}\right)
+                          +2\sum_j e_j/b_j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use a second copy of the sites. Purify $\sigma_D$ on $I$ in any way,
+and off $I$ use the product of the standard one-site purifications
+$\sum_k\sqrt{\rho_k}|k\ra\otimes|k\ra$ in density eigenbases.
+Call the resulting unit vector $\chi$. Define
+\[
+ \widetilde A_j=(\rho_{B_j}^{-1/2}A_j\rho_{B_j}^{1/2})^{\mathsf T},
+ \qquad
+ G_j=(A_j\otimes\one-\one\otimes\widetilde A_j)/b_j .
+\]
+Then $\|G_j\|\le1$ and $G_j\chi=0$ by the purification identity.
+The positive contractions $\one-G_j^*G_j$ commute by disjointness.
+Their product is the identity on $\chi$ and therefore dominates
+$|\chi\ra\la\chi|$. Evaluate this inequality on $(U\otimes\one)\chi$.
+On conjugating the product back, each factor uses $U^*A_jU$ in place
+of $A_j$. Replacing this by $C_j$ costs at most $2e_j/b_j$ per factor
+in norm, since both differences divided by $b_j$ are contractions.
+The new expectations factor over the $B_j^+$. On $\chi$ the replacement
+in $G_j$ acts as $(C_j-A_j)\otimes\one/b_j$, so each factor has
+expectation $1-\|C_j-A_j\|_{2,\sigma}^2/b_j^2$.
+Use $1-x\le\ee^{-x}$.
+\end{proof}
+
+\subsection{All bounded longitudinal fields in the XXZ chain}
+\label{sec:choi-xxz}
+
+\begin{corollary}[Logarithmic time without randomness]\label{cor:choi-xxz}
+For \eqref{shell:XXZ}, \eqref{eq:choi-high} holds at $T_N=c\log N$
+for a sufficiently small fixed $c>0$, uniformly in all field profiles
+with $|v_i|\le W$. In case (ii) the constants are uniform over the
+interior fillings of Proposition~\ref{prop:shell}. Thus the window
+comparison holds down to $d=C_B/\log N$, and for
+$d\log N\to\infty$ the two reduced states agree asymptotically in
+trace norm on every interval of $o(N)$ sites.
+\end{corollary}
+
+\begin{proof}
+We first detect a change at one site by considering a single down
+spin in an otherwise up configuration. In this subspace, after
+subtracting the energy of the all-up state, the Hamiltonian is a
+tridiagonal matrix $K$ with off-diagonal entries $p/2$ and
+$\|K\|\le M$ for a fixed $M$ depending only on the couplings and
+field bound. The diagonal at $i$ is $-v_i$ minus $q/2$ times the
+number of incident bonds. Write $|i\ra$ for this single down spin.
+
+For $t_*\le |t|\le T$ and any $|z|=1$ take the monic polynomial
+$P_{t,z}$ whose roots are the real solutions of $\ee^{\mathrm i t y}=z$
+in $[-M-\pi/t_*,M+\pi/t_*]$, each included once. The degree $m$ is
+at most $C(1+T)$. For $y\in[-M,M]$ a nearest solution is included,
+and its distance is at most
+$\pi|\ee^{\mathrm i t y}-z|/(2|t|)$. The other factors are bounded
+by a fixed constant. Thus
+\[
+             |P_{t,z}(y)|\le C^m|\ee^{\mathrm i t y}-z| .
+\]
+If $i+m$ is in the box, the component at $i+m$ of
+$P_{t,z}(K)|i\ra$ equals $(p/2)^m$, since it can be reached in
+$m$ steps by only one path. The spectral theorem gives
+\[
+ \|(\ee^{\mathrm i t K}-z)|i\ra\|\ge (|p|/(2C))^m
+                           \ge \ee^{-C'(1+T)} .
+\]
+Minimizing over $z$ shows that the probability that the spin leaves
+$i$ is at least $\ee^{-C''(1+T)}$, increasing the constant. Indeed
+$1-|w|^2\ge 1-|w|$ for $w=\la i,\ee^{\mathrm i t K}i\ra$, and
+$2(1-|w|)$ is the squared minimum.
+
+Use $A=Z_i=2S_i^z$. The squared norm of
+$(U(t,s)^*A U(t,s)-A)|i\ra$ is four times this departure
+probability. The charge rotation drops out by commutation, so the
+bound is uniform in $s$. To pass from this vector to product trace
+without paying the probability of an entire polarized chain,
+let $R=\lceil C_1(1+T)\rceil$. The finite-range commutator bound
+approximates $U^*A U$ on the radius-$R$ interval to norm error at
+most $C\exp(C T-cR)$. Choose $C_1$ large enough that the error
+in the squared norm is less than half its lower bound. Every product
+string agreeing with $|i\ra$ on that interval then has squared norm
+at least half the same lower bound, by comparing both expectations
+with the common approximation. The strings have combined product
+probability at least $\zeta^{2R+1}$, taking $\zeta=1/2$ in the
+normalized trace. Consequently, at every site with this room to the
+ends,
+\[
+           \|U(t,s)^*Z_i U(t,s)-Z_i\|_{2,\sigma}^2
+                            \ge\ee^{-C_2(1+T)} .
+\]
+
+Take $T=c_0\log N$ with $c_0>0$ so small that this last quantity is
+at least $N^{-1/4}$ for large $N$. Choose sites outside $I$ with
+pairwise disjoint neighborhoods of radius $\lceil C_3\log N\rceil$
+also outside $I$. There are at least $c_1 N/\log N$ such sites
+since $\ell\le N/2$. With $C_3$ sufficiently large, use the evolution
+on each such neighborhood for $C_j$ in Lemma~\ref{lem:choi-test}.
+It has norm one, and the error $e_j$ is at most $N^{-20}$ by the same
+commutator estimate. Since $b_j=2$, \eqref{eq:choi-defect} gives
+\[
+ |\sigma_D(U(t,s))|^2
+       \le \exp(-c_2N^{3/4}/\log N)+N^{-19}
+       \le (NT)^{-8}
+\]
+for all large $N$. All the estimates are uniform on the required
+frequency range, proving \eqref{eq:choi-high}.
+\end{proof}
+
+\section{Finer resolution from independent fields}\label{sec:phase-shell}
+
+A common shift of the fields on an isolated interval gives a known phase to a spin flip. This provides many local tests of the unitary in Lemma~\ref{lem:choi-test}, even at times growing as a power of the system size. The required interval length is set by the distance a local perturbation can travel by that time.
+
+\begin{theorem}[Energy resolution in a random field]\label{th:phase-shell}
+In \eqref{shell:XXZ} let the fields be independent with a common compactly supported probability density of bounded variation. Almost surely, for all sufficiently large boxes through the origin, the conclusions of Theorem~\ref{th:choi-shell} hold with
+\begin{equation}\label{phase:time}
+                         T_N=c N/\log N
+\end{equation}
+for some $c>0$. More generally write $v_i=W h_i$ with the $h_i$ independent with a fixed common probability density of bounded variation on $[-1,1]$. For any $b>0$, there is a finite $W_0$ depending on $b$, the exchange coefficients and the density, such that at each fixed $W\ge W_0$ one may take $T_N=N^b$.
+\end{theorem}
+
+The first assertion uses only the ordinary finite-range commutator bound. The second uses Theorem~\ref{th:main}. In both cases the constants can be taken uniformly on a prescribed closed subinterval of fillings in $(0,1)$.
+
+\begin{proof}
+Throughout the proof, write $a\in[\zeta,1-\zeta]$ for the up probability, including $a=1/2$ for the full trace. We verify \eqref{eq:choi-high}. Only $t_*\le|t|\le T_N$ needs consideration. Put $U=\exp(\mathrm i t H+\mathrm i s Q)$ and take $A_i=S_i^x+\mathrm iS_i^y$ at the midpoint of an interval $J$ of $m$ sites. Denote the open-interval unitary by $U_J$, and put
+\[
+ C_J=U_J^* A_i U_J,\qquad
+ d_J(t,s,a)=\|C_J-A_i\|_{2,\tau_a}.
+\]
+Here $\|A_i\|=1$, $\|A_i\|_{2,\tau_a}^2=1-a$, and the corresponding $b_j$ of Lemma~\ref{lem:choi-test} is bounded by a constant depending only on $\zeta$.
+
+\paragraph{A bound uniform in the phase.}
+If $f$ is the density of the fields, then for $0<\delta<\sqrt\zeta/4$,
+\begin{equation}\label{phase:shift}
+  \Prob\{d_J(t,s,a)<\delta\}
+        \le C_\zeta\delta\left(1+\frac{m\operatorname{Var}(f)}{|t|}\right).
+\end{equation}
+Here $\operatorname{Var}(f)$ is total variation on $\R$. Fixing all field differences, write the fields as $v_i=y_i+h$ with $y_1=0$. The common shift adds $h(Q_J-m/2)$ to $H_J$, so $C_J$ is multiplied by $\ee^{-\mathrm i th}$. On a single period the fraction of $h$ with $d_J<\delta$ is at most $C_\zeta\delta$. Indeed if two phases both work, their chordal distance is at most $2\delta/\sqrt\zeta$ by the triangle inequality.
+
+For fixed $y$, integrate with weight $g_y(h)=\prod_{i=1}^m f(y_i+h)$. On each period, bound its essential supremum by the mean plus its variation on the period. Summing gives a bound
+$C_\zeta\delta(\int g_y+(2\pi/|t|)\operatorname{Var}(g_y))$.
+The integrals in $y_2,\ldots,y_m$ of the two quantities $\int g_y$ and $\operatorname{Var}(g_y)$ are one and at most $m\operatorname{Var}(f)$, respectively. For a smooth density the second estimate follows by differentiating each factor and changing back to the independent fields. For a density of bounded variation convolve with smooth approximate identities, which do not increase the variation. The product densities converge in $L^1$, so the probability estimate passes to the limit for the same event. This proves \eqref{phase:shift}.
+
+\paragraph{Testing parameters simultaneously.}
+It suffices to use grids of polynomial cardinality in $N$. Indeed $d_J^2$ is Lipschitz in $t,s,a$ with constant $C m$ by the bounds on $H_J,Q_J$ and telescoping the product densities. On each of the parameter ranges used below, take a grid of mesh at most $c_1\delta^2/m$ inside the range, so a lower bound $\delta$ on the grid implies a lower bound $\delta/2$ at any point in the corresponding cell. Within each time band we use the same partition into intervals at every grid point. Events on disjoint $J$ for a fixed grid point are independent.
+
+Given any possible support interval $I$ in the comparison, one component of the complement has length at least $N/4$. Pack $\lfloor N/(4m)\rfloor$ disjoint $J$ in this component. We can take a union over all $N$ boxes of length $N$ through the origin, all choices of $I$ and all the grids, since the number of choices is polynomial. The intervals need not be the same for different $I$.
+
+\paragraph{Times up to $cN/\log N$.}
+Use dyadic bands $u\le|t|\le2u$ starting at $u=t_*$, truncated at $T_N$. For a sufficiently large fixed $K$ take
+\[
+ m=\lceil K(u+\log N)\rceil,\qquad
+ \delta=c_2\min(1,u/\log N).
+\]
+By first choosing $K$ large, then $c_2$ small, we have
+\[
+    \|U^* A_i U-C_J\|\le N^{-30},\qquad
+    \Prob\{d_J\ge\delta\}\ge 3/4
+\]
+uniformly on this band. The first inequality follows by integrating the finite-range commutator bound at the two ends of $J$. The count rotation contributes only a scalar phase. The second follows from \eqref{phase:shift}.
+
+Except on an event of probability $\exp(-c_3 N/m)$, at least half the trials satisfy the lower bound on $d_J$ at a fixed grid point. If $u\le\log N$, then $(N/m)\delta^2\ge c_4 N/(\log N)^3$. If $u\ge\log N$, then $(N/m)\delta^2\ge c_5(\log N)/c$ with $c$ from \eqref{phase:time}. Choose $c$ so small that both the failure probability after the polynomial union is summable in $N$ and the first term in the conclusion of Lemma~\ref{lem:choi-test} is at most $N^{-24}$. The total approximation error there is at most $C N^{-29}$. Borel--Cantelli now gives \eqref{eq:choi-high} for the specified times.
+
+\paragraph{Polynomial times at strong disorder.}
+Take $m=\lceil\log N\rceil$, $\delta=N^{-1/8}$ and $T_N=N^b$. At the center of a successful interval $J$, \eqref{light} and Duhamel's formula at the two end bonds imply
+\[
+ \|U^*A_i U-C_J\|\le C_W(1+|t|)^2\ee^{-c_6 A m/p_0},
+ \qquad A=\log(W/|p|),\quad p_0=\lfloor c_7\log A\rfloor .
+\]
+Indeed multiplying \eqref{shell:XXZ} by $2/W$ gives \eqref{model} with $\gamma=|p|/W$ and a diagonal bond coefficient $q/(2W)$. The fixed density is bounded, giving \eqref{holder} with exponent one. Here $p_0$ is the integer in Theorem~\ref{th:main}, and $c_7$ is sufficiently small. To see the comparison, evolve the local operator in the isolated interval, so the commutator with each restored bond is bounded by \eqref{light} times a fixed constant by expansion on the exterior spin. Integrate this commutator and use the invariance of the operator norm under the full evolution. The change of time units affects only $C_W$.
+
+Take $W$ so large, depending on $b$, that the last bound is at most $(N T_N)^{-12}$ for all sufficiently large $N$. Also by \eqref{globalprob} the success probability for $J$ is at least $N^{-1/32}$ for large $N$. The success event can be chosen using the fields of $J$ alone, since we need only the result for the isolated interval. At any one grid point the probability of success \emph{and} $d_J\ge\delta$ is at least
+\[
+             N^{-1/32}-C_W N^{-1/8}\log N
+                        \ge\tfrac12 N^{-1/32}.
+\]
+In this subtraction we use no independence between the two tests on the same interval. The number of successes exceeds $N^{9/10}$ except on an event of probability at most $\exp(-c_8 N^{9/10})$. Apply the polynomial union and Borel--Cantelli again. The exponent from the selected tests in Lemma~\ref{lem:choi-test} is at least $c_9 N^{9/10}\delta^2$, while the sum of errors is at most $C N(NT_N)^{-12}$. This proves \eqref{eq:choi-high} also in the second case.
+\end{proof}
+
+\section{Approximate eigenstates inside a prescribed window}
+\label{sec:phase-rate}
+
+The construction in Theorem~\ref{th:sim-rate} can be made within a
+single energy window, including one whose width decreases as a power
+of the volume. Care is needed because the endpoints of this window
+are prescribed and the normalized trace on it need not be invariant
+under rotations by a left count.
+
+\begin{corollary}[Number fluctuations within a central window]\label{cor:phase-rate}
+Fix $z>0$, $B<\infty$ and $0<\zeta<1/2$. At sufficiently strong fixed
+disorder in \eqref{eq:heisenberg}, almost surely in every sufficiently
+large box through the origin, consider any window of
+Proposition~\ref{prop:shell} with
+\[
+     |E-\sigma(H)|\le B\sqrt N,\qquad N^{-z}\le d\le\sqrt N .
+\]
+Use either the full space or any of the interior sectors there.
+For every $N^{-z}\le\eta\le\min(1,d)$ there is an orthonormal basis of
+$\operatorname{ran}P$ of $\eta$-quasimodes satisfying
+\eqref{sim:moment} and its entropy bound, with $D$ replaced by
+$\Tr P$ and the sums over the assigned labels. The product labels
+are distinct and preserve total count.
+\end{corollary}
+
+\begin{proof}
+Write $\sigma_P(F)=\Tr(PF)/\Tr P$. In the phase rounding of
+Theorem~\ref{th:sim-rate} start with the intersections of the energy
+bins and total count sectors with $P$. The residual rank now starts
+at $\Tr P$. The proof is unchanged, since it uses the product basis
+to sum over all possible labels even when the residual projections
+do not sum to the identity. For the final assignment complete the
+constructed basis by a basis of $P^\perp$ of definite count, apply
+the random bijection and restrict it back to the window.
+
+Fix $K>z+4$ and take the disorder so strong that
+Theorem~\ref{th:phase-shell} applies with $T_N=N^{K+1}$ and
+$2K\xi<1/2$. Write $U_x=\ee^{\mathrm i\theta M_x}$.
+If $P'$ is a central window of the same type with half-width at least
+$N^{-K}/4$ and at most $\sqrt N$, center within $(B+2)\sqrt N$
+of the mean, then for $N^{-K}\le v\le2$,
+\begin{equation}\label{phase:layer}
+ \frac1{N-1}\sum_x\sup_{0\le t\le2/v}
+  \sigma_{P'}\big(|\alpha_t(U_x)-U_x|^2\big)
+       \le C\theta^2 v^{-2\xi}(1+\log(2/v))^2 .
+\end{equation}
+Indeed use the corrected count $Q$ of Theorem~\ref{th:width} in
+the physical basis at length
+$l=\max(l_0,\lceil 2\log(2/v)/(4g+\vartheta)\rceil)$.
+The support of $Q-M_x$ lies in a single interval of length at most
+$d_l\le Y_x l^2\ee^{\vartheta l}$, also when using the total count
+at a short end. By the exponential tail and a union bound, almost
+surely $\max_{|x|\le N}Y_x\le C\log N$ eventually. Hence all these
+lengths are $O((1+\log N)^3 N^{2K\xi})=o(N)$.
+For a scalar $c$ subtracting the product mean of the intervening
+on-site counts, the same decomposition as in \eqref{width:distance}
+gives $\sigma((Q-M_x-c)^2)\le C(d_l+l^2)$, since the remaining
+operator has norm at most $l$. Apply \eqref{shell:dom} to this local
+positive square. Since $Q$ and $M_x$ commute, the distance between
+$U_x$ and $\ee^{\mathrm i\theta(Q-c)}$ in the norm of $\sigma_{P'}$
+is at most $C|\theta|\sqrt{d_l+l^2}$. The evolution preserves this
+norm and changes the latter unitary in operator norm by at most
+$C |t\theta|l\ee^{-2gl}$. Squaring and averaging, using the eventual
+spatial bound on the mean of $Y_x$, gives \eqref{phase:layer}.
+
+In \eqref{sim:offset} now use initial eigenvectors in $P$, all final
+eigenvectors and denominator $(N-1)\Tr P$. The contribution from
+different random energy bins is bounded as there using
+\eqref{phase:layer} with $P'=P$ down to $v=N^{-K}$.
+Below this use the trivial bound one. The result is at most
+$C\theta^2 R_\eta^2+C N^{-K}/\eta$.
+There is also leakage out of $P$ itself. Total count is preserved,
+so group the initial energies according to their distance from the
+nearer energy endpoint. On each side take successive layers
+$[v,2v]$ in this distance, with $v=d/2,d/4,\ldots$ down to the last
+$v\ge N^{-K}$. Overlaps at endpoints only increase the upper bound.
+Each layer has fraction at most $Cv/d$ by \eqref{shell:volume}.
+Leaving the window requires frequency of modulus at least $v$.
+Apply the time test following \eqref{sim:offset} to the layer, with
+\eqref{phase:layer} for its own normalized trace. The remaining
+edge strips have fraction at most $C N^{-K}/d$ by the same window
+comparison. Thus the extra leakage is at most
+\[
+ C\theta^2\sum_v (v/d)\min(v,2)^{-2\xi}
+                 (1+\log(2/\min(v,2)))^2+C N^{-K}/d
+       \le C\theta^2 R_\eta^2+C N^{-K}/d
+\]
+by summing the geometric series with $2\xi<1$ and using
+$\eta\le\min(d,1)$. On layers with $v>2$ we use the bound at $v=2$.
+
+The mean phase defect is consequently at most
+$C\theta^2 R_\eta^2+C N^{-4}$. In the proof of \eqref{sim:moment}
+only scales $2^jR_\eta\le N$ occur, since the count difference is at
+most $N$. On these scales $N^{-4}\le4^{-j}$. The same concavity,
+dyadic summation and entropy estimate prove the result.
+\end{proof}
+
+\paragraph{A test in one fixed-width window.}
+For the ensembles of Theorem~\ref{th:phase-shell} the equivalence in
+Theorem~\ref{th:simultaneous} also holds inside a central window of
+fixed positive half-width. Use distinct product labels and normalize
+by $\Tr P$ as above. In the sector case take any prescribed sequence
+$n/N\to a_*\in(0,1)$ and use the dichotomy in the limiting product
+state $\tau_{a_*}$, as in Theorem~\ref{th:shell}. In the full space
+use the normalized trace. In the following argument $L_x=2M_x$
+up to the scalar centering.
+
+Indeed, in the tight case take random energy bins of width $2\eta$
+inside $P$ with $0<\eta<d/4$. Cutting these bins at the window ends
+adds at most the weight of the two strips of width $2\eta$, hence
+$O(\eta/d)$ by \eqref{shell:volume} for all large boxes at fixed
+$\eta$. For $U_x=\ee^{\mathrm i\theta L_x}$ the rest of the mean
+phase defect is bounded by
+\[
+ \frac1{T\eta}+\frac1{2(N-1)}\sum_x\int_0^T w_T(t)
+       \sigma_P\big(|\alpha_t(U_x)-U_x|^2\big)\,\dif t .
+\]
+This follows from \eqref{sim:offset} using
+$\min(1,|\omega|/(2\eta))\le1-K_T(\omega)+1/(T\eta)$.
+Average the angle on $[0,2/r]$. For fixed $T,r$ the positive square
+is uniformly approximable near the cut by the same square on a finite
+interval, by cancellation of the two half rotations. Omit a vanishing
+fraction of cuts near the ends. Applying \eqref{shell:dom} to the
+approximations, passing on fixed intervals to the limiting filling
+and using spatial ergodicity, the upper limit of the second term is
+bounded by a constant times the disorder and time mean of
+$1-\sin(2y/r)/(2y/r)$ for the transfer $y$ on the line. Here the
+constant is independent of $T,r$ and the approximation error may be
+sent to zero after the volume limit. Tightness makes this bound
+arbitrarily small uniformly in $T$ by choosing $r$ large. For any
+finite list of desired accuracies choose these radii first, then
+$\eta$ small and $T$ large. The phase rounding and sinc estimate of
+Theorem~\ref{th:sim-rate} and the weighted sum and diagonal choice
+in Theorem~\ref{th:simultaneous} give \eqref{sim:label} for a complete
+basis inside the window, with $\eta_N$ tending to zero sufficiently
+slowly.
+
+In the escape case use the count witness of
+Theorem~\ref{th:simultaneous}(ii) and \eqref{shell:chernoff} in the
+limiting product state. In a sector the density is scalar there and
+its weight on the window is $\exp(-o(N))$ by \eqref{shell:volume},
+since the ratio of string probabilities at fillings $a_*$ and $n/N$
+on this sector has logarithm $o(N)$. In the full space the weight
+is at least a constant times $N^{-1/2}$. Dividing the exponential
+bound by these weights proves the same exclusion relative to the
+window.

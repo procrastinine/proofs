@@ -1,0 +1,866 @@
+\begingroup
+\newcommand{\cl}{\mathcal C}
+\newcommand{\gen}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\gap}{\mathrm{gap}}
+\newcommand{\bzero}{\boldsymbol 0}
+\newcommand{\bone}{\boldsymbol 1}
+\newcommand{\Exp}{\operatorname{Exp}}
+\section{How much must an observer learn about the switches?}\label{sec:ws}
+
+\subsection{What an observer can see}\label{ws:sec:example}
+
+Suppose that each site on a square torus of side $m$ measures
+itself and its neighbours to the north and east at the times
+of an independent rate-one Poisson clock. It then takes the
+majority of these three values. We use the computational basis
+of qubits, with values in $\{0,1\}$. Thus a ring first projects
+onto the observed triple and then sets the central spin to the
+majority. The two constant strings store a bit. Between rings
+let the spins evolve under the time-independent Hamiltonian
+\begin{equation}\label{ws:eq:H}
+   H=h\sum_{i\in\Z/m}U_i,\qquad
+   U_i=\prod_{x\in C_i} X_x,\qquad
+   C_i=\{x:x_1=i\ \text{or}\ x_2=-i\}.
+\end{equation}
+Here $X$ is a Pauli flip. A cross $C_i$ contains $2m-1$ sites
+and only two crosses at most pass through any site. Each cross
+is read at rate $r=4m-4$, since $(m-2)^2$ clocks miss it.
+Write
+\begin{equation}\label{ws:eq:lambda}
+            \lambda=2mh^2/r .
+\end{equation}
+With $mh^2\to0$, an observation of the spins at time
+$s/\lambda$, starting in either constant string, sees the
+opposite string with probability tending to $(1-e^{-2s})/2$
+\cref{sec:cu}.
+
+Consider instead an observer who keeps a record of a long
+sequence of measurements, possibly spaced much closer together
+than the interval between two consecutive clock rings. Among
+the questions this raises are whether the observed changes
+still look like a Poisson process, whether the answer depends
+on what the instrument resolves and whether a transition can
+be seen while it is taking place. We will answer these questions
+in total variation on the space of records. In particular the
+bounds apply to statistics selected after seeing the record.
+
+\begin{theorem}[Resolving the stored bit]\label{ws:thm:record}
+Let $m\ge4$, $0<h\le1/4$, and start in a constant string.
+Use majority on the whole array, breaking ties by one specified
+spin. Compare the following two instruments at times
+$\Delta,2\Delta,\ldots,n\Delta$, $\Delta>0$.
+\begin{enumerate}
+\item Project directly onto the two majority subspaces.
+\item Project onto the individual strings and report their majority.
+\end{enumerate}
+In either case the record is within
+\begin{equation}\label{ws:eq:record}
+                  1000 (1+s)mh^2,\qquad s=\lambda_* n\Delta ,
+\end{equation}
+in total variation of a symmetric two-state continuous-time
+Markov chain sampled at these times, started in the stored bit.
+Its rate in the two experiments is respectively
+\begin{equation}\label{ws:eq:zeno}
+   \lambda_*=\lambda,\qquad
+   \lambda_*=\lambda g(r\Delta),\qquad
+   g(u)=1-\frac{1-e^{-u}}u .
+\end{equation}
+More generally, measure the majority jointly with a fixed
+subset of the spins and retain the majority. If a fraction
+$v$ of the crosses intersect that subset, the rate is
+$\lambda[1-v+v g(r\Delta)]$.
+\end{theorem}
+
+Thus the two instruments have exactly the same probabilities
+at one use on any input, yet their long records can distinguish
+two very different dynamics. At short intervals
+$g(u)\sim u/2$. This is a quantum Zeno effect, the suppression
+of transitions by repeated observations \cite{KK}. Here the
+bound remains uniform even on the longer time scale required
+to see switches under that suppression. It also explains which
+spins one must observe. A single pin distinguishes at most
+two of the $m$ possible initiations. Reading one entire row
+distinguishes all of them.
+
+We first prove a bound on the effect of coherences on future
+records and a classical description that retains the correction
+clocks (\cref{ws:sec:future,ws:sec:ages}). The interval between reads
+in which a transition starts has a different limiting law for
+coherent and incoherent noise (\cref{ws:sec:gap}). When the clocks
+are hidden, a simpler comparison gives \cref{ws:thm:record} and
+allows a measurement of the moving front
+(\cref{ws:sec:bit,ws:sec:front}). Finally we treat comparable waiting
+and growth times, and give a lower bound on the time for the
+majority to change even when many transitions have begun
+(\cref{ws:sec:activity,ws:sec:critical}).
+
+\subsection{How much can a coherence change a record?}\label{ws:sec:future}
+
+\subsubsection{Measured updates}
+
+Use a finite set of spins and $N\ge1$ nonempty masks $C_i$
+linearly independent over $\mathbb F_2$. We use the same
+Hamiltonian as in \eqref{ws:eq:H} with these masks, with $h>0$.
+Write $x^i$ for a string with the spins in $C_i$ inverted,
+and $x^A$ for the result of all the inversions in $A\subseteq
+\{1,\ldots,N\}$. Clocks of fixed positive rates read specified
+subsets of spins in the computational basis. At a ring any
+of the read spins can be overwritten by functions of the values
+just obtained. On the subspace with those values the operation
+is an isometry. The read subset of each clock is fixed. Call
+a clock sensitive to $A$ if it sees a site of the symmetric
+difference of the masks indexed by $A$. Suppose that
+\begin{equation}\label{ws:eq:conditions}
+ \text{the rate of sensitive clocks is at least $\ell>0$
+ for every $A\ne\varnothing$},\qquad 4Nh\le\ell .
+\end{equation}
+In the square example one can take $\ell=m$. Indeed the
+$m$ centres are private to their crosses. For $k=|A|$ there
+are $k$ changed centres and $2k(m-k)$ other changed sites,
+so there are at least $m$ changes for $k>0$. Every site
+is read by its own clock.
+
+Extra probes are projective measurements of functions $F(x)$
+of the whole string. On observing $y$ use the projection onto
+the span of the strings with $F(x)=y$. One may retain all
+ring times, clock labels and read values, the probe results,
+and a final computational basis measurement. One may also
+ignore information. We allow any finite list of prescribed
+probe times, with functions chosen from the past record, and
+also probes immediately after rings. There are only finitely
+many probes per ring, with a fixed finite bound. A final basis
+measurement is optional. The estimates are independent of
+these counts.
+
+\subsubsection{A bound up to the first diagonal entry}
+
+For a fixed previous record and a remaining time interval
+let $Q$ be the linear map from the current matrix to the
+complex measure of future records. We use the full variation
+norm $|\nu|_1$ of a signed or complex measure, so the total
+variation distance between probability laws is half the
+norm of their difference. The matrix units of interest have
+the form
+\[
+       e_{A,x}=\ket{x}\bra{x^A},\qquad e_x=e_{\varnothing,x}.
+\]
+A clock kills a unit if it is sensitive to $A$. Otherwise
+it gives a single outcome and a unit of the same difference
+$A$. A probe either kills the unit or keeps it with one
+outcome. The commutator $\K_i=-\mathrm i[U_i,\cdot]$ gives
+two units of difference $A\mathbin{\triangle}\{i\}$ with
+coefficients of absolute value one.
+
+\begin{lemma}\label{ws:lem:future}
+Under \eqref{ws:eq:conditions},
+\begin{equation}\label{ws:eq:future}
+       |Q e_{A,x}|_1\le w_{|A|},\qquad
+       w_0=1,\quad w_1=4h/\ell,\quad
+       w_k=32h^2/\ell^2\quad(k\ge2).
+\end{equation}
+This estimate is uniform in the duration and the probe policy.
+\end{lemma}
+
+\begin{proof}
+For a diagonal unit the output is a probability measure.
+For a nonempty difference expand the commutator by Duhamel's
+formula only up to the first return to a diagonal unit. At
+that return use the probability bound, leaving the entire
+future evolution intact. Before a first insertion at time
+$u$ from now, the mass of the surviving histories is at most
+$e^{-\ell u}$ since there has been no sensitive ring. Keeping
+the times and labels in these histories costs no extra factor.
+With no insertion the final diagonal read or trace gives zero.
+The absolute cost of continuing from a difference of size
+$k\ge1$ is therefore at most
+\[
+        \frac{2h}{\ell}\big[k w_{k-1}+(N-k)w_{k+1}\big]
+             \le w_k .
+\]
+For $k=1$ use $(N-1)32h^2/\ell^2\le 1$.
+For $k=2$ the two downward moves together cost $w_2/2$,
+and for $k\ge3$ all moves are between weights of equal size.
+The inequality follows in both cases from $2Nh/\ell\le1/2$.
+The terms still unexpanded after $q$ insertions have total
+variation at most $(2Nh/\ell)^q$. Indeed the unrestricted
+future map on a matrix unit has norm at most one by
+Cauchy--Schwarz applied to the positive effects with sum
+the identity. This also justifies the expansion for continuous
+records, by conditioning on the independent clocks.
+\end{proof}
+
+We use the lemma as follows. In a proposed evolution of
+matrix-valued records an error of coefficient $c$ on
+$e_{A,x}$ contributes at most $|c|w_{|A|}$ to the error
+in the final record. These contributions can be integrated
+over time and earlier histories. To see this, run the proposed
+evolution up to $t$, and then the exact one. Differentiating
+the output in $t$ gives the difference of the two evolutions
+at the cut propagated by the exact future map. Jump errors at
+probes are included by taking the difference of the two cuts
+at the probe. For clocks one can either condition on the
+calendar and sum over the cuts between successive rings, or
+use the clock generator if the rings are hidden. In the first
+method the future estimate is used \emph{after averaging over
+future clocks}, while holding the past fixed. Bounded intervals,
+a finite set of clocks and the moment bounds below justify
+integration. Equivalently one can truncate the number of rings
+and use the Poisson tail.
+
+
+\subsection{A classical process for the full record}\label{ws:sec:ages}
+
+Attach to each mask a nonnegative variable $a_i$, initially
+zero, measuring how long a discrepancy on this mask could
+have gone unseen. Run the following classical process on
+strings with the same clocks, updates and probes.
+\begin{enumerate}
+\item The variables increase at unit speed. At a clock reset
+$a_i$ to zero if the clock reads any site of $C_i$. At a
+probe reset $a_i$ if $F(x)\ne F(x^i)$ at the current string.
+\item The current variables determine the rates of an
+additional stochastic transition
+\begin{equation}\label{ws:eq:age}
+          x\longmapsto x^i\quad\text{at rate }2h^2a_i .
+\end{equation}
+At such a transition reset all variables to zero. These
+transitions and the variables are internal to the classical
+description, and are omitted from the record.
+\end{enumerate}
+Here instantaneous rates specify competing hazards. For
+example one can use independent unit intensity Poisson
+measures in time and in a positive height coordinate and
+accept points below the current rates. The rates are bounded
+on each finite time interval.
+
+\begin{theorem}[All read times and outcomes]\label{ws:thm:ages}
+For any initial distribution on strings and horizon $t$
+the sum of absolute errors, in the sense of the full variation
+norm on records, is bounded by
+\begin{equation}\label{ws:eq:all}
+       |\Law_{\rm quantum}-\Law_{\rm classical}|_1
+              \le 160\, t N^2 h^4/\ell^3 .
+\end{equation}
+In particular for the square torus the bound is $160t h^4/m$.
+There is no assumption on the time taken by the classical
+rule to recover from a flip.
+\end{theorem}
+
+\begin{proof}
+For each classical history with current state $(x,a)$ use
+the following matrix at the cut, averaging with the classical
+probabilities:
+\begin{equation}\label{ws:eq:corrected}
+       D(x,a)=e_x+h\sum_i a_i \K_i e_x .
+\end{equation}
+Its trace is one. Its diagonal is exactly the desired point
+mass and the initial correction vanishes. The matrix need
+not be positive. At every ring this prescription is exact,
+including the recorded value. If the read misses $C_i$ then
+the update commutes with $U_i$ on that pair. If it hits
+$C_i$, both matrix units of $\K_i e_x$ disappear, just as
+$a_i$ resets. The same reasoning applies to any probe,
+with its stated reset rule, even if it is chosen after
+seeing earlier outcomes.
+
+Between rings differentiation of $a_i$ gives
+$h\sum_i\K_i e_x$. For the second order contribution use
+$\K_i^2 e_x=2(e_{x^i}-e_x)$. The diagonal derivative from
+\eqref{ws:eq:age} therefore agrees with the diagonal of
+$h\sum_j\K_j D(x,a)$. Only two discrepancies remain.
+\begin{enumerate}
+\item Commutators with $j\ne i$ produce at most four units
+of a two-mask difference. By \cref{ws:lem:future} their total
+cost per unit time is at most
+$4 h^2 w_2 (N-1)\sum_i a_i$.
+\item The reset at a stochastic transition removes the
+correction. Its cost is at most
+$4h^3w_1(\sum_i a_i)^2$ per unit time.
+\end{enumerate}
+The time since the last clock reading $C_i$, truncated at
+time zero, dominates $a_i$. Hence
+$\E a_i\le 1/\ell$ and $\E a_i^2\le2/\ell^2$. By
+Cauchy--Schwarz the expectation of the square of the sum
+is at most $2N^2/\ell^2$, with no independence assumption
+on the variables. Substitution in the two costs gives
+$128 N^2 h^4/\ell^3$ and $32 N^2 h^4/\ell^3$ respectively.
+Integrating proves the theorem.
+\end{proof}
+
+\subsection{Which gap contained the transition?}\label{ws:sec:gap}
+
+We now use the information in the clock record that would
+be lost by replacing \eqref{ws:eq:age} by a constant jump rate.
+Start in a constant string on the square torus. Wait for the
+first read containing a spin different from the stored bit.
+Immediately after this update measure the full string.
+Decode the cross as the closest string obtained by flipping
+one cross in the initial state, resolving any ties in a fixed
+way. For this cross let $G$ be the time from the preceding
+read of any of its sites to the detecting read, using time
+zero if there was no such previous read. Both endpoints
+come from the record. Write $D$ for the detection time.
+
+\begin{theorem}[A statistic distinguishing two kinds of noise]
+\label{ws:thm:gap}
+Suppose $m\ge3$, $0<h\le1/4$ and $\lambda/r\to0$. Then
+\begin{equation}\label{ws:eq:gamma}
+       (\lambda D,rG)\ \Longrightarrow\
+                   \Exp(1)\otimes\operatorname{Gamma}(3,1).
+\end{equation}
+If the Hamiltonian is replaced by independent classical
+cross flips at constant rate $2h^2/r$ per cross, the second
+factor is $\operatorname{Gamma}(2,1)$. We use unit rates
+in both Gamma distributions. The limit means convergence on
+bounded rescaled observation intervals followed by exhaustion
+of the positive time axis.
+\end{theorem}
+
+\begin{proof}
+It suffices to work up to $S/\lambda$ for fixed $S$. The
+bound in \cref{ws:thm:ages} tends to zero on this interval since
+$r/m\in[2,4]$. Until the first stochastic flip at time
+$\tau$ the $a_i$ are exactly the times since the relevant
+reads, truncated at zero. For the moment run these clock
+ages without any stochastic flips and write
+\[
+       Z(t)=2h^2\sum_i a_i(t),\qquad J(t)=\int_0^t Z(u)\,du .
+\]
+Conditional on this calendar, the first-flip density with
+label $i$ is $e^{-J(t)}2h^2a_i(t)$. In this formula one can
+replace $e^{-J(t)}$ by $e^{-\lambda t}$ at a cost $o(1)$
+in full variation up to $S/\lambda$. Indeed
+\[
+ \E Z(t)=\lambda(1-e^{-rt}),\quad \E Z(t)^2\le 2\lambda^2,
+ \quad
+ \operatorname{Cov}(Z(t),Z(t+u))=e^{-ru}\operatorname{Var}Z(t).
+\]
+The last identity follows by taking the conditional
+expectation of each age given the past at $t$. Thus
+$\E(J(t)-\lambda t)^2\le 4\lambda^2 t/r+(\lambda/r)^2$.
+Integrate $\E[Z(t)|J(t)-\lambda t|]$ and apply
+Cauchy--Schwarz to obtain the assertion.
+
+Let $A$ be the age of the chosen cross at its flip and
+$B$ the waiting time to its next read. Under the replacement
+just made, $rA$ has the size bias of a unit exponential
+truncated at $rt$, with the normalization accounted for by
+the density. The end correction disappears on integration:
+if $E$ is a unit exponential then
+$\E[(1+E)\ind_{\{E>rt\}}]=(2+rt)e^{-rt}$, with integral
+of order $\lambda/r$ against $\lambda\,dt$. Consequently
+$\lambda\tau$ and $rA$ converge to independent unit
+exponential and $\operatorname{Gamma}(2,1)$ variables.
+By independence of future rings $rB$ is an independent
+unit exponential.
+
+After the flip all ages have been reset. Conditional on
+the future clock schedule the probability of another flip
+before the read is at most $mh^2 B^2$, whose expectation is
+$\lambda/r$. In its absence the cross is first detected
+at $\tau+B$. The string after the read differs from the
+flipped string at at most one site. Any two distinct crosses
+have symmetric difference of size $4m-6>2$, so decoding
+recovers the actual label. Thus $D=\tau+B$ and $G=A+B$
+with probability tending to one on compact time intervals,
+allowing a vanishing boundary correction at $S/\lambda$.
+The probability of no first flip by this horizon tends to
+$e^{-S}$. This proves \eqref{ws:eq:gamma}. For constant rates
+the same argument has no age bias and the probability of a
+second flip before the read is at most $\lambda/r$.
+\end{proof}
+
+
+\subsection{Measuring the stored bit}\label{ws:sec:bit}
+
+When the observer ignores the original clock record, we can
+average the time since the last sensitive read in a different
+way. This is useful on the long time scale of
+\cref{ws:thm:record}. Here and below the original rings keep
+taking place, including their projections and updates.
+
+\subsubsection{Duration of a single change}
+
+From a constant string flip one cross and then use just
+the classical majority process. Both lines are permanent
+in the new value. Every other site converts when it rings
+after its two forward neighbours have converted. Once
+converted, it keeps the new value. In coordinates $i,j$
+giving distances to the two lines along positive directions,
+the conversion times therefore satisfy
+\begin{equation}\label{ws:eq:LPP}
+   L_{i,j}=\max(L_{i-1,j},L_{i,j-1})+\xi_{i,j},\qquad
+   L_{0,j}=L_{i,0}=0,\qquad 1\le i,j\le m-1 ,
+\end{equation}
+where the $\xi$ are independent unit exponentials. This
+follows by exposing the first ring at a site after its
+predecessors convert, in increasing order of $i+j$.
+In particular the time $T$ to convert the entire torus is
+$L_{m-1,m-1}$. A bound sufficient for all the comparisons is
+\begin{equation}\label{ws:eq:ET}
+                  \E T\le36m .
+\end{equation}
+Indeed the maximum in \eqref{ws:eq:LPP} is over at most $4^m$
+directed paths of length at most $2m$ sites. Summing the
+exponential moments at $1/2$ gives
+$\E e^{T/2}\le 16^m$, which implies \eqref{ws:eq:ET}.
+
+\subsubsection{Probes during a change}
+
+Consider deterministic probe times and functions, with the
+following property. For each probe and each mask $i$ the
+answer to
+\[
+          F(x)\ne F(x^i),\qquad x\in\{\bzero,\bone\},
+\]
+is the same for the two constant strings. Call such a mask
+visible at this probe if the answer is yes. We make no
+restriction on $F$ elsewhere. For each $i$ define
+$\bar a_i$ by
+\begin{equation}\label{ws:eq:a}
+  \dot{\bar a}_i=1-r\bar a_i,\qquad
+  \bar a_i\longleftarrow 0\quad\text{at every probe
+  where $i$ is visible}.
+\end{equation}
+Allow any initial values in $[0,1/r]$. Form independent
+inhomogeneous Poisson processes of proposed flips of each
+label with rates $2h^2\bar a_i(t)$, and attach to each
+proposal an independent realization of \eqref{ws:eq:LPP}.
+Let
+\[
+          s=\int_0^t 2h^2\sum_i\bar a_i(u)\,du
+\]
+be the expected number of proposals. In the classical
+description start the indicated growth at each proposal
+unless a previous conversion is still in progress. In that
+case ignore the new proposal. Evaluate the probes on this
+classical movie.
+
+\begin{lemma}\label{ws:lem:movie}
+Starting in either constant string, with $m\ge2$ and
+$0<h\le1/4$, the distance in total variation of the
+quantum probe record from this description is bounded by
+\begin{equation}\label{ws:eq:movie}
+        (64h^2/m+8h^2/r+8h^2\E T)s
+                        +(\lambda/r)(1+s).
+\end{equation}
+This includes a final basis observation if desired. The
+probability of ever ignoring a proposal in the description
+is at most $\lambda s\,\E T$.
+\end{lemma}
+
+\begin{proof}
+First change the classical description slightly. While
+idle, start with $a_i=0$ at time zero and after every
+completion. Evolve these variables by \eqref{ws:eq:a} and
+initiate growth of type $i$ at rate $2h^2a_i$. During
+growth set all $a_i=0$ and exclude new starts. In an
+idle interval we have $a_i\le\bar a_i$, and the difference
+decays at least as $e^{-ru}/r$ at elapsed time $u$.
+Thinning the proposals shows that the distance due to this
+change is at most $(\lambda/r)(1+s)$. There is one initial
+idle interval and at most one more per accepted proposal.
+The assertion on overlaps follows by integrating the rate
+bound $\lambda$ during each marked proposal's growth time.
+
+For this modified process average \eqref{ws:eq:corrected} at a
+cut, now with the deterministic relaxation of the ages in
+each idle interval. For an ordered $x$ the clock generator
+on $\K_i e_x$ is multiplication by $-r$. Thus
+$\dot a_i=1-r a_i$ supplies exactly the first-order terms
+of the quantum equation. At a probe the correction is
+killed precisely for visible masks. The two remaining
+costs at an idle time are those in the proof of
+\cref{ws:thm:ages}. Relative to the rate $2h^2\sum_i a_i$
+of a start they are at most $2m w_2=64h^2/m$ and
+$2h w_1 m/r=8h^2/r$.
+During growth the classical equation is exact on the
+diagonal. Omitting the Hamiltonian on that part costs
+at most $2hm w_1=8h^2$ per unit of growth time.
+The expected number of starts is at most $s$ and the
+expected total growth time is at most $s\,\E T$.
+Integration with \cref{ws:lem:future} gives \eqref{ws:eq:movie},
+even bounding the quantum comparison by full variation.
+\end{proof}
+
+\begin{proof}[Proof of \cref{ws:thm:record}]
+Because $2m-1<m^2/2$, a first cross is invisible to the
+majority. Joint observation with the specified pins makes
+just the fraction $v$ visible. Take $\bar a_i=1/r$ for
+invisible masks and start at zero for visible ones.
+The latter have $\bar a_i(u)=(1-e^{-ru})/r$ at elapsed
+time $u$ since the preceding grid point. Integration over
+one period gives mean count $\Delta\lambda_*$ with the
+claimed rate.
+
+We must also check the timing of the observed majority
+changes, since even a short growth time can span many
+measurements. Each realization in \eqref{ws:eq:LPP} changes
+the majority exactly once, at a delay $B_i\in[0,T]$ after
+its proposal. Complementation reverses the reported bit,
+including at a tie, so the law of the delay depends only
+on $i$. Extend the independent proposal processes to the
+whole time axis by periodicity. Shift each point forward
+by its independently drawn delay. By independent marking
+of a Poisson process, the shifted counts in disjoint
+intervals are independent Poisson variables. Equivalently,
+one can partition the space of times and marks by the
+destination interval. The mean count in every grid interval
+is still $\Delta\lambda_*$, since translation by any fixed
+delay preserves the integral of a periodic rate over a
+period. These are exactly the counts needed to sample a
+symmetric chain on the grid.
+
+Proposals before zero can give a shifted time after zero
+with probability at most $\lambda\E T$. On excluding this
+event and overlaps of growth intervals from proposals
+in the observation window, the parity of the shifted count
+gives the actual classical majority at every grid time.
+Use \cref{ws:lem:movie}, \eqref{ws:eq:ET}, $r\ge 2m$ and
+$\lambda\le h^2$ to obtain \eqref{ws:eq:record}.
+\end{proof}
+
+For majority alone one can use arbitrary deterministic
+observation times with $\lambda_*=\lambda$. The same proof
+uses stationary proposals of rate $\lambda$ and stationary
+shifted times. The independence of the shift from the sign
+of the change is important here. Counting only the
+probability of an incomplete conversion at a specified
+observation would give an error that increases with the
+number of observations.
+
+
+\subsection{Observing a moving front}\label{ws:sec:front}
+
+A probe that distinguishes the initial cross risks
+suppressing the very event one hopes to see. There is
+a simple way to observe almost the whole transition without
+this cost. Knowing the initial string $x$, project onto
+the subspace of strings of Hamming distance at most $2m-1$
+from $x$, and onto each individual string outside this
+subspace. Use the result $*$ for the first subspace.
+Measure every $1/m$ units of time and stop when the
+opposite constant string is observed. Let $D_*$ be the
+first time the instrument gives an individual string,
+and $D_{\rm end}$ the time it stops.
+
+\begin{theorem}[Time and shape of a transition]\label{ws:thm:front}
+As $m\to\infty$ with $h>0$ and $mh^2\to0$,
+\begin{equation}\label{ws:eq:TW}
+ \left(\lambda D_*,
+ \frac{D_{\rm end}-D_*-4(m-1)}{2^{4/3}(m-1)^{1/3}}\right)
+       \ \Longrightarrow\ \Exp(1)\otimes F_2 ,
+\end{equation}
+where $F_2$ is the Tracy--Widom law for the Gaussian unitary
+ensemble. The first individual string determines the initiating
+cross with probability tending to one. Relative to that cross,
+the time after $D_*$ at which the site with distances
+$\lfloor am\rfloor,\lfloor bm\rfloor$ is first seen converted,
+divided by $m$, converges in probability to
+\begin{equation}\label{ws:eq:shape}
+                   (\sqrt a+\sqrt b)^2,\qquad 0<a,b<1 .
+\end{equation}
+The convergence is uniform on compact subsets of the open
+unit square. These statements refer to records on bounded
+rescaled horizons followed by exhaustion, as in \cref{ws:thm:gap}.
+\end{theorem}
+
+\begin{proof}
+Compare to a single proposal with uniform label at rate
+$\lambda$, followed by the marked growth \eqref{ws:eq:LPP}.
+Although the probe is asymmetric, only the initial string is
+used for the idle comparison. Before the proposal it sees no
+cross. Start the ages at zero and use \eqref{ws:eq:a}, which
+differs from the constant choice by an integrated hazard
+of at most $\lambda/r$. During growth keep all ages zero
+as in \cref{ws:lem:movie}, and continue the comparison through
+the next probe after completion with all ages zero. This
+adds at most $1/m$ to the time charged for growth. After
+that result stop both processes. The same calculation
+as in \cref{ws:lem:movie} therefore bounds the error on every
+finite horizon by
+\[
+       \lambda/r+64h^2/m+8h^2/r+8h^2(\E T+1/m)=o(1).
+\]
+One can use a terminal symbol for all subsequent results
+of a stopped record. The exact future map still satisfies
+\cref{ws:lem:future}.
+
+In the comparison the first extra converted site is $(1,1)$
+at time $\xi_{1,1}$ after the proposal. Until a second site
+converts there are at most two active sites. With probability
+at least $1-2/m$ a probe therefore sees the cross plus
+exactly one site. This identifies the label by the distance
+between distinct crosses. Up to errors bounded by $1/m$,
+$D_*$ is the proposal time plus $\xi_{1,1}$ and $D_{\rm end}$
+is the proposal time plus $L_{m-1,m-1}$. The omission of
+$\xi_{1,1}$ on the $m^{1/3}$ scale makes an error tending
+to zero in probability. The proposal time is independent
+of all the $\xi$. Johansson's exponential last-passage
+theorem \cite[Theorem~1.6]{Johansson} gives \eqref{ws:eq:TW}.
+The same theorem at a fixed aspect ratio gives
+\eqref{ws:eq:shape}. Monotonicity in the two indices and
+a finite mesh give uniformity on compact subsets.
+\end{proof}
+
+The choice of time step in this theorem makes locating the
+initiating lines particularly simple. The time scale of the
+fluctuations in \eqref{ws:eq:TW} comes from the classical dynamics
+after the first crossing. Its appearance in a record of the
+quantum dynamics relies on a comparison that remains accurate
+for all the measurements used to locate that crossing.
+
+\subsection{Allowing simultaneous changes}\label{ws:sec:activity}
+
+The time scale $1/\lambda$ need not be large compared with
+$m$. Then another cross can be activated while the first
+one is still growing. In this regime a classical process
+on the whole array gives a more useful description than
+a two-state chain. We give uniform estimates also at
+$h=c/\sqrt m$, where the two times are comparable.
+
+Start from either constant string. One may measure fixed
+subsets of spins at any prescribed times, retaining the
+results. The subsets may differ at different times. Let
+$a_i(0)=0$ and use \eqref{ws:eq:a}, setting $a_i$ to zero at
+each measurement of any site in $C_i$. Let the classical
+process have the usual majority clocks and, independently,
+Poisson flips of each cross with rate $2h^2 a_i(t)$.
+It accepts every proposal, including during growth.
+Set $s=\lambda t$ and
+$\widehat s=\int_0^t 2h^2\sum_i a_i(u)\,du\le s$.
+
+\begin{theorem}[A Poisson approximation in the presence of growth]
+\label{ws:thm:active}
+Let $m\ge2$, $0<h\le1/4$. For the joint record of these
+measurements, including a final full string if desired,
+the full variation error is at most
+\begin{equation}\label{ws:eq:active}
+             72\,\widehat s\,h^2/m+96s^2/m .
+\end{equation}
+With no probes before the final measurement one may take
+constant independent Poisson rates $2h^2/r$ per cross
+at an additional cost $2\lambda/r$. For an arbitrary
+finite list of $n$ earlier full measurements the additional
+cost is at most $2(n+1)\lambda/r$.
+\end{theorem}
+
+\begin{proof}
+Use \eqref{ws:eq:corrected} with the same deterministic
+$a_i$ for every string, retaining the first-order correction
+even while a domain grows. The probes preserve the formula
+exactly. The off-diagonal terms from the double commutator
+still cost at most $64h^2\widehat s/m$. A classical cross
+flip now transports the correction instead of discarding
+it, so the cost of differentiating the correction through
+these flips is at most twice its former bound,
+$16h^2\widehat s/r\le 8h^2\widehat s/m$.
+
+Write $\cl$ for the majority generator and $\cl_i$ for
+its part from clocks that read $C_i$. A clock outside
+this part commutes with the flip. A clock in it kills
+$\K_i e_x$. It follows for \emph{every} string $x$ that
+\begin{equation}\label{ws:eq:commute}
+       \cl\K_i e_x=\K_i(\cl-\cl_i)e_x-r\K_i e_x .
+\end{equation}
+The last term cancels the relaxation in \eqref{ws:eq:a}.
+The remaining error is $h\sum_i a_i\K_i\cl_i e_x$.
+Only clocks that would actually change a spin contribute.
+Let $B(x)$ be their number, and $B_i(x)$ their number
+among the clocks reading $C_i$. Each of the three inputs
+belongs to at most two crosses, so $\sum_i B_i(x)\le6B(x)$.
+By \cref{ws:lem:future} the instantaneous cost is at most
+\[
+               4 h w_1 r^{-1}\sum_i B_i(x).
+\]
+
+To estimate this quantity count the directed bonds to the
+north and east whose endpoints disagree. Write $P(x)$ for
+their number, counting both directions separately if $m=2$.
+A site that changes had two outgoing disagreements, which
+disappear. At most two incoming disagreements are created.
+Consequently no majority update increases $P$, and
+$2 B\le P$. A cross flip increases $P$ by at most
+$4(2m-1)\le8m$. If $K(u)$ proposals have occurred by
+time $u$, then $B\le4m K(u)$ and $\E K(u)\le\lambda u$.
+Substitution gives a cost at most
+\[
+     \frac{16h^2}{mr}\int_0^t 24m\lambda u\,du
+                   =96s^2/m .
+\]
+This proves \eqref{ws:eq:active}. Replacing the rates by
+constants misses at most $\lambda/r$ expected proposals
+per interval starting at zero or at a reset of all ages.
+Coupling by thinning and converting to full variation
+proves the final assertions.
+\end{proof}
+
+
+\begin{corollary}[Constant rates from time zero]\label{ws:cor:formal}
+Use one final measurement at time $t$, let $s=\lambda t$,
+and run the independent classical flips at constant rates
+$2h^2/r$ from time zero. The sum of absolute errors on all
+strings is at most
+\begin{equation}\label{ws:eq:formal}
+    \frac{4\lambda+72h^2s+96s^2}{m}
+                 \le \frac{1+5s+96s^2}{m}.
+\end{equation}
+For either initial bit the quantum majority error, including
+ties, satisfies
+\begin{equation}\label{ws:eq:simple}
+          \PP(\text{failure})\le \frac{1+15\lambda t^2}{m} .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For \eqref{ws:eq:formal} start \eqref{ws:eq:corrected} with
+$a_i=1/r$ and include the initial error $2hmw_1/r=4\lambda/m$
+in the proof of \cref{ws:thm:active}. This small change also
+gives a proof by direct comparison of two matrix exponentials.
+Let $D$ denote the linear map in \eqref{ws:eq:corrected}
+and $P$ the constant-rate classical generator. If $L$ is
+the measured quantum generator and $F$ extracts the diagonal,
+then the derivative with respect to $u$ of
+$F e^{(t-u)L}D e^{uP}e_x$ has the same expression with
+$D$ replaced by $DP-LD$. The bounds in the preceding proof
+apply to this derivative. For the classical process the
+expected number of changed sites is at most
+$2m\lambda t+2m\lambda t^2$ by counting sites flipped
+and effective rings as in \eqref{ws:eq:early} below.
+Thus add $(4\lambda t+4\lambda t^2)/m$ to the first
+bound in \eqref{ws:eq:formal} for a bound on the quantum
+majority error. Use $\lambda\le h^2\le1/16$ and
+$2t\le1+t^2$ to obtain \eqref{ws:eq:simple}.
+\end{proof}
+
+There is a Lean~4 proof of \cref{ws:cor:formal} starting at
+the generator on pairs of strings. In the namespace
+\texttt{Gacs.Readout}, \texttt{Spins.law} gives a normalized
+probability law. For a single final measurement,
+\texttt{Spins.future} proves the weight bound of
+\cref{ws:lem:future} by a maximum principle in time. The
+comparison for a general bound on the activity is
+\texttt{Spins.poisson}. On the square torus
+\texttt{Square.poisson}, \texttt{Square.scaled\_poisson}
+and \texttt{Square.early\_simple} give
+\eqref{ws:eq:formal} and \eqref{ws:eq:simple}. The results for
+records with intermediate observations, the gap laws
+and the fluctuation limit have separate analytic proofs.
+
+\subsection{Three time scales}\label{ws:sec:critical}
+
+We describe what a single final measurement sees when the
+typical time between flips can be shorter than the time to
+grow a whole domain. Let $m\to\infty$, $0<h=h_m\le1/4$,
+and put $\mu_m=m\lambda$. In the following statements the
+measurement is at time $t=s/\lambda$ for fixed $s>0$.
+When $\mu_m\to0$, \cref{ws:thm:record,ws:lem:movie} give a
+two-state process. For the full string this follows by
+also excluding a growth interval covering the final time,
+of probability at most $\lambda\E T$.
+
+Let $b_*$ be the median of $(\sqrt U+\sqrt V)^2$ for
+independent uniforms on $[0,1]$. The distribution is
+continuous with positive mass on every open subinterval
+of $(0,4)$, so the median is unique. In particular it is
+positive. Denote the probabilities of a wrong majority and
+of the opposite constant string by $P_{b_*}$ and $P_4$
+respectively.
+
+\begin{corollary}[At the critical power]\label{ws:cor:critical}
+If $\mu_m\to\mu\in(0,\infty)$, then for $b\in\{b_*,4\}$
+\begin{equation}\label{ws:eq:bounds}
+ e^{-s}(s-\mu b)_+-o(1)\le P_b\le
+ e^{-s}(s-\mu b)_++1-e^{-s}(1+s)+o(1).
+\end{equation}
+The probability of a nonconstant string is at least
+$e^{-s}\min(s,4\mu)-o(1)$.
+In particular the switch of the majority cannot have the
+unit-rate telegraph law on the $s$ scale.
+\end{corollary}
+
+\begin{proof}
+By \cref{ws:thm:active} use constant independent proposals.
+With probability $se^{-s}$ there is exactly one and its
+time is uniform. By \eqref{ws:eq:LPP} its completion time
+divided by $m$ tends to 4. Likewise the time until a
+majority has changed divided by $m$ tends to $b_*$.
+Indeed \eqref{ws:eq:shape} applied to the exponential growth
+model gives the limiting converted fraction at any fixed
+time in units of $m$, by restricting to a compact square
+in the interior and then letting that square exhaust the
+domain. The limiting fraction is the distribution function
+defining $b_*$. The contribution with one proposal thus
+gives the first term of \eqref{ws:eq:bounds} and the indicated
+probability for ongoing growth. Zero proposals give no
+change and the probability of two or more is
+$1-e^{-s}(1+s)$. For $s<\mu b_*$ the upper bound on the
+majority error is of order $s^2$ as $s\downarrow0$, whereas
+a rate-one chain has error asymptotic to $s$.
+\end{proof}
+
+\begin{corollary}[Changing a string without changing the bit]
+\label{ws:cor:dense}
+If $\mu_m\to\infty$, the probability of the original
+constant string tends to $e^{-s}$ but the fraction of changed
+spins tends to zero in probability. More generally the
+majority error is $o(1)$ throughout
+$t=o(\sqrt{m/\lambda})$.
+\end{corollary}
+
+\begin{proof}
+For the constant-rate comparison the number of changed
+spins is bounded by the number of sites flipped with
+multiplicity plus the number of effective majority updates.
+The expectation is at most
+$2m\lambda t+\int_0^t 4m\lambda u\,du$.
+Together with \cref{ws:thm:active}, the probability of an
+incorrect majority at any specified time $t$ is at most
+\begin{equation}\label{ws:eq:early}
+ \frac{4\lambda t+4\lambda t^2}{m}
+       +\frac{72\lambda t h^2+96(\lambda t)^2}{m}
+       +2\lambda/r .
+\end{equation}
+The right hand side vanishes throughout the stated range
+since $\lambda$ is bounded. For fixed $s$ and
+$\mu_m\to\infty$ we have $t=o(m)$, so the assertion on
+the density follows from the same expectation.
+
+For the probability of the original string condition on
+a fixed positive number of proposals. Take an integer
+$L$ with $L=o(m)$ and $L/(1+t)\to\infty$. With probability
+tending to one the cyclic distances between the labels
+are all greater than $2L$. At the centre of the last
+cross, trace the dependence of the final spin backwards
+through the classical update rings. The probability that
+it reaches distance $L$ is at most $(2t)^L/L!$, by
+counting ordered sequences of rings for the first $L$
+moves to a forward neighbour. Waiting at the same site
+requires no extra ring in this bound. No earlier cross
+then meets the dependence region. The result at the centre
+is the same as from the last cross alone, which keeps
+that centre converted. The number of proposals has fixed
+Poisson law of mean $s$, so only the case of no proposal
+contributes in the limit. Transfer the estimate by
+\cref{ws:thm:active}.
+\end{proof}
+
+The bound \eqref{ws:eq:early} concerns one observation at a
+chosen time. For a whole record one must specify the
+instrument, as \cref{ws:thm:record} illustrates.
+\Cref{ws:cor:critical} leaves the contribution of two or more
+interacting fronts bounded by its probability. In particular
+it does not identify a law for their macroscopic collisions.
+
+\section*{Inputs}
+The fluctuation and shape limits use Johansson's theorem
+for exponential last-passage percolation. All record
+comparisons above start at the measured dynamics and use
+only finite-dimensional quantum mechanics and elementary
+properties of Poisson processes.
+\endgroup

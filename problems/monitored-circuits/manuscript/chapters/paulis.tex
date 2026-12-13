@@ -1,0 +1,823 @@
+\chapter{When does a discrete gate law give Haar statistics?}\label{sec:discrete}
+
+Agreement of a second moment fixes a useful time unit.
+The next question is whether an individual observation can
+still remove an appreciable amount of information in that unit.
+We first check sufficient conditions using designs, then identify
+a necessary and sufficient test for global Clifford scrambling.
+
+\section{Which measurements have this limit?}\label{sec:designs}
+
+\subsection{Global rotations and compressions}
+
+\begin{proof}[Proof of \cref{cor:design}]
+For one proposal of rank $m$ in dimension $D$, the effect before
+restriction to the incoming subspace is $(D/m)U^\dagger P U$,
+where $P$ is a projection of rank $m$. Use Haar measure to calculate
+the moments matched by the design. In \eqref{eq:cov} the parameters
+are
+\begin{equation}\label{eq:haar}
+             b=1/D,\qquad h=\frac{1/m-1/D}{1-D^{-2}} .
+\end{equation}
+Indeed diagonal phases permit only the two pairings. Permutations
+make each off-diagonal covariance constant, and a rotation of two
+basis vectors through $\pi/4$ gives the sum of the two coefficients
+when all indices coincide. Zero trace of the full $X$ and
+$\tr X^2=D(D/m-1)$ determine the constants. This calculation uses
+only a two-design.
+
+For a unit vector, $1+v^\dagger Xv$ has the first four moments of
+$D/m$ times a beta variable of parameters $(m,D-m)$, by the
+normalized Gaussian construction of the uniform vector.
+Explicitly the moments of order $a$ are
+$\prod_{l=0}^{a-1}(1+l/m)/(1+l/D)$, by the change of variables
+from the two sums of exponentials to their total and proportion.
+Subtracting the mean, the variance is $h(1-1/D)$ and the ratio
+of the fourth moment to the squared variance is
+\[
+ 3+6\,\frac{(2m-D)^2(D+1)-m(D-m)(D+2)}
+                  {m(D-m)(D+2)(D+3)}\le 9 .
+\]
+Thus \eqref{eq:lind} follows by summing $C h_j^2\E_\Q T_v^4$
+with the preceding pure-input bound, which requires only the first
+condition of \eqref{eq:regular}.
+
+For the signed third moment use the full $D$ by $D$ matrix $X$.
+Every expectation $\E X_{ij}X_{jl}X_{li}$ is $O(h)$ uniformly.
+For equal indices use the preceding scalar moments. For $i=j\ne l$
+sum over $l$ using
+\[
+              X^2=(D/m-2) X+(D/m-1)I .
+\]
+Subtract the equal-index term and divide by $D-1$ to get the
+bound. For distinct indices hold $i\ne j$ fixed, sum over $l$
+by the same identity, and subtract the two repeated-index terms
+before dividing by $D-2$. This last case occurs only for $D\ge3$.
+For the required trace we need the stronger bound $O(h/k)$
+on the distinct-index terms for $k\le m$. The very same sum
+gives $O((D/m+1)h/(D-2))=O(h/m)$. Hence summing over the first
+$k$ indices gives the required $O(h k^2)$. Rotational invariance
+of the Haar calculation permits any prescribed subspace. This
+proves \eqref{eq:regular} and completes the proof since replacing
+$h$ by $1/m-1/D$ changes the clock by a vanishing relative error.
+\end{proof}
+
+\subsection{Occasional fourth moments}\label{sec:blocks}
+
+There is also a way to dispense with fourth moment matching for
+almost all steps. We give a result with fixed memory dimension
+$D$, where each step projects onto half the space after applying
+an independent global unitary, retaining the full ambient space.
+The clock in the following theorem is $j/D$.
+
+\begin{theorem}[Sparse four-designs]\label{thm:sparse}
+Let all steps be independent unitary two-designs, with possibly
+different laws. On each bounded time interval suppose the maximum
+number of consecutive steps without a four-design is $o(D)$,
+including the initial and final runs. Then the conclusions of
+\cref{thm:limit} hold. The assertion also holds for a random choice
+of the designated steps independent of gate draws, if the maximum
+divided by $D$ tends to zero in probability.
+\end{theorem}
+
+\begin{proof}
+Here the single-step covariance is \eqref{eq:haar} with $m=D/2$,
+and $\|F\|_{\rm op}^2\le2$. We keep the original steps for
+\cref{lem:tail}. To apply the convergence argument we group
+steps into blocks beginning with a designated gate up to just
+before the next one. It suffices that the fourth powers of the
+\emph{block} changes of squared length sum to $o(1)$, with the
+same property for full matrix increments and negligible internal
+oscillations. We give details since large individual changes
+are possible on special input states.
+
+For a block of $l$ steps put $u=l/D$ and write $K$ for its
+product. For an arbitrary product $C$ of at most $l$ of these
+steps set $H=C^\dagger C/D$, $R=\tr H$ and $V=\tr H^2$. From
+\eqref{eq:two}, for $u\le1$ we have
+\begin{equation}\label{eq:blocktrace}
+       \E_\Q V\le C_1(u+D^{-1}),\qquad
+       \E_\Q(R-1)^2\le C_1(u^2+u/D).
+\end{equation}
+We will also use
+$\E_\Q V^2\le C_2 (u+D^{-1})^2$.
+Indeed, at one step $H$ changes by a matrix $B$ with
+$-H\le B\le H$ and conditional mean zero. Then
+$V'=V+2\tr(H B)+\tr B^2$, with $\tr B^2\le V$ by
+$B=H^{1/2}X' H^{1/2}$, $\|X'\|_{\rm op}\le1$, and
+$2a b\le a^2+b^2$ on eigenvalue pairs of $H$.
+Also $(\tr HB)^2\le V\tr B^2$ and
+$\E[\tr B^2\mid H]\le C R^2/D$.
+Expanding the square and taking expectations thus gives
+$\E (V')^2\le\E V^2+(C/D)\sqrt{\E V^2}$ by the uniform fourth
+moment of $R$. The square root increases by at most $C/D$.
+
+For a fixed incoming unit vector $v$, write
+$\|Kv\|^2=v^\dagger U^\dagger A U v$ with the leading four-design
+$U$ independent of $A$. Here $A=2P C^\dagger C P$, where $C$
+is the product after that step and $P$ its first outcome projection,
+independent under the proposal. Put $a=\tr A/D$. This has the
+same law as the trace $R$ for the entire block. Also
+$\tr A^2/D^2\le4 V$ for the shorter product. Centering at $a$,
+the Haar fourth moment gives
+\[
+        \E_\Q|\|Kv\|^2-a|^4\le C\,\E_\Q(\tr A^2/D^2)^2=O(u^2).
+\]
+Indeed center the eigenvalues of $A$ and take the fourth moment
+of their linear combination with independent mean-one exponentials.
+Independence bounds it by a constant times the square of the sum
+of their squares. Divide by the fourth moment of the Gaussian
+squared length, at least $D^4$, to pass to a uniform unit vector.
+
+For the scalar shift we have $\E_\Q(a-1)^2=O(u^2)$ and
+$\E_\Q|a-1|^6\le C$ by the bounded step multiplier and variance
+as in \cref{prop:finite}. To get a summable fourth moment one
+can instead use the eighth moment, bounded by the very same
+argument. Interpolation gives $\E_\Q|a-1|^4=O(u^{4/3})$.
+In an initial block without a designated first step the second
+moment of the norm change is $O(u)$ and the eighth bounded, so
+its fourth moment also tends to zero. These estimates multiply
+by the incoming squared length to the fourth power on general
+inputs, of bounded mean. Summing proves the asserted fourth moment
+condition for block increments.
+
+For clarity, the conditional covariance at a block boundary still
+has the form in \eqref{eq:probe-corner} up to an error in its coefficients
+of order $O(u^2+u/D)$ relative to coefficients $u$ and zero in
+front of the two pairings, respectively. Indeed the two products
+of Gram entries evolve in expectation by the matrix in
+\eqref{eq:two}, with the two contractions interchanged by a
+transposition. Its $l$th power has diagonal $1+O(u^2+u/D)$
+and off-diagonal $u+O(u^2+u/D)$. Subtract the starting product
+to compute the covariance of increments. The errors sum to $o(1)$.
+Thus the proof of \cref{lem:replace} at the block boundaries goes
+through unchanged. For the full matrix the terminal fourth
+moments of the block displacements sum to $o(1)$ by the uniform
+vector argument in \cref{sec:remove}. The first-passage inequality
+there bounds their internal maxima by the terminal fourth moments
+up to a constant. Tightness at block boundaries follows from
+\eqref{eq:maximal} with conditional second moment at most
+$C u R^2$, by the same two-copy formula. The original tail
+bounds finish the proof. For random placements condition on them,
+using passage to almost surely convergent subsequences of the
+maximum relative gap and the uniform moment bounds.
+\end{proof}
+
+\section{Random Pauli measurements}\label{sec:pauli}
+
+There are $D^2$ Hermitian Pauli representatives, including $I$,
+with products indexed modulo scalar phases. Distinct ones are
+orthogonal in the trace inner product. In the proposal experiment
+a measurement multiplies the vector by $(I+\eta P)/\sqrt2$,
+where the sign $\eta$ is fair. Its centred effect is $\eta P$.
+Orthogonality and completeness of the Pauli basis give
+\[
+ \sum_P P_{ab}P_{cd}=D\delta_{ad}\delta_{bc}.
+\]
+Thus \eqref{eq:cov} holds with $h=D/(D^2-1)$ and $b=1/D$,
+also after any independent unitary rotation. Since the squared
+operator norm of the step is two, \eqref{eq:regular} holds as well.
+
+For an unnormalized pure vector $v$, put $x_Q=v^\dagger Qv$,
+$N=\|v\|^2$ and
+\[
+                       M=\frac1D\sum_Q x_Q^4 .
+\]
+Here $0\le M\le N^4$, since $\sum_Q x_Q^2=D N^2$.
+With $[P,Q]$ equal to zero or one according as the two Pauli
+operators commute or anticommute, we have
+\begin{equation}\label{eq:pauli}
+ \sum_R(-1)^{[Q,R]} x_R^2=D x_Q^2,\qquad
+ \sum_{\substack{Q,R\\{}[Q,R]=a}} x_Q^2 x_R^2
+                  =\tfrac{D^2}2\big(N^4+(-1)^a M\big).
+\end{equation}
+For the first formula expand $v v^\dagger$ in the Pauli basis
+in $\tr(vv^\dagger Q vv^\dagger Q)$. The second follows by
+summing with weight $x_Q^2$ and taking half the sum or difference
+with the unrestricted sum.
+
+\begin{lemma}[Two fourth moments]\label{lem:pauli}\leanmark{full}{lem:pauli}
+Set $\gamma=p\cos^2\theta\sin^2\theta$. On the column $(N^4,M)$,
+conditional expectation for the optional rotation, followed by
+measurement, acts successively by
+\begin{align}
+ U_\gamma&=
+ \begin{pmatrix}
+  1&0\\
+  4\gamma D/(D^2-1)&1-\gamma D(D+3)/(D^2-1)
+ \end{pmatrix},\label{eq:rot}\\
+ B_D&=\frac1{D^2-1}
+ \begin{pmatrix}
+  D^2-1+6(D-1)-1&D\\
+  4D&D^2+3D-8
+ \end{pmatrix} .\label{eq:meas}
+\end{align}
+For the step change in squared length, conditional on the vector
+just after rotation, the expected fourth power is
+$(D M-N^4)/(D^2-1)$.
+\end{lemma}
+
+\begin{proof}
+A rotation fixes all commuting terms. For an anticommuting $Q$
+it replaces $x_Q$ by $\cos\theta\,x_Q\pm\sin\theta\, x_R$
+with $R$ representing $PQ$ and a fair sign. For a fixed axis
+the correspondence permutes the anticommuting labels. In the
+fourth power sum the two pure fourth powers give the old sum
+on that set times $1-2\cos^2\theta\sin^2\theta$, and the mixed
+term has coefficient $6\cos^2\theta\sin^2\theta$.
+Every nonidentity $Q$ has $D^2/2$ anticommuting choices of axis,
+since multiplication by any such choice exchanges the two classes.
+The mixed terms sum by \eqref{eq:pauli} with $a=1$, since each
+ordered anticommuting pair specifies its axis. Averaging gives
+\eqref{eq:rot}.
+
+Measurement changes $N$ to $N+\eta x_P$. Averaging its fourth
+power gives the first row of \eqref{eq:meas}, and averaging
+$x_P^4$ gives the last claim. An anticommuting coefficient becomes
+zero. A commuting one becomes $x_Q\pm x_R$ with $R$ representing
+$PQ$. The two fourth powers contribute
+\[
+ \frac{2}{D(D^2-1)}
+    \left[(D^2/2-1)D M+(D^2/2)N^4\right]
+\]
+to the new mean $M$, since the identity commutes with every axis.
+For the mixed term use \eqref{eq:pauli} at $a=0$ and remove equal
+pairs. Its contribution is
+$6[D^2(N^4+M)/2-D M]/[D(D^2-1)]$.
+This is the second row.
+\end{proof}
+
+\begin{proposition}[Finite bounds for squared-norm changes]\label{prop:jumps}\leanmark{full}{prop:jumps}
+Take $D\ge4$ and any fixed unit input $v$. Let $J_s$ be the
+sum in \eqref{eq:lind} through step $s$, with expectation over
+the proposals only. Put $x=s/D$, $b=D\gamma$, $H=x e^{7x}$
+and $J'=(1-D^{-2})J_s$. Then
+\[
+        -H/D\le J'\le\frac{1+17H}{1+b},
+        \qquad x(x-1/D)\le(1+2bx)(J'+H/D).
+\]
+In particular for $s/D\to t>0$, the sum tends to zero if and
+only if $D\gamma\to\infty$, uniformly in the choice of unit input.
+\end{proposition}
+
+\begin{proof}
+Write $a_j,m_j$ for the means of $N^4,M$ after step $j$ and
+$r_j$ for the mean of $M$ after the optional rotation before
+step $j+1$. The two matrices of \cref{lem:pauli}, with
+$0\le\gamma\le1/4$, give
+\begin{align*}
+  1\le a_j&\le a_{j+1}\le(1+7/D)a_j,\qquad 0\le r_j,m_j\le a_j,\\
+  (1-2\gamma)m_j&\le r_j\le(1-\gamma)m_j+6\gamma a_j/D,\\
+  r_j+4a_j/D&\le m_{j+1}\le r_j+10a_j/D .
+\end{align*}
+For example the lower rotation bound uses $D(D+3)\le2(D^2-1)$.
+Put $S=D^{-1}\sum_{j<s}a_j$, $U=D^{-1}\sum_{j<s}r_j$.
+Then $J'=U-S/D$ and $0\le U\le S\le H$.
+Combining the upper bounds gives
+$\gamma r_j\le m_j-m_{j+1}+16a_j/D$.
+Summing yields $(1+b)U\le 1+17H$. In the other direction,
+$m_j+2\gamma\sum_{i<j}m_i\ge 4j/D$. Sum this inequality for
+$j<s$ and use $m_i\le2r_i$ to obtain
+$x(x-1/D)\le(1+2\gamma s)U$. These are the stated estimates.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:likelihood} and sufficiency in
+\cref{thm:rotation}]
+With the uniform pure input let $a_j=\E_\Q N^4$ and $m_j=\E_\Q M$
+after $j$ steps. We have $a_0=1$ and $m_0=4/(D+3)$, either by
+the beta moments of a balanced Pauli or by Haar invariance and
+the fixed point of \eqref{eq:rot}. The record statistic satisfies
+$\E_\PP W^3=\E_\Q W^4=a_j$ by the likelihood change. If
+$D\gamma\to\mu<\infty$, the step $B_D U_\gamma$ equals the
+identity plus $1/D$ times the matrix of \cref{thm:likelihood},
+up to $o(1/D)$. Taking powers proves the formula. Its derivative
+in $\mu$ is strictly negative at $t>0$, since differentiation
+of the exponential gives minus the integral from zero to $t$
+of the product of its $(1,2)$ and $(2,1)$ entries at complementary
+times. Those entries are positive at positive times by the power
+series after adding a scalar to the diagonal.
+
+Suppose $D\gamma\to\infty$. For $j\le TD$, $a_j\le C_T$ by
+the pure-input moment estimate. Equations \eqref{eq:rot}
+and \eqref{eq:meas} give
+\[
+           m_{j+1}\le (1-\gamma/2)m_j+C_T/D
+\]
+for all sufficiently large $D$. Hence
+$\sup_{j\le TD}m_j\le C_T/(D\gamma)=o(1)$, also just after
+each rotation. The final clause of \cref{lem:pauli} proves
+\eqref{eq:lind}. Since $D h\to1$, \cref{thm:limit} proves
+sufficiency. The first row of \eqref{eq:meas} now gives
+$a_{\lfloor Dt\rfloor}\to e^{6t}$. For Haar measurements the
+same conclusion follows from the beta fourth moment of the
+squared-length multiplier, $1+6/D+O(D^{-2})$.
+For the limiting matrix at finite $\mu$, variation of constants
+in the second coordinate bounds it by $C_T/(\mu-3)$ for
+$\mu>3$, giving the same limit as $\mu\to\infty$.
+\end{proof}
+
+The third moment of the physical likelihood can therefore distinguish any
+two finite values of $\mu$. To distinguish the \emph{normalized}
+spectra we need a separate argument. We give it in
+\cref{sec:flat} after identifying the short-time law of the
+limiting spectrum.
+
+\section{How much non-Clifford dynamics is needed?}\label{sec:choi}
+
+We turn to a class where the criterion can be evaluated from the
+individual measurements and gates, before evolving a state.
+Take $D=2^L$. At step $j$ first apply an independent uniform
+global Clifford. Then perform a binary measurement with
+$D$ by $D$ Kraus matrices $F_\pm/\sqrt2$, where
+\[
+             F_\pm^\dagger F_\pm=I\pm Y,\qquad \tr Y=0.
+\]
+The pair of matrices can be random, independently of the current
+Clifford and the past, with an arbitrary prescribed law at each
+step. This allows a unitary before the measurement and a different
+unitary after each outcome. A weak measurement is allowed as well.
+Set $\nu(Y)=\tr Y^2/D$ and use time steps
+\begin{equation}\label{eq:choitime}
+             h_j=\frac{D\,\E_j\nu(Y)}{D^2-1}.
+\end{equation}
+Here $\E_j$ averages just the prescribed draw at step $j$, using
+a fair sign when a sign is needed. Assume every bounded time
+interval is reached in finitely many steps. One may include steps
+of zero duration, which leave the spectrum unchanged.
+
+To each of the two matrices $F$ associate the real coefficients
+and the number
+\begin{equation}\label{eq:choi}
+ t_{PQ}(F)=D^{-1}\tr(P F Q F^\dagger),\qquad
+ g(F)=1-D^{-2}\sum_{P,Q}t_{PQ}(F)^4,\qquad
+ g_j=\E_j g(F_\eta).
+\end{equation}
+Here and in this section sums over Pauli labels include the
+identity, denoted by $0$. The normalized Choi vector is $F$
+viewed as a vector of length one after division by $\sqrt D$.
+The $t_{PQ}$ are its expectations of $P\otimes Q^{\mathsf T}$,
+so $|t_{PQ}|\le1$ and $\sum t_{PQ}^2=D^2$. Thus $g$ is the
+linear stabilizer entropy of this vector, between zero and one.
+The stabilizer entropies were introduced in \cite{loh}. For
+related results on the Choi state of a unitary and the effect
+of interspersing Clifford operations see \cite{hcy,vbh}.
+
+\begin{theorem}[Criterion from the individual operations]\label{thm:choi}
+Under the preceding assumptions, all the equivalent conclusions
+of \cref{thm:purity} hold if and only if
+\begin{equation}\label{eq:every}
+       \sum_{j:\,a<t_j<b} g_j\ \longrightarrow\ \infty
+                      \qquad \text{for every }0<a<b<\infty .
+\end{equation}
+If this sum stays bounded along a subsequence, there are constants
+$c,\epsilon>0$ such that, along that subsequence for all large
+$D$, the probability of at least one purity jump greater than
+$\epsilon$ in absolute value in $(a,b)$ is at least $c$.
+\end{theorem}
+
+In particular an arbitrarily large total near the initial time
+cannot compensate for a later interval of Clifford dynamics. We
+first work out two examples.
+
+\begin{corollary}[One measured qubit and arbitrary gates]\label{cor:insert}
+For a measurement of the first qubit in a basis with Bloch axis
+$\mathbf n$, leaving that qubit in the corresponding computational
+basis state, one has
+\[
+         g(F_\pm)=\big(1-n_x^4-n_y^4-n_z^4\big)/2.
+\]
+Alternatively, apply any unitary $V$ and measure a fresh uniform
+nonidentity Pauli, by orthogonal projection. Then
+\[
+       \frac{D^2-8}{D^2-1}\,g(V)\le
+            \E[g(F_\eta)\mid V]\le g(V).
+\]
+In either example one can use the clock $j/D$. In the second,
+$V$ can act on any subset of the qubits, since tensoring with
+identities does not change $g(V)$.
+\end{corollary}
+
+For a rotation through $\theta$ about $X$ before measuring $Z$,
+the first formula gives $\sin^2(2\theta)/4$. A rotation about
+$Z$ before that same measurement gives zero, whatever the angle.
+For an independent Pauli measurement the unitary itself matters.
+For a rotation about a nonidentity Pauli, $g(V)=\sin^2(2\theta)/4$
+since half the Paulis commute with the axis and each remaining
+row splits with coefficients of absolute values $|\cos\theta|$
+and $|\sin\theta|$. A fresh Clifford before a step whose law is
+invariant under Clifford conjugation can be moved forward by
+conjugating that step. The leftover Clifford does not affect the
+spectrum. This recovers \cref{thm:rotation}, including its
+necessity, and allows both $p$ and $\theta$ to vary with time.
+
+\begin{proof}[Proof of \cref{cor:insert}]
+In the first example the Choi vector on the measured qubit and its
+partner is a product of a computational basis state and a conjugate
+measurement vector. The remaining pairs are maximally entangled
+stabilizer states. The claim follows from factorization of $1-g$.
+In the second example put $m=D^2$ and $O_{PQ}=t_{PQ}(V)$.
+For the measured Pauli $R$, $F_\eta=(I+\eta R)V/\sqrt2$.
+A row labelled $P$ is zero when $P$ anticommutes with $R$ and
+otherwise equals row $P$ of $O$ plus a signed row $P+R$. After
+sign averaging the pure fourth powers sum in expectation to
+\[
+        2+\frac{m-2}{m-1}\big(m-1-m g(V)\big)
+\]
+because the identity commutes with every axis and each other
+label commutes with $m/2-1$ possible axes. The mixed terms are
+nonnegative and at most
+\[
+ \frac6{m-1}\sum_Q\sum_{P\ne P'} O_{PQ}^2 O_{P'Q}^2
+      =\frac{6m}{m-1}g(V),
+\]
+using orthogonality. Subtraction from $m$ proves the bounds.
+\end{proof}
+
+\subsection{A fourth moment bound for a Clifford orbit}
+
+We give the details of the averaging needed for
+\cref{thm:choi}. Write $C$ for a uniform Clifford, with global
+phases ignored. The Pauli labels form a vector space over
+$\mathbb F_2$ with the nondegenerate alternating commutation
+form $[P,Q]$. Right multiplication of $C$ by a uniform Pauli
+randomizes the signs of the transformed labels by a uniform
+character. Equivalently we may first randomize the signs on
+the original labels by left multiplication. A symplectic map of
+the labels is implemented by a Clifford. Indeed choose Hermitian
+representatives of the images of the usual $Z_i,X_i$. The new
+$Z_i$ have a common positive eigenspace of dimension one by
+expanding its projector and taking the trace. The products of
+the new $X_i$ send that vector to an orthonormal basis in which
+the new generators have the usual matrices.
+
+Consequently ordered independent tuples with the same commutations
+are equivalent. To see the extension to a symplectic map, split
+off successive paired vectors of the span by subtracting their
+symplectic components. In the remaining orthogonal complement
+the residual span is isotropic. Pair its basis vectors one at a
+time with vectors dual to them and orthogonal to the other
+remaining basis vectors, using nondegeneracy. Complete on the
+remaining complement by symplectic pairs. The same construction
+on the image, making the same basis changes in the two spans,
+gives the desired map. In particular averaging $C^\dagger Y C$
+kills distinct Pauli cross terms and permutes the nonidentity
+labels uniformly. Completeness gives \eqref{eq:cov} with
+\eqref{eq:choitime} and $b_j=1/D$.
+
+For a unit vector $v$ put $x_Q=v^\dagger Q v$ and
+$M=D^{-1}\sum_Q x_Q^4$, as in \cref{sec:pauli}. For the next
+bounds take $D$ sufficiently large. All constants are uniform.
+
+\begin{lemma}[Fourth moment on an orbit]\label{lem:orbit}
+Let $B=\sum_{Q\ne0} u_Q Q$ be traceless Hermitian with operator
+norm at most a fixed constant. Write $s=\sum_Q u_Q^2$.
+Then
+\[
+ \E_C (v^\dagger C^\dagger B C v)^4
+       =\frac{D M-1}{D^2-1}\sum_Q u_Q^4+O(s/D^2).
+\]
+\end{lemma}
+
+\begin{proof}
+The terms with all labels equal give the displayed main term.
+For two distinct nonzero labels the mean product of the squared
+expectations is at most $C_0/D^2$, since each class of ordered
+pairs has size at least $c D^4$ and $\sum x_Q^2=D$.
+The remaining terms that survive the character average have
+four distinct nonzero labels with sum zero. Any three of them
+are independent. The graph joining anticommuting pairs has even
+degrees, so it is empty, a four-cycle or a triangle with an
+isolated vertex.
+
+For an ordered quadruple write $\omega=\tr(Q_1 Q_2 Q_3 Q_4)/D$,
+a fourth root of unity. Under conjugation the product of the
+four signs is the ratio of the original and transformed phases.
+Thus for a specified graph the contribution has absolute value
+\[
+ \frac1{\#\{\text{tuples}\}}
+ \left|\sum \omega\prod_{i=1}^4 u_{Q_i}\right|
+ \left|\sum \overline\omega\prod_{i=1}^4 x_{Q_i}\right|,
+\]
+with both sums over that graph. Its nonempty orbit has size
+at least $c D^6$ by choosing the three independent labels in
+order, imposing at most two independent linear conditions per
+choice. For a triangle, order two of its vertices first.
+Exchanging them reverses the phase and preserves the graph,
+so the sum vanishes.
+
+For the two other graphs order the vertices with $(1,2)$ and
+$(3,4)$ commuting pairs. For either list $w=u$ or $w=x$, set
+$w_0=0$ in this computation and define
+\[
+ a_z(Q)=\sigma(Q,z)w_Q w_{Q+z}\one_{\{[Q,z]=0\}},\qquad
+                 Q(Q+z)=\sigma(Q,z) z
+\]
+in the last identity using matrices for the three labels and
+taking the sign only for commuting pairs. The tuple has
+$z=Q_1+Q_2=Q_3+Q_4\ne0$. Its phase is the product of the two
+signs. To select the graph use half the sum or difference of
+\[
+ \sum_{z\ne0}\left(\sum_Q a_z(Q)\right)^2,\qquad
+ \sum_{z\ne0}\sum_{Q,R}(-1)^{[Q,R]}a_z(Q)a_z(R).
+\]
+Indeed the four cross commutations are identical. Terms with
+$R=Q$ or $Q+z$ are removed at cost at most $2\sum_{z,Q}a_z(Q)^2$.
+This last sum without the factor two is at most $(\sum_Q w_Q^2)^2$.
+The second display sum has absolute value at most $D$ times
+that bound, by orthogonality of the character rows.
+The first sum is bounded by $D^{-1}\tr B^4=O(s)$ for $u$,
+since these are the nonidentity coefficients of $B^2$ squared.
+For $x$ the same calculation uses $Dvv^\dagger-I$ and gives
+$O(D^3)$. Thus the two phase sums are $O(s+D s^2)$ and $O(D^3)$
+respectively. Dividing their product by the orbit size proves
+the claimed error since $s$ is bounded.
+\end{proof}
+
+\subsection{The two possibilities near a stabilizer state}
+
+For one of the matrices $F$ abbreviate $g=g(F)$, $\nu=\nu(Y)$.
+The reduced states of its Choi vector are $F F^\dagger/D$ and
+$(F^\dagger F)^{\mathsf T}/D$. In particular
+\[
+ \sum_P t_{P0}^2=\sum_Q t_{0Q}^2=1+\nu,\qquad t_{00}=1 .
+\]
+We will use a fixed sufficiently small absolute constant $g_0$.
+
+\begin{lemma}[Structure at small $g$]\label{lem:close}
+If $g\le g_0$, there is a commuting label subspace $\mathcal S$
+of size $D^2$ for the Choi vector, with $|t_{PQ}|\ge1-4g$
+throughout $\mathcal S$. There are two possibilities.
+\begin{enumerate}[label=(\alph*)]
+ \item Every row and column contains exactly one member of
+ $\mathcal S$, and $\nu\le C_0 g$.
+ \item Exactly half the rows and half the columns are occupied,
+ each with two members. Here $\nu\ge1/2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The labels with $t_{PQ}^2>1/2$ commute, since for two
+anticommuting Hermitian Paulis the squares of their expectations
+sum to at most one, as follows by squaring a linear combination.
+Outside this set the sum of the squares is at most $2g D^2$.
+Its span $\mathcal S$ is isotropic, hence has size at most $D^2$,
+and more than $D^2/2$, so has size exactly $D^2$. In the common
+eigenbasis the Choi vector has probabilities $p_l$ with
+$\sum_l p_l^2=D^{-2}\sum_{\mathcal S} t_{PQ}^2\ge1-2g$ by
+character orthogonality. Some $p_l$ is therefore at least
+$1-2g$, proving the assertion for all the coefficients on
+$\mathcal S$.
+
+The corresponding common eigenvector is a pure stabilizer state,
+whose density matrix is the signed Pauli sum on $\mathcal S$
+divided by $D^2$. Each reduced density matrix is proportional to
+a projector of rank $D/k$, where $k$ is the size of the kernel
+of the label projection onto the other side. This follows by
+tracing out that side in the sum. The two ranks are equal,
+and $k(1-4g)^2\le1+\nu\le2$. Thus $k=1$ or $2$, with the stated
+row and column counts and the lower bound on $\nu$ for $k=2$.
+For $k=1$ the eigenvector is maximally entangled, so it is the
+Choi vector of a unitary $V$. Adjust its phase to obtain
+$\|F-V\|_\HS^2/D\le4g$. Since $\|F\|_{\rm op}\le\sqrt2$,
+$\nu=\|F^\dagger F-I\|_\HS^2/D\le C_0 g$.
+\end{proof}
+
+\begin{lemma}[Contraction with creation of new coefficients]\label{lem:mix}
+For a unit vector $v$ and the $M$ above,
+\begin{align}
+ \E_C M(F C v)&\le(1-c g) M(v)+C_0(\nu+g)/D, \label{eq:contract}\\
+ \E_C|v^\dagger C^\dagger Y C v|^4
+    &\le C_0\nu\big(M(v)/D+D^{-2}\big). \label{eq:expose}
+\end{align}
+Here $M$ on a vector of arbitrary length uses the unnormalized
+fourth powers as in \cref{sec:pauli}.
+\end{lemma}
+
+\begin{proof}
+The second assertion follows from \cref{lem:orbit} since
+$\sum u_Q^4\le\nu^2\le\nu$ for $B=Y$. For the first apply that
+lemma to the traceless part of each $F^\dagger P F$. Its norm
+is at most three. On adding back the identity coefficient
+$t_{P0}$ the absolute change of the mean fourth power is at
+most $C_1(t_{P0}^4+|t_{P0}|/D)$, using the centred second
+moment $O(1/D)$ and boundedness. Summing and dividing by $D$
+gives
+\[
+                \E_C M(F C v)\le (1-g) M(v)+O(1/D),
+\]
+since $\sum_P |t_{P0}|\le\sqrt2 D$. This suffices if $g>g_0$
+or in case (b) of \cref{lem:close}.
+
+In case (a) keep the identity row separately. Its contribution
+before division by $D$ is at most $1+C_1\nu/D$ by the second
+moment and boundedness. In each other row write
+\[
+        F^\dagger P F=a_P Q+B_P,\qquad a_P=t_{PQ},
+                      \quad(P,Q)\in\mathcal S .
+\]
+Then $Q\ne0$ and $\tr B_P^2/D\le C_1 g$ uniformly. Indeed the
+maximally entangled stabilizer vector in the proof of
+\cref{lem:close} gives $V^\dagger P V=\pm Q$, and
+$\|F^\dagger P F-V^\dagger P V\|_\HS\le(1+\sqrt2)\|F-V\|_\HS$.
+Taking the orthogonal residual can only decrease this bound.
+
+Write $X=v^\dagger C^\dagger Q C v$ and $Z'=v^\dagger C^\dagger B_P C v$.
+Since $B_P$ has no $Q$ coefficient, character averaging gives
+$\E_C X^3 Z'=0$. It also eliminates distinct labels of $B_P$
+in $\E_C X^2(Z')^2$, so the estimate for pairs in the proof of
+\cref{lem:orbit} gives
+\[
+ \E_C X^2(Z')^2\le C_1(t_{P0}^2/D+g/D^2).
+\]
+The lemma applied to the traceless part of $B_P$ gives
+\[
+ \E_C(Z')^4\le C_1(t_{P0}^4+g^2 M(v)/D+g/D^2).
+\]
+Bound $|X(Z')^3|$ by half the sum of these two integrands.
+The leading terms in the other rows sum, after division by $D$,
+to at most
+\[
+        \frac{D M(v)-1}{D(D^2-1)}\big(D^2(1-g)-1\big).
+\]
+Adding the identity contribution and using
+$\sum_{P\ne0}t_{P0}^2=\nu$ yields
+$(1-g+C_1 g^2)M(v)+C_1(\nu+g)/D$. Decrease $g_0$ if necessary.
+The constants in the small-$g$ estimates are independent of that
+choice.
+\end{proof}
+
+\begin{proof}[Sufficiency in \cref{thm:choi}]
+For a pure unit input write $m_j=\E_\Q M(K_jv)$. The fourth
+moment of the squared norm is uniformly bounded up to any fixed
+time by \cref{prop:finite} and its proof. By homogeneity,
+\[
+          m_j\le(1-c g_j)m_{j-1}+C_T(g_j/D+h_j).
+\]
+Iterating across an interval of duration $\tau$ gives an upper
+bound $C_T(e^{-c\sum g_j}+D^{-1}+\tau)$, by telescoping the
+products of $1-cg_j$. For fixed small $\tau$, every interval of
+length $\tau$ inside $[0,T]$ contains one of a finite list of
+fixed open intervals strictly inside $(0,T)$. Hence by
+\eqref{eq:every} the exponential goes to zero uniformly over
+these intervals. Using the preceding $\tau$ units of time and
+then letting $\tau$ decrease shows $m_{j-1}=o(1)$ uniformly
+away from time zero. By \eqref{eq:expose} the expectation of
+the fourth power of a squared-norm increment is bounded by
+$C_T h_j(m_{j-1}+1/D)$. This proves \eqref{eq:lind}, so
+\cref{thm:limit} applies.
+\end{proof}
+
+\subsection{Coherence between two surviving directions}
+
+To prove necessity we need to see a change of the normalized
+state. We track two vectors, which need not be orthogonal.
+For $v,w$ put
+\[
+ c_Q=v^\dagger Q w,\quad A_0=\|v\|^2\|w\|^2,\quad
+             G(v,w)=D^{-1}\sum_Q |c_Q|^4 .
+\]
+Then $\sum_Q|c_Q|^2=D A_0$ and $G\le A_0^2$. Let $l(F)$
+equal one in case (b) of \cref{lem:close} with $g\le g_0$,
+and zero otherwise. There are absolute $c,C_0>0$ such that
+\begin{align}
+ \E_C G(F C v,F C w)
+ &\ge (1-C_0 g-C_0 l(F)/D)G(v,w)
+                          +c\,l(F) A_0^2/D,\label{eq:crossmake}\\
+ \E_C |v^\dagger C^\dagger Y C w|^4
+ &\ge c\,l(F)\frac{D G(v,w)-|c_0|^4}{D^2-1}.\label{eq:crosssee}
+\end{align}
+
+For $g>g_0$ the claims hold by increasing $C_0$. Otherwise
+we may retain just the one or two members of $\mathcal S$ in
+each occupied row when lower bounding its fourth moment.
+Indeed condition on the symplectic map and average the Pauli
+sign character. For the retained sum $z$ and remainder $u$ use
+\[
+     |z+u|^4\ge |z|^4+4\operatorname{Re}(|z|^2\bar z u).
+\]
+Every product of three characters from at most two labels is
+one of those characters, so the linear term averages to zero.
+In the identity row, after removing the identity coefficient,
+case (b) leaves one nonidentity coefficient of absolute value
+at least $1-4g$. Uniformity gives \eqref{eq:crosssee}.
+For a row with two terms $a,b$ the relative sign is fair, giving
+at least $|a|^4+|b|^4+2|a|^2|b|^2$. Summing the pure terms
+and dividing by $D$ gives at least $(1-4g)^4 G$ in case (a).
+In case (b) there are two occurrences of label zero and $D^2-2$
+nonzero occurrences, so the same lower bound holds with a
+further factor $1-1/(D^2-1)$.
+
+For the mixed terms in case (b), at least $D^2/2-2$ rows
+have a pair of distinct nonzero commuting labels. Such a pair
+is mapped uniformly to all pairs of this kind. To estimate the
+sum over them, Pauli expansion gives
+\[
+       \sum_R(-1)^{[Q,R]}|c_R|^2
+              =D (v^\dagger Qv)(w^\dagger Qw).
+\]
+This follows by conjugating $ww^\dagger$ by $Q$ and pairing
+with $vv^\dagger$. Thus the absolute value of the signed sum
+over $Q,R$ with weights $|c_Q|^2|c_R|^2$ is at most
+$D^2 A_0\sqrt G$, by Cauchy--Schwarz and
+$\sum_Q(v^\dagger Qv)^2(w^\dagger Qw)^2\le D A_0^2$.
+Keeping commuting pairs gives at least
+$D^2(A_0^2-A_0\sqrt G)/2$. Removing equal labels and zeros costs
+at most $3D A_0^2$. Since $A_0\sqrt G\le(A_0^2+G)/2$,
+the mixed terms after division by $D$ give at least
+$c A_0^2/D-C_0 G/D$ for large $D$. This proves
+\eqref{eq:crossmake}.
+
+\begin{proof}[Necessity in \cref{thm:choi}]
+Suppose the sum of the $g_j$ stays bounded by $M_0$ on $(a,b)$
+along a subsequence. Write $\ell_j=\E_j l(F_\eta)$.
+By \cref{lem:close},
+\begin{equation}\label{eq:massclock}
+       \ell_j/2\le\E_j\nu(Y)\le\ell_j+C_0 g_j .
+\end{equation}
+We will show that the maximum absolute purity jump on this
+interval cannot tend to zero, even along a further subsequence.
+Otherwise the proof of \cref{thm:purity} gives
+$\sum_{a<t_j<b}\E_\PP q_j^2=o(1)$.
+
+Choose a small fixed $\epsilon_0>0$ and then subdivide an
+interior interval into sufficiently many equal pieces of fixed
+length $\delta$ that one has $\sum g_j\le\epsilon_0$ on some
+piece. Use half-open pieces, summing over the steps ending there.
+We can require $\delta$ arbitrarily small. In that piece
+$\sum h_j=\delta+o(1)$ and
+$\sum\ell_j/D$ is between $\delta/2$ and $3\delta$ for large $D$.
+At the starting step the second normalized eigenvalue is bounded
+below by a fixed $\kappa>0$ with probability bounded below.
+Indeed $\E_\PP(1-p)$ is bounded below by the proof of
+\cref{prop:finite}, and $1-p\le2(1-\lambda_1)$.
+By \cref{lem:tail} at times at least $a/2$, all but a fixed
+number of eigenvalues can be discarded at arbitrarily small
+mean cost. This proves the assertion about $\lambda_2$.
+There is therefore a choice of the initial state for the piece
+with $\lambda_1,\lambda_2\ge\kappa$ and
+$\sum\E_\PP q_j^2=o(1)$ conditionally on this start.
+
+Restart the proposal experiment there, letting $Z$ denote the
+weight relative to this start. Start two columns at the leading
+two orthonormal eigenvectors of the memory, and propagate both
+with the proposal factors. Immediately before a step call the
+columns $v,w$ and write
+\[
+             b_0=v^\dagger w,\qquad z=v^\dagger C^\dagger Y C w.
+\]
+In the eigenbasis at the restart, the $(1,2)$ entry of $E$
+in \cref{sec:criterion} equals
+$\sqrt{\lambda_1\lambda_2}(z-\xi b_0)/Z$.
+The two columns vanish on any path of zero weight. We obtain
+\begin{equation}\label{eq:scalar}
+ \sum\E_\Q |z-\xi b_0|^4
+ \le\kappa^{-4}\sum\E_\PP Z^3 q_j^2=o(1).
+\end{equation}
+Here $Z$ is taken just before the step. For the last bound
+condition before the step, use $\E_-q_j^2\le C h_j$ and
+Cauchy--Schwarz as in \eqref{eq:tilt-small}. The necessary
+moments of $Z$ are bounded since a proposal weight multiplier
+is $1+\eta\xi$ with $|\xi|\le1$ and conditional second centred
+moment at most $h_j$.
+
+Put $X_*=\sum\E_\Q |z|^4$ and let $B_*$ be the maximum of
+$\E_\Q|b_0|^4$ over the piece, including its end. Initially
+$b_0=0$. From \eqref{eq:scalar} and the bound on $\E_-\xi^2$,
+\[
+              X_*\le o(1)+C_1\delta B_* .
+\]
+At one step the inner product changes to $b_0+\eta z$.
+The fair-sign fourth moment is at most
+$|b_0|^4+6|b_0|^2|z|^2+|z|^4$.
+The conditional mean of $|z|^2$ is at most $h_j A_0$ by
+\eqref{eq:cov}, and $\E_\Q A_0^2\le C_1$ by the pure-input
+moment bound. Consequently
+\[
+            B_*\le X_*+C_1\delta\sqrt{B_*},
+            \qquad X_*\le C_2\delta^3+o(1)
+\]
+for sufficiently small $\delta$. All constants here are
+independent of $\delta\le1$.
+
+On the other hand $\E_\Q A_0^2$ is bounded below by an absolute
+constant. Each column starts at squared norm one and its second
+moment of squared norm is at most $\exp(\sum h_j)$, so both
+squared norms exceed $1/2$ with probability at least $1/2$
+for small $\delta$. Average \eqref{eq:crossmake} at each step.
+The product of the coefficients $1-C_0g_j-C_0\ell_j/D$ on
+any part of this piece is at least $1/2$, by taking
+$\epsilon_0$ and $\delta$ small enough. Therefore the expected
+$G$ before step $j$ is at least $c\sum_{i<j}\ell_i/D$, starting
+the sum at the beginning of the piece. By \eqref{eq:crosssee},
+\[
+ X_*\ge c'\sum_{i<j}\frac{\ell_i\ell_j}{D^2}
+                  -C_3\sum_j\frac{\ell_j}{D^2}
+            \ge c''\delta^2-o(1).
+\]
+The last inequality uses $\ell_j\le1$ and \eqref{eq:massclock}.
+This contradicts the preceding upper bound for sufficiently
+small fixed $\delta$. Failure of the asserted uniform positive
+jump probability would give a further subsequence with maximum
+jump tending to zero in probability, so this also proves the
+quantitative assertion.
+\end{proof}

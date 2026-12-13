@@ -1,0 +1,1127 @@
+\begingroup
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lh}{\mathcal L}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Ah}{\mathcal A}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Bh}{\mathcal B}
+\newcommand{\X}{\mathcal X}
+\section{How random update times suppress coherent errors}\label{sec:cu}
+
+\subsection{The model and the change of exponent}\label{cu:sec:model}
+
+Consider a bit stored in an ordered array of spins. A clock
+at each site of $\Z^d$, or of a torus of side $m$, rings
+independently at rate one. At a ring at $x$, measure the
+spins at $x,x+e_1,\ldots,x+e_d$ in the computational basis
+and overwrite $x$ with
+\begin{equation}\label{cu:eq:rule}
+             F_x(a)=\ind\{a_x+\textstyle\sum_i a_{x+e_i}\ge2\}.
+\end{equation}
+Here $d\ge2$. In the plane this is the north-east-centre
+majority rule. The two uniform states in this model are
+denoted by $\boldsymbol 0,\boldsymbol 1$. Starting with one
+of them, how long can we still tell which one we chose?
+
+Write $E_x$ for the channel at a ring. Between rings let the
+spins interact with one another and possibly a common bath.
+The equation for the state averaged over rings is
+\begin{equation}\label{cu:eq:gen}
+      \dot\rho=\sum_x(E_x-\id)\rho-i[H(v),\rho].
+\end{equation}
+Time is denoted by $v$. Each term $H_a(v)$ in our decomposition
+of $H(v)$ is self-adjoint. There is a set $X_a$ such that
+its matrix element between two spin configurations vanishes
+unless they differ on exactly $X_a$. These matrix elements
+may be operators on the bath. Thus the term may have arbitrary
+controls diagonal in the other spins. A product of Pauli matrices,
+with $X_a$ the sites having an $X$ or $Y$ factor, is an example.
+We use the bound
+\begin{equation}\label{cu:eq:tail}
+   \sup_{v,y}\ \sum_{a:\,y\in X_a,\ |X_a|\ge k}\norm{H_a(v)}
+               \le\eps k^{-p}\qquad (k=1,2,\ldots).
+\end{equation}
+Terms diagonal in all the spins may be arbitrarily strong.
+The times and strengths of the terms are fixed independently
+of the Poisson clocks and their outcomes. The more restrictive
+bound charging the whole support, including controls, also
+suffices. For a sum of terms with different flip sets it is
+their separate norms that occur in \eqref{cu:eq:tail}. We do
+not assume that decomposing an arbitrary $k$-spin matrix this
+way costs a constant independent of $k$.
+
+In a second version there are two banks, and rings during a
+stage of duration $L$ read the input bank and write to the
+other one, measuring also the old target. Exchange the roles
+of the banks at each stage. Count support in cells having
+at least one flipped spin. An equivalent bound up to constants
+counts the individual spins. In both versions every ring at
+$x$ measures the spin or spins of $x$. That fact will matter
+even on intervals where a register is never overwritten.
+
+We first work in finite volume with a finite number of terms,
+a finite-dimensional bath and bounded piecewise continuous
+generators. The estimates are independent of these cutoffs.
+Infinite-volume statements refer to local limits, with the
+correct ordered exterior in an exhaustion. We do not assert
+existence of infinite-volume dynamics from \eqref{cu:eq:tail}
+alone. For example the counterexamples on the infinite lattice
+below use perturbations confined to a finite set. Outside it
+the usual construction by backward Poisson paths applies.
+An ordered initial spin state can be coupled to any initial
+bath state. Observation times and sets of spins to be read
+in the computational basis can be prescribed in advance,
+with finitely many observations on a finite horizon. Read
+the current bank at stage ends in the two-bank model.
+
+\begin{theorem}[Pointwise strength]\label{cu:thm:main}
+Let $p>(d-1)/2$ and take $L$ sufficiently large in the
+two-bank model. For small enough $\eps$ the single-site error
+on the infinite lattice is at most $C\eps^2$ at any prescribed
+time. On a torus add
+\begin{equation}\label{cu:eq:main}
+        C(1+H/m)\left(\eps^2 m^{d-1-2p}+e^{-cm}\right)
+\end{equation}
+for observations through time $H$. The expression \eqref{cu:eq:main}
+alone bounds the probability that at any scheduled observation
+a fraction at least $\theta$ of any coordinate row or of the
+entire array is wrong, for each fixed $0<\theta\le1$.
+Time is measured in physical units or, for fixed $L$, in stages.
+\end{theorem}
+
+For the converse on a torus let $Z_m$ be the set of centres
+$z$ with $\sum_i z_i=0$ modulo $m$. Write $C_z$ for the
+union of the $d$ coordinate lines through $z$. Use a static
+Hamiltonian
+\begin{equation}\label{cu:eq:static}
+   H=h\sum_{z\in Z_m} U_z,\qquad
+   U_z=\prod_{x\in C_z}X_x,\qquad
+   h=c_0\eps m^{-p},
+\end{equation}
+where $X_x$ means a Pauli flip at site $x$. Flip both
+banks at these cells in the drive. There are $N=m^{d-1}$
+centres, each cell belongs to at most $d$ crosses and a
+centre belongs only to its own cross. Thus \eqref{cu:eq:tail}
+holds for $c_0$ sufficiently small. Denote by $r_m$ the
+number of sites whose ring reads a cell of a particular cross,
+\[
+        r_m=\left|C_z\cup\bigcup_{i=1}^d(C_z-e_i)\right|,
+        \qquad \lambda_m=\frac{2N h^2}{r_m}.
+\]
+In particular $r_m$ is of order $m$. The same formula applies
+to the drive.
+
+\begin{theorem}[Switching law]\label{cu:thm:switch}
+For \eqref{cu:eq:static} with $p>(d-1)/2$, at times $s/\lambda_m$
+for each fixed $s>0$, the spin state converges in trace norm
+to a mixture of the two ordered states with weights given
+by a continuous-time chain. Start this chain at the stored bit.
+In dimension two it changes to the other bit at rate one.
+In higher dimensions it jumps from zero to one at rate one
+and stays at one. In particular from zero the limiting weight
+of one is
+\begin{equation}\label{cu:eq:limit}
+ \begin{cases}
+     (1-e^{-2s})/2 & d=2,\\
+     1-e^{-s} & d\ge3 .
+ \end{cases}
+\end{equation}
+Both banks are ordered together in the drive. Bounded rounding
+of the observation times is allowed. Joint basis observations
+at finitely many distinct positive rescaled times have the
+corresponding joint limit.
+\end{theorem}
+
+\begin{theorem}[Critical power]\label{cu:thm:critical}
+For $p\le(d-1)/2$ and every $\eps>0$ there are finite
+time-dependent schedules satisfying \eqref{cu:eq:tail} on the
+infinite lattice, starting from zero, for which a specified
+spin has error at least a positive constant independent of
+$\eps$. Only products of spin flips are needed.
+\end{theorem}
+
+For fixed small $\eps$ and a fixed small target error,
+\cref{cu:thm:main,cu:thm:switch} give a worst lifetime of order
+$m^{2p+2-d}/\eps^2$. This statement concerns storage of a
+classical bit. Even a final collective quantum measurement
+of the memory cannot distinguish the two preparations
+reliably once their limiting weights are close. Our critical
+example is a finite experiment chosen for a particular
+observation time. It need not be a single stationary noise
+process on the infinite lattice.
+
+\paragraph{Comparison and inputs.}
+When only a stage integral of the strength is bounded it
+can be concentrated into arbitrarily short pulses, and the
+gain of one power of $m$ can disappear. We give the precise
+comparison in \cref{cu:sec:integral}. For the error estimates
+we use the deterministic walk lemmas of \cref{ms:sec:geometry}
+and the clock representation there. We recall the required
+statements in \cref{cu:sec:walks}. We prove the new estimate on
+these walks in full. The circuit and integrated-strength
+bounds used for comparison are in \cref{sec:ct}. No result
+about the spectral gap of a generator or decay of correlations
+in a stationary state is assumed.
+
+
+\subsection{Why a flip needs another flip}\label{cu:sec:pair}
+
+Split the rings at each site into two independent Poisson
+processes of rates $1-\gamma$ and $\gamma$, with
+$0<\gamma<1$. Call them main and additional rings, respectively.
+Fix the main rings, the observations and, for a drive, one
+of the two banks. A test concerns one register between
+successive main overwrites of that register. Include time
+zero and the end of the experiment as endpoints. Use only
+intervals of length at most some constant $T_0$. In
+\cref{cu:sec:walks} we specify which of these tests to use.
+The tested intervals at one cell are disjoint apart from
+their endpoints.
+
+At an overwrite the new value is prescribed by the measured
+inputs. Record this value and the measured old value. Disagreement
+means that a read gives a value different from the one
+prescribed at the last overwrite, or from the initial value
+if there has been no overwrite. A test fails when any such
+disagreement occurs in its interval. This includes the old
+value at the closing overwrite. The comparison always uses
+the most recent overwrite, including additional ones.
+One can measure the remaining spins at the experiment's
+end and retain the labels, since we are bounding probabilities
+of basis observations. These records can be used in the
+analysis even when they are subsequently discarded.
+
+For a Hamiltonian term at a time, write $o=(a,v)$,
+$b_o=2\norm{H_a(v)}$. Incidence on a test requires both
+that $v$ lie in its interval and that the term flip the
+tested spin. Use $J_o$ for the set of incident tests.
+If all terms incident to a test are omitted, the test
+cannot fail. A possibly stronger statement will be important.
+
+\begin{lemma}[Parity]\label{cu:lem:parity}
+Consider a Duhamel expansion in some of the Hamiltonian terms,
+with a number of fixed commutator insertions. Leave arbitrary
+subfamilies in the intervening propagators. Fix all clocks.
+Suppose an insertion flips a spin in a tested interval.
+If neither another insertion nor any term still in the
+propagators can flip that spin between the consecutive reads
+surrounding this insertion, the whole contribution to every
+final classical outcome is zero. The opening prescription and
+closing read count as endpoints.
+\end{lemma}
+\begin{proof}
+Use the computational basis on the two sides of the density
+matrix, retaining identical classical outcomes on those sides.
+At a read of the spin the incoming values must agree, and
+after the operation they again agree. A commutator with
+the given term changes that spin on exactly one side, whether
+the multiplication is on the left or on the right. The other
+operations in the gap preserve equality or inequality of
+the two values under the hypothesis of the lemma. The
+mismatch therefore forbids the next common read. Equivalently
+one may expand the remaining propagators as well. The
+ordered series converge absolutely in finite volume.
+\end{proof}
+
+For a fixed insertion at time $v$ let $D$ be a set of $k$
+incident tests free of all other fixed insertions. These
+tests are at distinct cells. In each test the additional
+rings of its own cell alone give a Poisson process of reads
+of rate $\gamma$. On the two sides of $v$ cut the interval
+at the first such rings, using the test endpoints if necessary.
+Call the resulting interval the gap of the test. A gap may
+contain other reads, which can only strengthen \cref{cu:lem:parity}.
+In any nonzero term there must be at least one more flip in
+each gap.
+
+To enforce this, choose an uncovered test by a deterministic
+order. In its gap expand up to the first insertion from
+the terms capable of flipping that spin. The summand omitting
+all of them is zero by \cref{cu:lem:parity}. This is ordinary
+Duhamel expansion with the preceding part of the indicated
+gap evolved without those terms. If the gap contains other
+fixed operations, apply the same identity interval by interval.
+A new insertion covers all the tests in $D$ whose gaps it
+hits with a flip. Continue on the still uncovered ones. This
+process stops after at most $k$ additional insertions.
+We will call it completing the insertion at $v$.
+
+\begin{lemma}[Cost of completion]\label{cu:lem:cost}
+Suppose the nonnegative weights $w_a(u)$ of the additional
+insertions obey, at every time and cell,
+\begin{equation}\label{cu:eq:weights}
+ \sum_{a:\,x\in X_a,\ |X_a|\ge l} w_a(u)
+        \le A l^{-b},\qquad b>0.
+\end{equation}
+They can be upper bounds independent of the clocks in $D$.
+For sufficiently small $A$, the expected sum over completions
+of the products of their weights, integrated over insertion
+times, is at most
+\begin{equation}\label{cu:eq:completion}
+                   C A k^{-b-1}.
+\end{equation}
+The expectation needs only the independent additional rings
+within the tests of $D$. The choice of a test to cover at a
+step can depend on these rings and on earlier choices.
+Permitted insertions may have further restrictions.
+\end{lemma}
+
+\begin{proof}
+Write $j$ for the number of additional insertions and
+$u_1,\ldots,u_j$ for their times relative to $v$. Their
+order in the expansion need not be chronological. They
+lie in $[-T_0,T_0]$. At fixed times and clocks, the sum over
+the next choice has weight at most $A$, or at most $A l^{-b}$
+if at least $l$ cells must be flipped. This holds for each
+partial list, since the next choice has to flip the particular
+cell still to be covered. Products of these bounds can thus
+be used for specified size restrictions at specified positions
+of the list. A completed list has some term flipping at least
+$k/j$ cells. Call a position large if its term flips at least
+$k/(16j)$ cells.
+
+First consider lists with two or more large positions. At
+fixed times there is a necessary event independent of the
+choices of terms. Denote by $a_+,a_-$ the distances to
+the nearest of the $j$ times on the right and left, with
+default $T_0$ on a missing side. Extend the independent
+processes within the $k$ tests by fresh rings on either
+side of their intervals, separately for every test. If
+one process has a ring on both sides before those distances,
+its test cannot be covered. This remains true if a ring
+used for the obstruction is beyond a test endpoint.
+Consequently the probability of this necessary event is
+at most
+\[
+   [1-(1-e^{-\gamma a_+})(1-e^{-\gamma a_-})]^k
+            \le e^{-c k a_+a_-}.
+\]
+Its integral over all $j$ times is at most
+$C^j(1+j)^2\log(2k)/k$. Indeed specify the closest position
+on each side, integrate the other times freely and use
+\[
+ \int_0^{T_0}\!\!\int_0^{T_0} e^{-c k a u}\,da\,du
+      \le C\log(2k)/k .
+\]
+With a side missing there is just one integral of order
+$1/k$. Specifying two large positions costs at most $j^2$
+choices and gains a factor $(16j/k)^{2b}$ in the bound
+$A^j$. This suffices since $k^{-b}\log(2k)$ is bounded.
+
+Now suppose that only position $i$ is large. It supplies
+a factor $(j/k)^b$. For fixed times put
+$\beta=1-e^{-\gamma |u_i|}$ and let $B$ be the subset of
+the $k$ cells with a ring between the root and this time,
+using the same extensions. Each belongs independently
+with probability $\beta$. None of $B$ can be covered by
+position $i$. The times with $k\beta\le 8j$ have length
+at most $Cj/k$ in $u_i$. Also
+$\PP(|B|<k\beta/2)\le e^{-c k\beta}$ by the exponential
+moment of a binomial variable. Integration of this probability
+costs $O(1/k)$.
+
+On the remaining event some position other than $i$ must
+hit at least $z=k\beta/(2j)>4$ cells of $B$. For any fixed
+candidate at this position put $v' = |X_a\cap D|$, identifying
+the tests of $D$ with their cells. We have $v'\beta\le z/8$.
+For its binomial count $Y=|X_a\cap B|$,
+\[
+       \PP(Y\ge z)\le \frac{\E[Y\ind_{\{Y\ge z\}}]}{z}
+        \le C\frac{v'\beta}{z}\,e^{-c z}.
+\]
+For the second inequality, distinguish one success and use
+the exponential moment at one for the remaining trials.
+We can now drop the requirement to hit the chosen uncovered
+cell at this one position, summing over \emph{all} its
+candidates. Since $\sum_a v' w_a\le k A$, their expected
+weight with the required hit count is at most
+$C j A e^{-c k\beta/j}$. This use of a deterministic sum
+allows the order of covering the tests to depend on the
+clocks. Indeed the bounds at all other positions apply for
+every fixed clock realization, both before and after this
+position. The remaining integral in $u_i$ costs at most $Cj/k$.
+
+Allowing for choices of positions and integrating unrestricted
+time variables, the bound for either case is at most
+\[
+       (C A)^j(1+j)^{C_b}\,k^{-b-1}.
+\]
+Summation over $1\le j\le k$ gives \eqref{cu:eq:completion}.
+\end{proof}
+
+The need to cover the same sites on two sides of a density
+matrix explains the factor $k^{-b}$. The extra $k^{-1}$
+is due to the clocks. A single term that covers all $k$ sites
+has to act within a typical time of order $1/k$. The argument
+above also pays for lists in which several different terms
+share this task.
+
+
+\subsection{Many tests in an unknown region}\label{cu:sec:resolution}
+
+We need to bound the probability that some path contains many
+errors, even when the shape of the path is chosen after seeing
+them. Condition on the main clocks as before. Give each test
+a location. Several tests may have the same location. Suppose
+that in each region $V$ used below, the sum of the lengths
+of the tested intervals is at most $C|V|$, where $|V|$
+counts locations. At any fixed time each cell is tested at
+most once. If $A$ is any subset of tests in $V$, let
+$d_o(A)=|J_o\cap A|$. By the pointwise bound \eqref{cu:eq:tail},
+\begin{equation}\label{cu:eq:vol}
+    \sum_{o:\,d_o(A)\ge k} b_o
+       \le C\eps |V|\, k^{-p-1}.
+\end{equation}
+Here and below such a sum includes time integration. To
+see this, charge an insertion at all its incidences, integrate
+on each interval and divide by $k$.
+
+For a size parameter $n\ge1$, suppose a family of sets of
+locations is contained in a common region of volume $C n^D$,
+$D>1$. For each $1\le R<n$ suppose we can list at most
+$\exp(C n/R)$ regions, each of volume at most $C n R^{D-1}$,
+such that each member is covered by one region. For $R\ge n$
+use the common region. Lists and tests may depend on the
+main clocks. They are fixed before exposing any additional
+clocks. The following argument uses the successive resolutions
+of \cref{ms:sec:cover}, now with the cost of completing
+each insertion.
+
+\begin{proposition}\label{cu:prop:walk}
+If $p>0$ and $2p+1>D-1$, for each fixed $\delta>0$ and
+sufficiently small $\eps$ the probability that some member
+has at least $\delta n$ distinct failed tests is bounded by
+\begin{equation}\label{cu:eq:walk}
+                  C\eps^2 n^{D-2-2p}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the sum of absolute values on the final classical outputs,
+averaged over unexposed clocks. A restriction of the accepted
+outputs can only decrease this norm. For a fixed set of
+clocks a propagator including records is contractive in trace
+norm. A commutator insertion has induced trace norm at most
+$b_o$. In intermediate expressions divide fixed insertions
+by this number and keep the factors outside. Zero terms can
+be dropped. All unused Hamiltonian terms may be omitted on
+arbitrary time sets. These facts bound the unrestricted norm
+by one.
+
+Let $A$ be the remaining tests, free of all fixed insertions.
+Suppose that the additional clocks on these tests are still
+independent and unexposed. The choice of the current subfamily
+of terms and all previously fixed insertions may depend on
+exposed clocks. Consider the event that some member contains
+at least $l$ failures on $A$. If all remaining operations
+have $d_o(A)\le q_j=2^j$, we show a bound
+\begin{equation}\label{cu:eq:ind}
+             \min\{1,\exp[-s_j(l-n h_j)]\},
+\end{equation}
+where $s_j$ decreases and the losses $h_j$ are specified below.
+At level $-1$ there are no incident terms, so the norm vanishes
+for $l>0$ and $h_{-1}=0$ suffices.
+
+For level $j$, use a list at resolution $R_j$. For each
+listed region $V$ retain the members covered by $V$ and the
+tests in this region. We may sum the bounds over the list.
+Write $A'$ for the tests still under consideration. Expand
+up to the first insertion with
+\begin{equation}\label{cu:eq:bin}
+                       q_j/2<d_o(A')\le q_j .
+\end{equation}
+The term with all these operations omitted is ready for
+level $j-1$. In the other terms take $D'=J_o\cap A'$,
+expose the additional clocks just on $D'$ and complete
+the insertion as in \cref{cu:sec:pair}. Remove from $A'$
+all tests incident to the root or to any insertion of
+this completion, including hits outside the gaps used
+in the completion. This leaves no inserted operation
+incident to a remaining test. Since the choice of partners
+used only the newly exposed and previously exposed clocks,
+all remaining additional processes are still independent.
+The Poisson processes used at different tests of the same
+site are independent by disjointness of their intervals.
+
+Repeat \eqref{cu:eq:bin} with the remaining tests until only
+the next level is needed. Each root removes at least one
+test. Importantly, successive roots at this level have
+increasing times. The first expansion excluded all earlier
+operations of \eqref{cu:eq:bin} from the propagators. Removing
+tests can only decrease incidence counts, and those counts
+were already at most $q_j$. Partners can be earlier than
+the root. They only remove more terms or fix insertions
+that are no longer incident.
+
+If the total incidence count of the removed operations is
+$B$, counted at the start of each completion and including
+its root, at least $l-B$ failures are still required. Apply
+the preceding level and weaken its slope to $s_j$ using
+the cap by one. This gives
+$\exp[-s_j(l-n h_{j-1})]$ times a factor at most
+$e^{s_j d_o(A')}$ per insertion, with $A'$ taken before
+the corresponding completion. This remains valid if $l-B$
+is negative.
+
+Choose $\sigma,\nu>0$ so small that $b=p-\sigma>0$ and
+\[
+     (1+\nu)(D-1)<2b+1 .
+\]
+For $0<\eps\le\eps_0$ take
+\[
+ R_j=Kq_j^{1+\nu},\qquad
+ s_j=\{\sigma(1+\log q_j)+\log(\eps_0/\eps)\}/q_j .
+\]
+Since $(1+\log q)/q$ decreases, for $1\le d_o(A')\le q_j$
+the tilted weight satisfies
+\[
+      b_o e^{s_j d_o(A')}
+        \le C(\eps_0/\eps)b_o |X_a|^\sigma .
+\]
+The same bound applies to a partner with no remaining
+incidence and a nonempty flip set. The right side has
+tail \eqref{cu:eq:weights} with $A=C\eps_0$ and exponent $b$,
+by summing geometrically over dyadic sizes. A completion
+therefore costs at most $C\eps_0 q_j^{-b-1}$ by
+\cref{cu:lem:cost}.
+
+To bound the total root cost use \eqref{cu:eq:vol} with
+the tilted weights and exponent $b$. At every recursive
+choice the eligible roots are contained in the \emph{fixed}
+list having more than $q_j/2$ incidences in the original
+tests of $V$. The upper weight just used for each root
+is independent of previous choices. Ordered time integrals
+of this common majorant give a factorial in the number
+of roots. More explicitly, for any prescribed increasing
+list of root times, sum the last completion conditionally
+on the earlier ones, then integrate the earlier completions
+in reverse order. Each contributes its uniform bound.
+Summing the resulting products over the ordered times
+gives the factor
+\[
+     \exp\{ C\eps_0^2 |V| q_j^{-2b-2}\}.
+\]
+This argument applies also when the choices of omissions
+depend on the clocks revealed in earlier steps. All expansions
+here are finite in the number of selected insertions for a
+finite set of tests.
+
+Including the number of regions, we may thus take
+\[
+ h_j-h_{j-1}=
+ C\left(\frac{\ind_{\{R_j<n\}}}{s_j R_j}
+       +\frac{\eps_0^2\min(R_j,n)^{D-1}}{s_j q_j^{2b+2}}\right).
+\]
+Both series converge uniformly. Choose $K$ large and then
+$\eps_0$ small to make the sum less than $\delta/2$.
+This proves \eqref{cu:eq:ind} by induction.
+
+Finally let $q_J$ be the largest dyadic integer at most
+$\alpha n$ for a small fixed $\alpha>0$. At the outset
+expand only up to the first insertion with more than $q_J$
+incidences in the common region. Complete this insertion
+once with untilted weights. By \eqref{cu:eq:vol} and
+\cref{cu:lem:cost} with exponent $p$, the cost is at most
+$C\eps^2 n^D q_J^{-2p-2}$. We used only contractivity
+after this completion. With all such terms omitted, use
+\eqref{cu:eq:ind} at $l=\delta n$. Taking
+$\delta/(2\alpha)\ge2$ and $\sigma\delta/(2\alpha)>2p+2$
+gives \eqref{cu:eq:walk}, since $q_J>\alpha n/2$. When
+$\alpha n<1$, expand up to the first incident term and
+complete it, obtaining $C\eps^2$ for this bounded range.
+\end{proof}
+
+
+\subsection{From a local discrepancy to a failed memory}\label{cu:sec:walks}
+
+\begin{proof}[Proof of \cref{cu:thm:main}]
+Group time into slots of a large fixed length $L_0$, or
+pairs of stages in the drive. First use the original clocks,
+without the division into two processes. An ordinary segment
+lasts from one actual overwrite to the next one. It is bad
+if there is a disagreement in it. The following are the
+deterministic conclusions of the walk and common-event
+lemmas of \cref{ms:sec:geometry} for \eqref{cu:eq:rule}.
+
+\begin{itemize}
+\item A wrong site has, for some dyadic $n\ge1$, a walk of
+at most $C n$ bounded steps in space and slot number starting
+at the observation, with at least $c n$ distinct marks.
+There is also a bad ordinary segment, of possibly arbitrary
+duration, opening within distance $C n$ of the observation.
+\item On the torus, for any bad collective observation, or
+any single-site explanation of size at least a fixed small
+multiple of $m$, a common event suffices. Somewhere in a
+time slab of length $m$ slots enlarged on either side by
+$C m$ there is such a walk with $n=m$, without restriction
+on its start. The shorter single-site walks can be used
+as on the lattice.
+\item Marks consist of bad ordinary segment openings or
+vacancies of an overwrite clock for a whole slot. A segment
+opening is located at its cell and slot of opening. Initial
+segments are included. Distinctness is for actual openings,
+even within one slot. A bounded multiplicity is harmless.
+\end{itemize}
+
+The projection from the spatial lift in these statements
+uses spans smaller than $m$ for individual short pieces.
+The rule on a zero background has a sufficient input set
+consisting of all forward neighbours, and one consisting
+of the centre and all but the $i$th forward neighbour
+for each $i$. On a one background any two spins suffice,
+so the first two directions and the centre give the required
+sets. These are the two instances of the deterministic lemmas.
+
+We explain how to pass to the tests of \cref{cu:sec:pair}.
+There are at most $e^{C'n}$ walks in each application,
+allowing a polynomial choice of initial point in the slab.
+Vacancies of the main clocks have probability at most
+$\exp(-L_*/2)$ for $\gamma<1/2$, where $L_*=L_0$ or $L$.
+They are independent at distinct slot, cell and bank labels.
+After choosing the slot length sufficiently large, except
+with probability $C e^{-c'n}$ no such walk or its bounded
+enlargement has more than a prescribed small multiple of
+$n$ vacancies. This follows by counting subsets of its
+$O(n)$ locations. A vacancy of the original process is a
+vacancy of the main process as well.
+
+Now choose $\gamma>0$ so small that, except with probability
+$C e^{-c'n}$, the total number of additional rings on any
+of these walks is less than another prescribed small multiple
+of $n$. For a fixed walk the total at its distinct locations
+is bounded by a Poisson variable of mean at most
+$C\gamma L_* n$. Its exponential moment at a sufficiently
+large fixed parameter, followed by the union bound, gives
+the claim. These estimates require no conditioning on
+the selected walk.
+
+Discard the ordinary openings at additional rings. A remaining
+opening begins a distinct main interval. If this interval
+lasts more than three slots it contains the whole slot
+immediately after the opening slot, a main vacancy.
+Such charges to the same register are distinct. Otherwise
+a bad ordinary segment at this opening gives a failed test
+in the main interval, since the test includes every read up
+to the next main overwrite. Thus outside the two exceptional
+clock events we need at least $\delta n$ distinct failed
+tests along a walk, for a fixed $\delta>0$, selecting one
+bank if necessary. The tests themselves are \emph{all}
+short main intervals at the locations in question. Their
+selection and the list of possible walks do not depend
+on the additional rings.
+
+For a region of site-slots the sum of their durations
+is at most a constant times its volume, by disjointness
+at a cell and the three-slot cutoff. The common volume is
+$O(n^{d+1})$. Sample a walk every $\lceil R\rceil$ steps
+and record boxes of this side length containing the sampled
+points. The first box has $O((1+n/R)^{d+1})$ choices and
+each subsequent box has boundedly many. Constant enlargements
+cover the walk with volume $O(n R^d)$ and list size
+$\exp(O(n/R))$. Apply \cref{cu:prop:walk} with $D=d+1$
+to obtain $C\eps^2 n^{d-1-2p}$ for the ordinary case.
+For a collective observation include the exceptional
+probability and sum over the $O(1+H/m)$ slabs.
+
+For a single site we still need the factor $\eps^2$ on
+the exceptional clocks. Condition on the \emph{full}
+clocks. A genuinely bad ordinary segment has to open in
+the indicated box. Omit all terms flipping any spin on
+one of the segments opening there, during that segment.
+With those omissions the event has zero probability.
+Retain records in a purification of the evolution and
+telescope in vector norm. The squared norm on the event is
+at most $C\eps^2 V_n^2$, where $V_n$ is the box volume
+plus the sum over its sites and banks of the waits from
+the end of its time range to the next overwrite, with a
+constant for partial slots. The waits have uniformly
+bounded fourth moments from the clock law. Consequently
+$\norm{V_n}_{L^4}\le C n^{d+1}$. By Cauchy--Schwarz the
+exceptional contribution is at most
+$C\eps^2 n^{2d+2} e^{-c'n/2}$. Summing the two estimates
+over dyadic $n$ gives the single-site assertion.
+\end{proof}
+
+The proof used the ability to reserve an arbitrarily small
+positive fraction of the reads, while the rest still give
+a reliable classical memory. It does not require a lower
+bound on the length of any one gap between reads.
+
+
+\subsection{A static perturbation and its limiting rate}\label{cu:sec:static}
+
+For \cref{cu:thm:switch} we can solve the leading evolution
+of the diagonal of the density matrix. The small parameter
+is proportional to $h\sqrt N$, even when the sum of the
+norms of all the Hamiltonian terms is large. We give the
+estimate also for truncated crosses because it will be used
+at the critical power.
+
+\subsubsection{Coherences grouped by the spins that differ}
+
+Consider $N$ sets $C_z$ of cells, each having at least one
+private cell, belonging to no other set. Write $U_z$ for
+the product of flips on $C_z$, on both banks in a drive.
+Suppose each set has at least $c l$ cells and every pair
+has symmetric difference of size at least $c l$, where
+$l\ge1$. Use $h\sum_z U_z$ for $h>0$. Starting with a
+diagonal state, a matrix element can occur only if its
+two spin strings differ on
+\[
+         D_A=\mathop{\triangle}_{z\in A} C_z
+\]
+for some subset $A$ of the centres, with both banks
+differing on precisely these cells in the drive.
+Write $\rho_A$ for this part of the matrix. The private
+cells make the subsets distinguishable. Indeed a Hamiltonian
+multiplication on either side toggles membership of one
+centre. A ring reading any difference kills that entry.
+Otherwise it updates both sides identically and the difference
+set is unchanged.
+
+Let $P(t,s)$ be the unperturbed channel from $s$ to $t$,
+and $P_A(t,s)$ the channel omitting the rings that read
+$D_A$. Denote their omitted rate by $r_A$, which is constant
+in time in both implementations. On sector $A$ the
+unperturbed propagator is exactly
+\begin{equation}\label{cu:eq:kill}
+            e^{-r_A(t-s)} P_A(t,s).
+\end{equation}
+We have $r_A\ge |A|$ and $r_A\ge c l$ when $|A|=1,2$.
+Write $\K_z=-i[U_z,\cdot]$, with induced trace norm at
+most two. Define
+\[
+ \eta=h\sqrt N,\qquad
+ V_a=\sup_t\left(\sum_{|A|=a}\norm{\rho_A(t)}_1^2\right)^{1/2}
+\]
+on any finite time interval beginning at the diagonal start.
+In particular $V_0=1$ since $\rho_\varnothing$ is the diagonal
+of a state. Put $V_{N+1}=0$.
+
+\begin{lemma}\label{cu:lem:layers}
+For sufficiently small $\eta$,
+\[
+       V_1\le C\eta/l,\qquad V_2\le C(\eta/l)^2,\qquad
+       V_{a+1}\le C\eta V_a\quad (a\ge1).
+\]
+\end{lemma}
+\begin{proof}
+On the subsets of sizes $a-1$ and $a$, the matrix for
+adjacency by a toggle has Euclidean operator norm at most
+$\sqrt{a(N-a+1)}$, by Cauchy--Schwarz on rows and counting
+column multiplicities. Let $r_a^*=\min_{|A|=a}r_A$.
+Using \eqref{cu:eq:kill} in the variation of constants formula,
+then the triangle inequality in Euclidean norm, gives for
+$a\ge1$
+\[
+        V_a\le \frac{2\eta\sqrt{a+1}}{r_a^*}
+                         (V_{a-1}+V_{a+1}).
+\]
+The coefficient is at most $3\eta$. Starting from $a=N$
+and working downwards, $V_{a+1}\le6\eta V_a$ implies
+$V_a\le 4\eta\sqrt{a+1}\,V_{a-1}/r_a^*\le6\eta V_{a-1}$
+for $\eta$ small. Use the stronger rate for the first
+two sizes.
+\end{proof}
+
+\subsubsection{Eliminating the first layer}
+Put $f=\rho_\varnothing$, $\mathcal X_z f=U_z f U_z^*$,
+$r_z=r_{\{z\}}$ and $P_z=P_{\{z\}}$. On an interval of
+constant Hamiltonian starting at zero the diagonal obeys
+\begin{align}
+ f(t)&=P(t,0)f(0)+(\Bh f)(t)+R(t), \label{cu:eq:diag}\\
+ (\Bh f)(t)&=
+     \sum_z 2h^2\int_0^t\!\!dv\int_0^v\!\!du\ e^{-r_z u}
+        P(t,v)(\mathcal X_z-\id)P_z(v,v-u)f(v-u),
+                         \label{cu:eq:integral}\\
+ \norm{R(t)}_1&\le C t\,\eta^4/l^3 . \label{cu:eq:rem}
+\end{align}
+Indeed solve for each singleton sector by \eqref{cu:eq:kill}.
+Its source from the diagonal is $h\K_z f$.
+Every retained ring of $P_z$ is disjoint from $C_z$,
+so $\K_z$ commutes with $P_z$. Substitution gives
+\eqref{cu:eq:integral} since $\K_z^2=2(\mathcal X_z-\id)$.
+The other source is from sectors of size two. Its Euclidean
+norm in the list of trace norms is at most $C\eta V_2$.
+Integration in the singleton layer costs $C/l$. Returning
+to the diagonal costs at most $2\eta$ in norm per unit time.
+This proves \eqref{cu:eq:rem} by \cref{cu:lem:layers}. The same
+estimates apply to nonnegative diagonal input of trace at
+most one, by homogeneity.
+
+For $\lambda=\sum_z 2h^2/r_z$ and any function $g$ of time,
+\begin{equation}\label{cu:eq:iterate}
+ \norm{(\Bh^j g)(t)}_1
+       \le \frac{(2\lambda t)^j}{j!}
+                      \sup_{0\le v\le t}\norm{g(v)}_1 .
+\end{equation}
+This follows by induction since each $u$ integral with
+the exponential factor costs at most $1/r_z$, the difference
+has norm at most two and the remaining time is at most $v$.
+Thus replacing $f$ by the solution omitting $R$ in
+\eqref{cu:eq:diag} costs at most $C e^{2\lambda t}t\eta^4/l^3$.
+
+\subsubsection{Motion between the ordered states}
+
+For the torus crosses the geometric assumptions hold with
+$l=m$. Two centres differ in at least two coordinates.
+Parallel lines from different centres cannot coincide,
+so two crosses meet at at most $d(d-1)$ cells. Each cross
+has $1+d(m-1)$ cells. We will use the following consequences
+of the classical correction rule. We identify configurations
+with their diagonal point masses.
+\begin{equation}\label{cu:eq:map}
+     g(0)=1,\qquad
+     g(1)=\begin{cases}0 & d=2,\\ 1 & d\ge3.\end{cases}
+\end{equation}
+For $i=0,1$ and $t-s\ge C m$, uniformly in the centre and
+the stage at the start, one has
+\begin{equation}\label{cu:eq:relax}
+     \norm{P(t,s)\mathcal X_z\boldsymbol i-\boldsymbol{g(i)}}_1
+                          \le C e^{-c(t-s)} .
+\end{equation}
+Here $\boldsymbol{g(i)}$ is the ordered configuration of
+value $g(i)$.
+
+To verify \eqref{cu:eq:relax}, a cross of ones is permanent,
+since each line supplies the central site and its forward
+neighbour. Use the nonnegative coordinate distances to the
+centre along the positive directions, taken modulo $m$.
+If at most one distance is positive the point is on the cross.
+Otherwise reduce either of two positive distances to get
+two predecessors with smaller total distance. Once both are
+permanently one, wait at the new site for a ring, or for
+a complete pair of stages with a ring there in both stages.
+Along any one descending path these waits in reverse order
+have uniformly bounded conditional exponential moments at
+a small positive parameter. Indeed the clock at a site is
+independent of the clocks of its chosen predecessors.
+Equivalently one may take the maximum of the two predecessor
+completion times and then the next eligible ring time, a
+nondecreasing function of this maximum. There are at most
+$m^d 2^{dm+1}$ paths of length at most $dm$. The exponential
+moment bound and a union bound give \eqref{cu:eq:relax} for
+a zero start. Complement symmetry gives the other direction
+in dimension two. For $d\ge3$ on the one background, sites
+outside a cross of zeros have at most two forward neighbours
+in that cross and remain one. Each noncentral cross site
+has at least two forward neighbours outside the cross, so
+recovers after a wait. The centre then recovers as well.
+This proves \eqref{cu:eq:relax}, including both banks.
+
+\begin{proof}[Proof of \cref{cu:thm:switch}]
+Now $\lambda=\lambda_m$, $\eta\to0$ and $\lambda_m m\to0$.
+For $t=s/\lambda_m$ the error in dropping $R$ tends to zero,
+by \eqref{cu:eq:rem} and \eqref{cu:eq:iterate}. Expand the solution in powers
+of $\Bh$. For a fixed power $j$, use rescaled outer times
+$w=\lambda_m v$ and inner variables $b=r_m u$ at each
+integration. This gives uniform averages over centres with
+inner measure $e^{-b}db$ and outer measure $dw$.
+The outer variables are ordered in $[0,s]$ with the inner
+durations taken out of the gaps. Almost everywhere the
+limiting rescaled gaps are strictly positive and the inner
+variables finite, so all these restrictions apart from
+ordering eventually disappear.
+
+For those times each intervening ordinary evolution lasts
+much longer than $m$. On either ordered state the restricted
+evolution $P_z$ acts as identity. By \eqref{cu:eq:relax} each
+factor $\mathcal X_z-\id$ followed by the ordinary evolution
+therefore acts in the limit as $G-I$ on the two weights,
+where $G$ sends a point mass at $i$ to the point mass at
+$g(i)$. This assertion follows inductively in trace norm
+using the uniformity in \eqref{cu:eq:relax} and the bound two
+on each difference. Dominated convergence for each $j$
+and \eqref{cu:eq:iterate} for the series give on the diagonal
+\[
+             \sum_{j\ge0}\frac{s^j}{j!}(G-I)^j
+                       =\exp(s(G-I)).
+\]
+This yields \eqref{cu:eq:limit}.
+
+To pass from the diagonal to the full state, let $Q$ project
+onto the two ordered strings. If the diagonal mass off $Q$
+is $\delta$, the trace norm of $\rho-Q\rho Q$ is at most
+$\delta+2\sqrt\delta$, by factoring the two off-diagonal
+blocks through $\sqrt\rho$ and using Cauchy--Schwarz.
+The matrix element between the ordered strings can occur
+in at most one nonempty sector $A$. It is bounded by
+$\max_{a\ge1}V_a=o(1)$. Thus the trace norm assertion
+follows. Rounding a time by a bounded amount does not
+change the argument. The estimate applies again with any
+starting stage. Insert a basis observation with a retained
+classical outcome between successive time intervals.
+On an ordered mixture it merely labels each component.
+Contractivity propagates the error over any fixed number
+of observations, proving the joint limit.
+\end{proof}
+
+
+\subsection{A quantitative comparison on the square torus}
+\label{cu:sec:quantitative}
+
+There is another way to prove the switching limit that gives
+a simple finite-size error. It compares the full generator
+with two explicitly corrected ordered states and requires
+only one classical calculation per cross. We give the
+details for the autonomous square torus, for which the
+following assertion also has a Lean~4 proof.
+
+\begin{theorem}\label{cu:thm:quantitative}
+Let $d=2$, $m\ge2$, $h>0$, $16mh^2\le1$ in
+\eqref{cu:eq:static}. Write $p_a(t)$ for the probability of
+measuring string $a$ from the ordered start $\boldsymbol i$.
+Set $r=4m-4$, $\lambda=2mh^2/r$, $v=(1-e^{-2s})/2$.
+Then for every $s\ge0$
+\begin{equation}\label{cu:eq:quantitative}
+ \sum_a\left|p_a(s/\lambda)
+      -(1-v)\ind_{\{a=\boldsymbol i\}}-v\ind_{\{a=\boldsymbol{1-i}\}}\right|
+           \le 228\,m h^2 e^{4s}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+An entry with difference set $D_A$ can be indexed by $(A,x)$,
+where $x$ is its left string. Give entries weights
+\[
+          w_\varnothing=1,\qquad
+          w_A=(4h)^{|A|}/r\quad (A\ne\varnothing)
+\]
+and denote the sum of weighted absolute values by $M$.
+There are $(m-2)^2$ clocks not reading a particular cross,
+so $r$ is its exact read rate. Write $\Lh_0$ for the
+unperturbed generator and $\Lh=\Lh_0+h\sum_z\K_z$.
+On an $(A,x)$ column of $\Lh+m^2 I$ the clock contribution
+to $M$ is at most $(m^2-r_A)w_A$. For $A=\varnothing$
+the Hamiltonian contribution is at most
+$2hm\,4h/r=4\lambda$. For singleton $A$ the downward
+transition costs $r w_A/2$, and for larger $A$ all downward
+transitions together cost at most $|A|w_A/2$. Upward
+transitions from a nonempty $A$ cost at most $8mh^2w_A$.
+Since $r_A\ge |A|$, the full column sum is at most
+$(m^2+4\lambda)w_A$. The triangle inequality on a short
+positive Euler step therefore gives, for differentiable $f$,
+\begin{equation}\label{cu:eq:dini}
+      D^+ M(f)\le4\lambda M(f)+M(\dot f-\Lh f).
+\end{equation}
+Here $D^+$ denotes the upper right derivative. The finite
+number of entries makes the first order remainder negligible.
+
+For each $z$ we need a diagonal vector $v_{i,z}$ satisfying
+\begin{equation}\label{cu:eq:poisson}
+    \Lh_0 v_{i,z}=\boldsymbol{1-i}-\mathcal X_z\boldsymbol i,
+                    \qquad M(v_{i,z})\le 2T,\qquad T=36m.
+\end{equation}
+Count sites not yet of value $1-i$ after flipping the cross.
+As in \eqref{cu:eq:relax} the set of converted sites grows
+monotonically, since the initial cross is permanent and
+a newly converted site has the correct predecessors. At
+distance sum $j$ assign weight $4^{2m-j}$, and let $W$
+be the sum over unconverted sites. Each unconverted site
+that cannot yet change has an unconverted forward neighbour
+of four times its weight. Each such neighbour can receive
+at most two charges. Thus at least half of $W$ is at
+sites ready to change. The function $4\log(1+W)$ decreases
+in drift by at least $4(W/2)/(1+W)\ge1$ until completion.
+It starts below $36m$ since $W\le m^2 4^{2m}$.
+Conditioning at the next effective ring and inducting on the
+number still unconverted bounds the expected completion time
+by $T$. Integrate the law minus the target point mass up
+to absorption, equivalently solve by the same recursion,
+to get \eqref{cu:eq:poisson}. In particular the norm is bounded
+by twice the expected occupation time.
+
+Define
+\[
+   w_i^*=\boldsymbol i+
+       \sum_z\left(\frac h r\K_z\boldsymbol i+
+                     \frac{2h^2}r v_{i,z}\right),\qquad
+   D=\lambda(4+2T).
+\]
+We claim
+\begin{align}
+ M(w_i^*-\boldsymbol i)&\le D, \nonumber\\
+ M\left(\Lh w_i^*-\lambda(\boldsymbol{1-i}-\boldsymbol i)\right)
+              &\le 4\lambda D. \label{cu:eq:dress}
+\end{align}
+For the first bound a single coherence has weight $4h/r$.
+For the second, $\Lh_0\K_z\boldsymbol i=-r\K_z\boldsymbol i$,
+since the surviving clocks see only unchanged spins. The
+first-order terms cancel. Using $\K_z^2=2(\mathcal X_z-\id)$
+and \eqref{cu:eq:poisson} gives the indicated slow transition.
+For $j\ne z$ the vector $\K_j\K_z\boldsymbol i$ has mass
+at most $4(4h)^2/r$, from its two-flip sector. These terms
+therefore cost at most $16\lambda^2$ after summation with
+coefficient $h^2/r$. On diagonal input the perturbation has
+weighted norm at most $4\lambda$ times the input norm.
+Acting on the occupation corrections costs at most
+$8\lambda^2 T$, proving \eqref{cu:eq:dress}.
+
+Use the mixture of the two corrected states with weights
+given by the rate-$\lambda$ two-state chain. Its derivative
+minus the full generator applied to it has mass at most
+$6\lambda D$, by \eqref{cu:eq:dress} and the bound $\lambda$
+on the derivative of either weight. The initial error has
+mass at most $D$. Apply \eqref{cu:eq:dini} to the difference
+from the exact solution and allow one more $D$ to remove
+the corrections at the observation time. The result is
+at most $3D e^{4\lambda t}$. Restrict to the diagonal,
+use $\lambda\le h^2$ and $4+72m\le76m$.
+\end{proof}
+
+In the Lean project the entry calculation in
+\texttt{Gacs.Readout.Spins.lift\_generator} relates the
+description by differences to the generator on all pairs
+of strings. The statements \texttt{Gacs.Readout.Square.scaled}
+and \texttt{Gacs.Readout.Square.power\_limit} give
+\eqref{cu:eq:quantitative} and the convergence for
+$h=c_0 m^{-p}$, $p>1/2$. These proofs concern the
+single-time diagonal on the square torus. The general
+upper estimate of \cref{cu:thm:main}, the critical construction,
+the trace norm and the other dimensions have separate
+analytic proofs.
+
+\subsection{Accumulation at the critical power}\label{cu:sec:critical}
+
+\begin{proof}[Proof of \cref{cu:thm:critical}]
+It suffices to use $p=(d-1)/2$ and arbitrarily small $\eps$.
+Fix a large final time. At each of $J$ dyadic scales $l$,
+use the interval between $b_1 l$ and $b_2 l$ units of time
+before the observation. Choose $0<b_1<b_2<2b_1$, both small.
+These intervals are disjoint. Take centres in
+$\{0,\ldots,\lfloor b_3 l\rfloor\}^d$ on a most populated level
+of the sum of the coordinates, with $b_3$ sufficiently small
+compared with $b_1$. There are $N$ of order $l^{d-1}$, by
+counting the levels and by fixing all but the last coordinate.
+Use crosses of axis segments of radius $l$. Again each cell
+belongs to at most $d$ crosses and the centres are private.
+The estimates of \cref{cu:sec:static} apply with this $l$,
+including $c l\le r_z\le C l$.
+
+During this interval use the sum of the flips with
+$h=c_0\eps l^{-(d-1)/2}$, but multiply each coefficient
+by a separately chosen sign, constant in the interval.
+Use zero perturbation at other times. These Hamiltonians
+obey \eqref{cu:eq:tail}. Temporarily average independently over
+the signs at each scale. This maps a diagonal input to a
+diagonal output. Indeed conjugation by a Pauli $Z$ on a
+private spin changes only the sign for that centre, and
+the ideal dynamics commutes with this conjugation. A nonempty
+sector $A$ is odd under one of these conjugations. The
+diagonal evolution is independent of the signs.
+
+Let $T_l$ and $P_l$ denote the resulting diagonal channel
+and the ideal channel in this interval. With $t=(b_2-b_1)l$
+we have $\eta\le C\eps$ and $\lambda t\le C\eps^2$.
+Equations \eqref{cu:eq:diag}--\eqref{cu:eq:iterate} show in
+induced norm on diagonal matrices that
+\begin{equation}\label{cu:eq:one}
+    \norm{T_l-P_l}\le C\eps^2,\qquad
+    T_l=P_l+\big[\Bh P(\cdot,0)\big](t)+O(\eps^4).
+\end{equation}
+It is enough to prove these estimates on point masses,
+since they form the unit vectors of the diagonal $\ell^1$
+space. All the estimates are uniform in the finite volume
+and allow intervals starting in the middle of a stage.
+
+With no other perturbations and a zero start, the first
+order in $\Bh$ in \eqref{cu:eq:one} contributes at least
+$c\eps^2$ to the probability of one at the origin at the
+final time. Indeed $P$ and $P_z$ preserve the ordered input.
+The negative identity term leaves the probability zero.
+For the positive term a single cross created anywhere in
+this interval gives a one at the origin with probability
+$1-C e^{-c l}$. For infinite arms this follows from the
+descending paths in \eqref{cu:eq:relax}, with the total distance
+at most $d b_3 l$. Truncation can change the result only
+via a backward path with at least $l/2$ nearest-neighbour
+steps. In the drive this is impossible for small $b_2$,
+since a stage reads the opposite bank. With one bank the
+expected number of such time-ordered paths of length $j$
+is bounded by $((d+1)b_2 l)^j/j!$, also for revisits by the
+Poisson factorial moments. The sum for $j\ge l/2$ decays
+exponentially for small $b_2$. These path estimates also
+justify passage from a sufficiently large box to the lattice.
+Finally, integrating in \eqref{cu:eq:integral} just over
+$t/2\le v\le t$, $0\le u\le1/r_z$ gives the claimed
+positive contribution, since $N h^2$ is of order $\eps^2$.
+
+Compose the intervals and the ideal evolutions between them.
+Expand each $T_l=P_l+(T_l-P_l)$. The single differences
+contribute at least $c' J\eps^2$ for small $\eps$ and large
+enough smallest scale. All higher terms together have norm
+at most
+\[
+        e^{C J\eps^2}-1-C J\eps^2
+\]
+by the binomial bound. Choose $J$ so that $J\eps^2$ lies
+between a sufficiently small positive constant and twice
+that constant. The total contribution stays positive by an
+amount independent of $\eps$. Some deterministic choice of
+signs attains at least this probability. The final time can
+be taken so large that all intervals lie after preparation.
+\end{proof}
+
+Neither sign averaging nor an additional dephasing generator
+is part of the selected perturbation. The averaging proves
+existence of a fixed schedule.
+
+\subsection{Pulses under a stage integral}\label{cu:sec:integral}
+
+In the two-bank model replace the supremum over times in
+\eqref{cu:eq:tail} by the supremum over stages of the integral
+over that stage, for each site separately. For comparison
+with \cref{sec:ct}, in this section charge all sites in the support.
+The next result uses no bath.
+
+\begin{proposition}\label{cu:prop:integral}
+Under the integrated bound, for $p>d/2$ the worst time
+to a fixed small probability of an incorrect majority on
+the torus at fixed small $\eps$ is of order
+$\eps^{-2}m^{2p+1-d}$ in stages. For $p\le d/2$
+uniformly small single-site error for all times fails,
+even on the infinite lattice.
+\end{proposition}
+\begin{proof}
+The upper bounds on error are those of \cref{ct:thm:main}.
+For the converse use instantaneous unitary rotations
+$\exp(\pm i\alpha U_z)$ of both banks in a first calculation.
+The signs of all pulses are averaged independently. Each
+averaged pulse is exactly the mixture of identity and the
+cross flip with flip probability $\sin^2\alpha$. In the
+integrated norm bound charge $\alpha$ for this pulse.
+
+On the torus use all centres of $Z_m$ in every stage with
+$\alpha=c\eps m^{-p}$, and stop after
+$\lceil\eps^{-2}m^{2p+1-d}\rceil$ stages. The probability
+of exactly one flip stays bounded away from zero, since
+the sum of probabilities is bounded above and below by
+positive constants and every probability is small. Wait
+another $C m$ stages for conversion as in \eqref{cu:eq:relax}.
+The probability of a wrong majority from zero is thus
+bounded below. For the infinite lattice use the windows
+of \cref{cu:sec:critical}, placing one set of pulses per full
+stage with $\alpha=c\eps l^{-d/2}$. The number of opportunities
+in a window is of order $l^d$. Again take $J$ of order
+$\eps^{-2}$, so the event of exactly one flip has probability
+bounded away from zero. The path estimate of \cref{cu:sec:critical}
+applies. Bounded incidence at each site gives the integrated
+bound in both examples.
+
+In either finite schedule the pulses can be made in disjoint
+intervals of arbitrarily short positive duration inside
+their respective stages. Couple to the impulsive calculation
+by using the same clocks. The probability of any ring touching
+the corresponding support during these intervals can be made
+arbitrarily small by a union bound. In their absence the finite
+pulses commute with the intervening operations off their
+supports. The lower bounds therefore persist for some
+deterministic choices of signs and finite Hamiltonians.
+\end{proof}
+
+For the pointwise condition, continuous readout changes
+both the critical power and the conversion time. The
+mechanism depends on the basis transitions generated by
+a term. A sharp pointwise criterion for general matrices
+charged only by their unsplit norms remains open.
+\endgroup

@@ -1,0 +1,886 @@
+\chapter{Which gates preserve a stabilizer memory?}\label{sec:clifford}
+
+In a stabilizer trajectory a reference qubit is either maximally
+mixed or pure. The gap between rank and entropy disappears, but the
+connectivity test can give the wrong lifetime because the
+gate distribution has atoms. We work out both the high and low
+measurement regimes for the power law.
+
+\section{Strong monitoring of the Clifford circuit}\label{sec:ac:strong}
+
+In this section the gates are uniform two-qubit Cliffords and the budget is full, $G=L$. Each site then meets on average $2$ gates per layer. $H_t$ is the mixed-input Hartley entropy of \cref{lem:ac:stab-effect}, in bits. View a gate as a tensor with output legs $o_1,o_2$ and input legs $i_1,i_2$. For a \emph{target} leg, the other leg on the same side is its \emph{sibling} and the two legs on the other side are \emph{opposite}. The Clifford label of a gate is also called its \emph{core}.
+
+\paragraph{Pinned stabilizer groups.}
+
+Let $\Lambda$ be a finite set of \emph{legs}, each carrying a qubit. Paulis on $\Lambda$ modulo phases form $\F_2^{2\Lambda}$ with the symplectic form whose vanishing means commutation. A subspace is \emph{Lagrangian} if it is isotropic of dimension $\abs\Lambda$. For $A\in\{X,Y,Z\}$ and $\ell\in\Lambda$, $A_\ell$ denotes $A$ on leg $\ell$, and $T_\ell$ is the subspace of Paulis acting as the identity on $\ell$. Let $\mathcal G$ be Lagrangian.
+\begin{itemize}
+\item Leg $\ell$ is \emph{pure in $\mathcal G$ with axis $A$} if $A_\ell\in\mathcal G$. The axis is unique, because distinct single-leg Paulis on $\ell$ anticommute.
+\item \emph{Pinning} $\ell$ with axis $A$ is the map $\pi_{\ell,A}(\mathcal G)=(\mathcal G\cap A_\ell^\perp)+\langle A_\ell\rangle$.
+\end{itemize}
+The unsigned image of the stabilizer group of a nonzero stabilizer vector $\psi$ on $\Lambda$ is Lagrangian; we call it the \emph{group of $\psi$}.
+
+\begin{lemma}[Pinning]\label{lem:ac:pin}
+Let $\mathcal G$ be Lagrangian, and let $\ell,\ell'$ be distinct legs.
+\begin{enumerate}[label=(\alph*)]
+\item $\pi_{\ell,A}(\mathcal G)$ is Lagrangian, and $\ell$ is pure in it with axis $A$.
+\item $\pi_{\ell,A}\pi_{\ell',B}(\mathcal G)=\pi_{\ell',B}\pi_{\ell,A}(\mathcal G)$.
+\item If $\ell'$ is pure in $\mathcal G$ with axis $B$, then it is pure in $\pi_{\ell,A}(\mathcal G)$ with axis $B$.
+\item If $\ell$ is pure in $\mathcal G$, then $\pi_{\ell,A}(\mathcal G)\cap T_\ell=\mathcal G\cap T_\ell$ for every $A$. If $\ell$ is pure in two Lagrangian subspaces $\mathcal G,\mathcal G'$ with $\mathcal G\cap T_\ell=\mathcal G'\cap T_\ell$, then also $\pi_{\ell',B}(\mathcal G)\cap T_\ell=\pi_{\ell',B}(\mathcal G')\cap T_\ell$. In particular, a leg other than $\ell$ is pure with a given axis in $\mathcal G$ if and only if it is in $\mathcal G'$, and this persists under pinning further legs other than $\ell$ in both.
+\item Let $\psi\ne0$ be a stabilizer vector on $\Lambda$ with group $\mathcal G$. Then $\psi=a\otimes\psi'$ with $a$ a vector on leg $\ell$ if and only if $\ell$ is pure in $\mathcal G$; in that case $a$ is an eigenvector of the axis. If $\phi$ is an eigenvector of $A$ on leg $\ell$ and $\psi_\phi:=(\bra\phi_\ell\otimes I)\psi\ne0$, then $\phi\otimes\psi_\phi$ is a stabilizer vector with group $\pi_{\ell,A}(\mathcal G)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $A_\ell\in\mathcal G$, then $\pi_{\ell,A}(\mathcal G)=\mathcal G$. Otherwise, since $\mathcal G=\mathcal G^\perp$, $A_\ell$ anticommutes with some element of $\mathcal G$. Then $\mathcal G\cap A_\ell^\perp$ has codimension one in $\mathcal G$ and does not contain $A_\ell$. Adding $A_\ell$, which commutes with it, gives an isotropic space of dimension $\abs\Lambda$.
+(b) Since $A_\ell\in B_{\ell'}^\perp$, the modular law gives $((\mathcal G\cap A_\ell^\perp)+\langle A_\ell\rangle)\cap B_{\ell'}^\perp=(\mathcal G\cap A_\ell^\perp\cap B_{\ell'}^\perp)+\langle A_\ell\rangle$. Hence both sides equal $(\mathcal G\cap A_\ell^\perp\cap B_{\ell'}^\perp)+\langle A_\ell,B_{\ell'}\rangle$.
+(c) $B_{\ell'}$ commutes with $A_\ell$, so $B_{\ell'}\in\mathcal G\cap A_\ell^\perp$.
+(d) Let the axis of $\ell$ be $P$. Every element of $\mathcal G\subset P_\ell^\perp$ acts on $\ell$ as $I$ or $P$, so $\mathcal G=\langle P_\ell\rangle\oplus(\mathcal G\cap T_\ell)$. If $A=P$ then $\pi_{\ell,A}(\mathcal G)=\mathcal G$. Otherwise $\mathcal G\cap A_\ell^\perp=\mathcal G\cap T_\ell$, and $\pi_{\ell,A}(\mathcal G)=(\mathcal G\cap T_\ell)\oplus\langle A_\ell\rangle$, whose intersection with $T_\ell$ is $\mathcal G\cap T_\ell$. For the second claim write $H=\mathcal G\cap T_\ell$. Then $\pi_{\ell',B}(\mathcal G)=\langle P_\ell\rangle\oplus\big((H\cap B_{\ell'}^\perp)+\langle B_{\ell'}\rangle\big)$, because $P_\ell$ commutes with $B_{\ell'}$. Its intersection with $T_\ell$ is $(H\cap B_{\ell'}^\perp)+\langle B_{\ell'}\rangle$, which depends only on $H$. Moreover $\ell$ stays pure by (c). Single-leg Paulis on legs other than $\ell$ lie in $T_\ell$, which gives the last sentence.
+(e) Write $\rho=\psi\psi^\dagger/\norm\psi^2=2^{-\abs\Lambda}\sum_{s\in S}s$, where $S$ is the signed stabilizer group. The partial trace over $\Lambda\setminus\{\ell\}$ removes every $s$ not supported in $\{\ell\}$. So the reduced state on $\ell$ is $\frac12(I+\sum s)$, the sum running over the nonidentity elements of $S$ supported on $\ell$. This state is pure exactly when such an element $\pm A_\ell$ exists, and then it is the projector onto an eigenvector of $A$. Purity of the reduced state is equivalent to $\psi$ being a product across $\ell$. For the second claim let $\Pi=\frac12(I+\epsilon A_\ell)$ with $\Pi\phi=\phi$, so that $\phi\otimes\psi_\phi=\Pi\psi$. For $s\in S$ commuting with $A_\ell$ we have $s\Pi\psi=\Pi s\psi=\Pi\psi$, and $\epsilon A_\ell\Pi\psi=\Pi\psi$. So the group of $\Pi\psi\ne0$ contains the Lagrangian space $\pi_{\ell,A}(\mathcal G)$. Two Paulis that fix the same nonzero vector commute (otherwise that vector would equal its negative), and $-I$ fixes no nonzero vector; so the unsigned Paulis fixing $\Pi\psi$ up to sign form an isotropic space, which contains a Lagrangian space and therefore equals it. Hence $\Pi\psi$ is a stabilizer vector with group $\pi_{\ell,A}(\mathcal G)$.
+\end{proof}
+
+For a two-qubit Clifford $U$ with legs $o_1,o_2$ (outputs) and $i_1,i_2$ (inputs), let $\Psi_U=\sum_{k,l}U_{kl}\ket k_{o}\ket l_{i}$ be its \emph{Choi vector}, and let $\mathcal G_U$ be its group. Contracting an output leg of $U$ with the bra of an eigenvector $\phi$ of a Pauli $A$ is applying $\bra\phi$ to that leg of $\Psi_U$. Contracting an input leg with $\ket\phi$ is applying $\bra{\bar\phi}$ to that leg of $\Psi_U$, and $\bar\phi$ is again an eigenvector of $A$ (complex conjugation fixes $X,Z$ and maps $Y$ to $-Y$). Of the two eigenvectors of an axis, at least one gives a nonzero contraction, since their projectors sum to the identity.
+
+To describe $\mathcal G_U$, write a Pauli on the four legs, modulo phases, as a pair $(u,v)$ of labels in $\F_2^4$, with $u$ on $(o_1,o_2)$ and $v$ on $(i_1,i_2)$, labelled as in \cref{sec:ce:prelim}. Let $U_\sharp\in\mathrm{Sp}(4,\F_2)$ be the map of labels induced by conjugation with $U$ (\cref{sec:ce:prelim}). Then
+\begin{equation}\label{eq:ac:choi-group}
+ \mathcal G_U=\{(U_\sharp v,v):v\in\F_2^4\}.
+\end{equation}
+Indeed, $\Psi_U=(U\otimes I)\Phi$ with $\Phi=\sum_l\ket l\ket l$, and $(N_1\otimes N_2)\Phi=(N_1N_2^{\mathsf T}\otimes I)\Phi$ for two-qubit matrices $N_1,N_2$. For a Hermitian Pauli $Q$ we have $Q\bar Q^{\mathsf T}=QQ^\dagger=I$, so $Q\otimes\bar Q$ fixes $\Phi$ and $UQU^\dagger\otimes\bar Q$ fixes $\Psi_U$. Since $\bar Q=\pm Q$, this Pauli has the label $(U_\sharp q,q)$, where $q$ is the label of $Q$. These $16$ labels are distinct, so $\Psi_U$ is a stabilizer vector, and its group, which has $16$ elements, is the right side of \eqref{eq:ac:choi-group}.
+
+\begin{lemma}[Single-gate law]\label{lem:ac:gate-law}
+Let $U$ be a uniform two-qubit Clifford. Fix a target leg and indicators $a$ (sibling), $b,c$ (opposite legs) in $\{0,1\}$. Pin every leg with indicator $0$ by contracting it with an eigenvector of a prescribed single-qubit Pauli; for output legs the bra of the eigenvector is used. Call the result \emph{feasible} if it is nonzero; for every $U$ some choice of the eigenvectors is feasible. Consider the event that the resulting tensor, viewed as a map from the target leg to the open legs, has rank two, i.e.\ that the target does not factor as a pure leg. For every feasible choice of eigenvectors this is the event that the target is not pure in $\mathcal G_U$ pinned on the legs with indicator $0$ with the prescribed axes; in particular, it does not depend on the feasible choice. Its probability is
+\[
+ h(a,b,c)=\frac{2a+3b+3c-ab-ac-bc}5\le\frac{2a+3b+3c}5
+\]
+for every choice of Pauli axes. Explicitly, $h=0,\frac25,\frac35,1,\frac45,1$ for $(a,b,c)=(0,0,0)$, $(1,0,0)$, $(0,1,0)$ or $(0,0,1)$, $(0,1,1)$, $(1,1,0)$ or $(1,0,1)$, $(1,1,1)$.
+\end{lemma}
+
+\begin{proof}
+Let $t$ be the target, $J$ the set of legs with indicator $0$ and $O$ the set of the other legs, the \emph{open} legs. For $j\in J$ let $p_j\in\F_2^8$ be the prescribed axis on leg $j$, and let $\mathcal G$ be $\mathcal G_U$ pinned on the legs of $J$ with these axes; by \cref{lem:ac:pin}(b) the order of the pins does not matter.
+
+\emph{The event.} Pin the legs of $J$ one at a time. If the final contraction is nonzero, so is every intermediate one, since the final one is a contraction of it. At each step one of the two eigenvectors gives a nonzero result, so feasible choices exist. By the remarks before the lemma and \cref{lem:ac:pin}(e), applied once for each leg of $J$, the vector $(\bigotimes_{j\in J}\phi'_j)\otimes T$ is a stabilizer vector with group $\mathcal G$. Here $T\ne0$ is the resulting tensor on the legs $\{t\}\cup O$, and $\phi'_j$ is the eigenvector applied to $\Psi_U$ on leg $j$, which is $\phi_j$ on an output leg and $\bar\phi_j$ on an input leg. Since $T\ne0$ and $t$ carries a qubit, $T$ has rank one or two as a map from $t$ to $O$, and rank one means $T=x\otimes T'$ with $x$ a vector on $t$. This holds if and only if $(\bigotimes_j\phi'_j)\otimes T$ is a product of a vector on $t$ and a vector on the other legs, that is, by \cref{lem:ac:pin}(e), if and only if $t$ is pure in $\mathcal G$. The space $\mathcal G$ depends only on $\mathcal G_U$ and the axes, so the event does not depend on the feasible choice.
+
+\emph{A purity criterion.} Iterating the identity in the proof of \cref{lem:ac:pin}(b) gives $\mathcal G=(\mathcal G_U\cap\bigcap_{j\in J}p_j^\perp)+\langle p_j:j\in J\rangle$. Hence $t$ is pure in $\mathcal G$ if and only if
+\begin{itemize}
+\item[$(\ast)$] $\mathcal G_U$ contains an element that acts as the identity on every leg of $O$, as the identity or the axis on every leg of $J$, and not as the identity on $t$.
+\end{itemize}
+Indeed, if $s\in\mathcal G$ is a nonzero element supported on $t$, write $s=g+\sum_j\epsilon_jp_j$ with $g\in\mathcal G_U\cap\bigcap_jp_j^\perp$; then $g=s+\sum_j\epsilon_jp_j$ is as in $(\ast)$. Conversely, an element $g$ as in $(\ast)$ commutes with every $p_j$, so it lies in $\mathcal G$, and adding suitable $p_j$ removes its components on $J$ and leaves a nonzero element of $\mathcal G$ supported on $t$.
+
+\emph{The probability.} Let $M=U_\sharp$. By \cref{lem:ce:clifford}(a), $M$ and $M^{-1}$ are uniform on $\mathrm{Sp}(4,\F_2)$, and so are $M$ composed on either side with the image of the SWAP gate. By \eqref{eq:ac:choi-group}, $\mathcal G_U=\{(Mv,v)\}=\{(u,M^{-1}u)\}$. So exchanging the roles of the outputs and the inputs replaces $M$ by $M^{-1}$, and exchanging the two outputs, or the two inputs, composes $M$ with the image of SWAP. Since $h$ is symmetric in $(b,c)$, we may therefore take $t=o_1$, with sibling $o_2$ and opposite legs $i_1,i_2$, carrying the indicators $b$ and $c$. Write $v=(v_1,v_2)$ and $Mv=(w_1,w_2)$ by qubits. For each of the legs $j=o_2,i_1,i_2$ that is pinned, let $\hat p_j\in\F_2^2\setminus\{0\}$ be the one-qubit label of its axis, so that $p_j$ equals $\hat p_j$ on leg $j$ and $0$ on the other legs. Put $\mathcal A=\{0,\hat p_{o_2}\}$ if $a=0$ and $\mathcal A=\{0\}$ if $a=1$, and define $\mathcal B$ from $(b,\hat p_{i_1})$ and $\mathcal C$ from $(c,\hat p_{i_2})$ in the same way. Since $v=0$ gives the identity, $(\ast)$ says that the target is pure if and only if some nonzero $v\in V:=\mathcal B\oplus\mathcal C$ has $w_1\ne0$ and $w_2\in\mathcal A$, that is, if and only if $M(V\setminus\{0\})$ meets $\mathcal T_a:=\{w:w_1\ne0,\ w_2\in\mathcal A\}$. Here $V$ is an isotropic subspace of dimension $2-b-c$, and $\abs{\mathcal T_a}=3\abs{\mathcal A}$. For each fixed $v\ne0$, $Mv$ is uniform on the $15$ nonzero labels (\cref{lem:ce:clifford}(c)).
+\begin{itemize}
+\item If $b=c=1$, then $V=\{0\}$ and the target is never pure, so $h=1$.
+\item If $b+c=1$, then $V\setminus\{0\}=\{v_0\}$, and the target is pure with probability $\Pr(Mv_0\in\mathcal T_a)=3\abs{\mathcal A}/15$. So $h=\frac35$ if $a=0$ and $h=\frac45$ if $a=1$.
+\item If $b=c=0$ and $a=1$, then $\mathcal T_1$ consists of the three nonzero labels supported on $o_1$, and any two of them anticommute. Since $M$ is symplectic and $V$ is isotropic, at most one of the three nonzero $v\in V$ has $Mv\in\mathcal T_1$. These three events are therefore disjoint, each has probability $\frac3{15}$, and the target is pure with probability $\frac35$. So $h=\frac25$.
+\item If $b=c=0$ and $a=0$, then $MV$ is two-dimensional and isotropic, so it meets the three-dimensional space $\{w:w_2\in\mathcal A\}$, $\mathcal A=\{0,\hat p_{o_2}\}$, in some $w\ne0$. If $w_1\ne0$, the target is pure. Otherwise $w=(0,\hat p_{o_2})$, so $MV\subset w^\perp$, every element of $MV$ has $w_2\in\mathcal A$, and an element of $MV$ outside $\{0,w\}$ has $w_1\ne0$. So the target is always pure, and $h=0$.
+\end{itemize}
+These are the values of the formula for $h$, and the inequality holds because $ab,ac,bc\ge0$.
+
+Two ancillary programs confirm the lemma (\cref{app:numerics}). The program \texttt{gatelaw.py} runs over the $720$ elements $M$ of $\mathrm{Sp}(4,\F_2)$, pins the subspace \eqref{eq:ac:choi-group} in arithmetic over $\F_2$ and tests whether the target is pure. It reproduces the table for the target $o_1$ with the axes $(Z,Z,Z)$, $(X,Z,Y)$ and $(Y,X,X)$ on $(o_2,i_1,i_2)$, and for the target $i_1$ with the axes $(X,Z,Y)$ on $(i_2,o_1,o_2)$. All fibres of $U\mapsto U_\sharp$ have $11520/720=16$ elements (\cref{lem:ce:clifford}(a), \cref{lem:ac:clifford-product}), so these fractions are also fractions of the $11520$ elements of the two-qubit Clifford group modulo phases. The program \texttt{clifford\_checks.py} keeps the signs. For each of the $11520$ elements and the same targets and axes, it contracts the Choi vector with every choice of eigenvectors, in exact Gaussian-integer arithmetic. It confirms that a feasible choice exists, that all feasible choices give the same rank, that the rank is two exactly when $(\ast)$ fails, and that the fraction of elements with rank two is $h(a,b,c)$.
+\end{proof}
+
+By \cref{lem:ac:gate-law}, if $U$ is uniform, then for a target leg, indicators $a$ (sibling) and $b,c$ (opposite legs), and any axes for the legs with indicator $0$, the probability that the target is not pure in $\mathcal G_U$ pinned on those legs with those axes is $h(a,b,c)$. In particular, with exactly one other leg open:
+\begin{equation}\label{eq:ac:pass-weights}
+ \Pr_U\big(\text{target not pure}\big)=w_{\rm s}:=\tfrac25\ \text{(open leg is the sibling)},\qquad =w_{\rm o}:=\tfrac35\ \text{(open leg is opposite)}.
+\end{equation}
+
+\begin{lemma}[One-slab path sum]\label{lem:ac:slab}
+Let $a,b\ge0$. The system on $[0,1]$
+\[
+\begin{aligned}
+x(t)&=ae^{-2t}+\int_0^t2e^{-2(t-s)}\Big[\tfrac65x(s)+\tfrac25y(s)\Big]\dd s,\\
+y(t)&=be^{-2(1-t)}+\int_t^12e^{-2(s-t)}\Big[\tfrac25x(s)+\tfrac65y(s)\Big]\dd s
+\end{aligned}
+\]
+has a unique bounded solution. With $\omega=2\sqrt3/5$, $D(t)=\cos\omega t-\sin(\omega t)/\sqrt3$ and $B(t)=2\sin(\omega t)/\sqrt3$, the solution is
+\[
+ x(t)=\frac{D(1-t)a+B(t)b}{D(1)},\qquad y(t)=\frac{B(1-t)a+D(t)b}{D(1)} .
+\]
+It is positive when $a+b>0$. Let $\mathcal J$ be the positive integral operator of the system and let $\nu$ be the solution for $a=b=1$. Then $\norm{\mathcal J}_\nu\le1-e^{-2}/\norm\nu_\infty<1$, where $\norm f_\nu=\sup\abs f/\nu$. Hence the solution is the Neumann series, and the same holds for $z\mathcal J$ with $1\le z<z_0$ for some $z_0>1$. The exit sum from either boundary at $a=b=1$ is
+\[
+ C=y(0)=x(1)=\frac{1+B(1)}{D(1)}=4.3363332675\ldots,\qquad p_0:=1-C^{-1}=0.7693904185\ldots .
+\]
+For $z\in[1,z_0)$ the analogous sum $C(z)$ for $z\mathcal J$ is finite, continuous, and $C(1)=C$.
+\end{lemma}
+
+\begin{proof}
+The system is equivalent to $x'=\frac25x+\frac45y$, $y'=-\frac45x-\frac25y$ with $x(0)=a$ and $y(1)=b$ (variation of constants). The coefficient matrix squares to $-\frac{12}{25}I$. Direct differentiation verifies the formulas, using $D'=-\omega\sin\omega t-\omega\cos(\omega t)/\sqrt3$ and $B'=\frac45\cos\omega t$. Since $D(t)=\frac2{\sqrt3}\cos(\omega t+\frac\pi6)$ and $\omega<\pi/3$, we have $D>0$ on $[0,1]$. Together with $B\ge0$ this gives positivity. For $a=b=1$, $\nu-\mathcal J\nu=(e^{-2t},e^{-2(1-t)})\ge e^{-2}$. Hence $\abs{\mathcal Jf}\le\norm f_\nu\mathcal J\nu\le\norm f_\nu(1-e^{-2}/\norm\nu_\infty)\nu$, which proves the contraction and uniqueness. For $z$ near $1$, $\norm{z\mathcal J}_\nu<1$, and $C(z)$ is a convergent power series in $z$. The proofs below use $C$ and $p_0$ only through the closed form; the decimals are its evaluation (\cref{app:numerics}). For a hand enclosure note that $\omega^2=12/25$, so $\cos\omega$ and $\sin(\omega)/\omega$ are alternating series with rational terms of decreasing modulus, and $D(1)=\cos\omega-\frac25\sin(\omega)/\omega$, $B(1)=\frac45\sin(\omega)/\omega$. Truncating gives $60113/78125\le\cos\omega\le10519793/13671875$ and $504163/546875\le\sin(\omega)/\omega\le2881/3125$, hence $4.3363<C<4.3365$ and $0.76939<p_0<0.76940$.
+\end{proof}
+
+\begin{remark}[Meaning of the slab sum]\label{rem:ac:slab-meaning}
+In the idealized path sum behind $p_0$, a wire meets gates at the points of a rate-$2$ Poisson process in time; the rate $2$ is $2g$ with $g=1$. At a gate a path continues on either opposite leg with weight $3/5$ in the same time direction, or on the sibling with weight $2/5$, reversing direction. These weights are the bound $h\le(2a+3b+3c)/5$ of \cref{lem:ac:gate-law} with exactly one other leg open. Then $x$ and $y$ are the total weights of paths that exit a unit-time slab downward and upward. A measurement plane is passed with probability at most $q\approx1-p$, so concatenated slabs are summable when $qC<1$, that is, $p>p_0$.
+\end{remark}
+
+The rest of this section proves logarithmic purification for $0\le\alpha<1+u_*(p)$, where $u_*(p)>0$ is not explicit. We first treat $0\le\alpha\le1$. The proof follows a single path from the middle of a block of layers towards its boundary. At every gate of the path it tests the two legs off the path with a bounded local search, and it uses the Clifford gate law (\cref{lem:ac:gate-law}) for the gate itself. Three facts make this work. Local tests are sound on a graph with cycles (\cref{lem:ac:sound}). Once the geometry is fixed, the cores of the path gates are independent of all the tests (\cref{lem:ac:passage}). The exact geometry of a layer is dominated by an idealized tree up to errors that are small when the partner law is diffuse (\cref{lem:ac:compare}). The weights $2/5$ and $3/5$ then enter the slab sum of \cref{lem:ac:slab}, which is where $p_0$ comes from. For $\alpha$ slightly above one the partner law is diffuse only on bounded scales; there the same method is applied to trees of a fixed size, and the rare long gates, extra measurements and large clusters are controlled by a coarse graining.
+
+\paragraph{Diffuse partner laws.}
+
+\begin{definition}[Partner kernel]\label{def:ac:partner}
+For $x\ne y$ in $\Z_L$ put $K_L(x,y)=\frac L2\mu_L(\{x,y\})$. Then $\sum_yK_L(x,y)=1$, and $K_L(x,\cdot)$ is the law of the other endpoint of one draw conditioned to contain $x$. For $M\ge1$ let
+\[
+ b_L(M)=\max_{x\in\Z_L}\ \max_{U\subset\Z_L,\ \abs U\le M}\ \sum_{y\in U}K_L(x,y).
+\]
+\end{definition}
+
+\begin{lemma}[Diffuseness]\label{lem:ac:diffuse}
+Let $\alpha\ge0$ and $S_n(\alpha)=\sum_{r=1}^nr^{-\alpha}$, so that $H_L(\alpha)=S_{\lfloor L/2\rfloor}(\alpha)$. Then $b_L(M)\le S_{\min(M,\lfloor L/2\rfloor)}(\alpha)/H_L(\alpha)$ for all $M\ge1$. If $0\le\alpha\le1$, then $b_L(\lceil A\ln L\rceil)\to0$ as $L\to\infty$, for every fixed $A>0$.
+\end{lemma}
+
+\begin{proof}
+$K_L(x,y)=q_L(r)/2$ if the ring distance $r$ of $x,y$ is less than $L/2$, and $K_L(x,y)=q_L(L/2)$ at the antipode. A set $U$ contains at most two sites at each distance $r<L/2$ and at most one at distance $L/2$. Hence $\sum_{y\in U}K_L(x,y)\le\sum_{r\in D}q_L(r)$ for a set $D$ of at most $\min(\abs U,\lfloor L/2\rfloor)$ distances. Since $q_L$ is nonincreasing, this is at most $\sum_{r\le\min(M,\lfloor L/2\rfloor)}q_L(r)$. For $0\le\alpha<1$ we have $S_n(\alpha)\le1+n^{1-\alpha}/(1-\alpha)$ and $S_n(\alpha)\ge((n+1)^{1-\alpha}-1)/(1-\alpha)$. For $\alpha=1$ we have $\ln(n+1)\le S_n(1)\le1+\ln n$. With $M=\lceil A\ln L\rceil$ the ratio is $O_{A,\alpha}((\ln L/L)^{1-\alpha})$ for $\alpha<1$ and $O_A(\ln\ln L/\ln L)$ for $\alpha=1$.
+\end{proof}
+
+\paragraph{The network of a circuit and its pruning closure.}
+
+Fix the geometry of the first $t$ layers and Clifford labels $(U_g)$. We use the segments of \cref{def:wire-graph}. A segment is \emph{split} if it contains a measurement, and a measurement of layer $s$ lies on the segment of its site that contains the end of layer $s$. The \emph{network graph} $\mathcal N$ has one vertex for each gate, an input terminal $\mathrm{in}_x$ and an output terminal $o_x$ for each site $x$, and one edge for each unsplit segment, joining its two end events. A gate has four legs: its input and output on each of its two sites. Each leg lies on exactly one segment. A leg on a split segment is a \emph{cut leg}.
+
+For a record $\mathbf m$ with $K_{\mathbf m}\ne0$ (a \emph{feasible} record), write $K_{\mathbf m}$ as the time-ordered product of the gates and of the projectors $\ket a\bra a$ of the measurements. Then $\mathrm{vec}(K_{\mathbf m})=\sum(K_{\mathbf m})_{\mathbf o\mathbf i}\ket{\mathbf o}\ket{\mathbf i}$ is the following contraction (all outcomes on a split segment agree, since the record is feasible). Start from the tensor product of the Choi vectors $\Psi_{U_g}$. Apply the covector $\sum_c\bra c\otimes\bra c$ to the two legs of each edge of $\mathcal N$ between gates. Apply $\bra a$ to both legs of each split segment with outcome $a$ (to the gate leg only, if the segment ends at a terminal). Identify the remaining legs with the terminals.
+
+\begin{definition}[Pruning closure]\label{def:ac:closure}
+The \emph{pruning closure} is the following deterministic procedure, run with any fixed rule for choosing among the allowed steps. Its state is a set $\Sigma$ of edges of $\mathcal N$, the \emph{split edges}, and a Lagrangian space $\hat{\mathcal G}_g$ for each gate $g$. Initially $\Sigma=\emptyset$, and $\hat{\mathcal G}_g$ is $\mathcal G_{U_g}$ with every cut leg of $g$ pinned with axis $Z$. A \emph{step} chooses an edge $e\notin\Sigma$ with an endpoint leg $\ell$ at a gate $a$ such that $\ell$ is pure in $\hat{\mathcal G}_a$, with axis $A$ say. It adds $e$ to $\Sigma$. If the other endpoint of $e$ is a leg $\ell'$ of a gate $b$, it replaces $\hat{\mathcal G}_b$ by $\pi_{\ell',A}(\hat{\mathcal G}_b)$. We say that the step is \emph{triggered by $(a,\ell)$} and that $b$ \emph{receives} $A$ on $\ell'$. The procedure stops when no step is possible. We write $\Sigma^\infty$ and $\hat{\mathcal G}^\infty_g$ for the final state.
+\end{definition}
+
+By construction $\hat{\mathcal G}_g$ is always $\mathcal G_{U_g}$ pinned on its cut legs with $Z$ and on the legs where $g$ has received, with the received axes. The order of pins does not matter, by \cref{lem:ac:pin}(b).
+
+\begin{lemma}[Closure and rank]\label{lem:ac:closure}
+Let $\mathbf m$ be a feasible record.
+\begin{enumerate}[label=(\roman*)]
+\item $\mathrm{vec}(K_{\mathbf m})$ is the contraction of a network on the graph $\mathcal N\setminus\Sigma^\infty$. In it every gate $g$ carries a nonzero vector on those of its legs whose segments are edges of $\mathcal N\setminus\Sigma^\infty$, every edge carries the covector $\sum_c\bra c\otimes\bra c$, and every terminal that is an endpoint of an edge of $\Sigma^\infty$ or of a split segment carries a fixed vector.
+\item Let $s_0\in\{1,\dots,t-1\}$. Then $H_t=\log_2\rk K_{\mathbf m}$ is at most the number of edges $e$ of $\mathcal N\setminus\Sigma^\infty$ such that the segment of $e$ contains time $s_0$ and the component of $e$ in $\mathcal N\setminus\Sigma^\infty$ contains both an input and an output terminal.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We show by induction over the steps that, at every stage, $\mathrm{vec}(K_{\mathbf m})$ is such a contraction on $\mathcal N\setminus\Sigma$. We also show that the vector $T_g$ at each gate $g$ satisfies the following: for some single-leg stabilizer vectors $\phi_j$ on the legs $j$ of $g$ that are cut or lie on edges of $\Sigma$, $\big(\bigotimes_j\phi_j\big)\otimes T_g$ is a stabilizer vector with group $\hat{\mathcal G}_g$. Initially $T_g$ is $\Psi_{U_g}$ with $\bra a$ applied to its cut legs. By \cref{lem:ac:pin}(e), with $\phi_j=\ket a$, this has the required form. Each $T_g$ is nonzero, because a zero factor would make the contraction, $\mathrm{vec}(K_{\mathbf m})$, vanish. Consider a step triggered by $(a,\ell)$ on the edge $e$ to the leg $\ell'$ of $b$. Since $\ell$ is pure in $\hat{\mathcal G}_a$ and is not one of the legs $j$, \cref{lem:ac:pin}(e) gives $T_a=v\otimes T_a'$ with $v$ an eigenvector of the axis $A$ on $\ell$. Contracting the edge covector with $v$ gives $\sum_cv_c\bra c_{\ell'}$, which is $\bra{\bar v}$ on $\ell'$, and $\bar v$ is again an eigenvector of $A$. So the contraction is unchanged if $e$ is deleted, $a$ carries $T_a'$, and $b$ carries $\bra{\bar v}_{\ell'}T_b$. By \cref{lem:ac:pin}(e), $b$ now has group $\pi_{\ell',A}(\hat{\mathcal G}_b)$. For $a$ put $\phi_\ell=v$; the group is unchanged. If $\ell'$ is a terminal, it carries $v$. The new vectors are nonzero for the same reason as before.
+
+(ii) Contract each component of $\mathcal N\setminus\Sigma^\infty$ separately. Then $\mathrm{vec}(K_{\mathbf m})$ is the tensor product of the component vectors and of the terminal vectors. Its Schmidt rank across outputs versus inputs is the product of the Schmidt ranks of the factors. A factor without input legs, or without output legs, has rank one. In a component with both, no gate occurs at time $s_0$. So the component splits into the part before $s_0$ and the part after $s_0$, joined only by its edges whose segments contain $s_0$, and its rank is at most $2$ to the number of these edges.
+\end{proof}
+
+\begin{definition}[Certificates]\label{def:ac:cert}
+Let $b$ be a gate and $\ell$ a leg of $b$. A \emph{certificate} for $(b,\ell)$ with axis $A$ is defined recursively. It assigns to every leg $\ell'\ne\ell$ of $b$ one of the following:
+\begin{itemize}
+\item \emph{cut}, allowed only if $\ell'$ is a cut leg; its axis is $Z$;
+\item \emph{open};
+\item a certificate for $(c,\ell'')$ with some axis $A_{\ell'}$, allowed only if $\ell'$ lies on an edge of $\mathcal N$ joining it to the leg $\ell''$ of a gate $c$.
+\end{itemize}
+It requires that $\ell$ be pure, with axis $A$, in the space obtained from $\mathcal G_{U_b}$ by pinning each leg assigned \emph{cut} with $Z$ and each certified leg $\ell'$ with $A_{\ell'}$. (A cut leg may also be assigned \emph{open}; it is then not pinned.) Certificates are finite by definition. We then say that $(b,\ell)$ is \emph{certified} with axis $A$.
+\end{definition}
+
+\begin{lemma}[Soundness]\label{lem:ac:sound}
+Let $(b,\ell)$ be certified with axis $A$, and let $\ell$ lie on an edge $e$ of $\mathcal N$. Then $e\in\Sigma^\infty$. If the step that added $e$ to $\Sigma$ was triggered by $(b,\ell)$, then its axis was $A$.
+\end{lemma}
+
+\begin{proof}
+Induction on the height of the certificate. Let $J$ be the set of legs of $b$ assigned a certificate, with axes $A_{j}$. By induction, the edge of each $j\in J$ lies in $\Sigma^\infty$. Let $J_{\rm r}\subset J$ be the legs on which $b$ received during the closure, and $J_{\rm o}=J\setminus J_{\rm r}$ the legs whose step was triggered by $b$ itself. By the inductive hypothesis applied to the other endpoint, $b$ received exactly $A_j$ on each $j\in J_{\rm r}$. Let $\mathcal G^{\rm c}$ be the space of the certificate: $\mathcal G_{U_b}$ pinned on the legs assigned cut with $Z$ and on $J$ with the $A_j$.
+
+Consider the final state, and suppose that $b$ has not received on $\ell$. Then $\hat{\mathcal G}^\infty_b$ is $\mathcal G_{U_b}$ pinned on all cut legs of $b$ with $Z$, on $J_{\rm r}$ (with the $A_j$), and on a set $J'$ of further legs, disjoint from $J$ and from the cut legs, with $\ell\notin J'$. Let $\mathcal G''$ be $\hat{\mathcal G}^\infty_b$ further pinned on $J_{\rm o}$ with the $A_j$. By \cref{lem:ac:pin}(b), $\mathcal G''$ is $\mathcal G^{\rm c}$ pinned on $J'$ and on the cut legs assigned open. None of these legs is $\ell$, since $\ell$ lies on an edge of $\mathcal N$ and so is not a cut leg. By \cref{lem:ac:pin}(c), $\ell$ is pure in $\mathcal G''$ with axis $A$. Each leg of $J_{\rm o}$ was pure in $\hat{\mathcal G}_b$ when its step was triggered. It stays pure in $\hat{\mathcal G}^\infty_b$ by \cref{lem:ac:pin}(c), since $b$ never receives on a leg whose edge is already split. By \cref{lem:ac:pin}(d), applied once for each leg of $J_{\rm o}$, $\ell$ is pure with axis $A$ also in $\hat{\mathcal G}^\infty_b$.
+
+If $e\notin\Sigma^\infty$, then $b$ has not received on $\ell$. So $\ell$ is pure in $\hat{\mathcal G}^\infty_b$, and a further step is possible, which contradicts termination. Hence $e\in\Sigma^\infty$. If the step adding $e$ was triggered by $(b,\ell)$ with axis $A'$, then again $b$ never received on $\ell$. After that step $\ell$ stays pure with axis $A'$ (\cref{lem:ac:pin}(c)), and by the above it is pure with axis $A$ in $\hat{\mathcal G}^\infty_b$. Uniqueness of the axis gives $A'=A$. The base case (no certified legs) is the same argument with $J=\emptyset$.
+\end{proof}
+
+\begin{lemma}[Passage through a gate]\label{lem:ac:passage}
+Let $\gamma$ be a path in $\mathcal N\setminus\Sigma^\infty$ that passes through a gate $g$, entering and leaving through legs $\ell_1,\ell_2$ of $g$. Let $\ell_3,\ell_4$ be the other two legs. Suppose that for $j=3,4$ either $\ell_j$ is a cut leg (put $A_j=Z$), or $\ell_j$ lies on an edge joining it to a leg $\ell_j'$ of a gate $c_j$ and $(c_j,\ell'_j)$ is certified with axis $A_j$. Then $\ell_1$ is not pure in $\pi_{\ell_3,A_3}\pi_{\ell_4,A_4}(\mathcal G_{U_g})$. If $U_g$ is uniform and independent of $(A_3,A_4)$, the conditional probability of this event given $(A_3,A_4)$ is $w_{\rm s}=2/5$ if $\ell_1,\ell_2$ lie on the same side of $g$ (both inputs or both outputs), and $w_{\rm o}=3/5$ otherwise.
+\end{lemma}
+
+\begin{proof}
+The edges of $\ell_1,\ell_2$ are not in $\Sigma^\infty$, so $g$ has received only on legs among $\ell_3,\ell_4$. By \cref{lem:ac:sound} each certified edge is in $\Sigma^\infty$, and if $g$ received on it, it received $A_j$. Let $J_{\rm o}\subset\{3,4\}$ index the non-cut legs whose step was triggered by $g$. Then $\pi_{\ell_3,A_3}\pi_{\ell_4,A_4}(\mathcal G_{U_g})$ is $\hat{\mathcal G}^\infty_g$ further pinned on the legs of $J_{\rm o}$. These legs are pure in $\hat{\mathcal G}^\infty_g$ (\cref{lem:ac:pin}(c)). By \cref{lem:ac:pin}(d), $\ell_1$ is pure in one space if and only if it is pure in the other. If $\ell_1$ were pure in $\hat{\mathcal G}^\infty_g$, the closure could split the edge of $\ell_1$. The probability statement is \eqref{eq:ac:pass-weights} with target $\ell_1$ and the single open leg $\ell_2$.
+\end{proof}
+
+\paragraph{The ideal walk.}
+
+A \emph{ray} is a pair $(\tau,\sigma)$ of a time $\tau\in\R$ and a direction $\sigma\in\{+1,-1\}$. The integers are \emph{planes}. Given a ray and a sequence $c=(c_1,c_2,\dots)$ of \emph{exits}, each in $\{\mathrm o,\mathrm o',\mathrm s\}$, the \emph{ideal walk} moves from $\tau$ in direction $\sigma$. Its events are the gates, at the points of a rate-$2$ Poisson process along its trajectory, and the planes, which it passes. At its $k$-th gate it keeps its direction if $c_k\in\{\mathrm o,\mathrm o'\}$ (the two opposite exits) and reverses it if $c_k=\mathrm s$ (the sibling). A \emph{prefix} is the walk stopped at its start or right after one of its events. For a prefix $\varpi$ with $n$ gates and $l$ plane passes, and for $Z,Q>0$, put $\mathrm{wt}_{Z,Q}(\varpi)=Q^l\prod_{k\le n}Zw_{c_k}$, where $w_{\mathrm o}=w_{\mathrm o'}=3/5$ and $w_{\mathrm s}=2/5$. The \emph{mass} of a set $\mathcal S$ of prefixes is
+\[
+ \mathrm{mass}_{Z,Q}(\mathcal S)=\sum_{n\ge0}\ \sum_{c\in\{\mathrm o,\mathrm o',\mathrm s\}^n}\E\Big[\sum_{\varpi}\mathrm{wt}_{Z,Q}(\varpi)\Big],
+\]
+where the inner sum is over the prefixes $\varpi\in\mathcal S$ of the walk with exits $c$ that have exactly $n$ gates. Let $\Phi(Z,Q)$ be the supremum over rays of the mass of all prefixes. Let $\mathcal J$ and $\nu$ be as in \cref{lem:ac:slab}, put $z_0:=1/\norm{\mathcal J}_\nu>1$, and $\kappa_Z=\norm{Z\mathcal J}_\nu=Z\norm{\mathcal J}_\nu$. Write $b_0=(e^{-2\vartheta},e^{-2(1-\vartheta)})$ for the free term of \cref{lem:ac:slab} with $a=b=1$, as a function of the phase $\vartheta\in[0,1]$ and of the direction (first component downward, second upward). For $1\le Z<z_0$ put $\nu_Z=\sum_{k\ge0}(Z\mathcal J)^kb_0$, and let $C(Z)$ be its upward component at $\vartheta=0$. This is the exit sum of \cref{lem:ac:slab} for $Z\mathcal J$. Since $\norm{(Z\mathcal J)^kb_0}_\nu\le\kappa_Z^k$, the series converges uniformly for $Z$ in compact subsets of $[1,z_0)$, so $C$ is continuous there and $C(1)=C$.
+
+\begin{lemma}[Ideal masses]\label{lem:ac:ideal}
+Let $1\le Z<z_0$ and $Q>0$ with $QC(Z)<1$. Then
+\[
+ \Phi(Z,Q)\le\frac{e^2\norm\nu_\infty}{1-\kappa_Z}\Big(1+\frac{\norm\nu_\infty\,Q}{(1-\kappa_Z)(1-QC(Z))}\Big)<\infty .
+\]
+For every ray, every $n\ge0$, $l_0\ge0$, $1\le Z'\le Z$ and $0<Q'\le Q$:
+\begin{enumerate}[label=(\roman*)]
+\item the $\mathrm{mass}_{Z',Q'}$ of the prefixes with at least $n$ gates is at most $(Z/Z')^{-n}\Phi(Z,Q)$, and that of the prefixes with at least $l_0$ plane passes is at most $(Q/Q')^{-l_0}\Phi(Z,Q)$;
+\item the same bounds hold for the walks stopped on \emph{arriving} at their $(n+1)$-st gate, weighted by their first $n$ gates and their plane passes; and, with $l_0$ in place of the plane count, for the walks stopped on first reaching time distance $l_0+1$ from $\tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Within one unit slab, parametrize by the phase $\vartheta\in[0,1]$ and the direction. The mass of the walks from $(\vartheta,\sigma)$ with exactly $k$ gates in the slab and no plane is $((Z\mathcal J)^k\mathbf 1)(\vartheta,\sigma)$, where $\mathbf 1=(1,1)$. Indeed, the first gate is at phase $\vartheta'$ with density $2e^{-2\abs{\vartheta-\vartheta'}}$; the two opposite exits continue in the same direction with weight $3/5$ each, and the sibling reverses with weight $2/5$. This is the kernel of $\mathcal J$ in \cref{lem:ac:slab}, and the Poisson process restarts at each gate. Similarly, the mass of the walks from $(\vartheta,\sigma)$ that reach a plane, counted on arrival, is $\nu_Z(\vartheta,\sigma)$, because $b_0$ is the probability of reaching the boundary of the slab before the next gate. Since $\nu=b_0+\mathcal J\nu\ge b_0\ge e^{-2}$, we get $(Z\mathcal J)^k\mathbf 1\le e^2\kappa_Z^k\nu$ and $(Z\mathcal J)^kb_0\le\kappa_Z^k\nu$. Hence the in-slab gate-prefix mass is at most $G:=e^2\norm\nu_\infty/(1-\kappa_Z)$ and $\norm{\nu_Z}_\infty\le\norm\nu_\infty/(1-\kappa_Z)$. After a plane pass the walk enters a slab at phase $0$ upwards or at phase $1$ downwards. From there its mass on reaching a plane is $C(Z)$. So the mass of the walks stopped right after their $l$-th pass is at most $\norm{\nu_Z}_\infty Q(QC(Z))^{l-1}$. Each prefix consists of some plane passes followed by in-slab gates, so $\Phi\le G(1+\sum_{l\ge1}\norm{\nu_Z}_\infty Q(QC(Z))^{l-1})$, which is the bound. (i) holds because $\mathrm{wt}_{Z',Q'}(\varpi)=(Z/Z')^{-n(\varpi)}(Q/Q')^{-l(\varpi)}\mathrm{wt}_{Z,Q}(\varpi)$, where $n(\varpi),l(\varpi)$ are the numbers of gates and plane passes of $\varpi$, and both ratios are at least one. (ii) A walk stopped on arriving at its $(n+1)$-st gate determines the prefix up to its last earlier event, with the same weight. That prefix has $n$ gates, and the probability that the next event is a gate is at most one. So the mass is at most that of the prefixes with $n$ gates. A walk first reaching time distance $l_0+1$ from $\tau$ has passed at least $l_0$ distinct planes, so the prefix up to its last earlier event has at least $l_0$ plane passes, and the same argument applies.
+\end{proof}
+
+\begin{lemma}[Ideal side test]\label{lem:ac:ideal-side}
+Let $D_*,W_*\in\N$ with $W_*\ge2$, and $0<v'<1$. Consider the following \emph{ideal side tree} from a ray $(\tau,\sigma)$ of depth $0$. A ray of depth $k$ meets, in its direction, gates at rate $2$ and planes. Each plane is measured independently with probability $1-v'$, and then the ray is \emph{cut}. If the ray reaches time distance $W_*$ from the root time $\tau$ before any event that ends it, it is \emph{open}. If it first meets a gate and $k=D_*$, it is open. If it first meets a gate $c$ and $k<D_*$, then $c$ has three \emph{child rays} of depth $k+1$, on the three legs of $c$ other than the one the ray arrived on; their directions are as in the ideal walk. Gate cores are independent and uniform. A ray is \emph{certified} if it is cut, or if it meets a gate $c$ whose arrival leg is pure in $\mathcal G_{U_c}$ pinned on the legs of its certified children. The children's axes are $Z$ for cut children and the certified axes otherwise. Then, for $1\le Z<z_0$ and $Q\ge v'$ with $QC(Z)<1$,
+\[
+ \Pr(\text{the root ray is not certified})\le\mathrm{mass}_{1,v'}(\mathcal S_{D_*,W_*})\le\Phi(Z,Q)\big(Z^{-D_*}+(Q/v')^{-(W_*-1)}\big),
+\]
+where $\mathcal S_{D_*,W_*}$ consists of the ideal walks from $(\tau,\sigma)$ stopped on arriving at their $(D_*+1)$-st gate or on first reaching time distance $W_*$ from $\tau$, weighted as in \cref{lem:ac:ideal}(ii).
+\end{lemma}
+
+\begin{proof}
+Let $f$ be the probability that a ray is not certified, as a function of the ray and its depth. If the ray meets a gate $c$ at depth $k<D_*$, the core of $c$ is independent of the subtrees of its children. By \cref{lem:ac:gate-law} and the bound $h(a,b,c)\le(2a+3b+3c)/5$, the conditional probability that $c$ fails, given the subtrees, is at most $\frac25\one_{\rm sib}+\frac35\one_{\rm opp}+\frac35\one_{\rm opp'}$, where $\one$ marks a child that is not certified. Taking expectations, the first event of the ray gives the recursion $f\le\Pr(\text{open})+\E[\one_{\text{gate},k<D_*}\sum_{\text{children}}w\,f(\text{child})]$, in which passing a plane has probability $v'$. Here $w$ is the exit weight of the child: $2/5$ for the child on the same side of $c$ as the arrival leg, which reverses direction, and $3/5$ for the two others. The children are independent given $c$, and each is again a ray of the same kind, from its own starting point but with the window still measured from $\tau$. Unfolding the finite recursion expresses the bound as a sum over the ideal walks from $(\tau,\sigma)$ that end at an open ray, each weighted by its exit weights and by $v'$ per plane pass. This is the first inequality. The second is \cref{lem:ac:ideal}(ii) with $Z'=1$, $Q'=v'$, $n=D_*$ and $l_0=W_*-1$.
+\end{proof}
+
+\paragraph{Exploring the geometry.}
+
+Represent the $L$ ordered draws of a layer $s$ as $L$ independent pairs $(e,\theta)$, where $e$ has law $\mu_L$ and $\theta$ is uniform on $(s-1,s)$, listed in increasing order of $\theta$. Sorting by independent uniform keys is a uniform random permutation independent of the pairs, so the list of pairs is i.i.d.\ with law $\mu_L$, as in \cref{def:block-circuit}. The gate of a draw acts at time $\theta$. The cores are independent of the geometry.
+
+An \emph{exploration} reveals the geometry by \emph{queries}. Each query is chosen as a function of the answers to the previous ones.
+\begin{itemize}
+\item A \emph{wire query} $(x,I)$ names a site $x$ and an open interval $I$ inside one layer interval $(s-1,s)$, with a direction. Its answer is the first draw of layer $s$ in that direction that contains $x$ and has its time in $I$, given as a time $\theta'$ and a partner $y$; or the answer is ``none''. It \emph{reveals} the draw (if any) and the \emph{void} on $x$: the part of $I$ before $\theta'$, or all of $I$.
+\item A \emph{plane query} $(x,s)$ reveals whether $x\in M_s$.
+\end{itemize}
+A wire query $(x,I)$ is \emph{fresh} if $I$ is disjoint from every void previously revealed on $x$ and contains no time of a previously revealed draw containing $x$. A plane query is fresh if it was not asked before. In the \emph{ideal model}, a wire query is answered by the first point of a rate-$2$ Poisson process on $I$ in the given direction, with a partner drawn from $K_L(x,\cdot)$. A plane query is answered by an independent Bernoulli variable with $\Pr(x\in M_s)=m/L$. All answers are independent given the queries.
+
+\begin{lemma}[Comparison with the ideal model]\label{lem:ac:compare}
+Consider an exploration whose queries are all fresh. Let $M\le L/4$. Suppose that, for every possible answer sequence, at the end each layer has at most $M$ revealed draws, at most $M$ queried planes and revealed voids of total length at most $M$, and that at most $M$ sites carry a revealed void. Put $b=b_L(M)$. Split the queries into an initial block and a final block. Let $S',K',n_{\rm q}'$ be the total void length, the number of revealed draws and the number of plane queries of the final block. Then, conditionally on the answers to the initial block, the law of the answers to the final block has a density with respect to its law in the ideal model that is at most
+\[
+ \exp\big(3bS'+8M(S'+K'+n_{\rm q}')/L\big).
+\]
+Consequently $\E[F\mid\text{initial answers}]\le e^{3bS'_{\max}+8M(S'_{\max}+K'_{\max}+n'_{{\rm q},\max})/L}\,\E^{\rm id}[F]$ for every nonnegative function $F$ of all the answers, where the maxima are over the possible final blocks.
+\end{lemma}
+
+\begin{proof}
+Fix a layer $s$. Let $k,\varsigma,n_{\rm q}$ be its numbers of revealed draws, revealed void length and plane queries after the initial block, and $k',\varsigma',n_{\rm q}'$ the additions in the final block. For a fixed answer sequence, the event that the geometry produces it is the following. The revealed draws of layer $s$ are among its $L$ draws; the other draws avoid the revealed voids $V_s$, in the sense that none of them contains a site $x$ at a time in a void revealed on $x$; and the flags are as revealed. Freshness makes these conditions consistent with the answers, and different layers are independent. Let $h(V)$ be the probability that one draw meets $V$. The density of the full answer sequence in layer $s$ is at most (with equality when the revealed draws avoid the revealed voids, and $0$ otherwise)
+\[
+ (L)_{k+k'}\prod_{\text{revealed}}\mu_L(e)\,\dd\theta\cdot(1-h(V_s'))^{L-k-k'}\cdot\frac{(m)_{j_1}(L-m)_{j_0}}{(L)_{n_{\rm q}+n_{\rm q}'}},
+\]
+where $V'_s$ is the final void set and $j_0+j_1=n_{\rm q}+n_{\rm q}'$ counts the unmeasured and measured answers. For the initial block the analogous expression is an equality, since its answers were produced by the geometry. Dividing, the conditional density is at most the quotient of the two expressions. We bound it factor by factor against the ideal density, which is $\prod2K_L(x,y)\,\dd\theta\cdot e^{-2\varsigma'}\cdot\prod(\text{Bernoulli})$ over the new answers.
+
+\emph{Draws.} $(L)_{k+k'}/(L)_k\le L^{k'}$, and $L\mu_L(\{x,y\})=2K_L(x,y)$.
+
+\emph{Voids.} At time $\theta$ let $V(\theta)$ and $V'(\theta)$ be the sets of sites carrying an initial or a final void. Then $h(V'_s)-h(V_s)$ is the probability that a draw meets $V'\setminus V$ but not $V$. For $x\in V'(\theta)\setminus V(\theta)$ the draw contains $x$ and avoids $V(\theta)$ with probability $\frac2L(1-K_L(x,V(\theta)))\ge\frac2L(1-b)$. Draws with both ends in $V'(\theta)\setminus V(\theta)$ have total probability at most $\frac1L\abs{V'(\theta)\setminus V(\theta)}\,b$. Integrating over $\theta$, $h(V'_s)-h(V_s)\ge\frac2L\varsigma'(1-\frac32b)$. Also $h(V_s)\le\frac2L\varsigma\le\frac12$. Writing $1-h(V'_s)=(1-h(V_s))(1-\eta)$ with $\eta\ge h(V_s')-h(V_s)$, we get
+\[
+ \frac{(1-h(V'_s))^{L-k-k'}}{(1-h(V_s))^{L-k}}\le(1-\eta)^{L-k-k'}(1-h(V_s))^{-k'}\le\exp\Big(-2\varsigma'+3b\varsigma'+\frac{2\varsigma'(k+k')}L+\frac{4\varsigma k'}L\Big),
+\]
+using $(1-h)^{-1}\le e^{2h}$ for $h\le\frac12$.
+
+\emph{Flags.} The conditional probability of the new flags is a ratio of falling factorials. Each new factor is at most $m/(L-n_{\rm q}-n_{\rm q}')$ or $(L-m)/(L-n_{\rm q}-n_{\rm q}')$. So the ratio to the Bernoulli probabilities is at most $(1-(n_{\rm q}+n_{\rm q}')/L)^{-n_{\rm q}'}\le e^{2n_{\rm q}'(n_{\rm q}+n_{\rm q}')/L}$.
+
+Multiply over layers. Use $k+k'\le M$, $\varsigma\le M$, $n_{\rm q}+n_{\rm q}'\le M$, and $\sum_s \varsigma'_s=S'$, $\sum_sk'_s=K'$, $\sum_sn'_{{\rm q},s}=n_{\rm q}'$.
+\end{proof}
+
+\paragraph{The spanning-path estimate.}
+
+\begin{proposition}[Spanning-path estimate]\label{prop:ac:spanning}
+Let $p_0<p<1$. There are constants $\beta_0\in(0,\frac14]$, $A_0,c>0$ and $C<\infty$, depending only on $p$, with the following property. Consider the Clifford circuit at full budget with $m=\lfloor pL\rfloor$ and an arbitrary pair law $\mu_L$ on the unordered pairs of $\Z_L$ in which each site has probability $2/L$. Let $t\ge1$ and $L\ge4$ satisfy
+\[
+ b_L(A_0t)\le\beta_0\qquad\text{and}\qquad A_0t\le\beta_0L .
+\]
+Then $\E H_t\le CLe^{-ct}$. In particular $\Pr(H_t\ge1)\le CLe^{-ct}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 0: constants.} Let $z_0$ and $C(\cdot)$ be as in \cref{lem:ac:ideal}, so that $C(1)$ is the exit sum of \cref{lem:ac:slab} and $p_0=1-C(1)^{-1}$. Put $v_*=\frac12(1-p+C(1)^{-1})$, so that $1-p<v_*<C(1)^{-1}$. By continuity of $C(\cdot)$ at $1$, choose $Z_*\in(1,\min(z_0,2))$ with $\Theta:=v_*C(Z_*)<1$, and put $y_*=\Theta^{-1/2}$ and $\Phi_*=\Phi(Z_*,v_*y_*)$. This is finite by \cref{lem:ac:ideal}, since $v_*y_*C(Z_*)=\Theta^{1/2}<1$. Write $Z_*=z_{\rm m}z_{\rm s}$ with $z_{\rm m}=z_{\rm s}=Z_*^{1/2}$, and put $\lambda_0=5/2$ (so $1/w\le\lambda_0$ for both weights) and $\xi_*=\min(z_{\rm m},y_*)>1$. Choose $\delta>0$ with $1+5\delta\le z_{\rm s}^{1/2}$. Then choose $D_*,W_*\in\N$, $W_*\ge2$, with
+\[
+ \delta_0:=2\Phi_*\big(z_{\rm m}^{-D_*}+y_*^{-(W_*-1)}\big)\le\delta .
+\]
+Put $Q_{\rm s}=3^{D_*+1}(4W_*+4)$ and $A_0=2\cdot3^{D_*+2}(2W_*+2)$. Finally choose $\beta_0\in(0,\frac14]$ so small that, with $\varepsilon:=22\beta_0$ and $\rho:=2\cdot3^{D_*+1}\beta_0$,
+\[
+ e^{Q_{\rm s}\varepsilon}\le2,\qquad
+ z_1:=\big(1+(\lambda_0^4-1)\beta_0\big)\big(1+\lambda_0^3\rho\big)e^{\varepsilon}\le z_{\rm s}^{1/2},\qquad
+ (1-p+\beta_0)e^{\varepsilon}\le v_* .
+\]
+All of these depend only on $p$. Assume the hypotheses on $t,L$. If $t<2W_*+6$, then $\E H_t\le L\le Le^{c(2W_*+6)}e^{-ct}$, which is covered by enlarging $C$. So let $t\ge2W_*+6$, and put $s_0=\lfloor t/2\rfloor$ and $N=\lfloor t/2\rfloor-W_*-2\ge1$.
+
+\emph{Step 1: reduction to capped walks.} Fix the geometry and the labels, and a feasible record. By \cref{lem:ac:closure}(ii), $H_t$ is at most the number of sites $x$ such that the segment $e_x$ of $x$ containing time $s_0$ is an edge of $\mathcal N\setminus\Sigma^\infty$ whose component contains an output terminal. For such $x$ there is a simple path in $\mathcal N\setminus\Sigma^\infty$ (no vertex repeated) that starts with $e_x$ and ends at an output terminal. Follow it from time $s_0$ on $x$. It moves along wires in a direction $\sigma_0\in\{\pm1\}$, passes the planes inside its segments, and at each gate leaves by one of the three other legs. It is therefore the walk with some exit sequence $c$, in the sense below. Since it ends at time $t$, it passes at least $t-s_0-1>N$ planes. We stop it at its $N$-th gate arrival or its $N$-th plane pass, whichever comes first; call this the \emph{capped walk}. Before the cap the walk has passed fewer than $N$ planes, so all its gates have times in $(s_0-N-1,s_0+N+1)$. Hence $[\theta-W_*,\theta+W_*]\subset(0,t)$ for each such gate time $\theta$. Let $\mathsf R(x,\sigma_0,c)$ be the event that the capped walk with exits $c$ from $(x,s_0,\sigma_0)$ exists, is simple, passes only unmeasured planes, and that every segment it meets (including the one on which it is stopped) is an edge of $\mathcal N\setminus\Sigma^\infty$. Here \emph{simple} means that the walk meets no gate twice and traverses no part of a segment twice, the starting point $(x,s_0)$ counting as already used; a capped walk cut from a path as above has this property. Then
+\begin{equation}\label{eq:ac:union}
+ \E H_t\le\sum_{x\in\Z_L}\ \sum_{\sigma_0=\pm1}\ \sum_{c}\Pr\big(\mathsf R(x,\sigma_0,c)\big),
+\end{equation}
+where $c$ runs over the exit sequences of length at most $N$. A capped walk determines its exit sequence, which gives \eqref{eq:ac:union}. Every term is a function of the geometry and the labels only: the initial pins of \cref{def:ac:closure} use the axis $Z$ whatever the outcome, so $\Sigma^\infty$ does not depend on the record. A feasible record exists, since $\sum_{\mathbf m}K_{\mathbf m}^\dagger K_{\mathbf m}=I$. So the record plays no further role.
+
+\emph{Step 2: the exploration.} Fix $(x,\sigma_0,c)$. The following exploration is a deterministic function of the geometry and of the cores of the draws it names.
+
+\textit{Primary phase.} For each site keep a closed \emph{revealed set} of times; initially it is $\{s_0\}$ on $x$ and empty elsewhere. The current state is a site $u$, a time $\tau$ and a direction $\sigma$, starting from $(x,s_0,\sigma_0)$. Repeat the following. Let $I$ be the open interval from $\tau$, in direction $\sigma$, to the nearer of the end, in direction $\sigma$, of the layer interval that the walk occupies just after $\tau$, and the first point of the revealed set of $u$ beyond $\tau$. Ask the wire query $(u,I)$.
+\begin{itemize}
+\item If a draw is found at $\theta'$ with partner $y$, add $\theta'$ to the revealed sets of $u$ and $y$, and the void to that of $u$. This is a gate of the walk. If it is the $N$-th gate, stop: \emph{success, capped at a gate}. Otherwise apply the next exit: $\mathrm o$ keeps $(u,\sigma)$; $\mathrm o'$ moves to $u\leftarrow y$; $\mathrm s$ moves to $u\leftarrow y$ and reverses $\sigma$. Set $\tau\leftarrow\theta'$.
+\item If no draw is found and $I$ ended at a point of the revealed set of $u$, stop: \emph{failure}. The walk would return to an event or a segment it has already used, so it is not simple.
+\item Otherwise $I$ ended at a plane $s'$. Add $I$ and $s'$ to the revealed set of $u$, and ask the plane query $(u,s')$. If $u\in M_{s'}$, stop: \emph{failure}. Otherwise this is a plane pass. If it is the $N$-th, stop: \emph{success, capped at a plane}. Otherwise set $\tau\leftarrow s'$.
+\end{itemize}
+One more rule takes precedence: if the exits of $c$ are exhausted at a gate that is not the $N$-th, or the walk is capped before all exits of $c$ are used, stop: \emph{failure}. So on success the exit sequence of the capped walk is exactly $c$.
+Every query asked is fresh, by the choice of $I$. If $\mathsf R(x,\sigma_0,c)$ occurs, the primary phase ends with success and its gates and planes are those of the capped walk. Each gate $g$ of the walk records its partner, the site of $g$ other than the one on which the walk arrived. Count the start site and each recorded partner as one \emph{birth}, let $b_z$ be the number of births at $z$, and put $r=\sum_z(b_z-1)_+$. The \emph{centres} are the gates of the walk except a final gate at which the walk is capped. A centre $g$ has two \emph{ports}: its two legs not used by the walk. Each port lies on a site and points away from $g$ along that wire, in the direction of the leg.
+
+\textit{Structure of a singly born site.} Let $b_z=1$. The walk is on $z$ only during runs that begin at a birth of $z$ (the start, or a gate at which it moved to $z$), and keeps its direction during a run. So the primary revealed set of $z$ is either a single gate time (the walk passed a gate with partner $z$ without moving to $z$) or one interval from the birth to the point where the walk left $z$ or stopped. Every port on $z$ points away from this set. Indeed, consider a walk arriving on site $u$ in direction $\sigma$ at a gate $\{u,z\}$. Exit $\mathrm o$ leaves both ports on $z$, pointing in the two directions from a single point. Exit $\mathrm o'$ leaves a port on $z$ pointing in direction $-\sigma$, while the run on $z$ proceeds in direction $\sigma$. Exit $\mathrm s$ leaves a port on $z$ pointing in direction $\sigma$, while the run proceeds in direction $-\sigma$. A gate at which a run on $z$ ends leaves a port on $z$ pointing in the direction of the run, beyond its end. Gates passed with exit $\mathrm o$ during a run have both ports on the partner. In all cases a site carries at most two ports per birth. So the number of centres with a port on a site $z$ with $b_z\ge2$ is at most $\sum_{z:b_z\ge2}2b_z\le4r$.
+
+\textit{Side phase.} A centre is \emph{initially exempt} if one of its ports lies on a site $z$ with $b_z\ge2$. Let $\mathcal R$, the \emph{recorded set}, be the set of born sites. Process the centres in the order of the walk. Centre $i$, with gate $g_i$ at time $\theta_i$, is skipped if it is exempt (initially, or flagged below). Otherwise run its \emph{side tree}, with window $[\theta_i-W_*,\theta_i+W_*]$ and depth cap $D_*$. Its root rays are the two ports, at depth $0$. A ray on site $z$ from time $\tau$ in direction $\sigma$, of depth $k$, is followed by wire queries layer by layer and a plane query at each plane, until one of the following happens.
+\begin{itemize}
+\item A measured plane: the ray is \emph{cut}.
+\item The window boundary: the ray is \emph{open}.
+\item A draw at $\theta'$ with partner $y$. If $y\in\mathcal R$, \emph{abort} centre $i$: stop its side tree. If $y$ is a born site, flag as exempt every later centre with a port on $y$. If $y\notin\mathcal R$, add $y$ to $\mathcal R$. Then the ray is open if $k=D_*$. Otherwise it \emph{leads to} the gate $c$ of this draw, which gets three child rays of depth $k+1$: on $z$ from $\theta'$ in direction $\sigma$, and on $y$ from $\theta'$ in directions $\sigma$ and $-\sigma$.
+\end{itemize}
+Rays are processed depth first. If centre $i$ is not aborted, its rays are \emph{certified} bottom-up. A cut ray is certified with axis $Z$. A ray leading to $c$ is certified with axis $A$ if the leg of $c$ on which the ray arrives is pure, with axis $A$, in $\mathcal G_{U_c}$ pinned with the axes of the certified child rays. This uses the cores of the gates of the side tree. Centre $i$ \emph{succeeds} if both root rays are certified, and otherwise it \emph{fails}. Put $X_i=w_i$ if centre $i$ succeeds, where $w_i\in\{2/5,3/5\}$ is the weight of the exit of the walk at $g_i$. Put $X_i=1$ if centre $i$ is exempt, aborted or fails.
+
+\emph{Step 3: freshness and disjointness.} We claim that every query of the exploration is fresh, and that no gate of a non-aborted side tree is a gate of the walk or of another side tree. Every revealed draw has both its sites in $\mathcal R$, and every revealed void or plane lies on a site of $\mathcal R$. A site enters $\mathcal R$ only when it is born or found as a new partner. Child rays on a new partner $y$ start at the draw that introduced $y$ and go in opposite directions. Any later draw with partner $y$ aborts, and continuations along a ray are monotone. So the queries on sites added during a side tree are fresh.
+
+It remains to consider root rays and their continuations, which lie on singly born sites $z$ (exempt centres are skipped). By the structure of singly born sites they avoid the primary revealed set of $z$. Two root rays on the same site $z$ belong either to one centre and point in opposite directions from one point, or to the two centres at the two ends of the run on $z$ and lie beyond opposite ends of it. A side tree can reveal anything else on $z$ only through a draw with partner $z\in\mathcal R$. That aborts it and flags every later centre with a port on $z$.
+
+Finally, a draw found by a non-aborted side tree has a partner not in $\mathcal R$ when it is found. So it is neither a gate of the walk, whose sites are born, nor a gate of an earlier side tree.
+
+\emph{Step 4: integrating the cores of the walk.} Suppose $\mathsf R(x,\sigma_0,c)$ occurs, and let $i$ be a centre that succeeds. The capped walk is a path in $\mathcal N\setminus\Sigma^\infty$ through $g_i$. By construction of the side tree, each port of $g_i$ is either a cut leg, or lies on an edge to the arrival leg of a gate $c$ such that this leg is certified, in the sense of \cref{def:ac:cert}. The certificate assigns to each child leg cut, open, or the certificate of its child ray. By \cref{lem:ac:passage}, the event $E_i$ that the entry leg of $g_i$ is not pure in $\mathcal G_{U_{g_i}}$ pinned on its ports with the certified axes occurs. Let $\mathfrak G$ be generated by the geometry and by the cores of all draws that are not gates of the walk. The success of the primary phase, the centres, the exemptions, the aborts, the certified axes and hence all $X_i$ are $\mathfrak G$-measurable (Step 3). Given $\mathfrak G$, the cores of the gates of the walk are independent and uniform. By \cref{lem:ac:passage} each $E_i$ has conditional probability $w_i$, and these events are independent. Therefore
+\begin{equation}\label{eq:ac:Xi}
+ \Pr\big(\mathsf R(x,\sigma_0,c)\big)\le\E\Big[\one_{\rm succ}\prod_{i}X_i\Big],
+\end{equation}
+where $\one_{\rm succ}$ is the indicator that the primary phase succeeds.
+
+\emph{Step 5: the side trees.} We first record the sizes involved. A side tree has at most $3^{D_*+1}$ rays, each of time length at most $2W_*$. So it makes at most $Q_{\rm s}$ queries, reveals at most $3^{D_*+1}$ draws, and reveals void of total length at most $3^{D_*+1}\cdot2W_*$. The walk reveals at most $N$ draws, void of length at most $2N+1$, and at most $N$ planes. Hence all the totals in \cref{lem:ac:compare} are at most $M:=3^{D_*+2}(2W_*+2)(2N+1)\le A_0t\le\beta_0L\le L/4$, and $b:=b_L(M)\le\beta_0$.
+
+Let $\mathcal F_0$ be generated by the answers of the primary phase. Let $\mathcal F_i$ be generated by $\mathcal F_{i-1}$, the answers of the side tree of centre $i$ and the cores of its gates. Let centre $i$ be tested, that is, not exempt when its turn comes; this is $\mathcal F_{i-1}$-measurable. Apply \cref{lem:ac:compare} with the side tree of centre $i$ as the final block. Its error is at most $Q_{\rm s}(3b+8M/L)\le Q_{\rm s}\varepsilon$, so densities are inflated by at most $2$. The cores of its gates are independent and uniform under both models. In the ideal model, abort requires that some found partner, drawn from $K_L(z,\cdot)$, falls in a set of at most $M$ sites. This has probability at most $3^{D_*+1}b$. On the event of no abort, the ideal side tree is the ideal side tree of \cref{lem:ac:ideal-side} for each root ray, with $v'=v_L:=1-m/L\le1-p+\beta_0\le v_*$. Here we used $L\ge A_0/\beta_0$, so $1/L\le\beta_0$. By \cref{lem:ac:ideal-side}, applied to each root ray with $Z=z_{\rm m}$ and $Q=v_*y_*$, its failure probability is at most $\delta_0/2$ each. Hence
+\[
+ \Pr(\text{abort}_i\mid\mathcal F_{i-1})\le2\cdot3^{D_*+1}b\le\rho,\qquad \Pr(\text{fail}_i\cap\text{no abort}_i\mid\mathcal F_{i-1})\le2\delta_0 .
+\]
+Let $a_i=w_i+2\delta_0$, let $J_i$ be the indicator of an abort at a tested centre $i$, and put $Y_i=(X_i/a_i)\lambda_0^{2J_i}$ for tested centres and $Y_i=1$ otherwise. On an abort $Y_i=\lambda_0^2/a_i\le\lambda_0^3$. Without an abort $Y_i\le(w_i+\one_{\rm fail_i})/a_i$. Hence
+\[
+ \E[Y_i\mid\mathcal F_{i-1}]\le\frac{w_i+2\delta_0}{a_i}+\lambda_0^3\rho=1+\lambda_0^3\rho .
+\]
+An abort flags at most two centres. A born site in the flagged position is singly born, since otherwise its centres are already exempt, and it carries at most two ports. Every exempt or flagged centre has $X_i=1\le\lambda_0a_i$. So pathwise
+\[
+ \prod_iX_i\le\Big(\prod_ia_i\Big)\lambda_0^{4r}\prod_iY_i ,
+\]
+and by the tower property $\E[\prod_iY_i\mid\mathcal F_0]\le(1+\lambda_0^3\rho)^{n_c}$, where $n_c\le N$ is the number of centres. With \eqref{eq:ac:Xi},
+\begin{equation}\label{eq:ac:primary}
+ \Pr\big(\mathsf R(x,\sigma_0,c)\big)\le\E\Big[\one_{\rm succ}\prod_ia_i\,\lambda_0^{4r}(1+\lambda_0^3\rho)^{n_c}\Big].
+\end{equation}
+
+\emph{Step 6: the walk.} The right side of \eqref{eq:ac:primary} is a function of the primary answers. Let the primary phase have $n$ gates and $l$ plane passes. It makes at most $n+l+2$ queries, reveals $n$ draws and void of length at most $n+l+1$, and asks at most $l+1$ planes. By \cref{lem:ac:compare}, with the whole primary phase as the final block, it is at most
+\[
+ \E^{\rm id}\Big[\one_{\rm succ}\prod_ia_i\,\lambda_0^{4r}(1+\lambda_0^3\rho)^{n_c}e^{\varepsilon(n+l+1)}\Big],
+\]
+since $3b(n+l+1)+8M(2n+2l+2)/L\le\varepsilon(n+l+1)$.
+
+In the ideal model, compare the primary phase with the \emph{free walk}, which asks the same queries but never truncates an interval at the revealed set. Couple them through the Poisson points on the longer intervals. Then the two agree as long as the truncated query finds a draw, and otherwise the primary phase fails. So $\one_{\rm succ}$ is at most the indicator that the free walk passes only unmeasured planes up to its cap, and the quantities in the expectation coincide on success. In the free walk, the gate times, directions and plane flags do not depend on the partner labels. Given them, the label of each new partner is drawn from $K_L(u,\cdot)$, where $u$ is the current site. It falls on one of the at most $N+1$ born sites with probability at most $b$. Hence $\E[\lambda_0^{4r}\mid\text{times, flags}]\le(1+(\lambda_0^4-1)b)^n$.
+
+Collecting the factors: each centre contributes $a_iz_1\le w_i(1+5\delta)z_1\le w_iz_{\rm s}$, using $a_i=w_i+2\delta_0\le w_i(1+5\delta)$. The final gate, if any, contributes $z_1\le2$. Each plane pass contributes its unmeasured probability $v_L$ times $e^{\varepsilon}$, and $v_Le^{\varepsilon}\le v_*$. There is an overall factor $e^{\varepsilon}\le2$. The free walk in the ideal model is the ideal walk from the ray $(s_0,\sigma_0)$, followed on the sites given by the exits. Summing over $c$ therefore gives at most $4$ times the $\mathrm{mass}_{z_{\rm s},v_*}$ of the ideal walks stopped on arriving at their $N$-th gate (weighted by their first $N-1$ gates) or right after their $N$-th plane pass. By \cref{lem:ac:ideal} with $Z=Z_*$, $Z'=z_{\rm s}$ (so $Z/Z'=z_{\rm m}$), $Q=v_*y_*$ and $Q'=v_*$, this mass is at most $\Phi_*(z_{\rm m}^{-(N-1)}+y_*^{-N})\le2\Phi_*\xi_*^{-(N-1)}$. So
+\[
+ \sum_c\Pr\big(\mathsf R(x,\sigma_0,c)\big)\le8\Phi_*\xi_*^{-(N-1)} .
+\]
+
+\emph{Step 7: conclusion.} By \eqref{eq:ac:union}, $\E H_t\le16L\Phi_*\xi_*^{-(N-1)}$. Since $N-1\ge t/2-W_*-4$, this is $CLe^{-ct}$ with $c=\frac12\ln\xi_*$ and $C=16\Phi_*\xi_*^{W_*+4}$, enlarged as in Step 0. Finally $\Pr(H_t\ge1)\le\E H_t$.
+\end{proof}
+
+\begin{remark}[What the proof uses]\label{rem:ac:spanning-uses}
+The Clifford structure enters only through \cref{lem:ac:gate-law}: in the weights $2/5,3/5$ of the cores of the walk, and in the linear bound on the side trees. The pair law enters only through the incidence $2/L$, which fixes the rate $2$, and through $b_L$. The full budget enters through the rate $2$ in \cref{lem:ac:slab}.
+\end{remark}
+
+\begin{corollary}[Entropy density for $0\le\alpha\le1$]\label{cor:ac:density-le-one}
+Consider the Clifford circuit at full budget with $m=\lfloor pL\rfloor$, where $p_0<p<1$, and let $0\le\alpha\le1$. Let $c,C$ be as in \cref{prop:ac:spanning}. For every $D_0<\infty$ there is $L_0$ such that $\E H_t\le CLe^{-ct}$ for all $L\ge L_0$ and all $1\le t\le D_0\ln L$.
+\end{corollary}
+
+\begin{proof}
+Let $\beta_0,A_0$ be as in \cref{prop:ac:spanning}. Each site lies in a draw with probability $2/L$. By \cref{lem:ac:diffuse}, $b_L(\lceil A_0D_0\ln L\rceil)\le\beta_0$ and $A_0D_0\ln L\le\beta_0L$ for large $L$. Since $b_L(M)$ is nondecreasing in $M$, the hypotheses of \cref{prop:ac:spanning} hold for every $1\le t\le D_0\ln L$.
+\end{proof}
+
+\paragraph{Exponents slightly above one.}
+
+For fixed $\alpha>1$, the partner of a site lies within distance $M$ with probability $S_M(\alpha)/H_L(\alpha)\ge S_M(\alpha)/\zeta(\alpha)$, which tends to one as $M\to\infty$. So the hypothesis $b_L(A_0t)\le\beta_0$ of \cref{prop:ac:spanning} fails for large $t$, uniformly in $L$. We therefore use the method of \cref{prop:ac:spanning} only on trees of a fixed size $N$, in a Poisson circuit made of the gates of span at most a fixed $R$. At that scale the partner law is diffuse when $\alpha$ is close to one. The remaining gates and measurements are rare. They are handled, together with the rare large clusters, by a coarse graining in which every step costs a small factor.
+
+\begin{definition}[Poisson circuits and local cuts]\label{def:ac:poisson}
+Let $\mathcal X$ be a finite set of sites, $\lambda\in(0,1]$, $q\in(0,1)$, and let $\varphi\ge0$ be a function on the unordered pairs of distinct sites with $\sum_y\varphi(\{x,y\})=2\lambda$ for every $x$. The \emph{Poisson circuit} with these parameters has as gates the points of a Poisson process on pairs $\times\,\R$ with intensity $\varphi(e)\,\dd\theta$. Each \emph{plane point} $(x,s)$, $x\in\mathcal X$, $s\in\Z$, is unmeasured independently with probability $q$. The cores of the gates are independent and uniform, and independent of everything else. Its partner kernel is $K(x,y)=\varphi(\{x,y\})/(2\lambda)$, and $b(M)$ is defined from $K$ as $b_L(M)$ in \cref{def:ac:partner}. A \emph{planted gate} is a fixed pair and time added to the gates, with an independent uniform core.
+
+The \emph{raw vertices} are the gates and the plane points. On each site, consecutive events (gate times on that site and integers) bound \emph{raw pieces}. Segments are defined as in \cref{def:wire-graph}, between consecutive gates on a site; a segment is \emph{unsplit} if it contains no measured plane point. The network $\mathcal N$ has the gates as vertices and the unsplit segments as edges, and certificates are defined as in \cref{def:ac:cert}. The \emph{depth} of a certificate is one if it assigns no leg a certificate, and otherwise one plus the largest depth of the certificates it uses. For $d,h\in\N$, a pair $(b,\ell)$ is \emph{$(d,h)$-certified} if it has a certificate of depth at most $d$ all of whose gates have times within $h$ of $\theta_b$, and such that the wire of every leg assigned \emph{cut} contains a measured plane point within time $h$ of $\theta_b$ before any gate. An unsplit segment is \emph{locally split} if one of its two end legs is $(d,h)$-certified. The \emph{locally cut graph} $\mathcal G(d,h)$ has as vertices the gates and the unmeasured plane points, and as edges the raw pieces of the unsplit segments that are not locally split. We write $\mathcal C(o)$ for the component of a vertex $o$.
+\end{definition}
+
+\begin{lemma}[Comparison for Poisson circuits]\label{lem:ac:poisson-compare}
+Consider a Poisson circuit, possibly with a planted gate, which counts as revealed from the start, and an exploration by fresh wire and plane queries as in \cref{lem:ac:compare}. In the ideal model, wire queries are answered as there, with partner law $K$, and plane queries by independent flags, unmeasured with probability $q$. Let $M\ge1$ be such that at every time at most $M$ sites carry a revealed void, and put $b=b(M)$. Split the queries into an initial and a final block, and let $\varsigma'$ be the void length revealed by the final block. Then, conditionally on the initial answers, the answers of the final block have a density with respect to the ideal model that is at most
+\[
+ \exp\big((2(1-\lambda)+3\lambda b)\varsigma'\big).
+\]
+Consequently $\E[F\mid\text{initial answers}]\le\E^{\rm id}\big[F\,e^{(2(1-\lambda)+3\lambda b)\varsigma'}\big]$ for every nonnegative function $F$ of all the answers, where the right side is the ideal expectation of the final block given the initial answers.
+\end{lemma}
+
+\begin{proof}
+For an answer sequence let $F$ be the set of pairs and times $(e,\theta)$ such that $e$ contains a site $x$ and $\theta$ lies in a void revealed on $x$. The geometry produces the answers if and only if every revealed gate other than the planted one is a point of the process, no point lies in $F$, and the flags are as revealed. By the independence properties of Poisson processes, the density of the answer sequence is therefore at most
+\[
+ \prod_{\text{revealed}}\varphi(e)\,\dd\theta\cdot e^{-\int_F\varphi(e)\dd\theta}\cdot\prod_{\text{flags}}\Pr(\text{flag}),
+\]
+with equality when no revealed gate lies in $F$, in particular for the initial block. Dividing, the conditional density of the final block is at most the same expression over the new answers, with $F$ replaced by $F'\setminus F$, where $F'$ belongs to the full sequence. New gates contribute $\varphi(\{x,y\})\,\dd\theta=2\lambda K(x,y)\dd\theta\le2K(x,y)\dd\theta$, the ideal density, and the flags have the ideal law. At time $\theta$ let $V(\theta)\subset V'(\theta)$ be the sets of sites carrying an initial or a final void, and $\Delta V(\theta)=V'(\theta)\setminus V(\theta)$. A pair at time $\theta$ lies in $F'\setminus F$ if and only if it meets $\Delta V(\theta)$ and not $V(\theta)$. For $x\in \Delta V(\theta)$ the pairs containing $x$ and avoiding $V(\theta)$ have $\varphi$-mass $2\lambda(1-K(x,V(\theta)))\ge2\lambda(1-b)$. The pairs inside $\Delta V(\theta)$ have mass $\lambda\sum_{x\in \Delta V(\theta)}K(x,\Delta V(\theta))\le\lambda\abs{\Delta V(\theta)}b$, and they are counted twice. Hence the mass at time $\theta$ is at least $2\lambda\abs{\Delta V(\theta)}(1-\frac32b)$, and $\int_{F'\setminus F}\varphi\ge2\lambda\varsigma'(1-\frac32b)$. The ideal void factor is $e^{-2\varsigma'}$, which gives the bound.
+\end{proof}
+
+\begin{proposition}[Finite trees]\label{prop:ac:finite-tree}
+Let $p_0<p<1$, let $D_*,W_*$ be as in Step~0 of the proof of \cref{prop:ac:spanning}, and put $d_*=D_*+1$. There are $\beta_A\in(0,\frac14]$, $C_A,C_2<\infty$ and $c_1>0$, depending only on $p$, with the following property. Consider a Poisson circuit with $q\le1-p+\beta_A$ and $1-\lambda\le\beta_A$. Let $N\ge2$ with $b(C_AN)\le\beta_A$, and let $\mathcal G=\mathcal G(d_*,W_*)$. Let $o$ be a fixed plane point or a planted gate. Then
+\[
+ \Pr\big(o\text{ is a vertex of }\mathcal G\text{ and }\abs{\mathcal C(o)}\ge N\big)\le C_2e^{-c_1N}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step A0: constants.} Take $v_*$, $Z_*$, $y_*$, $\Phi_*$, $z_{\rm m}$, $z_{\rm s}$, $\lambda_0$, $\delta$, $D_*$, $W_*$, $\delta_0$ and $Q_{\rm s}$ from Step~0 of the proof of \cref{prop:ac:spanning}; they depend only on $p$. Choose $\beta_A\in(0,\frac14]$ so small that, with $\varepsilon_A:=5\beta_A$ and $\rho_A:=2\cdot3^{D_*+1}\beta_A$,
+\[
+ e^{Q_{\rm s}\varepsilon_A}\le2,\qquad z_A:=\big(1+(\lambda_0^4-1)\beta_A\big)\big(1+\lambda_0^3\rho_A\big)e^{\varepsilon_A}\le z_{\rm s}^{1/2},\qquad(1-p+\beta_A)e^{\varepsilon_A}\le v_* ,
+\]
+and put $C_A=3^{D_*+3}(2W_*+2)$. Whenever $b\le\beta_A$ we have $2(1-\lambda)+3\lambda b\le\varepsilon_A$.
+
+\emph{Step A1: reduction to marked trees.} Let $V$ be the vertex set of $\mathcal G$, and assume $o\in V$. For $1\le k<N$ let $W_k$ be the number of $k$-element sets $S\subset V\setminus\{o\}$ such that $\mathcal G$ contains a tree with at most $N$ vertices that contains $o$ and $S$. If $\abs{\mathcal C(o)}\ge N$, then $\mathcal C(o)$ contains a tree with exactly $N$ vertices containing $o$ (remove leaves other than $o$ from a spanning tree), and every $k$-subset of its other vertices is counted, so $W_k\ge\binom{N-1}k$. For a counted $S$, the union $T_S$ of the paths from $o$ to the points of $S$ in such a tree is a tree in $\mathcal G$ with at most $N$ vertices whose leaves other than $o$ lie in $S$. Call such a pair $(T,S)$ a \emph{marked tree}. Then
+\[
+ \Pr\big(o\in V,\ \abs{\mathcal C(o)}\ge N\big)\le\binom{N-1}k^{-1}\E\#\{\text{marked trees}\}.
+\]
+We show below that $\E\#\{\text{marked trees}\}\le C_3^k$ with $C_3\ge1$ depending only on $p$. Taking $k=\lfloor(N-1)/(e^2C_3)\rfloor$ when this is at least one, $\binom{N-1}k\ge((N-1)/k)^k\ge(e^2C_3)^k$, and the probability is at most $e^{-2k}\le e^2\exp(-2(N-1)/(e^2C_3))$. Smaller $N$ are covered by the choice of $C_2$.
+
+\emph{Step A2: skeletons.} Root a marked tree $(T,S)$ at $o$. A vertex is \emph{distinguished} if it is $o$, lies in $S$, or has at least two children; the others, which have exactly one child, are \emph{ordinary}. All leaves other than $o$ lie in $S$, so at most $k-1$ vertices outside $S\cup\{o\}$ have two or more children, and there are $n_{\rm d}\le2k$ distinguished vertices. A gate has at most four incident edges of $T$ and a plane point at most two. A \emph{chain} is the path in $T$ from a distinguished vertex, through ordinary vertices, to the next distinguished vertex. The \emph{skeleton} of $(T,S)$ records the rooted tree of distinguished vertices, the type (gate or plane point) of each, whether it lies in $S$, and for each the legs (for a plane point: the directions) on which its chains leave, in a fixed order. There are at most $C_{\rm sk}^{n_{\rm d}}$ skeletons with $n_{\rm d}$ distinguished vertices, for an absolute constant $C_{\rm sk}$. A chain moves along wires in time. At an ordinary plane point it goes on; at an ordinary gate it leaves by one of the three other legs, according to an exit in $\{\mathrm o,\mathrm o',\mathrm s\}$ as in Step~1 of the proof of \cref{prop:ac:spanning}. Its \emph{data} are its exit sequence $c$ and, if it ends at a plane point, the number $l$ of ordinary plane points it passes. A chain ending at a gate ends on arriving at its first gate after $\abs c$ ordinary gates. Given the skeleton, $(T,S)$ is determined by the geometry and the data of its chains.
+
+\emph{Step A3: the exploration.} Fix a skeleton $\Xi$ with $n_{\rm d}$ distinguished vertices and data for its $n_{\rm d}-1$ chains, listed in depth-first order. We run the exploration of Step~2 of the proof of \cref{prop:ac:spanning}, with the following changes.
+
+\textit{Primary phase.} Initially the revealed set is $\{s_0\}$ on $x_0$ if $o=(x_0,s_0)$, and then the plane query $(x_0,s_0)$ is asked first (failure if measured); it is $\{\theta_0\}$ on both sites if $o$ is a planted gate at time $\theta_0$. The chains are explored one after the other, in depth-first order. A chain starts at its distinguished vertex, on the site and in the direction of its leg. It is explored by the wire and plane queries of Step~2, with the same truncation at revealed sets and the same failures, and it applies its exits at its first $\abs c$ gates. If it ends at a gate, it stops on arriving at its $(\abs c+1)$-st gate. If it ends at a plane point, it stops at its $(l+1)$-st plane pass, and fails if it meets a gate after its $\abs c$-th gate first. It also fails if it reaches its stopping point before it has used all its exits. So on success its gates and plane passes are exactly those prescribed by its data. When a chain stops at a gate, the partner of that gate is recorded. The phase also fails if it reveals more than $N$ gates and plane points. If $(T,S)$ is a marked tree with skeleton $\Xi$ and these data, the primary phase succeeds, because the vertices and raw pieces of a tree are distinct, and its gates and plane points are the vertices of $T$.
+
+\textit{Births and ports.} The \emph{births} are the sites of $o$ and the partners of all gates reached by chains, ordinary or distinguished; $b_z$ and $r=\sum_z(b_z-1)_+$ are as before. The \emph{centres} are the ordinary gates, and the \emph{ports} of a centre are its two legs not used by $T$.
+
+\textit{Structure of a singly born site.} Let $b_z=1$. A chain changes site only at an exit $\mathrm o'$ or $\mathrm s$, or by leaving a distinguished gate on its partner's site, and in both cases it moves to a site born at that gate. So chains are on $z$ only during runs that start at the birth of $z$ and keep their direction. At most two runs leave the birth point, in opposite directions; two occur only when the birth vertex is $o$ or a distinguished gate. A run passes ordinary gates with exit $\mathrm o$, ordinary plane points, and distinguished vertices on $z$; from such a vertex only the continuing leg on $z$ leads further along $z$. Hence the primary revealed set of $z$ is one closed interval containing the birth time. Ports on $z$ arise at an ordinary birth gate, where they point away from this interval by the case analysis of Step~2, and at an ordinary gate where a run leaves $z$, where the port on $z$ points beyond the end of the run. Distinguished vertices have no ports. So every port on $z$ points away from the primary revealed set of $z$. The same count shows that every site $z$ carries at most $2b_z$ ports, so at most $4r$ centres have a port on a site with $b_z\ge2$.
+
+\textit{Side phase.} Exactly as in Step~2, with the recorded set $\mathcal R$ equal to the set of born sites, window $W_*$ and depth cap $D_*$. We put $X_i=w_i$ if centre $i$ succeeds and $X_i=1$ otherwise.
+
+\emph{Step A4: freshness.} The argument of Step~3 applies verbatim, using the structure of singly born sites above. Every query is fresh, and no gate of a non-aborted side tree is a gate of $T$ or of another side tree.
+
+\emph{Step A5: the cores of the centres.} Let $(T,S)$ be a marked tree with skeleton $\Xi$ and the fixed data, and let $i$ be a centre that succeeds. As in Step~4, each port of $g_i$ is a cut leg witnessed within the window, or lies on an edge of $\mathcal N$ to a leg certified by the side tree. Suppose the entry leg of $g_i$ were pure in $\mathcal G_{U_{g_i}}$ pinned on its ports with these axes. Assigning \emph{open} to the exit leg, $(g_i,\text{entry leg})$ would have a certificate of depth at most $D_*+1=d_*$, with all gates within $W_*$ of $\theta_{g_i}$ and all cut legs witnessed within $W_*$. The segment entering $g_i$ would then be locally split, and the edge of $T$ entering $g_i$ would not be an edge of $\mathcal G$. Hence the event $E_i$ of Step~4 of the proof of \cref{prop:ac:spanning} occurs. Given the geometry, the flags and the cores of the gates other than the centres, the cores of the centres are independent and uniform, and $E_i$ has conditional probability $w_i$ by \eqref{eq:ac:pass-weights}. Therefore the probability that the marked tree exists is at most $\E[\one_{\rm succ}\prod_iX_i]$.
+
+\emph{Step A6: the side trees.} At every time at most $M:=C_AN$ sites carry a revealed void: the primary phase reveals at most $N$ gates and plane points, hence touches at most $2N+1$ sites, and each of the at most $N$ side trees at most $3^{D_*+1}$ further sites. So $b:=b(M)\le\beta_A$. We argue as in Step~5, with \cref{lem:ac:poisson-compare} in place of \cref{lem:ac:compare}. A side tree reveals void of length at most $3^{D_*+1}\cdot2W_*\le Q_{\rm s}$, so its conditional density is inflated by at most $e^{Q_{\rm s}\varepsilon_A}\le2$. In the ideal model it aborts with probability at most $3^{D_*+1}b$, and otherwise it is the ideal side tree of \cref{lem:ac:ideal-side} with $v'=q\le1-p+\beta_A\le v_*$, which fails with probability at most $\delta_0$. Together with the inflation, an abort has conditional probability at most $2\cdot3^{D_*+1}b\le\rho_A$ (the factor $2$ in $\rho_A$ is the inflation). The charging of Step~5, with $\rho_A$ in place of $\rho$, gives
+\begin{equation}\label{eq:ac:tree-primary}
+ \Pr(\text{the marked tree exists})\le\E\Big[\one_{\rm succ}\prod_ia_i\,\lambda_0^{4r}(1+\lambda_0^3\rho_A)^{n_c}\Big],
+\end{equation}
+with $a_i=w_i+2\delta_0$ and $n_c$ the number of centres.
+
+\emph{Step A7: the primary phase.} Let the primary phase reveal $n$ gates and $l$ plane passes. Its void consists of at most $n+l+n_{\rm d}$ stretches, each of length at most one, so by \cref{lem:ac:poisson-compare} the right side of \eqref{eq:ac:tree-primary} is at most the ideal expectation of the same quantity times $e^{\varepsilon_A(n+l+n_{\rm d})}$. In the ideal model, the primary phase succeeds only if the \emph{free} exploration, which never truncates at revealed sets, passes only unmeasured planes, and the two agree on success, as in Step~6. In the free exploration the times, directions and flags do not depend on the partner labels. Each partner is drawn from $K(z,\cdot)$, with $z$ the current site, and falls on one of the at most $N+2$ born sites with probability at most $b$. So $\E[\lambda_0^{4r}\mid\text{times, flags}]\le(1+(\lambda_0^4-1)b)^n$. Collecting factors: each centre contributes $a_iz_A\le w_iz_{\rm s}$, as in Step~6; each distinguished gate at most $z_A\le2$; each ordinary plane pass $qe^{\varepsilon_A}\le v_*$; each distinguished plane point at most one; each chain $e^{\varepsilon_A}\le2$. In the free exploration each chain is the ideal walk of \cref{lem:ac:ideal} from the ray at which it starts. Summed over its data, its weight is at most the $\mathrm{mass}_{z_{\rm s},v_*}$ of the ideal walks stopped on arriving at a gate, plus that of the ideal walks stopped on arriving at a plane, both weighted by their earlier gates and plane passes. As in the proof of \cref{lem:ac:ideal}(ii), each of these is at most the $\mathrm{mass}_{z_{\rm s},v_*}$ of all prefixes, which is at most $\Phi(z_{\rm s},v_*)\le\Phi(Z_*,v_*y_*)=\Phi_*$. So the weight of a chain, summed over its data, is at most $2\Phi_*$, for every starting ray. Summing over the data of the chains in reverse depth-first order, each chain contributes at most $2\cdot2\cdot2\Phi_*$ given the earlier ones. Hence the expected number of marked trees with skeleton $\Xi$ is at most $2\cdot2^{n_{\rm d}}(8\Phi_*)^{n_{\rm d}-1}$.
+
+\emph{Step A8: conclusion.} Summing over skeletons,
+\[
+ \E\#\{\text{marked trees}\}\le\sum_{n_{\rm d}=1}^{2k}C_{\rm sk}^{n_{\rm d}}\,2^{n_{\rm d}+1}(8\Phi_*)^{n_{\rm d}}\le C_3^k,
+\]
+with $C_3=(32C_{\rm sk}\Phi_*)^{3}$; here $\Phi_*\ge1$, since the empty prefix has weight one. This completes Step~A1.
+\end{proof}
+
+\paragraph{Coarse graining.}
+
+From now on $\alpha=1+u$ with $0<u<1$, the circuit is the Clifford circuit at full budget, and $m=\lfloor pL\rfloor$ with $p_0<p<1$. Let $\beta_A,C_A,C_2,c_1$ be as in \cref{prop:ac:finite-tree}, $d_*=D_*+1$, and put
+\[
+ \rho_{\rm h}=(d_*+1)(2W_*+2),\quad D_{\rm dep}=121,\quad c_2=\min(c_1,\tfrac14),\quad \mathfrak a=\beta_A/8,\quad \mathfrak a'=\frac{c_2}{2(D_{\rm dep}+1)} .
+\]
+Given $u$, put
+\[
+ N=\lfloor e^{\mathfrak a/u}\rfloor,\quad R=\lceil e^{\mathfrak a'N}\rceil,\quad \varepsilon_{\rm e}=N^{-6},\quad B_0=20(N+\rho_{\rm h})R,\quad H_0=20(N+\rho_{\rm h}).
+\]
+
+\begin{lemma}[Envelope coupling]\label{lem:ac:envelope}
+Let $L>4R$ and $0<\varepsilon_{\rm e}<\min(p,1-p)$. The circuit of the first $t$ layers can be coupled with the following objects; (a) and (b) are independent, and (c) is defined given (a) and is independent of (b).
+\begin{enumerate}[label=(\alph*)]
+\item A Poisson circuit $\Gamma^{\rm b}$ on $\Z_L$, the \emph{base}, with $\varphi(e)=(1-\varepsilon_{\rm e})L\mu_L(e)\one\{\mathrm{span}(e)\le R\}$ and $q=1-p+\varepsilon_{\rm e}$. Here $\mathrm{span}$ is the ring distance. So $\lambda=(1-\varepsilon_{\rm e})\sum_{r\le R}q_L(r)$, and $K(x,y)=q_L(r)/(2\sum_{r'\le R}q_L(r'))$ for pairs at distance $r\le R$.
+\item The \emph{envelope gates}: a Poisson process on pairs $\times\,\R$ with intensity $\varphi^{\rm e}(e)\,\dd\theta$, where $\varphi^{\rm e}(e)=(1-\varepsilon_{\rm e})L\mu_L(e)\one\{\mathrm{span}(e)>R\}+2\varepsilon_{\rm e} L\mu_L(e)$, with independent uniform cores.
+\item The \emph{flags}: given $\Gamma^{\rm b}$, every plane point unmeasured in the base is flagged independently with probability $2\varepsilon_{\rm e}/(1-p+\varepsilon_{\rm e})$.
+\end{enumerate}
+Outside an event of probability at most $4te^{-\varepsilon_{\rm e}^2L/4}$, the following holds for every layer $s\in\{1,\dots,t\}$. Its gates, with their times and cores, are the base gates with times in $(s-1,s)$ together with some envelope gates with times in $(s-1,s)$. Its measured set is the base measured set at plane $s$ together with some flagged plane points at $s$.
+\end{lemma}
+
+\begin{proof}
+For each layer $s$ take a Poisson process on $[0,\infty)\times\{\text{pairs}\}\times(s-1,s)\times\{\text{cores}\}$ with intensity $L\,\dd\pi\otimes\mu_L\otimes\dd\theta\otimes\text{uniform}$. The first coordinate is a \emph{priority}. Ordered by priority, the marks of its points are i.i.d., so the first $L$ points, listed by time, have the law of the gates of layer $s$, by the representation used before \cref{lem:ac:compare}. The points of priority at most $1-\varepsilon_{\rm e}$ and span at most $R$ are the base gates of layer $s$, and the other points of priority at most $1+\varepsilon_{\rm e}$ are envelope gates. These two families are independent Poisson processes with the stated intensities. If at most $L$ points have priority at most $1-\varepsilon_{\rm e}$ and at least $L$ have priority at most $1+\varepsilon_{\rm e}$, the claim about the gates holds. These counts are Poisson with means $(1\mp\varepsilon_{\rm e})L$, and each requirement fails with probability at most $e^{-\varepsilon_{\rm e}^2L/4}$ by the Chernoff bound. For the measurements give the sites independent uniform priorities in $[0,1]$ and measure the $m$ sites of smallest priority. Let the base measure the sites of priority at most $p-\varepsilon_{\rm e}$, and flag those with priority in $(p-\varepsilon_{\rm e},p+\varepsilon_{\rm e}]$. The claim holds unless $\mathrm{Bin}(L,p-\varepsilon_{\rm e})>pL$ or $\mathrm{Bin}(L,p+\varepsilon_{\rm e})<pL$, which by Hoeffding's inequality has probability at most $2e^{-2\varepsilon_{\rm e}^2L}$. Layers are independent. Outside $(0,t)$ the base and the envelope gates are completed by independent copies.
+\end{proof}
+
+\begin{definition}[Halos, cells and the upper graph]\label{def:ac:halo}
+Work with the base $\Gamma^{\rm b}$ and its locally cut graph $\mathcal G=\mathcal G(d_*,W_*)$. The \emph{positions} of a raw vertex are its site--time points: a plane point has one, and a gate at time $\theta$ on $\{x,y\}$ has $(x,\theta)$ and $(y,\theta)$. The \emph{raw graph} has the raw vertices as vertices and the raw pieces as edges; \emph{raw distance} is graph distance in it. A \emph{free stretch} is a maximal open interval of one wire whose interior contains no base gate and no measured plane point. Its raw vertices are the plane points inside it and its two end events. It is \emph{long} if it consists of at least $N/2$ raw pieces, and \emph{short} otherwise.
+
+An \emph{envelope mark} $\mu$ is an envelope gate, whose \emph{anchors} are its two positions, or a flagged plane point, which is its own anchor. The distance of an anchor from a raw vertex $w$ is the raw distance if the anchor is a raw vertex. Otherwise the anchor is an interior point of a raw piece $P$, and its distance from $w$ is one plus the least raw distance from $w$ to an end of $P$. The \emph{halo} $\mathrm{Halo}(\mu)$ consists of the raw vertices at distance at most $\rho_{\rm h}$ from an anchor of $\mu$, together with the raw vertices of every short free stretch that has a raw vertex at distance at most $\rho_{\rm h}$ from an anchor of $\mu$.
+
+Partition $\Z_L$ into $n_A=\lfloor L/B_0\rfloor$ arcs of consecutive sites with lengths in $[B_0,2B_0)$, numbered cyclically, and the time axis into the intervals $[jH_0,(j+1)H_0)$, $j\in\Z$. The \emph{arc distance} of two arcs is the cyclic distance of their numbers. A \emph{cell} is a product of an arc and a time interval. A plane point is \emph{assigned} to the cell containing it, and a gate to the cell containing its position at the smaller of its two sites (labelling $\Z_L=\{0,\dots,L-1\}$). Two cells are \emph{neighbours} if their arcs have arc distance at most two and their time indices differ by at most one; $E(c)$ is the union of $c$ and its neighbours. A cell $c$ is \emph{bad} if
+\begin{enumerate}[label=(B\arabic*)]
+\item some long free stretch has a raw vertex whose position on the site of the stretch lies in $E(c)$, or
+\item some vertex $v$ of $\mathcal G$ assigned to $c$ has $\abs{\mathcal C(v)}\ge N$.
+\end{enumerate}
+The \emph{upper graph} $\mathcal U$ has as vertices the raw vertices, an \emph{auxiliary vertex} $a_\mu$ for each envelope mark $\mu$, and a \emph{hub} $H_c$ for each bad cell $c$. Its edges are the edges of $\mathcal G$, the pairs $\{a_\mu,w\}$ with $w\in\mathrm{Halo}(\mu)$, the pairs $\{H_c,w\}$ with $w$ assigned to $c$, and the pairs $\{H_c,H_{c'}\}$ of bad neighbours.
+\end{definition}
+
+\begin{lemma}[Containment]\label{lem:ac:halo}
+Assume that the coupling of \cref{lem:ac:envelope} succeeds, and fix a feasible record. Let $1\le s_0\le t-1$, let $x$ be a site, and let $J\ge3$ with $J\le\min(s_0,t-s_0)-N-W_*-2$. Suppose that the segment $e_x$ of $x$ containing time $s_0$ is an edge of $\mathcal N\setminus\Sigma^\infty$ (for the circuit of the first $t$ layers) whose component contains an output terminal. Then $\mathcal U$ contains a path from the plane point $(x,s_0)$ to a raw vertex at time distance at least $J-2$ from $s_0$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma$ be a simple path in $\mathcal N\setminus\Sigma^\infty$ that starts with $e_x$ and ends at an output terminal. Follow it from $(x,s_0)$ along the wires until it first reaches time distance $J$ from $s_0$; call this trajectory $\gamma'$. It passes only plane points that are not physically measured, since its segments are unsplit, and these are unmeasured in the base, since physical measurements contain the base ones. In particular $(x,s_0)$ is a raw vertex. A physical gate met by $\gamma'$ is a vertex of $\gamma$, since segments contain no gates; it is a base gate or an \emph{inserted} gate, that is, an envelope gate of the physical circuit. List the base raw vertices and the inserted gates met by $\gamma'$, in order: $w_0=(x,s_0),w_1,\dots,w_n$. Consecutive ones are joined by a wire interval $I_j$ of $\gamma'$ inside a single base raw piece $P_j$. Map $w_j$ to itself if it is a base raw vertex and to $a_\mu$ if it is an inserted gate $\mu$. We show that consecutive images are joined by a path in $\mathcal U$. Since the remaining part of $\gamma'$ after $w_n$ lies in one raw piece, $\abs{\theta(w_n)-s_0}\ge J-1$. If $w_n$ is an inserted gate $\mu$, then $a_\mu$ is adjacent to the ends of the raw piece containing its anchor, which are at time distance at least $J-2$. This proves the claim.
+
+If $w_j$ is a base raw vertex and $w_{j+1}=\mu$ is inserted (or conversely), then $w_j$ is an end of $P_j$, which contains an anchor of $\mu$ in its interior, so $w_j\in\mathrm{Halo}(\mu)$. If both are inserted gates $\mu,\mu'$, an end of $P_j$ lies in both halos. Let both be base raw vertices, so that $I_j=P_j$. If $P_j$ is an edge of $\mathcal G$ we are done. Otherwise let $\sigma$ be the base segment containing $P_j$, let $\tau$ be the physical segment containing it (an edge of $\gamma$), and let $F$ be the free stretch containing $P_j$. All times on $\gamma'$ lie in $[s_0-J,s_0+J]$, at distance at least $N+W_*+2$ from $0$ and $t$. Since physical gates contain the base gates in $(0,t)$, $\tau\subset\sigma$. We claim that \emph{$F$ is long, or $F$ contains a raw vertex at distance at most $\rho_{\rm h}$ from an anchor of some envelope mark.} If $F$ contains an inserted gate, the ends of the raw piece containing its anchor on $F$ are raw vertices of $F$ at distance one from it. If $F$ reaches time $0$ or $t$, it has time length at least $N+W_*+1$ and is long. Assume neither.
+\begin{itemize}
+\item If $\sigma$ contains a measured plane point, then $\tau$, which contains none, ends between $P_j$ and that point, at a physical gate or at a terminal. The part of the wire from $P_j$ to that end lies in $\tau\subset\sigma$, so it contains no base gate and no measured plane point, and it lies in $F$. A terminal would make $F$ reach time $0$ or $t$, and a physical gate there is not a base gate, so it is an inserted gate in $F$. Both are excluded.
+\item If $\sigma$ contains no measured plane point, then $\sigma=F$. So $\sigma$ is unsplit, and its raw piece $P_j$ is not an edge of $\mathcal G$, so $\sigma$ is locally split. Thus an end leg $(b,\ell)$ of $\sigma$ has a certificate of depth at most $d_*$ whose gates have times within $W_*$ of $\theta_b$ and whose cut legs have measured plane points within time $W_*$ of $\theta_b$ before any gate. If $F$ is long we are done, so let $F$ be short. Then $\abs{\theta_b-\theta(w_j)}<N/2$. Since $F$ contains no inserted gate, $\tau=\sigma$. The \emph{support} of the certificate consists of the segments joining each of its gates to the gates whose certificates it uses, and, for each leg assigned \emph{cut}, the part of its wire from the gate to the first measured plane point. Every segment of the support has both ends within time $W_*$ of $\theta_b$, so it consists of at most $2W_*+2$ raw pieces, and the same holds for each cut part. The gates of the certificate are at most $d_*-1$ segments away from $b$. Hence the raw pieces of the support have their ends, and its plane points lie, within raw distance $d_*(2W_*+2)\le\rho_{\rm h}-1$ of $b$, and the support lies in $(0,t)$. If no envelope mark has an anchor in the support, the certificate is a certificate in the physical network: its gates are physical gates with the same cores, the segments it uses are physical segments and are unsplit, and its cut legs lie on physical segments containing the same measured plane points. By \cref{lem:ac:sound} the edge $\tau$ of $\mathcal N$ at $(b,\ell)$ then lies in $\Sigma^\infty$, which is impossible. So some envelope mark has an anchor in the support (almost surely not at a gate of the certificate), at distance at most $\rho_{\rm h}$ from $b$, which is a raw vertex of $F$.
+\end{itemize}
+If $F$ is short, the claim gives an envelope mark $\mu$ with an anchor at distance at most $\rho_{\rm h}$ from a raw vertex of $F$. Both ends of $P_j$ are raw vertices of $F$, so they lie in $\mathrm{Halo}(\mu)$ and are joined through $a_\mu$. If $F$ is long, let $c_j,c_{j+1}$ be the cells to which $w_j,w_{j+1}$ are assigned, and let $z$ be the site of $F$. Each of $w_j,w_{j+1}$ has a position on $z$, in a cell with the same time index as its own cell and at arc distance at most one from it, because the two sites of a base gate are at distance at most $R<B_0$. So $c_j$ and $c_{j+1}$ are bad by (B1). The positions of $w_j$ and $w_{j+1}$ on $z$ differ in time by at most one, so $c_j$ and $c_{j+1}$ are equal or neighbours, and $w_j,H_{c_j},H_{c_{j+1}},w_{j+1}$ is a path in $\mathcal U$.
+\end{proof}
+
+\begin{lemma}[Bad cells]\label{lem:ac:bad-cells}
+There is $u_1(p)>0$ such that for $0<u<u_1(p)$ and $L\ge L_1(p,u)$ the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item The base satisfies the hypotheses of \cref{prop:ac:finite-tree} with this $N$, and $\sum_{r>R'}q_L(r)\le2R'^{-u}$ for all $R'\ge R$.
+\item Every cell is bad with probability at most $s_{\rm bad}:=C_sB_0H_0e^{-c_2N}\le1$, with $C_s=40e^2+6C_2$.
+\item For any $j$ distinct cells, the probability that all of them are bad is at most $v_{\rm bad}^j$, where $v_{\rm bad}:=s_{\rm bad}^{1/D_{\rm dep}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Take $L$ so large that $X:=\ln(\lfloor L/2\rfloor+1)\ge1/u$, $L>4R$ and $n_A\ge12$. Then $H_L(1+u)\ge(1-e^{-uX})/u\ge1/(2u)$, and so $\sum_{r>R'}q_L(r)\le(R'^{-u}/u)\cdot2u=2R'^{-u}$. Hence $1-\lambda\le\varepsilon_{\rm e}+2R^{-u}$. Since $R<L/4$, $K(x,y)=q_L(r)/(2\sum_{r'\le R}q_L(r'))$ for the pairs at distance $r\le R$, and a set of at most $M$ sites contains at most two sites at each distance. As $q_L$ is nonincreasing, for $1\le M\le R$
+\[
+ b(M)\le\frac{S_M(1+u)}{S_R(1+u)}\le\frac{1+\ln M}{(1-(R+1)^{-u})/u}\le2u(1+\ln M)
+\]
+whenever $(R+1)^{-u}\le\frac12$; here $S_n$ is as in \cref{lem:ac:diffuse}. As $u\downarrow0$ we have $N\to\infty$, $uN\ge u(e^{\mathfrak a/u}-1)\to\infty$, hence $R^{-u}\le e^{-\mathfrak a'uN}\to0$, $\varepsilon_{\rm e}\to0$ and $C_AN\le R$. With $M=C_AN$ and $\ln N\le\mathfrak a/u$, we get $b(C_AN)\le2u(1+\ln C_A)+2\mathfrak a=2u(1+\ln C_A)+\beta_A/4\le\beta_A$ for small $u$. Also $q=1-p+\varepsilon_{\rm e}\le1-p+\beta_A$, $1-\lambda\le\beta_A$ and $2\lambda\ge1$ for small $u$. Shrinking $u_1(p)$ further we may also assume $\varepsilon_{\rm e}<\min(p,1-p)$, $N\ge5$ and $s_{\rm bad}\le1$, the last being possible because $B_0H_0\le800(N+\rho_{\rm h})^2e^{\mathfrak a'N}$ and $\mathfrak a'<c_2$.
+
+(b) Let $c$ be a cell. Suppose (B1) holds. Then a long free stretch $F$ on a site $z$ of one of the at most five arcs of $E(c)$ has a raw vertex at a time $\theta$ in the time range of $E(c)$, which has length $3H_0$. Let $n\ge\lceil N/2\rceil$ be the number of raw pieces of $F$. Its interior plane points are the integers $k,\dots,k+n-2$, which are unmeasured, and $F\supset[k,k+n-2]$ contains no base gate on $z$. Put $\ell=\lceil N/2\rceil-2$. The interval $[k',k'+\ell]\subset[k,k+n-2]$ with $k'$ closest to $\theta$ satisfies $\theta-\ell-1\le k'\le\theta+1$. For fixed $z$ and $k'$, the probability that no base gate meets $z$ in $[k',k'+\ell]$ is $e^{-2\lambda\ell}\le e^{2-N/2}$, and there are fewer than $10B_0(3H_0+N)$ pairs $(z,k')$. Next, by the Mecke formula, the expected number of gates assigned to $c$ that are vertices of $\mathcal G$ with $\abs{\mathcal C(v)}\ge N$ is the integral, over the intensity of the gates assigned to $c$, of the probability that a planted gate has this property. That intensity has total mass at most $2B_0\cdot2\cdot H_0$, so by \cref{prop:ac:finite-tree} this expectation is at most $4B_0H_0C_2e^{-c_1N}$. The at most $2B_0H_0$ plane points of $c$ contribute at most $2B_0H_0C_2e^{-c_1N}$. Summing, and using $3H_0+N\le4H_0$, $c_2\le\min(c_1,\frac12)$, gives (b).
+
+(c) Let $Q(c)$ be the set of site--time points on the sites of the arcs at arc distance at most two from that of $c$, at times in the intervals whose index differs from that of $c$ by at most two. We claim that whether $c$ is bad is determined by the base gates having a position in $Q(c)$, their cores, and the measurement indicators of the plane points in $Q(c)$. Whether a raw vertex positioned in $E(c)$ lies on a long free stretch is decided by the gates and measurements on its site within time $N/2+1$ of it, which lie in $Q(c)$. Suppose (B1) fails, and let $v$ be a vertex of $\mathcal G$ assigned to $c$. Explore $\mathcal C(v)$ until it is exhausted or has $N$ vertices. Every vertex met is joined to $v$ by at most $N-1$ raw pieces, so its positions are within time $N$ and ring distance $(N+1)R$ of the position of $v$ in $c$, hence in $E(c)$. To decide whether a raw piece $P$ at such a vertex is an edge of $\mathcal G$, one needs the free stretch $F\supset P$, which is short because (B1) fails and so lies within time $N/2$ of $P$. If $F$ ends at a measured plane point, the segment of $P$ is split. Otherwise $F$ is the segment, and one must check the $(d_*,W_*)$-certificates of its two end legs. These involve the gates, measurements and cores within time $W_*$ of the ends of $F$, on sites within ring distance $(d_*+1)R$ of the site of $F$. All of this lies within time $N+N/2+W_*+1<H_0$ and ring distance $(N+d_*+3)R<B_0$ of the position of $v$ in $c$, hence in $Q(c)$, which proves the claim.
+
+If two cells have arc distance at least six, the arcs of $Q(c)$ and $Q(c')$ have arc distance at least two, so their sites are at ring distance more than $B_0>R$ and no base gate has positions in both. If the time indices of $c,c'$ differ by at least five, the time ranges of $Q(c)$ and $Q(c')$ are disjoint, and again no gate has positions in both, since the two positions of a gate have the same time. In either case the data of the claim for $c$ and $c'$ are carried by disjoint sets of gates and plane points. Restrictions of a Poisson process to disjoint sets are independent, and the cores and indicators are independent. So the bad events of cells that pairwise satisfy one of these two conditions are mutually independent. For a given cell, the cells satisfying neither condition lie within arc distance five and time distance four, so there are at most $11\cdot9=99<D_{\rm dep}$ of them, including the cell itself (here $n_A\ge12$). Among $j$ distinct cells a greedy choice therefore finds at least $j/D$ pairwise independent ones, all bad with probability at most $s_{\rm bad}^{j/D_{\rm dep}}=v_{\rm bad}^j$, since $s_{\rm bad}\le1$.
+\end{proof}
+
+\begin{lemma}[Itineraries]\label{lem:ac:itinerary}
+There is $u_*(p)\in(0,u_1(p)]$ such that for $0<u<u_*(p)$, $L\ge L_1(p,u)$, every plane point $o$ and every $J'\ge1$,
+\[
+ \Pr\big(\mathcal U\text{ contains a path from }o\text{ to a raw vertex at time distance at least }J'\text{ from }o\big)\le4\cdot2^{-J'/H_0} .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Geometry.} The following facts are deterministic.
+\begin{enumerate}[label=(g\arabic*)]
+\item A gate is an end of four raw pieces and a plane point of two, so a raw ball of radius $r$ has at most $2\cdot3^r$ vertices.
+\item If the raw distance of $w,w'$ is at most $r$, every position of $w'$ is within time $r$ and ring distance $(r+1)R$ of every position of $w$, because raw pieces lie on one site and have time length at most one, and the two positions of a base gate are within ring distance $R$.
+\item A raw vertex lies on at most four free stretches. A short free stretch has at most $N/2+1$ raw vertices, all on one site and within time $N/2$ of each other. For a set $\mathcal P$ of raw vertices let $\mathcal P^+$ be $\mathcal P$ together with the raw vertices of the short free stretches that have a raw vertex in $\mathcal P$. Then $\abs{\mathcal P^+}\le(2N+5)\abs{\mathcal P}\le3N\abs{\mathcal P}$ for $N\ge5$.
+\item Put $C_H=3^{\rho_{\rm h}+3}$. By (g1) and (g3), $\abs{\mathrm{Halo}(\mu)}\le4\cdot3^{\rho_{\rm h}}(2N+5)\le C_HN$. By (g2) and (g3), every position of every vertex of $\mathrm{Halo}(\mu)$ is within time $\rho_{\rm h}+N/2$ and ring distance $(\rho_{\rm h}+3)R$ of an anchor of $\mu$.
+\item For a set $\mathcal P$ of raw vertices let $\mathrm{Reg}(\mathcal P)$ consist of the raw pieces with an end within raw distance $\rho_{\rm h}-1$ of $\mathcal P^+$ and of the plane points within raw distance $\rho_{\rm h}$ of $\mathcal P^+$. If $\mathrm{Halo}(\mu)$ meets $\mathcal P$, then some $f\in \mathcal P^+$ is at distance at most $\rho_{\rm h}$ from an anchor of $\mu$, so that anchor lies on a raw piece of $\mathrm{Reg}(\mathcal P)$ or is a plane point of $\mathrm{Reg}(\mathcal P)$. By (g1), $\mathrm{Reg}(\mathcal P)$ has at most $3^{\rho_{\rm h}+1}\abs{\mathcal P^+}$ raw pieces and at most $3^{\rho_{\rm h}+1}\abs{\mathcal P^+}$ plane points.
+\item Let $\mathcal G_<$ be the graph on the raw vertices whose edges are the edges of $\mathcal G$ lying in components of $\mathcal G$ with fewer than $N$ vertices. Its components are the \emph{pieces}. A piece has fewer than $N$ vertices, and by (g2) all their positions are within time $N$ and ring distance $NR$ of each other.
+\item Let $c=(A,i)$ be a cell, with arc $A$ and time index $i$, and let $\mathcal P$ be a piece with a vertex assigned to $c$. By (g2), (g3), (g5) and (g6), the raw pieces and plane points of $\mathrm{Reg}(\mathcal P)$ lie on the sites of the arcs at arc distance at most one from $A$, at times within $2N+\rho_{\rm h}+1<H_0$ of the interval of index $i$. Write $S_A$ for this set of sites; it has fewer than $6B_0$ sites.
+\end{enumerate}
+
+\emph{Marks.} Condition on the base. The envelope gates form a Poisson process with intensity $\varphi^{\rm e}\,\dd\theta$ and independent cores, and the flags are independent, each with probability at most $f_{\rm e}:=3\varepsilon_{\rm e}/(1-p)$. Let $\Upsilon$ be the sum of the intensity measure of the envelope gates and of the flag probabilities of the plane points. For a nonnegative function $F$ of the base and of $k$ marks, the conditional expectation of $\sum F(\mu_1,\dots,\mu_k)$ over $k$-tuples of distinct marks is at most $\int F\,\dd\Upsilon^{\otimes k}$, by the multivariate Mecke formula and the independence of the flags. Envelope gates meet a given site at rate $\lambda_{\rm e}:=\sum_y\varphi^{\rm e}(\{x,y\})=2(1-\varepsilon_{\rm e})\sum_{r>R}q_L(r)+4\varepsilon_{\rm e}\le4R^{-u}+4\varepsilon_{\rm e}$. Moreover $\varphi^{\rm e}(\{z,y\})\le(1+\varepsilon_{\rm e})L\mu_L(\{z,y\})\le4q_L(d(z,y))$. So for a set $S$ of consecutive sites, using \cref{lem:ac:bad-cells}(a),
+\begin{equation}\label{eq:ac:far-tail}
+ \sum_{y:\,d(S,y)\ge2B_0}\ \max_{z\in S}\varphi^{\rm e}(\{z,y\})\le8\sum_{r\ge2B_0}q_L(r)\le16R^{-u}.
+\end{equation}
+
+\emph{Kernels.} For cells $c,c'$ let $\hat g(c,c')$ be the supremum, over bases and over pieces $\mathcal P$ with a vertex assigned to $c$, of
+\[
+ W_{\mathcal P}(c'):=\int\Upsilon(\dd\mu)\,\one\{\mathrm{Halo}(\mu)\cap \mathcal P\ne\emptyset\}\,\#\{w'\in\mathrm{Halo}(\mu):w'\text{ assigned to }c'\}.
+\]
+Let $\hat h(c,c')$ be the supremum over bases of the same integral with the condition replaced by ``$\mathrm{Halo}(\mu)$ meets some piece with a vertex assigned to $c$''. Put
+\[
+ \hat a_{\rm g}=200C_H3^{\rho_{\rm h}+2}N^3\big(\lambda_{\rm e}+f_{\rm e}+R^{-u}\big),\qquad \hat a_{\rm b}=4000C_HNB_0H_0\big(\lambda_{\rm e}+f_{\rm e}+R^{-u}\big).
+\]
+We claim that $\sum_{c'}\hat g(c,c')\le\hat a_{\rm g}$ and $\sum_{c'}\hat h(c,c')\le\hat a_{\rm b}$ for every cell $c=(A,i)$.
+
+For $\hat g$, fix a base and $\mathcal P$. By (g4) and (g5),
+\[
+ \sum_{c'}W_{\mathcal P}(c')\le C_HN\,\Upsilon\{\mu:\text{an anchor of }\mu\text{ lies in }\mathrm{Reg}(\mathcal P)\}\le C_HN\cdot3^{\rho_{\rm h}+1}\abs{\mathcal P^+}(\lambda_{\rm e}+f_{\rm e}),
+\]
+and $\abs{\mathcal P^+}\le3N^2$ by (g3) and (g6). This is at most $a_{\rm g}:=C_H3^{\rho_{\rm h}+2}N^3(\lambda_{\rm e}+f_{\rm e})$. By (g4) and (g7), $W_{\mathcal P}(c')=0$ unless the time index $i'$ of $c'$ satisfies $\abs{i'-i}\le1$. There are $27$ such cells $c'=(A',i')$ with $A'$ at arc distance at most four from $A$, and for them $W_{\mathcal P}(c')\le a_{\rm g}$. Let $A'$ be at arc distance at least five from $A$. If $\mu$ contributes to $W_{\mathcal P}(c')$, it has an anchor in $\mathrm{Reg}(\mathcal P)$, on a site $z\in S_A$. Also $\mathrm{Halo}(\mu)$ has a vertex assigned to $c'$, which by (g4) lies within ring distance $(\rho_{\rm h}+3)R<B_0$ of an anchor of $\mu$. That anchor is on a site $y$ of $A'$ or of an arc adjacent to $A'$, a set $\tilde A'$ of sites. Then $d(S_A,y)\ge2B_0$, so the two anchors differ and $\mu$ is an envelope gate on $\{z,y\}$. Hence
+\[
+ W_{\mathcal P}(c')\le C_HN\cdot3^{\rho_{\rm h}+1}\abs{\mathcal P^+}\max_{z\in S_A}\sum_{y\in\tilde A'}\varphi^{\rm e}(\{z,y\}).
+\]
+Each site lies in $\tilde A'$ for at most three arcs $A'$, and there are three admissible time indices. By \eqref{eq:ac:far-tail} the sum over these $c'$ is at most $C_H3^{\rho_{\rm h}+2}N^3\cdot9\cdot16R^{-u}$. Altogether $\sum_{c'}\hat g(c,c')\le27a_{\rm g}+144C_H3^{\rho_{\rm h}+2}N^3R^{-u}\le\hat a_{\rm g}$.
+
+For $\hat h$ the argument is the same. By (g7), every relevant anchor lies on a site of $S_A$ at a time within $H_0$ of the interval of index $i$. These wires have total length at most $6B_0(3H_0+2)\le24B_0H_0$ and carry at most $24B_0H_0$ plane points. So the total over $c'$ is at most $a_{\rm b}:=24C_HNB_0H_0(\lambda_{\rm e}+f_{\rm e})$, and the cells at arc distance at least five contribute at most $24C_HNB_0H_0\cdot9\cdot16R^{-u}$. Hence $\sum_{c'}\hat h(c,c')\le27a_{\rm b}+3456C_HNB_0H_0R^{-u}\le\hat a_{\rm b}$.
+
+\emph{Choice of $u_*$.} As $u\downarrow0$, $N^3(\lambda_{\rm e}+f_{\rm e}+R^{-u})\le C(p)(N^3e^{-\mathfrak a'uN}+N^{-3})\to0$, since $uN\ge u(e^{\mathfrak a/u}-1)$ grows faster than $\ln N^3\le3\mathfrak a/u$. So $\hat a_{\rm g}\to0$. Also $1+\hat a_{\rm b}\le C(p)NB_0H_0\le C(p)N^3e^{\mathfrak a'N}$ and $v_{\rm bad}\le(C(p)N^2e^{(\mathfrak a'-c_2)N})^{1/D_{\rm dep}}$, so
+\[
+ v_{\rm bad}(1+\hat a_{\rm b})\le C(p)N^4\exp\Big(\frac{(D_{\rm dep}+1)\mathfrak a'-c_2}{D_{\rm dep}}N\Big)=C(p)N^4e^{-c_2N/(2D_{\rm dep})}\to0 .
+\]
+Choose $u_*(p)\le u_1(p)$ such that $\hat a_{\rm g}\le\frac14$ and $v_{\rm bad}(1+\hat a_{\rm b})\le\frac1{144}$ for $0<u<u_*(p)$.
+
+\emph{Reduction.} Let $\tilde{\mathcal U}$ be $\mathcal U$ with the edges of $\mathcal G$ in components with at least $N$ vertices removed. Such an edge is a raw piece on a site $z$ joining $w,w'$. Their cells are bad by (B2), and they are equal or neighbours: each has the same time index as the cell of the position on $z$ and arc distance at most one from it, and these positions differ in time by at most one. So $w,H_{c_w},H_{c_{w'}},w'$ is a walk in $\tilde{\mathcal U}$. Hence, on the event of the lemma, $\tilde{\mathcal U}$ contains a path from $o$ to a raw vertex at time distance at least $J'$. Let $\pi$ be a shortest one; its vertices are distinct. The raw--raw edges of $\tilde{\mathcal U}$ are the edges of $\mathcal G_<$, so every maximal run of consecutive raw vertices of $\pi$ lies in one piece. Between two runs, $\pi$ visits either a single auxiliary vertex, whose neighbours are raw, or a nonempty sequence of hubs.
+
+The \emph{states} of $\pi$ are the following, in order. A \emph{raw state} $(\mathcal P,w)$ is a run that starts at $w$, which is $o$ or follows an auxiliary vertex; $\mathcal P$ is its piece, and its cell is the cell of $w$. A \emph{hub state} is a hub $H_c$ of $\pi$; its cell is $c$. The first state is $(\mathcal P_0,o)$. Consecutive states are related by one of the following \emph{steps}.
+\begin{enumerate}[label=(T\arabic*)]
+\item From $(\mathcal P,w)$ to $(\mathcal P',w')$: $\pi$ leaves $\mathcal P$ to some $a_\mu$ with $\mathrm{Halo}(\mu)\cap \mathcal P\ne\emptyset$, and then enters $w'\in\mathrm{Halo}(\mu)$.
+\item From $(\mathcal P,w)$ to $H_{c'}$: $\pi$ leaves $\mathcal P$ at a vertex assigned to $c'$.
+\item From $H_c$ to $H_{c'}$: directly, so $c'$ is a neighbour of $c$, or through a run in a piece that has a vertex assigned to $c$ and a vertex assigned to $c'$.
+\item From $H_c$ to $(\mathcal P',w')$: through a run in a piece $\mathcal P$ with a vertex assigned to $c$ and then through some $a_\mu$ with $\mathrm{Halo}(\mu)\cap \mathcal P\ne\emptyset$, entering $w'\in\mathrm{Halo}(\mu)$.
+\end{enumerate}
+The path ends in a run: in the piece of the last state, or in a piece entered from the last state, a hub, at a vertex assigned to its cell. In a direct step (T3) the two cells are neighbours. In every other step, by (g4) and (g6), some vertex assigned to the new cell is within time $2N+2\rho_{\rm h}<H_0$ of some vertex assigned to the old cell (the entry vertex of a raw state, or the first vertex of the run that follows a hub). So in every step the time index of the cell changes by at most one. The end of $\pi$ is within time $N$ of a point in the interval of the last cell. Hence, if $\pi$ has $n$ steps, then $J'<(n+2)H_0$, so $n\ge n_0:=\lceil J'/H_0\rceil-2$.
+
+\emph{Counting.} Fix $n\ge1$, step types $\tau_1,\dots,\tau_n$, and cells $c_0,\dots,c_n$, where $c_0$ is the cell of $o$. The \emph{data} of an $n$-step itinerary are a mark $\mu_j$ and an entry vertex $w'_j$ for each step of type (T1) or (T4). They are \emph{realized} if the steps are possible with these marks, the state cells are $c_0,\dots,c_n$, and the hub cells are bad. The first $n$ steps of $\pi$ give a realized itinerary with distinct marks and distinct hub cells. Given the base, the conditions of step $j$ depend only on $\mu_j$, on the piece of $w'_{j-1}$ (or on $c_{j-1}$), and on $c_j$. Integrate the marks out from the last step to the first, using the bound on factorial moments above. A step (T1) contributes at most $\hat g(c_{j-1},c_j)$ and a step (T4) at most $\hat h(c_{j-1},c_j)$, uniformly in the earlier data. A step (T2) is possible only if $c_j$ is the cell of a vertex of a piece with a vertex assigned to $c_{j-1}$; by (g6) there are at most $9$ such cells. A step (T3) is possible for at most $15+9=24$ cells. Since the hub cells are distinct, they are all bad with probability at most $v_{\rm bad}^{\#\text{hubs}}$ by \cref{lem:ac:bad-cells}(c), and the $\hat g,\hat h$ are deterministic. Summing over $c_n$, then $c_{n-1}$, and so on, and over the step types, the expected number of realized $n$-step itineraries is at most $e_1^{\mathsf T}\mathcal M^n\mathbf 1$, with
+\[
+ \mathcal M=\begin{pmatrix}\hat a_{\rm g}&9v_{\rm bad}\\ \hat a_{\rm b}&24v_{\rm bad}\end{pmatrix}
+\]
+(first row and column: raw states; second: hub states). Put $\omega=4\hat a_{\rm b}+1$. Then $\hat a_{\rm g}+9v_{\rm bad}\omega\le\frac14+36v_{\rm bad}(1+\hat a_{\rm b})\le\frac12$ and $\hat a_{\rm b}+24v_{\rm bad}\omega\le\frac\omega4+\frac\omega6\le\frac\omega2$. So $\mathcal M(1,\omega)^{\mathsf T}\le\frac12(1,\omega)^{\mathsf T}$ entrywise, and $e_1^{\mathsf T}\mathcal M^n\mathbf 1\le e_1^{\mathsf T}\mathcal M^n(1,\omega)^{\mathsf T}\le2^{-n}$. If $n_0\ge1$, the probability of the lemma is at most the expected number of realized $n_0$-step itineraries, hence at most $2^{-n_0}\le4\cdot2^{-J'/H_0}$. If $n_0\le0$, then $4\cdot2^{-J'/H_0}\ge1$.
+\end{proof}
+
+\begin{theorem}[Strong monitoring slightly above one]\label{thm:ac:strong-near-one}
+Consider the Clifford circuit at full budget with $m=\lfloor pL\rfloor$, where $p_0<p<1$. Let $u_*(p)>0$ be as in \cref{lem:ac:itinerary}, and let $1<\alpha<1+u_*(p)$. There are $c,C>0$ and $L_0$, depending only on $p$ and $\alpha$, such that $\E H_t\le CLe^{-ct}$ for all $L\ge L_0$ and all $1\le t\le L$.
+\end{theorem}
+
+\begin{proof}
+Let $u=\alpha-1$, and let $L\ge L_1(p,u)$ be so large that $4Le^{-\varepsilon_{\rm e}^2L/8}\le1$. Put $c=\min(\ln2/(2H_0),\varepsilon_{\rm e}^2/8)$. If $t<t_1:=2(N+W_*+H_0+6)$, then $\E H_t\le L\le e^{ct_1}Le^{-ct}$. Otherwise put $s_0=\lfloor t/2\rfloor$ and $J=s_0-N-W_*-3\ge3$. Fix a feasible record. On the event that the coupling of \cref{lem:ac:envelope} succeeds, \cref{lem:ac:closure}(ii) and \cref{lem:ac:halo} bound $H_t$ by the number of sites $x$ for which $\mathcal U$ contains a path from $(x,s_0)$ to a raw vertex at time distance at least $J-2$. By \cref{lem:ac:itinerary} the expectation of this number is at most $4L\cdot2^{-(J-2)/H_0}$. On the failure event $H_t\le L$. Hence
+\[
+ \E H_t\le4L\cdot2^{-(J-2)/H_0}+4tLe^{-\varepsilon_{\rm e}^2L/4}.
+\]
+Since $J-2\ge t/2-N-W_*-6$, the first term is at most $4\cdot2^{(N+W_*+6)/H_0}Le^{-ct}$. For $t\le L$ the second is at most $L\cdot4Le^{-\varepsilon_{\rm e}^2L/4}\le Le^{-\varepsilon_{\rm e}^2L/8}\le Le^{-ct}$. So the bound holds with $C=\max\big(e^{ct_1},\,4\cdot2^{(N+W_*+6)/H_0}+1\big)$; $N$, $W_*$, $H_0$, $\varepsilon_{\rm e}$, and hence $c$, $C$ and $L_0$, depend only on $p$ and $u$.
+\end{proof}
+
+\paragraph{Logarithmic purification.}
+
+\begin{theorem}[Strong monitoring]\label{thm:ac:strong}
+Consider the Clifford circuit at full budget with the uniform Clifford encoder. Let $p_0<p<1$, let $u_*(p)>0$ be as in \cref{thm:ac:strong-near-one}, and let $0\le\alpha<1+u_*(p)$ be fixed.
+\begin{enumerate}[label=(\roman*)]
+\item For every $k$ there is $A$ such that, for large $L$, with probability at least $1-L^{-k}$, the Kraus operator of the first $\lceil A\ln L\rceil$ layers has rank one on every feasible record. In particular, the maximally mixed register purifies.
+\item The mean and every fixed interior quantile of $\tau$ are $\Theta(\log L)$.
+\item There are $c',C',L_0$ with $\E H_t/L\le C'e^{-c't}$ for all $t\ge1$ and all $L\ge L_0$.
+\end{enumerate}
+More generally, there are $c,C>0$ such that for every $D_0<\infty$ there is $L_0$ with $\E H_t\le CLe^{-ct}$ for all $L\ge L_0$ and all $1\le t\le D_0\ln L$. For $\alpha\le1$, $c$ and $C$ depend only on $p$; for $\alpha>1$ the bound holds for all $1\le t\le L$. Separately, for every $\alpha\ge0$ and every $0<p<1$: if $0<a<1/(2-\ln(1-p))$, then $\Pr(\tau\le a\ln L)\le C_{\rm lb}L^{-c_{\rm lb}}$ for some $c_{\rm lb},C_{\rm lb}>0$.
+\end{theorem}
+
+\begin{proof}
+For $\alpha\le1$ the general statement is \cref{cor:ac:density-le-one}. For $1<\alpha<1+u_*(p)$ take $c,C,L_0$ from \cref{thm:ac:strong-near-one}; since $D_0\ln L\le L$ for large $L$, the general statement follows. (i) Let $T=\lceil A\ln L\rceil$ with $A=(k+2)/c$, and apply the general statement with $D_0=2A$. Then $\Pr(H_T\ge1)\le\E H_T\le CL^{1-cA}\le L^{-k}$ for large $L$, and $H_T=0$ means rank one on every feasible record (\cref{lem:ac:stab-effect}). (ii) Rank one is preserved by later layers. Disjoint blocks of $T$ layers are independent and each succeeds with probability at least $1-L^{-k}\ge\frac12$. Hence $\E\tau\le2T$ and $\tau^{(q)}\le T$ for $q<1-L^{-k}$. The lower bound comes from \cref{lem:ac:untouched,lem:ac:clifford-encoder}, as in \cref{thm:ac:haar-strong}(ii); it does not use $\alpha$. (iii) Fix $T$ as in (i) with $k=1$. For $t\le T$, the general statement gives $\E H_t/L\le Ce^{-ct}$. For $t>T$: if $H_t\ge1$, every disjoint block of length $T$ inside $[1,t]$ has a Kraus operator of rank at least two, since the rank of a product is at most the rank of each factor. The blocks are independent, so $\E H_t/L\le\Pr(H_t\ge1)\le L^{-\lfloor t/T\rfloor}\le e^{-t/(4A)}$ for large $L$.
+\end{proof}
+
+\begin{remark}[Constants uniform near one]\label{rem:ac:strong-near-one}
+The constants of \cref{thm:ac:strong-near-one} depend on $u=\alpha-1$ and degenerate as $u\downarrow0$, while those of \cref{cor:ac:density-le-one} depend only on $p$. \Cref{prop:ac:spanning} itself extends slightly beyond $\alpha=1$ with the latter constants, because it needs only $b_L(A_0t)\le\beta_0$ and $A_0t\le\beta_0L$. Let $\alpha=1+u$ with $u\ge0$, and $X=\ln(\lfloor L/2\rfloor+1)$. Since $S_M(1+u)\le1+\ln M$, $H_L(1+u)\ge\int_1^{\lfloor L/2\rfloor+1}x^{-1-u}\dd x=(1-e^{-uX})/u$ and $y/(1-e^{-y})\le1+y$, \cref{lem:ac:diffuse} gives
+\[
+ b_L(M)\le(1+\ln M)\Big(u+\frac1X\Big).
+\]
+Two consequences follow.
+\begin{enumerate}[label=(\alph*)]
+\item Let $u=u_L\ge0$ depend on $L$ with $\limsup_Lu_L\ln\ln L<\beta_0$. For $M=A_0D_0\ln L$ the right side is $u_L\ln\ln L+O(u_L)+O(\ln\ln L/\ln L)$, so $b_L(A_0D_0\ln L)\le\beta_0$ for large $L$. The proof of \cref{thm:ac:strong}, with \cref{prop:ac:spanning} in place of \cref{cor:ac:density-le-one}, then gives (i)--(iii) for the exponents $\alpha_L=1+u_L$, with constants depending only on $p$. This does not follow from \cref{thm:ac:strong-near-one}, whose constants degenerate as $u\downarrow0$.
+\item Let $u>0$ be fixed and put $t_*(u)=e^{\beta_0/(2u)-1}/A_0$. For $1\le t\le t_*(u)$ we have $(1+\ln(A_0t))u\le\beta_0/2$, and $(1+\ln(A_0t))/X\le\beta_0/2$ once $X\ge1/u$. Hence $\E H_t\le CLe^{-ct}$ for all $1\le t\le t_*(u)$ and all $L\ge L_0(u)$, with the constants of \cref{prop:ac:spanning}. Up to times of order $e^{\beta_0/(2u)}$, the entropy density therefore decays at a rate that depends only on $p$; \cref{thm:ac:strong-near-one} controls all times $t\le L$, at a rate that depends on $u$.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Scope of \cref{thm:ac:strong}]\label{rem:ac:strong-scope}
+The threshold $p_0$ uses the Clifford gate law (\cref{lem:ac:gate-law}) and gate arrivals at rate $2$, that is, the full budget, so \cref{thm:ac:strong,thm:ac:strong-near-one} concern the Clifford circuit at full budget. \Cref{thm:ac:strong} covers $0\le\alpha<1+u_*(p)$, and \cref{rem:ac:strong-near-one}(a) adds exponents $\alpha_L=1+u_L$ with $\limsup_Lu_L\ln\ln L<\beta_0$, with constants depending only on $p$. \Cref{thm:ac:clifford} requires $v_c(g)>0$, and \cref{thm:ac:haar-strong} requires $\alpha>1$ and $p>\pH(g)$, here with $g=1$ (the full budget). So for $0\le\alpha\le1$ the conclusions are new for every $p_0<p<1$, and for $1<\alpha<1+u_*(p)$ they are new for $p_0<p<\pH(1)-\delta$ when $v_c(1)>0$, with $\delta$ from \cref{thm:ac:clifford}, and for every $p_0<p<1$ when also $\alpha\le1+u_0$, since then $\pH(1)=1$ and $v_c(1)=0$ (\cref{cor:ac:pH-one}). The width $u_*(p)$ comes from \cref{lem:ac:itinerary} and is not explicit.
+\end{remark}
+
+\section{Clifford memory at weak monitoring}\label{sec:ac:clifford-weak}
+
+At full budget and $0\le\alpha<1$ the Clifford circuit purifies in time $\Theta(\log L)$ when $p>p_0$ (\cref{thm:ac:strong}). We prove that for $p<10^{-7}(1-\alpha)$ and large $L$ it keeps more than $\lfloor L/40\rfloor$ bits of mixed-input entropy for $e^{L/200}$ layers with probability at least $1-e^{-L/30}$, and the reference qubit with probability at least $1-e^{-L/30}-2^{-\lfloor L/40\rfloor}$. Hence the Clifford circuit at full budget has a transition in $p$, while exact Haar purification has none (\cref{cor:ac:clifford-transition}). The proof uses only that the law of one gate pair dominates a multiple $\lambda$ of the uniform law on pairs, so we state it for general pair laws.
+
+\begin{definition}[Clifford circuits with a general pair law]\label{def:ac:general-pair}
+Fix $L\ge4$, an integer $0\le m\le L$ and a probability measure $\mu$ on the unordered pairs of distinct sites of $\Z_L$. Layer $t$ consists of $L$ gates followed by measurements. Each gate acts on a pair drawn from $\mu$, with a label uniform on the two-qubit Clifford group modulo phases; all pairs and labels are independent. Then each site of a set $M_t\subset\Z_L$ with $\abs{M_t}\le m$ is measured in the computational basis, in increasing order of the sites. The \emph{masks} $(M_t)_{t\ge1}$ have an arbitrary joint law and are independent of the gates. The encoder is the uniform Clifford encoder of \cref{def:ref-entropy}, independent of everything else. Write $\mathcal U_L$ for the uniform law on unordered pairs.
+\end{definition}
+
+If $\mu=\mu_L$ is the pair law of \cref{def:block-circuit} and the $M_t$ are independent uniform sets of $\lfloor pL\rfloor$ sites, this is the Clifford circuit of \cref{def:block-circuit} at full budget, and the largest $\lambda$ with $\mu_L\ge\lambda\,\mathcal U_L$ is the constant $\lambda_L$ defined before \cref{prop:ac:diffuse}. Projectors on distinct sites commute, so the order of the measurements in a layer does not change its Kraus operators. \Cref{lem:ac:stab-effect,lem:ac:clifford-encoder} hold for a fixed schedule and fixed labels, so they apply here. We write $H_t$ for the mixed-input Hartley entropy after layer $t$ (\cref{lem:ac:stab-effect}).
+
+\paragraph{Notation.} Let $V=\F_2^{2L}$ be the space of unsigned Pauli words with the commutation form $[x,y]\in\F_2$, which vanishes exactly when $x$ and $y$ commute. For $U\subset V$, $U^\perp=\{x:[x,u]=0\ \forall u\in U\}$. A subspace $U$ is isotropic if $U\subset U^\perp$, and Lagrangian if moreover $\dim U=L$. The weight $\abs x$ is the number of sites on which $x$ acts nontrivially, and $x_e$ is the restriction of $x$ to a set of sites $e$. Number the elementary operations $n=1,2,\dots$: layer $t$ contributes its $L$ gates and then its $\abs{M_t}$ measurements, and $n_t$ is the number of operations in layers $1,\dots,t$. For a gate operation $n$, $\Gamma_n\in\mathrm{Sp}(V)$ is the unsigned action of its label. For a measurement operation $n$ at site $x_n$, $v_n=Z_{x_n}$, a word of weight one.
+
+We use three elementary facts about a symplectic space $Y$ of dimension $2k$ over $\F_2$.
+\begin{enumerate}[label=(S\arabic*),nosep]
+\item Every basis $e_1,\dots,e_k$ of a Lagrangian $\Lambda\subset Y$ extends to a symplectic basis $(e_i,f_i)$, i.e.\ $[e_i,f_j]=\delta_{ij}$ and $[f_i,f_j]=0$.
+\item $\mathrm{Sp}(Y)$ is transitive on nonzero vectors, and the stabilizer of a nonzero $u$ is transitive on the Lagrangians that contain $u$.
+\item If $\Lambda$ is uniform among the Lagrangians of $Y$ and $u\ne0$, then $\Pr(u\in\Lambda)=(2^k-1)/(4^k-1)=1/(2^k+1)$.
+\end{enumerate}
+For (S1), the functionals $[e_i,\cdot\,]$ are linearly independent because the form is nondegenerate. Hence there is $f_1$ with $[e_1,f_1]=1$ and $[e_i,f_1]=0$ for $i\ge2$. Then $Y=\langle e_1,f_1\rangle\oplus\langle e_1,f_1\rangle^\perp$, where the second summand is symplectic of dimension $2k-2$ and contains the Lagrangian $\langle e_2,\dots,e_k\rangle$. Induction completes the basis. For (S2), a nonzero $u$ lies in a Lagrangian: take $f$ with $[u,f]=1$ and add $u$ to a Lagrangian of $\langle u,f\rangle^\perp$, which exists by induction on $k$. By (S1), $u$ is then the first vector of a symplectic basis. The linear map between two symplectic bases is symplectic, which gives transitivity on nonzero vectors. Applying (S1) to two Lagrangians through $u$, with bases that start with $u$, gives the second assertion. For (S3), $\mathrm{Sp}(Y)$ permutes the Lagrangians, so the uniform law is invariant, and by (S2) $\Pr(u\in\Lambda)$ is the same for all $u\ne0$. Summing over the $4^k-1$ nonzero vectors gives $\E\abs{\Lambda\setminus\{0\}}=2^k-1$.
+
+\begin{lemma}[Unsigned stabilizer]\label{lem:ac:unsigned}
+Put $S_0=\{0\}$. For a gate let $S_n=\Gamma_nS_{n-1}$, and for a measurement let $S_n=(S_{n-1}\cap v_n^\perp)+\langle v_n\rangle$. Then each $S_n$ is isotropic and $H_t=L-\dim S_{n_t}$. Moreover $\dim S_n\ge\dim S_{n-1}$, with equality unless $n$ is a measurement and $v_n\in S_{n-1}^\perp\setminus S_{n-1}$, in which case $\dim S_n=\dim S_{n-1}+1$. Finally, $S_{n_t}$ does not depend on the order of the measurements of layer $t$.
+\end{lemma}
+
+\begin{proof}
+The proof of \cref{lem:ac:stab-effect} is an induction over elementary operations. So after the first $n$ operations the Kraus operator is $c_nB_n\Pi_{E_n}$, where $\bar E_n$ and the unsigned action $w_n$ of $B_n$ do not depend on the record. We show by induction that $S_n=w_n(\bar E_n)$. For a gate $C$, $B_n=CB_{n-1}$ and $E_n=E_{n-1}$. For a measurement, let $Q=w_{n-1}^{-1}(v_n)$. Then $v_n\in S_{n-1}$ if and only if $Q\in\bar E_{n-1}$, and $v_n\in S_{n-1}^\perp$ if and only if $Q\in\bar E_{n-1}^\perp$, since $w_{n-1}$ is symplectic. We follow the three cases of that proof.
+\begin{itemize}[nosep]
+\item If $Q\in\bar E_{n-1}$, nothing changes. Here $v_n\in S_{n-1}$, so the rule also leaves $S_{n-1}$ unchanged.
+\item If $Q\in\bar E_{n-1}^\perp\setminus\bar E_{n-1}$, then $\bar E_n=\bar E_{n-1}+\langle Q\rangle$ and $B_n=B_{n-1}$. This gives $S_{n-1}+\langle v_n\rangle$, which equals the rule because $S_{n-1}\subset v_n^\perp$.
+\item Otherwise $\bar E_n=\bar E_{n-1}=\bar E_0\oplus\langle\bar S\rangle$, where $\bar E_0=\bar E_{n-1}\cap Q^\perp$ and $S$ anticommutes with $Q$, and $B_n=B_{n-1}V$. Conjugation by $V$ fixes up to sign the words that commute with both or with neither of $Q$ and $S$, and sends the words $P$ that commute with exactly one of them to $PQS$ up to sign. Hence it fixes $\bar E_0$ pointwise and sends $\bar S$ to $\bar Q$. So $w_n(\bar E_n)=w_{n-1}(\bar E_0+\langle Q\rangle)=(S_{n-1}\cap v_n^\perp)+\langle v_n\rangle$.
+\end{itemize}
+Thus $\dim S_{n_t}=\dim\bar E_{n_t}$, and $H_t=L-\dim\bar E_{n_t}$ by \cref{lem:ac:stab-effect}. The dimension statements follow from the rule. If $v\notin S^\perp$, then $S\cap v^\perp$ has codimension one in $S$ and does not contain $v$. If $v\in S^\perp\setminus S$, the rule adds $v$ to $S$. If $v\in S$, nothing changes.
+
+For the order, let $v_1,\dots,v_k$ commute pairwise and put $R_j=\langle v_1,\dots,v_j\rangle$. We claim that measuring $v_1,\dots,v_j$ produces $(S\cap R_j^\perp)+R_j$. Suppose this holds for $j$. Since $R_j\subset v_{j+1}^\perp$, an element $u+r$ with $u\in S\cap R_j^\perp$ and $r\in R_j$ lies in $v_{j+1}^\perp$ exactly when $u$ does. Hence $((S\cap R_j^\perp)+R_j)\cap v_{j+1}^\perp=(S\cap R_{j+1}^\perp)+R_j$, and adding $v_{j+1}$ gives the claim for $j+1$. The final space is symmetric in $v_1,\dots,v_k$.
+\end{proof}
+
+\begin{lemma}[Auxiliary Lagrangian]\label{lem:ac:aux-lagrangian}
+Let $F_0$ be uniform among the Lagrangians of $V$, independent of the circuit and of the encoder, and let $F_n$ follow the rule of \cref{lem:ac:unsigned}: $F_n=\Gamma_nF_{n-1}$ for a gate and $F_n=(F_{n-1}\cap v_n^\perp)+\langle v_n\rangle$ for a measurement.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $S_n\subset F_n$, and $F_n$ is Lagrangian.
+\item Conditionally on the masks and on all gate pairs and labels, for every $n$, $F_n/S_n$ is uniform among the Lagrangians of the symplectic space $S_n^\perp/S_n$.
+\item For $n\ge1$, every $y\in F_n\setminus S_n$ has a \emph{parent} $x\in F_{n-1}\setminus S_{n-1}$. If $n$ is a gate, the parent is $x=\Gamma_n^{-1}y$. If $n$ is a measurement, $y\in\{x,x+v_n\}$. In both cases $\abs{\abs y-\abs x}\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Gates preserve both properties. Consider a measurement of $v$. If $v\in F$, then $F'=F$. Otherwise $F\cap v^\perp$ has dimension $L-1$, because $[v,\cdot\,]$ is a nonzero functional on $F$ (as $F=F^\perp$). The vector $v$ commutes with $F\cap v^\perp$ and lies outside it, so $F'$ is isotropic of dimension $L$. Finally $S\cap v^\perp\subset F\cap v^\perp$ gives $S'\subset F'$.
+
+(b) Fix the masks and the gates. Then every $S_n$ is deterministic, while $F_0$ is still uniform, which is the case $n=0$. Suppose $F/S$ is uniform at step $n-1$, and write $S=S_{n-1}$, $F=F_{n-1}$, $S'=S_n$, $F'=F_n$.
+\begin{itemize}[nosep]
+\item If $n$ is a gate, $\Gamma_n$ induces a symplectic isomorphism $S^\perp/S\to S'^\perp/S'$ that maps $F/S$ to $F'/S'$. A fixed bijection between the sets of Lagrangians preserves uniformity.
+\item Let $n$ be a measurement of $v$ with $v\in S$. Then $S'=S$ and $F'=F$, because $v\in F$.
+\item Let $n$ be a measurement of $v$ with $v\notin S^\perp$. Choose $s\in S$ with $[s,v]=1$, and define $Jx=x+[x,v]s$ on $S^\perp$. Then $[Jx,v]=0$. For $y\in S\cap v^\perp$, $[Jx,y]=[x,y]+[x,v][s,y]=0$, so $J(S^\perp)\subset v^\perp\cap(S\cap v^\perp)^\perp=S'^\perp$. For $x,y\in S^\perp$, $[Jx,Jy]=[x,y]$, because $[x,s]=[y,s]=[s,s]=0$. Also $J(S)\subset S\cap v^\perp\subset S'$. So $J$ induces a form-preserving linear map $\bar J:S^\perp/S\to S'^\perp/S'$ between nondegenerate spaces. Such a map is injective, and here $\dim S'=\dim S$, so $\bar J$ is an isomorphism. Since $s\in S\subset F$, $J(F)\subset F\cap v^\perp\subset F'$. So $\bar J(F/S)\subset F'/S'$, and both are Lagrangians of $S'^\perp/S'$, so $\bar J(F/S)=F'/S'$. As $\bar J$ depends only on the schedule, uniformity is preserved.
+\item Let $n$ be a measurement of $v$ with $v\in S^\perp\setminus S$. Let $\bar v\neq0$ be its image in $Y=S^\perp/S$. Then $S'^\perp/S'=\bar v^\perp/\langle\bar v\rangle$, and $F'/S$ is the image of $B=F/S$ under $\Phi(B)=(B\cap\bar v^\perp)+\langle\bar v\rangle$. The map $\Phi$ sends Lagrangians of $Y$ to Lagrangians containing $\bar v$ (by the argument of (a)), and it commutes with every $g\in\mathrm{Sp}(Y)$ that fixes $\bar v$. The uniform law of $B$ is invariant under these $g$, hence so is the law of $\Phi(B)$. By (S2) they act transitively on the Lagrangians containing $\bar v$, so $\Phi(B)$ is uniform among them. Taking quotients by $\langle\bar v\rangle$ is a bijection onto the Lagrangians of $\bar v^\perp/\langle\bar v\rangle$.
+\end{itemize}
+
+(c) For a gate this is clear. For a measurement, $y\in F'=(F\cap v^\perp)+\langle v\rangle$ gives $x\in F\cap v^\perp$ with $y\in\{x,x+v\}$. If $x\in S$, then $x$ and $x+v$ both lie in $(S\cap v^\perp)+\langle v\rangle=S'$, which contradicts $y\notin S'$. A gate on a pair $e$ maps $x_e=0$ to $0$ and $x_e\neq0$ to a nonzero word, so the number of non-identity sites in $e$ stays in $\{0\}$ or in $\{1,2\}$, and nothing changes outside $e$. Adding $Z_i$ changes only site $i$.
+\end{proof}
+
+\begin{lemma}[Loss lottery]\label{lem:ac:lottery}
+Fix the masks. Let $0\le h<L$, $A\ge1$ and $N\ge1$. Let $Q_A(N)$ be the event that for some $0\le n\le N$, $F_n\setminus S_n$ contains a word of weight at most $A$. Then
+\[
+ \Pr\Big(\min_{n\le N}(L-\dim S_n)\le h\Big)\le(2^{h+1}+1)\Pr(Q_A(N)).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal E$ be the event on the left. Since $L-\dim S_0=L>h$ and the dimension grows by at most one per step, on $\mathcal E$ there is a least $n_*\le N$ with $L-\dim S_{n_*}=h$. By \cref{lem:ac:unsigned}, $n_*$ is a measurement with $v=v_{n_*}\in S^\perp\setminus S$, where $S=S_{n_*-1}$ and $\dim S^\perp/S=2(h+1)$. The event $\mathcal E$, the index $n_*$ and $v$ are functions of the gates (the masks are fixed). By \cref{lem:ac:aux-lagrangian}(b) and (S3), conditionally on the gates the image of $v$ lies in $F_{n_*-1}/S$ with probability $1/(2^{h+1}+1)$. On that event $v\in F_{n_*-1}\setminus S$, and $\abs v=1\le A$, so $Q_A(N)$ holds. Hence $\Pr(Q_A(N))\ge\E[\one_{\mathcal E}]/(2^{h+1}+1)$.
+\end{proof}
+
+\paragraph{Averaged gates.} Let $\ell^2(V)$ carry the counting measure on the $4^L$ words. For a pair $e$, let $P_e(x,y)$ be the probability that the unsigned action of a uniform two-qubit Clifford on $e$ maps $x$ to $y$. The symplectic part of a uniform label is uniform on $\mathrm{Sp}(4,\F_2)$, since passing to the symplectic part is a surjective homomorphism. By (S2) it therefore maps a fixed nonzero local word to a uniform nonzero local word. Hence
+\[
+ P_e(x,y)=\one\{x_{e^c}=y_{e^c}\}\Big(\one\{x_e=y_e=0\}+\tfrac1{15}\one\{x_e\neq0\neq y_e\}\Big),
+\]
+which is symmetric and doubly stochastic. Put $P_\mu=\sum_e\mu(e)P_e$. For a word $x$ of weight $w$ and a uniform pair, both ends lie in the support of $x$ with probability $w(w-1)/(L(L-1))$, and exactly one does with probability $2w(L-w)/(L(L-1))$. Of the fifteen nonzero two-site words, six have weight one and nine weight two. So under $P_{\mathcal U_L}$ the weight moves up by one with probability $u_w=\frac65\,w(L-w)/(L(L-1))$, down by one with probability $d_w=\frac25\,w(w-1)/(L(L-1))$, and otherwise stays.
+
+\begin{lemma}[Compressed gate operator]\label{lem:ac:band-norm}
+Let $a=1/250$ and $b=73/100$, let $1\le A\le B$ be integers with $A\ge aL$ and $B\le bL$, and let $D$ be the orthogonal projection onto the words with $A\le\abs x\le B$. If $\mu\ge\lambda\,\mathcal U_L$ with $0<\lambda\le1$, then $\norm{DP_\mu D}_{2\to2}\le1-\kappa_0\lambda$ with $\kappa_0=3.8\cdot10^{-4}$.
+\end{lemma}
+
+\begin{proof}
+Schur test: if $M$ is symmetric and entrywise nonnegative on a finite set, $f>0$ and $Mf\le rf$ entrywise, then $\norm M\le r$. Indeed $2\abs{z_iz_j}\le z_i^2f_j/f_i+z_j^2f_i/f_j$ gives $\abs{\langle z,Mz\rangle}\le\sum_iz_i^2(Mf)_i/f_i\le r\norm z^2$, and $\norm M=\sup_{z\ne0}\abs{\langle z,Mz\rangle}/\norm z^2$ for symmetric $M$. Apply it to $M=DP_{\mathcal U_L}D$ on the band with $f(x)=\rho^{\abs x}$, $\rho=23/25$. For $\abs x=w$ in the band, dropping the restriction of the output to the band,
+\[
+ (Mf)(x)\le\rho^w\big(1-u_w-d_w+\rho u_w+\rho^{-1}d_w\big)=\rho^w\big(1-(1-\rho)(u_w-d_w/\rho)\big).
+\]
+Write $\xi=w/L\in[a,b]$ and $\varphi(\xi)=\xi\,(3-(3+1/\rho)\xi)$, which is concave and nonnegative on $[0,69/94]\supset[a,b]$. Then
+\[
+ u_w-\frac{d_w}\rho=\frac{2w}{5L(L-1)}\Big(3(L-w)-\frac{w-1}\rho\Big)\ge\frac{2w}{5L(L-1)}\,L\Big(3-\big(3+\tfrac1\rho\big)\xi\Big)\ge\frac25\varphi(\xi).
+\]
+By concavity, $\min_{[a,b]}\varphi=\min\{\varphi(a),\varphi(b)\}=\min\{\tfrac{4289}{359375},\tfrac{1387}{115000}\}>0.01193$. Hence $Mf\le(1-\frac4{125}\cdot0.01193)f$ on the band, and $\norm{DP_{\mathcal U_L}D}\le1-3.8\cdot10^{-4}$. If $\lambda<1$, then $\nu=(\mu-\lambda\,\mathcal U_L)/(1-\lambda)$ is a probability measure and $P_\mu=\lambda P_{\mathcal U_L}+(1-\lambda)P_\nu$. Since $P_\nu$ is symmetric and doubly stochastic, $\norm{DP_\nu D}\le1$, and the bound follows.
+\end{proof}
+
+\begin{lemma}[Letter permutations]\label{lem:ac:orbit}
+Let $R\subset\Z_L$. Let $\Pi_R$ be the group of maps of $V$ that apply, at each site $i\notin R$, a permutation $\pi_i$ of $\{X,Y,Z\}$ (fixing the identity), and act trivially at the sites of $R$. Let $K=O_1\cdots O_k$, where each $O_j$ is $P_e$ for some pair $e$, or the permutation matrix of $x\mapsto x+Z_i$ with $i\in R$, or a projection onto a set of weights. Let $W$ be the set of words of a fixed weight. Then for every word $x$,
+\[
+ \sum_{y\in W}K(x,y)\le\abs W\,3^{-\abs{\mathrm{supp}(x)\setminus R}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Each $O_j$ satisfies $O_j(\pi x,\pi y)=O_j(x,y)$ for $\pi\in\Pi_R$. For $P_e$ this holds because $\pi$ maps $x_e=0$ to $0$ and nonzero local words to nonzero ones, and is a bijection on $e^c$. For the translation it holds because $\pi$ is trivial at $i$, so $\pi(x+Z_i)=\pi x+Z_i$. Weight projections are invariant because $\pi$ preserves weights. A product of invariant kernels is invariant, so $\psi(x)=\sum_{y\in W}K(x,y)$ is constant on $\Pi_R$-orbits, as $\pi W=W$. Each $O_j$ is entrywise nonnegative with column sums at most one, hence so is $K$, and $\sum_x\psi(x)\le\abs W$. The orbit of $x$ has $3^{\abs{\mathrm{supp}(x)\setminus R}}$ elements, so $\abs{\Pi_Rx}\,\psi(x)=\sum_{x'\in\Pi_Rx}\psi(x')\le\abs W$.
+\end{proof}
+
+\begin{proposition}[No light extra words]\label{prop:ac:light-words}
+In the setting of \cref{def:ac:general-pair}, suppose $\mu\ge\lambda\,\mathcal U_L$ with $0<\lambda\le1$ and $m\le10^{-7}\lambda L$, and fix the masks. Let $A=\lceil L/250\rceil$. For every $N\ge1$,
+\[
+ \Pr(Q_A(N))\le(N+1)^2e^{7.72-0.0765L}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $c=10^{-7}$, $C_0=10^4$, $B=\lfloor 73L/100\rfloor$, and let $D$ be the projection of \cref{lem:ac:band-norm}. Then $A<B$ since $L\ge4$. Let $\mathcal F_n$ be the $\sigma$-field of $F_0$ and of the gates among the first $n$ operations. The gates after operation $n$ are independent of $\mathcal F_n$. Let $\mathcal D(\xi)=\xi\ln(3/\xi)-(1-\xi)\ln(1-\xi)$. Then $\binom Lw3^w\le e^{L\mathcal D(w/L)}$ (from $1\ge\binom Lw\xi^w(1-\xi)^{L-w}$ with $\xi=w/L$), and $\mathcal D$ is concave with $\mathcal D'(\xi)=\ln(3(1-\xi)/\xi)$, so $\mathcal D$ increases on $[0,3/4]$. Let $W_A$ be the set of words of weight $A$. Since $A/L\le a+1/L$ with $a=1/250$, concavity gives $\abs{W_A}\le e^{L\mathcal D(a)+\mathcal D'(a)}$, where $\mathcal D(a)\le a(1+\ln(3/a))<0.03049$ and $\mathcal D'(a)=\ln747<6.62$.
+
+\emph{Segments.} For $0\le n_0<n_1$, let $g$ and $s$ be the numbers of gates and measurements among the operations $n_0+1,\dots,n_1$. If the segment meets the measurements of $k$ distinct layers, it contains all $L$ gates of each of these layers except possibly the first, so $g\ge(k-1)L$ and
+\begin{equation}\label{eq:ac:batch}
+ s\le km\le m(1+g/L)\le c\lambda(L+g).
+\end{equation}
+For a word $x$ and $\sigma\in\{0,1\}^s$, the \emph{formal path} is $X_{n_0}=x$, then $X_n=\Gamma_nX_{n-1}$ at gates and $X_n=X_{n-1}+\sigma_jv_n$ at the $j$-th measurement of the segment. Let $\mathcal G_\sigma(x)$ be the event that $A\le\abs{X_n}\le B$ for $n_0\le n\le n_1$ and $\abs{X_{n_1}}=A$. The gates are independent, so for a fixed $x$, $(X_n)$ is a Markov chain with kernels $P_\mu$ at the gates and the translations $T_{\sigma_jv_n}$ at the measurements. Hence $\Pr(\mathcal G_\sigma(x))=\psi_\sigma(x):=\sum_{y\in W_A}K_\sigma(x,y)$, with $K_\sigma=DO_{n_0+1}DO_{n_0+2}D\cdots O_{n_1}D$. If $x$ is $\mathcal F_{n_0}$-measurable, then $\Pr(\mathcal G_\sigma(x)\mid\mathcal F_{n_0})=\psi_\sigma(x)$. We bound $\psi_\sigma$ in three ways.
+\begin{enumerate}[label=(\roman*),nosep]
+\item By \cref{lem:ac:band-norm}, $\norm{DP_\mu D}\le1-\kappa_0\lambda$ and $\norm{DTD}\le1$, so $\psi_\sigma(x)\le\norm{K_\sigma}\,\abs{W_A}^{1/2}\le(1-\kappa_0\lambda)^g2^L$.
+\item Condition further on the pairs of the gates in the segment. The labels remain independent and uniform, and $K_\sigma$ becomes $K_\sigma^{\rm pairs}$, with $P_e$ in place of $P_\mu$, while $\psi_\sigma$ is the average of $\psi_\sigma^{\rm pairs}$. Let $R$ be the set of at most $s$ sites measured in the segment. If $\abs x=B$, \cref{lem:ac:orbit} gives $\psi^{\rm pairs}_\sigma(x)\le\abs{W_A}3^{s-B}$, hence $\psi_\sigma(x)\le\abs{W_A}3^{s-B}$.
+\item $K_\sigma$ has column sums at most one, so $\sum_x\psi_\sigma(x)\le\abs{W_A}$.
+\end{enumerate}
+Call the segment \emph{long} if $\lambda g\ge C_0L$ and \emph{short} otherwise. If it is long, \eqref{eq:ac:batch} and $\lambda\le1$ give
+\[
+ \ln\big(2^{2L+s}(1-\kappa_0\lambda)^g\big)\le L(2+c)\ln2-\lambda g(\kappa_0-c\ln2)\le L\big((2+c)\ln2-C_0(\kappa_0-c\ln2)\big)\le-2.4L .
+\]
+If it is short, \eqref{eq:ac:batch} gives $s\le c\lambda L+cC_0L\le c(1+C_0)L\le0.0010001\,L$.
+
+\emph{Decomposition.} On $Q_A(N)$, choose $n\le N$ and $y\in F_n\setminus S_n$ with $\abs y\le A$. Iterating \cref{lem:ac:aux-lagrangian}(c) gives an ancestry $x_0,\dots,x_n=y$ with $x_k\in F_k\setminus S_k$, in particular $x_0\in F_0\setminus\{0\}$, and with weights changing by at most one per step. Every stretch $x_{n_0},\dots,x_{n_1}$ is the formal path of $x_{n_0}$ for the choices $\sigma$ made at the measurements. Let $n_1$ be the least index with $\abs{x_{n_1}}\le A$. Exactly one of the following occurs.
+\begin{itemize}[nosep]
+\item $n_1=0$: $F_0$ contains a nonzero word of weight at most $A$.
+\item $n_1>0$ and $\abs{x_k}<B$ for all $k\le n_1$: then $A<\abs{x_0}<B$, $\abs{x_{n_1}}=A$, and $\mathcal G_\sigma(x_0)$ holds with $n_0=0$.
+\item $\abs{x_k}\ge B$ for some $k<n_1$: let $n_0$ be the largest such $k$. Then $\abs{x_{n_0}}=B$, because the weight at $n_0+1$ is below $B$. Hence $\mathcal G_\sigma(x_{n_0})$ holds with $x_{n_0}\in F_{n_0}$.
+\end{itemize}
+Summing over the actual words in each case removes any dependence on how the ancestry was chosen. Hence
+\[
+ \Pr(Q_A(N))\le p_{\rm low}+\sum_{1\le n_1\le N}p_{\rm init}(n_1)+\sum_{0\le n_0<n_1\le N}p_{\rm seg}(n_0,n_1),
+\]
+where the three terms are the following.
+
+\emph{Initially light words.} By (S3), each nonzero word lies in $F_0$ with probability $1/(2^L+1)$. Since $\mathcal D$ increases up to $3/4$, $p_{\rm low}\le\sum_{1\le w\le A}\binom Lw3^w2^{-L}\le L\,e^{L(\mathcal D(a)-\ln2)+6.62}\le Le^{6.62-0.6626L}$.
+
+\emph{Initial stretches.} Here $p_{\rm init}(n_1)\le\E\sum_{x\in F_0\setminus\{0\}}\sum_\sigma\psi_\sigma(x)$. The space $F_0$ has $2^L$ elements, so (i) bounds this by $2^{2L+s}(1-\kappa_0\lambda)^g\le e^{-2.4L}$ for a long stretch. For a short stretch, $F_0$ is independent of the gates, so (S3) and (iii) give at most $2^s\abs{W_A}/(2^L+1)\le e^{L(0.0010001\ln2+\mathcal D(a)-\ln2)+6.62}\le e^{6.62-0.66L}$.
+
+\emph{Stretches entered at weight $B$.} Here $p_{\rm seg}(n_0,n_1)\le\E\sum_{x\in F_{n_0},\abs x=B}\sum_\sigma\Pr(\mathcal G_\sigma(x)\mid\mathcal F_{n_0})$. The set $F_{n_0}$ is $\mathcal F_{n_0}$-measurable and has $2^L$ elements, so the sum is at most $2^L2^s\max_{\abs x=B}\psi_\sigma(x)$. For a long stretch, (i) gives at most $e^{-2.4L}$. For a short stretch, (ii) together with $B\ge\frac{73}{100}L-1$ gives
+\[
+ 2^L6^s\abs{W_A}3^{-B}\le\exp\Big\{L\Big(\ln2+0.0010001\ln6+\mathcal D(a)-\tfrac{73}{100}\ln3\Big)+6.62+\ln3\Big\}\le e^{7.72-0.0765L}.
+\]
+Here $\ln2+0.0010001\ln6+0.03049-0.73\ln3<-0.07655$.
+
+Each $p_{\rm init}$ and $p_{\rm seg}$, and also $p_{\rm low}$ (since $\ln L\le1.1+0.58L$), is at most $e^{7.72-0.0765L}$. There are $N(N+1)/2+N+1\le(N+1)^2$ terms.
+\end{proof}
+
+\begin{theorem}[Clifford memory at weak monitoring]\label{thm:ac:clifford-weak}
+In the setting of \cref{def:ac:general-pair}, suppose $\mu\ge\lambda\,\mathcal U_L$ with $0<\lambda\le1$ and $m\le10^{-7}\lambda L$. Put $T=\lfloor e^{L/200}\rfloor$ and $h=\lfloor L/40\rfloor$. Then for every $L\ge4$:
+\begin{enumerate}[label=(\roman*)]
+\item the fully mixed input satisfies $\Pr(\min_{1\le t\le T}H_t\le h)\le e^{-L/30}$, and the same bound holds for the Hartley entropy $L-\dim S_n$ after every elementary operation $n\le n_T$;
+\item the encoded qubit survives: $\Pr(\tau>T)\ge1-e^{-L/30}-2^{-h}$, and the reference entropy of \cref{def:ref-entropy}(i) is at least $1-e^{-L/30}-2^{-h}$ after every layer $t\le T$;
+\item if $q\in(0,1)$ and $q>e^{-L/30}+2^{-h}$, then $\tau^{(q)}>T$. Also $\E\tau\ge e^{L/200}(1-e^{-L/30}-2^{-h})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $m=0$, no measurement occurs. Then $H_t=L$, $\bar E_t=\{0\}$, and the reference stays maximally mixed by \cref{lem:ac:clifford-encoder}, so all claims hold. Let $m\ge1$. Then $L\ge10^7m/\lambda\ge10^7$. The masks are independent of the gates and of $F_0$, so it suffices to prove (i) for fixed masks. Then $n_T\le(L+m)T\le2Le^{L/200}$, so $(n_T+1)^2\le9L^2e^{L/100}$. By \cref{lem:ac:unsigned,lem:ac:lottery} and \cref{prop:ac:light-words} with $A=\lceil L/250\rceil$,
+\[
+ \Pr\Big(\min_{n\le n_T}(L-\dim S_n)\le h\Big)\le3\cdot2^{L/40}\cdot9L^2e^{L/100}\cdot e^{7.72-0.0765L}\le27e^{7.72}L^2e^{-0.04917L},
+\]
+because $2^{h+1}+1\le3\cdot2^{L/40}$ and $\frac{\ln2}{40}+\frac1{100}-0.0765<-0.04917$. This is at most $e^{-L/30}$ once $\ln27+7.72+2\ln L\le0.0158L$, which holds for $L\ge2000$. Since $H_t=L-\dim S_{n_t}$, this proves (i).
+
+(ii) The unsigned groups $\bar E_t$ of \cref{lem:ac:stab-effect} increase with $t$, because each operation either keeps $E$ or adds a generator. So by \cref{lem:ac:clifford-encoder} the reference, once pure, stays pure, and $\{\tau\le T\}$ is the event that it is pure after layer $T$. Given the schedule and the labels, this has probability at most $\min\{1,2^{1-H_T}\}$. Hence $\Pr(\tau\le T)\le\Pr(H_T\le h)+2^{-h}$. By \cref{lem:ac:clifford-encoder}, given the schedule, the labels and the encoder, the conditional reference state is pure or maximally mixed on every record of positive Born probability. So the reference entropy after layer $t$ equals the probability that the reference is not pure after layer $t$, which is at least $\Pr(\tau>T)$ for $t\le T$.
+
+(iii) We have $\Pr(\tau\le t)\le\Pr(\tau\le T)<q$ for $t\le T$. Also $\E\tau\ge(T+1)\Pr(\tau>T)$ and $T+1>e^{L/200}$.
+\end{proof}
+
+\begin{lemma}[The ring law]\label{lem:ac:ring-asymptotics}
+Let $\mu_L$ be the pair law of \cref{def:block-circuit} with exponent $\alpha\ge0$, $M=\lfloor L/2\rfloor\ge2$ and $Z_M=H_L(\alpha)=\sum_{r=1}^Mr^{-\alpha}$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\dfrac{(L-1)M^{-\alpha}}{2Z_M}\le\lambda_L\le\dfrac{(L-1)(M-1)^{-\alpha}}{2Z_M}$.
+\item As $L\to\infty$: $\lambda_L\to1-\alpha$ if $0\le\alpha<1$; $\lambda_L\ln L\to1$ if $\alpha=1$; $\lambda_LL^{\alpha-1}\to2^{\alpha-1}/\zeta(\alpha)$ if $\alpha>1$.
+\item For every $W\subset\Z_L$ with $\abs W=j\ge2$, one draw has both ends in $W$ with probability at least $\frac12(j/L)^{2+\alpha}$. Moreover $\min_e\mu_L(e)\ge L^{-2-\alpha}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A pair at ring distance $r<L/2$ has $\mu_L(e)=r^{-\alpha}/(LZ_M)\ge M^{-\alpha}/(LZ_M)$, and the antipodal pair has twice $M^{-\alpha}/(LZ_M)$ (standing notation of \cref{sec:ac}). A pair at distance $M-1<L/2$ has $\mu_L(e)=(M-1)^{-\alpha}/(LZ_M)$. Multiply by $\binom L2$.
+
+(b) By integral comparison (as in the proof of \cref{lem:ac:diffuse}), $((M+1)^{1-\alpha}-1)/(1-\alpha)\le Z_M\le1+M^{1-\alpha}/(1-\alpha)$ for $\alpha<1$, and $\ln(M+1)\le Z_M\le1+\ln M$ for $\alpha=1$. For $\alpha>1$, $Z_M\uparrow\zeta(\alpha)$. In each case $(M-1)^{-\alpha}/M^{-\alpha}\to1$ and $(L-1)/(2M)\to1$, so by (a) $\lambda_L$ is asymptotic to $M^{1-\alpha}/Z_M$. This tends to $1-\alpha$, is asymptotic to $1/\ln M\sim1/\ln L$, or to $(L/2)^{1-\alpha}/\zeta(\alpha)$, respectively.
+
+(c) For $i\in W$, let $u_{i,1},\dots,u_{i,j-1}$ be the other points of $W$ in clockwise order from $i$, at clockwise distances $d_{i,k}$. The ring distance of $i$ and $u_{i,k}$ is at most $d_{i,k}$, and $r^{-\alpha}$ is nonincreasing, so $\mu_L(\{i,u_{i,k}\})\ge d_{i,k}^{-\alpha}/(LZ_M)$ (also at the antipode). For fixed $k$, $\sum_{i\in W}d_{i,k}=kL$, since each of the $j$ gaps between cyclically consecutive points of $W$ is counted $k$ times. By convexity of $u\mapsto u^{-\alpha}$, $\sum_{i\in W}d_{i,k}^{-\alpha}\ge j(kL/j)^{-\alpha}$. Each unordered pair in $W$ is counted twice, so
+\[
+ \mu_L(\{e\subset W\})\ge\frac1{2LZ_M}\sum_{k=1}^{j-1}j\Big(\frac{kL}j\Big)^{-\alpha}=\frac12\Big(\frac jL\Big)^{1+\alpha}\frac{Z'_{j-1}}{Z_M},\qquad Z'_n=\sum_{k=1}^nk^{-\alpha}.
+\]
+If $j-1\le M$, the mean of the first $j-1$ terms of the nonincreasing sequence $k^{-\alpha}$ is at least the mean of the first $M$, so $Z'_{j-1}/Z_M\ge(j-1)/M\ge2(j-1)/L\ge j/L$. If $j-1>M$, the ratio is at least $1\ge j/L$. Finally $Z_M\le M$, so $\min_e\mu_L(e)\ge M^{-1-\alpha}/L\ge L^{-2-\alpha}$.
+\end{proof}
+
+\begin{proposition}[Exponential upper bound for every nonempty mask]\label{prop:ac:clifford-upper}
+In the setting of \cref{def:ac:general-pair}, suppose that $\abs{M_t}\ge1$ for every $t$ and $\mu\ge\lambda\,\mathcal U_L$ with $0<\lambda\le1$. Put $\beta=(4\lambda/(25e^2))^L/(2L^2)$. If $\mu$ is the pair law of \cref{def:block-circuit} with exponent $\alpha\ge0$, one may instead take $\beta=(2/(25e^{2+\alpha}))^L/(2L^{2+\alpha})$. Then $\E\tau\le L/\beta$, and $\tau^{(q)}\le L/((1-q)\beta)$ for $q\in(0,1)$.
+\end{proposition}
+
+\begin{proof}
+Write $\mathsf H_t=L-\dim S_{n_t}=H_t$. Condition on the masks and on the gates of layers $1,\dots,t$. The gates of layer $t+1$ are independent of this conditioning. Suppose $\mathsf H_t>0$. Choose $P\in S^\perp\setminus S$, where $S=S_{n_t}$, by a fixed rule, and $x\in M_{t+1}$ by a fixed rule. During the gates of layer $t+1$, $P$ and $S$ are transported by the same symplectic maps, so $P$ stays in $S^\perp\setminus S$. Write $j_0=\abs P$, and call the support of the image of $P$ under the gates applied so far the \emph{current support}. Consider the following event for the $L$ gates of layer $t+1$:
+\begin{itemize}[nosep]
+\item gates $1,\dots,j_0-1$ each have both ends in the current support and reduce the weight by one;
+\item gates $j_0,\dots,L-1$ each keep the weight equal to one;
+\item gate $L$ acts on $\{y,x\}$, where $\{y\}$ is the current support (on $\{x,z_0\}$ for a fixed $z_0\ne x$ if $y=x$), and maps the local word to $Z_x$.
+\end{itemize}
+Given the previous gates, a gate whose ends both lie in a support of size $j\ge2$ reduces the weight with probability $6/15$. For a general $\mu$, both ends lie in the support with probability at least $\lambda j(j-1)/(L(L-1))$. For the pair law of \cref{def:block-circuit} this probability is at least $\frac12(j/L)^{2+\alpha}$, by \cref{lem:ac:ring-asymptotics}(c). A gate keeps the weight one with probability at least $6/15$, the probability that a local word of weight one is mapped to weight one (it is one if the gate misses the support). The last gate has the required pair with probability at least $\min_e\mu(e)$, which is at least $2\lambda/L^2$, or $L^{-2-\alpha}$ for the pair law of \cref{def:block-circuit} by \cref{lem:ac:ring-asymptotics}(c), and the required image with probability $1/15$.
+
+Every factor is at most one, so we may include all $j=2,\dots,L$. Using $\prod_{j=2}^Lj(j-1)/(L(L-1))=(L!/L^{L-1})((L-1)!/(L-1)^{L-1})\ge e^{-2L}$ and $\prod_{j=2}^L(j/L)\ge e^{-L}$, which follow from $n!\ge n^ne^{1-n}$, the event has probability at least
+\[
+ \Big(\frac{2\lambda}5\Big)^{L-1}e^{-2L}\Big(\frac25\Big)^{L-1}\frac{2\lambda}{15L^2}\ge\beta
+ \quad\text{or}\quad
+ 5^{1-L}e^{-(2+\alpha)L}\Big(\frac25\Big)^{L-1}\frac{L^{-2-\alpha}}{15}\ge\beta .
+\]
+On this event the image of $P$ is $Z_x$, which still lies in the transported $S^\perp\setminus S$. By \cref{lem:ac:unsigned} the measurements of layer $t+1$ may be taken in an order that starts with $x$, and the first of them raises $\dim S$ by one. Hence $\E[\mathsf H_t-\mathsf H_{t+1}\mid\text{past, masks}]\ge\beta\one\{\mathsf H_t>0\}$. Summing over $t$ gives $\beta\sum_{t\ge0}\Pr(\mathsf H_t>0)\le\mathsf H_0=L$.
+
+If $\mathsf H_t=0$, then $\Pi_{E_t}$ has rank one, so $K_{\mathbf m}=c\ket a\bra b$ on every feasible record. Then $(I\otimes K_{\mathbf m})\ket\Psi$ is a product state with the reference, and the reference is pure, as in the proof of \cref{lem:ac:lift}(ii). Thus $\tau\le\min\{t:\mathsf H_t=0\}$, $\E\tau\le\sum_{t\ge0}\Pr(\mathsf H_t>0)\le L/\beta$, and Markov's inequality bounds the quantiles.
+\end{proof}
+
+\begin{corollary}[Ring law at vanishing and fixed rates]\label{cor:ac:clifford-weak-ring}
+Consider the Clifford circuit of \cref{def:block-circuit} at full budget, with exponent $\alpha\ge0$, the uniform Clifford encoder and $m_L=\lfloor p_LL\rfloor$ measured sites per layer, where $1\le m_L\le10^{-7}\lambda_LL$. Then the conclusions of \cref{thm:ac:clifford-weak} hold, and $\E\tau\le L/\beta$ with $\beta=(2/(25e^{2+\alpha}))^L/(2L^{2+\alpha})$. Consequently, for every $q\in(0,1)$ and all large $L$,
+\[
+ \frac L{200}<\ln\tau^{(q)}\le(5+\alpha)L,\qquad \frac L{200}-1\le\ln\E\tau\le(5+\alpha)L.
+\]
+By \cref{lem:ac:ring-asymptotics}(b), the admissible numbers of measurements are of order $(1-\alpha)L$ for $0\le\alpha<1$, $L/\ln L$ for $\alpha=1$, and $2^{\alpha-1}L^{2-\alpha}/\zeta(\alpha)$ for $1<\alpha<2$. For $\alpha\ge2$ no $m_L\ge1$ is admissible for large $L$.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{thm:ac:clifford-weak} with $\lambda=\lambda_L$ and \cref{prop:ac:clifford-upper} with the second choice of $\beta$. Here $\ln(L/\beta)=L\ln(25e^{2+\alpha}/2)+(3+\alpha)\ln L+\ln2$, and $\ln(25/2)<2.53$, so $\ln\frac L{(1-q)\beta}\le(4.53+\alpha)L+(3+\alpha)\ln L+\ln\frac2{1-q}\le(5+\alpha)L$ for large $L$. For the lower bounds, use \cref{thm:ac:clifford-weak}(iii) with $e^{-L/30}+2^{-h}\to0$. For $\alpha\ge2$, (a) of \cref{lem:ac:ring-asymptotics} gives $\lambda_LL\le(L-1)L(M-1)^{-2}/2$, which is bounded, so $10^{-7}\lambda_LL<1$ for large $L$.
+\end{proof}
+
+\begin{corollary}[A transition in $p$ for Clifford gates, none for Haar gates]\label{cor:ac:clifford-transition}
+Consider qubits ($d=2$), the full budget, the pair law of \cref{def:block-circuit} with fixed $0\le\alpha<1$, and exactly $m=\lfloor pL\rfloor$ measured sites per layer. Let $T=\lfloor e^{L/200}\rfloor$.
+\begin{enumerate}[label=(\alph*)]
+\item If $0<p<10^{-7}(1-\alpha)$, the Clifford circuit with the uniform Clifford encoder satisfies, for all large $L$: the mixed-input Hartley entropy exceeds $\lfloor L/40\rfloor$ after every layer $t\le T$ with probability at least $1-e^{-L/30}$; for every $q\in(0,1)$, $e^{L/200}<\tau^{(q)}\le e^{6L}$; and $\frac12e^{L/200}\le\E\tau\le e^{6L}$.
+\item If $p_0<p<1$, the Clifford circuit with the uniform Clifford encoder has $\E\tau$ and every interior quantile of $\tau$ of order $\Theta(\log L)$.
+\item For every $0<p<1$ and every $d\ge2$, the Haar circuit with the Haar encoder has $\E\tau$ and every interior quantile of $\tau$ of order $e^{\Theta(L)}$.
+\end{enumerate}
+Thus, at every $0\le\alpha<1$, the lifetime of the Clifford circuit at full budget is exponential in $L$ at small rates and logarithmic at large rates, while the lifetime of the Haar circuit at full budget is exponential at every rate.
+\end{corollary}
+
+\begin{proof}
+(a) By \cref{lem:ac:ring-law}(a), $\lambda_L\ge(1-\alpha)(1-1/L)$. So $m\le pL\le10^{-7}\lambda_LL$ as soon as $1-1/L\ge p/(10^{-7}(1-\alpha))$, and $m\ge1$ once $L\ge1/p$. Apply \cref{cor:ac:clifford-weak-ring}, with $(5+\alpha)L<6L$ and $\frac12e^{L/200}\le e^{L/200}(1-e^{-L/30}-2^{-\lfloor L/40\rfloor})$ for large $L$. (b) is \cref{thm:ac:strong}(ii), which covers $0\le\alpha<1+u_*(p)$. (c) is \cref{thm:ac:every-rate}(a).
+\end{proof}
+
+\begin{remark}[Scope of \cref{thm:ac:clifford-weak}]\label{rem:ac:clifford-weak-scope}
+The constant $10^{-7}$ is chosen to keep the numerical margins simple. The decimal inequalities in the proofs of this subsection can be checked by hand; the ancillary program \texttt{clifford\_weak\_margins.py} (\cref{app:numerics}) checks each of them in exact rational arithmetic, with rational enclosures of the logarithms. \Cref{thm:ac:clifford-weak} gives a fixed weak-monitoring rate whenever $\lambda_L$ stays bounded below; for the pair law of \cref{def:block-circuit} this is the case $0\le\alpha<1$ (\cref{lem:ac:ring-asymptotics}(b)). The theorem allows arbitrary masks of size at most $m$ that are independent of the gates, for example a deterministic scan. The upper bound of \cref{prop:ac:clifford-upper} needs only nonempty masks, so it also holds at one measurement per layer. Together with \cref{thm:ac:clifford-weak}, it gives $\ln\tau^{(q)}=\Theta(L)$ throughout the range of \cref{cor:ac:clifford-weak-ring}. For fixed $p$, \cref{lem:ac:fatal} gives the upper bound as well.
+\end{remark}

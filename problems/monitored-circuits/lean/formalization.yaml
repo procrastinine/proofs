@@ -1,0 +1,4652 @@
+version: "v0.4"
+
+project:
+  name: "Memory in monitored quantum circuits"
+  description: |
+    Rank, entanglement and crossing probabilities in monitored circuits,
+    and finite estimates for the dynamics of critical percolation.
+
+sources:
+  - title: "Memory in monitored quantum circuits"
+    id: ../manuscript/monitored-circuits.tex
+    type: book
+    relationship: formalizes
+
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+    note: "Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842."
+
+status:
+  scope: |
+    Each source is a label in the corresponding chapter of the book.
+    The index includes definitions and numbered remarks. For partial
+    entries the note identifies the proved assertion and its limits.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Monitored.Wiring.Record.reference_all_ae
+      file: Monitored/Reference.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Exact reference rank for a fixed finite wiring, simultaneously for all consistent index assignments."
+    - declaration: Monitored.Row.Cylinder.z_one_encoded
+      file: Monitored/CriticalTime.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Critical exponent for the encoded qubit under the two independent percolation bounds."
+    - declaration: Monitored.Wiring.response
+      file: Monitored/Response.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Response of a finite independent graph to added bonds and changed probabilities, under moment and susceptibility bounds."
+    - declaration: Monitored.design_filter_series
+      file: Monitored/Filters.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A measurable rank-one substitution for a series of independent filters with the specified moments."
+    - declaration: Monitored.Local.mean_disturbance
+      file: Monitored/Observable.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Control of a local measurement by adaptive measurements on other sites."
+    - declaration: Monitored.Renewal.Law.two_ends
+      file: Monitored/Renewal.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The free boundary correction in the convergence of a bounded positive renewal sequence."
+    - declaration: Monitored.Pauli.qubit_threshold
+      file: Monitored/PauliThreshold.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Fourth-power jump criterion for random Pauli measurements and rotations."
+    - declaration: Monitored.Purity.Cov.binary_defect
+      file: Monitored/PurityCovariance.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "One-step purity drift for a finite binary instrument with the specified second moments."
+    - declaration: Monitored.Exclusion.directed_resolvent
+      file: Monitored/Resolvent.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Quadratic estimate for balanced directed exclusion with local tests on unbiased bits."
+    - declaration: Monitored.Clock.stationary_insertion
+      file: Monitored/PartitionLaw.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A sum of stationary local updates may be balanced without changing the summed action."
+    - declaration: Monitored.Winding.Switches.cancellation
+      file: Monitored/Switching.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Cancellation for complex observables with local changes of phase under the finite insertion and defect bounds."
+
+fidelity:
+  divergences: |
+    The general planar estimates, the identification of the infinite-volume
+    percolation regimes and the process convergence theorems remain paper
+    arguments. Analytic inputs needed in Lean are explicit hypotheses in
+    the theorem types. See STATEMENT.md for conventions and normalizations.
+
+alignment:
+  namespace: Monitored
+  source: ../manuscript/monitored-circuits.tex
+  statements:
+
+    # wires
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "def:block-circuit"
+      line: 13
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "def:ref-entropy"
+      line: 24
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "def:geometry"
+      line: 61
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "def:wire-graph"
+      line: 65
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:cut-bound"
+      line: 71
+      kind: lemma
+      status: partial
+      lean: "Monitored.Wiring.rank_le; Monitored.Wiring.Record.rank_le"
+      module: "Monitored/Network.lean; Monitored/Trajectory.lean"
+      note: "The matrix rank bound is proved for all tensors and for pinned matrices. Inconsistent records and the interpretation as a pure reference are treated in the text."
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "def:row-graph"
+      line: 81
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:row-graph"
+      line: 98
+      kind: lemma
+      status: partial
+      lean: "Monitored.Row.Cylinder.width_positive; Monitored.Wiring.width_pos_iff"
+      module: "Monitored/Circuit.lean; Monitored/Connectivity.lean"
+      note: "Lean constructs the ordered wiring for the ring program and proves the equivalence for its crossing. The text also treats arbitrary distance laws."
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:unitary-poly"
+      line: 113
+      kind: lemma
+      status: proved
+      lean: "Monitored.UnitaryLaw.haar_ae_ne_zero; Monitored.gates_ae_ne_zero; Monitored.encoded_ae_ne_zero"
+      module: "Monitored/Haar.lean; Monitored/Gates.lean"
+      note: "An entire function nonzero at one ambient matrix assignment is nonzero almost surely on the product unitary group. This includes a separate encoder."
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:analytic-null"
+      line: 140
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "thm:generic-rank"
+      line: 148
+      kind: theorem
+      status: proved
+      lean: "Monitored.Wiring.routing_exists; Monitored.Wiring.Record.rank_witness; Monitored.Wiring.Record.rank_all_ae; Monitored.Wiring.Record.mixed_input_all_ae; Monitored.Wiring.Record.reference_all_ae; Monitored.Wiring.Record.qubit_all_ae"
+      module: "Monitored/Flow.lean; Monitored/Trajectory.lean; Monitored/Reference.lean"
+      note: "Both rank formulas hold simultaneously for the injective choices of matrix entries and boundary indices made by consistent records. A reference matrix is represented by its unnormalized Gram matrix."
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:abs-cont-rank"
+      line: 210
+      kind: lemma
+      status: partial
+      lean: "Monitored.Wiring.Record.reference_all_ae; Monitored.Row.Cylinder.mixed_event; Monitored.Row.Cylinder.qubit_event"
+      module: "Monitored/Reference.lean; Monitored/RankTime.lean"
+      note: "The fixed-geometry formula allows absolutely continuous laws. The ring event is checked for Haar gates. Passing to every depth at once is a countable intersection in the text."
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:twirl"
+      line: 242
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "thm:two-copy"
+      line: 254
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "thm:large-d-entropy"
+      line: 281
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "thm:paths"
+      line: 319
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:path:gram"
+      line: 379
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:path:chain"
+      line: 438
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "cor:paths:code"
+      line: 600
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "prop:path:filters"
+      line: 621
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:ac:lift"
+      line: 690
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:ac:untouched"
+      line: 704
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:ac:stab-effect"
+      line: 722
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:ac:clifford-encoder"
+      line: 738
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/wires.tex
+      source: "lem:ac:fatal"
+      line: 762
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # ring
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "lem:tv"
+      line: 13
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "ext:gm-bxp"
+      line: 29
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "thm:nn-linear"
+      line: 37
+      kind: theorem
+      status: partial
+      lean: "Monitored.Row.Cylinder.critical_time; Monitored.Row.Cylinder.LinearSurvival.quantiles; Monitored.Row.Cylinder.z_one_encoded"
+      module: "Monitored/CriticalTime.lean; Monitored/RankTime.lean"
+      note: "The exact circuit bounds and exponent follow from the independent estimates in the cylinder appendix. The planar proofs and the large-dimension entropy limit are separate."
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "thm:nn-law"
+      line: 54
+      kind: theorem
+      status: partial
+      lean: "Monitored.Row.Cylinder.equivalent; Monitored.Row.Cylinder.submultiplicative"
+      module: "Monitored/Cylinder.lean; Monitored/Survival.lean"
+      note: "The formal comparison gives convergence for matched independent marginals under the annular test. The quantitative rate, the comparison of all times and the moment estimates are in the text."
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "thm:nn-window"
+      line: 66
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "thm:nn:joint"
+      line: 127
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "thm:nn-times"
+      line: 182
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "cor:nn:fixed"
+      line: 214
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "thm:nn:capacity"
+      line: 265
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "thm:nn:plateau"
+      line: 291
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "cor:nn:integral"
+      line: 329
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/ring.tex
+      source: "thm:nn:pairing"
+      line: 391
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # distant
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:planar"
+      line: 21
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:rsw"
+      line: 33
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:circuit"
+      line: 41
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:arms"
+      line: 62
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:three-arm"
+      line: 75
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "cor:sq:arms"
+      line: 111
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "def:sq:schedule"
+      line: 125
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "thm:sq:shell"
+      line: 137
+      kind: theorem
+      status: partial
+      lean: "Monitored.Wiring.gain_upper; Monitored.Wiring.gain_lower; Monitored.Bonds.replacement; Monitored.Wiring.response"
+      module: "Monitored/Cascade.lean; Monitored/Bridges.lean; Monitored/Replacement.lean; Monitored/Response.lean"
+      note: "Lean proves upper and lower bounds on a finite independent graph under specified bounds on the susceptibility, the mass of potential bridges and the cost of replacing bonds. The estimates for the square and the construction with many long bonds are geometric arguments."
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:pivotal"
+      line: 161
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:pivotal-second"
+      line: 171
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:path-expansion"
+      line: 183
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "cor:sq:shell-circuits"
+      line: 216
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "rem:sq:whole-ring"
+      line: 230
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "def:sq:box"
+      line: 236
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:heavy"
+      line: 240
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:tv-box"
+      line: 258
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:transfer"
+      line: 268
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "thm:sq:tail"
+      line: 284
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "lem:sq:sufficient"
+      line: 290
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "thm:sq:window"
+      line: 326
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "prop:sq:shell-strong"
+      line: 360
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "thm:bond:ring"
+      line: 412
+      kind: theorem
+      status: partial
+      lean: "Monitored.band_sandwich; Monitored.square_persistent; Monitored.square_vanishing"
+      module: "Monitored/Response.lean"
+      note: "Only the conversion from bounds on one arm and on the response to a power threshold is formal. The fixed-count comparison and the lifetime bounds are in the text. The numerical specialization to 5/48 assumes that arm bound."
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "cor:bond:ranges"
+      line: 432
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/distant.tex
+      source: "cor:sq:times"
+      line: 455
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # loss
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "thm:ac:haar-gap"
+      line: 9
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "prop:ac:half-diffuse"
+      line: 61
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "lem:gap:sparse"
+      line: 244
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "prop:gap:uniform"
+      line: 435
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "cor:gap:limits"
+      line: 592
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "thm:ac:nn-gap"
+      line: 623
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "lem:qnn:cuts"
+      line: 662
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "thm:series:gap"
+      line: 910
+      kind: theorem
+      status: partial
+      lean: "Monitored.design_filter_series"
+      module: "Monitored/Filters.lean"
+      note: "The independent filter estimate is proved. Producing compulsory filters and summing the contributions of many circuit regions are paper arguments."
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "lem:series:compress"
+      line: 958
+      kind: lemma
+      status: proved
+      lean: "Monitored.weighted_residual; Monitored.good_column; Monitored.compression_exists"
+      module: "Monitored/Compression.lean"
+      note: "A measurable choice of one column gives a rank-one approximation with squared residual controlled by the exterior square, including at the zero matrix."
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "lem:series:filter"
+      line: 981
+      kind: lemma
+      status: proved
+      lean: "Monitored.Pins.moments; Monitored.chain_bound; Monitored.design_filter_series; Monitored.haar_filter_series"
+      module: "Monitored/Filters.lean"
+      note: "The same replacement works for every family of scalar output coordinates. Lean uses unscaled submatrices and sums squared coordinate norms, which suffices since the image is finite dimensional."
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "lem:series:arms"
+      line: 1090
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/loss.tex
+      source: "lem:series:local"
+      line: 1252
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # retention
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "thm:ac:weak-quantum"
+      line: 20
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "cor:ac:entropy-regimes"
+      line: 212
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "thm:ac:contour"
+      line: 239
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "lem:ct:cost"
+      line: 326
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "lem:ct:grid"
+      line: 376
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "lem:ct:routes"
+      line: 429
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "thm:ct:diffuse"
+      line: 575
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "thm:ac:block-weak"
+      line: 684
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "lem:bl:outside"
+      line: 761
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "lem:bl:line"
+      line: 873
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "lem:bl:good"
+      line: 1041
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "cor:bl:qubit"
+      line: 1175
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "cor:ct:dimension"
+      line: 1204
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/retention.tex
+      source: "cor:ct:clifford"
+      line: 1236
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # dimension
+    - manuscript: ../manuscript/chapters/dimension.tex
+      source: "thm:finite:slow"
+      line: 30
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dimension.tex
+      source: "lem:finite:test"
+      line: 94
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dimension.tex
+      source: "lem:finite:counts"
+      line: 422
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dimension.tex
+      source: "lem:finite:arms"
+      line: 583
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dimension.tex
+      source: "cor:finite:cost"
+      line: 713
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dimension.tex
+      source: "thm:finite:step"
+      line: 915
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dimension.tex
+      source: "thm:finite:fast"
+      line: 1101
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dimension.tex
+      source: "lem:finite:marked"
+      line: 1126
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dimension.tex
+      source: "lem:finite:passage"
+      line: 1269
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # space
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "def:ac:ent"
+      line: 16
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "thm:ac:subvolume"
+      line: 33
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "thm:ac:bell-lower"
+      line: 45
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "cor:ac:half-ring"
+      line: 54
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "cor:ac:subvolume-ranges"
+      line: 67
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "cor:ac:subvolume-clifford"
+      line: 78
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "cor:ac:typical"
+      line: 82
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "cor:ac:subvolume-haar"
+      line: 98
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "prop:ac:two-point"
+      line: 116
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "lem:ac:ring-two-point"
+      line: 162
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "lem:ac:factor"
+      line: 182
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "lem:ac:class-product"
+      line: 200
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "lem:ac:bell"
+      line: 218
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "lem:ac:bell-variance"
+      line: 238
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "lem:ac:uniform-threshold"
+      line: 296
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "rem:ac:volume-law"
+      line: 336
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "rem:ac:elementary"
+      line: 340
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "thm:space:area"
+      line: 369
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "thm:space:volume"
+      line: 396
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "cor:space:gap"
+      line: 422
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "lem:space:readout"
+      line: 474
+      kind: lemma
+      status: proved
+      lean: "Monitored.Local.hollow; Monitored.Local.balance; Monitored.Local.adaptive_test; Monitored.Local.local_readout; Monitored.Local.mean_disturbance"
+      module: "Monitored/Hollow.lean; Monitored/Adaptive.lean; Monitored/Observable.lean"
+      note: "Lean constructs the adaptive bases for each outcome and bounds the trace distance with the Born weight included. A common upper bound for the protocols gives the estimate for the mean."
+    - manuscript: ../manuscript/chapters/space.tex
+      source: "lem:space:local"
+      line: 514
+      kind: lemma
+      status: partial
+      lean: "Monitored.Local.mean_disturbance"
+      module: "Monitored/Observable.lean"
+      note: "The one-site trace distance estimate is formal. The conversion to entropy and the iteration over measured sites are in the text."
+
+    # fusion
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "ext:fkg"
+      line: 17
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "ext:rsw"
+      line: 21
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "def:circuit"
+      line: 25
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "ext:planar"
+      line: 29
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:circuits"
+      line: 43
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "ext:onearm"
+      line: 54
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "ext:arms"
+      line: 58
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:apriori"
+      line: 62
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "ext:nearcritical"
+      line: 78
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:arm-consequences"
+      line: 89
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:tri:ratio"
+      line: 105
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "def:enhanced"
+      line: 140
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "def:fusion-circuit"
+      line: 144
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:reorder"
+      line: 153
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:fusion-crossing"
+      line: 160
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "rem:fusion-implementation"
+      line: 185
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "thm:crossover"
+      line: 198
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "cor:6724"
+      line: 205
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "rem:fusion:1"
+      line: 212
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:pivotal-link"
+      line: 218
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:pivotal-second"
+      line: 236
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:path-expansion"
+      line: 256
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "ext:arms-further"
+      line: 295
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:retune-basic"
+      line: 314
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:retune-pivotal"
+      line: 331
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:local-fkg"
+      line: 345
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:retune-arms"
+      line: 356
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:halfplane"
+      line: 384
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:window"
+      line: 396
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "prop:retune-deriv"
+      line: 406
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:retune-gain"
+      line: 477
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:retune-slab"
+      line: 491
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "thm:retuning"
+      line: 499
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "cor:retuning-6724"
+      line: 517
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "cor:retuning-circuit"
+      line: 531
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "rem:retuning-scope"
+      line: 543
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "thm:band-lifetime"
+      line: 551
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "def:heavy"
+      line: 567
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:heavy"
+      line: 571
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:good"
+      line: 587
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:transfer"
+      line: 594
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "lem:slab"
+      line: 617
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "rem:general-eta"
+      line: 660
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "thm:bulk-shift"
+      line: 672
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/fusion.tex
+      source: "rem:fusion:2"
+      line: 706
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # isotropic
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "def:iso:links"
+      line: 16
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "lem:iso:network"
+      line: 20
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "rem:iso:storage"
+      line: 28
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "thm:iso:band"
+      line: 38
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "cor:iso:4324"
+      line: 46
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "lem:iso:path-expansion"
+      line: 61
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "lem:iso:pivotal"
+      line: 105
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "lem:iso:second"
+      line: 113
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "rem:isotropic:1"
+      line: 133
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "prop:iso:short"
+      line: 139
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "rem:isotropic:2"
+      line: 166
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "prop:iso:tail"
+      line: 172
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "thm:iso:retune"
+      line: 218
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "lem:iso:groups"
+      line: 242
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "thm:iso:storage"
+      line: 425
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "cor:iso:ordered"
+      line: 659
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "thm:iso:rare"
+      line: 724
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/isotropic.tex
+      source: "thm:tri:bulk"
+      line: 971
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # cutoff
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "def:tri-haar"
+      line: 10
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "prop:tri-haar"
+      line: 14
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:lift"
+      line: 26
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:weighted-chi"
+      line: 37
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "thm:cutoff"
+      line: 50
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "rem:cutoff-scope"
+      line: 91
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "def:proposals"
+      line: 99
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "def:cutoff-exact"
+      line: 109
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "rem:cutoff-normalization"
+      line: 123
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:proposal-moments"
+      line: 131
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:proposal-expansion"
+      line: 151
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:repeated-gates"
+      line: 164
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:cutoff-lambda"
+      line: 174
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "thm:cutoff-general"
+      line: 213
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "cor:cutoff-exact"
+      line: 268
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "cor:cutoff-block"
+      line: 287
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:flag-bk"
+      line: 306
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:exact:bk-dec"
+      line: 318
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:chi-compare"
+      line: 331
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "prop:cutoff-measure"
+      line: 350
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "prop:exact:lifetime"
+      line: 431
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:exact:mono"
+      line: 451
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "prop:exact:lifetime-N"
+      line: 459
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "cor:exact:part-b"
+      line: 472
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:exact:enhanced"
+      line: 486
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cutoff.tex
+      source: "lem:exact:reduction"
+      line: 510
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # power
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "def:ac:local"
+      line: 13
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "ext:ac:gm"
+      line: 27
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "ext:ac:dct"
+      line: 31
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "ext:ac:hutchcroft-ptrf"
+      line: 35
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "ext:ac:hutchcroft-jmp"
+      line: 41
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "ext:ac:classical"
+      line: 45
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:row-to-plane"
+      line: 57
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:interior"
+      line: 73
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:half-budget"
+      line: 89
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:coupling"
+      line: 107
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:comparison"
+      line: 119
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "cor:ac:vc"
+      line: 146
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:subcritical"
+      line: 167
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:cylinder"
+      line: 175
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "ext:ac:dcgt"
+      line: 196
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:alpha-two"
+      line: 200
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:finite-set-row"
+      line: 210
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:witness"
+      line: 226
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:phi-continuity"
+      line: 238
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "thm:ac:inverse-square"
+      line: 246
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "rem:ac:finite-witness"
+      line: 268
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "ext:ac:reimer"
+      line: 276
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:support"
+      line: 286
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "def:ac:cp"
+      line: 294
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "thm:ac:product"
+      line: 302
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "cor:ac:layer"
+      line: 377
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "def:ac:CE"
+      line: 407
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:menger"
+      line: 414
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "prop:ac:many-crossings"
+      line: 425
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:nn-crossing"
+      line: 440
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:truncation"
+      line: 450
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "cor:ac:truncation-problem"
+      line: 509
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "rem:ac:truncation-difficulty"
+      line: 517
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "thm:ac:haar-weak"
+      line: 521
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "cor:ac:large-d"
+      line: 542
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "rem:ac:numbers"
+      line: 550
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:block"
+      line: 556
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "thm:ac:haar-strong"
+      line: 571
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "lem:ac:clifford-product"
+      line: 584
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "thm:ac:clifford"
+      line: 592
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/power.tex
+      source: "cor:ac:separation"
+      line: 600
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # extremes
+    - manuscript: ../manuscript/chapters/extremes.tex
+      source: "thm:last:process"
+      line: 44
+      kind: theorem
+      status: partial
+      lean: "Monitored.Renewal.Law.limit; Monitored.Renewal.Law.two_ends"
+      module: "Monitored/Renewal.lean"
+      note: "The renewal calculation that supplies the prefactor is formalized. The spatial localization, Poisson approximation and passage from strips to ordered circuits are proved in the text."
+    - manuscript: ../manuscript/chapters/extremes.tex
+      source: "thm:ac:log-coefficient"
+      line: 68
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/extremes.tex
+      source: "lem:ac:kappa"
+      line: 110
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/extremes.tex
+      source: "lem:last:limit"
+      line: 195
+      kind: lemma
+      status: proved
+      lean: "Monitored.Renewal.Law.normalized; Monitored.Renewal.Law.summable_tail; Monitored.Renewal.Law.increments; Monitored.Renewal.Law.limit; Monitored.Renewal.Law.two_ends"
+      module: "Monitored/Renewal.lean"
+      note: "The return weights sum to one. The renewal sequence converges to the reciprocal of the sum of the tails, with the stated correction from both boundaries."
+    - manuscript: ../manuscript/chapters/extremes.tex
+      source: "lem:last:renew"
+      line: 231
+      kind: lemma
+      status: partial
+      lean: "Monitored.Renewal.Law.two_ends"
+      module: "Monitored/Renewal.lean"
+      note: "Lean proves convergence after splitting at the first and last single rows. The geometric splitting and the estimates for the slab weights are in the text."
+    - manuscript: ../manuscript/chapters/extremes.tex
+      source: "lem:last:local"
+      line: 340
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/extremes.tex
+      source: "lem:last:strip"
+      line: 388
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # critical
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:gluing"
+      line: 16
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "prop:ac:cone"
+      line: 43
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:cone-steps"
+      line: 49
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "cor:ac:failure"
+      line: 125
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:radial"
+      line: 138
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "prop:ac:tail"
+      line: 146
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:finite-set"
+      line: 168
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:patch"
+      line: 189
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:route"
+      line: 206
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:contour"
+      line: 253
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "thm:ac:continuity"
+      line: 265
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:atoms"
+      line: 338
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:transcript"
+      line: 380
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:kl"
+      line: 414
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "thm:ac:critical-memory"
+      line: 425
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:strip-mass"
+      line: 464
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "lem:ac:extension"
+      line: 484
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "thm:ac:critical-lower"
+      line: 495
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "cor:ac:half-budget"
+      line: 525
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/critical.tex
+      source: "cor:ac:inverse-square"
+      line: 541
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # scaling
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "def:fl:circuit"
+      line: 31
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "def:fl:plane"
+      line: 73
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "rem:fl:local-limit"
+      line: 111
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:coupling"
+      line: 133
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:projection"
+      line: 182
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "thm:fl:ir"
+      line: 233
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "rem:fl:hypotheses"
+      line: 249
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:law"
+      line: 275
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "prop:fl:window"
+      line: 350
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "rem:scaling:1"
+      line: 379
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:rw-core"
+      line: 388
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:rw-pure"
+      line: 416
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:row"
+      line: 444
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "def:fl:admissible"
+      line: 475
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "prop:fl:admissible"
+      line: 485
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "rem:fl:constants"
+      line: 534
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:triangle"
+      line: 548
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "prop:fl:critical"
+      line: 587
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "prop:fl:vc-asymptotic"
+      line: 638
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:admissible-scale"
+      line: 704
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:fourier"
+      line: 728
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "prop:fl:equal-time"
+      line: 761
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "prop:fl:half-mass"
+      line: 790
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "prop:fl:offcritical"
+      line: 827
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "rem:fl:exponents"
+      line: 857
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:time-marginal"
+      line: 874
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:survival"
+      line: 891
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:cut"
+      line: 983
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:moments"
+      line: 1000
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "lem:fl:upper"
+      line: 1039
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "thm:fl:lifetime"
+      line: 1102
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/scaling.tex
+      source: "thm:fl:main"
+      line: 1147
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # clifford
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:pin"
+      line: 22
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:gate-law"
+      line: 49
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:slab"
+      line: 85
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "rem:ac:slab-meaning"
+      line: 108
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "def:ac:partner"
+      line: 116
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:diffuse"
+      line: 123
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "def:ac:closure"
+      line: 137
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:closure"
+      line: 143
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "def:ac:cert"
+      line: 157
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:sound"
+      line: 167
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:passage"
+      line: 179
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:ideal"
+      line: 195
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:ideal-side"
+      line: 211
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:compare"
+      line: 234
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "prop:ac:spanning"
+      line: 264
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "rem:ac:spanning-uses"
+      line: 359
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "cor:ac:density-le-one"
+      line: 363
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "def:ac:poisson"
+      line: 375
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:poisson-compare"
+      line: 381
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "prop:ac:finite-tree"
+      line: 397
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:envelope"
+      line: 459
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "def:ac:halo"
+      line: 473
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:halo"
+      line: 486
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:bad-cells"
+      line: 501
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:itinerary"
+      line: 524
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "thm:ac:strong-near-one"
+      line: 594
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "thm:ac:strong"
+      line: 608
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "rem:ac:strong-near-one"
+      line: 622
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "rem:ac:strong-scope"
+      line: 634
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "def:ac:general-pair"
+      line: 642
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:unsigned"
+      line: 658
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:aux-lagrangian"
+      line: 674
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:lottery"
+      line: 697
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:band-norm"
+      line: 714
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:orbit"
+      line: 730
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "prop:ac:light-words"
+      line: 741
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "thm:ac:clifford-weak"
+      line: 792
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "lem:ac:ring-asymptotics"
+      line: 813
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "prop:ac:clifford-upper"
+      line: 834
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "cor:ac:clifford-weak-ring"
+      line: 858
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "cor:ac:clifford-transition"
+      line: 870
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/clifford.tex
+      source: "rem:ac:clifford-weak-scope"
+      line: 884
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # dense
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "prop:expansion"
+      line: 11
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "lem:ac:bd"
+      line: 27
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "lem:ac:explore"
+      line: 41
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "prop:ac:diffuse"
+      line: 70
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "lem:ac:ring-law"
+      line: 109
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "thm:ac:every-rate"
+      line: 122
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "prop:ac:row"
+      line: 137
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "cor:ac:pH-one"
+      line: 189
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "cor:ac:strong-separation"
+      line: 199
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "rem:ac:full-budget-scope"
+      line: 211
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "lem:ac:mixture-entropy"
+      line: 223
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "lem:ac:cq-mixing"
+      line: 244
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "lem:ac:cq-continuity"
+      line: 265
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "lem:ac:trace-coupling"
+      line: 297
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "lem:ac:entropy-monotone"
+      line: 312
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "thm:ac:entropy-continuity"
+      line: 320
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "def:ac:perturbed"
+      line: 334
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "cor:ac:clock-separation"
+      line: 348
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/dense.tex
+      source: "rem:ac:clock-separation"
+      line: 377
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # records
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:clifford"
+      line: 72
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "def:ce:records"
+      line: 138
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:record"
+      line: 171
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:reference"
+      line: 277
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "def:ce:access"
+      line: 352
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "rem:ce:access"
+      line: 359
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "thm:ce:sqrtp"
+      line: 376
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:cone"
+      line: 412
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:arc"
+      line: 431
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:growth"
+      line: 454
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:block"
+      line: 557
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:minimal"
+      line: 631
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:gaps"
+      line: 672
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:box"
+      line: 734
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:walks"
+      line: 819
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "cor:ce:sqrtp-ref"
+      line: 900
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "prop:ce:full-record"
+      line: 917
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "rem:ce:sqrtp-shows"
+      line: 935
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "rem:ce:sqrtp-scope"
+      line: 949
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "def:ce:collision"
+      line: 960
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:stab"
+      line: 980
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:cell"
+      line: 1095
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:resource"
+      line: 1203
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "thm:ce:collision"
+      line: 1234
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "rem:ce:collision-shows"
+      line: 1373
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "def:ce:rowgraph"
+      line: 1385
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "lem:ce:cut"
+      line: 1403
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "thm:ce:crossings"
+      line: 1458
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "rem:ce:crossings-shows"
+      line: 1569
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "thm:ce:joint"
+      line: 1586
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/records.tex
+      source: "rem:ce:joint-shows"
+      line: 1764
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # operations
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:lattice"
+      line: 11
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:circuit"
+      line: 15
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:raw"
+      line: 26
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:defer"
+      line: 30
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:flip"
+      line: 59
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:certify"
+      line: 67
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:monotone"
+      line: 75
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:factor"
+      line: 83
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "cor:rz:clean"
+      line: 91
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:ising-tail"
+      line: 102
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:mediator"
+      line: 106
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "prop:rz:herald"
+      line: 112
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "rem:rz:singleton"
+      line: 134
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "thm:rz:certificate"
+      line: 138
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "prop:rz:decoder"
+      line: 153
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "ext:rz:onearm"
+      line: 167
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:holder"
+      line: 177
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:tile"
+      line: 189
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:decode"
+      line: 225
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:scheme"
+      line: 250
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:layout"
+      line: 269
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:votes"
+      line: 283
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:bad"
+      line: 303
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:edge"
+      line: 311
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:product"
+      line: 349
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "prop:rz:transmission"
+      line: 367
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "thm:rz:indefinite"
+      line: 388
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "cor:rz:atom"
+      line: 398
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "rem:rz:ising-further"
+      line: 409
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:marked"
+      line: 419
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "prop:rz:cz-ising"
+      line: 423
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:leaf"
+      line: 433
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:fifth"
+      line: 447
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "ext:rz:expdecay"
+      line: 461
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:hex"
+      line: 465
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "thm:rz:wired"
+      line: 479
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:pinned"
+      line: 506
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:pinned-cl"
+      line: 514
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:coins"
+      line: 546
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:coins"
+      line: 560
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "cor:rz:reduction"
+      line: 564
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:cross"
+      line: 577
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:arm"
+      line: 589
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "prop:rz:block"
+      line: 605
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "thm:rz:single"
+      line: 700
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "rem:rz:rate"
+      line: 718
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:unmatched"
+      line: 728
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:pinned-un"
+      line: 732
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "thm:rz:single-un"
+      line: 778
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "rem:rz:unmatched"
+      line: 830
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:ising-square"
+      line: 842
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:reach"
+      line: 855
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:ising-sandwich"
+      line: 863
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:toggle"
+      line: 875
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "thm:rz:ising-crossover"
+      line: 901
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "cor:rz:ising-6724"
+      line: 981
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "rem:rz:ising-crossover"
+      line: 989
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:zero"
+      line: 997
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "thm:rz:continuous"
+      line: 1007
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "cor:rz:continuous-clock"
+      line: 1051
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:mixed"
+      line: 1074
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:mixed"
+      line: 1078
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "thm:rz:mixture"
+      line: 1101
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "rem:operations:1"
+      line: 1147
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "def:rz:toric"
+      line: 1153
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "lem:rz:toric-basics"
+      line: 1165
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "thm:rz:toric-slow"
+      line: 1181
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "thm:rz:toric-fast"
+      line: 1197
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "cor:rz:toric-compare"
+      line: 1210
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "prop:rz:toric-erased"
+      line: 1223
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "rem:rz:toric-why"
+      line: 1231
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/operations.tex
+      source: "rem:rz:numerics"
+      line: 1237
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # spectra
+    - manuscript: ../manuscript/chapters/spectra.tex
+      source: "thm:rotation"
+      line: 38
+      kind: theorem
+      status: partial
+      lean: "Monitored.Pauli.qubit_threshold"
+      module: "Monitored/PauliThreshold.lean"
+      note: "The test on fourth powers of changes in squared norm is equivalent to divergence of the rotation scale. The implication for normalized spectra under physical sampling uses additional analysis."
+    - manuscript: ../manuscript/chapters/spectra.tex
+      source: "thm:likelihood"
+      line: 61
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/spectra.tex
+      source: "thm:entropy"
+      line: 93
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/spectra.tex
+      source: "thm:limit"
+      line: 223
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/spectra.tex
+      source: "cor:design"
+      line: 234
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/spectra.tex
+      source: "lem:tail"
+      line: 263
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/spectra.tex
+      source: "prop:finite"
+      line: 327
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/spectra.tex
+      source: "lem:replace"
+      line: 422
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/spectra.tex
+      source: "thm:purity"
+      line: 609
+      kind: theorem
+      status: partial
+      lean: "Monitored.Purity.Split.purity_gain; Monitored.Purity.Cov.binary_defect; Monitored.Purity.axis_drift"
+      module: "Monitored/PurityDrift.lean; Monitored/PurityCovariance.lean; Monitored/PurityAxes.lean"
+      note: "The sign average and the finite binary drift inequality, including the qubit Pauli realization, are formalized. Compactness and identification of the limiting process remain analytical arguments."
+    - manuscript: ../manuscript/chapters/spectra.tex
+      source: "lem:purity:drift"
+      line: 662
+      kind: lemma
+      status: proved
+      lean: "Monitored.Purity.Split.defect; Monitored.Purity.Cov.q_mean; Monitored.Purity.Cov.y_mean; Monitored.Purity.Cov.binary_defect"
+      module: "Monitored/PurityDrift.lean; Monitored/PurityCovariance.lean"
+      note: "The bound with constants 70 and 28 holds for arbitrary finite positive weights with the specified second moments. Zero probability branches are included."
+
+    # paulis
+    - manuscript: ../manuscript/chapters/paulis.tex
+      source: "thm:sparse"
+      line: 73
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/paulis.tex
+      source: "lem:pauli"
+      line: 199
+      kind: lemma
+      status: proved
+      lean: "Monitored.Pauli.Frame.measure_m; Monitored.Pauli.Frame.measure_a; Monitored.Pauli.Frame.rotate_m; Monitored.Pauli.Frame.increment_four; Monitored.Pauli.Frame.evolution"
+      module: "Monitored/PauliLaw.lean; Monitored/PauliThreshold.lean"
+      note: "Lean averages signed Pauli expectations in an operator basis and proves the two fourth-moment updates and the formula for an increment."
+    - manuscript: ../manuscript/chapters/paulis.tex
+      source: "prop:jumps"
+      line: 250
+      kind: proposition
+      status: proved
+      lean: "Monitored.Pauli.Frame.estimates; Monitored.Pauli.System.jumps_iff; Monitored.Pauli.qubit_threshold"
+      module: "Monitored/PauliThreshold.lean"
+      note: "The inequalities are uniform in the unit vector. The limit criterion applies to arbitrary growing systems of the stated kind and is specialized to tensor products of qubit matrices."
+    - manuscript: ../manuscript/chapters/paulis.tex
+      source: "thm:choi"
+      line: 365
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/paulis.tex
+      source: "cor:insert"
+      line: 382
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/paulis.tex
+      source: "lem:orbit"
+      line: 471
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/paulis.tex
+      source: "lem:close"
+      line: 546
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/paulis.tex
+      source: "lem:mix"
+      line: 585
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # late
+    - manuscript: ../manuscript/chapters/late.tex
+      source: "prop:probes"
+      line: 33
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/late.tex
+      source: "prop:mellin"
+      line: 134
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/late.tex
+      source: "thm:rare"
+      line: 524
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # rescheduling
+    - manuscript: ../manuscript/chapters/rescheduling.tex
+      source: "thm:noise"
+      line: 61
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/rescheduling.tex
+      source: "cor:noise:reveal"
+      line: 99
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/rescheduling.tex
+      source: "thm:noise:paths"
+      line: 200
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # exclusion
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "thm:radial"
+      line: 54
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "thm:exceptional"
+      line: 73
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "thm:crossing"
+      line: 96
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "thm:order"
+      line: 187
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "cor:order"
+      line: 280
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "lem:matching"
+      line: 330
+      kind: lemma
+      status: partial
+      lean: "Monitored.Exclusion.LocalTest.replace; Monitored.Exclusion.matching; Monitored.Exclusion.matching_centered"
+      module: "Monitored/PairSwap.lean; Monitored/Matching.lean"
+      note: "The product comparison, including centering, is formal for unbiased bits paired into a matching. The general densities are treated in the text."
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "lem:random"
+      line: 390
+      kind: lemma
+      status: partial
+      lean: "Monitored.Exclusion.forced_hits; Monitored.Exclusion.reciprocal; Monitored.Exclusion.coverage"
+      module: "Monitored/Force.lean; Monitored/Reciprocal.lean; Monitored/Coverage.lean"
+      note: "The random selection and reciprocal estimate are proved for the finite proposal law in the Lean comparison. The manuscript allows more general choices of weights."
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "thm:comparison"
+      line: 460
+      kind: theorem
+      status: partial
+      lean: "Monitored.Exclusion.match_resolvent; Monitored.Exclusion.variational; Monitored.Exclusion.compare_resolvent; Monitored.Exclusion.directed_resolvent"
+      module: "Monitored/SwapMix.lean; Monitored/ExchangeForm.lean; Monitored/Comparison.lean; Monitored/Resolvent.lean"
+      note: "For unbiased product bits, Lean bounds the quadratic form of the inverse for balanced directed moves using local tests. The general operator comparison and the fixed-time lower bound are in the text."
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "thm:current"
+      line: 522
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "thm:norm"
+      line: 608
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "lem:inside"
+      line: 740
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "lem:flat"
+      line: 887
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "prop:tests"
+      line: 934
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "lem:scale"
+      line: 1051
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "lem:radind"
+      line: 1085
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "lem:exp-R"
+      line: 1109
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "lem:pivotal"
+      line: 1148
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "lem:sparse"
+      line: 1346
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "cor:counts"
+      line: 1512
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/exclusion.tex
+      source: "cor:directed"
+      line: 1549
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # motion
+    - manuscript: ../manuscript/chapters/motion.tex
+      source: "thm:gps-clock"
+      line: 40
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/motion.tex
+      source: "thm:gps-general"
+      line: 66
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/motion.tex
+      source: "thm:clock"
+      line: 188
+      kind: theorem
+      status: partial
+      lean: "Monitored.Clock.Update.projection_weight; Monitored.Clock.Arrow.two_rates; Monitored.Clock.Mixing.product_limit"
+      module: "Monitored/PatchEnergy.lean; Monitored/Speed.lean; Monitored/OuterLaw.lean"
+      note: "Lean proves the reduction of a local insertion to a Boolean energy and the finite mixing estimates. The passage from local laws to a common process of crossings is in the text."
+    - manuscript: ../manuscript/chapters/motion.tex
+      source: "lem:clock:mix"
+      line: 593
+      kind: lemma
+      status: partial
+      lean: "Monitored.Clock.Mixing.Overlap.drop; Monitored.Clock.Mixing.Chain.bound; Monitored.Clock.Mixing.Couples.limit; Monitored.Clock.Mixing.product_limit"
+      module: "Monitored/Overlap.lean; Monitored/Mixing.lean; Monitored/OuterLaw.lean"
+      note: "Finite conditional chains forget an outer state under the stated overlap and approximation bounds. Obtaining these bounds for random planar partitions uses geometry."
+    - manuscript: ../manuscript/chapters/motion.tex
+      source: "lem:clock:pair"
+      line: 731
+      kind: lemma
+      status: proved
+      lean: "Monitored.Clock.Arrow.split; Monitored.Clock.Arrow.speed_bounds; Monitored.Clock.Arrow.two_rates"
+      module: "Monitored/Speed.lean"
+      note: "The energy identity holds for nonnegative weights on increasing functions of two bits. The rate is the relative weight of pivotality at both values of the other bit."
+    - manuscript: ../manuscript/chapters/motion.tex
+      source: "lem:clock:balance"
+      line: 803
+      kind: lemma
+      status: proved
+      lean: "Monitored.Clock.Update.balanced_one; Monitored.Clock.Update.balanced_mean; Monitored.Clock.Update.balanced_square; Monitored.Clock.total_unchanged; Monitored.Clock.stationary_insertion"
+      module: "Monitored/PartitionLaw.lean"
+      note: "The local correction preserves the total generator under stationarity of the sum, annihilates constants on both sides and gives the quadratic identity. Lean absorbs the update rates into the operators."
+    - manuscript: ../manuscript/chapters/motion.tex
+      source: "lem:clock:grid"
+      line: 1076
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/motion.tex
+      source: "cor:clock:quenched"
+      line: 1185
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # prediction
+    - manuscript: ../manuscript/chapters/prediction.tex
+      source: "lem:noise:many"
+      line: 67
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/prediction.tex
+      source: "prop:noise:ind"
+      line: 238
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/prediction.tex
+      source: "lem:noise:local"
+      line: 248
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/prediction.tex
+      source: "lem:noise:local-match"
+      line: 586
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/prediction.tex
+      source: "lem:noise:triples"
+      line: 630
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/prediction.tex
+      source: "lem:noise:budget"
+      line: 678
+      kind: lemma
+      status: partial
+      lean: "Monitored.Exclusion.Slice.Test.estimate; Monitored.Exclusion.Slice.fill; Monitored.Exclusion.Slice.on_rows"
+      module: "Monitored/Slice.lean"
+      note: "The comparison on one finite patch and its extension to fixed row totals are formal. The probability of having suitable exterior sites and the iteration over triples are separate."
+    - manuscript: ../manuscript/chapters/prediction.tex
+      source: "prop:noise:energy"
+      line: 825
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/prediction.tex
+      source: "lem:noise:rate"
+      line: 883
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/prediction.tex
+      source: "prop:noise:current"
+      line: 970
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # winding
+    - manuscript: ../manuscript/chapters/winding.tex
+      source: "thm:wind:arms"
+      line: 18
+      kind: theorem
+      status: partial
+      lean: "Monitored.Winding.strip_bound; Monitored.Winding.Switches.cancellation; Monitored.Winding.Flux.scale_sum"
+      module: "Monitored/Strip.lean; Monitored/Switching.lean; Monitored/Cubic.lean"
+      note: "Lean proves the finite switch estimate, the numerical strip bound and the dyadic sum from a flux comparison. The strip formula, the geometric construction and the contour estimate are paper inputs."
+    - manuscript: ../manuscript/chapters/winding.tex
+      source: "lem:wind:strip"
+      line: 138
+      kind: lemma
+      status: partial
+      lean: "Monitored.Winding.strip_bound"
+      module: "Monitored/Strip.lean"
+      note: "The numerical bound uses the strip product identity. Its derivation and the identification with a lattice probability are outside Lean."
+    - manuscript: ../manuscript/chapters/winding.tex
+      source: "lem:wind:half"
+      line: 479
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/winding.tex
+      source: "lem:wind:switch"
+      line: 726
+      kind: lemma
+      status: proved
+      lean: "Monitored.Winding.Estimates.frequency; Monitored.Winding.Switches.cancellation"
+      module: "Monitored/Filling.lean; Monitored/Switching.lean"
+      note: "A finite weighted sum admits the stated attenuation and the complex cancellation. Each ratio can use either primitive cube root of unity."
+    - manuscript: ../manuscript/chapters/winding.tex
+      source: "lem:wind:frequency"
+      line: 760
+      kind: lemma
+      status: partial
+      lean: "Monitored.Winding.Estimates.frequency; Monitored.Winding.Switches.cancellation"
+      module: "Monitored/Filling.lean; Monitored/Switching.lean"
+      note: "The joint defect bound and the insertion inequality are hypotheses in the finite estimate. The construction of joins giving these hypotheses is in the text."
+    - manuscript: ../manuscript/chapters/winding.tex
+      source: "lem:wind:phase"
+      line: 854
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/winding.tex
+      source: "lem:wind:reroute"
+      line: 946
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # budgets
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:bern"
+      line: 20
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:moments"
+      line: 48
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:coef"
+      line: 71
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "prop:exact:expand"
+      line: 79
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:elong"
+      line: 107
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "def:exact:profiles"
+      line: 130
+      kind: definition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:tele"
+      line: 168
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:add"
+      line: 183
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:rearr"
+      line: 226
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:pack"
+      line: 254
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:row"
+      line: 303
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "prop:exact:transfer"
+      line: 349
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:transfer-K"
+      line: 394
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:disjoint"
+      line: 413
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:factor"
+      line: 427
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:profile"
+      line: 442
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:annuli"
+      line: 462
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:hier"
+      line: 479
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "thm:exact:crossing"
+      line: 491
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "ext:exact:dual"
+      line: 518
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:split"
+      line: 526
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:geomU"
+      line: 536
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:annuliU"
+      line: 559
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:hierU"
+      line: 582
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:profU"
+      line: 593
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "thm:exact:annulus"
+      line: 612
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:inside"
+      line: 631
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:piv2"
+      line: 645
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:annuli2"
+      line: 665
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "thm:exact:two"
+      line: 677
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "prop:exact:onearm"
+      line: 702
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "prop:exact:onearm-N"
+      line: 723
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:decay"
+      line: 752
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "prop:exact:gamma"
+      line: 771
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:shift"
+      line: 787
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "thm:exact:gamma2"
+      line: 798
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:band-geom"
+      line: 844
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:band-sides"
+      line: 865
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:band-block"
+      line: 880
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:band-bern"
+      line: 888
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:band-annuli"
+      line: 910
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:band-clusters"
+      line: 927
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:band-profiles"
+      line: 941
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "lem:exact:band-count"
+      line: 955
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/budgets.tex
+      source: "thm:exact:circ"
+      line: 984
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # cylinder
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "lem:bond:published"
+      line: 9
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "lem:bond:moments"
+      line: 33
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "prop:bond:compare"
+      line: 63
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "lem:bond:barrier"
+      line: 152
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "rem:bond:depleted"
+      line: 184
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "lem:bond:second"
+      line: 200
+      kind: lemma
+      status: proved
+      lean: "Monitored.Row.Concentrated.budget; Monitored.Row.concentrated_draws; Monitored.Row.measurement_budget; Monitored.Row.gate_budget"
+      module: "Monitored/Budget.lean; Monitored/Occupancy.lean"
+      note: "An exchangeable row is represented by its count law and a uniform conditional subset. The ordered second differences, coefficient bounds and the two exact sampling mechanisms are proved."
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "cor:bond:shift"
+      line: 285
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "lem:bond:cap"
+      line: 309
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "prop:bond:whole"
+      line: 341
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "thm:bond:criterion"
+      line: 492
+      kind: theorem
+      status: partial
+      lean: "Monitored.Row.transfer; Monitored.Row.packing; Monitored.Row.arm_schedule; Monitored.Row.Decay.equivalent; Monitored.Row.Single.pattern; Monitored.Row.Scales.equivalent"
+      module: "Monitored/Transfer.lean; Monitored/Packing.lean; Monitored/ArmTransfer.lean; Monitored/ScheduleLimit.lean; Monitored/OneAnnulus.lean"
+      note: "Lean proves convergence for the summable profile and the single-annulus test with a prescribed insertion order. The printed error estimate and the extra freedom in choosing orders are not asserted here."
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "prop:bond:linear"
+      line: 588
+      kind: proposition
+      status: proved
+      lean: "Monitored.Row.Cylinder.rows_exact; Monitored.Row.Cylinder.Critical.inputs; Monitored.Row.Cylinder.critical_time; Monitored.Row.Cylinder.z_one; Monitored.Row.Cylinder.z_one_encoded"
+      module: "Monitored/Sampling.lean; Monitored/Contiguity.lean; Monitored/CriticalTime.lean"
+      note: "The crossing and annulus bounds at independent critical parameters are hypotheses. The proof includes rounding both counts, Haar gates, arbitrary sampling of pins after seeing the gates, tail sums and the exponent."
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "lem:bond:joint"
+      line: 651
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "lem:bond:slab"
+      line: 729
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "lem:bond:heavy"
+      line: 769
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "lem:bond:loss"
+      line: 805
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/cylinder.tex
+      source: "lem:bond:pairs"
+      line: 828
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # windows
+    - manuscript: ../manuscript/chapters/windows.tex
+      source: "thm:nc:chi"
+      line: 30
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/windows.tex
+      source: "lem:nc:growth"
+      line: 40
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/windows.tex
+      source: "lem:nc:local"
+      line: 85
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/windows.tex
+      source: "lem:nc:piv"
+      line: 253
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/windows.tex
+      source: "lem:nc:osss"
+      line: 514
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/windows.tex
+      source: "lem:nc:potential"
+      line: 559
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/windows.tex
+      source: "cor:nc:rect"
+      line: 666
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/windows.tex
+      source: "lem:nn:corner"
+      line: 773
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # times
+    - manuscript: ../manuscript/chapters/times.tex
+      source: "lem:nc:finite"
+      line: 27
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/times.tex
+      source: "lem:nn:slots"
+      line: 288
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # shift
+    - manuscript: ../manuscript/chapters/shift.tex
+      source: "prop:nc:band"
+      line: 25
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/shift.tex
+      source: "thm:nc:many"
+      line: 371
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/shift.tex
+      source: "lem:nc:jumps"
+      line: 404
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/shift.tex
+      source: "lem:tri:jump"
+      line: 745
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/shift.tex
+      source: "lem:tri:band"
+      line: 783
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+
+    # infrared
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "ext:fl:bk"
+      line: 10
+      kind: extresult
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:basic"
+      line: 38
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:tuning"
+      line: 79
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "rem:fl:factor-two"
+      line: 171
+      kind: remark
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:rowcut"
+      line: 175
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-basic"
+      line: 237
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-rw"
+      line: 260
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-fourier"
+      line: 298
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-bk"
+      line: 361
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-piv"
+      line: 394
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-partition"
+      line: 482
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-cut"
+      line: 506
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "prop:fl:ir-expansion"
+      line: 573
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-incl"
+      line: 627
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "prop:fl:ir-diagram"
+      line: 708
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-W"
+      line: 757
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "prop:fl:ir-sums"
+      line: 768
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "cor:fl:ir-conv"
+      line: 918
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-fourier-bounds"
+      line: 963
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-improve"
+      line: 1090
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/chapters/infrared.tex
+      source: "lem:fl:ir-cont"
+      line: 1180
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""

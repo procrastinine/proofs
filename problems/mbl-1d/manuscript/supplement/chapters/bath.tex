@@ -1,0 +1,656 @@
+\chapter{Following a typical eigenstate}\label{ch:bath}
+
+\section{A spin bath and its spectrum}\label{sec:bath1}
+
+A small region which thermalizes internally might also thermalize more distant spins.
+As each spin joins the region, the number of available levels doubles.
+If a matrix element of a local observable in this region is of the order of the inverse square root of its dimension, the ratio of a typical coupling matrix element to the mean level spacing grows as $(\sqrt 2\,\alpha)^j$, up to subexponential factors.
+This is the motivation for the predicted threshold in the Quantum Sun model \cite[Sec.~1.1]{DH}.
+We use no hypothesis on matrix elements or spacings.
+
+\subsection{Model and assumptions}\label{sun:sec:model}
+Write $X_i,Z_i$ for Pauli matrices on spin $i$ and let $H_b$ be a fixed Hermitian matrix on the first $b\ge1$ spins.
+On $n\ge b$ spins set
+\begin{equation}\label{sun:model}
+ H_n=H_b+\sum_{j=b+1}^n(h_jZ_j+g_j V_j),\qquad
+ V_j=V_j^*,\quad Z_j V_j Z_j=-V_j,\quad \norm{V_j}\le K\alpha^j .
+\end{equation}
+Here $V_j$ is deterministic and acts on the first $j$ spins, and the $h_j,g_j$ are all independent and uniform on $[-1/2,1/2]$.
+For this model throughout Chapters~\ref{ch:bath}--\ref{ch:uniform} we take
+\[
+ 0<\alpha<2^{-1/2},\qquad L=2\log(1/\alpha)>\log 2,\qquad q=\sqrt2\,\alpha<1 .
+\]
+We take $H_b$ to have simple spectrum.
+For the level statistics we also require $V_j$ to be supported on $o(j)$ spins, and we state a condition on the observation energy below.
+The Quantum Sun of \cite{DH} has $V_j=\alpha^{j-b}X_1X_j$.
+All estimates allow constants depending on $b,H_b,K,\alpha$.
+We use $\norm{\cdot}$ for the operator norm, $\norm{\cdot}_F$ for the Frobenius norm, and $\norm{A}_2^2=\tau(A^*A)$ for the normalized Hilbert--Schmidt norm, where $\tau=2^{-n}\tr$ in finite volume.
+
+For comparison, De Roeck and Hannani \cite[Theorems 1--3]{DH} proved a localization estimate for \emph{every} eigenvector for $\alpha<1/8$, and Poisson statistics and dissolution of most resonant clusters for sufficiently small $\alpha$.
+Our localization statement up to $1/\sqrt2$ uses the trace, which gives each eigenvector equal weight.
+We give a separate uniform estimate in a smaller range.
+We make no assertion about a transition at equality or the behavior above it.
+A chain with transverse fields of fixed strength at every site does not satisfy \eqref{sun:model}.
+
+\paragraph{Mathematical inputs.}
+The arguments through Chapter~\ref{ch:uniform} use \cite{DH} for comparison only.
+The proof uses the spectral theorem, the min--max principle, contour integration for spectral projections, the decomposition of a doubly stochastic matrix into permutation matrices, Fourier inversion, the strong law of large numbers, Borel--Cantelli, the mean ergodic theorem, the Poisson kernel on a disc, the representation of states of continuous function algebras by probability measures and the spectral theorem for strongly continuous unitary groups.
+We use the usual trace representation of a tensor product of matrix algebras, recalled in Section~\ref{sun:sec:infinite}.
+We include the polynomial small-value estimate, the local central limit estimate and the point process argument.
+Section~\ref{sun:sec:adaptive} treats spin memory under the separate assumptions of \eqref{sun:adaptive}, using only the field integral of Lemma~\ref{sun:lem:integral}, elementary trace inequalities and probability estimates.
+There are no additional localization or level-statistics inputs.
+
+\subsection{A consistent labeling of the eigenvectors}
+
+Number an orthonormal eigenbasis of $H_b$ by $\signs^b$ in any fixed order.
+For the longer chains we will give a consistent rule for assigning the eigenvectors to strings $s\in\signs^n$.
+Write $E_n(s),\psi_n(s)$ for the assigned eigenpairs, and $U_n$ for the unitary with these columns in the product basis.
+When $s$ is an infinite string we use its first $n$ entries.
+The probability measure $\mu$ on these strings is the product of fair signs, independent of the disorder.
+In particular $\psi_n(s)$ is a uniformly chosen eigenvector for $s$ of law $\mu$ at fixed disorder.
+
+\begin{theorem}[Eigenvectors and spin memory]\label{sun:th:local}
+There is an assignment with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Almost surely, for $\mu$-almost every $s$ and all sufficiently large $j$,
+\begin{equation}\label{sun:pathvec}
+ \norm{\psi_j(s)-\psi_{j-1}(s)\otimes |s_j\rangle}\le e^{-cj}
+\end{equation}
+for some deterministic $c>0$, with phases chosen by the assignment.
+Thus $U_n$ converges in $\norm{\cdot}_2$ to a unitary $U$ in the trace representation.
+For every $\log 2<\beta<L$, almost surely, for $\mu$-almost every $s$ and all sufficiently large $j$,
+\begin{equation}\label{sun:gap}
+ \min_{t\in\signs^j,\ t\ne s|_{[1,j]}}|E_j(s)-E_j(t)|> e^{-\beta j}.
+\end{equation}
+\item For $i>b$ let $Q_{i,n}=U_n Z_i U_n^*$ and $Q_i=UZ_iU^*$.
+Then
+\begin{equation}\label{sun:mem}
+ \E\sup_{n\ge i}\norm{Q_{i,n}-Z_i}_2^2\le C q^i,\qquad
+ \E\sup_{n\ge i,\ t\in\R}\big(1-\tau(Z_i(t)Z_i)\big)\le C q^i ,
+\end{equation}
+including $n=\infty$ with $Q_{i,\infty}=Q_i$.
+For $2q<1$, the same bound as the first in \eqref{sun:mem} holds with the operator norm and right side $C(2q)^i$.
+The finite-volume signs in this last bound predict the tail of every eigenvector simultaneously.
+\item Almost surely the conserved algebra on the infinite system in the trace representation is precisely $U\dd U^*$, where $\dd$ is the product diagonal algebra.
+For every $i>b$ the infinite-time average of $\tau(Z_i(t)Z_i)$ is strictly positive, with a common positive lower bound over all volumes $n\ge i$ and the infinite system, for each fixed $i$.
+The spectral measures of time evolution on the trace Hilbert space are all carried by one sample-dependent Borel set of Hausdorff dimension at most $\log 2/L$.
+\end{enumerate}
+\end{theorem}
+
+For the Poisson limit in Chapter~\ref{ch:marks} let $a_1,\ldots,a_{2^b}$ be the bath energies.
+At a fixed observation energy $e$ require
+\begin{equation}\label{sun:reflection}
+ a_i+a_k\ne 2e\quad\text{for every }i,k\text{ including } i=k.
+\end{equation}
+This is the second condition of \cite[Assumption 1]{DH} for $e=0$.
+It excludes, for instance, an uncoupled spectrum with an exact reflection about the energy being observed.
+
+Two parts of the argument use different amounts of information about the eigenvectors.
+A single field integral is enough to construct the labels and prove \eqref{sun:mem}.
+To identify the full conserved algebra and obtain Poisson statistics we also have to separate levels whose labels differ among the first few spins.
+We do this by following the number of near neighbors of a uniformly sampled level.
+After that number stabilizes, a single analytic perturbation over a growing group of new spins rules out a cluster of size greater than one.
+
+\section{Assigning the levels by a field integral}\label{sun:sec:matching}
+
+The matrix before turning on $g_jV_j$ is $H^0_j=H_{j-1}+h_jZ_j$.
+The key estimate concerns the redistribution of spectral weight of one of its eigenvectors.
+In particular the cost depends on the square of a matrix element even when two levels are close.
+
+\begin{lemma}\label{sun:lem:integral}
+Let $H=\left(\begin{smallmatrix}A+hI&B\\B^*&D-hI\end{smallmatrix}\right)$, with fixed Hermitian $A,D$, and let $h$ have density at most $\rho$.
+Write $H^0$ for the matrix with $B=0$, and take a normalized eigenvector $u$ of $H^0$ in a single block, fixed as $h$ varies, with energy $x$.
+Let $\mu_{H,u}$ be its spectral measure for $H$.
+For $w>0$, with $k_w(y)=y^2/(w^2+y^2)$,
+\begin{equation}\label{sun:schur}
+ \E_h\int k_w(y-x)\,d\mu_{H,u}(y)
+ \le \frac{\pi\rho}{2w}\norm{(H-H^0)u}^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Subtract the common shift $-h$.
+The relative shift $2h$ has density at most $\rho/2$.
+Apply Lemma~\ref{trace:lem:field} with $\beta=1$, $C_1=\pi$ and $\rho_j=\rho/2$.
+Interchanging the blocks replaces $2h$ by $-2h$ and preserves the bound.
+\end{proof}
+
+\subsection{One matching for all resolutions}
+For $j>b$ put
+\[
+ r_j=(\alpha/\sqrt2)^j,\qquad
+ c_j(d)=k_{r_j}(d)+\frac{\min(1,|d|)}{(1+j)r_j}.
+\]
+Match the old product vectors $u_s=\psi_{j-1}(s)\otimes|s_j\rangle$, of energies
+$x_s=E_{j-1}(s)+s_jh_j$, to the new eigenvectors by a bijection minimizing
+$\sum_s c_j(E_j(s)-x_s)$.
+Break ties in a fixed order and choose phases making the overlap with $u_s$ real nonnegative.
+All choices are measurable, using an arbitrary measurable convention for zero overlaps.
+The spectra are almost surely simple at every finite size.
+Indeed the discriminant is a polynomial nonzero when all $g_j=0$ and the fields avoid finitely many hyperplanes.
+For \eqref{sun:reflection} the same argument applied to all pair sums excludes exact reflection at every size.
+
+Write $d_j(s)=E_j(s)-x_s$ for the matched shift.
+The doubly stochastic matrix of squared overlaps gives an upper bound on the minimum cost by convex decomposition.
+For its first term, \eqref{sun:schur} gives $C\alpha^{2j}/r_j=C q^j$ after normalization.
+For the second, the weight where $|y-x_s|>w$ is bounded in expectation by $\min(1,C\alpha^{2j}/w)$.
+Integration over $0<w<1$ costs at most $C(1+j)\alpha^{2j}$.
+Thus, even conditionally on the preceding system and $g_j$,
+\begin{equation}\label{sun:cost}
+ \E_{h_j}\int c_j(d_j(s))\,d\mu(s)\le C q^j,\qquad
+ \E_{h_j}\int\min(1,|d_j(s)|)\,d\mu(s)\le C(1+j)e^{-Lj}.
+\end{equation}
+The matching is the same for every choice of exponent $u<L$.
+In particular for $0<u<L$,
+\begin{equation}\label{sun:shifts}
+ (\Prob\times\mu)\{|d_j(s)|>e^{-uj}\}\le C(1+j)e^{-(L-u)j}.
+\end{equation}
+These bounds apply to a single consistent assignment at all lengths.
+No lower bound on the spacings is needed.
+
+\subsection{Keeping the value of a spin}\label{sun:sec:signs}
+Fix $i>b$.
+We compare the exact binary label $s_i$ with a scalar function of energy which varies slowly across small gaps.
+At step $j=i$ assign the value $s_i$ to $x_s$.
+At step $j>i$ use the previously constructed $f_{j-1}(E_{j-1}(s))$ instead.
+In both cases multiply this value by
+\[
+ \min\big(1,\dist(x_s,\spec(H_{j-1})-s_jh_j)/r_j\big).
+\]
+Extend the resulting function $f_j$ from the product energies by linear interpolation and constant continuation at the ends.
+Its modulus is at most one.
+Across opposite copies it is $2/r_j$-Lipschitz by the cutoff.
+Within a copy the Lipschitz constant is at most $1/r_j$ plus the previous constant, so induction gives $2/r_j$ everywhere since $r_j/r_{j-1}<1/2$.
+
+Denote the value before multiplication by $b_s$.
+At each $x_s$ the probability of encountering an opposite energy within $r_j$ is at most $2^{j-1}r_j$, by integrating the fresh field.
+The inequality $|f_j(x)-f_j(y)|^2\le 8 k_{r_j}(x-y)$ also holds for this disorder-dependent function.
+Using first the overlap matrix in \eqref{sun:schur} and then the matching in \eqref{sun:cost}, we obtain
+\begin{align}
+ \E\norm{ f_j(H_j)-\textstyle\sum_s b_s |u_s\rangle\langle u_s|}_2^2
+ &\le C q^j,\notag\\
+ \E\,2^{-j}\sum_s |f_j(E_j(s))-b_s|^2 &\le C q^j.\label{sun:soft}
+\end{align}
+Indeed in each line the change to $f_j(x_s)$ costs at most $2^{j-1}r_j$ and the change from there costs $C\alpha^{2j}/r_j$.
+For the first line the squared norm is the sum of squared differences weighted by the squared overlaps of the two bases, divided by $2^j$.
+
+In the first line the comparison operator is $Z_i$ at $i$ and $f_{j-1}(H_{j-1})\otimes I$ thereafter.
+In the second line the comparison values telescope starting from $s_i$ on the strings.
+The triangle inequality, first over steps and then in disorder $L^2$, bounds the root mean square of $\sup_{n\ge i}\norm{Q_{i,n}-Z_i}_2$ by $C\sum_{j\ge i} q^{j/2}$.
+For an operator norm estimate, at step $j$ bound each norm and the maximum over strings by $2^{j/2}$ times its normalized square mean.
+This gives $C\sum_{j\ge i}(2q)^{j/2}$ when $2q<1$.
+Since $Q_{i,n}$ is conserved,
+\[
+ 1-\tau(Z_i(t)Z_i)=\tfrac12\norm{Z_i(t)-Z_i}_2^2
+ \le 2\norm{Z_i-Q_{i,n}}_2^2 .
+\]
+This proves the finite-volume bounds in Theorem~\ref{sun:th:local}(ii).
+For example, when $2q<1$ the expected supremum over $n\ge m$ and all strings of the probability in $\psi_n(s)$ of measuring any incorrect spin after $m$ is bounded by $C(2q)^m$.
+Indeed the probability of an incorrect outcome at $i$ is at most $\norm{Z_i-Q_{i,n}}^2/4$.
+The corresponding eigenvector average costs $Cq^m$ in the full range.
+
+\section{Spin memory with an arbitrary bath and couplings depending on earlier fields}\label{sun:sec:adaptive}
+
+The autocorrelation and the positivity of its time average admit an argument that uses no information about the minimum gap, even in the initial bath.
+It also allows a choice of interaction at each step based on all the fields already seen.
+We give quantitative bounds because their dependence on the dimension matters when the spin being measured is far from the bath.
+
+Start with any fixed Hermitian $T_{-1}$ on a space of finite dimension at most $N$.
+Number the added spins locally, starting at zero, so the spin being measured is the first one added.
+With identities on the new factors understood, let
+\begin{equation}\label{sun:adaptive}
+ T_j=T_{j-1}+x_j Z_j+W_j,\qquad
+ W_j^*=W_j,\qquad Z_j W_j=-W_j Z_j,\qquad j\ge0 .
+\end{equation}
+The $x_j$ are independent, each with density at most $\rho$.
+Each $W_j$ can be a measurable function of $x_0,\ldots,x_{j-1}$, acting on the bath and the spins through $j$.
+In particular $W_0$ is fixed.
+Assume $\E\norm{W_j}_2^2\le B_j$, where the trace is normalized by the actual dimension at step $j$.
+The autocorrelation of the first spin in this system is
+\[
+           C_j(t)=\tau(e^{itT_j}Z_0 e^{-itT_j}Z_0).
+\]
+The field at a site may have a different distribution from that at any other site.
+
+\begin{theorem}[Memory under successive additions]\label{sun:th:adaptive}
+Choose $w_j>0$ nonincreasing and $v_j>0$ summable.
+If for some $K\ge0$,
+\begin{equation}\label{sun:adaptivecost}
+ R_j=4\rho\left(\pi B_j/w_j+N\,2^{j+1} w_j\right)
+                    \le K v_j^2 ,
+\end{equation}
+then
+\begin{equation}\label{sun:adaptivebound}
+ \E\sup_{n\ge0,\ t\in\R}(1-C_n(t))\le 2K\left(\sum_{j\ge0}v_j\right)^2 .
+\end{equation}
+Whenever $\sum_j\sqrt{B_j}<\infty$, almost surely $C_n$ converges uniformly on compact time intervals to a continuous function $C_\infty$.
+In this case the same bound includes $n=\infty$.
+
+In particular, take $N=2^b$, $B_j=G\alpha^{2(b+j+1)}$ for $G\ge0$ and $q=\sqrt2\,\alpha\in(0,1)$.
+Then almost surely there is such a limit, and
+\begin{equation}\label{sun:adaptivegeo}
+ \E\sup_{n\in\{0,1,\ldots,\infty\},\ t\in\R}(1-C_n(t))
+       \le \frac{8\rho(\pi G+1)q^{b+1}}{(1-\sqrt q)^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use Theorem~\ref{trace:th:branches} with a single boundary condition, changing the starting index to zero.
+Here $D_j\le N2^{j+1}$ and the two shifts differ by $2x_j$, so the constants in \eqref{trace:prices} are $\beta=1$, $C_1=\pi$ and $\rho_j=\rho/2$.
+This gives precisely \eqref{sun:adaptivecost} as an upper bound for the cost in \eqref{trace:branchmax}, which proves \eqref{sun:adaptivebound}.
+
+For Hermitian $H,H'$ with the same dimension,
+\[
+ \norm{e^{itH}-e^{itH'}}_2\le |t|\norm{H-H'}_2 .
+\]
+One can use Duhamel's formula or express both squared norms as sums over the two eigenbases weighted by the squared overlaps.
+The new field alone leaves the old autocorrelation unchanged.
+Thus $|C_{j}(t)-C_{j-1}(t)|\le2|t|\norm{W_j}_2$ for $j\ge1$.
+Summability of $\sqrt{B_j}$ gives almost sure summability of $\norm{W_j}_2$ and the stated convergence.
+Finally take $w_j=(q/2)^{b+j+1}$, $v_j=q^{j/2}$ in \eqref{sun:adaptivecost}.
+Then $R_j=4\rho(\pi G+1)q^{b+1}q^j$, proving \eqref{sun:adaptivegeo}.
+\end{proof}
+
+For the memory conclusion of Theorem~\ref{sun:th:local} in \eqref{sun:model}, condition on the interaction amplitudes and take all spins preceding the spin of interest as the initial bath.
+This yields the autocorrelation bound directly.
+The same proof also permits decay profiles that are slower than any $\alpha^j$ with $\alpha<1/\sqrt 2$.
+For instance, let $i=b+j+1$ and suppose
+\[
+        N=2^b,\qquad B_j\le G\,2^{-i}u_i^2
+\]
+with $u_i>0$ nonincreasing and $\sum_i\sqrt{u_i}<\infty$.
+Taking $w_j=2^{-i}u_i$ gives a bound $8\rho(\pi G+1)(\sum_{i>b}\sqrt{u_i})^2$.
+In particular $u_i=i^{-2-\varepsilon}$ works for every $\varepsilon>0$.
+This concerns a decreasing correction at the critical exponential rate.
+It leaves open the pure critical sequence with $u_i=1$.
+
+
+\begin{theorem}[Persistence at a specified spin]\label{sun:th:persist}
+Use the geometric assumptions of \eqref{sun:adaptivegeo}.
+Suppose there are numbers $a_j\ge0$ with
+\begin{equation}\label{sun:adapttail}
+       \sum_{j\ge0} a_j q^{j/2}<\infty,\qquad
+       \sum_{j\ge0}\Prob\{|x_{j+1}|>a_j\}<\infty .
+\end{equation}
+In particular the fields may be uniformly bounded.
+Then almost surely all the limits
+\[
+ p_n=\lim_{T\to\infty}\frac1T\int_0^T C_n(t)\,dt,\qquad
+                    n=0,1,\ldots,\infty ,
+\]
+exist and have a common strictly positive lower bound depending on the sample.
+\end{theorem}
+
+\begin{proof}
+In finite volume let $P_n$ denote orthogonal projection for the normalized trace onto the matrices commuting with $T_n$.
+In an eigenbasis this keeps exactly the entries within equal-energy blocks.
+Thus $p_n=\norm{P_n Z_0}_2^2$, by integrating the phases, and
+\[
+                  \tau((P_n Z_0)T_n)=\tau(Z_0 T_n)=x_0 .
+\]
+Indeed the other longitudinal fields have zero overlap and the contribution of each $W_j$ vanishes by conjugation with $Z_j$.
+Since $x_0\ne0$ almost surely, every $p_n$ for finite $n$ is strictly positive.
+
+To make the bound uniform let
+\[
+ d_j=\sup_{n\ge j+1,\ t\in\R}
+        \big(1-\tau(e^{itT_n}Z_{j+1} e^{-itT_n} Z_{j+1})\big).
+\]
+Restart the argument at spin $j+1$, allowing the seed and the first coupling to depend on the earlier fields.
+At that first step the conditional bound on the squared error is
+$4\rho(\pi\norm{W_{j+1}}_2^2/w_{j+1}+2^{b+j+2}w_{j+1})$.
+Taking the expectation restores the bound used in \eqref{sun:adaptivecost}.
+Likewise all later steps require just the unconditional second moments.
+It follows that $\E d_j\le C q^j$.
+Hence $\sum_j a_j\sqrt{d_j}<\infty$ almost surely by \eqref{sun:adapttail}.
+Borel--Cantelli gives the same conclusion for $\sum_j |x_{j+1}|\sqrt{d_j}$.
+
+For $j<n$ the finite time average gives $\norm{Z_{j+1}-P_n Z_{j+1}}_2^2\le d_j$.
+As $Z_0$ is orthogonal to $Z_{j+1}$, this yields
+\[
+       |\tau((P_n Z_0)Z_{j+1})|
+        =|\tau(Z_0(P_n Z_{j+1}-Z_{j+1}))|\le\sqrt{d_j}.
+\]
+Splitting the energy at any $m\le n$ now gives
+\begin{equation}\label{sun:energyoverlap}
+ |x_0|\le \sqrt{p_n}\left(\norm{T_m}_2+\sum_{l>m}\norm{W_l}_2\right)
+                 +\sum_{j\ge m}|x_{j+1}|\sqrt{d_j}.
+\end{equation}
+Take $m$ large enough that the last sum is less than $|x_0|/2$.
+The coefficient of $\sqrt{p_n}$ is finite, and we have the required common lower bound in finite volumes.
+
+We include an elementary argument for the passage to infinite volume.
+It also explains why this step needs no control on the time required for the finite averages to settle.
+For $C=C_\infty$ and a finite signed sum of point masses $\lambda=\sum_i b_i\delta_{t_i}$ put
+\[
+             E(\lambda)=\sum_{i,j} b_i b_j C(t_i-t_j).
+\]
+If $d>0$ is a common finite-volume lower bound then
+$E(\lambda)\ge d(\sum_i b_i)^2$.
+Indeed in each finite volume the quadratic form is a sum of nonnegative terms
+$\abs{\sum_i b_i e^{it_i u}}^2$ weighted by the spectral masses at frequencies $u$.
+The mass at zero is $p_n$, and we may pass to the pointwise limit.
+Let $p$ be the infimum of $E(\lambda)$ over signed sums of mass one, so $d\le p\le1$.
+For $\epsilon>0$ choose a sum of mass one with $E(\lambda)<p+\epsilon^2$.
+By scaling, $E(\lambda\pm\epsilon\delta_t)\ge p(1\pm\epsilon)^2$, also when the total mass is zero.
+Expanding and using $C(0)=1$ gives
+\[
+                \left|\sum_i b_i C(t-t_i)-p\right|\le\epsilon
+                   \qquad(t\in\R).
+\]
+As $|C|\le1$, the average of each translate on $[0,T]$ differs from that of $C$ by at most $2|t_i|/T$.
+Take $T\to\infty$ for this fixed signed sum, then let $\epsilon$ tend to zero.
+The time average exists and equals $p\ge d$.
+\end{proof}
+
+The proof applies to each exterior spin of \eqref{sun:model} with all earlier spins put into the bath.
+It uses neither simplicity nor a bound on the operator norms of the couplings once the second moments are given.
+
+\section{Separation along a typical sequence of labels}\label{sun:sec:sep}
+
+For the Poisson limit we need to exclude both near coincidences and near reflections about $e$.
+To do so, apply the following argument to a list which includes both signs of the centered spectrum.
+When only ordinary gaps are needed, use just the positive copy, with $e=0$, and drop assumption \eqref{sun:reflection}.
+Thus an index $a=(\epsilon,s)$ at size $j$ has value
+\[
+ x_j(a)=\epsilon(E_j(s)-e),\quad
+ \epsilon\in\{1,-1\}\ \text{or}\ \epsilon\in\{1\}.
+\]
+Here $s$ has length $j$.
+Write $M_j$ for the list length, at most $2^{j+1}$.
+The list has distinct entries almost surely by the polynomial argument above.
+A uniform path is obtained by drawing $\epsilon$ uniformly in the chosen set and taking the successive prefixes of an independent string of law $\mu$.
+Each parent has two children with respective unperturbed increments $\pm h_{j+1}$, the sign being $\epsilon s_{j+1}$.
+
+\begin{proposition}\label{sun:prop:sep}
+For every $\log 2<\beta<L$, almost surely along a uniform path, for all sufficiently large $j$ the only entry within $\delta_j=e^{-\beta j}$ of the chosen value is that entry itself.
+In particular, for almost every disorder, the fraction of entries with such a neighbor tends to zero.
+\end{proposition}
+
+\subsection{Counting neighbors before separating them}
+Fix $\beta<u<L$ and write $D_j(a)=\{a':|x_j(a')-x_j(a)|\le\delta_j\}$ and $k_j(a)=|D_j(a)|$.
+A child is called exceptional if its absolute shift exceeds $e^{-uj}$ or its unperturbed value is within $2\delta_j$ of any unperturbed value with the opposite increment.
+Its expected fraction is at most
+\begin{equation}\label{sun:exception}
+ C(1+j)e^{-(L-u)j}+C 2^j\delta_j .
+\end{equation}
+The second term follows by fixing all parent energies and integrating $2h_j$.
+For two nonexceptional neighbors at size $j$ and $j$ large, their increments must be the same.
+Their parents are then distinct if the children are distinct, and lie within $\delta_j+2e^{-uj}<\delta_{j-1}$ of one another.
+
+There is a useful estimate for any finite list of real numbers.
+If $B$ is a subset of entries, the sum over all centers $a$ of $|D_j(a)\cap B|/k_j(a)$ is at most $2|B|$.
+In fact, for fixed $b\in B$ split the possible centers in its neighborhood into those on the left and those on the right.
+All centers in each half lie in each other's neighborhoods, so the sum of $1/k_j(a)$ in that half is at most one.
+
+Along a uniform path write $k_j$ for the count at its current index.
+For a nonexceptional center with exceptional fraction $z$ in its neighborhood, $(1-z)k_j\le k_{j-1}$.
+If $z\le 1/2$ this bounds $\log^+(k_j/k_{j-1})$ by $2z$.
+Otherwise the trivial bound $\log M_j$ suffices, as it does for an exceptional center.
+Using the list estimate and \eqref{sun:exception} gives
+\[
+ \sum_j\E_{\mathrm{path,disorder}}\log^+(k_j/k_{j-1})<\infty .
+\]
+Consequently the integers $k_j$ are bounded almost surely along the path.
+Each strict increase now costs a positive amount depending on this bound, so the counts are eventually constant.
+The same list estimate gives summability of the expected exceptional fractions along the path.
+Once the counts are bounded, each nonzero fraction is bounded below, so eventually all members of the neighborhood are nonexceptional.
+
+It follows that from some size on, each neighborhood projects bijectively to the preceding one, with the same increment as the center for every member.
+In particular each member has descendants in all subsequent neighborhoods.
+Since their distance to the center tends to zero, summing the future shifts backwards gives
+\begin{equation}\label{sun:tiny}
+ \diam\{x_j(a'):a'\in D_j(a)\}\le 2\sum_{l>j}e^{-ul}
+\end{equation}
+eventually along the path.
+This argument has not yet excluded an entire group of levels following one another forever.
+
+\subsection{A contour around a typical group}\label{sun:sec:contour}
+Choose $\eta>0$ so small that $(1+\eta)\log 2<\beta$.
+We will add $l$ spins at once, with $1\le l\le\eta m$ and $n=m+l$.
+All estimates here are for a specified choice of $l=l(m)$.
+At size $m$ write $x=x_m(a)$ for the chosen center, $\delta=\delta_m$, and set
+\[
+ S_m(a)=\sum_b\frac{1}{\delta+|x_m(b)-x|}.
+\]
+For any $\zeta>0$, almost surely along the path, eventually
+\begin{equation}\label{sun:Sm}
+ S_m(a)\le e^{\zeta m}/\delta .
+\end{equation}
+Indeed restrict first to centers with $k_m(a)\le B$ for a fixed integer $B$.
+In each interval of length $\delta$ there are at most $B$ such centers.
+Summing their contributions for each fixed $b$ by consecutive intervals on either side of $x_m(b)$ gives at most $CB(1+m)/\delta$, using the $O(1+m)$ spectral range.
+Divide the sum over $b$ by $M_m$ and apply Markov's inequality and Borel--Cantelli.
+Now use the almost sure boundedness of $k_m$ and take the countable union over $B$.
+
+On the direct sum of the chosen copies of $\epsilon(H_n-e)$ set all new couplings $g_j$ to zero for the moment.
+In the old eigenbasis and the spin basis of the new sites the matrix is diagonal.
+After subtracting the predicted center its entries are
+\begin{equation}\label{sun:deltapred}
+ d_{b,t}=x_m(b)-x+(t-t_*)\cdot h,\qquad t\in\signs^l .
+\end{equation}
+Here $h=(h_{m+1},\ldots,h_n)$, $t$ is the string of increments including the sign of the copy, and $t_*$ is the chosen path's string of increments.
+We may condition on the path and the disorder through $m$, leaving all new fields and couplings independent.
+The probability that any entry with $t\ne t_*$ lies within $2\delta$ of zero is at most $C2^n\delta$, by integration in one field.
+These probabilities are summable.
+For $t=t_*$, on \eqref{sun:tiny} the entries of the neighborhood are within $\delta/8$ of zero for large $m$, with all others outside $[-\delta,\delta]$.
+
+Write $D$ for the diagonal matrix \eqref{sun:deltapred}, $W=(\delta+|D|)^{-1/2}$, and let $B_j$ be the matrix of the perturbation $\epsilon V_j$ in the same copies and basis.
+For any nonzero entry of $B_j$ the two strings differ, since site $j$ flips.
+For a row $p=(b,t)$ and column $p'=(b',t')$ with $t,t'\ne t_*$ and $t\ne t'$, the two field forms in \eqref{sun:deltapred} are independent as linear forms.
+In fact, after column sign changes and division by two their coefficient vectors are distinct nonempty masks of zeros and ones.
+A nonsingular two-column minor has absolute determinant at least four before division.
+Integrating first in these two fields gives
+\[
+ \E_h\frac{1}{(\delta+|d_p|)(\delta+|d_{p'}|)}\le C(1+m)^2 .
+\]
+If $t=t_*$, integration in one field gives the bound
+$C(1+m)/(\delta+|x_m(b)-x|)$ instead, and similarly for $t'=t_*$.
+The rows and columns of $B_j$ have squared Euclidean norms at most $K^2\alpha^{2j}$, and the entries are fixed independently of the new fields.
+It follows that
+\begin{equation}\label{sun:weight}
+ \E_h\sum_{j=m+1}^n\norm{WB_jW}_F^2
+ \le C(1+m)^2 e^{-Lm}\big(2^n+S_m(a)\big).
+\end{equation}
+Choose $0<\zeta<L-\beta$ in \eqref{sun:Sm}.
+By \eqref{sun:weight}, restricted to centers satisfying \eqref{sun:Sm}, Markov's inequality gives an exponentially small probability of $\sum_j\norm{WB_jW}_F> e^{-3cm}$ for some $c>0$.
+Here the extra factor $l$ from Cauchy--Schwarz is harmless.
+Thus almost surely along the path the bound on this sum holds for all large $m$.
+
+Consequently, when the separation of the entries just described holds, on $|z|=\delta/2$ we have
+\[
+ \norm{(z-D)^{-1}W^{-2}}\le C,\qquad
+ \norm{W\Big(\sum_{j=m+1}^n z_j B_j\Big)W}\le e^{-2cm}
+ \quad (|z_j|\le e^{cm}).
+\]
+Factoring $z-D-\sum_j z_jB_j$ on both sides by $W^{-1}$ proves invertibility by the Neumann series.
+The group enclosed by the circle has $k=k_m(a)$ eigenvalues counted with algebraic multiplicity, even for complex couplings.
+Its power sums are holomorphic in the couplings by the resolvent contour formula.
+At the actual couplings, along the eventual sequence of bijective neighborhoods, its entries are exactly the $k$ descendants of the old neighborhood.
+Indeed all these descendants have the chosen increments and their accumulated shifts are at most $\sum_{j>m}e^{-uj}=o(\delta)$.
+The count inside the circle precludes additional entries.
+
+\subsection{Changing many couplings together}\label{sun:sec:radial}
+The following estimate will be used for the sum of squared differences inside the circle.
+Grouping the couplings is important when $L-\log 2$ is small.
+
+\begin{lemma}\label{sun:lem:radial}
+Let $0<\lambda<1$, let $f$ be holomorphic in a neighborhood of the closed disc of radius $R$ centered at zero, and assume $|f|\le1$ there, $f(0)\ne0$.
+Put $Y=-\log |f(0)|$.
+For $R$ sufficiently large in terms of $\lambda$ and a variable $T$ of density at most $D$ on $[0,1]$,
+\begin{equation}\label{sun:radpower}
+ \Prob\{-\log |f(T)|>(1+s)Y\}
+         \le C_\lambda D R^{-\lambda s}\qquad (s>0).
+\end{equation}
+In particular if $R=e^{cm}$ and $D\le C_0m$, then
+\[
+ \Prob\{-\log |f(T)|>Y+C(1+Y/m)\log m\}\le C m^{-3}
+\]
+for large $m$, with $C$ depending only on $c,C_0$.
+\end{lemma}
+
+\begin{proof}
+For a polynomial $P$ of degree at most $p\ge1$ with $P(0)\ne0$, the subset of $[0,1]$ where $|P|\le a|P(0)|$ has length at most $2e a^{1/p}$.
+In fact if its length is $d>0$, take $p+1$ successive quantiles in its closure at spacings at least $d/p$, including both endpoints.
+Lagrange interpolation at zero gives $1\le a(p/d)^p 2^p/p!$.
+This estimate works for complex coefficients.
+
+Let $\epsilon=1-\lambda$ and divide $f$ by the factors
+\[
+ B_w(z)=\frac{R(z-w)}{R^2-\bar w z}
+\]
+for all its zeros with $|w|\le R^\epsilon$, counted with multiplicity.
+These factors have modulus one on the outer circle.
+The quotient $g$ has modulus at most one by the maximum principle.
+Writing $p$ for the number of factors, evaluation at zero gives
+$p\lambda\log R\le Y$.
+On the inner disc $-\log |g|$ is nonnegative and harmonic.
+The Poisson kernel there gives
+\[
+ -\log |g(t)|\le (1+C R^{-\epsilon})(-\log|g(0)|),
+ \qquad 0\le t\le1 .
+\]
+For $P(z)=\prod_w(z-w)$ we therefore have
+\[
+ -\log|f(t)|\le (1+C R^{-\epsilon})Y
+                     -\log |P(t)/P(0)| .
+\]
+Here the logarithms of the remaining factors $|1-\bar w t/R^2|$ cost at most $C p/R$, absorbed in the error.
+For $s>C R^{-\epsilon}$ use the polynomial bound with $a=\exp[-(s-C R^{-\epsilon})Y]$ when $p>0$.
+This gives \eqref{sun:radpower} since $Y/p\ge\lambda\log R$ and $R^{-\epsilon}\log R$ is bounded.
+For $p=0$ the event is empty in this range, and for smaller $s$ the trivial bound suffices.
+The final estimate follows by taking $\lambda=1/2$ and $s$ a sufficiently large multiple of $(\log m)/m$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{sun:prop:sep}]
+Use a geometric sequence of sizes $m$, with the next size $n=m+\lfloor\eta m\rfloor$, starting sufficiently large.
+Conditional on the direction of the vector of new couplings, it has the form $T\omega$ with $\norm{\omega}_\infty=1/2$ and $T$ of density $l t^{l-1}$ on $[0,1]$.
+This follows by scaling volume in each cone of the cube.
+The direction and $T$ are independent of the path, the preceding disorder and the new fields.
+
+For $k>1$, let
+\[
+ F_m=\frac{1}{k^2}\sum_{\substack{b,b'\in D_m(a)\\ b<b'}}(x_m(b)-x_m(b'))^2 .
+\]
+Any ordering in the sum gives the same value.
+For the enclosed group with couplings $z\omega$ define $f(z)$ by the same expression using its $k$ eigenvalues.
+It is holomorphic, since the numerator is $k$ times the sum of squares minus the square of the sum.
+It is bounded in modulus by $\delta_m^2$ throughout $|z|\le e^{cm}$, and $f(0)=F_m>0$.
+All conditions for the contour at zero, including the weighted norm test, are measurable before drawing $T$.
+On those conditions apply Lemma~\ref{sun:lem:radial}.
+The resulting failure probabilities are summable, without conditioning on the eventual bijections or on any future event.
+
+If the eventual count were $k>1$, we would have $f(T)=F_n$ at every sufficiently late step.
+Thus $Y_m=-\log F_m$ would obey
+\[
+ Y_n\le (1+C\log(m)/m)Y_m+C\log m .
+\]
+Along this geometric sequence the product of the multiplicative factors is finite and the sum of the additive terms through size $m$ is $O((\log m)^2)$.
+This contradicts $Y_m\ge 2\beta m-O(1)$ from the neighborhood radius.
+The eventual count is therefore one.
+Fubini and dominated convergence give the asserted fraction at fixed disorder.
+\end{proof}
+
+\subsection{The vectors on an isolated branch}
+Take $l=1$ in Section~\ref{sun:sec:contour}, now with $k=1$ eventually by Proposition~\ref{sun:prop:sep}.
+At the actual couplings the same factorization gives a resolvent difference on the circle of norm at most $C\delta_m^{-1} e^{-3cm}$.
+After integration the two rank-one projections differ in norm by $C e^{-3cm}$.
+Their unit vectors with nonnegative overlap differ by at most $\sqrt 2$ times this norm.
+This proves \eqref{sun:pathvec}.
+Equation \eqref{sun:gap} is the one-copy version of the proposition.
+For the two-copy list it additionally excludes $|E_j(s)+E_j(t)-2e|\le\delta_j$ for every $t$, including $t=s$, for an asymptotically full fraction of $s$.
+
+\section{Dynamics on the infinite system}\label{sun:sec:infinite}
+
+In the Hilbert space completion of the local matrices for $\norm{\cdot}_2$, local matrices act by left multiplication.
+Let $\RR$ be their weak operator closure, with product trace $\tau$.
+Its diagonal subalgebra $\dd$ is naturally $L^\infty(\mu)$, with $\mathcal E_{\dd}$ given on local matrices by taking the product diagonal.
+For clarity, a uniformly bounded sequence of matrices which is Cauchy in $\norm{\cdot}_2$ has a strong limit here.
+Indeed on each local vector $B$ use $\norm{AB}_2\le\norm{A}_2\norm B$ and then density.
+The same applies to the adjoints.
+In particular the limit of such unitaries is unitary.
+
+\subsection{Convergence and the diagonal energy correction}
+For $n>m$ compare the columns of $U_n$ with those of $U_m\otimes I$.
+Their differences have norms at most two and, along almost every string, tend to zero uniformly in $n>m$ as $m\to\infty$ by \eqref{sun:pathvec} and the triangle inequality.
+For each $n$ their mean square is $\norm{U_n-U_m}_2^2$.
+Dominated convergence proves the unitary limit claimed in Theorem~\ref{sun:th:local}.
+It implies $Q_{i,n}\to Q_i$ in $\norm{\cdot}_2$ for every fixed $i$.
+In the operator norm estimate the bound passes to the limit by strong convergence.
+Thus the sign estimates include the infinite system.
+
+Let $H^f_n=\sum_{b<j\le n} h_j Z_j$.
+In the product diagonal basis,
+\begin{equation}\label{sun:corr}
+ U_n^*H_nU_n=H^f_n+D_n,\qquad
+ D_n(s)=E_b(s)+\sum_{j=b+1}^n d_j(s).
+\end{equation}
+By \eqref{sun:shifts} the series converges almost everywhere to a real function $D$.
+It also converges in $L^2(\mu)$ almost surely in the disorder.
+Indeed $|d_j|\le C(1+j)$ and \eqref{sun:cost} bounds the joint mean square by $C(1+j)^3e^{-Lj}$, so the $L^2$ norms are summable almost surely.
+
+The free evolution $\tau^f_t$ acts on each local matrix by the fields on its support and extends by isometry to the trace Hilbert space.
+The full evolution $\tau_t$ exists on local matrices by norm convergence of the finite evolutions, uniformly for bounded times.
+To see this, the omitted free fields commute with the smaller evolution of the local matrix, and Duhamel's inequality costs at most $2|t|\norm A\sum_{j>n}\norm{g_jV_j}$.
+It too extends as an isometry.
+For each $A\in\RR$ we have
+\begin{equation}\label{sun:dynamics}
+ U^*\tau_t(A)U=e^{itD}\,\tau^f_t(U^*AU)\,e^{-itD}.
+\end{equation}
+Indeed \eqref{sun:corr} proves this identity at finite size.
+In the limit the exponentials converge in $\norm{\cdot}_2$ by bounded convergence, and the other conjugations converge by the same norm and uniform boundedness, first for local $A$ and then by density.
+This proves conservation of $Q_i$ and the remaining assertion in \eqref{sun:mem}.
+
+\subsection{All invariant vectors and all frequencies}
+For a finite set $F$ of spin indices let $X_F=\prod_{i\in F}X_i$ and let $s^F$ reverse the signs in $F$.
+The trace Hilbert space is the orthogonal sum of $L^2(\mu)X_F$ over all finite $F$, by the product matrix basis.
+In the right side of \eqref{sun:dynamics}, evolution on each summand is multiplication of the coefficient function by $e^{it\Omega_F(s)}$, where
+\[
+ \Omega_F(s)=2\sum_{j\in F,\ j>b} h_js_j+D(s)-D(s^F)
+   =\lim_{n\to\infty}(E_n(s)-E_n(s^F)).
+\]
+For $F\ne\varnothing$ this is nonzero almost everywhere.
+In fact choose $\log 2<\beta<u<L$.
+Both strings have future shifts bounded by $e^{-uj}$ for all large $j$, since flipping a fixed finite set preserves $\mu$.
+Thus the difference at size $m\ge\max F$ is within $C_u e^{-um}$ of its limit for all large $m$.
+Equation \eqref{sun:gap} excludes a zero limit.
+The exceptional sets can be united over the countably many $F$.
+Only $F=\varnothing$ contributes invariant vectors, giving $U L^2(\mu) U^*$.
+The bounded elements form $U\dd U^*$, since a bounded multiplication operator on $L^2(\mu)$ has essentially bounded multiplier.
+
+Fix $F$ and $u$ as above.
+For almost every $s$ and all sufficiently large $m$ depending on $s$, the value $\Omega_F(s)$ belongs to the union of the $2^m$ intervals of radius $C_u e^{-um}$ about the finite differences at size $m$.
+More precisely, take the countable union over $m_0$ of the intersections over $m\ge m_0$ of these finite unions of closed intervals.
+This Borel set carries the distribution of $\Omega_F$ and has Hausdorff dimension at most $\log 2/u$ by the displayed covering sizes.
+Take the union over $F$ and then the intersection for a sequence $u\uparrow L$.
+The spectral measures of all vectors are sums of pushforwards with weights absolutely continuous with respect to $\mu$, proving the dimension bound.
+
+\subsection{Positive memory of each individual exterior spin}
+The sign estimates give an almost sure statement even for spins near the bath.
+Indeed $\sum_{j>b}\norm{Q_j-Z_j}_2<\infty$ almost surely by \eqref{sun:mem}.
+Hence the operators
+\[
+ R_n=H_n-\sum_{j=b+1}^n h_j Q_j
+\]
+(where the $Q_j$ are understood in $\RR$) converge in $\norm{\cdot}_2$ to
+\[
+ R=H_b+\sum_{j>b} g_j V_j +\sum_{j>b} h_j(Z_j-Q_j).
+\]
+This vector is invariant.
+To check it, the $Q_j$ are invariant and the norm of the change of $H_n$ under the full evolution for fixed $t$ is bounded by
+$2|t|\norm{H_n}\sum_{j>n}\norm{g_jV_j}=O(|t|(1+n)\alpha^n)$.
+If $Z_i$ were orthogonal to every invariant vector, it would be orthogonal to $R$ and to every $Q_j$.
+But then
+\[
+ 0=\lim_n\tau(Z_i R_n)=\lim_n\tau(Z_i H_n)=h_i,
+\]
+which has probability zero.
+Here the perturbations have zero product diagonal by \eqref{sun:model}.
+The mean ergodic theorem identifies the time average with the squared norm of the invariant projection.
+
+For the asserted uniformity in volume, the finite-volume invariant projection of $Z_i$ has norm
+$\norm{\mathcal E_{\dd}(U_n^*Z_iU_n)}_2$ by simplicity.
+These norms converge to the infinite-volume value by convergence of $U_n$ and \eqref{sun:dynamics}.
+Each is positive since $H_n$ itself is invariant and $\tau(Z_iH_n)=h_i\ne0$.
+A positive sequence with a positive limit has positive infimum.
+This completes the proof of Theorem~\ref{sun:th:local}.

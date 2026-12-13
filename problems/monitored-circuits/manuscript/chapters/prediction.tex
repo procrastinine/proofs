@@ -1,0 +1,1033 @@
+\chapter{Prediction under the two budget constraints}\label{app:noise}
+
+We prove \cref{thm:noise} on the cylinder. The independent
+analogue of the question for a square crossing at density
+$1/2$ has been studied by Garban, Pete and Schramm
+\cite{gps-noise} and Tassion and Vanneuville \cite{tv-noise}.
+For changes conserving particle numbers see Broman, Garban
+and Steif \cite{bgs-noise} and Garban and Vanneuville
+\cite{gv-noise}. We give the details for the two exact budgets,
+including at unequal horizontal and vertical densities. In
+particular we will need a comparison under a row constraint
+even when a pair of exchanged bits spans the entire sample.
+Our only percolation inputs in the proof are the static estimates
+used earlier in this paper.
+
+\section{Removing the budgets from a joint observation}\label{sec:noise:history}
+
+For this subsection use the fixed vector of crossings $F$ in
+\cref{thm:noise:paths} and put $H=H(N)$. The proof works
+even when a pair of exchanged bits spans the entire ring.
+It will also compare several independent continuations of
+the same schedule, a useful distinction when the schedule
+itself can be observed.
+
+\paragraph{Static tests under intermediate laws.}
+Allow any rows to be replaced by independent bits with
+their matched marginals. In each remaining row we may
+additionally refresh any deterministic subset independently
+at the same marginals. These choices can then be mixed by
+randomness independent of the inputs. Under all these laws
+the arm bound of \cref{lem:finite:arms} holds for any fixed
+number of tests up to a small fixed fraction of $N$. Indeed
+take $n$ there a sufficiently small fixed fraction of $N$,
+using \cref{lem:nc:growth}. Use $P'$ in the expansion of that
+proof. In an independent row there is no correction. In
+another row, averaging some coordinates independently sets
+to zero every correction whose difference uses one of those
+coordinates. Otherwise one integrates the coefficient over
+their old values, preserving the same bound. This follows
+directly from \eqref{eq:bond:taylor}. The arm comparison for
+$P'$ used there holds by \cref{lem:nc:local} at the smaller
+scale. The same reasoning permits additional independent
+bits at the edges of the sample.
+
+Consequently \cref{eq:clock:budget,eq:clock:two} hold under all
+these laws. In fact their proof used a bounded number of disjoint
+tests in each estimate, and \cref{lem:finite:arms} supplies their
+joint bound. We may use the same tests if we change the values
+at any bounded number of further specified bits arbitrarily,
+omitting a bounded ratio of radii at the distance to each such
+bit. Here and below decrease the common exponent $1+\epsilon$
+of \eqref{eq:clock:profile} if necessary. In particular
+\begin{equation}\label{eq:noise:rowpair}
+ \sum_{\text{rows }W}
+ \left(\sum_{i\in W}\Pr(J_{\{i\}})
+       +\sum_{i\ne j\in W}\Pr(J_{\{i,j\}})\right)\le C H .
+\end{equation}
+This is stronger than using the full second sum of
+\eqref{eq:clock:budget}. For fixed $i$, sum $\Psi_j(d)$ only
+along its row. It is bounded by a constant times the sum of
+$(1+\min(d,\operatorname{dist}(j,\text{corners})))^{-1-\epsilon}$,
+which is bounded there since the number of corners is fixed.
+Use the distance to $i$ alone for slabs. The estimates are
+termwise uniform, so different intermediate laws can be used
+in different rows of the sum.
+
+\begin{lemma}[Observations in several histories]\label{lem:noise:many}
+Start at the same sample and use one or several histories,
+independent conditionally on that sample. In each history run
+either balanced exchanges as in \cref{thm:noise:paths} or
+independent refreshes at arbitrary bounded rates with fresh
+bits of the matched marginals. The joint laws of $m$ observations
+of $F$ at specified times in $[0,1]$, distributed in any way
+among these histories, differ by at most $C m^2 H/N$ in total
+variation between initial laws $P_*$ and $P'$.
+\end{lemma}
+
+\begin{proof}
+Replace the law one whole row $W$ at a time. Freeze all the
+clock randomness using the same updates for all starting inputs.
+An exchange permutes two bits, a directed arrow sorts them,
+and a refresh sets one bit to a fixed value. All these maps
+are increasing and contract Hamming distance. The rows evolve
+separately. For the comparison of row $W$ write $x$ for its
+initial bits and average them under the independent law of
+that row. By \eqref{eq:bond:taylor} the cost for an event $G$
+of the observed vectors is bounded by
+\begin{equation}\label{eq:noise:rowder}
+       \frac C N\sum_{i\ne j\in W}
+                    \E|\partial_{\{i,j\}}\one_G|.
+\end{equation}
+All other starting rows have their current laws. In particular
+each marginal observation is under one of the intermediate
+laws above. For exchanges this follows from stationarity of
+every exchangeable row law by balance. For refreshes just
+condition on the subset refreshed.
+
+For observation $u$ let $F_u$ be its vector as a function
+of the initial bits and $y$ its input after the evolution.
+Let $K_a$ count the initial bits of $W$ in the backwards
+dependency set of the final bit $a\in W$ at this observation.
+The set is obtained by following the updates backwards,
+adjoining both ends whenever an update touches the set.
+For each $a$ we have
+\begin{equation}\label{eq:noise:cone}
+                         \E[K_a^2\mid y]\le C .
+\end{equation}
+Indeed row $W$ is product here, and conditional on its final
+state the attempted arrows, including null attempts, are
+dominated by bounded-rate clocks as in
+\cref{sec:clock:times}. The other rows give no information
+about these clocks. Starting with one bit the size increases
+by at most one at total rate at most $C$ times its current
+size. Its second moment grows at most exponentially, since
+$k((k+1)^2-k^2)\le3k^2$ for $k\ge1$. For refreshes the
+dependency set can be kept a singleton.
+
+Write $M_u$ for the number of initial bits in $W$ whose flip
+at the current input changes $F_u$, and $B_u$ for the number
+of ordered pairs of distinct bits for which the face of the
+initial cube depends on both coordinates in $F_u$, allowing
+either value of the other coordinate. Then
+\begin{align}
+ M_u&\le\sum_{a\in W} K_a\one_{J_{\{a\}}(y)},\notag\\
+ B_u&\le
+   \sum_{a\in W} K_a^2\one_{J_{\{a\}}(y)}
+    +\sum_{a\ne b\in W}K_a K_b\one_{J_{\{a,b\}}(y)} .
+ \label{eq:noise:face}
+\end{align}
+For the first inequality the two output configurations differ
+in at most one bit. For the second, the all-zero and all-one
+settings on the face have outputs differing in at most two
+positions, and the two other outputs lie between them. If
+the vector on the entire output face depends on just one bit,
+it is pivotal at $y$ and both initial bits must belong to its
+dependency set. Otherwise there are two positions $a,b$ and
+$J_{\{a,b\}}(y)$ holds. We may assign the two initial bits
+to different positions whose dependency sets contain them.
+In fact each input bit affects at least one position and
+each position varies. For two positions this gives the
+assignment, allowing either order.
+
+Squaring the first inequality and using \eqref{eq:noise:cone}
+and conditional Cauchy--Schwarz controls
+$\E[M_u^2+B_u]$ by a constant times the summand of
+\eqref{eq:noise:rowpair} for this row, since two pivotal bits
+at the same input give $J_{\{a,b\}}$. If the difference in
+\eqref{eq:noise:rowder} is nonzero, either at least one
+observation depends on both coordinates of the input face,
+or there are observations depending separately on its two
+coordinates. In the latter case they are already sensitive to
+their respective coordinates at the current input. Hence
+the sum inside the expectation in \eqref{eq:noise:rowder} is
+at most
+\[
+                2\sum_u B_u+2\Big(\sum_u M_u\Big)^2.
+\]
+Use $(\sum_u M_u)^2\le m\sum_u M_u^2$, sum over rows by
+\eqref{eq:noise:rowpair} and take the supremum over $G$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:noise:paths}]
+The discrete observation estimate is \cref{lem:noise:many}.
+For the continuous histories we can use \cref{lem:clock:grid}
+with $J=H$. For exchanges, \eqref{eq:clock:marks} follows
+at both initial laws from the static joint tests above, since
+only a bounded number of extra bits have to be set to witness
+$R_a,R_{ab}$. The reversed attempt rates are bounded by twice
+the corresponding attempted rates even conditionally on the
+row counts, since any successful move has an inverse of equal
+sample mass. Thus for $n$ grid intervals the error in
+\eqref{eq:noise:full} is at most
+\[
+               C\big((n+1)^2H/N+(tH)^2/n\big).
+\]
+Take $n=\lceil((1+tH)^2N/H)^{1/3}\rceil$.
+
+We also need the reconstruction for independent refreshes
+started at $P_*$. This path need not be stationary. Condition
+on the labels and times of the attempts without the new bit
+values. At every observation the law is one of the intermediate
+laws above. In each of the counts in the proof of
+\cref{lem:clock:grid} use the uniform static upper bounds
+for $R_a,R_{ab}$ given those labels and times. In particular
+for a nonisolated attempt specify both it and the earlier
+or later meeting attempt, using the first bound in
+\eqref{eq:clock:marks} and the incident rate bound. Integrating
+their times thus gives the same $C u^2 H$ estimate without
+a bound on reversed rates. In all counts the termwise bounds
+are independent of the clock list and sum as before. The same
+reconstruction argument, including conditioning on the initial
+state, applies.
+
+For the product initial sample, \cref{thm:clock,cor:clock:quenched}
+apply by the arm tests for $P'$ above. This proves
+\eqref{eq:noise:path} with \eqref{eq:noise:full}. For
+\eqref{eq:noise:quenched} fix a grid and any event of its answers.
+The mean square of the difference of the two conditional
+probabilities is $o(1)$ under $P'$. Expand the square using
+two independent continuations in each term. By
+\cref{lem:noise:many} each term changes by $o(1)$ under $P_*$.
+Sum over the finitely many grid answers and apply the conditional
+reconstruction, then send the mesh in units of $1/H$ to zero.
+The argument with two continuations also gives the stated
+prediction identity by reversibility of independent refreshes.
+\end{proof}
+
+\section{Noise on a subset of the independent bonds}\label{app:noise:ind}
+
+Write $P'$ for independent bonds with the exact one-bond
+marginals. They differ from the critical ones by at most
+$C'_0 w(N)$ by \cref{lem:nc:growth}. Write $F$ for the
+vertical crossing of the whole cylinder up to $T$. We can
+include unused bonds along the two rims. For a square of
+radius $r$ about $z$ let $B_r(z)$ denote the bonds with both
+ends in the square, intersected with the slab. Let $\Lambda_r(z)$
+be the indicator that $F$ can change by varying the bonds of
+$B_r(z)$, keeping all other bonds fixed. We call this the
+pivotality of the square. We omit $z$ when there is no ambiguity.
+
+Let $U$ be a subset of the bonds. Suppose that for some fixed $d_0$
+every square of radius $d_0$ at distance at least $d_0$ from
+the rims contains a bond of $U$. In particular, $U$ can be just
+one of the two orientations except in strips of fixed width
+along the rims. It can be a further thinning of that orientation
+with uniformly bounded gaps along the rows. Couple $X,Y$ of law
+$P'$ by independently replacing each bond in $U$ with probability
+$1-e^{-s}$, leaving all other bonds unchanged. Write
+$\widehat F(A)$ for the coefficients in the orthonormal product
+basis of normalized centred bits. Define
+\begin{equation}\label{eq:noise:D}
+ D(s)=\operatorname{Cov}(F(X),F(Y))
+    =\sum_{A\ne\varnothing}\widehat F(A)^2 e^{-s|A\cap U|},
+ \qquad q_r(z)=\E[\Lambda_r(z;X)\Lambda_r(z;Y)] .
+\end{equation}
+The function $q_r$ also depends on $s$.
+
+\begin{proposition}[Independent changes on one orientation]\label{prop:noise:ind}
+There are $C,\delta>0$, uniform over such $U$, such that
+$D(s)\le C(1+sH(N))^{-\delta}$ for $0\le s\le1$.
+The constants may depend on $d_0$, the window and the aspect bounds.
+\end{proposition}
+
+We first estimate the probability of a pivotal square in two
+samples. The proof below uses static arms locally, even if the
+noise is already large enough to change the whole crossing.
+
+\begin{lemma}[From a pivotal square to a noisy derivative]\label{lem:noise:local}
+For each $\theta>0$, if $r_0\le r\le c_1 N$,
+the centre has distance at least $64r$ from the rims and
+$s H(r)\le c_2$, then
+\begin{equation}\label{eq:noise:local}
+ q_r(z)\le \theta q_{32r}(z)+\frac{C_\theta}{H(r)}
+    \sum_{i\in U\cap B_r(z)}
+       \sum_{A\ni i}\widehat F(A)^2 e^{-s|A\cap U|}.
+\end{equation}
+The constants $r_0,c_1,c_2$ can depend on $\theta,d_0$.
+\end{lemma}
+
+\begin{proof}
+We need a conditional version of \cref{lem:nc:piv}. For every
+fixed configuration beyond $B_{8r}$ and every $\epsilon>0$,
+using probabilities over the remaining bonds,
+\begin{equation}\label{eq:noise:static}
+ \sum_{i\in U\cap B_r} \Pr(i\text{ pivotal})
+ \ge c_\epsilon H(r)
+          \big(\Pr(\Lambda_r=1)-\epsilon\Pr(\Lambda_{8r}=1)\big).
+\end{equation}
+We detail why the exterior can be fixed and any of the specified
+bonds can serve. Collapse the two rims to separate terminals,
+giving a graph on the sphere. If the smaller square is pivotal,
+with its bonds closed a simple closed dual curve separates the
+terminals by the argument of \cref{prop:bond:whole}. It must enter
+the smaller square up to one lattice step. Use a simple path
+in the successful filling to get two black paths from the
+terminals to the rim at radius $2r$. The intersection parity
+argument in the proof of \cref{lem:nc:piv}, now on the sphere,
+gives an alternating white arc in the exterior of that rim.
+That proof only changes bonds and uses arm estimates within
+$B_{4r}$, including for separation of the contacts. The loss
+from the excluded events near the rim is at most
+$\epsilon\Pr(\Lambda_{8r}=1)$, since that larger pivotality
+is determined outside $B_{8r}$. Taking $c_1$ sufficiently small
+allows all local product inputs of \cref{lem:nc:local} at the
+given window. The proof up to the microscopic square in
+\cref{lem:nc:piv} therefore gives, about every point within
+$r/4$ of $z$, a pivotal square of fixed radius with probability
+at least
+\[
+ c_\epsilon A(r)
+ \big(\Pr(\Lambda_r=1)-\epsilon\Pr(\Lambda_{8r}=1)\big).
+\]
+
+To use a prescribed bond in this construction, enlarge the
+fixed square by a fixed margin. A simple successful path
+enters and leaves it at distinct first and last vertices
+$x,y$. They are disconnected with the small square closed,
+since the corresponding outside portions would otherwise give
+success. Keep the two entrances and close all others. Join
+$x,y$ to the two ends of the prescribed bond by disjoint
+paths inside the enlarged square, in either order. Such
+paths exist by the two-path case of Menger's theorem, since
+deleting any one vertex leaves the square connected. Neither
+path uses the prescribed bond, as each ends at a different
+endpoint. Keep only these paths, with the prescribed bond
+left to decide success. Every required assignment costs a
+bounded factor. By a grid of spacing large compared with this
+margin and $d_0$ we may use $c r^2$ distinct bonds of $U$
+in $B_r$. Take $r_0$ sufficiently large. This proves
+\eqref{eq:noise:static}.
+
+\paragraph{A common exterior variable.}
+For any $l$, generate the two samples outside $B_l$ by taking a
+common product configuration $Z_l$ there, then applying independent
+noise of time $s/2$ on $U$ in each copy. This gives exactly
+the original coupling outside. Generate the pair inside as
+in \eqref{eq:noise:D}, independently of the exterior. Put
+\[
+ g_l(x)=\E[F(X)\mid Z_l,X|_{B_l}=x],\qquad
+ b_l=\Pr(\Lambda_l(X)=1\mid Z_l).
+\]
+Thus $\E b_l^2=q_l$. With $l=8r$ set
+$p_r=\Pr(\Lambda_r(X)=1\mid Z_l)$. We have
+\begin{equation}\label{eq:noise:pl}
+ q_r\le \E[p_r b_l] .
+\end{equation}
+Indeed enlarge the square only for $Y$. Its enlarged pivotality
+depends just on the exterior of $Y$, which is conditionally
+independent of $X$ given $Z_l$.
+
+Write $\partial_i$ for the value at one minus the value at zero,
+and $Q_i$ for subtraction of the average over bit $i$. All
+expectations in the next display are over the interior, at fixed
+$Z_l$. Monotonicity and \eqref{eq:noise:static} give
+\[
+ c_\epsilon H(r)(p_r-\epsilon b_l)_+
+ \le \sum_{i\in U\cap B_r}\E\partial_i g_l
+ \le (C H(r))^{1/2}
+       \left(\sum_{i\in U\cap B_r}\E[(Q_i g_l)^2]\right)^{1/2}.
+\]
+For the last bound, any nonzero derivative requires four arms
+to distance $r$ in the interior, of probability at most
+$C A(r)$. Apply Cauchy--Schwarz over the bonds and configurations,
+using that all bit variances are bounded below. Averaging the
+squares over $Z_l$ gives the exact identity
+\begin{equation}\label{eq:noise:partial}
+ \E[(Q_i g_l)^2]=
+      \sum_{A\ni i}\widehat F(A)^2
+                e^{-s|A\cap(U\setminus B_l)|}
+\end{equation}
+by orthogonality, since only the exterior has been smoothed.
+The same formula holds for $Q_i Q_j$, requiring $i,j\in A$,
+including $i=j$.
+
+\paragraph{Restoring the noise in the interior.}
+Using $1-e^{-x}\le x$, the increase in the sum in
+\eqref{eq:noise:local} from omitting noise inside $B_{8r}$
+is at most
+\[
+ s\sum_{i\in B_r,\ j\in B_{8r}}
+     \E[(Q_i Q_j g_{32r})^2].
+\]
+Here we omitted noise on a still larger square for the upper
+bound, so that both $i,j$ have room for local arm tests.
+With $d=1+\operatorname{dist}(i,j)$ a nonzero mixed difference
+of $F$ requires each of the two bonds to be pivotal for some
+setting of the other one. Thus there must be four alternating
+arms about each up to $d/8$, and also from $2d$ to $r$ when
+this range is nonempty, about $i$. Use the last test when
+$i=j$, ignoring bounded initial scales. These disjoint tests
+inside $B_{32r}$ cost at most $C A(r) A(d)$ by
+\cref{lem:nc:local,lem:nc:growth}. Moreover $|Q_iQ_j g_{32r}|$
+is bounded by $4 b_{32r}$, since the exterior must allow the
+crossing to change. Since the tests are independent of $Z_{32r}$,
+summing over $j$ and then $i$ bounds the increase by
+$C s H(r)^2 q_{32r}$.
+
+Finally use \eqref{eq:noise:pl} with
+$p_r b_l\le(\epsilon+\eta)b_l^2+(p_r-\epsilon b_l)_+^2/(4\eta)$
+and $q_l\le q_{32r}$. Choose $\epsilon,\eta$ small in terms of
+$\theta$, then $c_2$ small to absorb the error just obtained.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:noise:ind}]
+Cover by $B_r(z)$ on a grid of mesh comparable to $r$.
+Any nonempty set $A$ meets a square. The part of $D(s)$
+from sets meeting a given square is at most $q_r(z)$.
+Indeed average over the bonds in the square, computing the
+correlation minus that with the interiors independent.
+It is zero if either exterior fixes the crossing, and at most
+one otherwise. Its Fourier expansion retains precisely the
+sets meeting the square. Hence $D(s)\le\sum_z q_r(z)$.
+
+We must control the larger squares on the right of
+\eqref{eq:noise:local}. Applying the lemma again at a larger
+scale could violate the restriction on $sH(r)$. The next
+estimate works at arbitrary noise levels.
+
+Fix a centre and put $l_j=32^j r$. For $j\ge1$, as long as
+$z$ is at least $64l_j$ from the rims and $l_j\le c_* N$,
+we have for any fixed small $\eta>0$
+\begin{equation}\label{eq:noise:back}
+ q_{l_j}(z)\le \eta q_{l_{j+1}}(z)+C_\eta 32^{4j}q_r(z).
+\end{equation}
+Here $c_*$ may depend on $\eta$. To see this use the static
+construction of \eqref{eq:noise:static} with starting radius
+$l_j$, now asking for a pivotal square of radius $r$ at the
+same centre. For any fixed exterior beyond $B_{8l_j}$,
+\[
+ \Pr(\Lambda_r=1)\ge c_\epsilon (r/l_j)^2
+ \big(\Pr(\Lambda_{l_j}=1)-\epsilon\Pr(\Lambda_{8l_j}=1)\big).
+\]
+Indeed take the four interior arms from radius $\lfloor r/2\rfloor$
+to $\lfloor l_j/4\rfloor$ in the joining argument of
+\cref{lem:nc:piv}. The probability is comparable to
+$A(l_j)/A(r)\ge c(r/l_j)^2$ by
+\cref{lem:nc:local,lem:nc:growth}. The loss for separating
+their outer contacts is a small constant times the probability
+of the same arms to half the outer distance, which is still
+comparable. Having joined to the exterior paths, the resulting
+square of radius at most $r$ is pivotal, just as in that argument.
+This is a single joining step, so the power of $32^j$ is
+independent of $\epsilon$.
+
+Now condition on $Z_{8l_j}$. The same inequality holds with
+probabilities conditioned on this variable. Denote those of
+$\Lambda_r,\Lambda_{l_j},\Lambda_{8l_j}$ by $p,p',b'$.
+As in \eqref{eq:noise:pl},
+$q_{l_j}\le \E[p'b']$. We also have $\E p^2\le q_r$.
+Indeed replacing the two interiors by conditionally independent
+ones drops nonnegative squared coefficients, or one may
+generate both of the original interiors from a further common
+ancestor and use conditional Jensen. Thus
+\[
+ q_{l_j}\le \epsilon q_{8l_j}
+      +C_\epsilon 32^{2j}\sqrt{q_r q_{8l_j}},
+\]
+proving \eqref{eq:noise:back} by Young's inequality.
+
+Fix $\eta<32^{-5}$ and let $j_*$ be the first $j\ge1$
+at which one of the two geometric conditions fails. Iteration
+gives
+\begin{equation}\label{eq:noise:larger}
+ q_{32r}\le C_* q_r+\eta^{j_*-1}q_{l_{j_*}} .
+\end{equation}
+At a stopping scale $l$ near a rim,
+$\E\Lambda_l\le C(l/N)^\mu$ for some $1<\mu<2$. Indeed
+in a pivotal filling there is a pivotal bond somewhere in
+the square. Use the half-annulus test in
+\cref{prop:bond:whole} from $C l$ to a small fixed multiple
+of $N$, with the choice between four and three arms there.
+One may centre at the projection of $z$, enlarging the inner
+radius. The arms beyond the square are unchanged by the
+filling. Apply the bounds in the proof of \cref{thm:nn-window}.
+The same estimate with increased $C$ is trivial at macroscopic
+scales.
+
+Choose $\theta$ with $C_*\theta<1/2$ and apply
+\eqref{eq:noise:local} only at $r$, absorbing the first
+term of \eqref{eq:noise:larger}. We may assume $r\le c'N$
+for sufficiently small $c'$ and handle centres within $64r$
+of a rim by the stopping estimate at $r$ itself. For each
+$j$ there are at most $C N l_j/r^2$ grid points stopping
+at that scale. Thus the sum of the stopped terms is at most
+$C(r/N)^{\mu-1}$ by geometric summation. The squares of
+radius $r$ overlap only a bounded number of times. We obtain
+\begin{equation}\label{eq:noise:ode}
+ D(s)\le C(r/N)^{\mu-1}+\frac{C}{H(r)}(-D'(s))
+ \qquad(r_0\le r\le c'N,\ sH(r)\le c_2).
+\end{equation}
+
+For $K/H(N)\le s\le s_0$, take the first $r\ge r_0$ with
+$H(r)\ge c_3/s$ for a small fixed $c_3$. More explicitly, first fix the geometric
+upper cutoff, then a sufficiently small positive numerator for
+the threshold, then take $K$ large and $s_0$ small. By
+\cref{lem:nc:growth} and bounded successive ratios this gives
+$sH(r)\asymp1$ with all conditions of \eqref{eq:noise:ode}
+satisfied. Also $r/N\le C/(sH(N))$ by the same lemma.
+Consequently, for some $c,\gamma>0$,
+\[
+ s D'(s)+c D(s)\le C(sH(N))^{-\gamma}.
+\]
+Take $0<\delta<\min(c,\gamma)$ and integrate the inequality
+for $s^\delta D(s)$ starting from $K/H(N)$, using $D\le1$
+there. Monotonicity handles the remaining times, proving
+the proposition.
+\end{proof}
+
+\section{Local exchanges in a product law}\label{app:noise:matching}
+
+We describe a finite comparison that we will also use after
+conditioning on counts. For disjoint pairs let $\tau_e$ swap
+the two bits of $e$ and $P_e$ average both from their marginals,
+as operators on functions. For a single pair the noisy operator
+is $I-z(I-\tau_e)$ or $I-z(I-P_e)$. In a product law we only
+swap bits of equal density. For $0\le z\le1/4$ these operators
+are self-adjoint Markov contractions with eigenvalues at least
+$1/2$. A product on disjoint pairs has nonnegative entries
+and is positive semidefinite.
+
+\paragraph{A finite patch.}
+Suppose while comparing two factors we can split the state
+as a patch $u$ and exterior $x$, with independent measures
+$\nu$ and $\mu$. All unchanged factors act as $Q\otimes K$,
+where $Q,K$ are positive semidefinite Markov contractions and
+$Q\ge\lambda I$ for $\lambda>0$. We assume the patch contains
+all the bits in the two factors being compared and
+$\nu(u)\ge\lambda$ on the allowed states, decreasing $\lambda$
+if necessary. Take a proposed exchange $\tau$ on the patch
+preserving $\nu$, and a reversible change $R$ on the patch
+preserving $\nu$. Write $d_u(x)=F(u,x)-F(\tau u,x)$.
+Suppose that whenever $F(u,x)$ can change under $R$ at
+some $u$, there exists a filling $v$ with
+\begin{equation}\label{eq:noise:sign}
+ |d_v(x)|=1,\qquad
+ d_v(y)\text{ of one weak sign for all exterior states }y .
+\end{equation}
+Then with inner products in the product of the two measures,
+\begin{equation}\label{eq:noise:patch}
+ \langle F,(Q\otimes K)(I-R)F\rangle
+ \le C_\lambda \langle F,(Q\otimes K)(I-\tau)F\rangle ,
+\end{equation}
+provided the two changes commute with $Q$. In the uses here
+$Q$ leaves the bits of both changes alone and the changes act
+by a fixed permutation or an independent refresh of those bits.
+
+Indeed let $h(x)$ indicate that a change under $R$ is possible.
+For a swap the left side of \eqref{eq:noise:patch} equals
+half the joint expectation of the two signed changes at
+$(u,x),(u',x')$, with joint law given by $Q\otimes K$
+in stationarity. This follows by expanding the two differences,
+since the swap is an involution. For independent refreshes
+one can instead write this form as the squared seminorm of
+$(I-R)F$ for $Q\otimes K$, since $R$ is a projection.
+Either way it is at most $\langle h,Kh\rangle$. The right
+side before multiplication by $C_\lambda$ is at least
+\[
+ \frac{\lambda}{2}\sum_v \nu(v)\langle d_v,Kd_v\rangle .
+\]
+By \eqref{eq:noise:sign} we have
+$h\le \sum_v |d_v|$ with the sum restricted to fillings of
+constant weak sign. Because $K$ has nonnegative entries and
+is positive semidefinite, Cauchy--Schwarz for its seminorm
+bounds $\langle h,Kh\rangle$ by
+$\lambda^{-1}\sum_v\langle d_v,Kd_v\rangle$, as needed.
+All assertions also hold upon subtracting a constant from $F$.
+
+\paragraph{Making a prescribed pair decisive.}
+We record precise geometric choices, all with fixed sizes.
+Work with bonds at distance at least $1000$ from the rims.
+Let $i,j$ be two distinct bonds in a common row. Let $k$
+be a neighbour of $i$ in that row, with $k\ne j$. We use
+$\tau$ exchanging $i,j$. In one application $R$ exchanges
+$i,k$. In another it refreshes $i,j$.
+
+If $i,j$ are within $200$ of one another, dependence on
+the indicated bits gives pivotality of a square of radius
+$210$ centred at an endpoint of $i$. Enlarge to radius
+$240$ and use the two paths constructed for
+\eqref{eq:noise:static}. In addition, delete one endpoint
+of $j$ which is not an endpoint of $i$. After deletion the
+square is still two-vertex-connected. Indeed after any one
+further deletion the perimeter is connected and at least
+one of the four straight rays from each remaining interior
+vertex reaches it. Use the paths avoiding the deleted vertex
+and close all bonds at that vertex other than $j$. Then
+$j$ can at most add a leaf for every exterior, and opening
+$i$ decides the crossing for the exterior at hand. This
+gives \eqref{eq:noise:sign}.
+
+If the bonds are farther apart, take small squares of radius
+$5$ at the two locations, and the larger squares of radius
+$20$ with all their incident bonds. Given a witness of
+dependence, closing both small regions gives failure and
+opening both gives success, by monotonicity. Open the region
+at $i$ first. If this gives success, force $i$ to be pivotal
+by the two-path construction in its larger square. The small
+closed region at $j$ makes $j$ irrelevant. Otherwise force
+$j$ to be pivotal and keep the small region at $i$ open,
+where $i$ is redundant by a three-step detour around a face.
+In both cases redundancy is uniform over the exterior.
+The two choices can give opposite signs, but each prescribed
+filling has one sign as in \eqref{eq:noise:sign}.
+
+\begin{lemma}[A set of neighbouring pairs]\label{lem:noise:local-match}
+Consider disjoint pairs of neighbouring locations in rows,
+all at least $1000$ from the rims. Suppose their endpoints
+satisfy the condition on $U$ in \cref{prop:noise:ind} for
+some fixed $d_0$. Exchange on each pair at rate one. In the
+independent law $P'$ and in the law with both exact budgets,
+\begin{equation}\label{eq:noise:match}
+ \operatorname{Cov}(F_0,F_s)\le C(1+sH(N))^{-\delta},
+   \qquad 0\le s\le1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In $P'$ the semigroup is the product of lazy swaps with
+$z=(1-e^{-2s})/2$. For $z\le1/4$, change one factor at a
+time to an independent refresh at probability $c z$ using
+\eqref{eq:noise:patch}. The patch contains the geometric
+squares and every pair touching them. Its size is bounded,
+so the lower bounds on masses and eigenvalues hold uniformly.
+Choosing $c>0$ small enough, the correlation can only
+increase. In the resulting product each basis element of
+support $A$ is multiplied by at most
+$\exp(-c z |A\cap U|/2)$. Apply \cref{prop:noise:ind}.
+For larger $z$ use monotonicity of the correlation under
+the symmetric semigroup.
+
+By \cref{lem:noise:many} the covariance under the two
+exact budgets differs by at most $C H(N)/N$. This gives
+\eqref{eq:noise:match} after decreasing $\delta$, by
+\cref{lem:nc:growth}.
+\end{proof}
+
+\section{From arbitrary exchanges to neighbouring pairs}
+
+In each chosen row of depth at least $1000$ from the rims,
+let $w_{ij}=w_{ji}\ge0$ be exchange rates on distinct locations
+with total rates in $[b_0,B_0]$, $b_0>0$. Partition the row
+into intervals of lengths $D$ to $2D$ for a sufficiently large
+fixed integer $D$. We first select disjoint triples $(i,j,k)$
+with one $i$ per interval, $w_{ij}>0$ and $k$ a neighbour of $i$
+in the row. The comparison will replace the exchange $i,j$ by
+the exchange $i,k$. The latter locations give the set required
+in \cref{lem:noise:local-match} with fixed $d_0$.
+
+\begin{lemma}[Selecting disjoint triples]\label{lem:noise:triples}
+There is a random choice of these triples such that the probability
+that an unordered pair $\{x,y\}$ occurs as $\{i,j\}$ is at most
+$2w_{xy}/b_0$.
+\end{lemma}
+
+\begin{proof}
+First assign a partner $j(i)$ to every location, with marginal
+law $w_{ij}/\sum_z w_{iz}$ and with at most
+$K=\lceil B_0/b_0\rceil$ assignments to any partner.
+To do so, split each column of the matrix of these marginals
+into $K$ identical columns of one $K$th the size, and add
+rows to make a doubly stochastic square matrix. This is
+possible since each new column sum is at most one and the
+total deficit equals the number of new rows. Decompose into
+permutations. Indeed the positive entries meet Hall's condition
+by summing over any set of rows. Subtract the smallest entry
+along a perfect matching times its permutation matrix and
+iterate on the residual matrix with equal row and column
+sums, until all entries vanish. Sample the resulting mixture
+and forget the added rows and column labels within each group.
+
+For each $i$ choose either neighbour $k(i)\ne j(i)$ by a
+fixed rule. Among the candidate triples thus obtained, each
+location occurs at most $K+3$ times. Choose one $i$ uniformly
+in each interval independently for the moment. For each
+pair of conflicting candidates from distinct intervals the
+event of choosing both has probability at most $D^{-2}$.
+It shares an interval with at most $C(K+3)D$ other such
+events. The elementary local lemma gives a positive probability
+of no conflict for large $D$. To see this directly, with
+$x=2D^{-2}$, the conditional probability of each bad event
+given avoidance of any subset of the others is at most $x$.
+Induct on the size of that subset, retaining only the conditioning
+on disjoint intervals in the numerator, and using the induction
+bound in the denominator to pay at most
+$(1-x)^{-C(K+3)D}\le2$ for the other exclusions. Multiplying
+the conditional avoidance probabilities proves the assertion.
+For each assignment choose any conflict-free selection. It
+can only use pairs from the original assignments, which
+gives the probability bound.
+\end{proof}
+
+Fix the triples and write $M$ for the matching of pairs
+$i,j$ and $M'$ for that of pairs $i,k$. Both leave all
+other bits unchanged. For a matching $M$ denote by $K_M(z)$
+the product of its lazy swaps of probability $z$.
+
+\begin{lemma}[Exchange under exact counts]\label{lem:noise:budget}\leanmark{step}{lem:noise:budget}
+In the exact schedule law, uniformly in the choice of triples,
+for some $c,c'>0$ and $0\le z\le1/4$,
+\[
+ \langle F,K_M(z)F\rangle
+ \le \langle F,K_{M'}(c z)F\rangle+C z e^{-c'N}.
+\]
+The same holds with $F$ centred.
+\end{lemma}
+
+\begin{proof}
+We work on the occupancy bits. Condition on their counts
+in each row. The rows are then independent uniform subsets.
+Outside an event of probability $C e^{-c'N}$ all the counts
+are between $\rho N$ and $(1-\rho)N$ for some fixed
+$\rho>0$. This is immediate for the masks. For a gate row
+the mean occupied fraction tends to $1-e^{-g}$ and one
+draw changes the count by at most one. The exponential
+estimate follows from bounded differences over the independent
+draws and a union bound. Throughout this proof we use the
+elementary bounded differences estimate also for a uniform
+subset. Expose a uniform permutation one value at a time
+and take its prescribed initial segment. Conditional expectations
+for two possible next values differ by at most the maximum
+effect of one transposition, by coupling the continuations by
+that transposition. Thus if $m$ exposures have differences
+bounded by $C$, a deviation of size $u$ has probability at
+most $2\exp(-u^2/(2mC^2))$, by applying Hoeffding's
+exponential bound \cite{hoeffding-1963} to the successive
+martingale differences.
+
+Replace the factors one triple at a time. Write $K$ for the
+product on the other triples at an intermediate step, and
+\[
+ D_{uv}=\langle F,K(I-\tau_{\{u,v\}})F\rangle
+\]
+for a pair of the triple being replaced. We show
+\begin{equation}\label{eq:noise:conditional}
+ D_{ik}\le C D_{ij}+C e^{-c'N}.
+\end{equation}
+All swaps of $K$ are disjoint from this triple. The form is
+nonnegative and remains so on any set invariant under the
+swaps of $K$, when written as
+$\frac12\langle (I-\tau_{\{u,v\}})F,
+ K(I-\tau_{\{u,v\}})F\rangle$ and restricted in both factors.
+We use this latter expression for restricted forms.
+
+Start with the bounded patch of the geometric construction for
+$i,j,k$. Add every triple touching it, calling the result $W$.
+The size of $W$ is bounded by a constant $m$, independently
+of $D$ and of the separation of the two locations. No swap
+of $K$ crosses between $W$ and its complement. The prescription
+in \eqref{eq:noise:sign} may change the number of ones on
+$W$ in several rows. We next leave room to restore the counts,
+without affecting the crossing.
+
+\paragraph{Locations at which a change cannot matter.}
+In every row meeting $W$, choose at least $c N$ candidate
+bonds outside $W$. For each specify one endpoint and call the
+three other incident bonds its guards. This endpoint is in
+the interior. Require the sets consisting of a candidate and
+its guards to be mutually disjoint over all these rows, to
+avoid $W$, and to avoid every triple. These choices are
+deterministic given the triples. They are possible for the
+following reasons. All affected rows lie within a bounded
+distance of the row of $i$, since a triple lies within one
+row and the initial construction uses squares of radius at
+most $240$ and their incident edges. There are at most
+$3N/D$ members of triples in each row. Excluding those bits
+in the few rows that a guard can reach, with a constant
+margin, removes at most $C N/D+O(m)$ choices per row.
+Take $D$ sufficiently large. Among the remaining choices
+select greedily a small fixed fraction per row since each
+candidate meets only boundedly many others and only a bounded
+number of rows is involved.
+
+With probability at least $1-C e^{-c'N}$, in each affected
+row at least $cN$ candidates have all guards closed and
+themselves are open, and at least $cN$ have all guards closed
+and themselves are closed. Indeed each of the two four-bond
+patterns has probability bounded below under the uniform
+subsets with the given counts. The number of occurrences
+changes by at most two per transposition, so the preceding
+bounded differences estimate applies in the bounded number
+of relevant rows. Whenever the guards are closed the candidate
+can add at most a leaf, independently of every other choice.
+
+Select $2m$ candidates uniformly without replacement in
+each affected row, independently of the configuration. Enlarge
+the patch $W$ by the selected bonds, keeping their guards
+outside. Call the selection good for a configuration if
+all selected guards are closed and each affected row of
+the enlarged patch contains at least $m$ ones and at least
+$m$ zeros. This condition is invariant under the other swaps
+and the two swaps being compared. Outside the exceptional
+event just estimated, the probability $p(X)$ of a good selection
+for configuration $X$ is bounded below by a constant $c_*>0$.
+Indeed we can select $m$ guarded candidates of each value
+in each row.
+
+\paragraph{Comparison on the patch.}
+For a fixed selection, condition on the counts in the enlarged
+patch in each row and on the guard values. On a good class
+the law splits as independent uniform choices in the patch
+and in the remaining exterior, with the guards fixed. The
+operator $K$ splits as a product as well. All allowed patch
+states have mass bounded below by a positive constant, and
+the eigenvalues of the factors there are at least $1/2$.
+The number of patch factors is bounded even if the chosen
+candidates are far apart.
+
+In each affected row every filling of $W$ is possible since
+there are at least $m$ ones and $m$ zeros in the enlarged
+patch and the original part has at most $m$ locations.
+After prescribing its bits fill the selected locations to
+obtain the designated count. Their values have no effect
+on the crossing in any permitted exterior. Thus the geometric
+construction really gives \eqref{eq:noise:sign} on the
+conditional support. Applying \eqref{eq:noise:patch} and
+averaging these good classes proves \eqref{eq:noise:conditional}
+on the good set, with no error.
+
+Finally average over selections. This weights the restricted
+forms by $p(X)$. Because $p$ is constant on each orbit of
+the swaps of $K$, and the quadratic forms on those orbits
+are nonnegative, the weighted $D_{ij}$ is at most $D_{ij}$.
+The weighted $D_{ik}$ is at least $c_*D_{ik}-C e^{-c'N}$.
+Indeed the set $p<c_*$ is invariant and its contribution
+is bounded by its probability, using bounded differences
+of the indicator. This proves \eqref{eq:noise:conditional}.
+The atypical counts cost the same exponential error.
+Multiplying by $z$ and summing over $O(N^2)$ triples, decreasing
+$c'$ and taking $c\le1$ sufficiently small, proves the lemma.
+\end{proof}
+
+\section{The prediction bound}
+
+All forms below are in the stationary schedule law. For
+symmetric exchanges let $\mathcal L$ be minus the generator
+and write $f=F-\E F$. Suppose the energy of $\mathcal L$
+dominates that of the symmetric exchanges with weights $w$
+above, up to a constant. We can work on ordinary schedules
+of draws and masks as well as on their occupancy bits.
+In the former space an exchange of a pair of gate locations
+is a permutation applied to every draw in its row. Write
+$L_M=\sum_{e\in M}(I-\tau_e)$.
+
+\begin{proposition}\label{prop:noise:energy}
+If $\mathcal L$ is self-adjoint, nonnegative and satisfies the
+stated energy domination, then
+\[
+ \langle f,e^{-s\mathcal L}f\rangle
+       \le C(1+sH(N))^{-\delta}\qquad(0\le s\le 1).
+\]
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:noise:triples} we have
+$\mathcal L\ge c\E_M L_M$ in quadratic forms. Hence
+\begin{align*}
+ \langle f,e^{-s\mathcal L}f\rangle
+ &\le\langle f,(I+s\mathcal L)^{-1}f\rangle\\
+ &\le \E_M\langle f,(I+csL_M)^{-1}f\rangle .
+\end{align*}
+The first inequality is scalar on the spectrum. For the
+second use
+$\langle f,Q^{-1}f\rangle=\sup_y
+(2\langle f,y\rangle-\langle y,Qy\rangle)$ for $Q>0$,
+allowing a separate choice of $y$ for each matching.
+
+For fixed $M$, integrate the matching semigroup at time
+$u c s$ against $e^{-u}\dd u$. Up to time $1/4$ this
+semigroup is $K_M(z)$ with $z=(1-e^{-2u c s})/2\asymp u c s$.
+By \cref{lem:noise:budget} the correlation is at most the
+corresponding one on $M'$ at a time comparable to $u c s$,
+plus an exponential error. Apply \cref{lem:noise:local-match}
+and use monotonicity of the matching correlation beyond time
+$1/4$. Integration gives the bound, decreasing $\delta$
+to be less than one. Indeed for $0<u<1$ the integrand costs
+at most $C u^{-\delta}(1+sH(N))^{-\delta}$ and for $u\ge1$
+use the bound at $u=1$.
+\end{proof}
+
+\paragraph{Moving one occurrence of a gate at a time.}
+For the two individual gate dynamics in \cref{thm:noise},
+the required domination holds on the full word. For two
+specified locations $i,j$ condition on the positions in the
+word which use either location, and on all other draws.
+At the designated positions the choices are independent
+fair bits. Exchanging the two locations everywhere flips
+all those bits. Its energy on any function $v$ is at most
+twice the conditional variance. This is bounded by twice
+the sum of the conditional one-bit variances, by expanding
+in the product basis. Averaging back yields the domination
+by individual exchanges of $i,j$ in each position, since
+flipping a single fair bit costs twice that variance in
+energy. Sum over adjacent pairs with weight $1/2$ to get
+the claim for individual random walks, including the correct
+walk rate. A rate-one independent replacement of a location
+costs the variance over that location and thus dominates the
+walk up to a factor two by the spectral bound for a reversible
+rate-one kernel. This proves the required upper bounds.
+If both types of rows are moving it suffices to retain one
+type in the energy lower bound.
+
+\begin{lemma}[Rate of changes]\label{lem:noise:rate}
+For any of the motions in \cref{thm:noise}, the expected
+number of changes of $F$ in time $s$ is at most $C s H(N)$.
+\end{lemma}
+
+\begin{proof}
+An exchange can be implemented by at most two flips.
+If the crossing changes, one bond is pivotal for some setting
+of the other. For a candidate pivotal bond let $k$ be one
+plus its distance to the nearer rim capped at a small fixed
+multiple of $N$. The necessary tests up to that multiple
+are a full four-arm from bounded radius to distance comparable
+to $k$ and a half-annulus test from order $k$ to order $N$
+as in \cref{prop:bond:whole}. For the latter use the
+alternative of four arms or three alternating arms.
+If there is a second bond, omit radii from one tenth to ten
+times its distance from the first, increasing these constants
+in the denominator and numerator to account for projection
+to the rim. The remaining tests lie in disjoint annuli, at
+most a bounded number of them, and do not see either bit.
+For a split range use the crossing argument separately on
+each part. By \cref{lem:finite:arms} their joint cost is
+at most
+\[
+           C A(k)(k/N)^\mu
+\]
+for some $\mu>1$, using quasi-multiplicativity of $A$.
+Here we may take $n$ in that lemma to be a sufficiently
+small fixed fraction of $N$ and work up to a still smaller
+fraction, by \cref{lem:nc:growth}. Summing with the rate bound
+at each bond costs at most
+\[
+ C \sum_{k\ {\rm dyadic}\le N} N k A(k)(k/N)^\mu
+      = C \sum_{k\ {\rm dyadic}\le N} H(k)(k/N)^{\mu-1}
+      \le C' H(N).
+\]
+If one occurrence moves, first condition on its old and
+proposed locations and remove it. The remaining draws are
+independent with one fewer draw in the specified row.
+The same arm estimate holds because changing that budget
+by one changes its marginal by $O(1/N)$ and the proofs of
+\cref{cor:bond:shift,lem:finite:arms} are unchanged.
+The old and proposed locations are each uniform and there
+are $O(N)$ such clocks in a row. Thus the same sum bounds
+the rate. Integrating in stationarity proves the lemma.
+\end{proof}
+
+\paragraph{Symmetric motion.}
+For symmetric exchanges or the individual moves we have
+$C(s)=\langle f,e^{-s\mathcal L}f\rangle$ and
+$V(s)=C(2s)$. By \cref{lem:noise:rate} we have
+$\langle f,\mathcal L f\rangle\le C H(N)$. Since
+$\|f\|^2$ is bounded below, the spectral theorem and
+Jensen's inequality give $C(s)\ge c e^{-CsH(N)}$.
+The upper bound follows from \cref{prop:noise:energy} and
+monotonicity. Also
+$\Pr(F_s\ne F_0)=2(C(0)-C(s))$ is concave and nondecreasing.
+At $s=K/H(N)$ for sufficiently large fixed $K$ it is bounded
+below by a positive constant. Concavity up to this time
+and \cref{lem:noise:rate} prove \eqref{eq:noise:change}.
+
+\section{Directed exchanges and optimal prediction}
+
+It remains to treat a current. We give an operator bound
+which also applies away from the transition and to other
+functions of the bonds.
+
+Index the directed arrows by $e$ with rates $a_e$. Symmetric
+exchanges are included by using both directions at the
+exchange rate. On functions of the bits let $\Delta_e=I-\tau_e$,
+and let $L_e$ be $\Delta_e$ followed by multiplication by the
+indicator of an occupied tail and vacant head. Set
+\[
+ L=\sum_e a_e L_e,\qquad S=(L+L^*)/2,\qquad
+ A=(L-L^*)/2,\qquad P_s=e^{-sL}.
+\]
+The row law is invariant. Indeed the outgoing minus incoming
+rate at a configuration is the sum of $a_{ij}(\omega_i-\omega_j)$,
+which vanishes by balance. This works conditionally on the
+number of ones in each row. Reversal therefore transposes the
+rates, and $S=\frac12\sum_e a_e\Delta_e$. The same statement
+about schedules holds for directed gate moves on the full
+word, since each move into an empty location has a unique
+inverse moving the same list back, with the exchanged word
+of the same probability. In particular the conditional law
+of the future bits depends on the initial bits alone.
+
+\begin{proposition}[A bound uniform in the number of bits]\label{prop:noise:current}
+Let the total incident rates be bounded by $B$, with balance
+as above. For any real $f$ put $V_f(s)=\|P_s f\|^2$. For
+absolute constants $C_0,c_0>0$, if $Bt\le c_0$, write
+$t_\pm=t(1\pm C_0 Bt)$. Then
+\begin{equation}\label{eq:noise:current}
+ \langle f,e^{-2t_+ S}f\rangle
+     \le V_f(t)\le\langle f,e^{-2t_- S}f\rangle .
+\end{equation}
+For every $s\ge0$ we have
+\begin{align}
+ |V_f(s)-\langle f,e^{-2s S}f\rangle|&\le C B s\|f\|^2,\label{eq:noise:short}\\
+ V_f(s)&\ge \|f\|^2\exp\left(-2s e^{C B s}
+              \frac{\langle f,Sf\rangle}{\|f\|^2}\right)
+             \quad(f\ne0).\label{eq:noise:long}
+\end{align}
+These statements hold for every law invariant under within-row
+permutations.
+\end{proposition}
+
+\begin{proof}
+Work on the support of the given law, and write
+$D(v)=\langle v,Sv\rangle=\frac14\sum_e a_e\|\Delta_ev\|^2$.
+The comparison \eqref{eq:noise:current} is exactly
+\cref{thm:current}, which only uses invariance under the
+exchanges and the balance of the arrows. For
+\eqref{eq:noise:short} apply it on the
+spectrum of $S$. Indeed $|e^{-2t_\pm x}-e^{-2tx}|\le CBt$
+uniformly over $x\ge0$ since $tx e^{-tx}$ is bounded.
+At larger times contraction suffices. The first commutator
+estimate in the proof of \cref{thm:current} gives in particular
+\begin{equation}\label{eq:noise:comm}
+               |\langle v,[S,A]v\rangle|\le CB D(v).
+\end{equation}
+For \eqref{eq:noise:long} we have $V_f'=-2D(P_s f)$
+and $V_f>0$ by invertibility in finite dimensions. Thus
+\[
+ \frac{\dd}{\dd s}\frac{D(P_s f)}{V_f(s)}
+ \le C B\frac{D(P_s f)}{V_f(s)}
+\]
+by \eqref{eq:noise:comm} and
+$D(v)^2\le \|Sv\|^2\|v\|^2$. Integrate first this bound
+and then the logarithmic derivative of $V_f$.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of \cref{thm:noise}]
+Apply \cref{prop:noise:current} to the centred survival indicator.
+It gives \eqref{eq:noise:directed} and the exponential lower
+bound in \eqref{eq:noise:predict} by \cref{lem:noise:rate}.
+For the upper bound first use \eqref{eq:noise:short} up
+to time $H(N)^{-1/2}$ and then contraction. This gives a
+positive power in \eqref{eq:noise:predict} after decreasing
+$\delta$. In particular $V$ is nonincreasing also beyond
+$s=1$.
+
+For the change probability use Cauchy--Schwarz to get
+$\Pr(F_s\ne F_0)\ge V(0)-V(s)$. Up to time $K/H(N)$, with
+$K$ sufficiently large and fixed, the symmetric result for
+$C_{\rm sym}(0)-C_{\rm sym}(2s)$ gives a lower bound of order
+$\min(1,s H(N))$. The error $O(s)$ in
+\eqref{eq:noise:directed} is of smaller order uniformly
+there since $H(N)\to\infty$. Beyond that time use monotonicity
+of $V$. The upper bound follows from \cref{lem:noise:rate}.
+\end{proof}

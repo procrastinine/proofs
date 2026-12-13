@@ -1,0 +1,461 @@
+\chapter{Constructing a law of the fields}\label{ch:fields}
+
+\section{Complete localization for a class of correlated fields}\label{sec:corrintro}
+
+There is a different way to use the local tests, by choosing the joint law of the fields.
+We give two constructions.
+In one the conditional distribution of a field is uniformly close to a reference law even after all other fields have been specified.
+In the other the dependence between two half-lines decreases exponentially with their separation.
+The joint laws are constructed to exclude resonances.
+These are existence results for correlated disorder and leave the question for independent disorder open.
+
+Let $\mu_i$ be reference laws on $[-1,1]$ with $\mu_i(J)\le\rho |J|^\beta$ for every interval $J$.
+Use \eqref{main:model} with $\g$ replaced by $t=\g s$, where $s$ belongs to a fixed nonempty compact set $\mathcal P\subset[0,1]$.
+We assume that $\mathcal P$ can be covered by at most $C_{\mathcal P}\epsilon^{-d}$ intervals of length $\epsilon$ for $0<\epsilon<1$, with $0\le d<\beta$.
+For a single strength take $\mathcal P=\{1\}$.
+Other examples include $\{0,1,1/2,1/4,\ldots\}$ and, for any $0<d<\beta$, the Cantor set made by retaining two end intervals of relative length $2^{-1/d}$ at each step.
+Constants in this subsection may also depend on the covering bound.
+
+\begin{theorem}\label{th:law}
+Fix any allowed matrices in \eqref{main:model}.
+There are $a,u_0>0$ such that for $0<u<u_0$ and $0<\g<\g_0(u)$ there is a joint field law $\nu$ on the integer line with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each $i$, almost surely as an inequality of measures,
+\begin{equation}\label{thick}
+ \nu(dh_i\mid h_j,\ j\ne i)\le (1+C\g^c)\mu_i(dh_i).
+\end{equation}
+In particular the conditional total variation distance from $\mu_i$ is at most $C\g^c$.
+For translation-invariant matrices and identical reference laws one may take $\nu$ stationary and ergodic.
+\item Almost surely, simultaneously for all $s\in\mathcal P$, finite intervals and end conditions, there is a diagonalization as in Theorem~\ref{main:th:main} with $U_0=1$ and $D_{\rm loc}$ the original unperturbed diagonal.
+The bounds are
+\begin{gather}
+ \sup_x\sum_{J\ni x} e^{a A\diam J}
+ \left(\sum_j\norm{S_{j,J}}+\norm{(D_{\rm tail})_J}\right)\le C\g^c,
+ \label{baresum}\\
+ |E_\sigma-E_\tau|\ge\tfrac12\g^{u l}
+ \label{baregap}
+\end{gather}
+when $\sigma\ne\tau$ agree outside $l$ successive sites.
+Here $\diam J=|J|-1$.
+The bounds on the generators also hold with the supremum taken separately for each layer before summing.
+The constants can depend on $u$.
+For each fixed $s$, volume of length $n$ and boundary choice,
+\begin{equation}\label{lla}
+ \nu\big(\gap(H_\Lambda)<\delta\big)\le C^n\delta^\beta
+ \qquad(\delta>0)
+\end{equation}
+with $C$ independent of $\g$.
+\end{enumerate}
+For translation-invariant matrices and a common reference law $\mu$ there is also a stationary law with \textup{(ii)} and the following two properties in place of \textup{(i)}.
+Writing $\nu_-,\nu_+$ for its restrictions to $(-\infty,0]$ and $[r,\infty)$, and $\nu_{-,+}$ for their joint law,
+\begin{align}
+ \norm{\nu_{-,+}-\nu_-\otimes\nu_+}_{\rm TV}
+       &\le C e^{-c A r}\qquad(r\ge1),\label{mix}\\
+ \nu(dh_i\mid h_j,\ j\ne i)&\le K_i\,\mu(dh_i),\qquad
+   \E_\nu K_i\le 1+C\g^c .\label{meancond}
+\end{align}
+The random $K_i$ is measurable in the other fields.
+Total variation here is the supremum over measurable events.
+\end{theorem}
+
+For example take all reference fields uniform on $[-1,1]$, all Ising bonds equal to one and all transverse amplitudes equal to one.
+In \eqref{thick} the conditional densities are then at most $(1+C\g^c)/2$.
+There is no need for weak bonds.
+The law depends on the chosen matrices, the upper scale $\g$ and the set of strengths.
+It need not assign positive probability to every open subset of every field cube.
+
+\begin{theorem}\label{th:full}
+For either construction in Theorem~\ref{th:law}, almost surely the following hold at each specified strength, in all finite intervals with the indicated boundary choices and on the integer line.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A quasi-local automorphism carries the product diagonal algebra onto the full algebra of invariant observables in the norm closure of the local operators.
+Each diagonal one-site contraction $F_i$ has a conserved copy at distance at most $C\g^c$, and
+$\sup_{\tau\in\R}\norm{F_i(\tau)-F_i}\le C\g^c$.
+For a Pauli $Z_i$ this gives autocorrelation at least $1-C\g^c$ at all times in normalized trace.
+The time average of \emph{every} local observable converges in operator norm to its projection onto this algebra, with error at most $C_{O,\g}/T$ over $[0,T]$.
+\item The extremal stationary states are the images of product basis states under the change of basis.
+Their entropy on every interval is at most $C\g^c$ for R\'enyi orders at least $1/2$.
+For single-site contractions at $i\ne j$ their connected correlation has modulus at most $C\g^{c|i-j|}$.
+For the nearest-neighbor Ising example it is at most $\g^{|i-j|/3}$.
+These statements include all eigenvectors in every finite volume.
+\item In any stationary state all frequency measures of observables are carried by a common Borel subset of $\R$ of Hausdorff dimension at most $C/A$.
+For any cut of a finite chain the energy of the part strictly on its left, using only terms of the Hamiltonian assigned to that part, changes by at most $C\g^c$ in operator norm at all times.
+\end{enumerate}
+\end{theorem}
+
+\section{Local tests without the preliminary block rotations}\label{sec:bare}
+
+We now turn to Theorems~\ref{th:law} and \ref{th:full}.
+In this part it suffices to find joint laws supported on configurations passing a stronger set of tests.
+We first state the local information needed from the rotation construction and verify it, including uniformity over $\mathcal P$.
+
+Give every physical site its own cell.
+In the notation of Section~\ref{main:sec:rotation}, take $D_{\rm loc}$ to be the diagonal in \eqref{main:model} at zero perturbation, $P=\g s\sum_I V_I$ with the allowed pins, and $U_0=1$.
+Let $R=\max(1,b-1)$ be the collar size in the inverse, and let $b_1$ bound the number of consecutive sites supporting a perturbing term, so $b_1=b$ suffices and $b_1=1$ works for the transverse Ising example.
+Write
+\[
+ D_* = b_1-1+2R,\qquad a=4/(5D_*).
+\]
+Here the bare difference for two labels is affine, with derivatives of modulus at least $\kappa$ at each changed site and no other field dependence.
+The contribution of the diagonal interactions needs at most the stated collar.
+The elementary terms have norm and Lipschitz cost in $s$ at most $C\g$, including the terms pinned at the two ends.
+
+\begin{proposition}\label{prop:bad}
+For each sufficiently small fixed $u>0$ and then all sufficiently small $\g$, there are events $E_J$ on the fields of each finite nonempty interval $J$ of the line such that
+\begin{equation}\label{bad}
+ (\otimes_{i\in J}\mu_i)(E_J)\le e^{-\eta A|J|}
+\end{equation}
+for some $\eta>0$.
+For translation-invariant data the events may be chosen translation covariant.
+Their simultaneous avoidance gives \eqref{baresum}--\eqref{baregap} for every volume, boundary condition and $s\in\mathcal P$.
+For each of these finite systems the successful field set is closed, and the following comparison holds on that set.
+At fixed $s$ the energies can be labeled so that, if only $h_i$ changes,
+\begin{equation}\label{compare}
+ \left|(E_\sigma-D_{\rm loc}(\sigma))(h')
+       -(E_\sigma-D_{\rm loc}(\sigma))(h)\right|
+       \le C\g^c |h_i'-h_i|
+\end{equation}
+for every label $\sigma$.
+
+\end{proposition}
+
+\begin{proof}
+Use Sections~\ref{main:sec:rotation}--\ref{main:sec:close} with the following choices.
+The number of residues at length $r$ is rounded up to the next power of two above or equal to $(4+2R)r$.
+Use the physical left endpoint modulo this number.
+This changes none of the counts since the number of residues is still $O_R(r)$.
+We include every translation of the resulting order in the successful set.
+For a test on length $W$ these orders cost at most $C_R W$ choices since all moduli divide the largest one with $r\le W$.
+For all the deterministic constructions use the unshifted order.
+
+In \eqref{main:basic} use the threshold $u A r$, and in \eqref{main:group} use $u A L$.
+The proof of \eqref{main:total} gives a total denominator cost at most $C u A w$.
+Here $C$ is independent of $u,A$.
+In the induction by length use the maximum of the field distance on the term interval and $|s-s'|$ for local Lipschitz costs.
+No grid or outside field is needed.
+Indeed the bare coefficients are constant or affine and fields in a denominator occur only in the active set or in earlier corrections on subintervals.
+The proof of \eqref{main:sumorder} now gives, for all terms of $w$ leaves meeting a point, a sum of norms and Lipschitz costs bounded by
+\begin{equation}\label{rawsum}
+ e^{C w} C(1+w)^3 \g^{w}e^{2 C u A w}
+   \le \g^{0.97w} .
+\end{equation}
+Here and below first decrease $u$, then increase the required $A$.
+This proves \eqref{main:prebound} with $c_* M$ replaced by a sufficiently small fixed constant.
+It also proves continuity on the successful set.
+More explicitly, prior success at fixed volume is a closed condition by induction.
+Each single test and each list test is a closed inequality there, using products of $\min(1,|G|)$.
+All choices of orders, positions, strings and lists are discrete and independent of the fields.
+On passing the tests, the series for the corrections converge uniformly by \eqref{rawsum}.
+This proves closedness for the parameters and fields together, and hence also for fields required to succeed at every $s$.
+
+We check the probability cost of these stronger tests.
+For an ordered list use the fields at $x_i$ themselves, with no choices of pivots.
+For two samples having prior success at possibly different $s,s'$, use the proof of \eqref{main:invLip} with $\mu$ a sufficiently large fixed number.
+In an arbitrary subset of rows with all complementary input coordinates fixed, the same subtraction of the diagonal derivative gives an error in each row bounded by the sum of two quantities.
+In weighted norm the part coming from the pivot fields costs at most $\kappa/2$ times the weighted input distance.
+The second part, coming from $|s-s'|$ in \eqref{main:loclip}, costs at most $CW |s-s'|$ in each row \emph{before} weighting, by summing the corrections in the interval.
+
+For widths $0<u_i\le1$ let $v=\min_i u_i$.
+Cover $\mathcal P$ by at most $C(W/v)^d$ intervals of length $v/W$.
+Within each one, on the subset where $|G_i|\le u_i$, the additive error in each row is at most $C u_i$.
+The argument of \eqref{main:invLip} on each remaining sublist therefore bounds the current coordinate diameter by $C u_i$ in order of decreasing $e^{-\mu x_i}u_i$, even if the two points use different parameters in this covering interval.
+Apply the reference bounds by successive conditioning.
+Including the cover, the probability that such an $s$ exists with prior success is at most
+\begin{equation}\label{family}
+ C^{1+m'} W^d v^{-d}\prod_{i=1}^{m'}u_i^\beta
+ \le C^{1+m'} W^d\prod_{i=1}^{m'} u_i^{\beta-d},
+\end{equation}
+where $m'$ is the length of the list.
+Projection off the parameter causes no measurability problem for these closed inequalities on a compact space.
+
+For the exponential moment estimate \eqref{main:moment} take the supremum, over $s$ with prior success, of the sum of the $\ell(G_i)$.
+Use exponent $(\beta-d)/2$.
+Expanding the exponential as in that proof, the supremum is bounded by taking a supremum of each product of indicators inside its integral.
+Estimate each using \eqref{family} on the relevant sublist, giving a bound $C^{1+m'} W^d$ for the moment, taking value zero for the exponential when the set is empty.
+Thus both types of failures on length $W$ for any $s$ with prior success cost at most $e^{-c u A W}$ for large $A$ by the same counts as in Section~\ref{main:sec:tests}.
+One may also express failure as a countable union of projections of closed sets by taking strict violations with a rational margin.
+
+After fixing the matrices these events use only fields on the tested interval $J$.
+Group into $E_J$ all such failures in any volume, pin choice and translated order.
+The additional choices at the ends cost at most polynomially many in $W=|J|$, since an end matters only at a bounded distance for the bare terms or for clipping a collar at the edge of an interval in a tree.
+Indeed every rectangle used within $J$ is contained there, and any extension past the edge would have to be clipped at that edge to appear in this tree.
+The preliminary block tests are absent.
+This proves \eqref{bad} and the stated translation property.
+Every finite system passes all its tests if the corresponding events are absent, by induction on interval length.
+
+For the decay exponent in \eqref{baresum}, note that the diameter of the root interval of a tree is at most $D_* w$.
+A commutator takes a union of overlapping intervals, and the inputs at an inverse form a connected union since all auxiliaries intersect the principal interval.
+Thus the diameters add, apart from at most $2R$ per inverse.
+There are at most $w$ inverses and each leaf has diameter at most $b_1-1$.
+Inserting the weight in \eqref{rawsum} leaves $\g^{0.17 w}$ to sum, also over the layers as in \eqref{main:finaliteration}.
+In the last step of a chain of length $m$ we have
+\begin{equation}\label{rawV}
+ \norm{V_m}+\Lip(V_m)\le
+     C\g^{0.04}\g^{0.92(m-1)/D_*}
+\end{equation}
+since $w\ge1$ and $D_* w\ge m-1$.
+The comparison in Section~\ref{main:sec:success} uses now $b_r=\g^{u r}$.
+The cost $C q^m/b_m$ in the final polar rotation times \eqref{rawV} fits \eqref{baresum}, and the changes to differences for labels agreeing off $l$ sites cost less than $b_l/2$ as before.
+This gives \eqref{baregap}.
+
+For \eqref{compare}, the diagonal correction before the last comparison has Lipschitz cost at most $C\g^c$ in a single field, since only terms assigned intervals containing the site can change.
+The whole $D_m$ therefore has Lipschitz cost at most two in that field.
+The final eigenvalue correction has modulus at most the bound in \eqref{rawV}.
+For field distances at least $b_m/20$, divide twice this bound by $b_m/20$ to obtain the desired estimate.
+For smaller distances interpolate linearly between the two \emph{matrices} $D_m$ and between their two remainders.
+The interpolated diagonal gaps stay at least $b_m/2$ and the spectral projections with the remainders added are within $C\sup\norm{V_m}/b_m$ of the label projections.
+Differentiate the eigenvalues along this path.
+Subtracting the diagonal derivative, the cost per unit of field change is at most
+$C\sup\norm{V_m}/b_m+\Lip(V_m)\le C\g^c$
+by the rank-one projection bound and \eqref{rawV}.
+This proves \eqref{compare} without requiring success between the samples.
+\end{proof}
+
+We record how \eqref{lla} will follow.
+For a finite interval of length $n$, a pair of labels and a site where they differ, fix the other fields.
+The successful values of the chosen field where this spacing is below $\delta$ have diameter at most $4\delta/\kappa$ by \eqref{compare} and the bare field coefficient.
+Under either \eqref{thick} or \eqref{meancond} the probability on success is thus at most $C\delta^\beta$.
+There are at most $q^{2n}$ pairs.
+The construction below gives success with probability one, proving \eqref{lla}.
+
+\section{Constructing the field laws}\label{sec:laws}
+\subsection{Conditional distributions even after all other fields are fixed}
+On a finite segment consider all constraints $E_J$ for $J$ contained in it.
+To maintain large sets of choices for a single field, we first work on finite grids.
+The linear argument combines the relative-dimension form of the local lemma \cite{AKS} with vanishing of low-degree polynomials on coordinate lines as in \cite[Sec.~6]{BBLN}.
+We include the details since the desired bound is on a conditional distribution.
+
+At every site choose $N$ field values indexed by $1,\ldots,N$ so that the empirical laws converge weakly to $\mu_i$ and the fraction of grid points in every forbidden cylinder on $J$ is at most $2e^{-\eta A|J|}$.
+These choices exist along a sequence $N\to\infty$.
+For example, draw independent samples from the reference laws at the finitely many sites.
+For each cylinder the empirical product average of its indicator has the correct expectation and variance at most $|J|/N$ since two tuples with no shared sample index at any site are independent.
+Apply this also to increasingly many continuous tests from a countable dense set and select a sequence.
+No regularity of the boundaries of the cylinders is needed.
+
+Set $\epsilon=e^{-\eta A/4}$ and $k=\lfloor\epsilon N\rfloor$, with $N$ large enough that $k\ge\epsilon N/2$.
+At site $i$ take the $k$-dimensional space $V_i$ of functions on the indices given by polynomials of degree less than $k$.
+In $\bigotimes_{i\in J} V_i$, vanishing at every forbidden tuple imposes a subspace of relative codimension at most
+\begin{equation}\label{codim}
+  2e^{-\eta A|J|}(N/k)^{|J|}
+          \le e^{-\eta A |J|/2}.
+\end{equation}
+Indeed each point imposes at most one linear equation.
+Extend this subspace by the full tensor factors outside $J$ to get $W_J$.
+We show that the intersection of all $W_J$ has positive dimension.
+
+For subspaces $W,Y$ with $Y\ne0$ write
+$p(W\mid Y)=\dim(W\cap Y)/\dim Y$.
+If $Y$ is the intersection of constraints supported off $J$, it factors as the full tensor space on $J$ times a space on the complement.
+Thus $1-p(W_J\mid Y)$ is at most \eqref{codim}.
+Assign $a_J=e^{-\eta A|J|/4}$.
+The number of intervals of length $l$ meeting $J$ is at most $l+|J|$, so for large $A$ the bound in \eqref{codim} is at most
+\[
+ a_J \prod_{I\ne J,\ I\cap J\ne\varnothing}(1-a_I).
+\]
+It follows by induction that $p(W_J\mid Y')\ge1-a_J$ for the intersection $Y'$ of any subset of the other constraints.
+Indeed remove from this subset the constraints meeting $J$, giving an intersection $Y\supseteq Y'$.
+The codimension of $W_J\cap Y'$ in $Y'$ is at most that of $W_J\cap Y$ in $Y$, by inclusion of the corresponding quotients.
+The ratio $\dim Y'/\dim Y$ is at least the product of the factors $1-a_I$ for the removed constraints, by applying the induction hypothesis successively.
+If there are none the tensor factorization suffices.
+This proves the induction and positivity of the dimension by multiplication.
+
+Take a nonzero polynomial function in the intersection.
+Every index tuple where it is nonzero avoids all forbidden events.
+Put uniform probability on these tuples.
+After fixing all indices but one, a nonempty fiber has at least $N-k+1$ points, since the restriction is a nonzero polynomial of degree less than $k$.
+Thus the law of the remaining field is bounded by $(1-\epsilon)^{-1}$ times its empirical reference law.
+The same inequality holds on conditioning just on the other field values by averaging.
+This is the step for which ordinary existence of a configuration avoiding the events would be insufficient.
+
+Take a weak limit as $N$ grows.
+The bound on a conditional law passes to limits by writing it as an inequality of joint measures,
+\begin{equation}\label{jointdom}
+  \nu\le (1-\epsilon)^{-1}\mu_i\otimes\nu_{\ne i},
+\end{equation}
+and testing against nonnegative continuous functions.
+This inequality gives \eqref{thick} by disintegration.
+Since success of a finite system is closed by Proposition~\ref{prop:bad}, every system within the segment still succeeds, for every $s$ and all pins.
+Extend by independent reference fields outside, grow the segment in both directions and take a further weak limit on the compact product space.
+The same two arguments work now for each fixed interval and site.
+The bound in total variation follows by subtracting the reference law on any event and on its complement.
+
+With translation-invariant data the set of laws satisfying \eqref{jointdom} and giving full probability to simultaneous success is compact, convex and preserved by shifts.
+For success we included all translated orders.
+Taking limits of shift averages gives stationary laws in this set.
+An extreme point among the stationary ones is ergodic.
+In detail, such a point exists by successively maximizing a countable dense family of continuous affine tests on nested compact faces.
+Any shift-invariant event is measurable up to null sets off each fixed site, since it can be approximated in probability by cylinder events and these approximations can be shifted away from that site.
+Conditioning on such an event or its complement of positive probability therefore preserves \eqref{jointdom} at every site.
+It also preserves success and stationarity, proving the assertion by extremality.
+
+If desired, the same argument for \eqref{thick} allows random matrices with a prescribed joint law, with the conditional bound then given also the matrices.
+First use finitely supported matrix laws and perform the construction separately for each realization.
+Approximate any joint law on the compact product of allowed matrices weakly by these.
+The measure inequality is again closed, now including the matrices in the complementary marginal.
+Success is closed jointly with the matrices by the same uniform convergence and finite test arguments as in Proposition~\ref{prop:bad}.
+For this purpose fix the maximum allowed perturbation range for all realizations.
+If the given matrix law is stationary and the reference fields have common law one can average by shifts, and for an ergodic matrix law the extreme point argument still applies.
+Indeed the projected stationary laws under invariant conditioning must then coincide with the specified matrix law, by its ergodicity.
+
+\subsection{A stationary law with exponential mixing}\label{sec:mix}
+Assume now translation-invariant matrices and identical reference laws.
+On the line of reference fields condition on avoiding every $E_J$ with $J$ contained in a finite segment $I$.
+Call this law $\nu_I$.
+We use the argument of Section~\ref{main:sec:success} with the probabilities \eqref{bad} and weights $a_J=e^{-\eta A |J|/2}$.
+In particular the probability of avoiding all constraints meeting a finite set $S$, given avoidance of the others, is at least
+$\exp(-C e^{-c A}|S|)$.
+This follows by multiplying the bounds $1-a_J$ since $\sum_{J\ni i} a_J\le Ce^{-c A}$.
+It follows that for some finite measure $\sigma$ on the remaining fields
+\begin{equation}\label{mixdom}
+ \nu_I\le \mu^{\otimes S}\otimes\sigma,
+      \qquad \sigma(\text{whole space})\le \exp(Ce^{-c A}|S|).
+\end{equation}
+Indeed first condition only on avoidance off $S$, which leaves the product law on $S$ unchanged, then bound the last conditioning by the reciprocal probability above.
+This gives a bound on probabilities of events supported on $S$ as well.
+
+We compare two independent samples, with laws $\nu_I,\nu_{I'}$, where the segments can differ.
+Call a finite interval $J$ dangerous for this pair if one can pick, at each of its sites, the value from either sample to produce a forbidden tuple in $E_J$.
+This definition is invariant under arbitrary sitewise swaps of the samples.
+For any disjoint family of intervals of total length $l$, the probability that all are dangerous is at most $e^{-c A l}$.
+Indeed apply \eqref{mixdom} to the union for each sample.
+Under the two reference product measures the estimate follows by summing over $2^l$ choices and multiplying \eqref{bad} on disjoint intervals.
+The two domination factors in \eqref{mixdom} and $2^l$ can be absorbed in the exponent.
+
+Say that a cut between successive sites is free if no dangerous interval crosses it.
+Among any $r$ consecutive cuts the probability of having no free cut is at most $C e^{-c A r}$.
+To prove it, take finitely many dangerous intervals witnessing the covering, each crossing one of these cuts.
+Successively take a longest remaining interval and discard those intersecting it.
+The selected intervals are disjoint and their threefold enlargements cover the original union, so their total length $l$ is at least $r/3$.
+They are contained in at most $r+2l+2$ consecutive sites.
+There are at most $e^{C(r+l)}$ such families by recording endpoints.
+The disjoint-family estimate and summation in $l$ prove the claim.
+
+For $I=I'$ use the first free cut between sites 0 and $r$ when one exists, and exchange the samples on its right.
+This preserves the product of the two conditioned laws on that event.
+In fact the chosen cut is unchanged by the swap, the reference laws are invariant, and every constraint crossing it is satisfied under every swap.
+Constraints on either side are imposed equally on both samples.
+Thus the joint law of the left and right parts of the first sample differs in total variation from the product of their marginals by at most the probability of no free cut.
+This proves \eqref{mix} for these finite conditionings.
+
+For possibly different $I,I'$, take a fixed observation interval inside their intersection.
+Use the first free cut in each of the two buffers separating it from the ends of the intersection, when both exist.
+Exchange the samples between the cuts.
+The same reasoning applies, since all constraints strictly between the cuts occur in both conditionings.
+If each buffer contains $r$ cuts, the two laws on the observation interval differ by at most $C e^{-c A r}$ in total variation.
+These swaps are measure preserving by partitioning according to the selected cuts and applying the corresponding fixed swap on each invariant piece.
+Consequently there is a unique limit on every fixed finite window as $I$ exhausts the line, and the limit law $\nu$ is stationary by translation covariance.
+It gives full probability to success and satisfies \eqref{mix}, first on finite windows and then on the half-lines by approximation by cylinder sets.
+In particular it is ergodic.
+
+Finally \eqref{mixdom} passes to the limit for $S=\{i\}$ by weak compactness of the uniformly bounded complementary measures on the compact product space.
+Taking the density of the absolutely continuous part of the limiting $\sigma$ with respect to $\nu_{\ne i}$ gives $K_i$ in \eqref{meancond}.
+The singular part can be dropped on a set of full complementary marginal measure.
+This finishes the proof of Theorem~\ref{th:law}.
+
+\section{The invariant algebra and all-time bounds}\label{sec:infinite}
+\begin{proof}[Proof of Theorem~\ref{th:full}]
+Fix a realization with simultaneous success and any $s\in\mathcal P$.
+In finite volume write $\mathcal U_\Lambda(O)=U_\Lambda O U_\Lambda^*$ for the change from diagonal to physical coordinates.
+Use $a$ from Section~\ref{sec:bare}.
+The diameter weight in \eqref{baresum} pays for every added site in the expansion by crossings of Section~\ref{main:sec:consequences}, since a crossing interval meets the current interval.
+For a contraction $O$ on $I$, either direction of conjugation has a decomposition into operators on enlarged intervals.
+The part involving crossings, weighted by $e^{a A l}$ for $l$ added sites in total, has sum of norms at most
+\[
+ \exp(4C\g^c)-1\le C'\g^c .
+\]
+The part with no crossing is supported on $I$ and differs from $O$ by at most $C|I|\g^c$.
+In particular each diagonal one-site observable has a conserved copy within $C\g^c$.
+The motion bound follows by comparison with this copy at both times, and the trace estimate by multiplying by the original sign.
+For a Pauli sign the two-point function in tracial expectation is real.
+
+\paragraph{Passage to the line.}
+In an exhaustion by finite intervals, extend the conjugations by identity outside.
+For each fixed local observable their images in both directions are precompact in norm.
+Indeed they can be approximated uniformly by bounded operators on a common finite interval by the preceding expansion.
+Use a countable dense set and a diagonal subsequence to obtain limiting maps in both directions.
+The maps are isometries, so convergence extends to the full norm closure of local observables and respects composition of the two maps.
+The limits preserve products and adjoints, and are inverse to one another.
+Denote the resulting automorphism by $\mathcal U$.
+The same approximation bounds hold for it, by finite-dimensional compactness at each fixed enlargement and the uniform tails.
+
+Along a further subsequence each fixed assigned diagonal term also converges, by the uniform bounds in \eqref{baresum} and compactness on its finite interval.
+Call the resulting diagonal interaction $D$.
+The original diagonal is unchanged in the interior, and the bound on $D_{\rm tail}$ passes to the limit by finite sums.
+For a local observable the evolution by $D$ is defined by just the absolutely summable terms meeting its support, since they all commute.
+The finite diagonal evolutions converge to this one for each fixed time by the uniform exponential tails.
+The thermodynamic limit of the original evolution then gives
+\[
+ \alpha_\tau=\mathcal U\circ\alpha_\tau^D\circ\mathcal U^{-1}.
+\]
+This follows first on a fixed local input in diagonal coordinates, using isometry to pass through the converging maps, then by density.
+No assertion about convergence of individual finite-volume energy eigenvectors in an infinite tensor product is required.
+
+\paragraph{Nonzero frequencies and the time average.}
+Consider a nonzero shift $f$ on finitely many cells, now physical sites.
+Write $X_f$ for its translation unitary and $B$ for a diagonal observable.
+For a full label configuration $\sigma$ set
+\[
+ \omega_f(\sigma)=\sum_{J\cap\supp f\ne\varnothing}
+       (D_J(\sigma+f)-D_J(\sigma)).
+\]
+These are continuous functions on the compact product space of labels.
+The corresponding finite-volume functions converge uniformly for fixed $f$, by the same tail bound.
+If $\supp f$ lies within $l$ successive spins, \eqref{baregap} gives
+\begin{equation}\label{freq}
+ |\omega_f(\sigma)|\ge\tfrac12\g^{u l},
+ \qquad \alpha_\tau^D(X_f B)=X_f e^{i\tau\omega_f} B .
+\end{equation}
+The statement applies also in each finite volume with its own diagonal.
+
+Let $\Pi$ be the expectation onto the product diagonal algebra obtained by taking the diagonal on each local algebra and extending by continuity.
+On an interval of length $l$ a contraction is the sum of at most $q^l$ shifts times diagonal coefficients of norm at most one, and $\Pi$ keeps the zero shift.
+Thus its time average in the diagonal coordinates differs from $\Pi$ of the contraction by at most $4 q^l\g^{-u l}/T$ by \eqref{freq}.
+For a physical local observable first apply $\mathcal U^{-1}$ and sum this bound on the expansion by crossings.
+Each added site costs $q\g^{-u}$ and the available weight is $e^{a A}$.
+Since $u<a$ and $\g$ is sufficiently small, the sum is bounded by $C_{O,\g}/T$, uniformly in volume.
+Conjugating back proves the stated estimate, with projection $\mathcal U\Pi\mathcal U^{-1}$.
+
+By density and contractivity, the averages converge in norm for every observable in the norm closure, without a uniform rate on that space.
+An invariant observable equals its time average, so the image of the diagonal algebra is exactly the invariant algebra.
+Every stationary state is determined by its restriction to this algebra.
+Conversely composing any state there with the time-average projection gives a stationary state.
+In diagonal coordinates these states are therefore precisely probability mixtures of product basis states, with the extremal ones given by single configurations.
+
+\paragraph{Entropy and correlations.}
+Apply the Schmidt sum estimate of Section~\ref{main:sec:consequences} to the two ends of an interval.
+There are no initial block rotations.
+The factor $e^{C|J|}$ for an operator crossing either end is absorbed by \eqref{baresum}, since $a A$ is large, and the resulting entropy of order $1/2$ is at most $C\g^c$.
+For a fixed configuration on the line the corresponding state on every finite region is the limit of the finite-volume transformed product states along the subsequence.
+Continuity on that finite matrix algebra transfers the estimate, and monotonicity gives the other orders.
+
+For two single-site observables use their expansions in diagonal coordinates in a product basis state.
+Contributions with disjoint intervals have zero connected correlation.
+For overlapping intervals the sum of the numbers of added sites is at least $|i-j|$.
+The weighted bounds on the expansions therefore give a connected correlation bounded in modulus by $C e^{-aA|i-j|}$.
+For the transverse Ising example $D_*=2$ and $a=2/5>1/3$, so the fixed prefactor is absorbed into the stated power for sufficiently small $\g$.
+
+\paragraph{Spectral measures.}
+For a fixed $f$ with support in a fixed finite interval, label agreement on its enlargement by $r$ sites on each side changes $\omega_f$ by at most $C_f e^{-a A r}$ when $r>b$.
+There are at most $C_f q^{2r}$ choices on that enlargement.
+The image of $\omega_f$ thus has Hausdorff dimension at most $2\log q/(a A)$ by the definition using covers.
+Take the countable union of these compact images over finite shifts, including zero.
+In any stationary state in diagonal coordinates, the autocorrelation of $X_f B$ is the integral of $e^{i\tau\omega_f}|B|^2$ against its probability measure on configurations.
+Hence its frequency measure is carried by that union.
+In the Hilbert space of the stationary state the corresponding spectral projection is the identity on these vectors and therefore on their closed span, which contains all observable vectors by density.
+Conjugation gives the result for the original dynamics.
+The set of frequencies can depend on the realization and the strength.
+
+\paragraph{Energy across a cut.}
+Write the physical Hamiltonian as $H_L+H_R+H_\partial$ for the terms assigned to the two halves and those crossing the cut.
+In diagonal coordinates $\mathcal U_\Lambda^{-1}(H_L)$ differs by at most $C\g^c$ from an operator $B_L$ on the left alone.
+For each original term this follows by keeping the contributions which stay on the left.
+Those extending to the other side cost $C\g^c e^{-a A r}$ if the term was at distance $r$ from the cut, by the crossing expansion.
+Summing over the bounded number per distance gives the claim.
+Similarly obtain $B_R$ on the right.
+The transformed boundary interaction differs from its unperturbed diagonal part by at most $C\g^c$, since there are boundedly many original terms of bounded range.
+The full transformed Hamiltonian is diagonal.
+Consequently $B_L+B_R$ is within $C\g^c$ of a diagonal operator.
+Taking normalized partial trace on the right and subtracting the diagonal, a map of norm at most two, gives
+$\norm{B_L-\Pi B_L}\le C\g^c$.
+Thus $H_L$ is within $C\g^c$ of an invariant observable.
+Comparison at both times gives the uniform claim.
+\end{proof}

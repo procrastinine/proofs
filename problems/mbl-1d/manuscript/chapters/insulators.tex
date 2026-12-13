@@ -1,0 +1,1170 @@
+\chapter{Local relaxation and current response}\label{ch:insulators}
+
+\section{An energy test without spin conservation}\label{sec:energy-transfer}
+
+In a chain without a conserved spin component we can still ask how much energy has passed through a bond. The energy of a half-chain need not have a discrete set of possible changes on the line. There is a second difficulty. The energies to the left of two different bonds generally do not commute, so we cannot use a joint measurement of them to recover the change of energy in a block.
+
+Let $H_\Lambda=\sum_{X\subseteq\Lambda}h_X$ be an open restriction of a stationary ergodic ensemble of uniformly bounded finite-range interactions on the spin chain. Work at the product trace. We can center each term, $h_X^\circ=h_X-\tau(h_X)\one$, without changing the dynamics or any energy difference. In a finite interval set
+\[
+ H_{\le x}=\sum_{\max X\le x}h_X^\circ,\qquad
+ H_{>x}=\sum_{\min X>x}h_X^\circ,\qquad
+ H_\Lambda^\circ=H_{\le x}+H_{>x}+V_x .
+\]
+All three sums use only terms of the restriction, and $V_x$ is supported near the cut with uniformly bounded norm. Measure $H_{\le x}$ before and after time $t$ as in \eqref{count:law} and take the second energy minus the first. For any finite interval $I$ define
+\[
+ Y_I^H=E_I H^\circ:=\sum_{X\cap I\ne\varnothing}E_I h_X^\circ
+\]
+using the conditional expectation of Corollary~\ref{cor:local-record}. This is a finite sum, including terms across the ends of $I$. On the line we also use the local difference
+\[
+ B_n=H_{\le n}-H_{\le0}:=\sum_{1\le\max X\le n}h_X^\circ .
+\]
+Neither definition requires an extensive Hamiltonian as an observable on the line.
+
+\begin{theorem}[Energy through a fixed bond]\label{th:energy-transfer}
+The transfer laws have a weak limit on the line at each time, denoted by $\nu_t^{H,\omega}$ at a fixed cut in sample $\omega$. Exactly one of the following alternatives holds, also for the disorder averages.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Almost surely the family $(\nu_t^{H,\omega})_{t\in\R}$ is tight. Then
+\begin{equation}\label{energy:block}
+ \lim_{n\to\infty}\sup_{t\in\R}\frac1n\,\E\norm{B_n(t)-B_n}_2^2=0 .
+\end{equation}
+Almost surely for every finite $I$ there is a bounded invariant Hermitian observable $Q_I^H$ with $E_I Q_I^H=Y_I^H$. Every Hermitian $F$ supported in $I$ with $\tau(FY_I^H)\ne0$ has positive connected memory in that sample.
+\item Almost surely the energy transfer escapes every fixed range in the sense of \eqref{tight:escape}.
+\end{enumerate}
+Theorem~\ref{th:quasimodes} holds for these alternatives with $L$ replaced by $H_{\le x}$ and with all orthonormal bases of $\eta$-quasimodes allowed in \eqref{tight:basis}.
+\end{theorem}
+
+\begin{proof}
+We first construct the energy transfer law. We then recover the block fluctuation by comparing the separate half-chain evolutions at its two ends.
+
+\paragraph{The half-chain evolution.}
+Use the notation of Theorem~\ref{th:dichotomy} with $\theta_a$ now the dynamics at time $a$ for the left half alone, with the right half fixed. In a finite interval it acts by conjugation by $\ee^{\mathrm i a H_{\le0}}$. As in Section~\ref{sec:count-line}, $W_\Lambda(t)$ formed with $H_{\rm sep}=H_{\le0}+H_{>0}$ has a norm limit since the omitted interaction is $V_0$. Thus
+\[
+                 C_t(a)=\lim_{\Lambda\uparrow\mathbb Z}
+                       \theta_a^\Lambda(W_\Lambda(t)^*)W_\Lambda(t)
+\]
+exists in norm, locally uniformly in $a,t$. Indeed the half-chain dynamics converge on local observables uniformly on compact time intervals by finite range, and approximation extends this to the compact sets of limiting observables used here. The trace of the finite expression is the characteristic function as in \eqref{tight:char}, because $H_{\rm sep}$ commutes with $H_{\le0}$. Continuity at $a=0$ gives weak convergence by the continuity theorem for characteristic functions. Both identities in \eqref{tight:cocycle} pass to the limit.
+
+For $k>0$, moving the bond uses the norm limit
+\[
+ u_{a,k}=\lim_{\Lambda\uparrow\mathbb Z}
+          \ee^{\mathrm i a H_{\le k}}\ee^{-\mathrm i a H_{\le0}} .
+\]
+Indeed the product starts at $\one$ and its derivative is the product times $\mathrm i\theta_a^\Lambda(B_k)$ once the volume contains the support of $B_k$ and all its defining terms. This gives convergence locally uniformly in $a$. In finite volume the new half-chain rotation is the old one followed by conjugation by this product. Consequently, with $S$ the joint translation of spins and disorder,
+\[
+ S^k\theta_a S^{-k}=\operatorname{Ad}(u_{a,k})\,\theta_a,\qquad
+ S^k C_t(a)=u_{a,k} C_t(a)\alpha_t(u_{a,k}^*) .
+\]
+These are precisely the identities used to translate the invariant vectors in the proof of Theorem~\ref{th:dichotomy}. In particular for $B_{a,k}=u_{a,k}^*S^k V_a$ their left products are $\theta_a S^k\theta_{-a}(V_aV_a^*)$. The argument from \eqref{tight:projection} through \eqref{tight:compare} and the subsequent uniform tail estimate therefore give the two alternatives. It uses only the characteristic functions of the limiting laws, including for the estimate in a fixed sample.
+
+\paragraph{Recovering the block fluctuation.}
+In the tight case set
+\[
+ e(a)=\sup_t\left(2\int (1-\cos(ay))\,\dif(\E\nu_t^{H,\omega})(y)\right)^{1/2}.
+\]
+Then $e(a)\to0$ as $a\to0$. In finite volume the squared normalized Hilbert--Schmidt norm $\norm{\alpha_t(\ee^{\mathrm i a H_{\le x}})-\ee^{\mathrm i a H_{\le x}}}_2^2$ equals twice the integral of $1-\cos(ay)$ against the transfer law at $x$. We use this identity at both ends of the block.
+
+Indeed $\norm{[H_{\le n},H_{\le0}]}=\norm{[B_n,H_{\le0}]}\le C$, because only terms within a bounded distance of the cut at zero can contribute. Hence
+\[
+ \norm{\ee^{\mathrm i a B_n}-
+       \ee^{\mathrm i a H_{\le n}}\ee^{-\mathrm i a H_{\le0}}}
+ \le \tfrac12 a^2 \norm{[H_{\le n},H_{\le0}]} .
+\]
+This follows by differentiating the product and integrating the commutator bound on the change of its generator. Apply the triangle inequality to the evolution of the product, take the finite-volume limit at each fixed $t$ and use stationarity. This gives
+\[
+ \sup_t\norm{\alpha_t(\ee^{\mathrm i a B_n})-\ee^{\mathrm i a B_n}}_{2,\rm av}
+               \le 2e(a)+Ca^2 .
+\]
+Although the two individual exponentials need not converge on the line, the left side compares evolutions of a local observable.
+
+The product trace gives $\tau(B_n^4)\le Cn^2$. In the expansion a term disjoint from the other three has zero trace after multiplication by them. Thus the four supports form at most two connected groups of overlapping supports, with $O(n^2)$ possible placements by finite range. It follows from $|\ee^{\mathrm i y}-1-\mathrm i y|\le y^2/2$ that
+\[
+          \norm{\ee^{\mathrm i a B_n}-\one-\mathrm i a B_n}_2\le Ca^2n .
+\]
+Take $a=z/\sqrt n$ for fixed $z>0$. The upper limit of $\sup_t\norm{B_n(t)-B_n}_{2,\rm av}/\sqrt n$ is at most $Cz$, and letting $z$ decrease to zero proves \eqref{energy:block}.
+
+For the local conclusion use $K_J=E_J P$ on centered observables in $J$ as in Corollary~\ref{cor:local-record}. Pack disjoint translates $J$ of $I$ inside $[1,n]$, leaving a fixed interaction range at each end. Then $E_J B_n=Y_J^H$. If $D_J(0)$ projects onto the kernel of $K_J$, its range is orthogonal to every invariant vector, so
+\[
+ \sum_J\norm{D_J(0)Y_J^H}_2^2
+ =\sum_J\norm{D_J(0)E_J(1-P)B_n}_2^2
+ \le \norm{(1-P)B_n}_2^2 .
+\]
+The expectation on the right is $o(n)$ by \eqref{energy:block} and time averaging. Using $\lfloor n/|I|\rfloor-O(1)$ translates and stationarity proves that $Y_I^H$ lies in the range of $K_I$ almost surely. The construction of $Q_I^H$ and the memory assertion now follow exactly as in the corollary.
+
+\paragraph{The test with approximate eigenstates.}
+In \eqref{tight:forward} and \eqref{tight:reverse} use the spectral projections of $H_{\le x}$ for the measured bins and those of $H_\Lambda$ for the energy bins, omitting the refinement by total charge. All the finite-dimensional estimates apply without any commutation between these two families. The maximization in \eqref{tight:basis} is measurable also when the measured operator varies. Indeed the weight of a closed interval is upper semicontinuous jointly in the matrix, the vector and the position of the interval, by weak convergence of spectral measures after subtracting the left endpoint. The positions needed for the maximum lie in a compact interval for bounded matrices and fixed width, and the quasimode constraint is closed.
+
+Write $\nu_T^H$ here for the triangular mixture of the limiting laws in a sample, and $\nu_{\Lambda,T}^H$ for its finite-volume counterpart. At each fixed $T$ there is weak convergence by bounded convergence. Thus
+\[
+ \limsup_{\Lambda}\nu_{\Lambda,T}^H([-r,r])\le\nu_T^H([-r,r]),
+ \qquad
+ \liminf_{\Lambda}\nu_{\Lambda,T}^H([-R,R])\ge\nu_T^H((-R,R)).
+\]
+In the escape case the first bound suffices in \eqref{tight:forward} before taking $T\to\infty$. In the tight case choose $R$ with the open interval carrying arbitrarily high probability uniformly in $T$, then $r$ large compared with $R$. For each $\eta>0$ take $T\eta$ large and use the second bound in \eqref{tight:reverse}. The argument in disorder mean uses the same weak convergence and Jensen's inequality in the two estimates. No continuity of the limiting distribution at a bin boundary is needed.
+\end{proof}
+
+\subsection{A consequence of small eigenstate entanglement without a symmetry}\label{sec:energy-schmidt}
+
+A state can have a large Schmidt coefficient even if neither factor is an eigenvector of the corresponding half-chain. The energy uncertainty of the whole vector still makes such a coefficient informative because the boundary interaction has bounded norm.
+
+\begin{theorem}[From one Schmidt weight to local memory]\label{th:schmidt-energy}
+Consider any ensemble as in Theorem~\ref{th:energy-transfer}. Fix a bulk cut and constants $a,\beta>0$. Along a sequence of growing intervals exhausting the line let $\eta_\Lambda\to0$. Suppose with probability bounded away from zero there are at least $\beta D$ orthonormal $\eta_\Lambda$-quasimodes, each with largest squared Schmidt coefficient at least $a$ across the cut, where $D$ is the full Hilbert space dimension.
+
+Then the energy transfer is almost surely tight uniformly over all times. In almost every sample, every Hermitian local observable with nonzero tracial overlap with the energy retains positive connected memory. No symmetry or choice of eigenbasis within degenerate eigenspaces is required.
+\end{theorem}
+
+\begin{proof}
+Fix a unit quasimode $\psi$ with energy center $E$ for $H_\Lambda^\circ$, and write $b$ for a uniform bound on $\norm{V_x}$. In the product of the eigenbases of $H_{\le x}$ and $H_{>x}$ let $(c_{ij})$ be the coefficient matrix of $\psi$ and let $e_i,f_j$ denote the two sets of eigenvalues. Then
+\[
+        \sum_{i,j}(e_i+f_j-E)^2 |c_{ij}|^2\le(\eta_\Lambda+b)^2 .
+\]
+The squared operator norm of $c$ is the largest squared Schmidt coefficient $\vartheta$. Let $c'$ retain just the entries with $|e_i+f_j-E|\le R$. The discarded matrix has operator norm at most its Frobenius norm, at most $(\eta_\Lambda+b)/R$. For any unit vector $v$, Cauchy--Schwarz row by row gives
+\[
+ \|c'v\|^2
+ \le\sum_i\left(\sum_k|c_{ik}|^2\right)
+           \sum_{j:\,|e_i+f_j-E|\le R}|v_j|^2
+ \le \max_j\sum_{i:\,|e_i+f_j-E|\le R}\sum_k |c_{ik}|^2 .
+\]
+The last expression is bounded by $h^H_{2R}(\psi)$, the best left-energy weight in an interval of length $2R$. It follows that
+\begin{equation}\label{energy:schmidt}
+ h^H_{2R}(\psi)\ \ge\
+             \left(\sqrt\vartheta-\frac{\eta_\Lambda+b}{R}\right)_+^2 .
+\end{equation}
+Taking $R=2(1+b)/\sqrt a$ gives $h^H_{2R}(\psi)\ge a/4$ as soon as $\eta_\Lambda\le1$. The bound \eqref{tight:family} thus gives a positive lower bound on the probability of bounded energy transfer after first taking volume to infinity at any fixed $T$. More explicitly, on the stated event the finite-volume triangular probability in $[-2R,2R]$ is at least $\tfrac12\beta(a/4-\eta_\Lambda T/4)_+^2$. Use the closed-interval bound in the proof of Theorem~\ref{th:energy-transfer} after averaging over disorder. This excludes escape and proves the theorem.
+\end{proof}
+
+\paragraph{What this means for the Heisenberg chain.}
+In \eqref{eq:heisenberg} one has $\tau(Z_iY_{\{i\}}^H)=Wh_i/2$, which is nonzero simultaneously at every site almost surely if $W>0$. Thus Theorem~\ref{th:schmidt-energy} gives spin memory without requiring the quasimodes to have definite magnetization. It also gives memory for any prescribed nonzero finite linear combination $\sum c_iZ_i$ with deterministic real coefficients, since $\sum c_i h_i$ has a continuous law. This last assertion is for each fixed choice of coefficients.
+
+Conversely, if the disorder-averaged spin memory vanishes, the largest Schmidt weight of a uniformly drawn energy eigenstate must vanish in probability, even when the basis within a degenerate energy level can be chosen freely. The statement holds almost surely in the sample by the escape alternative and \eqref{energy:schmidt}. Even a bound on the min-entropy at a single cut on a positive fraction of the spectrum would therefore have a thermodynamic consequence. No estimate here bounds the entanglement of a state evolving from a specified product configuration.
+
+The energy argument still applies after adding a bounded transverse field, since the longitudinal overlap above is unchanged. It does not use the estimates at strong disorder. We next ask how much of the spectrum is needed to test for a permanent component.
+
+\section{How many low-entanglement states would imply memory?}\label{sec:witness}
+
+Theorem~\ref{th:schmidt-energy} asks for a positive fraction of the spectrum at one particular bond. Could one use a much smaller family of states if each has small entanglement at many bonds? Throughout this section we keep the hypotheses of Theorem~\ref{th:energy-transfer} and write $d$ for the one-site dimension. At a cut $x$ let $\lambda_x(\psi)$ denote the largest squared Schmidt coefficient of the unit vector $\psi$.
+
+\begin{theorem}[The number of states with small entanglement]\label{th:entropy-rate}
+Suppose energy transfer escapes. Fix $0<a,\beta\le1$. There are deterministic constants $\eta_*,c>0$ such that almost surely in every sufficiently large open box of $N$ sites containing the origin, any orthonormal family $\mathcal F$ satisfying
+\begin{equation}\label{shell:density}
+  \|(H-\la\psi,H\psi\ra)\psi\|\le\eta_* ,\qquad
+  |\{x:\lambda_x(\psi)\ge a\}|\ge\beta N
+  \qquad(\psi\in\mathcal F)
+\end{equation}
+has cardinality at most $d^N\ee^{-cN}$. The cuts may be different for different vectors.
+\end{theorem}
+
+Thus if there are $\exp(N\log d-o(N))$ orthogonal quasimodes of vanishing uncertainty with a fixed bound on the min-entropy on a positive fraction of bonds, energy transfer must stay tight, provided this occurs along arbitrarily large boxes through the origin with positive probability. By Theorem~\ref{th:energy-transfer}, every local observable overlapping energy then has a permanent component. In particular the longitudinal fields in \eqref{eq:heisenberg} give this conclusion for each $Z_i$ when $W>0$. A family of proportion $\ee^{-\sqrt N}$ would suffice.
+
+\subsection{Detecting a Schmidt coefficient locally}\label{sec:witness-local}
+
+The half-chain energy extends to the end of the box. We will use it to construct a positive observable concentrated near the cut. In a finite box write $M=H_{\le x}$, use the dynamics $\alpha_t$, and set
+\begin{align}
+ F_{\theta,T}&=\frac1T\int_0^T\alpha_t(\ee^{-\mathrm i\theta M})\,\dif t,
+ &V_{\theta,T}&=\ee^{\mathrm i\theta M}F_{\theta,T}, \nonumber\\
+ \Omega_{x,T}&=\int_{\R}w(\theta)V_{\theta,T}^*V_{\theta,T}\,\dif\theta,
+ &w(\theta)&=\tfrac12\ee^{-|\theta|} . \label{shell:witness}
+\end{align}
+Then $0\le\Omega_{x,T}\le\one$. For fixed $T$ this observable has a norm limit on the line. In fact it can be approximated uniformly in the fields by the same formula on $[x-l+1,x+l]$ with error tending to zero as $l\to\infty$, whenever the small interval is contained in the original box. First discard large $|\theta|$ at cost exponentially small in the cutoff, then use the half-chain evolution in Theorem~\ref{th:energy-transfer}. The finite-range commutator bound is uniform on bounded time and angle intervals. Moreover
+\begin{equation}\label{shell:prob}
+  \tau(\Omega_{x,T})=
+   \frac2{T^2}\int_0^T(T-t)\int_{\R}\frac{\dif\nu_t^{H,\omega}(y)}{1+y^2}\,\dif t
+\end{equation}
+on the line, with the corresponding identity in a box. Indeed, in the double time integral of $F_{\theta,T}^*F_{\theta,T}$ the trace depends only on the time difference. Use the transfer characteristic function and
+$\int w(\theta)\ee^{\mathrm i\theta y}\,\dif\theta=(1+y^2)^{-1}$. In particular escape implies $\tau(\Omega_{x,T})\to0$ almost surely.
+
+\begin{lemma}[Local estimate for a Schmidt coefficient]\label{lem:witness}
+For every $T\ge1$ and unit vector of energy standard deviation $\eta_\psi$,
+\begin{equation}\label{shell:schmidt}
+ \lambda_x(\psi)\le C\big(\la\psi,\Omega_{x,T}\psi\ra^{1/2}
+                                  +T\eta_\psi\big).
+\end{equation}
+The constant depends only on the interaction bounds, range and one-site dimension.
+\end{lemma}
+
+\begin{proof}
+Let $\|u\|_\times$ be the maximum modulus of the overlap of $u$ with a product of two unit vectors across this cut. It is the operator norm of the coefficient matrix in any product basis. In particular $\|\psi\|_\times=\sqrt{\lambda_x(\psi)}$. Write $H=H_0+V$ with $H_0=M+H_{>x}$, adding a scalar if needed to match the energy convention. The interaction across the cut has a decomposition
+\[
+ V=\sum_j A_j\otimes B_j,\qquad \sum_j\|A_j\|\,\|B_j\|\le b
+\]
+with $b$ independent of the volume, by expansion in matrix units on a fixed number of sites. Consequently $\|V\psi\|_\times\le b\|\psi\|_\times$. The unitary generated by $H_0$ preserves this norm. With $E=\la\psi,H\psi\ra$,
+\[
+ \|(\ee^{it(H_0-E)}-\one)\psi\|_\times
+       \le |t|(b\|\psi\|_\times+\eta_\psi)
+\]
+by integration. Average over $t\ge0$ with density $r\ee^{-rt}$, taking $r=2(b+1)$. This gives
+\begin{equation}\label{shell:filter}
+ \tfrac12\|\psi\|_\times-\eta_\psi/r
+       \le \big\|(\one-\mathrm i(H_0-E)/r)^{-1}\psi\big\|_\times .
+\end{equation}
+
+Let $\mu_\psi$ be the spectral distribution of $M$ in $\psi$. In half-chain energy bases the new coefficient matrix has entries $c_{ij}/(1-\mathrm i(e_i+f_j-E)/r)$. As in \eqref{energy:schmidt}, Cauchy--Schwarz along each row against a unit vector $y$ bounds the squared norm of the matrix applied to $y$ by
+\[
+ \sum_{i,j}\Big(\sum_k|c_{ik}|^2\Big)
+       \frac{|y_j|^2}{1+((e_i+f_j-E)/r)^2}
+ \le \sup_z\int\frac{\dif\mu_\psi(s)}{1+((s-z)/r)^2} .
+\]
+Average the spectral distribution instead over the vectors $\ee^{-\mathrm itH}\psi$ for $0\le t\le T$. This changes any integral of a function bounded by one by at most $T\eta_\psi$, since $\|(\ee^{-\mathrm it(H-E)}-\one)\psi\|\le t\eta_\psi$. The new distribution has characteristic function $\la\psi,F_{\theta,T}\psi\ra$ with the negative sign convention. The kernel in the last display is the Fourier transform of the density $w_r(\theta)=r\ee^{-r|\theta|}/2$. By Cauchy--Schwarz and $w_r\le r w$, the supremum for the new distribution is at most
+\[
+ \left(\int w_r(\theta)|\la\psi,F_{\theta,T}\psi\ra|^2\,\dif\theta\right)^{1/2}
+       \le \sqrt{r\la\psi,\Omega_{x,T}\psi\ra}.
+\]
+Squaring the upper bound for $\|\psi\|_\times$ from \eqref{shell:filter} proves \eqref{shell:schmidt} for $\eta_\psi\le1$. The other case follows from $\lambda_x\le1$.
+\end{proof}
+
+
+\subsection{Counting orthogonal vectors}\label{sec:witness-count}
+
+Here is the counting estimate we need. Let $\sigma$ be a product state of density matrix $\rho$, and let $0\le D_j\le\one$ have disjoint supports. Suppose the vectors of an orthonormal family $\mathcal F$ are eigenvectors of $\rho$, as is automatic in the normalized trace. For $s>0$,
+\begin{equation}\label{shell:chernoff}
+ \sum_j\la\psi,D_j\psi\ra\ge(\ee-1)\sum_j\sigma(D_j)+s
+ \quad(\psi\in\mathcal F)
+ \quad\Longrightarrow\quad
+ \sum_{\psi\in\mathcal F}\la\psi,\rho\psi\ra\le\ee^{-s}.
+\end{equation}
+Indeed put $D=\sum_jD_j$. In an eigenbasis of $\rho$ extending the family, Jensen's inequality gives
+\[
+ \sum_{\psi\in\mathcal F}\la\psi,\rho\psi\ra\exp\la\psi,D\psi\ra
+ \le \sigma(\ee^D)=\prod_j\sigma(\ee^{D_j})
+ \le\exp\left((\ee-1)\sum_j\sigma(D_j)\right),
+\]
+using the chord bound for the exponential on $[0,1]$.
+
+\begin{proof}[Proof of Theorem~\ref{th:entropy-rate}]
+Take $\gamma=(a/(2C))^2$ with $C$ from Lemma~\ref{lem:witness}. If $T\eta_\psi\le a/(2C)$, each qualifying cut has $\la\psi,\Omega_{x,T}\psi\ra\ge\gamma$. Let $\delta=\gamma\beta/100$. By \eqref{shell:prob} and bounded convergence choose one fixed $T\ge1$ so that $\E\tau(\Omega_{0,T})<\delta$ on the line. Set $\eta_*=a/(2CT)$. Approximate $\Omega_{x,T}$ on the line and in the box to norm error at most $\delta$ by the same positive contraction $D_x$ on $[x-l+1,x+l]$, choosing $l$ independently of the sample. Omit the cuts too close to the ends.
+
+Spatial ergodicity gives $\sum_x\tau(D_x)\le 3\delta N$ almost surely for every sufficiently large box through the origin. This version follows by adding the one-sided sums, whose errors are $o(N)$ uniformly over lengths up to $N$. For each vector in \eqref{shell:density},
+\[
+ \sum_x\big(\la\psi,D_x\psi\ra-(\ee-1)\tau(D_x)\big)
+              \ge \tfrac12\gamma\beta N
+\]
+when $N$ is large. Divide the cuts into $2l$ residue classes, so the supports are disjoint inside each class. For each vector some class contributes at least $\gamma\beta N/(4l)$. Apply \eqref{shell:chernoff} in each class with the normalized trace and add the bounds. The resulting fraction is at most $2l\exp(-\gamma\beta N/(4l))$, as claimed.
+\end{proof}
+
+A useful case is global approximation by matrix product states. If a unit vector of Schmidt rank at most $D$ across a cut has squared overlap at least $f>0$ with $\psi$, then $\lambda_x(\psi)\ge f/D$. Indeed the reduced state of $\psi$ has weight at least $f$ on the left Schmidt space of that vector. Thus even a fixed nonzero fidelity with bounded bond dimension, on a family of full entropy density, suffices for the memory conclusion.
+
+\subsection{One basis for every cut}\label{sec:simultaneous}
+
+A basis chosen to remember the left charge at one bond could lose it
+at other bonds. In the tight case we can in fact choose a complete
+basis and label its vectors by spin configurations, with bounded errors
+in the prefix charges except on an arbitrarily small fraction of the
+pairs of vectors and cuts. The same basis works at every requested
+confidence level once the box is sufficiently large.
+
+Use the hypotheses of Theorem~\ref{th:dichotomy}, including spatial
+ergodicity. On an open box $\Lambda$ of $N$ sites write $D$ for the
+Hilbert space dimension, $L_x=\sum_{i\in\Lambda,\,i\le x}A_i$ for the
+standardized charge up to a cut $x$, and
+\[
+ h_r^x(\psi)=\sup_z\la\psi,\one_{[z,z+r]}(L_x)\psi\ra .
+\]
+Fix a one-site charge eigenbasis and denote the resulting product
+vectors by $|z\ra$, with prefix charges $L_x(z)$. All sums over cuts
+below use the $N-1$ internal cuts.
+
+\begin{theorem}[A simultaneous test for tight charge transfer]
+\label{th:simultaneous}
+Consider the two cases of Theorem~\ref{th:dichotomy}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In the tight case there are deterministic numbers
+$\eta_N\downarrow0$ and $r_j<\infty$, $j\ge1$, with the following
+property. Almost surely in all sufficiently large boxes through the
+origin there is an orthonormal basis $(\psi_z)$ of $\eta_N$-quasimodes
+indexed bijectively by the product configurations and preserving their
+total charges. For each fixed $j$, in all sufficiently large such
+boxes these bases satisfy
+\begin{equation}\label{sim:label}
+ \frac1{D(N-1)}\sum_{z,x}
+     \la\psi_z,\one_{\{|L_x-L_x(z)|>r_j\}}\psi_z\ra\le 2^{-j}.
+\end{equation}
+The volume threshold can depend on the sample and $j$. For any fixed finite list of these accuracies one may therefore prescribe an arbitrarily small positive upper bound on the energy uncertainty for all sufficiently large boxes through the origin.
+\item In the escape case fix $r<\infty$ with $r\ge0$ and $0<a,\beta\le1$.
+There are deterministic $\eta_*,c>0$ such that almost surely in every
+sufficiently large box through the origin, any orthonormal family of
+$\eta_*$-quasimodes satisfying
+\[
+      \big|\{x:h_r^x(\psi)\ge a\}\big|\ge\beta(N-1)
+                     \qquad\text{for each member }\psi
+\]
+has at most $D\ee^{-cN}$ members. This assertion requires no total
+charge condition on the vectors.
+\end{enumerate}
+\end{theorem}
+
+Consequently a family of relative size $\exp(-o(N))$ at vanishing
+uncertainty, with the fixed positive fractions in (ii) along arbitrarily
+large boxes through the origin on an event of positive probability, is
+equivalent to tightness. In (i) one can use \eqref{sim:label} at one
+sufficiently large fixed $j$ and discard the small fraction of vectors
+having large average error. Tightness implies permanent single-site
+memory by Theorem~\ref{th:dichotomy}. The choice of $\eta_N$ gives no
+rate of convergence or claim about a basis of exact eigenstates.
+
+\paragraph{Simultaneously rounding the energy subspaces.}
+We give a finite-dimensional estimate. Let $Q_b$ be mutually orthogonal
+projections summing to the identity, each of definite total charge.
+For a partition of the prefix charge at each cut $x$ let $P_{xl}$ be
+the projections onto its bins. These are diagonal in the product basis.
+Write
+\begin{equation}\label{sim:leak}
+ e=\frac1{D(N-1)}\sum_{b,x,l}
+   \Tr\big(Q_b P_{xl}(\one-Q_b)P_{xl}\big)
+   =1-\frac1{D(N-1)}\sum_{b,x,l}\Tr\big((Q_bP_{xl}Q_b)^2\big).
+\end{equation}
+For any finite collection of choices of the partitions, the same
+random construction of a basis inside the subspaces $Q_b$, and of a
+charge-preserving bijection with product labels, has expected mean
+bin error at most
+\begin{equation}\label{sim:round}
+                         2e(1-\log e)
+\end{equation}
+for each choice separately, with value zero at $e=0$.
+The mean bin error is the left side of \eqref{sim:label} with the
+event replaced by disagreement with the bin of $L_x(z)$.
+
+To construct the basis start with residual projections $R_b=Q_b$.
+When their total rank is $m>0$, select a pair $(b,z)$ with probability
+$\|R_b|z\ra\|^2/m$, take $\psi=R_b|z\ra/\|R_b|z\ra\|$ and remove
+$|\psi\ra\la\psi|$ from $R_b$. The resulting orthonormal basis is
+complete. For one choice of partitions let $A_m$ denote the unnormalized
+sum in \eqref{sim:leak} with $R_b$ in place of $Q_b$. Conditionally on
+the residual projections, the expected sum over $x$ of the errors
+$1-\la\psi,P_{x,l_x(z)}\psi\ra$ is $A_m/m$, where $l_x(z)$ denotes
+the bin of the selected string. This follows by summing over the
+product basis within each bin.
+
+For $p_{xl}=\la\psi,P_{xl}\psi\ra$, removing $\psi$ changes $A_m$ by
+\[
+ A_{m-1}-A_m=
+       \sum_x\Big(1-\sum_l p_{xl}^2\Big)
+          -2\sum_{x,l}\|(\one-R_b)P_{xl}\psi\|^2.
+\]
+The first sum is at most twice the sum of the errors just considered.
+The conditional expectation of the second sum before the factor two is
+$A_m/m$, since summing the weighted projections onto the possible
+$\psi$ for a given $b$ gives $R_b/m$. Thus
+$\mathbb E A_{m-1}\le\mathbb E A_m$, and also $A_m\le m(N-1)$.
+In particular the expected mean of $1-\sum_l p_{xl}^2$ over all the
+vectors produced and all cuts is bounded by
+\[
+       \frac2D\sum_{m=1}^D\min\{1,De/m\}
+          \le 2\int_0^1\min\{1,e/t\}\,\dif t=2e(1-\log e).
+\]
+
+The temporary labels in this procedure could repeat. Relabel the
+completed basis by a random bijection with marginals
+$|\la z,\psi\ra|^2$. Such a bijection exists because this matrix is
+doubly stochastic. Indeed, any set of rows has at least as many
+neighboring columns in its positive support, by summing the row and
+column masses. A perfect matching therefore exists by the marriage
+theorem. Subtract the smallest entry on that matching times its
+permutation matrix and normalize the remainder if nonzero. Repeating
+gives the required convex combination, since a positive entry
+disappears at each step. All matches preserve total charge by the
+support condition. For each $\psi,x$ the expected disagreement with
+the newly assigned bin is exactly $1-\sum_l p_{xl}^2$.
+This proves \eqref{sim:round}.
+
+\begin{proof}[Proof of Theorem~\ref{th:simultaneous}(i)]
+For an energy tolerance $\eta>0$ take bins of width $2\eta$ with a
+common uniform random offset, refined by total charge, and let their
+projections be the $Q_b$. All vectors in one bin have uncertainty
+at most $\eta$ by using the midpoint. For each desired accuracy $j$
+take prefix bins of length $r_j>0$ with a uniform offset independent
+of the energy offset. The estimate behind \eqref{tight:defect}, now
+averaged over the offsets and all cuts, gives
+\begin{equation}\label{sim:defect}
+ \mathbb E_{\rm offsets} e_j\le \frac1{T\eta}+
+ \frac1{N-1}\sum_x\int_0^T w_T(t)
+    \int\min\{1,|y|/r_j\}\,\dif\nu_{x,t}^{\Lambda,\omega}(y)\,\dif t ,
+\end{equation}
+where $\nu_{x,t}^{\Lambda,\omega}$ is the law of the change of $L_x$.
+Indeed two readings fail to share a bin with probability
+$\min\{1,|y|/r_j\}$, and the loss at the energy partition is at most
+$1/(T\eta)$ by the spectral multiplier bound there.
+
+For each fixed $T,r_j$ the second term in \eqref{sim:defect} tends
+almost surely, uniformly over boxes of a given length through the
+origin, to the same triangular integral of the disorder-averaged law
+on the line. To see the local comparison, the function
+$(1-|y|/r_j)_+$ is the Fourier transform of an integrable density
+proportional to a squared sinc. Truncate the angular integral first.
+The cut cocycle converges uniformly on bounded angle and time intervals
+as the distance to the ends increases. Omitting a fixed end region
+therefore gives arbitrarily small error in the spatial average.
+Apply spatial ergodicity on the line, using the two one-sided sums as
+in the proof of Theorem~\ref{th:entropy-rate}.
+
+Choose $0<d_j<1$ so that
+$\sum_{j\ge1}2^j\,2d_j(1-\log d_j)<1$.
+Tightness in disorder mean lets us choose deterministic $r_j$ so the
+limiting second term is at most $d_j/3$ uniformly in $T$, by first
+discarding a small tail and then increasing $r_j$.
+For a fixed $k$ require $j\le k$ and set $\eta=1/k$. Choose $T$
+so that $1/(T\eta)\le\min_{j\le k}d_j/3$.
+Almost surely every sufficiently large box then has
+$\mathbb E_{\rm offsets}e_j\le d_j$ for all $j\le k$.
+
+Use the same energy partition and random basis for all these indices.
+Since $2e(1-\log e)$ is increasing and concave on $[0,1]$, Jensen's
+inequality and \eqref{sim:round} bound the expected sum of the mean
+bin errors weighted by $2^j$ by a number strictly less than one.
+An outcome with sum below one gives \eqref{sim:label} for every
+$j\le k$, since two charges in one bin differ by at most $r_j$.
+
+Finally choose deterministic increasing thresholds $N_k\to\infty$
+such that the probability of failure of the inequalities
+$\mathbb E_{\rm offsets}e_j\le d_j$ for some $j\le k$ in any box of
+length at least $N_k$ through the origin is at most $2^{-k}$.
+These are measurable inequalities for finite spectral sums averaged
+over offsets, and the thresholds exist by the preceding almost sure
+convergence. For $N_k\le N<N_{k+1}$ put $\eta_N=1/k$.
+Borel--Cantelli proves the simultaneous assertion. Monotonicity in
+the permitted uncertainty gives the assertion for any prescribed
+positive tolerance.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:simultaneous}(ii)]
+In \eqref{shell:witness} use $M=L_x$ and denote the resulting positive
+contraction by $\Omega^Q_{x,T}$. It has the same local approximation
+property by termwise charge conservation, and \eqref{shell:prob}
+applies to the change of $L_x$. In the escape case its mean trace on
+the line tends to zero. If $\mu$ is the distribution of $L_x$ in
+$\psi$, then
+\[
+ \int w(\theta)\left|\int\ee^{-\mathrm i\theta s}\,\dif\mu(s)\right|^2
+                  \dif\theta
+   =\iint\frac{\dif\mu(s)\,\dif\mu(t)}{1+(s-t)^2}
+       \ge \frac{h_r^x(\psi)^2}{1+r^2}.
+\]
+Averaging the characteristic function over the evolution of $\psi$
+for times in $[0,T]$ changes it by at most $T\eta_\psi$ pointwise.
+The squared norm of the averaged function in $L^2(w)$ is at most
+$\la\psi,\Omega^Q_{x,T}\psi\ra$. Thus
+\[
+ \frac{h_r^x(\psi)}{\sqrt{1+r^2}}\le
+           \la\psi,\Omega^Q_{x,T}\psi\ra^{1/2}+T\eta_\psi .
+\]
+Apply the proof of Theorem~\ref{th:entropy-rate} with
+$\gamma=a^2/(4(1+r^2))$ and $\eta_*=a/(2T\sqrt{1+r^2})$.
+Explicitly, choose $T$ so that the mean trace on the line is below
+$\gamma\beta/100$, then a radius $l$ giving this same accuracy in
+the local approximation. Each qualifying cut has expectation at
+least $\gamma$ before truncation. After omitting the ends and using
+spatial ergodicity, some residue class modulo $2l$ contributes at
+least $\gamma\beta N/(4l)$ above the term
+$(\ee-1)\sum_x\tau(D_x)$ in \eqref{shell:chernoff}, with $D_x$
+the local approximations in that class. Summing the resulting bounds
+over the $2l$ classes proves (ii).
+\end{proof}
+
+\subsection{A common basis at fixed strong disorder}\label{sec:sim-rate}
+
+Even without assuming tightness, the estimate for a single count in
+Theorem~\ref{th:width} has a simultaneous consequence. The choice of
+how finely to resolve the energy will determine the uncertainty of
+the prefix counts. Here we use the actual up-spin counts $M_x$ rather
+than their standardization. Write $M_x(z)$ for the value on a product
+string and $P_{x,k}$ for the spectral projection of $M_x$ at $k$.
+
+\begin{theorem}[Number fluctuations of approximate eigenstates]
+\label{th:sim-rate}
+Assume the hypotheses of Theorem~\ref{th:width} and spatial ergodicity.
+For $0<\eta\le1$ write
+\[
+           \xi=\frac{\vartheta}{4g+\vartheta}<\tfrac12,\qquad
+           R_\eta=\eta^{-\xi}(1+\log(1/\eta)).
+\]
+Almost surely in every sufficiently large box through the origin,
+for every $0<\eta\le1$ there is an orthonormal basis $(\psi_z)$ of
+$\eta$-quasimodes, bijectively labeled by product strings with the same
+total count. For every $0<p<2$ this same basis satisfies
+\begin{equation}\label{sim:moment}
+ \frac1{D(N-1)}\sum_{x,z,k}
+   |k-M_x(z)|^p\,p_{x,z}(k)\le C_p R_\eta^p,\qquad
+ p_{x,z}(k)=\la\psi_z,P_{x,k}\psi_z\ra .
+\end{equation}
+The constants may depend on the fixed coupling. In particular the mean
+Shannon entropy of the count laws obeys
+\[
+ \frac1{D(N-1)}\sum_{x,z}
+       \left(-\sum_k p_{x,z}(k)\log p_{x,z}(k)\right)
+                           \le\log R_\eta+C .
+\]
+\end{theorem}
+
+These statements apply even when $\eta$ is chosen after the volume and
+the sample. They control only the spread among different counts. There
+is no estimate here on the entanglement within one count or on the
+limit of an exact eigenbasis.
+
+\begin{proof}
+By the mean square estimate following \eqref{width:tail}, ergodicity
+and integrability of $Y_x$, almost surely in all sufficiently large
+boxes we have simultaneously for $T\ge1$
+\begin{equation}\label{sim:ms}
+ \frac1{N-1}\sum_x\sup_{0\le t\le T}\|M_x(t)-M_x\|_2^2
+             \le C(1+\log T)^2 T^{2\xi}.
+\end{equation}
+Indeed the bound at each cut contains the additional factor $1+Y_x$,
+whose average is eventually bounded by a deterministic constant.
+Here the trial intervals defining $Y_x$ start relative to the cut,
+so that these variables are translates of a single function of the
+sample.
+
+\paragraph{A phase in place of a bin.}
+Use the random construction in the proof of \eqref{sim:round}, starting
+from the common energy bins of width $2\eta$, refined by total count.
+For an angle $\theta$ put $U_x=\ee^{\mathrm i\theta M_x}$ and
+\[
+       e(\theta)=\frac1{D(N-1)}\sum_{b,x}
+                 \|(\one-Q_b)U_x Q_b\|_{\rm HS}^2 ,
+\]
+where $\|\cdot\|_{\rm HS}^2=\Tr(\cdot^*\cdot)$ uses the unnormalized
+trace. With the energy bins fixed, the expected mean over $x,z$ and over the outcome $k$ of
+$1-\cos(\theta(k-M_x(z)))$, using the probabilities in
+\eqref{sim:moment}, is at most $2e(\theta)(1-\log e(\theta))$.
+
+To verify this, at residual rank $m$ let $A_m$ be the unnormalized
+sum defining $e(\theta)$ with the residual $R_b$ in place of $Q_b$.
+For $u_x=\la\psi,U_x\psi\ra$ the change upon removing $\psi$ equals
+\[
+ \sum_x\left(1-|u_x|^2
+   -\|(\one-R_b)U_x\psi\|^2-\|(\one-R_b)U_x^*\psi\|^2\right).
+\]
+This follows by expanding the two-sided compression of $U_x$.
+Each of the last two sums has conditional mean $A_m/m$, by the
+selection probabilities and equality of the two trace defects for
+$U_x$ and $U_x^*$. For the temporary string $z$ we have
+$1-|u_x|^2\le 2(1-\operatorname{Re}(\ee^{-\mathrm i\theta M_x(z)}u_x))$.
+The sum over $x$ of the right side has conditional mean $2A_m/m$,
+by summing over the product basis. Finally the random bijection gives
+mean phase error $1-|u_x|^2$ on this vector at $x$. The same sum over
+$m$ as in \eqref{sim:round} proves the estimate.
+
+\paragraph{The cost of the energy partition.}
+In a joint eigenbasis of energy and total count let $\nu_\theta$ assign
+weight
+\[
+         \frac{|\la i,U_x j\ra|^2}{D(N-1)}
+\]
+at $E_i-E_j$, summed over $i,j,x$. This is a probability measure.
+Since $U_x$ preserves total count, the mean over a uniform energy
+offset satisfies
+\begin{equation}\label{sim:offset}
+ \mathbb E_{\rm offset} e(\theta)
+  =\int\min\{1,|\omega|/(2\eta)\}\,\dif\nu_\theta(\omega)
+  =\frac1{2\eta}\int_0^{2\eta}
+                      \nu_\theta\{|\omega|>v\}\,\dif v .
+\end{equation}
+For $0<v\le2$, use $T=2/v$. Averaging
+$|\ee^{\mathrm i t\omega}-1|^2$ over $0\le t\le T$ gives at least
+one for $|\omega|\ge v$. Therefore
+\[
+ \nu_\theta\{|\omega|>v\}
+    \le \frac1{(N-1)T}\sum_x\int_0^T
+                 \|\alpha_t(U_x)-U_x\|_2^2\,\dif t
+    \le C\theta^2 v^{-2\xi}(1+\log(2/v))^2 .
+\]
+The last step uses
+$\|\alpha_t(U_x)-U_x\|_2\le|\theta|\,\|M_x(t)-M_x\|_2$
+by Duhamel's formula and \eqref{sim:ms}. The power is integrable at
+zero. Inserting into \eqref{sim:offset} yields
+\[
+             \mathbb E_{\rm offset} e(\theta)
+                      \le \min\{1,C\theta^2 R_\eta^2\}.
+\]
+
+\paragraph{One basis for all moments.}
+Let $B_j$ be the mean probability in the chosen labeled basis that
+$|k-M_x(z)|>2^j R_\eta$, $j\ge0$. Averaging the phase error over
+$0\le\theta\le 2/(2^jR_\eta)$ bounds $B_j/2$ from below, by the same
+sinc estimate. By concavity of $s(1-\log s)$ and the two preceding
+estimates, $\mathbb E B_j\le C(1+j)4^{-j}$, including the randomness
+of the energy offset. In particular some realization satisfies
+\[
+               \sum_{j\ge0}\frac{4^j}{(1+j)^3}B_j\le C .
+\]
+Summing over the dyadic ranges proves \eqref{sim:moment} for every
+$p<2$ on that realization. Finally compare each count distribution
+with the probability on the integers proportional to
+$\exp(-|k-M_x(z)|/R_\eta)$. Its normalizing sum is at most $C R_\eta$.
+Nonnegativity of relative entropy and \eqref{sim:moment} at $p=1$
+give the stated entropy bound.
+\end{proof}
+
+\section{One cut in a narrow energy window}\label{sec:shell}
+
+A second way to reduce the number of states is to restrict their energies. At infinite temperature a window of bounded width in the middle of the spectrum typically has weight of order $N^{-1/2}$, and conditioning also on the total magnetization costs another factor of this order. Does a small entanglement bound at just one prescribed cut in such a window imply memory? We give a positive answer using a comparison on local positive operators.
+
+\subsection{Comparing local expectations}\label{sec:shell-local}
+
+Consider an open chain of length $N$ with uniformly bounded finite-range terms. For the moment no randomness is needed. Use either of the following settings.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In the full space use the normalized trace $\sigma$. Assume that on every sufficiently long interval $I$ the open restriction $H_I$ has variance at least $c|I|$ in this state.
+\item For spins of size $1/2$ suppose every term preserves the number of up spins on its support. Write $Q$ for the total number of up spins and fix $n$ with $a=n/N\in[\zeta,1-\zeta]$, $0<\zeta<1/2$. Use the product state $\sigma=\tau_a$ with up probability $a$, so that its density is scalar on each eigenspace of $Q$. Assume on every sufficiently long interval
+\begin{equation}\label{shell:cov}
+  \operatorname{Var}_{\tau_a}(tH_I+sQ_I)\ge c|I|(t^2+s^2)
+             \qquad(t,s\in\R).
+\end{equation}
+\end{enumerate}
+All lower bounds and length thresholds are uniform. In (i) put $k=1$ and in (ii) put $k=2$. Let $P$ be the projection on energies in $[E-d,E+d]$, imposing also $Q=n$ in (ii). In this section $d$ denotes the half-width of the window.
+
+\begin{proposition}[Local comparison at the center of the spectrum]\label{prop:shell}
+For each fixed $B<\infty$ there are constants $d_0,c_B,C_B>0$ such that for all large $N$,
+\begin{equation}\label{shell:volume}
+ |E-\sigma(H)|\le B\sqrt N,\quad d_0\le d\le\sqrt N
+ \quad\Longrightarrow\quad
+ c_B\,d N^{-k/2}\le \sigma(P)\le C_B\,d N^{-k/2}.
+\end{equation}
+For these windows and every positive operator $D$ supported on an interval of at most $N/2$ sites,
+\begin{equation}\label{shell:dom}
+     \frac{\Tr(PD)}{\Tr P}\le C_B\,\sigma(D).
+\end{equation}
+The constant need not grow with the size of the support of $D$.
+\end{proposition}
+
+No spectral regularity of individual levels is assumed. For example, consider the spin-$1/2$ XXZ interaction
+\begin{equation}\label{shell:XXZ}
+ H=\sum_i\big[p(S_i^x S_{i+1}^x+S_i^y S_{i+1}^y)+q S_i^z S_{i+1}^z\big]
+                        +\sum_i v_i S_i^z,\qquad p\ne0,\quad |v_i|\le W .
+\end{equation}
+The fields here may be deterministic. The transverse exchange on each bond is off diagonal, orthogonal in the product state to the other bonds and to the diagonal part. Its squared norm in the state is $p^2 a(1-a)/2$. This gives a lower bound $c|I|t^2$ in \eqref{shell:cov}. Since $Q_I$ has variance $a(1-a)|I|$ and the variance of $H_I$ is at most $C|I|$ by product factorization, the triangle inequality gives the full lower bound. Taking $a=1/2$ gives (i) as well.
+
+\begin{proof}
+We first bound probabilities of spectral windows, then use the bounded interaction across the boundary of the support of $D$.
+
+\paragraph{A uniform characteristic function estimate.}
+In case (ii) consider
+\[
+ \Phi(t,s)=\sigma\big(\ee^{\mathrm i t(H-\sigma(H))+\mathrm i s(Q-n)}\big),
+               \qquad -\pi\le s\le\pi .
+\]
+In case (i) omit $s$ and $Q$ throughout. Denote the frequency vector by $u$ and the covariance matrix of the measured quantities by $\Sigma$. Its eigenvalues are between $cN$ and $CN$. The upper bound follows by centering the local terms and counting overlaps. Uniformly near the origin,
+\begin{equation}\label{shell:log}
+        \log\Phi(u)=-\tfrac12 u^\mathsf{T}\Sigma u+O(N|u|^3).
+\end{equation}
+
+Here is a proof of the uniform remainder. For any real unit direction let $A$ be the corresponding centered combination of the two observables, or the centered energy in case (i). Write $A$ as a sum of terms on intervals of length at most $r$ with uniformly bounded norms and a bounded number per site. Use the interval hull of each support. In the expansion of $\sigma(\ee^{zA})$ group the factors of each ordered word into connected components by overlap of their intervals. Components on disjoint intervals commute and their expectations factor. Counting their possible interleavings cancels the multinomial factor in the factorial denominator. Consequently $\sigma(\ee^{zA})$ is the sum over collections of pairwise disjoint intervals of the product of their weights, including the empty collection with weight one.
+
+The weight $w_J$ is the sum over connected words with union $J$, with the original Taylor coefficients. If $|J|=m$, such a word has length $j\ge m/r$ and at most $Cm$ choices of term at each position. Hence
+\[
+ |w_J|\le\sum_{j\ge m/r}\frac{(Cm|z|)^j}{j!}
+          \le\sum_{j\ge m/r}(C\ee r|z|)^j .
+\]
+For prefixes let $Z_b$ denote the sum over collections contained in $[1,b]$, $Z_0=1$. Separating the interval covering $b$ gives
+\[
+ Z_b=Z_{b-1}+\sum_{m=1}^b w_{[b-m+1,b]}Z_{b-m}.
+\]
+Choose a fixed disk in $z$ on which $\sum_{m\ge1}2^{m-1}\sup_{|J|=m}|w_J|\le1/2$. Induction gives $|Z_b/Z_{b-1}-1|\le1/2$ there. Summing the analytic logarithms of these ratios bounds $|\log Z_N|$ by $CN$. The first two derivatives at zero are the mean and variance. Cauchy's estimate for the remaining terms at $z=\mathrm i|u|$ proves \eqref{shell:log}.
+
+It follows that $|\Phi(u)|\le\exp(-cN|u|^2)$ on a fixed neighborhood of zero. In case (ii), for every fixed $s_0>0$ we also have
+\begin{equation}\label{shell:high}
+       |\Phi(t,s)|\le\ee^{-cN}\qquad
+                 (s_0\le|s|\le\pi,\ |t|\le t_0)
+\end{equation}
+for some sufficiently small $t_0>0$. Indeed $|1-a+a\ee^{\mathrm i s}|\le b<1$ in this range, with $b>0$ independent of $a$. Expand only $\ee^{\mathrm itH}$. A word of length $j$ touches at most $rj$ sites, so the untouched sites supply a factor at most $b^{N-rj}$. Summing gives $b^N\exp(CN|t|b^{-r})$. Here $H$ and $Q$ commute. Choose $s_0$ and then $t_0$ so the two bounds together cover the entire strip $|t|\le t_0$.
+
+
+\paragraph{Smoothing on a fixed energy scale.}
+Let $f(y)=(\sin(\xi y)/(\xi y))^4$ with $f(0)=1$, $0<\xi<\min(1,t_0/4)$. Then $f(y)=\int g(t)\ee^{\mathrm i t y}\,\dif t$ where $g$ is the convolution of four uniform densities on $[-\xi,\xi]$. It is continuous, bounded, supported in $[-t_0,t_0]$, with $g(0)>0$. For an arbitrary energy center $z$ and arbitrary integer $m$, the smoothed probability in case (ii) is
+\[
+ \sigma\big(f(H-z)\one_{\{Q=m\}}\big)
+ =\frac1{2\pi}\int_{-\pi}^{\pi}\int_\R
+  g(t)\ee^{-\mathrm i t(z-\sigma(H))-\mathrm i s(m-n)}
+               \Phi(t,s)\,\dif t\,\dif s .
+\]
+In case (i) omit the charge restriction and angular integration. The absolute bound is $C N^{-k/2}$ uniformly in the center and count, by the preceding estimates. Since $f$ has a positive lower bound on $[-1,1]$, covering gives the upper bound $C(1+d)N^{-k/2}$ on the probability of any window of half-width $d$. This upper bound applies also to a union of two separated intervals of total length at least $N/2$, with their own open Hamiltonians added. At least one component has length at least $N/4$, so the lower variance bound persists, and the word expansion uses the same uniform bounds. The product parameter $a$ need not equal the requested filling for this upper estimate.
+
+For $m=n$ and $|z-\sigma(H)|\le (B+1)\sqrt N$, the smoothed probability is at least $c_B N^{-k/2}$. Indeed, after scaling $u=v/\sqrt N$ and removing the factor $N^{-k/2}$, the integral differs by $o(1)$ uniformly from
+\[
+ \frac{g(0)}{(2\pi)^{k-1}}
+ \int_{\R^k}\exp\left(-\tfrac12v^\mathsf{T}(\Sigma/N)v
+                  -\mathrm i v_1(z-\sigma(H))/\sqrt N\right)\,\dif v .
+\]
+To verify uniformity, truncate to a fixed ball using the Gaussian estimate and \eqref{shell:high}, then apply \eqref{shell:log} on the ball. The displayed Gaussian transform is bounded below by a positive constant since the eigenvalues of $\Sigma/N$ lie in a fixed compact subinterval of $(0,\infty)$. The contribution from $|H-z|>R$ in the smoothed probability is at most $C N^{-k/2}/R^3$ by the unit-window bound and $f(y)\le C(1+|y|)^{-4}$. Fix $R$ large. Since $0\le f\le1$, each such window of radius $R$ has probability at least $c'_B N^{-k/2}$. Pack disjoint windows of this radius inside $[E-d,E+d]$ to get the lower bound in \eqref{shell:volume} for $d\ge d_0=4R$.
+
+\paragraph{Removing the boundary interaction.}
+Let $I$ support $D$, and set $H_0=H_I+H_{I^c}$ where $H_{I^c}$ is the sum of the two exterior restrictions. Only a bounded number of terms is removed, including any interaction that jumps across a short $I$. Write $P_n$ for the total count projection in case (ii) and for $\one$ in case (i). Put $R=d+\|H-H_0\|$. From $\|(H_0-E)P\|\le R$ we get the operator inequality
+\begin{equation}\label{shell:resolvent}
+        P\le 2P_n\big(\one+(H_0-E)^2/R^2\big)^{-1}.
+\end{equation}
+Indeed on the range of $P_n$ the positive square root of the operator being inverted has norm at most $\sqrt2$ after right multiplication by $P$. Multiply the resulting inequality for the operator times its adjoint on both sides by the inverse square root. The product density commutes with both sides of \eqref{shell:resolvent}, so we may multiply by it and take the partial trace over $I^c$.
+
+In a joint eigenbasis on $I$ with energy $e$ and count $j$, the exterior expectation of the right side is bounded by
+\[
+   2\sigma_{I^c}\left(\frac{\one_{\{Q_{I^c}=n-j\}}}
+                          {1+((H_{I^c}+e-E)/R)^2}\right)
+                  \le C R N^{-k/2}
+\]
+with the charge projection omitted in (i). Split the energy axis into length-$R$ intervals and sum the uniform probability bounds against a summable inverse-square tail. Thus $\sigma(PD)\le C R N^{-k/2}\sigma(D)$ even for $D$ not diagonal in this basis. Since $R\le d+C$ and the density is scalar on the range of $P$, division by \eqref{shell:volume} proves \eqref{shell:dom}.
+\end{proof}
+
+
+\subsection{Memory from a vanishing fraction of the spectrum}\label{sec:shell-memory}
+
+Return to stationary ergodic ensembles satisfying the hypotheses above with common constants. Use $\sigma_\infty=\tau$ in (i). In (ii) consider a sequence of fillings tending to a fixed $a_*\in(0,1)$ and use $\sigma_\infty=\tau_{a_*}$. In particular at half filling the limiting state is again the product trace.
+
+\begin{theorem}[A central window at one prescribed bond]\label{th:shell}
+Fix a bond $x$ and intervals exhausting the line. If energy transfer escapes in $\sigma_\infty$, then almost surely
+\begin{equation}\label{shell:vanish}
+      \sup_{E,d,\mathcal B}
+        \frac1{\Tr P}\sum_{\psi\in\mathcal B}\lambda_x(\psi)
+                      \longrightarrow 0 ,
+\end{equation}
+where the windows satisfy \eqref{shell:volume} and $\mathcal B$ ranges over orthonormal eigenbases of their ranges. In (ii) one may include in the supremum all $n$ with $|n/N-a_*|\le\epsilon_N$ for any deterministic $\epsilon_N\downarrow0$. The assertion still holds for orthonormal bases of the ranges with mean energy uncertainty at most $\epsilon_N$.
+
+Consequently a positive lower bound on this mean Schmidt weight along a subsequence of the exhaustion with positive probability implies tight energy transfer and positive connected memory for every charge-preserving local observable overlapping energy in $\sigma_\infty$. In (i) there is no charge restriction. In (ii) the same implication holds for \emph{spin} transfer and longitudinal spin memory if the mean Schmidt weight is replaced by the mean maximal probability of a single left up-spin count.
+\end{theorem}
+
+\begin{proof}
+For fixed $T$, approximate $\Omega_{x,T}$ by its restriction $D$ to a fixed interval around $x$ with error at most $\delta$, uniformly in all large boxes. By \eqref{shell:schmidt}, Cauchy--Schwarz, and Proposition~\ref{prop:shell},
+\[
+ \frac1{\Tr P}\sum_{\psi\in\mathcal B}\lambda_x(\psi)
+    \le C\left[\left(C_B\sigma(D)+\delta\right)^{1/2}+T\epsilon_N\right].
+\]
+The expectation on the fixed interval converges to $\sigma_\infty(D)$ uniformly over the allowed fillings. Take the upper limit, then let $\delta$ decrease to zero and $T$ increase to infinity. Equation~\eqref{shell:prob} proves \eqref{shell:vanish}.
+
+For the count assertion take $M$ equal to the left up-spin count in \eqref{shell:witness} and use the uniform angular density on $[-\pi,\pi]$. Each count probability is a Fourier coefficient. Replacing the vector distribution by its time average costs at most $T\eta_\psi$, as in Lemma~\ref{lem:witness}. Cauchy--Schwarz bounds every averaged coefficient by $\la\psi,\Omega_{x,T}\psi\ra^{1/2}$. Now $\sigma_\infty(\Omega_{x,T})$ is the triangular return probability at zero, which tends to zero under spin transfer escape. This proves the analogous assertion.
+
+For completeness, both dichotomies used here hold in $\tau_{a_*}$ on the algebra of charge-preserving observables. The state is a trace on this algebra since the finite product densities are scalar on each charge space. The dynamics, cut phases, their products and the time averages all preserve this algebra. The spatial argument in \eqref{tight:fill} uses only product factorization and ergodicity. Partial expectation against the product state maps charge-preserving observables into charge-preserving observables, by covariance under simultaneous rotations about $z$. Thus the packing proofs of Corollary~\ref{cor:local-record} and Theorem~\ref{th:energy-transfer} apply on these local subspaces, centering and normalizing the spin in the new state. This gives the stated memory conclusions.
+\end{proof}
+
+For \eqref{shell:XXZ} the single-site conditional expectation of the centered energy in $\tau_{a_*}$ is
+\[
+        \big(v_i+2q(a_*-1/2)\big)\big(S_i^z-(a_*-1/2)\one\big) .
+\]
+At any fixed filling it has nonzero overlap with $Z_i$ at every site almost surely when the field law is continuous. Thus in \eqref{eq:heisenberg} with $W>0$, one central window in the half-filled sector at one prescribed cut would suffice to give the original infinite-temperature spin memory. The proof permits a window of sufficiently large fixed width in energy, independent of $N$. In Appendix~\ref{ch:windows} we show that the width can in fact tend to zero. For instance, the implication holds for half-width $C_B/\log N$ in the XXZ chain with any bounded fields satisfying the stationarity and ergodicity assumptions. For independent fields with a density of bounded variation, Theorem~\ref{th:phase-shell} permits half-width $C_B\log N/N$. Given any $b>0$ in \eqref{eq:heisenberg}, one may even take $d=N^{-b}$ after choosing the disorder sufficiently strong for that power. The comparison \eqref{shell:dom} then follows by taking $T_N=N^{b+1}$ there. The rare-cut and exceptional-fraction estimates in Chapter~\ref{ch:boundary} also extend to these ranges, since the losses from conditioning are still at most polynomial in $N$.
+
+
+\section{A density wave and a single spin}\label{slow:sec:intro}
+
+Tightness of the energy transfer would give a conserved observable with a prescribed local component. To estimate the relaxation time from the Hamiltonian we can use energy fluctuations even without knowing whether transfer is tight. We can also treat a thermal state at finite temperature and the effect of fields near the origin in a particular sample.
+
+Placing two insulating intervals around a chosen spin makes this argument quantitative in an individual sample. We first place many such intervals along the chain to bound the spreading of a general density fluctuation.
+
+Use the open chain \eqref{model} under \eqref{holder}, with the same disorder in all intervals. Write $M_{\rm f},\beta_{\rm f}$ for the constants called $\rho,\beta$ in \eqref{holder}, to reserve the latter symbols for the thermal state and inverse temperature. We work at sufficiently small fixed $\gamma>0$ and take an integer $p\ge1$ with $A=\log(1/\gamma)\ge\exp(C_0p)$ as in Theorem~\ref{th:main}. In this chapter let
+\begin{equation}\label{slow:rates}
+ \vartheta=\exp(-2pA),\qquad g=c_2 A/p
+\end{equation}
+with $c_2>0$ sufficiently small. Taking $p$ proportional to $\log A$ makes $\vartheta$ smaller than any fixed power of $\gamma$ as $\gamma$ decreases.
+
+\subsection{The interval estimates used in the proof}\label{sec:interval-input}
+
+Call an interval good if it passes the test in Theorem~\ref{th:main}. An isolated interval $I$ of $m$ sites is good with conditional probability at least $\exp(-\vartheta m)$ given the matrices and all the fields outside it. On success, $H_I$ has simple spectrum and $U^*H_I U$ is diagonal for a unitary $U$ on $I$. If an operator $O$ is supported on a subinterval, both $U^*OU$ and $UOU^*$ can be approximated on the radius-$r$ enlargement inside $I$ with operator norm error at most
+\begin{equation}\label{slow:both}
+              C\ee^{-8gr}\norm O\qquad(r\ge C B_p).
+\end{equation}
+Indeed the bounded number of layers in Theorem~\ref{th:main} increases the support by at most $CB_p$ sites. The remaining conjugations have the exponential tail proved in Section~\ref{sec:consequences}. Decrease $c_2$ to allow for both orders of the layers and the rotations. A measurable choice suffices throughout. The diagonal projection on the exact energy eigenspaces is unique on simple spectrum and measurable by finite-dimensional spectral calculus.
+
+The proof only needs this probability and locality, with a fixed minimum radius. In particular independence is unnecessary. For a prescribed family of disjoint test intervals, the probability of success of each conditional on the previous outcomes still has the same lower bound, since a test only uses its own fields and the given matrices.
+
+\subsection{Spin and energy transport}
+
+Take $q_i$ to be the sum of the terms of the energy in \eqref{model} with leftmost site $i$. Alternatively take $q_i=Z_i$ when every interaction conserves the sum of the $Z$'s on its support. Put
+\[
+ Q(f)=\sum_{i\in\Lambda} f_i q_i,\quad
+ j_i=\mathrm i[H,\sum_{l\le i}q_l],\quad J(u)=\sum_{i,i+1\in\Lambda}u_i j_i,\quad
+ (\nabla f)_i=f_i-f_{i+1}.
+\]
+Thus \(\frac{\dif}{\dif t}Q(f,t)=J(\nabla f,t)\), where the last argument denotes time evolution. Our Gibbs state \(\rho\) is proportional to \(\exp(-\beta H)\) at any fixed finite \(\beta\), with an optional term \(\mu\sum Z_i\) in the exponent in the spin-conserving case. We allow every fixed finite \(\mu\). Let
+\[
+ \norm A_\rho^2=\Tr(\rho A^*A),\qquad
+ A^\circ=A-\Tr(\rho A)\one,\qquad K=[H,\cdot].
+\]
+The generator \(K\) is self-adjoint for this inner product. Write \(S_A(B)=\norm{\one_B(K)A^\circ}_\rho^2\) for the unnormalized connected spectral measure. Weights \(f,u\) are deterministic and can be complex. Norms on weight vectors are Euclidean.
+
+\begin{theorem}[Equilibrium transport]\label{slow:thm:transport}
+For every \(\delta\) with \(2\vartheta/(g+\vartheta)<\delta<1/2\), uniformly in the interval,
+\begin{align}
+ \E\sup_{|s|\le t}\norm{Q(f,s)-Q(f)}_\rho^2
+   &\le C(1+t)^{2\delta}\norm{\nabla f}_2^2,                  \label{slow:gradient}\\
+ \E S_{J(u)}([-v,v])&\le C v^{2-2\delta}\norm u_2^2,          \label{slow:current}\\
+ \E S_{Q(f)}(\{|\omega|>v\})&\le C v^{-2\delta}\norm{\nabla f}_2^2
+                                                               \label{slow:wave}
+\end{align}
+for \(t\ge0,\ 0<v\le1\). For both choices of density,
+\begin{equation}\label{slow:sus}
+ c\norm f_2^2\le\E S_{Q(f)}(\mathbb R)\le C\norm f_2^2 .
+\end{equation}
+For spin the two bounds in \eqref{slow:sus} also hold before averaging. All constants may depend on the parameters of \eqref{model}--\eqref{holder} and on \(\gamma,p,\delta,\beta,\mu\).
+\end{theorem}
+
+For instance let \(f_i=\exp(iki)/\sqrt{|\Lambda|}\) and take the ratio of the averaged measures in \eqref{slow:wave} and \eqref{slow:sus}. At most \(C k^2 v^{-2\delta}\) of the weight lies outside the indicated window. Consequently for any prescribed \(z>2\), at sufficiently small fixed \(\gamma\) one can take \(\delta<1/z\). Then a fraction tending to one lies in \(|\omega|\le |k|^z\) as \(k\to0\), including along the longest nonconstant Fourier modes on growing intervals. This upper bound on the width leaves open how much weight is exactly at zero.
+
+The same estimates give a vanishing zero-frequency response with exponential time regularization. For \(0<\eta\le1\),
+\begin{equation}\label{slow:laplace}
+ \E\int\frac{\eta}{\eta^2+\omega^2}\,\dif S_{J(u)}(\omega)
+ \le C\eta^{1-2\delta}\norm u_2^2 .
+\end{equation}
+Indeed, sum \eqref{slow:current} on dyadic shells starting at \(\eta\) and use the equal-time estimate of Lemma~\ref{slow:lem:dual} for frequencies above one. The kernel is the cosine transform of \(\ee^{-\eta t}\) on the positive half-line. For Hermitian currents the same upper bound holds for the Kubo--Mori scalar product \(\int_0^1\Tr(\rho^s A^*\rho^{1-s}B)\,\dif s\). On each unordered pair of eigenvectors in a joint basis for \(H,\rho\), the logarithmic mean of their probabilities is bounded by the arithmetic mean, and the frequency kernel is even. In particular \eqref{slow:laplace} applies to the sum of all bond currents divided by \(\sqrt{|\Lambda|}\), with the volume limit taken first whenever it exists. Section~\ref{sec:bulk} proves existence for stationary ergodic disorder.
+
+\section{Thermal estimates uniform in the fields}\label{slow:thermal}
+
+We need correlation bounds that allow inhomogeneous couplings, including a lower bound on the size of spin fluctuations. We give the details since treating a long wave as a unit vector without such a bound could lose a power of its wavelength.
+
+Write the state as \(\rho=\ee^{-G}/\Tr\ee^{-G}\), where \(G\) is any sum of uniformly bounded on-site and nearest-neighbor terms with a bounded number per site. Constants here may depend on those bounds. We use ordinary matrix trace and write \(\rho(A)=\Tr(\rho A)\). These estimates apply to any fixed range \(b\) by grouping \(b\) consecutive sites into one site, allowing shorter end groups. A deletion of all terms meeting a bounded interval is also allowed. It changes the exponent on a bounded number of neighboring groups, which is all that the proof requires. Distances in the two descriptions differ by at most a fixed factor and an additive constant.
+
+\begin{lemma}[Deleting local terms]\label{slow:lem:delete}
+Let \(G_0\) omit one bond, or all terms touching a given site. Each of
+\(\ee^{-sG}\ee^{sG_0}\), \(\ee^{sG_0}\ee^{-sG}\)
+and its inverse, for \(|s|\le1\), is bounded in norm by a constant. Each can be approximated by an operator within distance \(r\) of the deletion with error at most \(C\ee^{-cr}\), uniformly in the interval.
+\end{lemma}
+\begin{proof}
+Put \(V=G-G_0\), with support in an interval of bounded length \(l\). In the series for \(\ee^{sG_0}V\ee^{-sG_0}\), a nonzero commutator must meet the current interval. There are at most a constant number of choices extending the interval and at most \(C(l+p)\) internal choices after at most \(p\) extensions. Commutations of order \(k\) with exactly \(p\) extensions therefore cost in norm at most
+\[
+ \norm V\frac{C^k}{k!}\binom{k}{p}(l+p)^{k-p}.
+\]
+After summing in \(k\ge p\) this is at most \(\norm V C^p\ee^{C(l+p)}/p!\). Discarding \(p>r\) has an exponentially small cost. Now \(\ee^{sG_0}\ee^{-sG}\) solves a linear differential equation with left generator \(-\ee^{sG_0}V\ee^{-sG_0}\). The same uniform and locality bounds follow by integrating the equation and its truncated version on \([-1,1]\), using the exponential bound on the propagators of bounded generators. The inverse satisfies the corresponding right equation, and adjoints give the other order.
+\end{proof}
+
+\begin{lemma}[Clustering]\label{slow:lem:cluster}
+For two operators \(A,B\) on opposite sides of a gap of \(d\) sites,
+\[
+ |\rho(AB)-\rho(A)\rho(B)|\le C\ee^{-cd}\norm A\norm B .
+\]
+\end{lemma}
+\begin{proof}
+First use the positive pairing \(F_G(A,B)=\Tr(\sqrt\rho\,A\sqrt\rho\,B)\). Fix \(\norm A\le1\) supported on the left. For positive \(B\) on the right consider
+\(m_G(B)=F_G(A,B)/\rho(B)\). Its modulus is at most one. We show the diameter of these values for \(B\) in a fixed order interval about the identity tends exponentially to zero.
+
+Split at a bond into \(L,R\) and write \(G_0=G_L+G_R\),
+\(V=\ee^{-G/2}\ee^{G_0/2}\). By Lemma~\ref{slow:lem:delete}, for a uniform \(M>1\),
+\(\norm V,\norm{V^{-1}}\le M\).
+If \(B\) lies in \(R\), cyclicity and the two factorizations of \(\ee^{-G/2}\) give
+\[
+ m_G(B)=m_{G_L}(D),\qquad
+ D=(\id\otimes\rho_R)(V^* B V)/\rho_R(B),
+\]
+where \(\rho_L,\rho_R\) are the isolated states. Indeed,
+\[
+ F_G(A,B)=
+ \frac{\Tr(\sqrt{\rho_L\otimes\rho_R}\, A\sqrt{\rho_L\otimes\rho_R}\,V^*BV)}
+ {(\rho_L\otimes\rho_R)(V^*V)} .
+\]
+
+Choose a large fixed \(K_0\), and let \(\Delta(d)\) be the supremum of the indicated diameter over all chains and left inputs with at least \(d\) separating sites, testing \(K_0^{-1}\one\le B\le K_0\one\). Set \(\Delta(d)=2\) for \(d\le0\). Choose approximants \(V_r\) on \(r\) sites either side of the cut with error \(C\ee^{-cr}\), and denote the resulting operators by \(D_r\). For \(r\ge l\) with \(l\) sufficiently large, all \(V_r,V_r^{-1}\) are bounded by \(2M\). Hence all \(D_r\) have lower and upper positive scalar bounds depending only on \(K_0,M\), and
+\(\norm{D_{r+1}-D_r}\le C(K_0)\ee^{-cr}\).
+Place the cut so that exactly \(l\) gap sites are to its right, for \(d\ge2l\). Then \(V_l\) commutes with \(B\), so
+\[
+ (2M)^{-2}\one\le D_l\le (2M)^2\one
+\]
+independently of \(K_0\), since \(V_l^*V_l\) also commutes with \(B\).
+
+Normalize each \(D_r\) to have \(\rho_L\)-mean one, writing \(\widehat D_r\). The bounds on the consecutive differences persist with a changed constant. Now choose \(K_0\) so large that for some fixed \(0<\theta<1\), all \((\widehat D_l-\theta\one)/(1-\theta)\) belong to the test order interval, using the bounds \((2M)^{\pm4}\). Thus the diameter at the first truncation is at most \((1-\theta)\Delta(d-2l)\). Each difference \(\widehat D_{r+1}-\widehat D_r\) has mean zero. Divided by twice its norm and added to the identity it is an admissible test, provided \(K_0\ge2\). Its contribution to the change of \(m\) is consequently at most
+\(C(K_0)\ee^{-cr}\Delta(d-l-r-1)\), with zero differences omitted. This estimate also holds when the supports overlap, by the trivial bound. Telescoping for both tests gives
+\[
+ \Delta(d)\le(1-\theta)\Delta(d-2l)
+    + C(K_0)\sum_{r\ge l}\ee^{-cr}\Delta(d-l-r-1).
+\]
+Fix \(l\) large enough that the coefficients sum to less than one. They still do after multiplying each by \(\ee^{c' b}\) for its distance decrement \(b\) and sufficiently small \(c'>0\). Induction gives \(\Delta(d)\le C\ee^{-c'd}\).
+
+Finally for an ordinary correlation split halfway across the gap. Now
+\[
+ \rho(AB)=F_{G_0}(AB,V^*V)/(\rho_L\otimes\rho_R)(V^*V).
+\]
+Take \(B\) a positive contraction. In the ratio \(\rho(AB)/\rho(B)\) we get \(m_{G_L}(D')\) with
+\[
+ D'=\frac{\Tr_R[(\one\otimes\sqrt{\rho_R}B\sqrt{\rho_R})V^*V]}{\rho_R(B)} .
+\]
+For nonzero \(B\) the map in this expression is a unital positive contraction applied to \(V^*V\). Replace \(V\) by \(V_{\lfloor d/4\rfloor}\) for large \(d\), with exponentially small error even after normalizing the left expectation, by the uniform lower bound. The resulting test lies in the admissible order interval and leaves at least \(d/4-1\) sites. Compare with the test for \(B=\one\) and use the diameter bound. Multiplication by \(\rho(B)\) and decomposition of a general \(B\) into four positive parts finish the proof.
+\end{proof}
+
+\begin{lemma}[Local probes for the variance]\label{slow:lem:dual}
+Equation \eqref{slow:sus} holds. Also \(\norm{J(u)}_\rho^2\le C\norm u_2^2\) for every realization.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{slow:lem:cluster} the absolute row sums of the connected covariance matrix of uniformly bounded local terms at distinct sites, each with bounded range, are bounded. This gives the upper bounds, since each \(j_i\) has bounded range by the conservation law and has zero mean in a stationary state.
+
+For the reverse bound define $D_i=\Lambda\cap[i-b+1,i+b-1]$ and remove every term touching $D_i$ from the Gibbs exponent, leaving a state $\rho_i'$ which is tracial on $D_i$ and factors there. Let $\tau_i$ denote normalized one-site trace. With
+\[
+ Z_i'=\frac{Z_i-\tau_i(Z_i)\one}{\tau_i(Z_i^2)-\tau_i(Z_i)^2},
+ \qquad \rho B_i^*=\rho_i' Z_i',
+\]
+the denominator is bounded below by eigenvalue separation. Thus $\rho(B_i^* A)=0$ if $A$ acts trivially at $i$, and $\rho(B_i^* Z_i)=1$. Each $B_i^*$ is a ratio of partition functions times $\ee^G\ee^{-G_i'} Z_i'$, with $G_i'$ the exponent after deletion. Eigenvalue comparison bounds the ratio and Lemma~\ref{slow:lem:delete} gives bounded operators with exponentially accurate local approximations. Approximating $B_j$ short of $i$ gives $|\rho(B_i^* B_j)|\le C\ee^{-c|i-j|}$. Hence the Gram matrix has bounded operator norm and
+\begin{equation}\label{slow:dualsum}
+ \sum_i |\rho(B_i^* A)|^2\le C\norm{A^\circ}_\rho^2 .
+\end{equation}
+For spin the sum is $\norm f_2^2$. For energy the $i$th pairing equals
+\[
+             h_i f_i+\sum_{s=0}^{b-1} c_{i,s} f_{i-s},
+\]
+where missing sites have zero coefficient. Every term contributing to $c_{i,s}$ meets $i$, so is wholly contained in $D_i$. The coefficients are therefore normalized traces determined by the local matrices alone and are uniformly bounded. By \eqref{holder} the conditional variance of $h_i$ is bounded below by a positive constant. Indeed an interval of sufficiently small fixed length around its conditional mean has conditional mass at most $1/2$. Averaging in $h_i$ proves the energy lower bound.
+\end{proof}
+
+\section{Moving the cut to bound the current}\label{slow:sec:waves}
+
+A profile with small gradient changes little when one moves a cut a short distance. We use this freedom to place all its jumps where the cumulative energy, or the cumulative spin, admits a local correction with a small commutator. The distance to such a cut and the size of the commutator have opposite dependences on the interval length.
+
+\subsection{A corrected cumulative observable}
+
+On an isolated good interval $I$ define
+$\cP_I(O)=U\Delta(U^*OU)U^*$, where $\Delta$ keeps the diagonal in the product basis. Its image is abelian. An operator supported on a subinterval has an approximation after this map on the radius-$r$ enlargement with error at most $C\ee^{-3gr}\norm O$ for $r\ge C B_p$. Apply \eqref{slow:both} twice with half the radius and use that $\Delta$ is contractive and preserves supports. In the energy case $\cP_I(H_I)=H_I$. In the spin case $\cP_I(\sum_{i\in I}Z_i)=\sum_{i\in I}Z_i$ since the spin sum commutes with a simple Hamiltonian.
+
+Denote by $F_i=\sum_{l\le i}q_l$ the cumulative observable on the full chain. Let $i$ be the midpoint cut of a good interval $I$ of length $2n$, $n\ge n_0=\lceil C B_p\rceil+4b$. In $F_i$ replace its terms supported wholly inside $I$ by their images under $\cP_I$, leaving the exterior terms and all terms crossing the left edge of $I$ untouched. Call the result $\widetilde F_i$. Then
+\begin{align}
+ B_i'&=\widetilde F_i-F_i,\qquad
+ \supp B_i'\subset I,\quad \norm{B_i'}\le Cn ,\nonumber\\
+ L_i&=\mathrm i[H,\widetilde F_i],\qquad
+ \supp L_i\subset I^{+b},\quad \norm{L_i}\le C n^2\ee^{-gn}=:\epsilon'_n.
+ \label{slow:cut}
+\end{align}
+Here $I^{+b}$ adds up to $b$ neighbors on each side. For energy, split the other half by the same map. Both halves still add to $H$ and their internal terms commute. A commutator of a boundary interaction with the opposite modified half sees only the error of approximation at radius $n-2b$. Terms outside $I$ commute with every internal term. For spin, the isolated modified sum commutes with $H_I$. At the left edge each entering interaction commutes with the full sum of spins on the left exterior and in $I$. Subtracting that sum leaves just the opposite modified half. At the right edge we can apply the tail bound directly. This proves \eqref{slow:cut} since there are only a bounded number of boundary interactions and the internal sums have $O(n)$ terms.
+
+The next step uses many cuts at once. Write \(u_i=f_i-f_{i+1}\), and test deterministic intervals of length \(2n\) separated by \(2b+1\) unused sites, starting at the left endpoint with a final incomplete segment discarded. Keep their midpoint cuts on success. Adjoin cuts just before and just after the chain, with cumulative observables \(0,Q(\one)\), where \(Q(\one)\) denotes the total quantity. These two are already conserved. For every bond \(i\), let \(p(i)\) be the most recent retained cut at or before it, including the left endpoint cut. Denote by \(d_i\) the length of the segment between consecutive retained cuts containing this bond, using the segment to its right if \(i\) is a cut. Increasing constants for the untested ends gives
+\begin{equation}\label{slow:spacing}
+ \sup_i \E d_i^k\le C_k \ell_n^k,\qquad k=1,2,\qquad
+ \ell_n=n\ee^{2\vartheta n}.
+\end{equation}
+In either direction a distance \(r\) without success has probability at most
+\((1-\ee^{-2\vartheta n})^{(\lfloor r/(2n+2b+1)\rfloor-2)_+}\), unless the true endpoint is reached earlier. Summing these tails gives \eqref{slow:spacing}.
+
+Set \(w_p=\sum_{i:p(i)=p}u_i\), and use the approximation
+\[
+ Y=f_{\max\Lambda}Q(\one)+\sum_p w_p\widetilde F_p .
+\]
+By Cauchy--Schwarz, \(\sum_p |w_p|^2\le\sum_i d_i |u_i|^2\).
+First replace \(F_i\) by \(F_{p(i)}\) in the telescoping formula for \(Q(f)\). On each segment the coefficient error at a site is a partial sum of the \(u_i\)'s there. Its squared Euclidean norm over the segment is at most the length squared times the sum of \(|u_i|^2\) on that segment. By clustering the squared centered thermal norm of this first error is thus at most \(C\sum_i d_i^2|u_i|^2\).
+
+The remaining error is a sum of the \(w_p B_p'\), and the time derivative of \(Y\) is a sum of the \(w_p L_p\). In each family the supports are disjoint and ordered. The matrix of centered covariances divided by the respective operator norm bounds squared has bounded absolute row sums by Lemma~\ref{slow:lem:cluster}, regardless of the lengths of the intervals. Consequently
+\begin{align*}
+ \E\norm{(Q(f)-Y)^\circ}_\rho^2
+    &\le C(\ell_n^2+n^2\ell_n)\norm u_2^2,\\
+ \E\norm{[H,Y]}_\rho^2&\le C(\epsilon'_n)^2\ell_n\norm u_2^2 .
+\end{align*}
+The centering is for each realization separately, so the random partition causes no independence requirement for the covariances. Stationarity and integration in time give
+\[
+ \E\sup_{|s|\le t}\norm{Q(f,s)-Q(f)}_\rho^2
+ \le C\big(\ell_n^2+n^2\ell_n+t^2(\epsilon'_n)^2\ell_n\big)\norm u_2^2 .
+\]
+With \(n=\max(n_0,\lceil\log(2+t)/(g+\vartheta)\rceil)\) the leading powers on the right are at most \((2+t)^{4\vartheta/(g+\vartheta)}\) times a polynomial in its logarithm. This proves \eqref{slow:gradient}. The square root of the typical separation in the estimate for the derivative is important for this power.
+
+Every bond profile \(u\) is a gradient on an open chain. The time integral of its current has spectral multiplier of modulus \(2|\sin(t\omega/2)/\omega|\), with value \(t\) at zero. Taking \(t=1/v\) proves \eqref{slow:current}. For \eqref{slow:wave}, average the squared change of \(Q(f)\) over times from zero to \(1/v\). Its spectral multiplier \(2(1-\sin(\omega/v)/(\omega/v))\) is bounded below by a positive number on \(|\omega|\ge v\). Together with Lemma~\ref{slow:lem:dual}, this proves Theorem~\ref{slow:thm:transport}.
+
+\subsection{A single disorder realization and all wavelengths}
+
+For a wave one can also remove the disorder average altogether. This matters because a bound for each deterministic profile in expectation could otherwise fail for a wavelength chosen after seeing the sample.
+
+\begin{corollary}[Simultaneous spectral bounds]\label{slow:cor:quenched}
+On a common event of probability one, for all open intervals \(\Lambda\) containing the origin, all \(k\in\mathbb R\), and all \(0<v\le1\), put \(f_j=\ee^{ikj}/\sqrt{|\Lambda|}\) and \(u_j=\ee^{ikj}/\sqrt{|\Lambda|}\) on sites and bonds respectively. Then
+\begin{align*}
+ S_{J(u)}([-v,v])&\le C_\delta(\omega_{\rm dis})v^{2-2\delta},\\
+ S_{Q(f)}(\{|\omega|>v\})&\le C_\delta(\omega_{\rm dis})|1-\ee^{ik}|^2 v^{-2\delta}.
+\end{align*}
+The random constant has all finite moments. For spin, \(S_{Q(f)}(\mathbb R)\ge c\) throughout. For energy this holds simultaneously in all sufficiently large intervals, with a random size threshold. In particular the fraction assertion following Theorem~\ref{slow:thm:transport} holds almost surely. Moreover, in operator norm, for any \(\delta'>2\vartheta/(g+2\vartheta)\),
+\begin{equation}\label{slow:profile}
+ \frac{1}{|\Lambda|}\norm{\sum_{j\in\Lambda} \ee^{ikj}(q_j(t)-q_j)}
+ \le C_{\delta'}(\omega_{\rm dis})|1-\ee^{ik}|(1+|t|)^{\delta'} .
+\end{equation}
+Thus macroscopic spin and energy modulations are slow in arbitrary initial states, with the normalization per site in \eqref{slow:profile}.
+\end{corollary}
+
+\begin{proof}
+Use a fixed grid on the line of cell length \(b_n=2n+2b+1\), one candidate per cell, and discard cells that are incomplete in the chosen volume. Thin the successful cells to independent Bernoulli variables of parameter \(p_n=\ee^{-2\vartheta n}\), using additional independent uniforms and each cell's conditional success probability. For each \(n\) enumerate the cells of the two-sided line once. The success probability \(\pi_j\) of the next cell conditional on all matrices, earlier test fields and earlier auxiliary uniforms is at least \(p_n\) by Section~\ref{sec:interval-input}. Retain a success with probability \(p_n/\pi_j\), using a fresh uniform. The conditional retention probability is thus constant, as required. In the cell indexed by \(z\) let \(X_z\) be two plus the distances in cells to the nearest strictly preceding and following thinned successes, added together. This stationary sequence has \(\E X_0^k\le C_k p_n^{-k}\) for every positive integer \(k\). For a bond \(i\) in that cell,
+\[
+ d_i\le C b_n X_z .
+\]
+Indeed a success outside the tested complete cells is replaced by a true endpoint at a cost of at most two extra cells. Always \(d_i\le|\Lambda|\).
+
+For a nonnegative stationary sequence \(Y_z\), the supremum over \(m\ge1\) of its averages on \([0,m-1]\) exceeds \(s\) with probability at most \(\E Y_0/s\). To see this, first restrict to \(m\le M\) and count starting points in \([0,N-1]\) admitting such an average. From the first eligible point take a witnessing interval, then repeat from the first eligible point after its end. The total length covers the count, and \(s\) times that length is bounded by the sum over \([0,N+M-1]\). Take expectations, then \(N\to\infty\) and \(M\to\infty\). Apply this in both directions also to arbitrary integer powers of \(Y_z=(p_n X_z)^2\), using Jensen's inequality. The supremum of averages of \(Y_z\) over cell intervals containing the origin cell thus has all finite moments uniformly in \(n\).
+
+Intervals shorter than one cell use the trivial length bound. For longer ones, summing over the intersected cells costs only a constant factor in the average. We obtain simultaneously
+\[
+ \frac{1}{|\Lambda|}\sum_{i,i+1\in\Lambda}d_i^k
+    \le C_*(1+n)^2\ell_n^k,\qquad k=1,2 .
+\]
+Here one may take a constant times one plus the sum over \(n\) of the preceding suprema weighted by \((1+n)^{-2}\), so \(C_*\) has every finite moment. One can remove the extra uniforms by conditional expectation since the actual \(d_i\)'s use every success. In the preceding proof replace \eqref{slow:spacing} by this estimate and use \(\sum_i d_i^k |w_i'|^2\le \norm{w'}_\infty^2\sum_i d_i^k\) for the gradient profile \(w'\). For \(Q(f)\) the gradient has modulus \(|1-\ee^{ik}|/\sqrt{|\Lambda|}\), and for the integrated current take an antiderivative of \(u\). The extra polynomial in \(n\) is absorbed by the same strict exponent margin. This proves both simultaneous spectral bounds.
+
+For \eqref{slow:profile} use weights \(\ee^{ikj}/|\Lambda|\) and the operator norm directly in the construction of \(Y\). Each summand of \(F_i-F_{p(i)}\) costs at most a constant and there are at most \(d_i\) of them. The sum of absolute cut weights is bounded by the sum of absolute gradients. Consequently the left side of \eqref{slow:profile} is at most
+\[
+ C|1-\ee^{ik}|\left(\frac1{|\Lambda|}\sum_i d_i+n+|t|\epsilon'_n\right).
+\]
+Apply the almost sure distance bound with \(n=\max(n_0,\lceil\log(2+|t|)/(g+2\vartheta)\rceil)\). This proves the asserted exponent, again absorbing polynomial factors in \(n\).
+
+For the energy normalization use \eqref{slow:dualsum} with the wave profile. The $i$th test, after division by the nonzero $f_i$, is
+\[
+                h_i+\sum_{s=0}^{b-1}c_{i,s}\ee^{-iks}.
+\]
+Its dependence on $k$ has a fixed Lipschitz bound. For each fixed $k$, conditional on the matrices and the other fields, the probability of modulus less than $2d$ is at most $M_{\rm f}(4d)^{\beta_{\rm f}}$. Choose $d>0$ to make this at most $1/16$. For any specified set of such failures the bounds multiply by successive conditioning, since each event uses just one field once the matrices are known. A union bound over subsets shows that the probability of at least half the sites failing is at most $2^{-|\Lambda|}$. Use a fixed finite net of $[0,2\pi]$ fine enough to lose at most $d$ in modulus. There are $m$ intervals of length $m$ through zero, so almost surely for all sufficiently long ones and all $k$, at least half the sites give modulus at least $d$. This proves the asserted lower bound. Even on each of the finitely many shorter intervals the leftmost test is $h_{\min\Lambda}+c_{\min\Lambda,0}$ after division, which is almost surely nonzero. We need no uniform moment of its inverse.
+\end{proof}
+
+\section{Local spin fluctuations at arbitrarily late times}\label{slow:sec:local}
+
+A slow Fourier mode need not be visible in a particular local observable. Here the randomness of the fields allows us to prove that a longitudinal spin sees the slow energy fluctuations, even at finite temperature. This requires no conservation of longitudinal spin.
+
+\begin{theorem}[Local spectrum]\label{slow:thm:local}
+Use \eqref{model}--\eqref{holder} with the parameters in \eqref{slow:rates} and any fixed Gibbs parameters as in Theorem~\ref{slow:thm:transport}. Fix the observed site at zero and put
+\[
+ \eta=2\vartheta/g,\qquad l_v=\log(\ee/v),\qquad
+ b(v)=\frac{v^\eta}{l_v^{1+2\eta}\log(2l_v)}\qquad(0<v\le1).
+\]
+There is a strictly positive random variable \(B\) with \(\E B^{-\kappa}<\infty\) for some \(\kappa>0\) such that simultaneously on all open intervals containing zero and on the infinite line,
+\begin{equation}\label{slow:spinwindow}
+ S_{Z_0}([-v,v])\ge B b(v),\qquad
+ \left\|\frac1T\int_0^T Z_0^\circ(t)\,\dif t\right\|_\rho^2
+       \ge B b(1/T)\quad (T\ge1).
+\end{equation}
+For all sufficiently large finite intervals, with a random size threshold, the same bounds hold with right sides decreased by \(C/|\Lambda|\) when one projects \(Z_0^\circ\) orthogonally off \(H^\circ\).
+\end{theorem}
+
+The second quantity is a triangular time average of the real part of the connected autocorrelation. Since \(\eta<1\) for small \(\gamma\), this correlation cannot be absolutely integrable in time on the line. Even the exponentially regularized integral of its real part diverges as the regulator goes to zero, by bounding \(v/(v^2+\omega^2)\) from below on \([-v,v]\). The estimate allows a continuous spectrum with a singular density at the origin. In particular it does not establish an atom or give a pointwise bound in time.
+
+\subsection{A thermal overlap}
+
+For a finite interval containing zero define
+\[
+ F_\Lambda=\rho(Z_0 H)-\rho(Z_0)\rho(H)
+     =\sum_{i\in\Lambda}\operatorname{Cov}_\rho(Z_0,q_i)
+\]
+using the energy density and the displayed ordering in the covariance. This number is real because \(\rho\) commutes with \(H\). For half-lines and the line use the sum with limiting Gibbs expectations.
+
+We record why these limits exist. Changing a distant endpoint by any number of sites changes an expectation of a local operator \(A\) by at most \(C\norm A\ee^{-cd}\), where \(d\) is the distance to the joining bond. Indeed, with \(G_0\) the decoupled exponent and \(V=\ee^{-G/2}\ee^{G_0/2}\), the new expectation is \(F_{G_0}(A,V^*V)/\rho_0(V^*V)\) in the notation of Lemma~\ref{slow:lem:cluster}. Replace \(V\) by its approximation to radius \(\lfloor d/2\rfloor\). The denominator stays bounded below, and the diameter estimate in that proof, comparing the positive test to the identity, gives the claim. The reflected argument works at the other end. Thus there is a common limit on local operators. By clustering, terms of the covariance sum farther than \(r/2\) from zero have exponentially small total. Applying the endpoint estimate to the remaining terms gives, after decreasing \(c\),
+\begin{equation}\label{slow:endpoint}
+ |F_\Lambda-F_{\Lambda\cap[-r,r]}|\le C\ee^{-cr}.
+\end{equation}
+The constants here are uniform for fields in any fixed bounded range.
+
+\begin{lemma}[Nonvanishing at a fixed site]\label{slow:lem:nonzero}
+For some \(C,\nu>0\), uniformly in the couplings other than the longitudinal fields,
+\[
+ \Prob\{\inf_{\Lambda\ni0}|F_\Lambda|\le u\}\le C u^\nu,\qquad 0<u\le1 .
+\]
+The infimum includes the line and the half-lines.
+\end{lemma}
+\begin{proof}
+We show that for fixed exterior data \(F_\Lambda\) is real analytic in the fields of \(D=\Lambda\cap[-b+1,b-1]\) and is not identically zero. If \(\beta=0\) the state is a product independent of the fields and the coefficient of \(h_0\) is \(\rho(Z_0^2)-\rho(Z_0)^2>0\). Suppose \(\beta\ne0\).
+
+First separate \(D\) and its exterior. In \(G=-\log\rho\) up to a scalar, let \(G_E\) consist of the terms wholly in the exterior. For a parameter \(M\ge0\) put
+\[
+ G_D=-M\sum_{i\in D\setminus\{0\}}Z_i,\quad
+ G_0=G_D+G_E,\quad V=G-G_0 .
+\]
+We use \(M=0\) for analyticity, and \(h_i=-M/\beta\) on \(D\setminus\{0\}\) for a second argument below. In each use, \(V\) is a bounded sum of products of matrices on \(D\) and on the adjacent exterior sites, with bounds uniform in volume and in the second use also in \(M\).
+
+Here are the details of the expansion we need. In the series for
+\(\Tr(\ee^{-G}A)/\Tr\ee^{-G_0}\) with \(k\) insertions of \(-V\), the integrand has the ordered product
+\[
+ \ee^{-y_0 G_0}(-V)\ee^{-y_1G_0}\cdots(-V)\ee^{-y_k G_0}A,
+ \qquad y_j\ge0,\quad\sum_{j=0}^k y_j=1 .
+\]
+This follows by integrating the differential equation for the exponential, with simplex volume \(1/k!\). For each product of insertions and \(A\) supported in \(D\), the trace over \(D\), normalized by \(\Tr_D\ee^{-G_D}\), is bounded by the product of the operator norms by Schatten H\"older with exponents \(1/y_j\) for the exponentials. In the exterior, moving all exponentials to the left gives a Gibbs expectation of \(k\) matrices evolved in imaginary time of absolute value at most one. The commutator series in Lemma~\ref{slow:lem:delete} bounds their norms by \(C\) and gives approximations within radius \(r\) at cost \(C\ee^{-cr}\). We absorb the number of product choices and their coefficients in \(C^k\). For real parameters the denominator, the same series with \(A=\one\), is at least \(\ee^{-\norm V}\) by eigenvalue comparison.
+
+These bounds also handle a bounded extra factor \(Y\) at distance \(d\) into the exterior, inserted next to \(A\). Replacing the exterior expectation by the one without \(Y\) times its isolated expectation costs at most \(C^{k+1}(1+k)\ee^{-cd}\norm A\norm Y\) before simplex integration. Indeed truncate each imaginary-time factor halfway to \(Y\), expand the difference of the products and apply Lemma~\ref{slow:lem:cluster} in the exterior containing \(Y\). The other exterior is independent. This proves a uniform exponential covariance bound from \(D\) to \(Y\), by using the estimate for both \(A\) and \(\one\) and canceling the isolated expectation.
+
+For \(M=0\) the expansions of numerator and denominator converge uniformly for the fields of \(D\) on complex compact sets, since the dependence of \(V\) is affine. The exterior expectations have limits continuous in all exterior parameters in the product topology, by the two truncations just proved and the endpoint bound for local expectations. The same is true if an endpoint tends to infinity. Near any real compact set the denominator is bounded away from zero by the real lower bound and the uniform series bounds on a larger set. The exponential covariance estimate still applies there, since only the exterior Gibbs state enters the clustering argument. Thus the sum defining \(F_\Lambda\) is locally uniformly convergent in this complex neighborhood. In particular it is real analytic, with all field derivatives continuous in the remaining data by Cauchy's formula.
+
+To see nonvanishing use the second choice of fields. Let $P$ put every site $i\in D\setminus\{0\}$ into the unique state at the largest eigenvalue $z_i^+$ of $Z_i$. At fixed $h_0$ let $M\to\infty$. For almost every simplex point all $y_j>0$. After removing the scalar ground-state exponential, each pinning factor converges to $P$. Dominated convergence yields the Gibbs expectations in the pinned space with the other terms compressed to it. The same series works for any fixed local insertion by expanding it into products. In the covariance sum the terms off $D$ have the summable bound just proved, uniformly in $M$.
+
+The diverging coefficients of the pinned fields require a rate. Insert $z_i^+\one-Z_i$ at the end of the trace on $D$, also allowing a factor $Z_0$. For $k\ge1$ both adjacent exponentials suppress the excited space at $i$, giving a bound $C\ee^{-\kappa M(y_0+y_k)}$ times the other bounds. This follows by cycling the last insertion between the two exponentials, which commute with it. For $k=0,1$ the suppression is $\ee^{-\kappa M}$. For $k\ge2$ its simplex integral is at most $1/((\kappa M)^2(k-2)!)$. Summation gives $O(M^{-2})$. Multiplication by the pinning fields leaves a vanishing error.
+
+After pinning, no term containing zero reaches the unpinned exterior. Thus the limiting covariance is the one-site covariance of $Z_0$ with $K=h_0 Z_0+L$ for a fixed Hermitian $L$, in the full-rank state proportional to $\ee^{-\beta K+\mu Z_0}$, with $\mu=0$ unless the spin is conserved. This state commutes with $K$. For a sufficiently large finite positive $h_0$, order the levels $E_j$ of $K$ increasingly. The diagonal expectations $z_j$ of $Z_0$ in this basis are strictly increasing too, since the eigenprojections of $K/h_0$ converge to those of the simple matrix $Z_0$. With probabilities $p_j>0$ the covariance is
+\[
+                 \sum_{j<k}p_jp_k(E_k-E_j)(z_k-z_j)>0 .
+\]
+This proves nonvanishing as an analytic function. Large fields are used only to test the function.
+
+We turn this into a uniform probability bound without any joint density assumption. For each of the finitely many shapes of $D$ the remaining matrix data and bounded fields form a compact family in the product topology, including endpoints tending to infinity. At every point of this family times the field cube, some coordinate partial derivative of finite total order, possibly zero, is nonzero by real analyticity. Mixed derivatives are allowed. Take a finite cover by product neighborhoods, with a rectangular box in the $D$ coordinates, on each of which a specified derivative is bounded away from zero.
+
+On each box we show by induction on that order that the probability of $|F_\Lambda|\le u$ there is at most $C u^\nu$ for some $\nu>0$, conditionally on the exterior data. Order zero is immediate. At positive order choose a coordinate $i$ occurring in the derivative. By the induction hypothesis the part where $|\partial_i F_\Lambda|\le v$ has probability at most $C v^{\nu'}$. On a slice in $h_i$ all second derivatives are uniformly bounded. Partition the slice into $O(1/v)$ intervals of length at most $c v$ with $c$ small. On each interval meeting $|\partial_i F_\Lambda|>v$ the derivative has constant sign and modulus at least $v/2$. There the sublevel set lies in an interval of length at most $4u/v$. Applying \eqref{holder} to each interval conditionally on every other field gives at most $C v^{-1}(u/v)^{\beta_{\rm f}}$ in total. Take $v=u^{\beta_{\rm f}/(2+\beta_{\rm f})}$. Both powers are positive. The finite cover proves the bound for a fixed interval uniformly in its ends.
+
+Finally take \(r=\lceil C_1\log(2/u)\rceil\) so that the error in \eqref{slow:endpoint} is at most \(u\). There are at most \((r+1)^2\) possible intersections with \([-r,r]\). A union bound at \(3u\) and a decrease of the power prove the lemma.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{slow:thm:local}}
+
+Write \(f_*=\min(1,\inf_{\Lambda\ni0}|F_\Lambda|)\), which has a finite negative moment by Lemma~\ref{slow:lem:nonzero}. There is an integer \(M_*\ge1\) with an exponential tail such that for every \(n\ge n_0\) one can find good intervals of length \(2n\) on both sides of the origin, at distances between \(R_n\) and \(2R_n\), where
+\[
+ R_n=\left\lceil M_*n\log(2n)\ee^{2\vartheta n}\right\rceil .
+\]
+Indeed for each fixed integer \(m\) sufficiently large in place of \(M_*\), disjoint tests cost failure probability at most \(2\exp(-c m\log(2n))\) by Section~\ref{sec:interval-input}. Sum over \(n\) and take the first successful \(m\).
+
+Use the two modified cumulative energies from \eqref{slow:cut} at the midpoint cuts and subtract the left one from the right. When an interval is not fully present, use the corresponding endpoint with its exact cumulative energy instead. Denote the centered difference by \(A_n\). In every finite volume we have
+\[
+ \norm{A_n}_\rho\le C\sqrt{R_n},\quad
+ \norm{[H,A_n]}\le C n^2\ee^{-gn},\quad
+ \left|\rho(Z_0^\circ A_n)-F_\Lambda\right|\le C\ee^{-cR_n}.
+\]
+The first estimate uses clustering for the retained energy sum and an \(O(n)\) norm cost at each cut, with \(n^2\le C R_n\). The second follows directly from \eqref{slow:cut}. For the third, the omitted energy terms and both corrections are at distance at least \(R_n-O(1)\), so their covariances are exponentially small after summation.
+
+Let \(P_v=\one_{[-v,v]}(K)\). By the spectral theorem, \(\norm{(1-P_v)A_n}_\rho\le C n^2\ee^{-gn}/v\). Choose the least \(n\) above a fixed threshold with \(C_2 n^2\ee^{-gn}\le f_* v\), where \(C_2\) is sufficiently large. Since \(R_n\) grows exponentially in \(n\), this also makes the covariance error at most \(f_*/4\) by increasing the fixed threshold. Thus Cauchy--Schwarz gives
+\[
+ \sqrt{S_{Z_0}([-v,v])}\,C\sqrt{R_n}
+ \ge |\rho(Z_0^\circ P_v A_n)|\ge f_*/2.
+\]
+Minimality gives \(n\le C\log(\ee/(f_*v))\) and \(\ee^{gn}\le C n^2/(f_*v)\), with constants covering the initial threshold. Hence \(R_n\le C M_* (f_*v)^{-\eta} l_{f_*v}^{1+2\eta}\log(2l_{f_*v})\). Using \(l_{f_*v}\le l_{f_*}l_v\) proves the spectral bound with, for example, \(B=c M_*^{-1} f_*^{3+\eta}\), after absorbing the logarithms of \(1/f_*\). This has a finite negative moment by Cauchy--Schwarz. Integrating the spectral measure against \((\sin(T\omega/2)/(T\omega/2))^2\) gives the second assertion by decreasing \(B\).
+
+For the line, the finite-volume measures converge weakly because their Fourier transforms converge by the local limits of both the Gibbs state and the dynamics, with continuity at zero time. The closed frequency windows retain the lower bounds. Finally, subtracting the projection onto \(H^\circ\) removes precisely \(|F_\Lambda|^2/\norm{H^\circ}_\rho^2\) from the weight at frequency zero. The numerator is bounded by clustering and the denominator is at least \(c|\Lambda|\) eventually by Corollary~\ref{slow:cor:quenched} at \(k=0\). This proves the last assertion.
+
+\begin{corollary}[Transverse spin]\label{slow:cor:transverse}
+For the open transverse Ising chain \eqref{eq:ising} suppose \(|\Gamma_0|\ge b_0>0\). For any fixed real \(x,z\) with \(x^2+z^2=1\), Theorem~\ref{slow:thm:local} holds for \(O=xX_0+zZ_0\) in place of \(Z_0\). The random prefactor can depend on the chosen direction.
+\end{corollary}
+\begin{proof}
+Use \(\operatorname{Cov}_\rho(O,H)\) in Lemma~\ref{slow:lem:nonzero}. At \(\beta=0\) this is \(x\gamma\Gamma_0+zh_0\). At nonzero \(\beta\) the pinned calculation gives
+\[
+ \big(x\gamma\Gamma_0+z(h_0+d_z)\big)
+ \operatorname{sech}^2\!\left(\beta\sqrt{(\gamma\Gamma_0)^2+(h_0+d_z)^2}\right).
+\]
+Neither expression vanishes identically in \(h_0\). The pinning error estimate still holds because \(O\) commutes with the neighboring indicators. The remaining proof only uses the local support, unit norm and the thermal overlap.
+\end{proof}
+
+\section{The thermodynamic limit of the response}\label{sec:bulk}
+
+A closed finite chain cannot sustain a nonzero net current indefinitely. An estimate on diffusion has to survive taking the volume limit first. For a statistically homogeneous chain we now identify this limit in real space and frequency space. We impose stationarity and ergodicity under translations on the joint law of the fields, the local matrices and the choice of density. The individual samples may be inhomogeneous. Keep the Gibbs parameters fixed. For a family of local observables $a_i$, write
+\[
+ C_a(r,t)=\E\left[\rho\big((a_0^\circ)^*a_r^\circ(t)\big)\right]
+\]
+on the line, with thermal centering in each sample. Take $a=q$ for the density or $a=j$ for its current, and set
+\[
+ A_{\Lambda,k}=|\Lambda|^{-1/2}\sum_i \ee^{iki}a_i
+\]
+in the finite chain, using only internal bonds for $j$.
+
+\begin{theorem}[Bulk response and spreading of a fluctuation]\label{th:bulk}
+Under the hypotheses of Theorem~\ref{slow:thm:transport} and the ergodicity assumption above, almost surely on any sequence of intervals through zero with $|\Lambda|\to\infty$, the measures $S_{A_{\Lambda,k}}$ converge weakly for every $k$. Their deterministic limits $S_{a,k}$ satisfy
+\begin{equation}\label{bulk:correlation}
+ \int\ee^{it\omega}\,\dif S_{a,k}(\omega)
+           =\sum_{r\in\mathbb Z}\ee^{ikr}C_a(r,t).
+\end{equation}
+For $0<v,\eta\le1$ and the exponents $\delta$ of Theorem~\ref{slow:thm:transport},
+\begin{align}
+ c\le S_{q,k}(\R)&\le C,\qquad
+ S_{q,k}\{|\omega|>v\}\le C|1-\ee^{ik}|^2v^{-2\delta},\label{bulk:wave}\\
+ 0\le\int_0^\infty\ee^{-\eta t}
+       \operatorname{Re}\sum_{r\in\mathbb Z} C_j(r,t)\,\dif t
+   &=\int\frac{\eta}{\eta^2+\omega^2}\,\dif S_{j,0}(\omega)
+     \le C\eta^{1-2\delta}.\label{bulk:current}
+\end{align}
+The upper bound and the zero limit in \eqref{bulk:current} hold also for the Kubo--Mori inner product. The change in the second spatial moment of the connected density correlation obeys
+\begin{equation}\label{eq:msd}
+ 0\le \sum_{r\in\mathbb Z} r^2
+      \operatorname{Re}\big(C_q(r,t)-C_q(r,0)\big)
+      \le C(1+|t|)^{2\delta}.
+\end{equation}
+At infinite temperature with zero chemical potential and $q_i=Z_i$ a conserved Pauli density, $C_q(r,0)=\mathbf 1_{\{r=0\}}$.
+\end{theorem}
+
+\begin{proof}
+We give some details of the limit because the off-site correlations can have either sign. All local Gibbs expectations have limits as the ends recede, by the endpoint argument in Section~\ref{slow:sec:local}. Finite-range dynamics has the same property on compact time intervals \cite{LR}. More quantitatively, for $|t|\le T$ the connected correlation of two terms $r$ sites apart has modulus at most $C_T\ee^{-c|r|}$ in finite and infinite volume. Truncate the evolved term to a neighborhood of radius $\lfloor |r|/3\rfloor$, using the finite-range commutator bound and averaging over the unitaries outside. The cost is $C_T\ee^{-c |r|}$, and Lemma~\ref{slow:lem:cluster} bounds the remaining correlation. The same truncation, or integration against the boundary interaction, makes the replacement of an interior finite-volume correlation by its infinite-volume value uniformly accurate as both distances to the boundary grow.
+
+For fixed $r,t$ the spatial average of the limiting correlations converges almost surely to $C_a(r,t)$ by the pointwise ergodic theorem, separately to the left and to the right. This also covers intervals containing zero with either end fixed, since a bounded piece has vanishing weight. The finite-volume replacement changes this average by $o(1)$, by first excluding a fixed boundary strip and then increasing its width. Intersect the events for integral $r$ and rational $t$. Since $[H,a_i]$ is bounded uniformly and locally supported, convergence for each $r$ extends to compact time intervals. The summable majorant just proved permits summation with $\ee^{ikr}$ or $r^2$, simultaneously for all real $k$. This gives convergence of the Fourier transforms to the continuous function in \eqref{bulk:correlation}. The continuity theorem for finite positive measures gives the weak limit, including when its mass vanishes.
+
+The masses are uniformly bounded by clustering. Passing to disorder averages gives the two bounds on $S_{q,k}(\R)$ from \eqref{slow:sus}. For the open frequency set in \eqref{bulk:wave} use the lower semicontinuity of its mass and Fatou's lemma in \eqref{slow:wave}. For the bounded continuous kernel in \eqref{bulk:current} use \eqref{slow:laplace} and bounded convergence at each fixed $\eta$. Equation~\eqref{bulk:correlation} and the cosine transform of $\ee^{-\eta t}$ give the stated equality. In particular the time integrand before the exponential factor is bounded in modulus by the total mass.
+
+For the Kubo--Mori version the current commutes with the total charge when a chemical potential is used. On each pair of energy levels contributing to a Hermitian current, the logarithmic mean of the two Gibbs probabilities is the arithmetic mean times
+\[
+ b_\beta(\omega)=\frac{\tanh(\beta\omega/2)}{\beta\omega/2},
+ \qquad b_\beta(\omega)=1\ \text{if }\beta\omega=0 .
+\]
+This follows by dividing the two probabilities, since the charge factors cancel. Thus the finite-volume real autocorrelation with this inner product has the symmetrized measure multiplied by $b_\beta$. This continuous function takes values in $[0,1]$, so convergence and the upper bound follow as before. To identify the spatial sum with this limit, write the thermal pairing as a Gibbs correlation with its first factor replaced by $\ee^{sG}(a_i^\circ)^*\ee^{-sG}$ and integrate in $0\le s\le1$, where $\rho_\Lambda\propto\ee^{-G}$. The imaginary-time expansion in Lemma~\ref{slow:lem:delete} gives uniformly bounded local approximants with exponentially small errors and a limit independent of the ends. The modified factor has zero mean. The same summability and spatial averaging argument therefore applies.
+
+Finally let $P_\Lambda=\sum_{i\in\Lambda} i\,q_i^\circ$, where $i$ denotes the integer position. In the matrix with entries
+$D_{ij}=\rho(q_i^\circ(q_j^\circ(t)-q_j^\circ))$
+every column and every row sums to zero by stationarity and conservation. Expanding $(i-j)^2$ and using stationarity again gives the finite-volume identity
+\[
+ \frac1{|\Lambda|}\sum_{i,j\in\Lambda}(i-j)^2\operatorname{Re}D_{ij}
+  =\frac1{|\Lambda|}\norm{P_\Lambda(t)-P_\Lambda}_\rho^2 .
+\]
+The left side converges to the middle of \eqref{eq:msd} by the summable estimate. For the right side use Fatou's lemma and \eqref{slow:gradient} with $f_i=i/\sqrt{|\Lambda|}$. Its squared gradient norm is $(|\Lambda|-1)/|\Lambda|$. This proves \eqref{eq:msd}.
+\end{proof}
+
+In the Pauli example, preparing the origin up and all other spins at infinite temperature gives a profile of mean magnetizations $C_q(r,t)$ after disorder averaging. Its integral over space equals one by conservation, obtained by taking $k=0$ in \eqref{bulk:correlation}. The second moment in \eqref{eq:msd} has a sign because of the finite-volume identity. An individual entry of the spatial profile need not have one. The frequency estimate \eqref{bulk:wave} gives an independent way of testing diffusion which requires no sign assumption on that profile.

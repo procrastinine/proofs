@@ -1,0 +1,1008 @@
+\begingroup
+\newcommand{\diam}{\operatorname{diam}}
+\renewcommand{\dist}{\operatorname{dist}}
+\newcommand{\op}[1]{\left\lVert #1\right\rVert}
+\newcommand{\trn}[1]{\left\lVert #1\right\rVert_1}
+\newcommand{\vphi}{\varphi}
+\section{Relaxation and response within an ordered phase}\label{sec:pr}
+
+\subsection{What relaxes in a memory?}\label{pr:sec:intro}
+On a square lattice consider a process that at each site reads the
+site itself and its neighbours to the north and east, then replaces
+the central bit by their majority. The readings can be quantum
+measurements in a fixed basis. Make them at independent Poisson
+times and include an arbitrary sufficiently weak finite-range
+Hamiltonian and local dissipation. On the infinite lattice start
+with all bits zero or all bits one. These preparations give distinct
+stationary states in the long-time limit. The difference between
+them can be read at one site. Yet within each phase even an extensive
+change in the dynamics is forgotten exponentially fast once the
+change is switched off.
+
+The question is how to deduce relaxation from error correction.
+A small error probability at one site at each time would still
+allow the same sites to be wrong forever. Instead we need an
+estimate on the probability of seeing errors at many different
+times. The sites to be tested may move, and between tests it must
+be possible to replace any set of cells by the desired state.
+We prove such an estimate and use it to follow a difference of two
+density matrices through the actual evolution. This argument
+requires neither positivity of the difference nor a coupling of
+two quantum trajectories.
+
+In classical discrete time, de Maere and Ponselet~\cite{dmp}
+proved exponential convergence and decay of correlations for
+low-noise probabilistic cellular automata with erosion. In the
+quantum setting our question concerns the uniformity proposed
+by Rakovszky, Gopalakrishnan and von Keyserlingk~\cite{rgvk}.
+One chooses a set of stationary states for each dynamics. Within a
+neighbourhood the corresponding states must relax into one another
+at a common rate, as tested on local observables. We prove this for
+a convex family of ordered states using a fixed local circuit
+architecture or a fixed range and list of local generator supports.
+The topology is specified below. All conclusions about stationary
+states are in infinite volume. There is no assertion of a spectral
+gap, rapid convergence from every initial state, or a classification
+of all stationary states.
+
+\paragraph{Results used.}
+We use the finite graph and packing estimates proved in
+\cref{cr:sec:packing,cr:sec:sync}. We recall their precise content
+where used. The description of local Lindblad generators is in
+the usual finite-dimensional form with a Hamiltonian and jump
+operators~\cite{gks,lindblad}. All bounds below are proved directly
+in finite boxes with a prescribed exterior and then passed to
+infinite volume. The results of~\cite{dmp,rgvk} give context and
+are not needed in the proofs.
+
+\subsection{Dynamics and statements}\label{pr:sec:models}
+
+Fix a finite alphabet with a distinguished symbol $g$. It labels
+an orthonormal basis of each spin. For a deterministic update
+$f$ on a bounded neighbourhood of $x$ containing $x$, call an
+offset set $P$ sufficient if having $g$ at all sites $x+P$
+forces output $g$. We use finitely many nonempty sufficient sets
+$P_j$ and real linear forms $\ell_j$ on $\R^d$. For synchronous
+rules we require
+\begin{equation}\label{pr:eq:sync}
+  \sum_j\ell_j=0,\qquad \sum_j\min_{v\in P_j}\ell_j(v)>0 .
+\end{equation}
+This is the convex-hull criterion for erosion of a finite island
+of errors for a monotone binary rule. Our alphabet may have other
+symbols with arbitrary dynamics when no sufficient set is correct.
+For updates at random times we require
+\begin{equation}\label{pr:eq:async}
+ \sum_j\ell_j=0,\qquad
+ \ell_j(v)\ge1\quad (v\in P_j\setminus\{0\}),\qquad
+ 0\notin P_{j_*}\quad\text{for some }j_* .
+\end{equation}
+For north-east-centre (NEC) majority both conditions hold for
+either value of the stored bit. With sets
+$\{0,e_2\},\{0,e_1\},\{e_1,e_2\}$ take respectively
+$-2x_1+x_2,x_1-2x_2,x_1+x_2$.
+
+Consider the following three implementations on $\Z^d$.
+We use units in which the ideal ring rate is one.
+\begin{enumerate}
+\item In continuous time use a single spin at each site, with
+ideal generator $\sum_x(E_x-\id)$. The channel $E_x$ has Kraus
+operators
+\[
+   \ket{a[x\leftarrow f(a)]}\bra a ,
+\]
+one per neighbourhood word $a$. Thus the input is read in the
+given basis, with only the central symbol updated. Use
+\eqref{pr:eq:async}.
+\item For a circuit, each cell has two spins, in banks $A,B$.
+In the first stage read $A$, writing the result to $B$. In the
+second read $B$, writing to $A$. For each site there is one
+update in each stage, in a fixed bounded-depth local schedule.
+Its ideal Kraus operators on the inputs and target are
+\[
+       \ket{a,f(a)}\bra{a,c}
+\]
+for input word $a$ and old target $c$. Allow additional identity
+gates. Use \eqref{pr:eq:sync}.
+\item A periodically driven generator performs the two stages
+above, in each using the sum of $E_x-\id$ for the corresponding
+two-bank channels, for a duration $u$ per stage. Again use
+\eqref{pr:eq:sync}.
+\end{enumerate}
+The distinguished state of an entire cell is denoted by $G$,
+equal to $\ket g$ or $\ket{g,g}$, and the same letter on a density
+matrix denotes its rank-one projection. The comparison also works
+for different prescribed symbols at different sites and times,
+by using the corresponding bases. For example, a stage can negate
+the output of NEC and one can track the prescribed signs of both
+banks, including the older bank.
+
+\paragraph{Neighbourhood of the dynamics.}
+All supports have fixed bounded diameter, with boundedly many terms
+per cell, and may include additional cells on which the ideal acts
+trivially. In the circuit take channels within $\eta$ in diamond
+norm of the respective ideals. In continuous time take one local
+Lindblad generator within $\eta$ in diamond norm of each ideal
+local generator. Allow additional local Lindblad generators of
+norm at most $\eta$ as well. In particular the difference at
+an update need not generate a positive evolution on its own.
+In original units with ideal rate $\gamma$, the norm bound is
+$\gamma\eta$ and the stage duration is $u/\gamma$.
+Variations in time are allowed, piecewise continuous within a stage
+or a bounded time interval. No environment persists between gates
+or in addition to the specified Markovian degrees of freedom.
+
+Use one pair of stages as a block for the last two models and an
+interval of length $u$ as a block for the first. Write $\Phi_{t,s}$
+for Heisenberg evolution of an observable at block $t$ to block $s$,
+and $\omega\Phi_{t,s}$ for the evolved state. Distances use the
+sup norm. We write $|Y|$ for the number of cells supporting a local
+test $O_Y$.
+
+\begin{theorem}[Uniform relaxation]\label{pr:thm:relax}
+Fix the rule and the local architecture. For the generators choose
+$u$ sufficiently large and fixed. There is $\eta_0>0$ such that
+for $0\le\eta<\eta_0$ the following conclusions hold, with
+$C,c>0$ uniform over the neighbourhood.
+\begin{enumerate}
+\item Given a past sequence of allowed blocks, starting in the
+ordered product arbitrarily far in the past gives a unique limit
+on all local observables, denoted by $\omega_t$ at block $t$.
+Two such preparations, including finite ones, that have the same
+last $n$ blocks satisfy
+\begin{equation}\label{pr:eq:forget}
+    \big|(\omega_t-\omega'_t)(O_Y)\big|
+       \le C|Y|\,\op{O_Y} e^{-cn}.
+\end{equation}
+Here a finite preparation starts in the ordered product before
+or at the beginning of those $n$ blocks. The limiting states
+satisfy $\omega_s\Phi_{t,s}=\omega_t$.
+\item For repeated identical blocks the selected state is stationary
+for the block, with exponential convergence from the ordered product.
+For a time-independent generator it is stationary at all times.
+It is extremal among invariant states. A switch to any other dynamics
+in the neighbourhood gives \eqref{pr:eq:forget} relative to its selected
+state. For NEC there are two distinct such branches, and the switch
+also works for convex mixtures with the same weights.
+\item In a selected state, for local $A_X,B_Y$ there is exponential
+clustering in space and in time. More precisely, with $\Phi^n$
+the $n$-block Heisenberg evolution for a repeated block,
+\begin{align}
+ |\omega(A_XB_Y)-\omega(A_X)\omega(B_Y)|
+ &\le C(|X|+|Y|)\op{A_X}\op{B_Y}e^{-c\dist(X,Y)},\label{pr:eq:spat}\\
+ |\omega(A_X\Phi^n(B_Y))-\omega(A_X)\omega(B_Y)|
+ &\le C_{|X|}|Y|\,\op{A_X}\op{B_Y}e^{-cn}.\label{pr:eq:time}
+\end{align}
+The constants do not depend on the diameter of the individual
+supports. For continuous autonomous evolution the time estimate
+holds at real times with a change of constants.
+\end{enumerate}
+\end{theorem}
+
+
+One can make the one-cell error arbitrarily small by first choosing
+$u$ large when needed and then shrinking $\eta_0$. For NEC this
+separates the two states even if perturbations break the symmetry.
+For a time-independent generator the choice of $u$ is only for the
+proof. Nothing is measured or reset in the evolution defining
+$\omega_t$.
+
+\begin{theorem}[Response]\label{pr:thm:response}
+On the same branch, changing local terms only at distance at least
+$r$ from $Y$ changes $\omega(O_Y)$ by at most
+$C|Y|\,\op{O_Y} e^{-cr}$. On a closed nondegenerate parameter
+interval in the neighbourhood, let the individual gates or local
+generators depend affinely on a real $\lambda$. Then
+\begin{equation}\label{pr:eq:gevrey}
+   \sup_\lambda |\partial_\lambda^k\omega_\lambda(O_Y)|
+      \le C_Y^{k+1}\op{O_Y}(k!)^{d+1}\qquad(k\ge0).
+\end{equation}
+This includes one-sided derivatives at the endpoints. It also
+holds for the infinite past with uniform bounds on the coefficients
+of the individual affine functions.
+\end{theorem}
+
+An autonomous example in \cref{pr:sec:sharp} shows that the order
+$d+1$ in \eqref{pr:eq:gevrey} cannot in general be decreased. The
+derivative estimate uses only exponential local convergence,
+locality and bounds on the local parameter dependence. The essential
+dynamical step is \eqref{pr:eq:forget}.
+
+\subsection{Error estimates with intermediate operations}\label{pr:sec:errors}
+
+Here and through \cref{pr:sec:transport} work on a finite box with
+exterior inputs fixed to the appropriate correct symbol. At the
+boundary use ideal updates with those inputs substituted, dropping
+additional terms crossing the boundary. All estimates are uniform
+in the box.
+
+At block boundaries permit computational-basis measurements on
+any cells and replacements of any cells by $G$ after measurement.
+All choices are predetermined, without feedback. Also permit
+arbitrary channels on a total of $h$ cells counted with multiplicity
+at such boundaries after these operations. This last allowance
+will be useful for correlation functions. A wrong query refers
+to the actual measured value before replacement.
+
+\begin{lemma}[Moving queries]\label{pr:lem:queries}
+For any $k$ queries at different block ends, at any prescribed
+sites, and a preparation from the ordered product,
+\begin{equation}\label{pr:eq:q}
+       \PP\{\text{all queried cells wrong}\}\le C_h b^k ,
+       \qquad C_0=1 .
+\end{equation}
+In the circuit $b$ can be made arbitrarily small. For both
+generator models one may take $b=e^{-c_0u}$ with $c_0>0$
+independent of large $u$, by taking $\eta_0$ sufficiently small
+depending on $u$. An arbitrary length of allowed preparation may
+precede the queries. The same bounds hold with an extra initial
+fraction of a block for the continuous autonomous rule.
+\end{lemma}
+
+We first construct records with a bound on local errors. We then
+explain why a moving query costs a fixed amount even when several
+queries fail from the same disturbance.
+
+\subsubsection{Instruments for the local generators}\label{pr:sec:instruments}
+
+The following observation lets the perturbations change the jump
+operators themselves. Write a local generator as
+\[
+ \mathcal D(\rho)=
+ -i[H,\rho]+\sum_i V_i\rho V_i^\dagger-\tfrac12\{A,\rho\},
+ \qquad A=\sum_i V_i^\dagger V_i.
+\]
+For $\mathcal D^0=E-\id$ take the prescribed Kraus operators of
+$E$ as the $V_i^0$, with $A^0=I$ and $H^0=0$.
+
+\begin{lemma}\label{pr:lem:jumps}
+If $\mathcal D$ is Lindblad and
+$\op{\mathcal D-\mathcal D^0}_\diamond\le\eta\le1$,
+one can choose its representation, padding the ideal list by zero
+operators, so that
+\[
+   \op{H}+\sum_i\op{V_i-V_i^0}\le C\sqrt\eta .
+\]
+The constant depends only on the fixed local dimension and list.
+\end{lemma}
+\begin{proof}
+Vectorize matrices using the Hilbert--Schmidt inner product. Use
+the Choi convention that $\rho\mapsto U\rho V^\dagger$ has matrix
+$\ket U\bra V$. Compress the Choi matrix of the generator to the
+traceless subspace by the orthogonal projection $Q$. The compression
+$M$ is positive, since only the jump map survives projection on
+both sides. It differs from $M^0$ by $O(\eta)$. For the matrix
+of columns $Q\ket{V_i^0}$ choose a polar factorization
+$\sqrt{M^0}\,U$ with $UU^\dagger=I$ on the traceless space, extending
+the partial isometry by using extra columns. Replace these columns
+by those of $\sqrt M\,U$ while retaining the old trace components.
+The resulting $V_i$ differ by $O(\sqrt\eta)$. Indeed if
+$\op{M-M^0}\le a$, operator monotonicity of the square root bounds
+$\sqrt M$ above by $\sqrt{M^0+aI}\le\sqrt{M^0}+\sqrt a I$,
+and conversely.
+
+Subtract the dissipator made from these $V_i$ from $\mathcal D$.
+The remainder has norm $O(\sqrt\eta)$, has zero trace on every
+input and has zero compressed Choi matrix. By Hermiticity its
+Choi matrix is $\ket B\bra I+\ket I\bra B$ with
+$\op B=O(\sqrt\eta)$, by reading the row and column along $I$.
+The trace condition gives $B+B^\dagger=0$, so this is the
+Hamiltonian part with $H=iB$.
+\end{proof}
+
+For a small time step $\Delta$ use Kraus operators
+\[
+       e^{-iH\Delta}\sqrt{I-\Delta A},\qquad
+                         \sqrt\Delta\,V_i .
+\]
+Record the first outcome as no ring and all other outcomes by their
+labels $i$. For the ideal instrument there is an independent ring
+with probability $\Delta$, followed at a ring by the recorded
+update. The diamond distance of the instruments, including the
+classical outputs, is at most $C\Delta\sqrt\eta$. This follows by
+expanding the differences of the individual maps, with the square
+root Lipschitz on matrices within $1/2$ of $I$ by its power series.
+A nonzero operator with a padded label can be given any fixed
+decoding as an update record. Extra weak generators can be used
+without records, by their exponential, at distance $O(\Delta\eta)$
+from the identity.
+
+Apply the instruments in sequence over the local terms at each
+time step, repeating with mesh tending to zero and preserving the
+indicated observation times. After forgetting their records each
+step is $\id+\Delta\mathcal L+O(\Delta^2)$ in a fixed finite box,
+where $\mathcal L$ is the full generator at the sampling time.
+Thus the physical outcome probabilities converge by summing the
+one-step errors using contractivity. Piecewise continuous time
+dependence adds a Riemann approximation error tending to zero.
+We need no convergence of the auxiliary records. For a circuit take
+the ideal recording dilation of each gate and a nearby dilation of
+the perturbed channel from Stinespring continuity~\cite{ksw-tit}.
+Measurement of the fresh environment gives the same ideal labels
+with instrument error $O(\sqrt\eta)$ in diamond norm. Extra ideal
+identity gates need no records.
+
+\subsubsection{Tests in bounded intervals}\label{pr:sec:tests}
+
+To each test assign all operations touching a bounded list of
+cells over at most a fixed number of stages or slots. A test is
+designed so that with these operations ideal it cannot fail except
+by absence of one of a bounded list of rings in an entire interval
+of length $u$. No such exception is needed for circuits. This
+impossibility must hold on each record, even with arbitrary linear
+maps at all other operations. In the tests below it follows from
+incompatible projections onto different basis symbols on a spin
+that has not changed.
+
+An operation belongs to at most $J$ tests, with $J$ a geometric
+constant, and the sum of instrument errors at the operations
+of a test is at most $C(1+u)\sqrt\eta$, using $u=1$ for circuits.
+For $l$ specified tests expand the instruments in their union as
+ideals plus differences. A difference can account for at most $J$
+failures. A missing ring variable also accounts for at most $J$,
+increasing $J$ if necessary. For a fixed choice of differences
+only the tests untouched by them still require missing rings.
+Every ring variable for these tests is generated entirely by ideal
+operations. The no-ring probability is at most $e^{-u}$, by
+multiplication of $1-\Delta$. Under a signed expansion the norm
+cost of selecting any prescribed set of such missing variables
+is at most the product of these bounds times the product of the
+difference norms. Indeed at each such coin we use just the no-ring
+map, and every other undifferenced instrument has norm one with
+records retained. Subsequent restriction to any record event is
+contractive.
+
+Weight each difference and each missing variable by $z^J$ for
+$z\ge1$. Summing over differences and the possible subsets of
+missing variables proves the joint bound
+\begin{equation}\label{pr:eq:localtest}
+ \PP\{\text{all } l\text{ tests fail}\}
+ \le \left[z^{-1}
+     \exp\!\left(Cz^J\big((1+u)\sqrt\eta+e^{-u}\big)\right)\right]^l .
+\end{equation}
+Indeed the weighted factors cover at least $z^l$ in every term
+that survives, and $1+a\le e^a$ bounds each of the two product
+expansions. The $e^{-u}$ term is omitted for circuits. Write
+$\rho$ for a uniform upper bound on the bracket. Take
+$z=e^{u/(2J)}$ for generators and then $\eta_0$ small enough
+to get $\rho\le e^{-c_1u}$ for all large $u$, with fixed
+$c_1>0$. In circuits one can first take $z$ as large as desired.
+If an arbitrary intervention on $h$ cells spoils some tests,
+declare the affected tests failed for free. There are at most
+$C h$ such tests and the bound becomes $\rho^{l-Ch}$.
+
+
+\paragraph{Two banks.}
+Use the value of the newly written spin at the end of a stage if
+measured, and otherwise its central input label at its first own
+ring in the next stage. If needed at the end one may measure all
+new spins, and if a record is missing assign a default. A replacement
+overrides the input value for the following stage. The test at
+$(s,x)$ checks that the new value agrees with the rule on these
+input symbols and, when measured, the older spin agrees with its
+value as an input to stage $s$. It uses operations touching the
+input cells and target in stage $s$ and the cell $x$ in stage
+$s+1$, if present. It requires own rings at the input cells in
+stage $s$ and at $x$ in the following stage when used.
+The centre belongs to the input set.
+
+With these operations ideal, all reads of a given input agree,
+and every write to the target gives the same symbol. At a
+replacement boundary the new symbol being tested must refer to
+the value before replacement. One can always measure it there,
+since a basis measurement immediately before tracing out that
+spin does not change the reduced state. At an arbitrary intervention
+declare incident tests failed without adding a measurement.
+A discrepancy is therefore impossible under the conditions
+required in \eqref{pr:eq:localtest}. On every record use the classical
+comparison that marks all failed tests. Corrective replacements
+can be ignored for the purpose of upper bounding errors, since they
+supply a correct input. A wrong cell at a block query implies one
+of a wrong new symbol, a wrong preceding symbol or a failed test
+there.
+
+\paragraph{Single spin.}
+Divide time into slots of length $u$ ending at the block
+boundaries. For a shorter initial interval, pad on the left
+with ideal dynamics, which fixes the ordered product. A test at
+$(s,x)$ requires an own ring in the current slot and, when present,
+in the previous slot. From the last own ring of the previous slot
+(or the initial value), follow the expected symbol at $x$, changing
+it at each own ring to the output dictated by its recorded input
+and at each corrective replacement to the correct value. Check
+all reads of the symbol after this starting point through the end
+of the current slot, including input reads at its own rings and
+observations. The relevant operations are those touching $x$ in
+the two slots. A failed consistency test in the ideal case is
+impossible, by the successive projections on this spin. Thus
+\eqref{pr:eq:localtest} applies.
+
+For the classical comparison start a failed site-slot with a
+marked update making the cell wrong and ignore its remaining
+rings in the slot. On a passing site-slot keep all its actual
+rings, declaring the cell correct after each ring if some
+sufficient set was correct, and otherwise allowing it to be
+wrong. At other ticks retain the assignment. The assignment
+may underestimate correctness. Induction shows that a cell
+declared correct in a passing slot is read with the correct
+symbol. This also holds on entry from a preceding passing slot
+because the last own ring was present. Entry from a failed slot
+carries the wrong assignment. Thus wrong observations are
+included in wrong assignments. Every site has at least one
+comparison update per slot, either a real ring or the marked
+update at the start. All ticks can be ordered, with separate
+ticks for the artificial updates.
+
+\subsubsection{From errors to moving queries}\label{pr:sec:packing}
+
+\begin{proof}[Proof of \cref{pr:lem:queries}]
+We use the connected-graph lemma of~\cref{cr:sec:sync}.
+For a wrong symbol there is a connected graph through the query
+and $l\ge1$ distinct marks, with $O(l)$ bounded edges in space
+and time for the synchronous rule. For rings and idles under
+\eqref{pr:eq:async} the same conclusion holds with $O(l)$ additional
+groups of parallel vertical runs. In each group one site idles
+for the entire run. After mapping the ticks to their slots and
+collapsing edges with equal endpoints, each such run has bounded
+length, since no site idles for a full slot. Marks remain distinct
+because there is just one possible mark per site-slot. An observation
+at the end of a slot can use its last tick or an added idle tick.
+In the two-bank case one can attach an edge back to the preceding
+stage for a wrong older spin, or use the failed test itself.
+Thus in both models the graph uses a fixed finite set of increments
+and at most $C l$ edges in the coordinates just described.
+
+For each query the number of mark sets of size $l$ obtained
+this way is at most $D^l$. Traverse a spanning tree from the
+query and back, pausing at the marks. If two sets intersect and
+one has size at most $l$ and the other size $l$, their queries
+are at most $C'l$ blocks apart. There is only one query per
+block. Therefore, on joint failure, choosing one set per query
+then keeping disjoint sets greedily in decreasing order of size
+gives sets of total size at least $k/C''$, since each kept set
+can block at most $C''l$ queries including its own. The fixed
+number of forced marks costs a single prefactor $\rho^{-Ch}$ for
+the whole disjoint family. Weight each mark by $\rho^{-1/2}$
+to pay for the size constraint and then drop the disjointness
+restriction in the resulting numerical sum. This gives
+\[
+ \PP\{\text{joint failure}\}
+ \le \rho^{-Ch}\rho^{k/(2C'')}
+         \left(1+\sum_{l\ge1}(D\sqrt\rho)^l\right)^k .
+\]
+Here we used the probability bound before dropping disjointness.
+The exponent of $k$ gives \eqref{pr:eq:q} with the required dependence
+on $u$. The estimates refer to actual outcome probabilities, so we
+can pass to the limit of the mesh for the generator models.
+\end{proof}
+
+\subsection{Following a local difference}\label{pr:sec:transport}
+
+Let $R_x$ be replacement of cell $x$ by $G$, with partial trace
+over the old cell. For a set $S$ write $R_S=\prod_{x\in S}R_x$.
+For an ordering of a finite box $\Lambda$ write $R_{<y}$ for the
+product before $y$. For any trace-zero matrix $M$,
+\begin{equation}\label{pr:eq:tel}
+  M=(\id-R_\Lambda)M=\sum_{y\in\Lambda}D_y M,\qquad
+    D_y=(\id-R_y)R_{<y}.
+\end{equation}
+Each term has $\Tr_y D_y M=0$. We say that it is a difference
+at $y$. It may have arbitrarily large support. When following a
+difference at $x$ through a block with Schr\"odinger channel $U$,
+order the output sites in increasing distance from $x$, with fixed
+tie breaking, and write $D_{y|x}$ for the corresponding map.
+Two estimates for this operation will be used together.
+
+\subsubsection{Distance travelled in a block}\label{pr:sec:lr}
+
+\begin{lemma}\label{pr:lem:distance}
+For $\Tr_x M=0$,
+\[
+    \trn{D_{y|x} U M}\le K(y-x)\trn M,
+    \qquad
+    \sum_{z\in\Z^d}\sqrt{K(z)}\le C(1+u)^d .
+\]
+For circuits $K$ has fixed finite support, and for generators one
+can take $K(z)=2\min(1,e^{C u-|z|_\infty})$, increasing $C$ if
+necessary.
+\end{lemma}
+\begin{proof}
+Replacement of every cell in $S$ gives a matrix of trace norm
+$\trn{\Tr_S M}$. All sites strictly closer to $x$ than $y$ are
+replaced, and $\id-R_y$ has norm at most two. For circuits, if
+$y$ lies beyond the light cone, every observable on the unreplaced
+sites pulls back to an observable acting trivially on $x$.
+
+Here is the corresponding propagation bound for generators. For
+a region $Y$ and a difference at $x$ bound
+$\trn{\Tr_{Y^c}U(t,s) M}$ with $\trn M\le1$. Remove all generator
+terms meeting $x$ and use the resulting evolution up to the first
+insertion of a removed term in Duhamel's identity, with the full
+evolution after it. The term without insertion has zero reduction
+unless $x\in Y$, and norm at most one. An insertion on $X\ni x$
+gives a matrix with zero partial trace over $X$, by trace
+annihilation of the local generator. Telescoping over $X$ alone
+as in \eqref{pr:eq:tel} decomposes it into differences at sites of
+$X$, each of norm at most twice the generator norm. Repeat.
+The total weight for a step is bounded by
+$2\sup_{s,x}\sum_{X\ni x}|X|\op{\mathcal L_X(s)}_\diamond$,
+say $a$, and each step goes at most a fixed distance $r_0$.
+The remainder after $j$ steps is bounded by $a^j(t-s)^j/j!$.
+Weighting each step by $e^{r_0}$ thus gives
+\begin{equation}\label{pr:eq:lr}
+  \trn{\Tr_{Y^c}U(t,s)M}\le
+      \min(1,e^{a e^{r_0}(t-s)-\dist(x,Y)})\trn M .
+\end{equation}
+Take $Y$ to be the cells not replaced before $y$, and $t-s$
+at most $2u$. Summing the resulting square roots inside a ball of
+radius $2Cu+1$ and using the exponential tail outside proves the
+claim.
+\end{proof}
+
+
+\subsubsection{Probability cost along a path}\label{pr:sec:path}
+
+A preparation $\sigma$ below is the density matrix obtained from
+the ordered product by an arbitrary finite allowed past. This
+includes the empty past. At the end of that past allow as initial
+matrix
+\begin{equation}\label{pr:eq:start}
+    M_0=L\sigma R^\dagger,\qquad \op L,\op R\le1 ,
+\end{equation}
+with $L,R$ supported on a set of $h$ cells. The identity on both
+sides gives $h=0$. Apply $D_{x_0}$ in any initial ordering, then
+$n$ successive blocks, each followed by one of the difference
+maps, to get
+\[
+ M_{\bf x}=D_{x_n|x_{n-1}}U_n\cdots
+            D_{x_1|x_0}U_1D_{x_0}M_0 .
+\]
+Here and below the time arguments of the prescribed replacements
+are implicit.
+
+\begin{lemma}\label{pr:lem:path}
+There is a constant $F$ depending only on the dimension of a
+cell such that
+\[
+ \trn{M_{\bf x}}\le
+ \min\left(2\prod_{j=1}^n K(x_j-x_{j-1}),\
+              2 C_h F^n b^{n/2}\right).
+\]
+\end{lemma}
+\begin{proof}
+The first estimate follows from \cref{pr:lem:distance} and
+$\trn{M_0}\le1$. For the second, expand the initial difference
+as the difference of two replacement channels. At each subsequent
+step, with $P_i$ the basis projections on the selected cell and
+index $0$ for the distinguished state of the whole cell, use
+\begin{equation}\label{pr:eq:bad}
+  (\id-R_x)M
+   =\sum_{(i,j)\ne(0,0)}P_i M P_j
+                  -\sum_{i\ne0} R_x(P_i M P_i).
+\end{equation}
+The two terms with both indices zero cancel, and partial trace
+kills the off-diagonal blocks. There are at most $F$ choices per
+step. Each requires a wrong outcome on at least one side.
+
+For one expanded term purify the preparation and dilate each
+channel and each replacement in order, retaining all environments.
+The matrix is the partial trace of $\ket v\bra w$, with the left
+projections on the first vector and the right ones on the second.
+Indeed each channel uses the same isometry on both sides, including
+the replacement when present in \eqref{pr:eq:bad}. Its trace norm is
+at most $\norm v\norm w$ by duality. The squared norms are the
+probabilities of the two specified projection histories, including
+success of the initial contractions in \eqref{pr:eq:start}. Complete
+each contraction to a local instrument by adding a failure
+operator, and bound its success event by the full instrument with
+that outcome forgotten. Each side is then bounded by
+\cref{pr:lem:queries}, retaining just the wrong queries on that side.
+If their counts are $k_L,k_R$, we have $k_L+k_R\ge n$. Thus the
+product of norms is at most $C_h b^{n/2}$. Summing proves the
+claim. Different terms can involve different measurement protocols.
+The proof never assigns a joint distribution to these protocols.
+\end{proof}
+
+This is why the estimates allow replacements as well as measurements.
+The operations inserted by \eqref{pr:eq:tel} and \eqref{pr:eq:bad} send
+discarded cells to the correct state, so each probability has the
+same error bound as in the original dynamics.
+
+\begin{proof}[Proof of the relaxation estimate]
+For $\sigma$ itself, summing over $x_0$ gives the difference
+between $\sigma$ and the ordered product. At every subsequent
+step \eqref{pr:eq:tel} is exact since each incoming difference has
+trace zero. At the last step a test $O_Y$ sees only paths with
+$x_n\in Y$. Use the geometric mean of the two bounds of
+\cref{pr:lem:path} and sum backwards from $Y$. This gives
+\begin{equation}\label{pr:eq:sum}
+ \sum_{{\bf x}:\,x_n\in Y}\trn{M_{\bf x}}\le
+     2\sqrt{C_h}|Y|
+     \left(F^{1/2} b^{1/4}\sum_z\sqrt{K(z)}\right)^n .
+\end{equation}
+For generators the sum is at most polynomial in $u$ while $b$
+decreases exponentially, so the parenthesis is less than one
+for the stated choices. For circuits use the fixed light cone
+and choose $b$ small enough. Comparing each preparation with the
+same ordered product at the start of the last $n$ blocks proves
+\eqref{pr:eq:forget}.
+
+For a time correlation with $\op{A_X}\le1$, start instead with
+$\sigma A_X-(\Tr\sigma A_X)\sigma$, a trace-zero matrix. Use the
+initial telescoping on this difference, applying \eqref{pr:eq:sum}
+to each summand with $h\le|X|$. The resulting trace against $B_Y$
+gives \eqref{pr:eq:time} for finite preparations with the second
+expectation of $B_Y$ taken after the evolution. For a remaining
+fraction of an autonomous block use \eqref{pr:eq:lr} on the final
+difference at $x_n$. The indicator of $x_n\in Y$ in the sum is
+then replaced by $\min(1,e^{C u-\dist(x_n,Y)})$, summable with
+sum at most a constant times $|Y|$.
+\end{proof}
+
+\subsection{Infinite volume and stationary phases}\label{pr:sec:infinite}
+
+We give the limiting arguments, including the spatial bounds used
+for the response. If two dynamics agree out to distance $r$ from
+$Y$, their Heisenberg evolutions of $O_Y$ over $n$ blocks differ
+by at most
+\begin{equation}\label{pr:eq:boundary}
+   C|Y|\op{O_Y} e^{v n-\kappa r}
+\end{equation}
+with uniform positive $C,v,\kappa$. For circuits this follows by
+the exact light cone. For generators use Duhamel's identity on
+the difference, with a single insertion of a difference of local
+terms. On any incoming density matrix the insertion has zero
+partial trace on its support. Telescope over this support as for
+\eqref{pr:eq:lr}, and apply that estimate over the remaining time.
+The spatial sum of $e^{-\dist(x,Y)}$ outside distance $r$ is
+bounded by $C|Y|e^{-r/2}$, and the time factor can be absorbed by
+increasing $v$. This proves \eqref{pr:eq:boundary} by testing
+self-adjoint observables on states and splitting general ones into
+real and imaginary parts. It also works for cutting interactions
+on a boundary, with the fixed interaction range absorbed in $C$.
+Boxes can be compared on the larger box by decoupling the exterior
+of the smaller one. Thus Heisenberg evolutions converge in norm
+on local observables, and extend by contractivity to the
+quasi-local algebra.
+
+\begin{proof}[Completion of the proof of \cref{pr:thm:relax}]
+Pass first to infinite volume for every fixed finite preparation
+and observation time. Bound \eqref{pr:eq:forget} makes preparations
+with starting times tending to $-\infty$ Cauchy on local tests.
+Positivity and normalization give a state and the norm convergence
+just proved gives consistency under evolution. Time translation
+by a block proves stationarity for a repeated block. For an
+autonomous generator one can append any fractional time $s$
+to an ordered preparation of $n$ blocks. By homogeneity in time
+this is equivalent to prepending $s$, which has vanishing effect
+by \eqref{pr:eq:forget} and the initial padding in
+\cref{pr:lem:queries}. This proves full stationarity and convergence
+also at real times. A change between allowed dynamics simply
+amounts to a choice of earlier blocks. A single query gives the
+claimed local order, and \eqref{pr:eq:time} passes to the limit.
+
+For \eqref{pr:eq:spat}, start in the ordered product $n$ blocks
+earlier. Cut the dynamics into disjoint neighbourhoods of $X$
+and $Y$ of radii a third of their separation, dropping a fixed
+additional width if necessary. Expectations factor there.
+Use \eqref{pr:eq:boundary} for the two tests and their product, and
+\eqref{pr:eq:forget} to replace the finite preparation by the limit.
+Choosing $n$ a small fixed fraction of the separation gives the
+claim. Small separations are covered by enlarging $C$.
+
+Finally take the Hilbert space completion of local observables
+for $\langle A,B\rangle=\omega(A^\dagger B)$ after quotient by
+null vectors. Stationarity and the Schwarz inequality for unital
+completely positive maps give a contraction $\Phi$. By
+\eqref{pr:eq:time}, $\Phi^n B$ tends weakly to zero for every local
+$B$ centred in $\omega$, first against local vectors and then
+against all vectors by boundedness. Any invariant state $\nu$
+in a nontrivial convex decomposition of $\omega$ obeys
+$\nu\le C'\omega$, so $|\nu(B)|^2\le C'\omega(B^\dagger B)$.
+It is a continuous functional on this Hilbert space. Invariance
+forces it to vanish on the centred observables, proving
+$\nu=\omega$. The argument works for every positive power of
+the block.
+\end{proof}
+
+The ordered preparation matters. For example, the ideal autonomous
+NEC dynamics fixes each configuration constant along every row.
+Arbitrarily dilute independent wrong rows give translation-invariant
+stationary states with arbitrarily small one-site errors. They are
+even extremal among translation-invariant states, since translation
+in the vertical direction is a Bernoulli shift. Thus small one-site
+errors by themselves cannot characterize the domain of attraction.
+
+
+\subsubsection{Periodic order with relaxation}\label{pr:sec:cycle}
+
+The same estimate gives a simple family of driven examples that
+break discrete time translation. Fix $p\ge2$ and use $p$ bits
+as the symbol in each bank on the square lattice. Apply NEC
+component by component in both stages, with an additional cyclic
+permutation $S$ of the output bits in the second. Both stages read
+the complete input words. The dynamics repeats every two stages,
+one drive period. Given a binary word $v$ with primitive period
+$p$, use the periodic reference at period $j$
+\[
+       (A,B)=(S^jv,S^{j-1}v)
+\]
+at every cell. Two correct input words force the correct output
+word. The proof of \cref{pr:thm:relax} applies in the moving reference
+bases, with constants allowed to depend on $p$.
+
+\begin{corollary}\label{pr:cor:cycle}
+For each $p$ there is a neighbourhood of the driven circuit and
+of the two-bank Lindblad drive with an exact cycle of $p$ states
+$\omega_j\Phi=\omega_{j+1}$, indices taken modulo $p$. Each is
+extremal for $\Phi^p$ and attracts the corresponding preparations
+exponentially on local tests. Their uniform mixture $\bar\omega$
+is extremal for $\Phi$. For any local $A,B$,
+\begin{equation}\label{pr:eq:line}
+ \bar\omega(A\Phi^n B)=
+     \frac1p\sum_j\omega_j(A)\omega_{j+n}(B)+O_{A,B}(e^{-cn}).
+\end{equation}
+In particular a fixed single-cell test has a nonzero spectral
+line at frequency $2\pi/p$ per period.
+\end{corollary}
+\begin{proof}
+Translate the past preparations by one period and use consistency.
+The states are distinct since the projector on each prescribed
+word has expectation bigger than $1/2$ at its phase. The time
+correlation proof of \cref{pr:thm:relax} works between any two phases,
+giving \eqref{pr:eq:line} and extremality for $\Phi^p$. A state
+dominated by a constant times $\bar\omega$ acts continuously on
+the diagonal copy of the observables in the direct sum of the
+$p$ Hilbert spaces used above. Extend that functional to the
+direct sum. Along multiples of $p$ the weak limit of the vector
+for $B$ is the tuple $(\omega_j(B)I)_j$. If the dominated state
+is invariant for $\Phi$, averaging also over the $p$ possible
+remainders gives its value $\bar\omega(B)$, proving extremality.
+On bank $A$ use the diagonal unitary $D$ giving phase
+$e^{2\pi i j/p}$ to the word $S^jv$ and any unit phase to other
+words. By reducing the perturbation size and choosing the duration
+as needed, make the word error at most $a<1/2$. Then
+\[
+  \lim_{N\to\infty}\frac1N\sum_{n=0}^{N-1}
+    e^{-2\pi i n/p}\bar\omega(D^\dagger\Phi^n D)
+   =\left|\frac1p\sum_j e^{-2\pi i j/p}\omega_j(D)\right|^2
+   \ge (1-2a)^2 .
+\]
+\end{proof}
+
+\subsection{Locality and differentiability}\label{pr:sec:smooth}
+
+\begin{proof}[Proof of \cref{pr:thm:response}]
+Compare the two states by ignoring all but the last $n$ blocks
+and starting those blocks in the same product state. Apply
+\eqref{pr:eq:forget} and \eqref{pr:eq:boundary}, taking $n$ a sufficiently
+small fixed fraction of $r$. This proves locality, including when
+the changed region has infinite volume.
+
+For the derivative bound normalize $\op{O_Y}=1$. From the ordered
+product evolve for $n$ blocks in the union of the balls of radius
+$L n$ about the cells in $Y$, with the exterior fixed as above.
+Write $f_n(\lambda)$ for the resulting expectation. Take $L$
+large enough that by the two estimates again
+\[
+   |f_n(\lambda)-\omega_\lambda(O_Y)|\le M e^{-a n}
+\]
+for all real parameters of the given interval. Here $M,a>0$
+are independent of $n,\lambda$. The space-time volume is at most
+$C_Y(n+1)^{d+1}$. In particular for $g_n=f_{n+1}-f_n$,
+\begin{equation}\label{pr:eq:finite}
+  |g_n|\le 2M e^{-a n},\qquad
+  |\partial_\lambda^j g_n|\le 2 V_n^j,\qquad
+  V_n=C_Y(n+1)^{d+1},\quad j\ge1 .
+\end{equation}
+For circuits this follows by placing $j$ differentiated gates in
+the product, with the rest contractive. For a generator use the
+ordered Duhamel integrals with $j$ insertions of the derivative.
+The $j!$ from differentiation cancels the simplex factor, and the
+time integral of the sum of local derivative norms is bounded by
+$V_n$. These estimates are for real parameters only.
+
+Fix $k\ge1$. From any point in the parameter interval take a
+one-sided segment of length
+\[
+       h=\frac{k}{C V_n}\,e^{-a n/(2k)}
+\]
+in the longer direction, with $C$ sufficiently large. To ensure it
+fits when $k$ is large compared with $V_n$, first consider $k\le
+V_n$. By Taylor's formula and \eqref{pr:eq:finite}, the polynomial of
+degree $2k-1$ at the starting point has norm at most
+$(2M+2)e^{-a n}$ on this segment, since
+$2(V_n h)^{2k}/(2k)!\le2e^{-a n}$. After scaling the segment to
+$[0,1]$ the modulus of each coefficient is bounded by $C_1^{2k}$
+times the norm there. For example, interpolation at $m+1$ equally
+spaced points for degree $m$ gives the sum of coefficient bounds
+at most $2^m m^m\sum_{j=0}^m1/(j!(m-j)!)\le(4e)^m$.
+Reading coefficient $k$ and using $k!\le k^k$ gives
+\[
+        |\partial_\lambda^k g_n|\le C_2^{k+1}V_n^k e^{-a n/2}.
+\]
+For $k>V_n$ this same bound follows directly from
+\eqref{pr:eq:finite} since $n\le k$ after taking $C_Y\ge1$.
+Summing these bounds proves uniform convergence of each derivative
+series, including at the endpoints. Finally
+$\sum_{n\ge0}(n+1)^{(d+1)k}e^{-a n/2}\le C_3^{k+1}((d+1)k)!$
+by comparison with an exponential integral. The multinomial
+bound $((d+1)k)!\le(d+1)^{(d+1)k}(k!)^{d+1}$ proves
+\eqref{pr:eq:gevrey}.
+\end{proof}
+
+In particular the first derivative is a convergent linear response.
+For example in continuous autonomous time let
+$\mathcal V_X=\partial_\lambda \mathcal L_X$ in the Schr\"odinger
+picture and let $\tau_t$ be Heisenberg evolution. Then
+\begin{equation}\label{pr:eq:kubo}
+ \partial_\lambda\omega_\lambda(O_Y)
+   =\sum_X\int_0^\infty
+         \omega_\lambda(\mathcal V_X^*\tau_t O_Y)\,dt .
+\end{equation}
+In fact the integrand is bounded by
+$C |Y|\,\op{O_Y}\op{\mathcal V_X}_\diamond
+ e^{-c(t+\dist(X,Y))}$ for fixed interaction range.
+To see this, apply \eqref{pr:eq:lr} after telescoping the
+trace-annihilating insertion over $X$. Independently, decompose
+the insertion on the local matrix algebra into a sum of maps
+$\sigma\mapsto L\sigma R^\dagger$ with contractions on $X$
+and sum of absolute coefficients at most
+$C\op{\mathcal V_X}_\diamond$. This follows by expansion in
+matrix units. The sum is trace-zero so \eqref{pr:eq:sum} gives
+exponential decay in time. This works for a noninteger number of
+blocks by the fractional-time estimates above, with a possible
+initial fractional block before the insertion. A geometric
+interpolation with a sufficiently small weight on \eqref{pr:eq:lr}
+gives the displayed bound. It is uniform also for finite boxes
+and finite ordered preparations. For $f_n$ the first Duhamel
+derivative has the same integrand with the finite evolution and
+with the prepared state at the insertion time. At fixed $X,t$
+these converge by \eqref{pr:eq:forget} and \eqref{pr:eq:boundary}.
+Thus dominated convergence and the derivative convergence already
+proved give \eqref{pr:eq:kubo}.
+
+
+\subsection{A sharp example with a divergent Taylor series}\label{pr:sec:sharp}
+
+We give a translation-invariant, time-independent process in every
+dimension $d\ge1$. It uses just three symbols. It can be read as a
+classical process or implemented by the single-spin generator of
+\cref{pr:sec:models}. The response measured below is a one-site
+occupation probability in the phase selected from the empty state.
+
+A site is empty, occupied with a clean label, or occupied with a
+damaged label. At a rate-one ring use the inputs with offsets
+\[
+        V=\{0,-e_1,\ldots,-e_d\}.
+\]
+The output is occupied if and only if at least two inputs are
+occupied. If occupied, it is clean if and only if every occupied
+input is clean. There are two further independent Poisson clocks
+at each site.
+\begin{itemize}
+\item At a fixed small rate $\alpha>0$ an empty site becomes
+occupied and clean. Already occupied sites are unchanged.
+\item At rate $\lambda\ge0$ a clean site becomes damaged. All
+other sites are unchanged.
+\end{itemize}
+Implement either extra operation by a single-site basis channel
+minus the identity, multiplied by its rate. The diagonal process is
+exactly the one just specified.
+
+The empty symbol satisfies \eqref{pr:eq:async}. Take all faces
+$P_j=V\setminus\{v_j\}$, with $v_0=0$, $v_i=-e_i$. Define
+$\ell_j(v_i)=1$ for $i>0$ with $i\ne j$, and $\ell_i(v_i)=-d$
+for $i>0$. These prescriptions determine linear forms with sum
+zero and $0\notin P_0$. In $d\ge2$ the damaged symbol also satisfies
+\eqref{pr:eq:async}. Use every pair of offsets as a sufficient set.
+For each $v_i\ne0$ set the values of its forms to one on pairs
+containing $v_i$, and to a common negative value on all other
+pairs so that the sum vanishes. There are pairs avoiding zero.
+Thus for $d\ge2$ the example also has two ordered phases, robust
+to weak quantum perturbations.
+
+\begin{theorem}[Sharp derivative order]\label{pr:thm:sharp}
+Choose $\alpha>0$ and $\lambda_0>0$ sufficiently small. Let $f$
+be the stationary probability that the origin is occupied and
+clean in the phase selected from empty, for $0\le\lambda\le\lambda_0$.
+There are constants $c,C>0$ such that
+\begin{equation}\label{pr:eq:sharp}
+ c^{k+1}(k!)^{d+1}
+    \le (-1)^k f^{(k)}(0)
+    \le C^{k+1}(k!)^{d+1}\qquad(k\ge1).
+\end{equation}
+In particular the two-sided polynomial family of generators with
+$\lambda=s^2$ has a smooth local stationary expectation whose
+Taylor series at $s=0$ has zero radius of convergence. The jump
+rate vanishes there. No assertion about a strictly positive lower
+bound on that rate is needed.
+\end{theorem}
+
+\begin{proof}
+The upper bound is \cref{pr:thm:response}. For the lower bound first
+run in the finite boxes and times used to approximate $f$ in its
+proof. Expose all clocks except damage. Occupation is now fixed.
+If the final origin is occupied, trace its label backwards.
+At a rule ring giving occupation include every occupied input.
+An activation of an empty site starts a fresh label with no
+ancestors. At an activation of an already occupied site continue
+backwards through it. Count overlapping time intervals at the
+same site just once. Write $W$ for the sum of the lengths of all
+the occupied intervals thus traced, and put $W=0$ on a vacant
+root. Conditional on this construction, a clean label requires and
+suffices that no damage ring occur on this union. This is the
+Boolean conjunction in the update rule, applied along the finite
+ancestry. Hence the finite approximation is
+\begin{equation}\label{pr:eq:laplace}
+  \E\left[\ind_{\{\text{root occupied}\}} e^{-\lambda W}\right].
+\end{equation}
+
+We show that for every sufficiently large integer $m$, in all
+sufficiently large approximations,
+\begin{equation}\label{pr:eq:droplet}
+   \PP\{W\ge c_1 m^{d+1}\}\ge e^{-C_1 m}.
+\end{equation}
+By translation use a box $Q=\{0,\ldots,m\}^d$ with final
+observation at $w=(m,\ldots,m)$, well inside the approximating
+volume. Work in its last $1+3T$ time units, with $T=K m$ and
+$K$ a sufficiently large constant depending on $d$. During the
+first unit require an activation and no rule ring at each of the
+sites $j e_i$ for $0\le j\le m$ and $1\le i\le d$. Keep the
+corner $0$ free of rule rings for the next $3T$. This costs
+\[
+       [e^{-1}(1-e^{-\alpha})]^{1+dm} e^{-3T}.
+\]
+The axes then stay occupied for the whole interval, since each
+nonzero site there has itself and its preceding neighbour.
+
+During the next $T$ fill the box. For each point away from the
+axes choose two predecessors by decreasing two different positive
+coordinates, one at a time. Once both are permanently occupied,
+the next ring fills the point permanently. Along any path needed
+by this recursion there are at most $dm$ independent exponential
+waiting times of mean one. More explicitly, the two predecessor
+times do not depend on the clock at the point, and sampling in
+increasing coordinate sum gives independent waiting times, one
+per point. The maximum over paths from all points is at most $T$
+with probability at least $3/4$ for large $m$. Indeed there are
+at most $(m+1)^d 2^{dm+1}$ paths and the exponential moment at
+$1/2$ gives the bound $2^{dm}e^{-T/2}$ for each. For $d=1$
+the axes already fill the box.
+
+Now work backwards from $w$ in the last $T$. Throughout the last
+$2T$ the whole box is occupied. At each rule ring at an ancestor
+site within it the ancestry continues vertically through the site
+and also visits all its predecessors in the box. For each site
+of $Q$ choose a fixed decreasing path from $w$. Going backwards,
+the wait at each successive site until its preceding ring has
+the same exponential bound, by independence of the different
+clocks. One can extend the clocks independently outside this last
+interval to compute the probability of fitting inside it.
+No path needs a ring at the corner. A union bound over $(m+1)^d$
+paths gives probability at least $3/4$ of reaching every site
+in time. These rings lie in a separate interval from the filling
+events. Every site now contributes at least the entire intervening
+interval of length $T$ to $W$. Activations of occupied sites have
+no effect on this conclusion. This proves \eqref{pr:eq:droplet}.
+
+Differentiating \eqref{pr:eq:laplace} at zero gives the moments of $W$
+with alternating signs. For each fixed $k$ the derivatives pass
+to the infinite stationary limit by the proof of
+\cref{pr:thm:response}. Taking $m=k$ for large $k$ gives
+$e^{-C_1 k}(c_1 k^{d+1})^k$, proving the lower bound, with the
+finitely many smaller orders covered by decreasing $c$.
+For $f(s^2)$ the coefficient of $s^{2k}$ is $f^{(k)}(0)/k!$,
+whose $2k$-th root is unbounded. Smoothness across zero follows
+from the one-sided Taylor formula for $f$ and all its derivatives,
+or by repeated differentiation of the composition.
+\end{proof}
+
+The singularity comes from an exponentially unlikely occupied
+region. Its influence on a bounded observable is small, but a
+derivative of order $k$ counts $k$ possible placements of damage
+inside its entire ancestry. Exponential relaxation therefore
+coexists with a sharp distinction between smooth and analytic
+response. In particular, an exponentially accurate sequence of
+finite-time expectations on a real parameter interval need not
+be bounded on any common complex neighbourhood.
+\endgroup

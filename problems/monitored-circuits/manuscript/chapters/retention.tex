@@ -1,0 +1,1268 @@
+\chapter{How weak monitoring protects information}\label{sec:retention}
+
+To prove that a memory survives, it is enough to show that the record
+scarcely depends on the input, including its correlations with a
+reference. We first give a bound for gates spread over the ring.
+We then follow information through connected regions and finally
+explain how to use that argument even for a line of qubits.
+
+\section{Quantum information at weak monitoring}\label{sec:ac:weak-quantum}
+
+For Clifford gates a single stabilizer word can witness information
+loss, as we will see in \cref{sec:ac:clifford-weak}. For Haar gates an observable
+evolves into a linear combination of words. One can still use the same
+bounds on propagation in weight, provided one accounts for both
+interference and the probabilities of the measurement outcomes. We do
+this by following differences of unnormalized states. A part that reaches
+small weight is set aside once and subsequently evolves by the physical
+instrument. Its trace norm summed over records can never grow.
+
+\begin{theorem}[Weak monitoring at finite local dimension]\label{thm:ac:weak-quantum}
+Let $d\ge2$ be fixed. In each layer take at least $\lfloor L/2\rfloor$
+and at most $L$ independent gate draws with a common pair law
+$\mu\ge\lambda\mathcal U_L$, $0<\lambda\le1$. Take arbitrary measurement
+masks fixed independently of the gates, each of size at most
+\[
+ m\le 10^{-7}\lambda L/\max(1,\ln d).
+\]
+Use independent Haar gates and a Haar encoder. The same conclusions hold
+for independent unitary two-designs in place of both Haar distributions,
+meaning laws with the same two-copy conjugation averages. For large $L$
+and $T=\lfloor e^{L/500}\rfloor$, the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item For any logical dimension $2\le r\le e^{L/500}$, start with a
+maximally entangled pair of dimension $r$ and encode one member using
+$r$ columns of the encoder. After each $t\le T$ the mean entropy of
+the reference in bits is at least $\log_2 r-e^{-L/200}$.
+\item From the maximally mixed input, with probability at least
+$1-e^{-cL}$ the von Neumann entropy of the register is at least $cL$
+at all $t\le e^{L/2000}$, for an absolute $c>0$.
+\end{enumerate}
+In particular, at both budgets of \cref{def:block-circuit} and
+$0\le\alpha<1$, these conclusions hold for
+$p<10^{-7}(1-\alpha)/\max(1,\ln d)$.
+\end{theorem}
+
+\begin{proof}
+Fix the masks and the number of gates in each layer. Use the orthogonal
+basis of products of the $d^2$ single-site Weyl matrices $X^a Z^b$, where
+$X|j\rangle=|j+1\bmod d\rangle$ and $Z|j\rangle=e^{2\pi i j/d}|j\rangle$.
+A word $x$ of weight $|x|$ has that many nonidentity letters. Put
+$q=d^2-1$, $D=d^L$, and for an operator $Y$ let
+$y(x)=\tr(x^\dagger Y)$. Then
+\begin{equation}\label{eq:weak:norm}
+ \|Y\|_1\le\Big(\sum_x|y(x)|^2\Big)^{1/2}
+      =\sqrt D\|Y\|_2\le\sqrt D\|Y\|_1 ,
+\end{equation}
+where the middle norm is Hilbert--Schmidt. Projections onto sets of
+weights preserve Hermiticity, since taking adjoints preserves weight
+up to phases.
+
+\paragraph{Propagation of squared coefficients.}
+After a gate, conditional on all earlier operations, the mean squared
+coefficients evolve by the symmetric stochastic matrix $P_e$ of the
+preceding subsection with $15$ replaced by $d^4-1$. Indeed the local
+identity is fixed and for each traceless output letter pair the mean
+square is the sum of the nonidentity local input squares divided by
+$d^4-1$, with the outside word fixed. This follows by applying the
+two-copy average to a traceless unitary and its adjoint. For clarity,
+in dimension $n$ this average is
+$(nF-I)/(n^2-1)$, with $F$ the swap, by the two traces as in
+\cref{lem:twirl}. Averaging the pair gives $P_\mu$.
+
+At a measurement the \emph{sum} of the squared coefficients over the
+outcomes evolves by a symmetric substochastic matrix $M_i$. In each
+fixed outside word it kills letters with $a\ne0$ and replaces all
+$d$ squares at $a=0$ by their average. Indeed for outcome $j$ the
+new coefficient at $Z^b$ is
+$d^{-1}\sum_{l=0}^{d-1} e^{2\pi i j(l-b)/d}y(Z^l)$ and the other
+coefficients vanish. Parseval proves the assertion. Thus for a segment
+of operations interrupted by any prescribed weight projections, the
+matrix product propagates the expected squares summed over all its
+records. No independence of measurement outcomes is needed.
+
+Put $A=\lceil L/250\rceil$, $B=\lfloor73L/100\rfloor$ and denote by
+$P$ projection onto the band $[A,B]$. Two estimates used above continue
+to hold.
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\|P P_\mu P\|_{2\to2}\le1-\kappa_0\lambda$,
+$\kappa_0=3.8\cdot10^{-4}$. In the Schur test of
+\cref{lem:ac:band-norm} the conditional probability of moving up when
+one end is occupied is $q/(q+2)$, and of moving down when both ends are
+occupied is $2/(q+2)$. The same test improves as $q$ increases.
+\item For a segment with $s$ measurements the total matrix weight from
+a fixed word of weight $B$ to all words of weight $A$ is at most
+$|W_A|q^{-B+s}$, where $W_A$ denotes the words of weight $A$.
+As in \cref{lem:ac:orbit}, arbitrary permutations of nonzero letters
+at unmeasured sites preserve the product and the terminal set. Each
+orbit in question has size at least $q^{B-s}$ and the column sums
+are at most one.
+\end{enumerate}
+
+\paragraph{Transmission through the band.}
+Consider a segment of $u$ gates and $s$ measurements. Project after
+each operation onto weights strictly between $A$ and $B$, except for
+a final projection onto weight $A$. Start from the weight-$B$ part of
+an arbitrary operator $Y$. If $p_*$ bounds the sum of the resulting
+matrix weights to $W_A$ from any starting word of weight $B$, the
+expected sum of the final trace norms over records is at most
+\begin{equation}\label{eq:weak:segment}
+ (d^s D p_*)^{1/2}\|Y\|_1 .
+\end{equation}
+Use \eqref{eq:weak:norm} at the two ends and Cauchy--Schwarz over the
+at most $d^s$ records and the random gates. In particular the initial
+projection costs only a restriction on squared coefficients.
+
+For all such segments the prefactor in \eqref{eq:weak:segment} is at
+most $e^{-0.03L}$ for large $L$. Here are explicit margins. Write
+$h_d=\max(1,\ln d)$. Since the segment contains all gates preceding
+each batch of measurements except possibly the first,
+$s\le10^{-7}\lambda(L+3u)/h_d$. If $\lambda u\ge10^4 h_d L$, use (i)
+and $\|M_i\|_{2\to2}\le1$ to obtain
+$p_*\le |W_A|^{1/2}(1-\kappa_0\lambda)^u\le D e^{-\kappa_0\lambda u}$.
+Then $(2L+s)\ln d-\kappa_0\lambda u\le-L$.
+Otherwise $s\le0.003001 L$ and we use (ii). Put $a=1/250$.
+The binomial bound gives
+\[
+ L^{-1}\ln(d^sD p_*)\le 1.003001\ln d+
+ H(a)+(a-0.73+0.003001)\ln q+o(1)<-0.06 ,
+\]
+where $H(a)=-a\ln a-(1-a)\ln(1-a)<0.0261$ and
+$\ln d/\ln q\le\ln2/\ln3$. All estimates allow the rounding in $A,B$.
+
+We also need segments starting at the encoder. Let $X_0=W X_* W^\dagger$
+where $X_*$ is a fixed traceless Hermitian input with $\|X_*\|_1\le1$.
+The mean square of each nonidentity coefficient is at most
+$D/(D^2-1)$ by the same two-copy formula. For a segment starting with
+the projection onto the open band $(A,B)$ the expected terminal sum of
+trace norms is again at most $e^{-0.03 L}$. For a long segment use (i)
+as before, which works from any starting weight in the band. For a short
+one use the column sums to bound its square by
+$d^s |W_A|D/(D^2-1)$. The same estimate with $s=0$ and
+$\sum_{j\le A}|W_j|$ in place of $|W_A|$ bounds the square of the
+expected trace norm of the initial projection onto weights at most $A$.
+
+\paragraph{Only charge the first arrival.}
+Let $\Phi_n$ be the $n$th elementary gate or measurement on operators,
+keeping separate blocks for all records, and use $\|\cdot\|_1$ on
+this direct sum. Each $\Phi_n$ contracts this norm on Hermitian inputs
+by positivity and trace preservation. Let $Q$ project in each block onto
+weights greater than $A$, and define
+\[
+ Y_0=Q X_0,\quad Z_0=(I-Q)X_0,\qquad
+ Y_n=Q\Phi_nY_{n-1},\quad Z_n=(I-Q)\Phi_nY_{n-1}.
+\]
+Thus $\|Y_n\|_1\le1+\sum_{j=0}^n\|Z_j\|_1$. We claim
+\[
+ \E\|Z_n\|_1\le e^{-0.03L}
+   \Big(1+\sum_{j=0}^{n-1}\E\|Y_j\|_1\Big).
+\]
+Indeed all operations change weight by at most one on nonzero matrix
+entries of their linear actions. Thus $Z_n$ arrives at weight $A$ for
+$n>0$. Insert resolutions into weights and group the terms by the
+\emph{last} earlier visit to $B$. With no visit the initial segment
+estimate applies. For a last visit at $j$, project $Y_j$ onto $B$ and
+use the segment estimate from $j+1$ to $n$, separately on each existing
+record and conditionally on the past. The intermediate projections are
+exactly those of \eqref{eq:weak:segment}. This groups amplitudes before
+squaring, so interference within a segment is included. The triangle
+inequality between groups proves the claim.
+
+Up to $N\le 2LT$ elementary operations, it follows that
+$U=\sum_{n=0}^N\E\|Z_n\|_1\le(N+1)^2 e^{-0.03L}(1+U)$.
+In particular $U\le e^{-0.024L}$ for large $L$. Restoring the discarded
+parts by linearity gives
+\[
+ \Phi_N\cdots\Phi_1 X_0
+   =Y_N+\sum_{j=0}^N\Phi_N\cdots\Phi_{j+1}Z_j.
+\]
+Taking the trace on the register kills $Y_N$ in every block. By contraction
+we have therefore proved the following uniform estimate on the information
+in the measurement record, writing $K_m$ for its Kraus operator,
+\begin{equation}\label{eq:weak:record}
+ \E\sum_m|\tr(K_m W X_* W^\dagger K_m^\dagger)|\le e^{-0.024L}.
+\end{equation}
+
+\paragraph{Entanglement and the register.}
+Write $V$ for the $r$ columns of $W$ and
+$B_m=(V^\dagger K_m^\dagger K_m V)^{\mathsf T}/r$,
+$p_m=\tr B_m$. Apply \eqref{eq:weak:record} to half the difference
+of two logical basis projectors, and to the real and imaginary Hermitian
+parts of each off-diagonal matrix unit, all of trace norm one. Bounding
+the trace norm by the sum of absolute entries gives
+\[
+ \E\sum_m\|B_m-p_m I/r\|_1\le C r e^{-0.024L}.
+\]
+For the diagonal use the average of the differences from all other
+diagonal entries. Thus the mean largest eigenvalue of the conditional
+reference state, with the Born weights $p_m$, is at most
+$1/r+C r e^{-0.024L}$. The entropy is at least minus the base-two
+logarithm of the largest eigenvalue, so Jensen proves (a).
+
+The conditional register has the same nonzero spectrum. Averaging the
+encoded input $VV^\dagger/r$ over $W$ gives $I/D$, since the first
+moment also agrees with Haar measure. Convexity of the largest eigenvalue
+applied to each unnormalized output shows that the same bound holds for
+the maximally mixed input. Take $r=\lfloor e^{L/500}\rfloor$ and use
+Markov's inequality with threshold $e^{-L/1000}$, then sum over
+$t\le e^{L/2000}$. This gives (b). The ring assertion follows from
+\cref{lem:ac:ring-law}.
+\end{proof}
+
+\begin{corollary}[Dependence on the memory test]\label{cor:ac:entropy-regimes}
+At half budget and $0\le\alpha<1$, for every fixed $d\ge2$, the time for
+the mean reference entropy of the Haar circuit to fall below any fixed
+level in $(0,1)$ is $e^{\Theta(L)}$ on an interval of weak positive
+measurement rates and $\Theta(\ln L)$ on an interval of strong rates.
+At every fixed $0<p<1$ the exact purification time has mean and fixed
+quantiles $e^{\Theta(L)}$.
+\end{corollary}
+
+\begin{proof}
+Use \cref{thm:ac:weak-quantum,thm:ac:haar-gap} and
+$S(t)\le\Pr(\tau>t)$. The latter probability falls below any fixed
+level by $e^{CL}$ by \cref{lem:ac:fatal}.
+\end{proof}
+
+The two intervals give distinct behaviours without requiring monotonicity
+in the measurement rate. The proof identifies neither a unique intervening
+critical rate nor a critical exponent for the finite-dimensional entropy.
+
+\section{Entropy throughout the percolating phase at sufficiently large fixed dimension}\label{sec:ac:contour}
+
+The error in a two-copy estimate on the entire space-time volume can grow
+with the number of layers, even when quantum information is well protected.
+We now bound the error by summing over boundaries between the input and
+output. The dimension required by the argument depends on the distance
+from the transition, but it stays fixed as the ring and time grow.
+
+\begin{theorem}[Exponential entropy time at fixed dimension]\label{thm:ac:contour}
+Consider either of the following circuits with the exact gate and
+measurement budgets, Haar gates and a Haar encoder.
+\begin{enumerate}[label=(\roman*),nosep]
+\item The circuit of \cref{def:block-circuit} with $\alpha>1$, either
+budget and $0<p<\pH(g)$.
+\item The nearest-neighbour circuit with gate density $g>0$ and
+$0<p<1-e^{-g}$.
+\end{enumerate}
+For each such choice of parameters there are $d_0<\infty$ and $a,b>0$
+such that at every fixed $d\ge d_0$, for all sufficiently large $L$,
+\begin{enumerate}[label=(\alph*)]
+\item a reference of dimension $2\le r\le e^{aL}$ maximally entangled
+with a logical system encoded by $r$ columns of the encoder has mean
+entropy at least $\log_2 r-e^{-bL}$ after every $t\le e^{aL}$,
+\item from the maximally mixed input, with probability at least
+$1-e^{-bL}$ the von Neumann entropy of the register is at least $bL$
+at all $t\le e^{bL}$.
+\end{enumerate}
+The lower bounds hold also for independent unitary two-designs as in
+\cref{thm:ac:weak-quantum}. In particular at sufficiently large fixed
+dimension the time for the mean entropy of the reference qubit to reach
+any fixed level in $(0,1)$ is $e^{\Theta(L)}$.
+\end{theorem}
+
+Above the respective thresholds, at every fixed $d$ the Haar reference
+entropy time is $\Theta(\ln L)$. The lower bound follows from the
+untouched wires in the proof of \cref{thm:ac:haar-gap}. The upper bound
+uses $S(t)\le\Pr(\tau>t)$ and \cref{thm:ac:haar-strong} in (i). In (ii)
+one can dominate the exact graph by independent nearest-neighbour
+percolation with slightly larger gate density and unmeasured probability,
+still subcritical, except with probability $O(t e^{-cL})$ by the
+one-layer coupling. The cluster radius bound of \cref{ext:ac:gm} gives
+$CL e^{-ct}$ up to this error for $t<L/4$, by starting at each bottom
+vertex and stopping on leaving a box of radius $t-1$. Thus at every
+fixed rate strictly on either side, the large-dimension phase prediction
+holds for all sufficiently large finite dimensions. This does not assert
+uniformity up to the critical rate.
+
+\paragraph{Strategy.}
+McGinley, Ho and Malz~\cite{mcginley-ho-malz} bound information obtained
+by local measurements in a two-dimensional state by expanding their
+channels around depolarization and grouping terms by separating walls.
+We use this idea for the measurement record of a circuit. Two features
+are different here. At a gate the measured vector is a unitary in its
+Choi representation, so we compute its centered second moment directly.
+Also the graph need not be planar. We draw the walls on an auxiliary
+square grid and use paths in the circuit to test the change of sign
+across each wall. Other gates, including those crossing the grid over
+arbitrarily long distances, can be summed out.
+
+\subsection{The local estimate}
+
+Fix a geometry and keep the whole wire graph, including measured segments.
+Write $A,C$ for its input and output vertices, each common to all wires
+at its end. Call a wire edge intact if there is no measurement on it.
+As in \cref{lem:cut-bound}, repeated measurements on one segment give
+one common outcome. Put one $d$-dimensional system at each end of every
+edge. For each record $m$ of the $M$ measured segments prepare the product
+over edges of the following states,
+\[
+ \frac1{\sqrt d}\sum_i |ii\rangle\quad\text{on an intact edge},\qquad
+ |jj\rangle\quad\text{on a measured edge of outcome }j.
+\]
+Let $\rho_m$ be the resulting pure density matrix. At a gate $U$ let
+$|u\rangle=d^{-1}\sum_{i,j}\overline{U_{ji}}\,|i,j\rangle$, with
+$i,j$ now indexing the two inputs and the two outputs. Write
+$T_U=d^4|u\rangle\langle u|$. Take $X_*$ traceless Hermitian with
+$\|X_*\|_1\le1$, $X=WX_*W^\dagger$ and $D=d^L$. Contraction gives
+\begin{equation}\label{eq:ct:choi}
+ \tr\left[\rho_m\left(D X^{\mathsf T}_A\otimes
+              \bigotimes_U T_U\otimes I_C\right)\right]
+       = d^M\tr(K_m X K_m^\dagger).
+\end{equation}
+Indeed intact edges equate indices, and fixed outcomes put the
+corresponding bra and ket at a cut. With $n$ gates there are $L+2n-M$
+intact edges, each contributing $d^{-1}$ to the density contraction,
+and the gate factors contribute $d^{2n}$. Thus averaging the absolute
+left side over \emph{uniform} records gives the sum of absolute values
+on the right without $d^M$. This identity is used only with unnormalized
+matrices.
+
+Expand $T_U=I+(T_U-I)$, calling these choices $+$ and $-$, respectively.
+Assign $A$ sign $-$ and $C$ sign $+$. For a set of sign assignments
+$\mathcal I$ write $X_m(\mathcal I)$ for their sum in
+\eqref{eq:ct:choi}, before taking the absolute value.
+
+\begin{lemma}[Cost of specified signs]\label{lem:ct:cost}
+Fix the signs of some gates, leaving all others unrestricted, and let
+$\mathcal I$ be these assignments. If $s$ specified gates are negative
+and $j$ distinct intact edges have specified opposite signs at their
+ends, including the fixed terminal signs, then
+\[
+ \E_{U,W}|X_m(\mathcal I)|\le
+   (1-D^{-2})^{-1/2}(1-d^{-4})^{-s/2}d^{-j/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+By the two-copy average, for every matrix $B$ on the legs of a gate,
+\[
+ \E T_U=I,\qquad
+ \E|\tr((T_U-I)B)|^2\le (1-d^{-4})^{-1}\|B\|_2^2.
+\]
+To check the normalization put $n=d^2$ and use a Hermitian orthonormal
+matrix basis $P_a$ in dimension $n$ with $P_0=I/\sqrt n$. In the
+product basis $P_a\otimes P_b^{\mathsf T}$ the centered coefficients
+vanish if either index is zero. Otherwise they are
+$n\tr(P_b U P_a U^\dagger)$, with covariance
+$n^2\delta_{ac}\delta_{be}/(n^2-1)$ for indices $(a,b),(c,e)$,
+by \cref{lem:twirl}. Likewise the functional for $D X^{\mathsf T}$
+has squared norm into mean square at most
+$D^2\tr(X_*^2)/(D^2-1)\le(1-D^{-2})^{-1}$.
+
+Sum out the unrestricted signs, restoring the positive $T_U$. For fixed
+gates there, applying these effects and tracing the specified positive
+vertices leaves a positive matrix on $A$ and the specified negative gates.
+Its trace has mean one, since all restored effects have mean identity.
+Each of the $j$ edges contributes an independent $I/d$ tensor factor
+to this matrix, because the other half of the pair was traced at a
+specified positive vertex. Its Hilbert--Schmidt norm is therefore at most
+$d^{-j/2}$ times its trace. Conditional on this matrix, tensor the preceding
+mean-square bounds on the remaining independent labels and use
+Cauchy--Schwarz. Averaging its trace proves the claim.
+\end{proof}
+
+\subsection{A grid inside the connections}
+
+Use a square grid of $n$ cyclic columns and $h$ rows, with two extra
+vertices at the bottom and top, each joined to every vertex of the adjacent
+extreme row. Draw it on a sphere by capping the cylinder. Its dual has
+degree at most four. Map the two caps to $A,C$ and each grid site to
+a gate or a terminal. Some grid bonds may be declared bad. For every
+other bond require a path of at most $K$ intact wire edges joining its
+images, allowing a zero-length path when they agree. Suppose also that
+each intact wire edge occurs in the paths of at most $B_0$ bonds.
+
+\begin{lemma}[Boundaries on the grid]\label{lem:ct:grid}
+Suppose every connected set of $m\ge n$ dual edges contains at least
+$m/2$ edges dual to bonds which are not bad. For $d$ sufficiently large
+depending only on $K,B_0$,
+\[
+ \E\sum_m |\tr(K_m X K_m^\dagger)|
+     \le C\big[\exp(C n(h+1)e^{-n})-1\big] .
+\]
+Here the summation variable on the left is a record, and the expectation
+is over the labels and encoder for a fixed geometry and grid.
+\end{lemma}
+
+\begin{proof}
+Pull gate signs back to the grid. The dual edges across sign changes
+have even degree at each dual vertex. Each connected component separately
+has this property and therefore crosses every primal cycle evenly,
+since the faces generate cycles modulo two on the sphere. In particular
+each component has the same intersection parity with every primal
+path between the caps. At least one component has odd parity, because
+the two terminal signs differ. Each such component has at least $n$
+edges by the $n$ edge-disjoint column paths.
+
+Take the union over the events that a given odd component occurs as an
+\emph{entire connected component}, and use inclusion-exclusion before
+taking absolute values. In a consistent intersection the components
+are edge-disjoint. If they contain $l$ edges in total, imposing them
+requires only specifying changes or agreement across the bonds dual to
+edges incident to their dual vertices. This uses at most $16l$ primal
+vertices. Sum over at most $2^{16l}$ choices of their signs, always
+dropping inconsistent choices on repeated images. All other gate signs
+are free. Among these $l$ changes choose at least $l/2$ on good bonds.
+
+For each chosen change we know opposite signs at the ends of a path
+of length at most $K$. To enforce an actual change on the path write
+the signs as numbers $0,1$. Their difference, in the order giving $1$,
+telescopes along the path. Each increment is the indicator of $(0,1)$
+minus that of $(1,0)$. Multiplying by this identity costs at most $2K$
+terms per path and fixes at most two additional signs. In every nonzero
+term at least $l/(2B_0)$ distinct intact wire edges have specified opposite
+signs. This step permits paths that share edges and gates. By
+\cref{lem:ct:cost} the expected absolute contribution of the intersection
+at each fixed record is at most
+\[
+ 2\left[2^{16}(2K)(1-d^{-4})^{-9}d^{-1/(4B_0)}\right]^l .
+\]
+There are at most $C n(h+1)16^j$ connected dual edge sets of size $j$,
+by walking twice over their edges from some dual vertex. Choose $d$
+so that 16 times the bracket is at most $e^{-1}$. Sum first over
+single components of size at least $n$, and then over unordered
+families, bounding the sum for $a$ components by the $a$th power
+divided by $a!$. Average over uniform records as in \eqref{eq:ct:choi}.
+\end{proof}
+
+\begin{lemma}[Construction from rectangle crossings]\label{lem:ct:routes}
+In both cases of \cref{thm:ac:contour} there are constants $K,B_0,c,C>0$
+such that, for large $L,t$, with failure probability at most
+$CL(t+1)e^{-cL}$ the geometry admits the grid of \cref{lem:ct:grid}
+with $n\ge cL$ and $h\le t+1$.
+\end{lemma}
+
+\begin{proof}
+\emph{A finite range.}
+In case (i) use \cref{lem:ac:truncation}. In addition to the vertical
+crossing estimate, the same finite-range product field has horizontal
+crossings of a rectangle of $u$ columns and $s$ rows, between its
+leftmost and rightmost $R_0$ columns, except with probability
+$C(u+1)e^{-cs}$. Indeed Step~7 there permits all four coarse directions.
+In Step~8 put the initial seeds to the left of the rectangle and the
+target seeds to its right, keeping the explorations within its $s$ rows.
+There are order $s/H_0$ transverse coarse sites and $O(1+u/W)$
+longitudinal ones, with constants from that proof. The same closed-path
+count applies. The part between the last exit from the left exterior
+and the first arrival at the right exterior has endpoints within $R_0$
+of the sides, since jumps are at most $R_0$. Widths at most $2R_0$
+will not be needed. In case (ii) use independent horizontal probability
+$1-e^{-g'}$ and vertical probability $v'<1-p$ with $g'<g$ and
+$e^{-g'}<v'$. Both estimates follow from planar duality and
+\cref{ext:ac:gm}, as in \cref{lem:ac:nn-crossing}, with $R_0=1$.
+
+In both cases there is room to add a second independent field of
+nearest-neighbour horizontal bonds at a fixed small positive density,
+and still couple the union into the row graph, except with probability
+$Ct e^{-cL}$. Indeed use a Poisson number of gates with mean $g''L$,
+$g'<g''<g$, and the smaller Bernoulli set of unmeasured sites, as
+in \cref{lem:ac:coupling}. The excess nearest-neighbour intensity is
+bounded below by a positive constant. Reserve the second field for
+joining crossings. Use rows $1,\ldots,t+1$, adding independent horizontal
+bonds at row $t+1$ for construction purposes only. No such bond will
+be used in a path.
+
+\emph{Routes.}
+Partition the ring and these rows into intervals of lengths in $[N,2N]$,
+where $N$ is a sufficiently large fixed integer. The products of these
+intervals are the grid sites. We describe local success tests whose
+failure probabilities tend to zero as $N\to\infty$.
+In each cell take a vertical crossing in the middle third of its columns
+by the first field. Stop at the first arrival on the last row. Fix a
+deterministic choice of every path used here. In the middle third of
+the rows take disjoint horizontal strips of height $\lfloor\sqrt N\rfloor$
+and require horizontal crossings of them. The failure probability for
+any of these requirements tends to zero by the two rectangle estimates.
+
+A horizontal crossing in a strip can be joined to the vertical path
+with probability bounded below, conditional on all first-field choices.
+Indeed draw horizontal jumps as straight segments. The horizontal path
+reaches both sides of the middle third, and the vertical one has a
+subpath across the strip. Hence they meet geometrically by the rectangle
+crossing property of curves (\cref{ext:planar}(a)). The meeting is at a vertex or on horizontal
+segments, since vertical steps have length one and times are integer.
+There are vertices on the two paths on the same row within $2R_0$ of
+one another. The extra nearest-neighbour bonds join them with probability
+bounded below. The trials for different strips use disjoint rows.
+Take one successful strip and choose as representative a gate of its
+horizontal crossing, in the cell. This makes the representative connected
+to the vertical path. The representative can be chosen using the first
+two fields and, when a row bond has several gates, a fixed rule for
+choosing a gate. Use $A$ as a default if construction fails.
+
+For a pair of horizontal neighbours use the same strips across the
+union, this time joining a single horizontal crossing to both vertical
+paths. For a vertical pair use a vertical crossing of the union in the
+middle third of its columns. Within each cell use a strip crossing
+joining the new path and the old vertical path. In each test, conditional
+on the first field, the probability of joining both paths in a given
+strip is bounded below by a fixed positive number, even if the two
+sets of extra bonds overlap. The tests for different requested connections
+need not be independent. A union bound gives a failure probability tending
+to zero for each bond. For a cap the adjacent vertical path itself reaches
+the first or last row. The only paths reaching row $t+1$ are vertical
+crossings stopped on first arrival. In particular all the connections
+used are physical.
+
+Lift the resulting row paths along the wires as in \cref{lem:row-graph}.
+A row vertex allows movement along a whole site during the gates of
+that layer, including through gates not used to form the product field.
+One may thus join the chosen gate vertices by intact wires inside the
+one or two cells in question, including the wire to the terminal in
+the case of a cap. A gate to a distant partner on the way can be passed
+on the same site. Require also that the number of actual gate incidences
+in each cell used be at most $C_0 N^2$. Then after removing loops the
+paths use at most $K=C_1 N^2$ wire edges. Moreover an intact edge used
+by such a path has its wire in the spatial interval of a cell used and
+its two endpoint times within the time intervals used, allowing the
+adjacent terminal. This gives an absolute bound $B_0$ on the number of
+routes using any one edge. In particular the possible presence of
+a distant partner at a gate does not require charging a wire edge in
+that partner's cell.
+
+\emph{Control of bad bonds.}
+Declare a grid bond bad when any of its required tests fails. Ignoring
+the gate count test for a moment, tests on pairs of cells with disjoint
+neighbourhoods use independent finite-range product variables. In any
+set of $j$ grid bonds one can choose at least $j/C_2$ with disjoint
+neighbourhoods by a greedy choice, also at the caps where each test
+uses only its own cell. Thus the probability of joint failure of these
+local tests is at most $\epsilon_N^{j/C_2}$ with $\epsilon_N\to0$.
+For the count test, in any set of $l$ distinct cells the total number
+of incidences has exponential moment at argument one at most
+$\exp(C_3 lN^2)$. Indeed each independent draw contributes $0,1$ or
+$2$ and the sum of its means over draws is at most $C lN^2$ by the
+uniform single-site marginals. Therefore the probability all $l$
+counts exceed $C_0N^2$ is at most $e^{-lN^2}$ for large $C_0$.
+The coupling need not make the two kinds of tests independent. If all
+$j$ bonds are bad, at least half fail the first kind of test or at least
+half touch cells failing the count test. At most four grid bonds touch
+a cell. Summing over the choices gives a bound $\delta_N^j$ with
+$\delta_N\to0$, apart from the one global coupling failure.
+
+For a connected dual set of $m\ge n$ edges, the probability that at
+least half correspond to bad bonds is therefore at most
+$2^m\delta_N^{m/2}$ off that global failure event. Choose $N$ so that
+$32\sqrt{\delta_N}<1/2$. The same connected-set count as in
+\cref{lem:ct:grid} now gives the claimed bound.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:ac:contour}]
+Combine \cref{lem:ct:grid,lem:ct:routes}. On exceptional geometries use
+$\sum_m|\tr(K_m X K_m^\dagger)|\le\|X\|_1\le1$ by contraction.
+For $t$ up to $e^{a_0 L}$ with $a_0>0$ small this gives the bound
+\eqref{eq:weak:record} with $e^{-c_0 L}$ in place of $e^{-0.024L}$
+for some $c_0>0$. For the bounded times before the construction applies,
+one can extend the record by extra layers and use the triangle
+inequality upon marginalizing. The last paragraph of the proof of
+\cref{thm:ac:weak-quantum} gives (a) and (b) on choosing $a,b$ small
+compared with $a_0,c_0$. For the upper bound on the entropy time use
+\cref{lem:ac:fatal}. For a general fixed nearest-neighbour gate density
+$g>0$, the same proof uses the block probability bound
+$(2^{-1}(p^2/4)^g)^{r_0L}$ with $r_0=\lfloor2/p\rfloor+1$.
+\end{proof}
+
+\subsection{When pairs are spread over the ring}\label{sec:ct:diffuse}
+
+For $\alpha<1$ the gates within any fixed range have vanishing density.
+Instead of finding short routes between neighbouring boxes, we use a
+large set of sites in every two layers. We will show that the sign
+taken by most of their representatives can change only across a linear
+number of intact wires. This gives the following extension to the two
+budgets, including arbitrarily strong fixed monitoring.
+
+\begin{theorem}[Long retention at every fixed rate below one]\label{thm:ct:diffuse}
+Suppose each site is in a draw with probability $2/L$,
+$\inf_L\lambda_L>0$ and $b_L(M)\to0$ for every fixed $M$, in the
+notation of \cref{prop:ac:diffuse}. Use either gate budget and any fixed
+$0<p<1$. Then the conclusions of \cref{thm:ac:contour} hold. In
+particular they hold for $0\le\alpha<1$ in \cref{def:block-circuit}.
+The dimension required may depend on $p$ and on the pair laws.
+\end{theorem}
+
+\begin{proof}
+We can extend the record to an even number $t$ of layers as in the proof
+of \cref{thm:ac:contour}. Use pairs of layers, with the first layer
+called the base. Make the auxiliary graph on columns in the proof of
+\cref{prop:ac:half-diffuse}, now with retention probability one. Use
+the same $q=v/4$ for the flags and only the first
+$n=\lfloor(1-\delta)L/2\rfloor$ draws for this graph in each of the
+two layers, even at full budget. Denote by $F_i$ the set of columns in
+components of size at least $k$ for pair $i$, with $k\ge2$ a sufficiently
+large fixed integer. In the proof of that proposition, the bound
+$b_L(1+2Dk)\to0$ was the only requirement on the partner law for the
+exploration. Hence there is $c_0>0$ independent of $k$ such that
+$|F_i|\ge c_0 L$ except with probability $Ce^{-c_k L}$. For each of
+these columns choose a gate incident to it from the component as its
+representative. If this is a helper gate, it connects to the base
+vertex on that column by the first set of flags. A gate may represent
+two columns and is counted with this multiplicity.
+
+We claim that with probability $1-C(t+1)e^{-cL}$ the following is
+true for some $\eta>0$. In each two consecutive pairs, after any
+deletion of at most $\eta L$ columns throughout these four layers, a
+single connected set of intact wires and gates joins representatives
+of more than half of $F_i$ and more than half of $F_{i+1}$. We use
+only the wires of the remaining columns, passing through a gate on
+one such wire even when its partner column was deleted. For the first
+pair the same assertion joins more than half of its representatives to
+the input, and for the last pair to the output, within their respective
+two layers. The connections here are in the wire graph of
+\eqref{eq:ct:choi}.
+
+To prove the claim first fix a deletion set. For each pair the number of
+the first $2n$ draws incident to this set has mean at most $2\eta L$.
+Except with probability $e^{-cL}$ it is at most $\epsilon L$, with
+$\epsilon>0$ fixed after $k$ and $\eta$ small after $\epsilon$. Removing
+those edges and the deleted vertices loses at most
+$2k\epsilon L+\eta L$ columns from the large components, by the single
+edge bound in \cref{prop:ac:half-diffuse}. Take this loss below
+$c_0L/10$. For each pair the unused base draws join every two disjoint
+groups of the remaining large components having at least $c_0L/10$
+columns each, except with probability $3^{L/k}e^{-c_1L}$, with $c_1>0$
+independent of $k,\epsilon,\eta$, by the uniform component of the law.
+Take $k$ large enough. Thus one connected component contains at least
+$|F_i|-c_0L/5$ of the original columns of $F_i$. Indeed, if no resulting
+component has weight at least $c_0L/10$ in surviving large columns, add
+them until that weight is first exceeded to obtain a forbidden partition.
+Otherwise all but fewer than $c_0L/10$ of the surviving weight must be
+in one component. A representative on a surviving column still connects
+to its base vertex, even if the gate's partner has been deleted.
+
+As in \cref{prop:ac:half-diffuse}, the reserved flags and remaining
+helper draws join two such components of successive pairs except with
+probability $Ce^{-c_2L}$. The two lifted sets have linear size by the
+independent flags and use only surviving columns. The first pair
+already meets the input on its base columns, and in the last pair the
+reserved base and outgoing flags connect to the output with the same
+probability bound. All the paths lift along their own columns to
+intact wires within the specified layers. The constants in the
+exponential bounds can be kept fixed as $\eta$ decreases, using for the
+draw count, for instance, $\eta\le\epsilon/4$. There are at most
+$\exp(o_\eta(1)L)$ possible deletion sets, with $o_\eta(1)\to0$ as
+$\eta\downarrow0$. A union bound and the coupling for the flags prove
+the claim.
+
+Now assign the numerical signs $0,1$ to $-,+$. Let $s_i$ be the
+majority sign of the representatives of $F_i$ with a fixed tie rule.
+Prepend the sign $0$ at the input and append $1$ at the output.
+Whenever successive signs differ, at least $\eta L$ intact wire edges
+with both ends in the indicated layers or terminal must have opposite
+signs at their ends. Otherwise delete the columns of all those edges.
+The connected set just proved has a common sign and determines both
+majorities, a contradiction.
+
+In the expansion of \eqref{eq:ct:choi}, insert the identity
+$1=\sum_i(s_{i+1}-s_i)$ for every sign assignment. In a single summand
+fix all the gate signs in at most four layers, leaving all other gates
+unrestricted. For any fixed record, \cref{lem:ct:cost} bounds the
+expected absolute contribution summed over these choices by
+\[
+      2\cdot 2^{4L}(1-d^{-4})^{-2L}d^{-\eta L/2}.
+\]
+For all sufficiently large $d$ this is exponentially small. Sum over
+the at most $t+1$ differences, average over uniform records and use
+contraction on the exceptional geometries. This gives
+\eqref{eq:weak:record} with an exponential bound for exponentially
+many layers. The entropy conclusions follow as in \cref{thm:ac:contour},
+using the upper time bound in
+\cref{lem:ac:fatal}. The power-law case uses \cref{lem:ac:ring-law}.
+\end{proof}
+
+\section{Weak monitoring at short range, including qubits}\label{sec:ac:blocks}
+
+The factor from one intact wire in \cref{lem:ct:cost} improves with
+dimension. To treat qubits we will instead test a change across a
+block of many sites. Between measurements there is a simple evolution
+of the second moments of operator coefficients. On a line it suppresses
+boundaries between two types of regions, according to whether an
+operator is the identity there. We will use this suppression only
+in selected parts of the circuit. Summing the remaining measurements
+with their physical weights will then cost nothing.
+
+\begin{theorem}[Quantum memory at weak monitoring on a line]\label{thm:ac:block-weak}
+For each $g>0$ there are $p_0,\rho_0>0$ with the following property.
+Use $\lfloor gL\rfloor$ independent draws per layer, each using a
+uniform nearest-neighbour pair on the ring with probability $1-\rho$
+and an arbitrary translation-invariant pair law with probability
+$\rho$. Measure a uniform set of exactly $\lfloor pL\rfloor$ sites
+per layer. For every fixed $0\le\rho\le\rho_0$, $0<p\le p_0$ and
+every finite $d\ge2$, the conclusions (a) and (b) of
+\cref{thm:ac:contour} hold for independent Haar gates and encoder,
+or for independent unitary two-designs. In particular this gives
+exponential entropy time at weak monitoring for the nearest-neighbour
+circuit, and at both budgets for all sufficiently large fixed
+power-law exponents $\alpha$, including at $d=2$.
+\end{theorem}
+
+We prove the statement in four steps. First we bound the effect on
+the record of imposing local conditions on an operator expansion.
+Then we prove the estimate on a line that makes disagreement between
+two nearby blocks expensive. We specify the regions in which it applies,
+and finally count the boundaries separating the input from the output.
+
+\subsection{Testing operators on a block}\label{sec:bl:tests}
+
+Choose a Hermitian matrix basis $P_i$ on one site, with $P_0=I$,
+$\tr(P_i P_j)=d\,\one\{i=j\}$, and take product bases on several
+sites. An index string will be called a word. At a time cut on an
+interval $J$ of sites let $\mathcal P_J$ denote the channel tracing
+out $J$ and putting $I/d$ on each of its sites. It selects words
+that are zero on all of $J$. Split the identity channel there into
+two terms
+\[
+              +:\ \mathcal P_J,\qquad
+              -:\ {\rm Id}-\mathcal P_J .
+\]
+The second term selects words with at least one nonzero index
+in $J$. As in \cref{lem:ct:cost} we sum amplitudes with prescribed
+signs before taking absolute values. On a given circuit with
+traceless input $W X_* W^\dagger$, $\norm{X_*}_1\le1$, $X_*$
+Hermitian, write $f_m$ for the resulting trace at a record $m$.
+When no signs are prescribed this is $\tr(K_m W X_* W^\dagger
+K_m^\dagger)$. Use a separate index for every measurement, including
+repeated measurements on a wire. A record which is impossible in the
+sum over signs can have nonzero terms before summing.
+
+Consider disjoint portions of the circuit consisting only of gates,
+each a unitary circuit on an interval of wires with a single input
+and output on each wire. Each wire of the portion meets at least
+one of its gates. We allow a sign test on intermediate wires of a
+portion. The local matrices we need are real matrices on word space.
+For each gate use the transition
+\begin{equation}\label{eq:bl:matrix}
+ M_{ba}=\begin{cases}
+  1 & a=b=0,\\
+  1/(d^4-1)&a\ne0,\ b\ne0,\\
+  0&\text{otherwise},
+ \end{cases}
+\end{equation}
+where $a,b$ are words on its two sites. Use the identity on all
+other sites. For a sign test insert the diagonal word projection
+specified above. Compose in the circuit order, giving a matrix $M_D$
+for a portion $D$, including any specified tests in it.
+
+For a bound on the interaction with the rest of the circuit,
+use the following two unit vectors in the one-site word space,
+\[
+           e_0=|0\rangle,\qquad e_1=d^{-1}\sum_i |i\rangle,
+        \qquad \langle e_0,e_1\rangle=d^{-1}.
+\]
+Call products of them spin vectors and let $\|M_D\|_*$ be the
+minimum sum of absolute coefficients in an expansion of $M_D$
+in outer products of spin vectors. Such an expansion exists.
+Indeed \eqref{eq:bl:matrix} is the orthogonal projection onto the
+span of $e_0\otimes e_0,e_1\otimes e_1$. Each wire meets a gate,
+and the diagonal tests, being products of $|0\rangle\langle0|$
+or differences from identity, preserve both the one-site span and
+its orthogonal complement on every site.
+
+\begin{lemma}[A bound with arbitrary surroundings]\label{lem:bl:outside}
+In addition to the tests included in the matrices $M_D$, one may
+insert any number of single-wire depolarizations. Suppose these
+include a set of $j$ wires immediately after the encoder. With
+expectation over the independent two-designs,
+\[
+       \E\sum_m |f_m|
+          \le (1-d^{-2L})^{-1/2}d^{-j/2}\prod_D\|M_D\|_*^{1/2}.
+\]
+Here the $j$ depolarizations act outside the portions. The other
+depolarizations can be inside or outside. A depolarization exactly
+at a boundary can be assigned to the outside.
+\end{lemma}
+
+\begin{proof}
+For a fixed record condition on every gate outside the portions.
+As in \eqref{eq:ct:choi} we can write
+\[
+ f_m=\tr\left[B_m\left(d^L(WX_*W^\dagger)^{\mathsf T}
+                         \otimes\bigotimes_D T_D\right)\right]
+\]
+with a positive matrix $B_m$ on the input and the legs of the
+portions. Here $T_D$ is the Choi matrix in the normalization of
+\eqref{eq:ct:choi}, including the assigned tests. To see positivity,
+leave these slots open in the ket, fixing the record and a Kraus
+index for each external depolarization. The contraction outside
+is linear in the open indices. Pair it with its conjugate and
+sum over the final basis and those Kraus indices. This gives a
+sum of positive outer products, with the normalizing powers of
+$d$ absorbed in $B_m$. Replacing the input factor and all $T_D$
+by identities corresponds to the maximally mixed input and to
+discarding the inputs of the portions and preparing independent
+maximally mixed outputs. Equivalently one can depolarize at every
+gate in these portions, since each of their wires meets a gate.
+The resulting circuit preserves trace on summing over records.
+Consequently $\sum_m\tr B_m=1$. The $j$ specified legs give
+independent $I/d$ factors of $B_m$.
+
+For a gate on two sites write
+$m_{ba}(U)=d^{-2}\tr(P_b U P_a U^\dagger)$ in the product basis.
+The Choi expansion is $\sum_{a,b} m_{ba}(U) P_a\otimes P_b^{\mathsf T}$.
+The two-copy formula of \cref{lem:twirl} gives
+\[
+       \E m_{ba}(U)m_{b'a'}(U)=\one\{a=a',b=b'\}M_{ba}.
+\]
+Thus the covariance without centering of the coefficients of $T_D$
+is diagonal, with entries given by the matrix product defining
+$M_D$. In fact expansion inside the portion sums over intermediate
+words. Every wire index of the first copy must equal the corresponding
+index of the second at each gate. The signs just restrict those words.
+Additional internal depolarizations impose further zero indices,
+so we can drop these restrictions in an upper bound on the diagonal
+entries, by nonnegativity of \eqref{eq:bl:matrix}.
+
+Let $\nu$ be a word on all portion legs and write $P_\nu$ with the
+appropriate transposes. Set
+\[
+ b_\nu=\big\|\tr_{\rm legs}\big[B_m(I\otimes P_\nu)\big]\big\|_2^2 .
+\]
+By the encoder bound of \cref{lem:ct:cost}, the conditional second
+moment of $f_m$ is at most $(1-d^{-2L})^{-1}$ times the contraction
+of $b_\nu$ with the product of the matrices $M_D$ read as arrays
+on the legs. For every subset $S$ of these legs,
+\[
+ \sum_{\mathrm{supp}(\nu)\subset S} b_\nu
+     = d^{|S|}\|\tr_{S^c} B_m\|_2^2
+     \le d^{|S|-j}(\tr B_m)^2,
+\]
+by Parseval, positivity and the independent input factors. Here
+$S^c$ is taken among the portion legs only. A product of spin vectors
+over all legs is precisely $d^{-|S|}$ times this support constraint,
+with $S$ the positions of $e_1$. Expand the matrices in these products,
+take the square root and sum over records. This proves the bound.
+\end{proof}
+
+\subsection{Evolution on a line}\label{sec:bl:line}
+
+For a spin configuration on $w$ consecutive wires, call an index
+$i$ between different spins at $i,i+1$ a wall. The projection
+\eqref{eq:bl:matrix} leaves equal pairs unchanged. It maps either
+unequal pair to
+\begin{equation}\label{eq:bl:mismatch}
+        \frac{d}{d^2+1}\,(e_0\otimes e_0+e_1\otimes e_1).
+\end{equation}
+Thus in a spin expansion the sum of coefficients at an update of
+a wall is multiplied by $\lambda_d=2d/(d^2+1)\le4/5$.
+One may follow the two choices with equal probabilities, charging
+a factor $\lambda_d$ at each such update. On a line the updated
+wall moves one position, disappears at an end or annihilates with
+a neighbouring wall. No new wall is born. A wall present at the
+end has a well-defined history going backwards under these choices.
+
+Consider a portion with $w\le C_0 B$ wires, all gates nearest
+neighbour. Impose opposite signs on intervals $J,J'$ each of size
+at least $B$, in that order, allowing simultaneous tests on
+disjoint intervals. We impose two geometric conditions, with
+$c_0>0$ fixed. Write $s$ for the cut just before the first test.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Any wall reaching position $i$ at $s$ has had at least
+\[
+       c_0\min(i,w-i)/\ln B-C_0
+\]
+updates on its history before $s$. This is to hold for every initial
+spin configuration and choice of moves.
+\item Some interval $I$ contains $J$ and all sites at $s$ that can
+influence $J'$ through the intervening gates. Its distance from
+both ends of the line is at least $c_0 B$. The sites that can
+influence $J'$ are found by starting at $J'$ and tracing the gates
+back to $s$, adding both inputs whenever either output has been
+reached.
+\end{enumerate}
+
+\begin{lemma}[Disagreement between blocks]\label{lem:bl:line}
+Under these conditions, for sufficiently large $B$ depending only
+on $c_0,C_0$, with $M_D$ including the two tests,
+\[
+                      \|M_D\|_*\le e^{-c B/\ln B}
+\]
+for some $c>0$ independent of $d\ge2$.
+\end{lemma}
+
+\begin{proof}
+There are $2^w$ spin vectors, and they are not orthogonal. We first
+control the cost of using them as coordinates. Let $V_j$ be the
+span of the configurations with at most $j$ walls, and $V_{-1}=0$.
+Write $E_j=V_j\cap V_{j-1}^\perp$. Every gate projection leaves
+$V_j$ invariant and, by self-adjointness, also $E_j$. The dimension
+of $V_j$ is at most $(Cw)^{j+1}$.
+
+A unit vector in $V_j$ can be expanded in spin vectors at total
+absolute cost at most $(Cw)^{j+1}$, with an absolute $C$. Here is
+an orthonormal basis giving this estimate. For a binary string
+$\sigma$ start with $\sigma_0=0$. At position $i$ use
+\[
+  e_{\sigma_{i-1}}\quad\text{if }\sigma_i=\sigma_{i-1},
+  \qquad
+  \frac{e_{\sigma_i}-d^{-1}e_{\sigma_{i-1}}}{\sqrt{1-d^{-2}}}
+              \quad\text{otherwise}.
+\]
+The products are orthogonal at the first differing position. A spin
+vector of configuration $\tau$ has zero inner product with such a
+basis vector unless $\tau_i=\sigma_i$ at each change of $\sigma$,
+including the possible initial one. Those entries of $\tau$ must
+therefore alternate, so at most $j+1$ changes are possible when
+$\tau$ has at most $j$ walls. There are at most $(Cw)^{j+1}$ such
+basis vectors, and the expansion of each costs at most $2^{j+1}$.
+Cauchy--Schwarz gives the estimate, enlarging $C$.
+
+Let $P$ be the matrix through the cut $s$, before testing. For
+$j\ge C_1\ln B$,
+\begin{equation}\label{eq:bl:sector}
+                 \|P|_{E_j}\|_{\rm op}
+                         \le \exp(-c_1 j^2/\ln B).
+\end{equation}
+Indeed, use the spin coordinates with exactly $j$ walls as a basis
+on the quotient $V_j/V_{j-1}$. To contribute to this quotient all
+$j$ walls must survive. At $j$ different final positions the sum
+of their distances to the nearer end is at least $c j^2$, since
+at most two are at each distance. Condition (i) gives at least
+$c' j^2/\ln B$ updates for large enough $C_1$. By
+\eqref{eq:bl:mismatch} the maximum column sum in this quotient
+is at most $(4/5)^{c' j^2/\ln B}$. The reverse sequence $P^\dagger$
+has maximum column sum at most one on the same quotient. Hence the
+spectral radius of $P^\dagger P$ there is bounded by the first
+column sum bound. Its action on the quotient is similar to its
+restriction to $E_j$, which proves \eqref{eq:bl:sector}.
+
+A positive test fixes the spin to $e_0$ throughout its interval,
+multiplying by $d^{-1}$ for each overwritten $e_1$. It can add
+at most two walls. A negative test is identity minus this map.
+Both are orthogonal projections in word space. Thus $M_D$ maps
+$E_j$ into $V_{j+4}$, using the full span if $j+4\ge w-1$.
+For $j>B^{2/3}$ use any orthonormal basis of $E_j$ and expand
+$M_D$ on this subspace as the sum of the outer products of the
+images with the basis vectors. By the coordinate bound and
+\eqref{eq:bl:sector} the cost is at most
+\[
+              (Cw)^{3j+7}\exp(-c_1 j^2/\ln B).
+\]
+
+For smaller $j$ consider first a single initial spin vector.
+The total mass of histories with any wall in $I$ at $s$ is at
+most $\exp(-c_2 B/\ln B)$ by condition (i). Indeed each such
+history has at least that order of updates and the underlying
+choice probabilities sum to one. Each test increases the absolute
+cost by a factor at most two. If the spins on $I$ are all $e_0$,
+a negative test there kills the vector. An earlier positive test
+leaves them unchanged, so in this case a later negative test also
+kills the vector by (ii). If the spins are all $e_1$, a positive
+test costs at most $d^{-B}$. When the first test is negative,
+expand it into the identity and the subtracted positive test.
+In the identity term the spins on $J'$ are still all $e_1$ by
+(ii), so the later positive test has the same small cost. In the
+subtracted term the small factor is already present. No remaining
+gate increases the absolute cost of this expansion.
+
+Thus for any initial spin vector the image has an expansion of
+cost at most $C\exp(-c_3 B/\ln B)$. Using an orthonormal basis on
+each $E_j$ as before costs at most $(Cw)^{3j+4}$ times this bound.
+For $j\le B^{2/3}$ these factors are $\exp(o(B/\ln B))$. Summing
+the two estimates over $j$ proves the result, since the matrix
+vanishes on the orthogonal complement of the spin span.
+\end{proof}
+
+\subsection{Finding the required intervals in the circuit}\label{sec:bl:geometry}
+
+Partition the ring into $n=\lfloor L/B\rfloor$ intervals of
+$B$ to $2B$ sites. Test all their signs at times $0,B,\ldots,t$,
+taking $t$ a multiple of $B$. Time zero is after encoding, and
+the other cuts are after all measurements of their layer. These
+tests are the vertices of a square grid on a cylinder, with the
+input vertex $A$ joined to all vertices of the first row and
+the output $C$ to all those of the last row. Their fixed signs
+are $-$ at $A$ and $+$ at $C$. The last row must be all $+$
+in any nonzero term since the output trace kills a negative sign.
+
+For a grid bond away from the two caps take the earlier time $s$
+of its two tests and a spatial centre in the first interval.
+Use a rectangle about it of spatial radius $R_0 B$ and times
+$s-B$ through $s+2B$, where $R_0$ is a sufficiently large constant
+depending on $g$. We describe conditions on this rectangle that
+suffice for a sign change to have the bound of \cref{lem:bl:line}.
+They are used only in the actual time range of the circuit. If
+more layers are needed at an end, use unmeasured layers of
+nearest-neighbour gates covering each bond once in at most three
+successive matchings. We explain the insertion of these layers
+in the next subsection.
+
+\begin{enumerate}[label=(\alph*),nosep]
+\item No site in the rectangle is measured, and no draw from the
+additional pair law touches it in these layers.
+\item In every interval of $\tau=\lceil C_2\ln B\rceil$ successive
+layers, every nearest bond inside the rectangle is used.
+\item Any time-ordered sequence of $u$ gates on successively adjacent
+bonds advancing in one direction, within $j$ consecutive layers,
+has $u\le C_3(j+\ln B)$. Either order of time is allowed.
+\end{enumerate}
+Use $C_2,C_3$ depending only on $g$. One may include one further
+site on either side and one layer at either end in checking (a).
+The added matchings satisfy the last two conditions by themselves.
+At a join of the two schedules we can double the constants.
+
+To construct a portion start with the interval of radius
+$\lfloor R_0 B/2\rfloor$ at time $s$. Process gates backwards to
+$s-B$. Include a gate if both its sites are still in the interval.
+When a gate meets the interval at just one site, remove that end
+site for the remaining backwards exploration, leaving the gate
+outside. Do the same going forwards from $s$ to $s+2B$. This gives
+a unitary portion of the type in \cref{lem:bl:outside}. Indeed
+on each wire the included gates form one consecutive segment,
+and there are no measurements along it. Remove unused end wires
+or, equivalently, take the connected interval of included nearest
+gates containing the two tests. No gate joins this part to a
+different part of the included set.
+
+Each retreat of an end by $u$ sites requires an ordered sequence
+as in (c). Thus over $j$ layers the retreat is at most
+$C_3(j+\ln B)$, increasing constants to include the joins. The
+same bound applies to the growth backwards of the interval of
+influence of the later test. With $R_0>100(C_3+1)$, (b) and (c)
+ensure that the middle half of the initial interval participates
+throughout, with each of its bonds used before and after the tests.
+The tests and the backwards interval of influence are in its
+middle half for large $B$. This proves condition (ii) of
+\cref{sec:bl:line}, including when some unused outer wires were
+discarded.
+
+For (i) let $a$ be the distance of a final wall at time $s$ to the
+nearer end of the retained line. If $a$ is at most a large constant
+times $\ln B$ there is nothing to show after adjusting $C_0$.
+Otherwise, throughout the last $\lfloor c_4 a\rfloor$ layers
+before $s$, the bonds within distance $a/4$ of the wall position
+are included by (c), for $c_4$ small enough that $c_4 a<B$ and
+the retreat is at most $a/2$. If the wall came from outside this
+neighbourhood it has made at least $a/4-O(1)$ moves. If it stayed
+there it was updated at least once in every full stretch of $\tau$
+layers by (b), since a wall that does not move remains on the same
+bond until updated. This proves (i). Both constants of
+\cref{lem:bl:line} can be fixed independently of $B,d$.
+
+\begin{lemma}[Probability of bad grid bonds]\label{lem:bl:good}
+For sufficiently large $B$, then $p_0,\rho_0$ sufficiently small,
+except on an event of probability $C(t+1)e^{-cL}$ every connected
+set of $m\ge n$ dual edges of the grid has at least $m/2$ edges
+whose primal bonds satisfy (a)--(c) or meet a cap.
+\end{lemma}
+
+\begin{proof}
+We verify an arbitrarily small joint failure bound for separated
+rectangles. Use a Poisson list of nearest draws of mean $2gL$ per
+layer and a sublist of mean $gL/4$ obtained by independent thinning.
+Give the draws independent continuous uniform times in the layer.
+Except with probability $C(t+1)e^{-cL}$ the nearest list of the
+actual circuit can be placed between these two lists in their
+time order, and the draws of the additional law can be included
+in an independent Poisson list of mean $\eta L$ per layer, with
+$\eta>0$ arbitrarily small if $\rho_0$ is sufficiently small.
+Likewise dominate the masks by independent Bernoulli flags of
+probability $2p_0$. To see this sample the two required list sizes
+by the binomial law for the types of the exact draws. With
+exponentially small exceptions all sizes are bracketed as required
+by the exponential moment bounds for binomial and Poisson counts.
+Use uniform subsets of the available draws to fill any differences,
+independent of their labels, positions and times. Sorting by the
+continuous times gives the correct interleaving. Treat masks by a
+uniform permutation and sample afresh on shortage. All estimates
+of failures below use the Poisson lists and Bernoulli flags without
+conditioning on successful bracketing.
+
+The lower nearest list verifies (b) outside a probability
+$O_{g,R_0}(B^2 e^{-g\tau/4})$ per rectangle, by a union bound over
+bonds and starting times. In the upper list a prescribed sequence
+of $u$ consecutive bonds in $j$ layers has probability at most
+$(2gj)^u/u!$ of being used in order, by ordered Poisson factorial
+moments. This is at most $2^{-u}$ when $u\ge4egj$. A union over
+the polynomial number of starting positions, directions and time
+intervals proves (c) with failure probability tending to zero by
+taking $C_3$ sufficiently large. Here $C_3$ can be chosen before
+$R_0$, since $R_0$ only changes the constant in the union bound.
+Choose $C_2$ likewise. Failures from the masks cost at most
+$C p_0 B^2$ per rectangle. These bounds multiply for disjoint
+rectangles with disjoint tested nearest bonds.
+
+The extra draws can hit two separated rectangles at once. For
+any specified $j$ separated rectangles the total number of extra
+draws touching them is Poisson with mean at most $Cj\eta B^2$,
+since a given site has incident rate $2\eta$. For all $j$ to be
+hit at least $j/2$ draws are needed. Their probability is thus at
+most $(C'\eta B^2)^{j/2}$ for small enough $\eta$. By independence
+of the lists and splitting according to which rectangles fail by
+these draws, the probability that any specified $j$ separated
+rectangles all fail is at most $\xi^j$, with $\xi$ arbitrarily
+small by the indicated order of choices.
+
+The rectangles, even enlarged by one spatial site and one layer,
+meet at most a fixed number of other rectangles per grid bond,
+independent of $B$. Thus if at least half a given set of $m$
+bonds fail, a separated subset of at least $c_5 m$ fails.
+A union bound costs at most $2^m\xi^{c_5m}$. There are at most
+$C n(t/B+1)16^m$ connected sets of $m$ dual edges as in
+\cref{lem:ct:grid}. Take $\xi$ sufficiently small and sum for
+$m\ge n$, then add back the bracketing error. This proves the lemma.
+\end{proof}
+
+\subsection{Separating the input from the output}
+
+\begin{proof}[Proof of \cref{thm:ac:block-weak}]
+Take a fixed geometry satisfying \cref{lem:bl:good}. Expand the
+trace by the block signs on the grid. The parity and
+inclusion-exclusion argument of \cref{lem:ct:grid} applies to these
+signs. At an intersection specifying entire separating components
+of total length $m$, there are at most $2^{16m}$ sign assignments
+to consider on at most $16m$ vertices. Every specified component
+has length at least $n$, so at least half the changes are on good
+bonds, counting cap bonds as good. A change at $C$ gives zero.
+By greedy selection take at least $c_6m$ changes on good bonds
+with pairwise disjoint rectangles, enlarging even the cap bonds
+by the same buffer and including the extra time layers in the
+rectangles. This constant depends only on $g$.
+
+On a selected change at $A$ we have a positive test depolarizing
+at least $B$ wires immediately after the encoder. For each selected
+interior change use the portion constructed in
+\cref{sec:bl:geometry}. At all remaining specified vertices expand
+any negative test as identity minus depolarization. This gives at
+most $2^{16m}$ terms for each assignment, involving only additional
+single-wire depolarizations. Thus by
+\cref{lem:bl:outside,lem:bl:line} the expected absolute contribution
+of the intersection, summed over records, is at most
+\[
+                  2\left[2^{32}\exp(-c_7 B/\ln B)\right]^m .
+\]
+All estimates are uniform in $d\ge2$.
+
+Here are details about the extra time layers in this application.
+After the last test any unitary gates preserve trace. Before the
+first time cut insert gates only on the spatial intervals of selected
+rectangles needing earlier layers, away from selected input
+depolarizations. Take independent two-designs on the matchings in
+these extra layers. With a Haar encoder this preserves the law
+by invariance. For a two-design encoder we can make the insertion
+in the conditional second moment used in
+\cref{lem:bl:outside}. For each fixed choice of extra gates the
+second moment over the encoder is unchanged by left multiplication
+by their product. Thus after conditioning on the unselected gates
+one can take Cauchy--Schwarz over the original selected labels and
+encoder, and average also over the inserted labels inside this
+second moment. Gates outside the selected portions in the extra
+layers may be fixed first. This gives exactly the same bound with
+the independent gate averages inside the portions. The spatial
+intervals supporting these extra gates can extend out to the full
+rectangles, so all the required internal bonds are supplied.
+
+Increase $B$ so that $16$ times the bracket in the displayed bound
+is at most $e^{-1}$, and choose the probabilities in
+\cref{lem:bl:good} accordingly. Sum first over single connected
+components and then over unordered collections as in
+\cref{lem:ct:grid}. For the full trace this gives
+\[
+ \E\sum_m|\tr(K_m W X_* W^\dagger K_m^\dagger)|
+   \le C\big[\exp(C n(t/B+1)e^{-n})-1\big]+C(t+1)e^{-cL}.
+\]
+The last term uses trace-norm contraction on exceptional geometries.
+We have been using $t$ a multiple of $B$. For any smaller time
+than such a $t$, summing over the omitted outcomes and using the
+triangle inequality gives the same bound. Thus for $t\le e^{c'L}$
+with $c'>0$ small the estimate is exponentially small in $L$.
+The argument following \eqref{eq:weak:record} proves the two
+entropy bounds. For the upper bound on the time use
+\cref{lem:ac:fatal} as in \cref{thm:ac:nn-gap}. Finally the
+fraction of non-nearest draws in the power law is at most
+$1-1/\zeta(\alpha)$, which tends to zero as $\alpha$ increases.
+\end{proof}
+
+\begin{corollary}[Two entropy regimes for short-range qubit circuits]\label{cor:bl:qubit}
+At every fixed $g>0$, for nearest-neighbour Haar circuits at every
+finite $d\ge2$, and for nearest-neighbour qubit Clifford circuits,
+there is a weak interval of positive measurement rates with
+exponential entropy time and an interval strictly below $1-e^{-g}$
+with logarithmic entropy time. For Haar gates exact purification
+takes exponential time throughout both intervals. Use a Haar
+encoder in the Haar case and a uniform Clifford encoder in the
+Clifford case. The same conclusions hold at either budget for all
+sufficiently large fixed $\alpha$ in \cref{def:block-circuit}.
+\end{corollary}
+
+\begin{proof}
+For Haar use \cref{thm:ac:block-weak,thm:ac:nn-gap}, taking the
+weak interval small enough. For Clifford the two-copy identities
+used in the proof remain valid. Indeed conjugation sends a nonidentity
+Pauli uniformly onto the nonidentity Paulis up to sign, and the
+cross terms vanish by averaging over Pauli signs, both on a gate
+and on the encoder. The strong bound follows from the product
+unitary extension of \cref{thm:ac:nn-gap}, or by deleting product
+gates. The early-time entropy lower bound follows from
+\cref{lem:ac:untouched,lem:ac:clifford-encoder}, since every
+untouched site gives one bit of mixed-input Hartley entropy. For
+a stabilizer reference qubit mean entropy equals survival
+probability, so the corresponding mean and fixed quantiles of the
+Clifford purification time have the same orders by the bounds
+for the two regimes and \cref{lem:ac:fatal}.
+\end{proof}
+
+\begin{corollary}[Changing only the local dimension]\label{cor:ct:dimension}
+Fix any $d\ge2$. Take any of the following schedules.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Half budget, $0\le\alpha<1$ and $0<1-p\le a_d$ as in
+\cref{thm:ac:haar-gap}.
+\item Half budget, $\alpha=1+\sigma$ and $p=1-\sigma^{3/2}$ with
+$\sigma>0$ sufficiently small and fixed.
+\item Nearest neighbours with $g>0$ and $h-\Delta_d<p<h$, or
+the pure power law at either budget as in \cref{thm:ac:nn-gap}(c).
+\end{enumerate}
+There is a finite $d'>d$ such that the following hold in the same
+geometry with Haar gates and encoders.
+\begin{itemize}[nosep]
+\item The mean reference entropy reaches any fixed level in $(0,1)$
+in $\Theta(\ln L)$ layers at dimension $d$ and in $e^{\Theta(L)}$
+layers at every fixed dimension at least $d'$.
+\item The exact purification times agree almost surely in this coupling.
+Their common mean and every fixed quantile are $e^{\Theta(L)}$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+In (i) apply \cref{thm:ac:haar-gap,thm:ct:diffuse}. In (ii) for small
+$\sigma$ the unmeasured fraction $\sigma^{3/2}$ lies strictly
+between $v_c(1/2)$ and $a_d$, by
+\cref{prop:fl:vc-asymptotic}. Apply \cref{thm:ac:haar-gap} at $d$ and
+\cref{thm:ac:contour} at sufficiently large dimension with that same
+$\sigma,p$. For (iii) use \cref{thm:ac:nn-gap,thm:ac:contour},
+since $p<1-e^{-g/\zeta(\alpha)}\le\pH(g)$ in the power-law case.
+The equality of exact times is \cref{thm:generic-rank}.
+\end{proof}
+
+\begin{corollary}[Clifford gates at half budget]\label{cor:ct:clifford}
+For the half-budget qubit Clifford circuit with the uniform Clifford
+encoder, the mean and fixed quantiles of $\tau$ are
+\begin{enumerate}[label=(\alph*),nosep]
+\item $e^{\Theta(L)}$ for $0\le\alpha<1$ and
+$0<p<10^{-7}(1-\alpha)$,
+\item $\Theta(\ln L)$ for every $\alpha\ge0$ and $39/40<p<1$.
+\end{enumerate}
+The same orders hold for the time at which the mean reference entropy
+falls below any fixed level in $(0,1)$.
+\end{corollary}
+
+\begin{proof}
+For (a) the moment calculation in \cref{thm:ac:weak-quantum} applies
+directly. A uniform Clifford permutes each nonidentity Pauli uniformly
+over nonidentity words up to sign, by transitivity of the symplectic
+group. This gives both the gate propagation and the initial coefficient
+bound, with no other moments needed for part (a) of that theorem.
+The entropy of a stabilizer reference qubit is zero or one and thus its
+mean is the survival probability. Use \cref{lem:ac:fatal} for the upper
+bound. For (b) delete product gates, which have probability $1/20$
+by \cref{lem:ac:clifford-product}. A simple path of $j$ edges through
+rows $1,\ldots,t+1$ is charged the product of the weights
+$(19/20)G\mu_L(e)$ for horizontal edges and $(L-m)/L$ for vertical
+edges. This bounds its probability by assigning distinct draws to the
+horizontal edges in each layer and using sampling without replacement
+on the vertical edges. The row sum of these weights is at most
+$19/20+2(L-m)/L\le\theta<1$ for large $L$. Summing over paths of
+length at least $t$ from any vertex of row one gives at most
+$L\theta^t/(1-\theta)$. Use \cref{lem:ac:lift}(ii) and the untouched
+wires and encoder estimate of \cref{lem:ac:untouched,lem:ac:clifford-encoder}
+for the matching lower bound.
+\end{proof}

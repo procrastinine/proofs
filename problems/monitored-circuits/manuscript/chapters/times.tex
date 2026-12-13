@@ -1,0 +1,751 @@
+\chapter{Time and capacity away from criticality}\label{app:times}
+
+We keep the notation of \cref{app:nc}. A near-critical scale
+determined on the plane controls the lifetime of the ring and
+the number of qudits it can still retain. The spatial question
+will require a different choice of terminals.
+
+\section{The time away from the centre of the window}\label{app:nc:times}
+
+Here we allow $G=\lfloor gN\rfloor$ for any fixed $g>0$. Use the
+ordinary graph of all $G$ short draws for an upper bound, and the
+graph obtained by omitting every replaced draw for a lower bound.
+Both have exactly $N-\lfloor pN\rfloor$ unmeasured sites in each
+layer. In the lower graph the omissions are independent across
+draws with probability $s$. Write $\bar s=0$ or $s$ in the two
+graphs and let the corresponding independent law have parameters
+\[
+             \bar h=1-e^{-g(1-\bar s)},\qquad \bar v=1-p .
+\]
+We use the disjoint occurrence bound of \cref{cor:ac:layer} for
+either short graph. Its proof works with any number of slots and
+with an additional unused label for a slot. As in
+\cref{app:bond:lower}, events of the same monotonicity on disjoint
+sets of bonds have joint probability at most the product, also
+for decreasing events.
+
+\begin{lemma}[Local tests with prescribed counts]\label{lem:nc:finite}
+Suppose $n\to\infty$, $n\le N$ and
+$|p-h|+s\le C_0 w(n)$. In either short graph the following hold.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For a rectangle with sides comparable to $l$, $l\to\infty$,
+$l\le C_1 n$, contained in a patch of width at most $N/2$,
+the probability of a specified crossing differs from that in
+the corresponding independent law by $o(1)$, uniformly for fixed
+$C_0,C_1$ and aspect bounds. The assertion includes dual crossings.
+\item For $1\le r\le n$, the probability of an open arm from
+a specified vertex to distance $r$ is at most $C\pi(r)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The expansion \eqref{eq:bond:two-row} applies about the displayed
+independent parameters. Indeed in \cref{cor:bond:shift} use
+$b=(1-\bar s)/N$ on each of the $G$ draws. The resulting marginal
+$1-(1-b)^G$ differs from $\bar h$ by $O(1/N)$.
+The vertical parameters are in a compact subinterval of $(0,1)$.
+
+For a rectangle use four arms and three in a half-annulus as in
+\cref{lem:nc:local}. For the dual event use the same argument with
+colours exchanged. The upper bounds by $C(r/R)^{\mu'}$, $1<\mu'<2$,
+on the needed scales hold as in the proof of \cref{thm:nn-window}.
+In a sufficiently small fixed fraction of $n$ this follows by
+multiplication at fixed ratios, and the remaining scale ratios
+up to $C_1 n$ are bounded. Thus the proof of \eqref{eq:nc:jt}
+gives the tree estimate with profiles
+\[
+       \Xi_x(u)=(1+\min(u,b_x,l))^{-\mu'},
+\]
+where $b_x$ is distance to the nearest corner. For a vertex arm
+to the rim of a square of radius $l$ include its centre among the
+corners and retain the prefactor $\pi(l)$, taking $l$ up to a
+sufficiently small fraction of $n$. In fact in the independent law
+the one-arm probability across radii $r,R$ up to that scale is
+at most $C\pi(R)/\pi(r)$. For $4r<R$ join the arm to an arm
+from the centre to $3r$ by a circuit between $r$ and $2r$, using
+Harris's inequality and \cref{lem:nc:local} for the point probabilities
+and circuit. For bounded ratios use \cref{lem:nc:growth}. These are
+exactly the estimates needed for the reserved annuli.
+
+For completeness, in the summation over rows in
+\cref{prop:bond:whole}, replace $b$ on row $j$ by
+\[
+ b_j=C\left(l^{1-\mu'}+
+       \sum_{\text{corners }z}(1+|j-z_2|)^{1-\mu'}\right).
+\]
+Indeed the sum of the profiles at infinity has this bound by
+summing along the row. The additional contribution to $B_j(X)$
+is bounded by the sum for distances to $X$ up to $l$, as in
+that proposition with $w=l$ and exponent $\mu'$. The same
+$d_j(x)$ estimate is therefore valid. Adding the second point of
+a row raises the sum of the profiles by at most a constant, by
+one-dimensional summability. Now
+$\sum_j(b_j+b_j^2)=O(l^{2-\mu'})=o(N)$, so the same backwards
+summation gives the errors $o(1)$ for crossings and $o(\pi(l))$
+for a vertex arm. This proves (a) and the arm bound at small
+fractions of $n$. To prove (b) for larger radii use the arm to a
+small fixed fraction and \cref{lem:nc:growth}, allowing bounded
+radii directly.
+\end{proof}
+
+We record the decay beyond $n$ for the short graph.
+Consider $n=o(N)$ and $|p-h|\asymp w(n)$. Use the graph with
+all short draws if $p>h$ and the one with omissions if $p<h$,
+where in the latter case $s=o(w(n))$. Call an open path in
+the first case, and an open dual path in the second, the path
+being tested. For every square of side $n$, the probability that
+such a path starts in the square and reaches distance $M\ge n$
+from its start is at most
+\begin{equation}\label{eq:nc:finite-decay}
+                          C e^{-cM/n}.
+\end{equation}
+The horizontal distance may be measured along a lift, using
+$M\le N/2$ in that case. For vertical displacement $M$ there is
+no upper restriction. Extend the layers independently if needed.
+
+Indeed tile the cylinder with rectangles whose spatial sides are
+between $Kn$ and $2Kn$ and whose heights are $Kn$, with integer
+$K$ fixed large. A path from a tile to outside the tile enlarged
+by $Kn$ on all sides requires one of four rectangle crossings.
+Allow a margin of two lattice steps for the dual. In the independent
+law their probabilities are arbitrarily small for large $K$ by
+\cref{cor:nc:rect}. For the dual, exchange the coordinates as
+in \cref{thm:nn-window}. The further horizontal change in the
+primal of size $O(s)=o(w(Kn))$ changes these probabilities by
+$o(1)$: use the expansion of \cref{lem:nc:local} at the independent
+law with just the vertical change. Here are details justifying
+this use beyond the small window. Up to $c_0 n$, for small fixed
+$c_0$, four-arm probabilities are bounded by $C A(R)/A(r)$ by
+\cref{lem:nc:local}. Half-annuli have the power bound with
+$\mu'>1$ used above. For larger scales up to $4Kn$ lose only
+a bounded factor depending on $K,c_0$. Thus the interior profile
+$A$ and boundary power $\mu'$ in \eqref{eq:nc:jt} give the same
+bound \eqref{eq:nc:sum} with a constant depending on $K$, so
+the error series tends to zero. By \cref{lem:nc:finite} the
+small crossing probabilities transfer to the short graph.
+
+For $M\ge 10Kn$, the path visits at least $c M/(Kn)$ tiles,
+also if a lifted horizontal displacement up to $N/2$ is used.
+In each visited tile the path extends outside the enlargement
+in at least one direction, increasing the factor ten by a
+fixed amount if necessary. The visited tiles are connected
+with diagonal neighbours allowed, so the number of sets of
+size $j$ is at most $C 8^{2j}$ by a tree traversal starting near
+the specified square. One can select a fixed proportion with
+disjoint enlarged tests. Their joint probability is at most
+the product by the common monotonicity. Taking $K$ sufficiently
+large and summing proves \eqref{eq:nc:finite-decay}. The same
+argument works with a bounded number of initial tiles removed
+from the tests.
+
+\begin{proof}[Proof of \cref{thm:nn-times}]
+All the hypotheses we use imply $sF(n)=O(1)$, taking $n=N$
+in the last assertion. Hence $s=o(w(n))$ by \cref{lem:nc:growth}.
+For an upper bound, keep all short draws and, independently of
+them, an extra Poisson process of proposals of the replacement
+law, of mean $-\ln(1-s)$ per slot, as in \cref{app:bond:upper}.
+The sum $J$ of the probabilities of incident extra bonds at each
+site is at most $C_g s$. This construction dominates the actual
+graph even if a proposed pair is nearest-neighbour. For a lower
+bound use just the short graph with omissions.
+
+\paragraph{A crossing in any one of many strips.}
+Take $l=\lfloor a n\rfloor$ with $a>0$ a small fixed number.
+Crossings in either direction in a rectangle with side lengths
+$l,2l$ or $l,l$ have probability bounded below in the short graph
+with omissions. Indeed take $a$ small enough for
+\cref{lem:nc:local} and apply \cref{lem:nc:finite}.
+In a strip of width $l$ require vertical crossings of $j$ such
+rectangles of height $2l$ stacked with overlap $l$ and horizontal
+crossings of the overlap squares. The joint event gives a vertical
+crossing of height $(j+1)l$. Draws on both terminal rows can
+be included, since truncation at the last bottom visit and the
+first subsequent top visit makes them unnecessary.
+For $(j+1)l\le N$ and $j=O(\ln N)$, \cref{lem:bond:joint}
+in its restricted increasing version gives probability at least
+$e^{-Cj}$ for this joint event. This is the step for which
+positive association of independent percolation would not apply
+to the actual circuit.
+
+We have at least $c N/l$ strips with disjoint sets of bonds.
+The probability that all fail is at most the product of the
+failure probabilities. Thus if $N/n\to\infty$, taking
+$j=\lfloor c'\ln(N/n)\rfloor$ with $c'$ small enough gives the
+lower bound in \eqref{eq:nn:fast} with probability tending to
+one. If $N/n$ is bounded, use just one square in each strip.
+By decreasing $a$ the success probability in some strip can
+be made arbitrarily close to one, since the single-square
+probability has a lower bound independent of sufficiently small
+fixed $a$ for large $N$. This gives all required linear lower
+bounds when $N/n$ is bounded.
+
+\paragraph{A simultaneous obstruction.}
+For all these parameters there is an upper bound
+$CN\exp(CN/n)$. To see this use \cref{lem:bond:slab} at
+$b=\lfloor a n\rfloor$ for small fixed $a$. We specify the
+changes. The two short tests in the first paragraph of its proof
+have failure probabilities bounded below, uniformly for
+sufficiently small fixed $a$, by dual rectangle crossings on
+scale $b$. For the first surround the bottom interval by a
+dual circuit in the extended graph, between square radii $2b,4b$.
+For the second use a dual crossing in the short direction
+contained in the rectangle and extending half a step beyond its
+two horizontal sides. A circuit is obtained by crossings of
+four overlapping rectangles. Use \cref{lem:nc:local,lem:nc:finite}
+for the individual probabilities and the restricted decreasing
+case of \cref{lem:bond:joint} for their intersection. All supports
+together fit within $N/2$ columns and height $N$ in a single test.
+The arm bounds for \eqref{eq:bond:strip} are
+\cref{lem:nc:finite}(b). Thus the strip estimates still hold with
+constants bounded for small $a$. The geometric series for
+a path with a replacement now uses $J F(b)\le C a^{4/3}sF(n)$,
+so the same proof with \cref{lem:bond:joint} gives a crossing
+failure with probability at least $e^{-CN/b}$. Its entropy cost
+$O(N/b)$ is $o(N)$ since $b\to\infty$. Repeating disjoint slabs
+gives the claimed upper bound, in particular the linear upper
+bound when $N/n$ is bounded.
+
+\paragraph{Below the critical measurement rate.}
+Suppose now $n=o(N)$ and $p<h$. A failure to reach row $t$ in
+the short graph with omissions requires a winding dual cycle
+as in \cref{prop:bond:whole}. It has a lifted subpath of horizontal
+displacement at least $\lfloor N/3\rfloor$. Cover the slab by
+$O((1+t/n)N/n)$ squares of side $n$ and use
+\eqref{eq:nc:finite-decay}. The failure probability is at most
+$C(1+t/n)(N/n)e^{-cN/n}$, which goes to zero even at
+$t=\lfloor N e^{c'N/n}\rfloor$ for $0<c'<c$. This proves the
+remaining lower bound in \eqref{eq:nn:slow}.
+
+\paragraph{Above the critical measurement rate.}
+Finally let $n=o(N)$ and $p>h$. In a short slab of height $t\ge n$
+with no omissions, let $A_j$ be the sum over the $N$ sites in
+row $j$ of their probabilities of connection to the bottom.
+Let $T_j$ be the probability that one such site connects to the
+top and $M_{ij}$ the sum over row $j$ of the probabilities of
+connection from one fixed site in row $i$. For a small fixed
+$\kappa>0$ put
+\[
+       A'_j=e^{\kappa j/n}A_j,\qquad
+       T'_j=e^{\kappa(t-j)/n}T_j,\qquad
+       M'_{ij}=e^{\kappa|i-j|/n}M_{ij}.
+\]
+Then
+\begin{equation}\label{eq:nc:weighted}
+ \|A'\|_2\|T'\|_2\le C(N/n)F(n),\qquad
+                    \|M'\|_{2\to2}\le C F(n).
+\end{equation}
+Indeed at distance $r$ from a terminal row the connection to
+that row has probability at most
+$C\pi(\min(r,n))e^{-cr/n}$ by
+\cref{lem:nc:finite}(b) and \eqref{eq:nc:finite-decay}.
+The two upper bounds, one for the arm and the other for reaching
+the row, can be multiplied for $r>10n$ by keeping the arm in
+the first $n$ steps of displacement and testing the rest of
+the path from the rim of that square, on disjoint sets of bonds.
+Cover the rim by a bounded number of $n$-squares and take the
+path after its last visit to the rim. Likewise the probability
+of connecting two specified sites at distance $r$ is at most
+$C\pi(\min(r,n))^2e^{-cr/n}$, using two disjoint endpoint
+neighbourhoods of radius $\lfloor\min(r/4,n)\rfloor$ and a middle
+path if $r>10n$. The middle path must make a displacement of
+at least $r-2n$ in time or in the circular spatial metric.
+Both products follow from \cref{cor:ac:layer}, allowing the
+one-step margins at a rim or using disjoint path witnesses.
+For the two vectors sum squares in $r$ and use
+$\sum_{r\le n}\pi(r)^2\le C n\pi(n)^2$. For the matrix use
+symmetry by horizontal translation and sum the kernel over
+the $O(1+r)$ sites at each distance $r$. For $\kappa<c/2$
+these estimates give \eqref{eq:nc:weighted}.
+
+A crossing without additional bonds has probability at most
+$C(N/n)e^{-ct/n}$ by \eqref{eq:nc:finite-decay} and a cover
+of the bottom. As in \cref{lem:bond:slab}, the probability of
+a simple crossing using $j\ge1$ additional bonds is bounded by
+\[
+     J^j e^{-\kappa t/n}(A')^{\mathsf T}(M')^{j-1}T'
+        \le C(N/n)e^{-\kappa t/n}(C J F(n))^j ,
+\]
+since the ordinary segments have total absolute vertical
+displacement at least $t$. Thus for $sF(n)$ sufficiently small
+we have a bound $C(N/n)e^{-c't/n}$ on survival at time $t$.
+Integrating this bound capped at one proves \eqref{eq:nn:fast}
+for the mean, and the bound itself gives the upper quantiles.
+The cases of bounded and of diverging $N/n$ suffice by passage
+to subsequences. This completes the proof.
+\end{proof}
+
+\section{The number of transmitted qudits}\label{app:nc:capacity}
+
+We first give a comparison that does not require planarity. Consider
+any number of independent pair draws in each layer, with arbitrary
+laws, and independent uniform measurement masks of prescribed sizes.
+Count repeated gates separately. In the row graph a horizontal edge
+now specifies both the pair and the gate slot. We use an upper bound
+in terms of paths between sets of row vertices. In particular a
+wire path crossing a slab projects onto a row walk by the map in
+\cref{lem:ac:lift}(ii).
+
+\begin{lemma}[Several paths from a collection of sets]\label{lem:nn:slots}
+Suppose there are $k$ edge-disjoint wire paths projecting to walks
+from $U=\bigcup_{i=1}^b U_i$ to $V$, disjoint terminal sets in the
+row graph. The walks may also be projections of portions of paths.
+Let $q_i$ be the probability of a row connection from $U_i$ to $V$.
+The probability of this many paths is at most
+\begin{equation}\label{eq:nn:slots}
+   \sum_{\substack{j_1+\cdots+j_b=j\\j_i\ge0}}\prod_i q_i^{j_i}
+                 \le z^{-j}\prod_i(1-zq_i)^{-1},
+   \qquad j=\lceil k/2\rceil,\quad z>0,\quad z\max_i q_i<1 .
+\end{equation}
+In particular for every $k\ge1$ and $t\ge1$,
+$\Pr(C_t\ge k)\le\Pr(C_t>0)^{\lceil k/2\rceil}$.
+\end{lemma}
+
+\begin{proof}
+Take simple wire paths, using the subdivided graph in
+\cref{lem:ac:lift}. Each projected vertical step uses a different
+intact wire at a measurement layer. A horizontal step switches
+world lines at a gate. At most two paths can use any one gate
+since it has at most four incident wires and is internal to a
+path at a switch. Thus any cut between $U$ and $V$ in the row
+multigraph has at least $j$ edges. By the edge form of Menger's
+theorem there are $j$ edge-disjoint row paths. Assign each to a
+set containing its start. At given multiplicities $j_i$ this
+implies disjoint occurrence of the corresponding connection events
+in the gate-level indicators. Part (b) of \cref{cor:ac:layer} applies
+by using each slot's own positive support. Sum over multiplicities
+and bound the coefficient of degree $j$ by the value of the product
+of geometric series divided by $z^j$. For the last assertion take
+one set consisting of the entire bottom row, and use the row
+crossing criterion for $C_t>0$.
+\end{proof}
+
+\begin{proof}[Proofs of \cref{thm:nn:capacity,thm:nn:plateau}]
+Throughout take $n=N$ in the window and work with
+$|p-h|\le C_0w(n)$, $sF(n)\le C_0$ until we specify a side.
+In particular $s=o(w(n))$. Rounding integer lengths by bounded
+amounts will not affect the estimates. All constants below are
+uniform in the register size. The number $C_t$ is nonincreasing,
+and is at most the width through any consecutive subslab. Indeed
+each path through the whole graph contains a crossing of the
+subslab, cutting wires at the interfaces with the adjacent layers.
+Edge-disjoint paths give edge-disjoint crossings after this
+restriction. Disjoint time intervals of layers use independent
+random variables.
+
+\paragraph{Early loss.}
+For $1\le t\le n$ there are at least $aN/t$ disjoint strips,
+each with probability at least $a>0$ of a short vertical crossing
+to height $t$ even with omissions. For $t$ sufficiently large use
+the stacked construction of \cref{app:nc:times} with $l$ a small
+fixed fraction of $t$ and a bounded number of rectangles,
+extending the slab if necessary. The same estimates apply because
+$w(n)\le Cw(t)$ by \cref{lem:nc:growth}. For bounded $t$ use one
+column and the probability $(m/N)^t$. The common positive lower
+bound does not require choosing the same number of rectangles for
+both constructions. Crossings in distinct strips give vertex-disjoint
+paths and hence a lower bound on $C_t$ by \cref{lem:ac:lift}.
+For these increasing indicators on disjoint supports the expectation
+of a product of nonnegative decreasing functions is at most the
+product of expectations. This follows as in \cref{app:bond:lower}
+from \cref{cor:ac:layer}, using a dummy choice in each slot for an
+omission. The exponential Markov bound for the negative sum therefore
+gives
+\begin{equation}\label{eq:nn:few}
+                 \Pr(C_t<a_1 N/t)\le e^{-a_1 N/t}
+                        \qquad(1\le t\le n)
+\end{equation}
+for small $a_1>0$.
+
+In the other direction the simultaneous obstruction in
+\cref{app:nc:times} applies with $b=\lfloor a t\rfloor$ for
+sufficiently small fixed $a$, since $sF(t)\le C$ and $8b\le t$.
+Thus for $t\to\infty$, $t\le n$, even $\Pr(C_t=0)$ is at least
+$e^{-CN/t}$. To include bounded $t\ge t_0$ choose a fixed integer
+$t_0>2/h$. Partition the ring into $t_0$ consecutive groups of
+nearly equal size. During the first $t_0$ layers prescribe masks
+measuring each group in its own layer, extending to the required
+counts arbitrarily. Require all draws to be short and internal
+to the groups. This has probability at least $e^{-C N}$ and
+disconnects the terminal rows. Together these arguments give a
+uniform constant by considering bounded and diverging subsequences
+of $t$. This proves \eqref{eq:nn:early}.
+
+\paragraph{Many surviving directions.}
+In a slab of height $r\le n$ divide the bottom into intervals
+of length at most $\lfloor a r\rfloor$ for small fixed $a$.
+They can be chosen to number at most $C N/r$ when $r$ is
+sufficiently large. Each has probability at most $1-c_0$ of a
+connection to the top. Indeed the proof of the simultaneous
+obstruction in \cref{app:nc:times}, up to the step of combining
+the interval failures, gives this in the first $8\lfloor a r\rfloor$
+layers, even with the independent dominating proposals. We use
+\cref{lem:nn:slots} in the actual circuit with fixed
+$1<z<(1-c_0)^{-1}$. It gives
+\begin{equation}\label{eq:nn:many}
+             \Pr(C_r\ge k)\le\exp(C_1 N/r-c_1 k)
+                             \qquad(1\le r\le n),
+\end{equation}
+where for bounded $r$ we can simply increase $C_1$ since $C_r\le N$.
+Choose $A_0$ sufficiently large. When $k\ge 2 A_0 N/n$ take
+$r=\lceil A_0 N/k\rceil$. The right side is then at most
+$e^{-c_1k/2}$. For $t\ge 2r$ multiply over $\lfloor t/r\rfloor$
+independent slabs to obtain the upper bound in \eqref{eq:nn:late}.
+In the window $n=N$, for $k<2A_0$ use the constant failure
+probability of a slab of height $N$ proved above. This gives
+the same assertion, adjusting $A,c$. The quadratic rate comes
+from testing order $kt/N$ slabs which must each transmit all $k$
+directions.
+
+\paragraph{The cost of keeping a register.}
+We prove, uniformly for every $1\le k\le m$ and $t\ge1$,
+\begin{equation}\label{eq:nn:keep}
+             \Pr(C_t\ge k)\ge\exp[-C k(1+t/\ell_k)] ,
+             \qquad \ell_k=\min(n,N/k).
+\end{equation}
+Take $k$ disjoint strips of width $l=\lfloor a\ell_k\rfloor$
+with $a$ small fixed. In each require the stacked crossings
+used above up to height at least $t$. For $\ell_k$ sufficiently
+large, each individual rectangle has crossing probability bounded
+below. There are at most $Ck(1+t/\ell_k)$ such rectangles, and
+the combined supports use at most $2kl\le\eta N$ coordinates
+of each short row. The height is at most $t+2l$. Thus
+\eqref{eq:bond:thin} gives \eqref{eq:nn:keep} with no restriction
+on $t$. When $\ell_k$ is bounded, $k$ is at least a constant times
+$N$ for large $N$. Keeping the same $m$ sites unmeasured at
+each step costs at most $Nt\ln 2$ in negative log probability
+and suffices. This proves \eqref{eq:nn:keep} and in particular
+the lower bound in \eqref{eq:nn:late} for $k\ge N/n$.
+
+\paragraph{Consequences up to scale $n$.}
+Integrating \eqref{eq:nn:many} in $k$ and using
+\eqref{eq:nn:few} gives the mean width. Use the same bounds at
+dyadic times up to $T$, including $T$, and monotonicity in between.
+The sum of failure probabilities is at most $C e^{-cN/T}$.
+For $k\ge 2A_0 N/n$, integrating \eqref{eq:nn:late} in time gives
+the upper bound on the mean lifetime, and the same tail bounds
+the upper quantiles. The matching lower bounds follow from
+\eqref{eq:nn:few} at a sufficiently small fraction of $N/k$,
+using $\tau_k\ge1$ if the rounded time is zero. For $n=N$ this
+applies to all $k$ by the bounded-$k$ argument above.
+
+\paragraph{More measurements.}
+Suppose $p>h$, $n=o(N)$ and $sF(n)$ sufficiently small. We need
+only treat $k\le 2A_0 M$, so $\ell_k\asymp n$. An interval of
+length at most $n$ at the bottom has probability at most
+$Ce^{-ct/n}$ of reaching height $t\ge n$. To check the prefactor
+use \eqref{eq:nc:weighted} with $A_j$ restricted to connections
+to this interval. A point at circular distance $d$ from it
+contributes at most
+\[
+          C\pi(\min(j,n)) e^{-c(j+d)/n}.
+\]
+Indeed use the arm to radius $\min(j,n)$ and, for $j+d>20n$,
+the remaining displacement after last exit from the arm box,
+as in the proof of \eqref{eq:nc:weighted}. Summation over sites
+now gives $Cn$ in place of $CN$ in the bound on $A_j$.
+Consequently the first bound of \eqref{eq:nc:weighted} is
+$C F(n)$, with the second unchanged. The no-proposal term is
+bounded by \eqref{eq:nc:finite-decay} from just one square.
+Summing the same geometric series proves the assertion.
+
+Use $\lceil M\rceil$ such intervals in \cref{lem:nn:slots}. For
+$t\ge C_2 n$ take $z=e^{ct/(2n)}$, so each $zq_i\le1/2$. We obtain
+\[
+       \Pr(C_t\ge k)
+            \le\exp\big[-ckt/(4n)+C_3 M e^{-ct/(2n)}\big].
+\]
+At $t\ge A D_k$, $A$ sufficiently large, the second term is at
+most half the absolute value of the first. This proves the upper
+tail, paired with \eqref{eq:nn:keep}. We also have
+\begin{equation}\label{eq:nn:fade}
+       c M e^{-Ct/n}\le\E C_t\le C M e^{-ct/n}\qquad(t\ge n).
+\end{equation}
+For the upper bound at $t\ge C_2n$, the maximum number of
+edge-disjoint row crossings starting in one specified interval
+has tail at most $q_i^j$ at $j$ by the gate-level BK inequality.
+Twice the sum of these maxima dominates $C_t$ by the proof of
+\cref{lem:nn:slots}. Up to $C_2 n$ use \eqref{eq:nn:many} at
+height $n$. For the lower bound stack rectangles separately in
+each of at least $c M$ disjoint strips of width $\lfloor a n\rfloor$.
+Each succeeds with probability at least $c'e^{-C't/n}$ by
+\eqref{eq:bond:thin}. For $M/k$ large the number of successes
+at time $\lfloor a' n\ln(eM/k)\rfloor$ has mean at least
+$c''\sqrt{M k}$ for $a'$ sufficiently small. By the same
+lower-tail estimate as for \eqref{eq:nn:few}, it exceeds $k$
+with probability tending to one as $M/k\to\infty$. For bounded
+$M/k$ use \eqref{eq:nn:few} directly. This proves the lower
+lifetime estimates. The upper bounds on mean and quantiles follow
+by the tail just proved.
+
+\paragraph{Fewer measurements.}
+Suppose $p<h$, $n=o(N)$. At time $n$ the upper bound $C M$
+fails with probability at most $e^{-c M}$ by \eqref{eq:nn:many}.
+For the lower bound consider the short graph with omissions.
+We show that
+\begin{equation}\label{eq:nn:plateau}
+       \Pr(C_t<c_2 M)\le C(1+t/n) M e^{-c M}
+                   \qquad (t\ge n).
+\end{equation}
+If there are fewer than $c_2 M$ vertex-disjoint crossings,
+by Menger's theorem we can delete at most $c_2 M$ vertices,
+possibly on the terminal rows, to destroy all crossings.
+Close all incident bonds. In the resulting cylinder there is a
+winding dual cycle, hence a dual subpath with lifted displacement
+$\lfloor N/3\rfloor$. Repeat the proof of
+\eqref{eq:nc:finite-decay} with tiles of scale $Kn$. A visited
+set of $j\ge c_3 M/K$ tiles still forces a dual crossing test
+in each enlargement, except that at most $C_4 c_2 M$ enlargements
+can meet changed bonds. Here $C_4$ is absolute since the
+enlargements have bounded overlap. Take $K$ large, then $c_2$
+small enough to leave at least half the tiles. For each visited
+set there are at most $2^j$ choices of exceptions, and among the
+remaining tiles at least $c_4 j$ have disjoint enlarged tests.
+Their joint probability in the original graph is bounded by the
+product. The individual probabilities can be made as small as
+needed by fixing $K$ large, before choosing $c_2$. The extra
+factor $2^j$ is thus absorbed in the same geometric sum. There
+are at most $C(1+t/n)M$ starting tiles. This proves
+\eqref{eq:nn:plateau} by \cref{lem:ac:lift}. Take
+$t=\lfloor N e^{c'M}\rfloor$ for small $c'>0$. Monotonicity
+gives the whole plateau and the remaining upper lifetime bounds
+follow from $\tau_k\le\tau_1$ and \cref{thm:nn-times}.
+\end{proof}
+
+\section{A pairing estimate for a spatial cut}\label{app:nc:pairing}
+
+\begin{proof}[Proof of \cref{thm:nn:pairing}]
+We use depth measured downwards from the observation row. Depth
+zero consists of the outputs and has no horizontal edges. The
+last gate layer is at depth one. As in the proof of
+\cref{cor:space:gap}, almost surely $X$ is the wire width between
+the two sets of outputs. One may take the initial product to be
+the all-zero state. Indeed a measurement before the first gate on
+a site leaves a basis state there, and all fixed input vectors on
+legs of a first gate can be absorbed into its Haar law. An isolated
+product factor contributes no rank. The upper and lower comparisons
+with row paths in \cref{lem:nn:slots,lem:ac:lift} apply to paths
+between the two sets at depth zero. For the lift, the passage
+between two gates in the first layer uses only the wire between
+them, never a preparation. Thus $j$ vertex-disjoint paths imply
+$X\ge j$ and $X\ge 2j-1$ implies $j$ edge-disjoint paths in the
+row multigraph.
+
+\paragraph{Upper bound from the cost of a pair.}
+Fix an optimal pairing and for each pair take a shorter circular
+interval $I$ with those endpoints. The symmetric difference of
+all these intervals is $A$ or its complement, since the changes
+of membership are identical. Every row path under consideration
+therefore goes from $I$ to $I^c$ for at least one such interval.
+We will give a finite list of increasing tests for each $I$ such
+that any path between its two sides witnesses one test on its
+own edges. If $q_i$ are the probabilities of the tests on the
+combined list, we will have
+\begin{equation}\label{eq:nn:list}
+                  \max_i q_i\le1-c_0,\qquad \sum_i q_i\le C Q .
+\end{equation}
+Given $j$ disjoint paths, assign a test to each. The multiplicity
+sum in \eqref{eq:nn:slots} applies directly by disjoint occurrence,
+even with different targets for the tests. Thus for fixed
+$1<z<1/(1-c_0)$ the upper bound is
+$z^{-j}\exp(C\sum_i q_i)$. This gives both upper estimates.
+
+Here are details of the tests. From a segment of length at most
+$\epsilon r$ in either direction, the probability of a path
+reaching distance $r$ from the segment is at most $1-c_0$ for
+a sufficiently small fixed $\epsilon$ and $r_0\le r\le\min(n,N/2)$.
+Indeed extend by fresh layers if necessary, also allowing
+horizontal bonds at the top. Surround the segment by a closed
+dual circuit of radii comparable to $\epsilon r$, using overlapping
+rectangles, \cref{lem:nc:local,lem:nc:finite} and
+\eqref{eq:bond:thin} as in the simultaneous obstruction proof.
+The rectangle supports fit the restriction by choosing $\epsilon$
+small. For bounded scales at the top, a test starting at one
+output must use its unmeasured bond and has probability at most
+$m/N\le1-c_0$.
+
+For $I$ of length $a$ let $b=\min(t,n)$ and group the sites in
+$I$ with distance at most $b$ from $I^c$ in dyadic ranges
+$[r,2r)$. Split each range into a bounded number of segments
+of length at most $\epsilon r$, using singletons at bounded
+scales. Test connection from each to $I^c$. This costs
+$O(\ln(1+\min(a,b)))$ in the sum. If $b<a$, the remaining
+starts have distance greater than $b$. Use the following rules.
+\begin{itemize}
+\item If $b=t\le n$, group the remaining sites in segments of
+length $\lfloor\epsilon t\rfloor$ or one, allowing shorter end
+segments. For a segment at distance $s>t$ the probability of
+connection to $I^c$ is also at most $Ce^{-cs/t}$. Indeed in one
+of the two directions there must be horizontal travel over at
+least $s$ columns in the strip of height $t$. Use disjoint
+successive rectangles of width $C_1 t$ separated by a column.
+Each has horizontal crossing probability bounded away from one
+by a dual crossing or by a surrounding dual circuit on a smaller
+scale, as follows. For large $t$ one can simply test a dual
+vertical crossing of width $\lfloor\epsilon t\rfloor$ and height
+$t+1$ in a fresh extension, stacking a bounded number of rectangles
+of side comparable to $\epsilon t$ as above. For bounded $t$ a
+single seam without horizontal bonds suffices. The rectangle tests
+multiply by \cref{cor:ac:layer}. If there are too few columns
+to fit such a rectangle the exponential bound follows by increasing
+$C$. These additional tests from segments cost $O(1)$ in total.
+\item If $b=n<t$ and $p>h$ outside the window, use the same
+grouping with $n$ in place of $t$. The exponential bound now
+follows from \eqref{eq:nc:finite-decay}. In the window $b=n<t$
+there are no remaining starts.
+\item Suppose $b=n<t$ and $p<h$ outside the window. If $a\le t$
+group by segments of length $\lfloor\epsilon n\rfloor$ as above.
+This costs $O(1+a/n)$. If $a>t$, use instead the two seams
+bounding $I$. A path must visit one of their inside columns.
+Split these columns into segments of length
+$\lfloor\epsilon n/4\rfloor$. From a segment entirely below depth
+$n/2$, test a connection to depth zero. From any shallower
+segment test travel to spatial distance at least $n/2$, since
+the starting site was farther than $n$ from $I^c$. The probability
+of each test is at most $1-c_0$ by the same surrounding circuits.
+This costs $O(1+t/n)$.
+\end{itemize}
+Thus the sum of probabilities for the pair is at most $Cf(a)$,
+which proves \eqref{eq:nn:list}.
+
+\paragraph{Which scales require a path.}
+Put $R=\min(t,n)$ and $d_0=|D|$. Let $L_*$ be the minimum
+pairing cost with the weight $\min(t,r)$ alone. For scales
+$r=r_0\,16^j\le R$ ($j\ge0$, $r_0$ a sufficiently large fixed
+integer), group the marks into components by joining consecutive
+marks whose gap is at most $r$. A component is called isolated
+at this scale if its span is at most $r/100$ and it has gaps
+greater than $r$ on both sides. A component filling the whole
+circle by joined gaps has span $N$ and is never isolated.
+Let $b_r$ count isolated components with an odd number of marks.
+We claim
+\begin{equation}\label{eq:nn:odd}
+            Q\le C\left(d_0+\sum_r b_r+\chi L_*/n\right).
+\end{equation}
+
+Indeed the total span $s_r$ of the components is the sum of the
+gaps of length at most $r$, so $\sum_r s_r/r\le C d_0$ by
+summing first over a gap. Thus the total number of odd components
+over all scales is at most $\sum_r b_r+C d_0$. To construct a
+pairing, go through the scales in increasing order. In each
+component pair consecutive still unpaired marks, leaving one if
+their number is odd. At one scale the sum of the new distances
+is at most $s_r$, by disjoint interiors in the circular order.
+For a pair of distance $a$ made at scale $r$,
+$\ln(1+\min(a,R))\le\ln(1+r)+a/r$. Summing the logarithmic
+terms charges at most a constant to each mark initially and
+at each scale at whose end it remains unmatched, by telescoping
+the logarithms. At the end allow $\ln(1+R)$ per remaining pair,
+which obeys the same bound even when $R<r_0$. The sum of the
+truncated distances of the pairs made so far is at most
+$\sum_r s_r\le C R d_0$. For the remaining marks superpose these
+partial pairs and an optimal matching for $L_*$. Alternating
+paths pair the remaining marks, and the triangle inequality for
+$\min(t,\operatorname{dist})$ bounds the cost of this completion
+by $L_*+C R d_0$. Since $R\le n$, this proves \eqref{eq:nn:odd}.
+
+\paragraph{Paths at isolated changes.}
+First $d_0$ gives a lower bound up to constants. Choose at least
+$d_0/3$ disjoint neighbouring pairs with different membership.
+A gate on the pair and both sites unmeasured in the last layer
+give a row connection with probability bounded below. The
+increasing tests use disjoint bond coordinates. Thus their sum
+has mean at least $c d_0$ and is below $c'd_0$ with probability
+at most $e^{-c''d_0}$ by the argument of \eqref{eq:nn:few}.
+
+For each component counted in $b_r$, place the origin at its
+first mark and use an open path in the half-annulus along the
+top of inner radius $r/12$ and outer radius $r/3$ in the maximum
+norm. It runs from the top on the left to the top on the right.
+For example use vertical crossings at horizontal distances
+$[r/8,r/4]$ on the two sides down to depth $r/4$ and a horizontal
+crossing of $[-r/4,r/4]$ at depths $[r/8,r/4]$. Round inwards by
+at most two lattice steps keeping the overlaps. Top horizontal
+bonds are unnecessary in the vertical tests. The two top ends
+have different membership because of the odd number of marks.
+The event has probability bounded below. To ensure the small
+scale needed by \cref{lem:nc:local} and the support restriction,
+one may use just the scales $r\le a_0 R$ for fixed small $a_0$.
+This loses at most $C d_0$ terms. Then use
+\cref{lem:nc:finite} and \eqref{eq:bond:thin}.
+
+All these half-annuli are vertex-disjoint. At one scale distinct
+components are separated by more than $r$. At different scales
+the smaller component is either separated by more than the
+larger scale, or belongs to the larger isolated component. In
+the latter case its whole test fits inside the larger hole
+since $1/100+1/48<1/12$. Consequently \eqref{eq:nn:few}'s
+exponential moment argument applies to the sum of these successes
+as well. Together with the neighbouring-pair estimate, using
+the larger of the two counts, this gives the desired lower
+estimates at scale $d_0+\sum_r b_r$.
+
+\paragraph{The cost beyond the correlation length.}
+It remains to treat $\chi=1$ and $L_*/n\ge C_0' d_0$ for a
+sufficiently large constant $C_0'$. Here $n=o(N)$. If $X<k$,
+one can close all edges incident to fewer than $k$ vertices to
+separate the top sites of $A$ from those of $A^c$. This uses
+the vertex form of Menger's theorem and the lift, and permits
+deletion of top sites. A deleted top site becomes isolated.
+Colour each vertex according to whether it is now connected to
+a top site in $A$, counting a site as connected to itself.
+Adjacent vertices of different colours are separated by a closed
+bond. Include the horizontal bonds in the top row as permanently
+absent.
+
+Draw a dual edge across every bond at which the colour changes.
+At an interior face the number of incident dual edges is even.
+The endpoints on the top rim are exactly the $d_0$ marks, and
+there may also be endpoints on the bottom rim. Pair the half-edges
+at each interior face, and keep just the resulting trails with
+at least one top endpoint. Apart from the short terminal pieces
+on the rims all their steps cross closed bonds. This construction
+also works with repeated gates by using a single horizontal bond
+for each occupied pair.
+
+Tile at scale $Kn$ as in \eqref{eq:nc:finite-decay}, including
+tiles on the rims, and let $J$ count the distinct tiles visited
+by the retained trails. Assign each point to one tile, with a
+fixed convention on boundaries and diagonal neighbours allowed.
+We have the deterministic inequality
+\begin{equation}\label{eq:nn:visit}
+                           L_*\le C Kn(J+d_0).
+\end{equation}
+To see this, within each connected set of visited tiles take a
+spanning tree through their centres and join each top mark in
+the set to the corresponding centre. A traversal in both directions
+uses length at most $C Kn$ times the number of tiles and marks
+there. Pair the marks in order of first encounter, leaving at
+most one. Every set with a mark left over meets the bottom rim,
+since without a bottom endpoint its top endpoints are paired
+by the trails. Its vertical extent therefore pays at least $t$
+up to a constant factor in the same bound. Pair the remaining
+marks arbitrarily at cost at most $t$ per pair. This proves
+\eqref{eq:nn:visit} even if many trails pass through a single tile.
+
+The visited set has at most $d_0$ connected components, each
+meeting a prescribed top mark. For given $J$ the number of possible
+sets is at most $C^{J+d_0}$. Indeed select one root mark per
+component, distribute $J$ tiles among the roots, and specify the
+directions of a tree traversal from each root. Except for at most
+$C(d_0+k)$ tiles, each visited tile requires a dual path to the
+outside of its enlargement in the \emph{original} random graph.
+Discard tiles near a top mark or a changed edge. From every
+other visited tile follow a trail towards its top endpoint.
+The traversal until leaving the enlargement cannot use the formal
+rim edges, since a trail stops at such an edge and we are going
+towards the top. Thus in the original short graph it witnesses
+the dual test of \eqref{eq:nc:finite-decay}. We can extend through
+the rims by fresh random layers for these tests. In particular
+no deterministic row of closed horizontal bonds is needed there.
+
+Take $K$ sufficiently large. By \eqref{eq:nn:visit}, for
+$C_0'$ large enough and $k\le c L_*/n$ with $c$ sufficiently
+small, $J\ge c' L_* /(Kn)$ and at least half the tiles remain.
+Just as for \eqref{eq:nn:plateau}, sum over at most $2^J$ sets
+of exceptions and take a fixed positive fraction of disjoint
+tests among the rest. The product estimate absorbs both counting
+factors. Summing over $J$ gives probability at most $Ce^{-c''L_*/n}$
+for the small width, and hence the mean lower bound as well
+by increasing $C_0'$. With \eqref{eq:nn:odd} this proves
+\eqref{eq:nn:pairing}.
+\end{proof}

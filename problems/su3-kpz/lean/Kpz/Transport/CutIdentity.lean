@@ -1,5 +1,6 @@
 import Kpz.Fibre.Dynamics
 import Kpz.Setting.Reflect
+import Kpz.Setting.Swap
 import Kpz.Fibre.Spectral
 import Kpz.Fibre.Anchor
 

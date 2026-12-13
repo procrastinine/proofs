@@ -1,0 +1,1468 @@
+\begingroup
+
+\section{Clocks and reliable strings in one dimension}\label{sec:rc}
+
+\subsection{What is protected?}\label{rc:sec:scope}
+
+A memory that stores a bit in the state of a large system need not have
+a fixed local readout. Even if the two possible states of a cell differ
+at all times, the decoder might have to know the cell's position and
+the time to distinguish them. In one dimension this issue arises
+already for the two trajectories constructed by G\'acs in 1986.
+There is a simple way to remove both dependencies. Store a reference
+trajectory alongside the data and test for equality. By moving the
+reference and data through a finite number of registers one can make
+this test read a cyclic word, one letter per period.
+
+Our basic error estimate is uniform in position, time and system size
+where applicable. Given any accuracy $\delta>0$, the indicated
+parameters can be chosen so that each readout has error at most $\delta$.
+On the infinite chain the estimate holds at arbitrarily late times.
+For a periodic evolution it gives actual cycles of states and long-range
+order in their stationary mixture (\cref{rc:sec:states}). Bounds on a
+whole set of readouts, including simultaneous majority decoding,
+are treated in \cref{sec:cr}.
+
+There are two different ways in which one dimension matters here.
+The implementation of a rule uses only a bound on its local connectivity,
+so it works in any dimension. The existence of a suitable rule even on
+a chain is a deep input. Its alphabet can be very large, and the initial
+states contain structure on many length scales. We give no claim of
+relaxation from a homogeneous product state to these ordered states.
+For the quantum examples the readout is a measurement in a specified
+basis. The ideal dynamics itself destroys superpositions of the data.
+
+\subsubsection{Noise and published inputs}\label{rc:sec:inputs}
+At step $s\ge1$ a rule computes
+$f_{s,x}(\eta_{s-1}|_{N_s(x)})$ at each cell $x$. The alphabet $S$
+is finite. Include $x$ in $N_s(x)$ even if the function ignores it, and
+bound both the number of inputs and the number of readers of each cell
+by $D$. Write $V_s$ for the cells where $\eta_s$ differs from this
+prescription. We will distinguish two estimates, valid for all finite
+sets of distinct points or cells,
+\begin{align}
+ \PP\{x\in V_s\text{ for every }(s,x)\in H\}
+   &\le \rho^{|H|}, \stepcounter{tageq}\tag{P}\label{rc:P}\\
+ \PP\{I\subset V_s\mid \eta_0,\ldots,\eta_{s-1}\}
+   &\le \rho^{|I|}\quad\text{a.s.} \stepcounter{tageq}\tag{G}\label{rc:G}
+\end{align}
+Conditioning successively at the latest time proves \eqref{rc:P} from
+\eqref{rc:G}. We use the following results from the literature.
+\begin{enumerate}
+\item G\'acs~\cite[Theorem 1]{gacs86} constructs a rule $f:S^3\to S$
+on $\Z$ and two trajectories $y_0,y_1$ with
+$y_0(t,x)\ne y_1(t,x)$ for all $t,x$. From $\eta_0=y_i(0,\cdot)$,
+under \eqref{rc:P},
+\begin{equation}\label{rc:stable}
+  \PP\{\eta_t(x)\ne y_i(t,x)\}\le d_i(\rho),\qquad
+  \lim_{\rho\downarrow0} d_i(\rho)=0 .
+\end{equation}
+Here $d_i$ is the supremum over allowed laws and points. Extend a
+finite experiment by the ideal past and continue the rule without
+faults after the last time. This gives the time convention of~\cite{gacs86}.
+\item Only for storage and transport of arbitrary strings we use
+G\'acs's deterministic long-string theorem~\cite[Theorem 3.3 in the
+revised text]{gacs01}. Given a finite data alphabet, one fixed chain
+rule has an encoder and a field $F$ for which, from the encoding of
+$u$, under \eqref{rc:G} at sufficiently small $\rho$,
+\begin{equation}\label{rc:long}
+ \PP\{F(\eta_t(x))\ne u_x\}\le C\rho+t\rho^{h(N)},\qquad
+ h(N)=c^{\sqrt{\log N}},\quad c>1 .
+\end{equation}
+Here $N$ is the ring size, or $N=\infty$ on $\Z$, with the last
+term zero in that case. Changes of logarithm base are absorbed in $c$.
+The full-past condition in \eqref{rc:G} implies the finite interval
+condition in the definition there by conditioning again. We do not use
+a theorem about probabilistic rules with self-organization.
+\item For the circuit we use continuity of Stinespring dilations
+\cite{ksw-tit}. The stochastic arguments below use It\^o's and Tanaka's
+formulas, L\'evy's characterization of Brownian motion, and the
+Cameron--Martin formula. We specify how they apply.
+\end{enumerate}
+The underdamped implementation in \cref{rc:sec:old} is a corollary of
+the estimates proved in \cref{part:la}. The other implementations
+are proved here independently.
+
+\subsection{A local clock from two trajectories}\label{rc:sec:registers}
+
+Let $I$ be a finite set of registers and let $\sigma$ permute it.
+Write $a^i$ for component $i$ of a vector. Each step updates each copy
+and sends its output to the next register,
+\begin{equation}\label{rc:register}
+ \bigl(\widehat f(a,b,c)\bigr)^{\sigma i}=f(a^i,b^i,c^i).
+\end{equation}
+The permutation is the same at all cells. It can therefore be
+implemented simply by the choice of output wires.
+
+\begin{lemma}\label{rc:lem:follow}
+If a history $X$ for \eqref{rc:register} satisfies \eqref{rc:P} at rate
+$\rho$, then $X_t(x)^{\sigma^t i}$ satisfies \eqref{rc:P} for $f$ at the
+same rate for every fixed $i$. It suffices that the bound hold just
+for the specified output components along each such path.
+\end{lemma}
+\begin{proof}
+Whenever the vector update is correct the component in register
+$\sigma^t i$ is computed from the components in register $\sigma^{t-1}i$
+of its three inputs. Thus each violation on this path requires a
+violation at the very same point of space and time. The proof uses no
+independence between the registers.
+\end{proof}
+
+\begin{theorem}[Cyclic words]\label{rc:thm:word}
+Assume \eqref{rc:stable} and pointwise separation of the trajectories.
+For any $p\ge1$ take $I=\Z/p\Z\times\{0,1\}$ and
+\[
+  (j,0)\longmapsto(j,1)\longmapsto(j+1,0).
+\]
+For a binary word $w$ of length $p$, load pair $j$ with
+$(y_0(0,\cdot),y_{w_j}(0,\cdot))$. Read the indicator $D_j$ of
+inequality within pair $j$. At the end of $n$ two-step periods,
+\begin{equation}\label{rc:wordbound}
+ \PP\{D_j(X_{2n}(x))\ne w_{j-n}\}\le 2d(\rho),\qquad
+ d=\max(d_0,d_1).
+\end{equation}
+The bound is independent of $p$. For the word with its only $1$
+at position zero, the location of the unique unequal pair reads the
+phase $n\bmod p$ with error at most $2p\,d(\rho)$, using any convention
+if the position is ambiguous.
+\end{theorem}
+\begin{proof}
+After two steps pair $j$ has moved to position $j+1$. The two
+components at the specified position after $2n$ steps therefore follow
+the trajectories loaded at $j-n$. By \cref{rc:lem:follow} and
+\eqref{rc:stable} each differs from its prescribed value with probability
+at most $d(\rho)$. On their joint success the comparison gives exactly
+$w_{j-n}$. Take a union bound for a simultaneous phase readout.
+\end{proof}
+
+For period doubling, load $(y_0,y_0,y_0,y_1)$ and compare the first
+two registers. They agree at even periods and disagree at odd periods,
+up to \eqref{rc:wordbound}. For storage alone, use two stationary
+registers with no permutation. The same proof now reads a fixed bit
+at every step. Neither construction requires a symmetry of the rule
+exchanging $y_0$ and $y_1$. The implication from the two-trajectory
+statement to \cref{rc:thm:word} is also proved in Lean in
+\texttt{Gacs/Registers.lean}~\cite{lean}.
+
+\begin{corollary}[Reading the entire phase at fixed accuracy]\label{rc:cor:code}
+One may choose the word so that the error in reading $n\bmod p$
+is at most $16d(\rho)$ for all sufficiently large $p$, without
+independence between registers.
+\end{corollary}
+\begin{proof}
+Give the $p$ letters independent fair bits just to choose a word.
+Against any nonzero translate the expected Hamming distance is $p/2$.
+Changing one bit changes the distance by at most two. The bounded
+differences inequality gives probability at most $e^{-p/32}$ for
+distance below $p/4$. A union bound supplies a deterministic word
+with every distance at least $p/4$. Nearest cyclic translate decoding
+can fail only at $p/8$ or more wrong comparisons. Their expected number
+is at most $2p\,d(\rho)$, so Markov's inequality suffices.
+\end{proof}
+For the finitely many smaller periods the single exceptional letter
+gives a uniform constant as well. Thus a single threshold in the
+component error rate works for every period, provided one can read
+the whole cell. Its size grows with $p$.
+
+\subsubsection{An underdamped oscillator drive}\label{rc:sec:old}
+Encode $S$ in $b$ signs with a total decoder that inverts the encoding
+on its range. At each bit of the output in register $\sigma i$,
+decode the three input words of register $i$, apply $f$, and take the
+appropriate bit of the encoding. Every bit has at most $3b$ inputs
+and $3b$ readers, regardless of the number of registers. Use the two
+banks of oscillators of \cref{part:la}, starting the first bank in its prescribed
+good wells with these signs and the other with size at most five.
+
+\begin{corollary}\label{rc:cor:old}
+For this underdamped drive \cref{rc:thm:word,rc:cor:code} hold with
+$\rho=b\epsilon$, where $\epsilon$ is the bit bound of the
+bound in \cref{la:thm:det},
+or its perturbed version in \cref{la:thm:pert} under its force
+hypotheses, in both cases with $K=K'=3b$.
+\end{corollary}
+\begin{proof}
+A wrong decoded update on a moving path needs at least one wrong
+output bit there. For $k$ specified violations, the at most $b^k$
+choices select $k$ distinct bit updates. The product estimate proved
+in \cref{part:la} bounds each choice by $\epsilon^k$.
+\end{proof}
+A period here is a complete exchange of the banks and back. Use
+repeated stage durations and periodic coefficients for a periodic
+drive. The temperature and timing restrictions of those theorems
+remain in force. In particular the bound can be made small by
+lengthening amplification logarithmically as temperature falls, or
+within a window at fixed parameters. The fixed drive of
+\cref{rc:sec:cusp} uses different equations.
+
+
+\subsection{A quantum implementation of any local rule}\label{rc:sec:q}
+
+The central issue in using a classical stability theorem is the joint
+law of errors. Small error probability at each gate does not directly
+give such a law for a coherent circuit. We construct a history as a
+mathematical extension of the final Born distribution. It also works
+when some intermediate values are actually measured.
+
+Each cell has two qudits $A,B$, each with basis indexed by $S$.
+Write $W_s=A$ at even $s$ and $B$ at odd $s$. The initial $A$ is
+the prescribed classical configuration. The rest of the system can
+be in any state, including one entangled with a bath. During stage
+$s$, the ideal channel $E_{s,x}$ reads $W_{s-1}$ on $N_s(x)$ and
+writes $W_s(x)$. Its Kraus operators on these inputs and the target are
+\begin{equation}\label{rc:eq:kraus}
+   K_{a,c}=\ket{a,f_{s,x}(a)}\bra{a,c}.
+\end{equation}
+In particular it leaves every read symbol unchanged in the basis.
+Read $W_t$ in this basis after the last stage. Optionally at the end
+of any earlier stage, measure any predetermined subset of the current
+bank in the same basis. This produces a different experiment, which
+will be covered by the same estimates. No other operation acts on
+the stored outcomes.
+
+\paragraph{Circuit.}
+There is one update location per cell per stage, in any fixed order.
+There may also be idle locations, with ideal action the identity,
+including before the first update. Assign each idle to the stage in
+which it occurs, putting a measurement at the very end of its stage.
+Let $X_o$ be the cells touched by location $o$, including the ideal
+support. The actual isometry, including an optional persistent bath
+and a fresh output register, is $V_o$. Suppose
+\[
+  \norm{V_o-V_o^0}\le b_o .
+\]
+Here $V_o^0$ is the dilation of \eqref{rc:eq:kraus} recording $(a,c)$,
+or an idle with a fixed record, tensored with an isometry on the bath.
+Allow unused record labels. All records are isolated after their creation.
+This bath formulation does not impose a Markov property on the system.
+For arbitrary channels on the system alone with diamond distance
+$\eps_o$ from the ideal, one may take $b_o=\sqrt{\eps_o}$ by
+\cite{ksw-tit}, after enlarging the fresh environment and fixing the ideal
+dilation by a common isometry. Its old labels can be retained since
+one can extend the identifying isometry to a unitary on the enlarged
+environment. Tracing out the records gives the original channels.
+
+\paragraph{Continuous driving.}
+In a stage of duration $\tau$ take a generator
+\begin{equation}\label{rc:floq}
+ \mathcal L(v)=\gamma\sum_x(E_{s,x}-\id)+\mathcal B(v)
+                         +\sum_X \mathcal K_X(v).
+\end{equation}
+Here $\mathcal B$ acts only on the bath. The other perturbing
+Lindblad generators are supported on cells $X$ and possibly the bath.
+A term $-i[H,\cdot]$ plus jumps $L_j$ has diamond norm bounded by
+$2\norm H+2\|\sum_j L_j^\dagger L_j\|$, by the completely positive
+map norm formula and the triangle inequality. All generators are
+bounded in finite volume and piecewise continuous on finite intervals.
+In the bath version the ideal clocks act trivially on the bath.
+A bath of arbitrary finite dimension suffices for the statements
+below, with constants independent of that dimension.
+
+For a number $z\ge1$ put $J=2D+4$ and define
+\begin{align}
+ B(z)&=\sup_{s,y}\ \sum_{\substack{o\text{ in }s\\y\in X_o}}
+                        b_o z^{J|X_o|}, \label{rc:eq:B}\\
+ L(z)&=\sup_{s,y}\int_{\text{stage }s}\sum_{X\ni y}
+                   \norm{\mathcal K_X(v)}_\diamond z^{J|X|}\,dv .
+                   \label{rc:eq:L}
+\end{align}
+These weights require only the number of cells in a perturbation, not
+a bound on their separation.
+
+\begin{theorem}[History bound]\label{rc:thm:quantum}
+In finite volume there is a law on histories, with the prescribed
+start and the joint distribution of all actual readouts, satisfying
+\eqref{rc:P} for each $z\ge1$ with
+\begin{align}
+  \rho_{\rm circ}(z)&=z^{-2}\exp(2J B(z)), \label{rc:eq:qc}\\
+  \rho_{\rm drive}(z)&=z^{-1}\exp\bigl(J L(z)+J e^{-\gamma\tau}z^J\bigr),
+  \label{rc:eq:qf}
+\end{align}
+respectively. Rates larger than one may be replaced by one.
+The same statements hold on $\Z^d$ for bounded finite-range rules and
+local circuits of finite depth per stage, and for the drive without a
+common bath when $|X|$ is bounded and
+$\sup_{v,y}\sum_{X\ni y}\|\mathcal K_X(v)\|_\diamond<\infty$.
+\end{theorem}
+
+\begin{proof}
+We first describe which information a history needs. In a circuit,
+measure the fresh records in their designated bases, which can be
+done at the end. In \eqref{rc:floq} generate independent Poisson rings of
+rate $\gamma$ for every ideal update, apply \eqref{rc:eq:kraus} with
+its classical outcome on each ring, and evolve with the remaining
+generator in between. Averaging this instrument over the times and
+forgetting the records gives \eqref{rc:floq}, as is seen by conditioning
+on the rings in an infinitesimal interval. The clock probabilities
+are state independent because each entire update channel is trace
+preserving.
+
+Set $\eta_0$ to the prescribed start. Use the actual measured value at
+each measured cell and time. At an unmeasured $(s,x)$, $0<s<t$, use
+the value of the central input in the first update record at $x$ in
+stage $s+1$. If that record is absent or invalid, use any fixed symbol.
+In particular, all the tests of \eqref{rc:P} are classical events on a
+single space of labels.
+
+Fix $H$ of size $n$. For a test $(s,x)\in H$, mark as relevant
+\begin{itemize}
+\item operations of stage $s$ touching the cells $N_s(x)\cup\{x\}$,
+and operations of stage $s+1$, if present, touching $x$,
+\item clock variables for an update in stage $s$ centred at each
+$y\in N_s(x)$ and for one at $x$ in stage $s+1$ if present.
+\end{itemize}
+The second list is needed only for the drive. A clock variable reports
+whether its whole stage contained no ring. There are at most $Jn$
+cell-stage incidences in the first list, with repetitions, and at
+most $Jn$ clock variables. A single operation on $X$ is relevant to
+at most $J|X|$ distinct tests, and a clock variable to at most $J$.
+
+Consider a term in which some operations have been replaced by
+differences from their ideals. A violation of a test is impossible in
+this term unless a relevant operation has been replaced, or a relevant
+clock is missing. To check this statement, fix all record labels.
+When the test is untouched, each input in stage $s$ has a constant
+basis label wherever it is read, including its own central read.
+It agrees with the preceding measurement if one was made, and with
+the initial value for $s=1$. Indeed, between two projections on
+the same input all other ideal reads are diagonal there and all
+remaining maps act away from it. Incompatible projections give zero.
+The target is written at least once with the prescribed value, and
+every repeated write gives that same value. It survives to the
+measurement or to the next central read. This is an identity on
+matrix units (on vectors for the isometries). It continues to hold
+if maps elsewhere are arbitrary linear maps, even on an entangled
+bath. This last fact permits an expansion of amplitudes or signed
+maps without assigning them probabilities.
+
+For the circuit, purify the initial state and project the final vector
+onto the event that all tests fail. Expand only at relevant operations,
+writing $V_o=V_o^0+(V_o-V_o^0)$. All unexpanded operations are
+isometries. If $d_o$ is the number of tests relevant to $o$, every
+surviving set $A$ of replacements has $\sum_{o\in A} d_o\ge n$.
+The projected norm is thus bounded by
+\[
+ z^{-n}\prod_{o:\,d_o>0}(1+b_o z^{d_o})
+ \ \le\ z^{-n}\exp(Jn B(z)).
+\]
+Here and below, a sum over relevant operations is bounded by charging
+each operation to an incident cell and stage from the first list.
+Squaring proves \eqref{rc:eq:qc}.
+
+For the drive, condition on the ring schedule. Between rings, expand
+in the relevant $\mathcal K_X$ by Duhamel's formula, leaving all
+other terms in the propagators. The latter are channels, as are the
+ideal instruments with their classical outputs retained, hence have
+diamond norm one. One may expand separately on every interval
+between successive rings. If $m_0$ relevant clocks are missing, the
+surviving insertions must cover at least $n-Jm_0$ tests. Multiplying
+the norm of each insertion by $z^{J|X|}$ and summing the ordered
+integrals gives a bound
+\[
+   z^{-n+Jm_0}\exp(Jn L(z)).
+\]
+This bounds the probability of the event for the fixed schedule,
+since selecting the event and taking the trace has norm at most one.
+The ordered series converges absolutely in finite volume. The missing
+variables are independent with probability $e^{-\gamma\tau}$, so
+$\E z^{Jm_0}\le \exp(Jn e^{-\gamma\tau} z^J)$, proving
+\eqref{rc:eq:qf}.
+
+Finally, finite circuits of bounded range and depth have a finite past
+for each local observation. For continuous driving on the infinite
+lattice, let the total interaction norm per cell be bounded by $a$
+and the maximum number of cells per term by $k$, including ideal
+updates. In the adjoint expansion, a generator disjoint from the
+current support annihilates the observable. Starting on $\ell$ cells,
+the sum of norms at order $j$, relative to the observable norm, over
+time $u$ is bounded by
+\[
+  \frac{(au)^j}{j!}\prod_{i=0}^{j-1}(\ell+ik).
+\]
+For $aku<1$ the series is summable and each coefficient converges by
+absolute summability as boxes exhaust the lattice. Concatenation using
+contractivity gives norm convergence for every finite time, also
+with local measurement instruments inserted. A layer of measurements
+with the outcomes forgotten is a product of on-site dephasings and
+preserves support. Retaining any finite set of outcomes suffices for
+convergence of their joint law. For a fixed horizon take a convergent
+subsequence of the box history laws on the compact space of fields,
+padding the exterior arbitrarily. Each fixed finite test eventually
+uses the genuine interior rule, so both the measurement law and the
+bounds pass to the limit.
+\end{proof}
+
+\begin{proposition}[Stopping at the first relevant difference]\label{rc:prop:first}
+For the circuit let $C(u)$ be the set of operations relevant to
+test $u$ in the proof above, and give the tests positive weights
+$z_u\ge1$. For any finite $H$ such that
+\begin{equation}\label{rc:eq:first}
+ \sum_{o\in C(u)} b_o
+    \prod_{\substack{v\in H\\o\in C(v)}}z_v\le1
+                         \qquad(u\in H),
+\end{equation}
+the probability that all its tests fail is at most
+$\prod_{u\in H}z_u^{-2}$. In particular one can use $\rho=z^{-2}$
+in \eqref{rc:P} if $J B(z)\le1$.
+\end{proposition}
+\begin{proof}
+Keep the projection onto failure of all the original tests.
+In a partially expanded term let $R$ consist of the tests
+still untouched by a difference. We claim that the projected
+norm times $\prod_{u\in R}z_u$ is bounded by the product
+of the costs of differences already taken. For $R$ empty
+this is contractivity. Otherwise choose $u\in R$ and
+telescope over the remaining actual operations in $C(u)$.
+Stop at the first difference, leaving all later operations
+unchanged. The term with no difference in that list vanishes
+by the untouched-test property. In the term stopping at $o$,
+delete from $R$ every $v$ with $o\in C(v)$. By induction
+the cost of this term, including the deleted weights, is at
+most the old product of costs times
+$b_o\prod_{v\in R:\,o\in C(v)}z_v$. Summing and using
+\eqref{rc:eq:first} proves the claim. Squaring at the initial
+term proves the probability bound. For constant weights
+the incidence counts of \cref{rc:thm:quantum} suffice.
+\end{proof}
+
+In the finite circuit proof in Lean~\cite{lean},
+\texttt{Gacs.Hybrid.Expansion.weighted} gives this stopping
+argument for contractions. The proof of
+\texttt{Gacs.Hybrid.Experiment.productBounded} starts from
+individual matrix entries, constructs the history and proves
+the bound for its Born law. The circuit uses the next central
+read or the final basis value for each record. For a rule
+with $D$ inputs including the centre and $D'$ readers per
+site, the sufficient local budget there uses
+$(D'+1)|X_o|$ in the exponent and $1/(D+1)$ as the
+per-site limit. A calculation allowing power tails in these
+costs is given in~\cref{sec:ct}.
+
+\begin{corollary}[One-dimensional quantum memory and clocks]\label{rc:cor:q}
+For every $p$ there is a two-stage circuit and a two-stage Lindblad
+drive on a chain for which \eqref{rc:wordbound} holds at every cell and
+every period, with arbitrarily small uniform error. There are also
+two preparations that give a fixed, locally readable bit at every
+stage. All these conclusions hold under arbitrary sufficiently weak
+local perturbations of the types in \cref{rc:thm:quantum}. In the driven
+case choose $\gamma\tau$ sufficiently large before choosing the
+perturbation strength. For a periodic response require the actual
+evolution to repeat every two stages.
+\end{corollary}
+\begin{proof}
+Use the vector alphabet and rule of \cref{rc:thm:word}, or its stationary
+two-register variant. First choose $z$ sufficiently large. For a fixed
+bound on the number of cells in each term, $B(z)$ or $L(z)$ is then
+small if the total local perturbation is small. In the drive also
+make $e^{-\gamma\tau}z^J$ small. Apply \eqref{rc:stable} to the history
+in \cref{rc:thm:quantum}.
+\end{proof}
+
+The implication for the squared norm of the part of a finite
+circuit output with the wrong word comparison is
+\texttt{Gacs.Hybrid.clock\_output}~\cite{lean}.
+Its hypothesis on one-dimensional stability is the statement
+of G\'acs's 1986 theorem. The hierarchical rule and the
+continuous-time argument are outside this formal proof.
+
+The same calculation allows summable two-body interactions over
+arbitrarily large distances, for example a power law with exponent
+greater than the spatial dimension. In finite volume it also allows
+large supports if the weighted sum in \eqref{rc:eq:L} is small. All
+thresholds from this argument are sufficient bounds. In particular
+they can be very small.
+
+
+\subsection{A bound conditional on the past in an open quantum chain}\label{rc:sec:buffer}
+
+There is a distinction between two uses of \cref{rc:thm:quantum}.
+If every output bank is measured at its stage boundary, conditional on
+the entire record the current bank is in a basis state, and the other
+degrees of freedom may be in an arbitrary conditional state. Apply
+\cref{rc:thm:quantum} with just one stage and then condition again.
+This proves \eqref{rc:G} with the same rates, including in the presence
+of the common bath. The construction works also if the boundary
+measurements are implemented by complete dephasing and their outcomes
+are kept only for the proof. The assertion concerns an evolution with
+these dephasings included. In general one cannot condition
+\eqref{rc:P} on a rare outcome of the history constructed there.
+
+Here is an alternative for a drive generated throughout each stage by
+bounded local Lindblad terms, without any intervening measurements.
+It gives a whole open set of drives. Its centre contains weak noise
+of a particular kind. This will allow us to work with genuine
+probabilities even after adding weak coherent interactions.
+
+\begin{lemma}[Local basis of states]\label{rc:lem:basis}
+For $d=|S|\ge2$ and $0<h<1$ there is a real basis of the Hermitian
+$d$ by $d$ matrices consisting of density matrices
+$R_{s,j}$, $s\in S$, $1\le j\le d$, with common diagonal within
+each group and with
+\[
+ \frac1d\sum_j R_{s,j}=\Delta_s
+   =(1-h)\ket s\bra s+h\,\ind/d,\qquad
+ \operatorname{diag} R_{s,j}=\Delta_s .
+\]
+\end{lemma}
+\begin{proof}
+Split the $d(d-1)$-dimensional real space of zero-diagonal Hermitian
+matrices as a direct sum of $d$ spaces of dimension $d-1$. In the
+space for $s$ take the vertices of a centred simplex spanning it,
+scaled to have operator norm below $h/d$, and add $\Delta_s$.
+The results are positive of trace one. Taking differences spans the
+zero-diagonal space, and the means span the diagonal space since
+$h<1$.
+\end{proof}
+
+In \eqref{rc:eq:kraus} replace every output basis state, including each
+input that has just been read, by $\Delta_s$ for its indicated symbol
+$s$. Call this measure-and-prepare channel $E^h_{s,x}$. For every
+centre $z$ let $Q_z$ contain both banks in the ball of radius $r$
+about $z$, for fixed $r$. Let $\mathcal R_z$ reset $Q_z$ to the
+product of maximally mixed states. Consider, without a common bath,
+\begin{equation}\label{rc:buffer}
+ \mathcal L(v)=\gamma\sum_x(E^h_{s,x}-\id)+
+   \sum_z\big[\nu(\mathcal R_z-\id)+\mathcal D_z(v)\big].
+\end{equation}
+The last terms are supported on $Q_z$ and can be arbitrary weak
+Hamiltonian and dissipative perturbations. More generally they can
+be Hermiticity preserving and trace annihilating with the displayed
+total generator Lindbladian. We assume the same regularity in time as
+in \cref{rc:sec:q}, finite range for the rule and translation-bounded
+balls on $\Z^d$ or their periodic quotients. Start from the product
+of $\Delta_s$ for the prescribed symbols on $A$, and similarly for
+any choice of symbols on $B$.
+
+\begin{theorem}[Storage in a classical process inside the drive]\label{rc:thm:buffer}
+For each $\rho>0$ one can fix a sufficiently large $\gamma\tau$,
+then take $h,\nu\tau>0$ sufficiently small so that, for some $\lambda>0$,
+all $\sup_{z,v}\norm{\mathcal D_z(v)}_\diamond<\lambda$ have the
+following property. At stage boundaries the quantum state is the
+average of product states of \cref{rc:lem:basis} in a single classical
+process. Its current symbol field, given by the first indices on the
+current bank, starts as prescribed and obeys \eqref{rc:G} at rate $\rho$.
+A final basis measurement at a site reads that symbol with additional
+error at most $h$.
+\end{theorem}
+\begin{proof}
+In a product of the local bases, applying $E^h_{s,x}$ amounts to
+reading each input symbol correctly except for an independent
+probability $h$ of drawing a fresh uniform symbol, computing the
+rule, and replacing the read labels and the target by the indicated
+symbols with independent uniform second indices. This is an exact
+stochastic matrix on the basis. On $Q_z$ with $l$ qudits each
+entry of the reset matrix is $d^{-2l}$. The matrix of
+$\mathcal D_z(v)$ is real with column sums zero since all basis
+elements have trace one. Each entry has modulus bounded by
+$C_*\norm{\mathcal D_z(v)}_\diamond$ for a fixed constant by
+finite dimensionality, uniformly for the finitely many ball sizes.
+Consequently
+\[
+  M_z(v)=\mathcal R_z+\nu^{-1}\mathcal D_z(v)
+\]
+is stochastic in this basis if $C_*\lambda<\nu d^{-2l_{\max}}$.
+Positivity here is needed only in the chosen coordinates.
+
+Use independent Poisson clocks of rates $\gamma$ and $\nu$ for the
+update matrices and the matrices $M_z(v)$ respectively. In finite
+volume uniqueness of the forward equation identifies the average
+with the quantum state. On the lattice these bounded finite-range
+clocks define a process by following influences backwards. For each
+local query, the expected number of ordered paths of length $j$ in
+time $u$ is at most a constant times $(Cu)^j/j!$, since there are
+boundedly many possible next clocks and their rates are bounded.
+Thus the past is finite almost surely. The local expectations agree
+with the infinite-volume evolution by the convergence proof in
+\cref{rc:thm:quantum}.
+
+Condition on the whole hidden past up to a stage. The output at $x$
+must be correct if its update clock rings, no $M_z$ acts on any
+required input or the target, and all updates reading any required
+input use no fresh uniform symbol on that input. In this case the
+inputs are unchanged throughout the stage and every write is correct.
+The exceptional event depends only on fresh clock processes and
+preassigned Bernoulli marks. Its probability is at most
+\[
+   q=e^{-\gamma\tau}+C_1\nu\tau+D^2 h\gamma\tau
+\]
+for a geometry constant $C_1$. Each exception depends on a bounded
+set of centres. The intersection graph of these sets has degree at
+most $M-1$ for a fixed $M$, so from $k$ tests one may greedily select
+at least $k/M$ using disjoint centres. Their exceptions are independent
+given the past. First make $\gamma\tau$ large, then $h,\nu\tau$ small
+so that $q^{1/M}\le\rho$, and finally fix $\lambda$ as above.
+Conditioning down to the symbol past gives \eqref{rc:G}. The last claim
+follows from the diagonals of $R_{s,j}$.
+\end{proof}
+
+Weak local resets in \eqref{rc:buffer} play two roles. They permit
+arbitrary sufficiently small changes of the local generator in all
+directions compatible with quantum dynamics, and they make the centre
+of the construction noisy even on finite rings. The radius of the
+neighbourhood may shrink as the reset rate or $h$ tends to zero.
+The conclusion concerns the unmeasured dynamics followed by a final
+measurement. Replacing its hidden labels by measured symbols at all
+times would be a different assertion.
+
+
+\subsection{A fixed overdamped drive}\label{rc:sec:cusp}
+
+An oscillator near an unstable equilibrium can take a time of order
+$\log(1/T)$ to choose a well when it starts at thermal distance from
+a smooth saddle. For implementing an arbitrary rule it is useful to
+make an estimate uniform even in this initial position. We give a
+fixed drive that achieves it by changing the shape of the barrier.
+We also explain precisely which parts can be smoothed.
+
+Use two real coordinates per bit and a standard independent Brownian
+motion per coordinate. A stage reads the signs of one bank $m$ and
+writes the other bank $a$, then the roles interchange. Read zero as
+positive. Bit rules take values in $\{-1,1\}$ and have the same
+connectivity bound $D$ as above. Write $\widetilde f_x$ for the
+multilinear interpolation of the bit rule on the input cube. Choose
+smooth odd functions $\chi,S_0$ with $|\chi|\le1$, $\chi(q)=1$
+for $q\ge1/2$, $0\le S_0'\le1$, $S_0'=1$ on $[-2,2]$ and $S_0'=0$
+off $[-3,3]$. On each interval the equation for each coordinate is
+\begin{equation}\label{rc:od}
+ dq=(-\partial_q U+b_q)\,dv+\sqrt{2T}\,dB_q,\qquad
+ |b_q|\le e_0=1/64 .
+\end{equation}
+Allow arbitrary finite-range, uniformly Lipschitz forces $b_q$
+with piecewise continuous dependence on time. The displayed
+potentials mean sums of local terms, with the derivative taken
+locally. Couplings act reciprocally during writing.
+\begin{enumerate}
+\item For time $12$, write with
+\[
+ U=\sum_y (m_y^2-1)^2/4+\sum_x\Big[a_x^4/4-
+ S_0(a_x)\widetilde f_x\big((\chi(m_y))_{y\in N(x)}\big)\Big].
+\]
+\item For time $1/4$, take $U=\sum_q q^4/4$.
+\item For time $1$, take $U=R\sum_q(q^2/2-|q|)$, $R\ge30000$.
+Use zero for the derivative of $|q|$ at zero.
+\end{enumerate}
+These constants are chosen for simple estimates. The last two
+intervals have no interactions in the specified potentials.
+Call a coordinate settled if $|q|\ge3/4$. Start with settled inputs.
+Every other starting position can be arbitrary.
+
+\begin{theorem}[Fixed potentials and durations]\label{rc:thm:cusp}
+For all sufficiently small $T>0$ the bit history in \eqref{rc:od}
+obeys \eqref{rc:P} with rate at most $C e^{-c/T}$, with the same
+constants at every volume and time. If the forces on each of the last
+two intervals depend only on that coordinate and time, the history
+obeys \eqref{rc:G} at such a rate. In the latter case, for any compact
+interval of sufficiently small positive temperatures one can smooth
+the cusp using one common smooth potential on that interval and keep
+the bound, with adjusted constants.
+\end{theorem}
+
+\begin{proof}
+Call the Brownian displacement $\sqrt{2T}B$ on an interval quiet if
+its supremum in absolute value relative to the start is at most $e_0$.
+On each interval failure has probability at most $4e^{-c_0/T}$ for
+a fixed $c_0>0$ by reflection. First suppose the inputs needed by
+$x$ are settled and their motions and that of the target are quiet
+during writing. After multiplying by the original sign and subtracting
+the signed Brownian displacement, each such input stays above $2/3$.
+Until the first crossing, $\chi$ is constant there, so the reciprocal
+force is zero. At the putative crossing the signed position $u$ is in
+$[2/3-e_0,2/3+e_0]$ and $u-u^3-e_0>0$. This barrier argument
+applies separately to every required input, whatever the other
+coordinates do.
+
+Let $y$ be the prescribed output and subtract the signed displacement
+from $ya_x$ to give $v$. For $v\le-1$,
+$\dot v\ge (|v|-e_0)^3-e_0\ge0.9|v|^3$.
+For $-1\le v\le0.9$ we have
+$\dot v\ge1-(0.9+e_0)^3-e_0>0.2$.
+The total time to reach $0.9$ from any point below it is therefore
+at most $1/1.8+1.9/0.2<12$, and this level cannot be crossed
+downwards. Thus the signed position exceeds $0.88$.
+
+If the target's two remaining displacements are quiet, its sign
+survives and it finishes settled. Indeed, on the quartic interval
+the signed position minus the new displacement, while between $0.6$
+and $0.88$, has derivative at least $-(0.88+e_0)^3-e_0>-0.75$.
+It ends with signed position above $1/2$. This last conclusion also
+holds from a starting position $0.8$ by the same estimate.
+On the final interval, as long as the signed position is positive,
+subtracting the displacement gives a variable bounded below by
+\[
+  \tfrac12 e^{-Rv}+(1-e_0-e_0/R)(1-e^{-Rv})
+\]
+at elapsed time $v$. This keeps the sign and gives the desired final
+magnitude.
+
+We now need a separate fact when an input to writing was arbitrary.
+During the last interval Tanaka's formula gives, for $r=|q|$,
+\[
+ dr\ \ge\ [R(1-r)-e_0]\,dv+\sqrt{2T}\,d\widetilde B_q,\qquad
+ \widetilde B_q=\int\sgn(q)\,dB_q.
+\]
+The omitted local time is nonnegative. Each coordinate spends zero
+Lebesgue time at zero by the occupation formula since $T>0$.
+The quadratic covariation matrix of every finite list of these
+martingales is $v$ times the identity. They are jointly Brownian
+relative to the original filtration, including if the forces are
+coupled. Integrating with the factor $e^{Rv}$ bounds the final
+$r$ below by
+\[
+ (1-e_0/R)(1-e^{-R})+
+ \sqrt{2T}\int_0^1 e^{-R(1-v)}\,d\widetilde B_q(v).
+\]
+The Gaussian variables have variance at most $T/R$. Thus, conditional
+on everything up to the last interval, the probability of $k$
+specified unsettled coordinates at its end is at most
+\begin{equation}\label{rc:unsettled}
+   \exp(-Rk/(50T)).
+\end{equation}
+
+For \eqref{rc:P}, take any list of requested violations. Retain the more
+numerous parity of stages, then at each retained stage select a
+sublist with disjoint input sets by deleting at most $D^2+1$ tests
+per choice. For each selected update, either a required input was
+unsettled or one of its specified displacements failed to be quiet.
+Given the past before the preceding final interval, the probability
+of simultaneous exceptions for $k$ tests in that stage is bounded by
+\[
+ \big[D e^{-R/(50T)}+4(D+3)e^{-c_0/T}\big]^k .
+\]
+This follows by choosing one cause per test, using \eqref{rc:unsettled}
+and independence of subsequent Brownian motions. At the first stage
+there are no unsettled inputs. The selected time intervals of noise
+are disjoint between stages of the same parity, so we can condition
+successively from the latest one. The fixed fraction retained proves
+the asserted rate.
+
+To condition on the sign history itself we need to control a rare
+sign as well. Suppose now that the last two intervals act separately
+on each coordinate. From any position at their start, either specified
+final sign has probability at least
+\begin{equation}\label{rc:minor}
+                      e^{-260/T}
+\end{equation}
+for small $T$. On the quartic interval require the signed Brownian
+displacement to stay within $e_0$ of $64v$. Subtracting only its
+deviation from this line leaves a variable whose derivative for
+values $w\le0$ is at least $63+0.9|w|^3$ (split at $-1$), and for
+$0\le w\le0.9$ is at least $62$. The time from minus infinity to
+$0.9$ is at most $4/63+1/(1.8\cdot4^2)+0.9/62<1/4$.
+A quiet last interval therefore gives the desired sign.
+The tube has probability at least $\frac12 e^{-256/T}$ by the
+Cameron--Martin formula, using symmetry on the centred tube and
+quiet probability at least $1/2$. The last interval is quiet with
+probability at least $1/2$. This proves \eqref{rc:minor}.
+
+Conditional on all positions after writing, the kernels over these last
+two intervals are independent. Conditioning further on all output signs
+leaves them independent, each conditioned on its own sign. By
+\eqref{rc:unsettled} and \eqref{rc:minor} the conditional unsettled probability
+per coordinate is at most $e^{-(R/50-260)/T}$. The assertion for a
+countable product follows by conditioning first on finite lists of
+signs and taking their increasing limit. This bound on simultaneous
+unsettled inputs is uniform in the positions, so it survives conditioning
+down to the entire sign past. Repeating the preceding disjoint-input
+argument now in a single stage gives \eqref{rc:G}.
+
+For smoothing, replace $\sgn(q)$ in the force by a smooth odd
+function of the same sign, bounded by one and equal to $\sgn(q)$
+outside $[-b,b]$. For $b<1/4$ the quiet estimates and \eqref{rc:minor}
+are unchanged. The lower bound for $r$ at the final time loses at
+most $R\int_0^1\ind_{\{|q_v|\le b\}}\,dv$. The expectation of this
+integral is $O(b/T)$ uniformly in the initial position on the given
+temperature interval. Indeed the expected local time at each
+$|a|\le1/4$ is uniformly bounded by applying It\^o--Tanaka to
+$|q-a|$ times a smooth cutoff equal to one on $[-1,1]$ and zero
+outside $[-2,2]$. On its support the drift is bounded uniformly in
+$b$ and the regular second derivative is bounded. Integrate in $a$
+and use the occupation formula. Allow a loss $1/100$ in the radial
+bound. The remaining Gaussian tail is still at most $e^{-R/(50T)}$,
+and the chance of a larger loss is at most this much by Markov's
+inequality for a sufficiently small common $b$ on the compact
+interval. With independent final kernels the extra factor two in the
+single-coordinate estimate is harmless.
+\end{proof}
+
+
+\subsubsection{The stochastic dynamics on a chain}\label{rc:sec:feller}
+
+Here are details on existence and on taking limits of the oscillator
+states. They also give the regularity needed below when a readout
+uses a discontinuous sign. Work on a countable product of copies of
+$\R$ with the product topology. During writing and the quartic pulse,
+separate $-q^3$ or $q-q^3$ from the bounded, uniformly Lipschitz
+finite-range remainder. For a given bounded forcing path, each scalar
+additive-noise equation has a unique global solution by subtracting
+the Brownian path and using the inward cubic drift at infinity.
+Solutions with the same initial data and Brownian path and forcings
+$g,\hat g$ differ at time $v$ by at most
+$\int_0^v e^{v-u}|g(u)-\hat g(u)|\,du$, by the one-sided derivative
+bound on the scalar drift. Iterate the bounded forcing functions
+starting from zero. The first difference is uniformly bounded on
+each finite interval and successive bounds decrease factorially.
+The limit solves the equations uniquely, for all initial configurations.
+Each finite iterate is continuous in finitely many starting coordinates
+for a fixed local query.
+
+On the last interval the cusp can be removed for purposes of existence
+by a scalar change of variable. Choose a smooth even compactly
+supported cutoff $\varphi$ equal to one near zero, and set
+\[
+ H(0)=0,\qquad H'(q)=\exp[-(R/T)|q|\varphi(q)] .
+\]
+Both $H$ and its inverse are Lipschitz with Lipschitz first derivatives.
+Near zero $TH''+R\sgn(q)H'=0$ almost everywhere. In the equation for
+$H(q)$ the drift is therefore Lipschitz across zero. Away from zero
+it is Lipschitz as well since $H'=1$ outside a compact set and the
+force has a linear part plus a bounded Lipschitz remainder there.
+The diffusion coefficient $\sqrt{2T}H'$ is bounded and Lipschitz.
+The usual change-of-variable formula applies by approximation, since
+the derivative is continuous and absolutely continuous on compact
+intervals, and the nondegenerate diffusions spend zero time at zero.
+For completeness one can again iterate the bounded interactions,
+solving the scalar Lipschitz equations each time. With identical
+initial positions the expected squared suprema of successive
+differences, maximized over sites, satisfy
+$u_{j+1}(v)\le C\int_0^v u_j(s)\,ds$ on the interval, by the
+martingale maximal inequality and Gronwall's inequality. The first
+bound is uniform because only bounded terms were changed. The square
+roots of the resulting factorial bounds are summable. Finite iterates
+depend continuously in probability on finitely many initial positions.
+This proves existence, uniqueness and continuity in probability of
+local coordinates in the product topology, and hence the Feller
+property on bounded continuous functions.
+
+The distributions after a full stage are tight uniformly over starting
+configurations. On the quartic interval subtract the Brownian
+displacement. Outside twice its maximum absolute value plus four,
+the absolute value of the resulting variable decreases at rate at
+least its cube divided by $16$. Thus at the end of that interval it
+is bounded by a fixed constant plus twice that maximum, independently
+of the start. Variation of constants for the linear part $-Rq$ on
+the last interval gives tightness of each coordinate. Choosing
+summable tail probabilities gives product tightness. Furthermore,
+over the final time $u$ the scalar solution is the sum of
+$e^{-Ru}$ times its prior value, a fresh Gaussian of variance
+$T(1-e^{-2Ru})/R$ and a term of absolute value at most $(R+e_0)u$.
+The chance of $|q|\le a$ is bounded, for small $u$, by
+$C_{T,R}(a+u)/\sqrt u$. Taking $u=a$ excludes an atom at zero also
+in every weak limit, by using open neighbourhoods of zero. In
+particular all finite sign distributions pass to such limits.
+
+\begin{corollary}\label{rc:cor:cusp}
+Any fixed rule on a finite alphabet can be implemented by \eqref{rc:od}
+at rates tending to zero at fixed potentials and times. In particular
+the chain of \cref{rc:thm:word} has a fixed overdamped realization for
+all sufficiently small positive temperatures, robust under the
+bounded forces of \cref{rc:thm:cusp}.
+\end{corollary}
+\begin{proof}
+Use the bit encoding of \cref{rc:sec:old}. Its union bound also holds
+conditional on the bit past, hence after conditioning down to the
+symbol past, whenever the last two intervals are independent across
+coordinates.
+\end{proof}
+
+\subsection{One rule with many frequencies}\label{rc:sec:string}
+
+The rule in \cref{rc:thm:word} uses $2p$ registers for period $p$.
+If storage of a whole string is available, one can instead use space
+to supply a different letter at each period. We give the conclusions
+in detail because the order of quantifiers differs from that for
+individual clocks.
+
+\begin{theorem}[Storage and transport]\label{rc:thm:strings}
+In each of the following classes there is a fixed chain with a
+two-stage drive that stores an arbitrary binary string, and there
+is another that transports such a string by one cell per period.
+\begin{enumerate}
+\item The measured or completely dephased dynamics of \cref{rc:sec:buffer},
+including the circuit case.
+\item The bounded Lindblad dynamics \eqref{rc:buffer} in its open
+neighbourhood of generators.
+\item The overdamped thermal dynamics \eqref{rc:od} with independent
+last two intervals as in \cref{rc:thm:cusp}.
+\end{enumerate}
+The rules, local dimensions and choice of parameters for a desired
+accuracy are independent of the string and the ring size. From the
+encoded preparation of $u$, a fixed binary readout at cell $x$ after
+$n$ drive periods has error at most
+\begin{equation}\label{rc:stringerror}
+  C\rho+2n\rho^{h(N)}+h_*
+\end{equation}
+relative to $u_{x-\ell n}$, with $\ell=0$ for storage and $\ell=1$
+for transport. Here $\rho$ is any sufficiently small upper bound
+in \eqref{rc:G}, $h_*=h$ in case 2 and zero otherwise. On $\Z$ the
+middle term vanishes.
+\end{theorem}
+\begin{proof}
+Use the rule of \eqref{rc:long}, with one modification for transport.
+Let $S_{\rm r}$ translate a configuration one step to the right.
+At every even step compose the rule with $S_{\rm r}^{\ell}$.
+This is a choice of input sites at bounded distance, with no
+supplementary time for translation. At step $s$, relabel the field
+by $S_{\rm r}^{-\ell\lfloor s/2\rfloor}$. Translation covariance of
+the prescribed rule shows that the relabelled field obeys the
+original rule outside the translated violations. Its past is related
+to the physical symbol past by a deterministic bijection, so
+\eqref{rc:G} is unchanged even for spatially varying perturbations.
+Apply \eqref{rc:long} and then the readout bound in each implementation.
+\end{proof}
+
+In particular the transport drive can reproduce every periodic
+binary word at the origin by choosing its encoded spatial pattern.
+It can also reproduce an arbitrary one-sided sequence there, with
+the same per-letter accuracy. This is transport of information
+already in the preparation. It makes no inference about computation
+or spontaneous selection of a frequency.
+
+\begin{corollary}[Information per cell]\label{rc:cor:capacity}
+Fix a worst-case error $a<1/2$ in \eqref{rc:stringerror}. For a uniform
+input of $N$ independent bits, a simultaneous final readout $Y$ on
+the ring has
+\[
+   I(u;Y)\ge N(1-H_2(a))
+\]
+bits of mutual information, where $H_2$ is binary entropy. If
+$C\rho+h_*<a$ this persists up to
+$\lfloor(a-C\rho-h_*)\rho^{-h(N)}/2\rfloor$ periods, a time growing
+faster than every power of $N$ at fixed small $\rho$.
+\end{corollary}
+\begin{proof}
+Undo the known translation on the readout. Each input bit is its
+estimate plus a binary error modulo two. The chain rule and conditioning
+give $H(u\mid Y)\le\sum_x H(u_x\mid Y)\le NH_2(a)$.
+All measurements at the final time are compatible. The growth claim
+follows from $h(N)/\log N\to\infty$.
+\end{proof}
+
+This is a positive information density with a bound on the average
+fraction of errors. The estimate by itself does not imply that a
+whole unprotected word is recovered exactly with high probability.
+
+
+\subsection{Whole messages under correlated errors}\label{rc:sec:coding}
+
+A bound on the average error fraction leaves open whether a single
+readout can recover an entire message with a probability tending to
+one. We prove such a statement using only the local guarantee
+\eqref{rc:long} at the logical level. The extra ingredient is a property
+of the two noise classes. Disjoint logical systems can be used like
+independent trials for upper bounds on simultaneous failures, although
+the faults may be correlated and the physical dynamics may couple
+the systems.
+
+\subsubsection{A product theorem for worst-case probabilities}\label{rc:sec:tensor}
+
+Consider $k$ finite deterministic systems run for a finite number
+of steps from fixed initial states. Each has a finite set of update
+labels and its own rule. At each step the ideal updates within
+one system depend only on its own history. Its actual history may
+depend arbitrarily on the others. Count the violations using the
+separate labels, with the system index included.
+
+\begin{theorem}[Products of worst-case errors]\label{rc:thm:tensor}
+Choose either \eqref{rc:P} on all the labels or \eqref{rc:G} given
+the entire joint past. For each system $i$ let $F_i\ge0$ be a
+function of its own history and $v_i$ the largest possible
+expectation over laws of that system alone satisfying the
+chosen bound. Then
+\begin{equation}\label{rc:eq:tensor}
+         \sup_{\text{joint laws}}\E\prod_i F_i=\prod_i v_i .
+\end{equation}
+The assertion allows a different rate per label, with the product
+of the rates on the right of the corresponding fault bound.
+\end{theorem}
+\begin{proof}
+First consider \eqref{rc:P} and two systems. For a set $B$ of
+labels of system 2 let $E_B$ be the event that all are violated,
+and $p_B$ the product of their rates. On system 1 take the
+subprobability law of its history on $E_B$ divided by $p_B$
+when positive. It has mass at most one and satisfies the fault
+bounds on every nonempty set of system 1 labels by the joint
+hypothesis. Add the missing mass to the ideal history, which has
+no violations. Nonnegativity gives
+\[
+              \E[F_1\ind_{E_B}]\le v_1 p_B .
+\]
+This is automatic at $p_B=0$ and includes $B=\varnothing$.
+Now weight the law of system 2 by $F_1/v_1$, adding the missing
+mass again at its ideal history. The displayed inequalities
+show feasibility. Thus $\E[F_1 F_2]\le v_1 v_2$, with the case
+$v_1=0$ immediate. Induct by grouping systems. Independent
+maximizers give equality.
+
+For \eqref{rc:G}, work backwards. At a given history the feasible
+laws of the next configuration obey precisely a one-step product
+bound. The continuation value for one system is the maximum
+expectation of its next continuation value over these laws, starting
+with the terminal function $F_i$. These maxima exist by finite
+dimensional compactness and can be attained separately after each
+history. If the joint continuation value at the next step is
+the product of the individual values, the one-step result gives
+the same identity one step earlier. This proves \eqref{rc:eq:tensor}.
+\end{proof}
+
+In Lean~\cite{lean}, \texttt{Gacs.Fault.value\_product} proves
+the finite product identity for arbitrary nonnegative tests with
+a common ideal state on which all nontrivial tests vanish. The
+conditional version \texttt{Gacs.Fault.conditional\_product}
+allows all the feasible tests and bounds in a system to depend on
+its own history. The maximizing policies can be chosen
+simultaneously for every initial state.
+
+For infinite lattices in \eqref{rc:P}, a local query at finite time
+uses a finite backward cone. Apply the theorem to the cones,
+completing their histories outside by ideal updates. No label is
+added to the violation set by this completion. For \eqref{rc:G} we
+will use the finite result on whole rings. A final stochastic
+readout that is conditionally independent across systems given the
+histories and depends only on each system's final labels can be
+included in $F_i$ by averaging it out.
+
+As an immediate application, implement \cref{rc:thm:word} using
+separate update labels for each register, including the moving
+register index. Reindex by the register followed through the
+permutation. Under \eqref{rc:P} on these labels, $k$ prescribed wrong
+pair comparisons at a given site and time have probability at most
+$(2d(\rho))^k$ by \cref{rc:thm:tensor}. Thus for the words of
+\cref{rc:cor:code} the full phase error is at most
+\[
+                      2^p(2d(\rho))^{\lceil p/8\rceil}.
+\]
+It is exponentially small in $p$ for sufficiently small fixed
+$\rho$. This uses a stronger hypothesis than a single fault label
+for a whole vector cell. It holds when the implementation in
+\cref{rc:sec:q} uses the registers as separate spins with bounded
+numbers of readers and uniformly bounded local error strength
+in that geometry. The same applies to the bit bound in
+\cref{rc:sec:old}. A single disturbance allowed to spoil arbitrarily
+many registers at unit cost would not give the hypothesis.
+
+\subsubsection{Positive rate and vanishing block error on a line}\label{rc:sec:blocks}
+
+\begin{theorem}[One-dimensional coded memory]\label{rc:thm:code}
+Fix $0<\beta<1$ and a rate $0<R<1$. With sufficiently accurate
+fixed parameters in any class of \cref{rc:thm:strings}, there are
+one-dimensional arrays of $N$ logical cells storing at least
+$RN$ classical bits, such that for some $b>1,c>0$ the probability
+of failing to recover the entire message is at most
+\begin{equation}\label{rc:eq:block}
+            e^{-c N^{1-\beta}}
+    \quad\text{at every } 0\le n\le
+                 \exp\!\left(b^{\sqrt{\log N}}\right)
+\end{equation}
+for all large $N$. In a single experiment with a common classical
+readout history the same estimate, with smaller $c$, holds for
+any failure through this horizon. The local dimension, interaction
+range, rates and durations are bounded independently of $N$.
+The wiring uses disjoint logical rings of length of order $N^\beta$.
+Their joins are specified in the physical layout. Translation
+invariance by one cell of that layout is not required. Encoding
+and final decoding need not be local.
+\end{theorem}
+\begin{proof}
+Choose $0<\theta<1/4$ so small that $1-H_2(2\theta)>R$.
+Use $k=\lfloor N/m\rfloor$ rings of an even length
+$m\sim N^\beta$ with any unused cells left idle. Arrange one
+ring along an interval of length $m/2$, going up one track and
+back along the other. Adjacent ring cells are at physical distance
+at most one and the rule uses a bounded neighbourhood. Thus
+one can implement all rings in a line with two logical cells per
+position. Use the original update and readout labels on the
+individual rings. Physical interactions of the allowed strengths
+can cross between rings. All estimates of \eqref{rc:G} in
+\cref{rc:thm:strings} hold jointly, since they use bounded local
+connectivity. In the oscillator implementation one first uses
+a union bound over the fixed number of bit choices per logical
+symbol. In the buffered implementation the final measurement
+conditional on the basis labels has independent local readout
+errors, as required after \cref{rc:thm:tensor}.
+
+For each of the $m$ positions use a binary code of length $k$
+and minimum distance at least $\lceil2\theta k\rceil$. Greedy
+packing gives at least $2^{k(1-H_2(2\theta))}$ words by removing
+a ball of radius $\lceil2\theta k\rceil-1$ after each selection.
+The volume bound follows by weighting each vector in that ball
+by its probability under independent Bernoulli bits of mean
+$2\theta$. This gives at least $RN$ bits for large $N$, allowing
+for rounding and the unused cells. The $k$ symbols of a codeword
+occupy the given position in the $k$ different input strings.
+Apply the encoder in \eqref{rc:long} separately to each string.
+
+Fix any message. For the time horizon in \eqref{rc:eq:block}, take
+$1<b<c_{\rm G}^{\sqrt{\beta}}$, where $c_{\rm G}$ is the base
+in $h$ in \eqref{rc:long}. Then $b^{\sqrt{\log N}}=o(h(m))$.
+The bound \eqref{rc:stringerror} on each bit is at most any desired
+small constant $a_0$ by fixing $\rho,h_*$ small and taking $N$
+large. Apply \cref{rc:thm:tensor} at a fixed position to see that
+$k'$ prescribed ring failures cost at most $a_0^{k'}$,
+uniformly in the other input bits. Nearest-word decoding fails
+only if at least $\theta k$ readings there are wrong. A union
+bound gives whole-message error at most
+\[
+                  m\, 2^k a_0^{\lceil\theta k\rceil}.
+\]
+Take $2a_0^\theta<1$. Since $k\sim N^{1-\beta}$, even a union
+over the indicated times has the claimed form when the readouts
+are from one history.
+\end{proof}
+
+The rate counts logical cells, each with a fixed alphabet and
+ancillary degrees of freedom. It is positive also per physical
+spin or oscillator after division by a fixed overhead. A readout
+of the unmeasured Lindblad evolution is a final experiment.
+Marginal bounds for different terminal experiments are not a
+guarantee for repeated invasive measurements. For a measured
+device with a common history the simultaneous statement applies
+directly.
+
+\subsubsection{Many long-lived modes on a single ring}\label{rc:sec:pseudo}
+
+On the original single ring the one-bit guarantee already implies
+a statement about the linear map on states. Use a periodic drive
+without a persistent bath and denote its one-period map on states by
+$U$. Work on complex matrices in trace norm for the quantum systems
+and complex measures with total variation norm for the oscillators.
+The maps extend by linearity.
+
+\begin{theorem}[Approximate eigenvectors]\label{rc:thm:pseudo}
+For any fixed $R<1$, choose sufficiently accurate fixed parameters
+in \cref{rc:thm:strings}. For all large ring sizes $N$ there is a
+multiple $M$ of $N$ growing faster than every power of $N$
+such that the transport map has, for \emph{every} $\lambda^N=1$,
+a subspace of dimension at least $2^{RN}$ on which
+\[
+            \norm{(U-\lambda\id)X}\le (C/M)\norm X .
+\]
+These subspaces form a direct sum. For storage the statement
+holds at $\lambda=1$. One can take traceless matrices or measures
+of total mass zero at the expense of at most one dimension.
+\end{theorem}
+\begin{proof}
+Choose $0<\theta<1/4$ with $1-H_2(2\theta)>R$ and take the bit
+error in \eqref{rc:stringerror} below $a_0<\theta/4$ up to $M$,
+rounding the horizon of \cref{rc:cor:capacity} down to a multiple of
+$N$. Choose at least $2^{RN}$ binary words whose cyclic translates
+are all distinct and have mutual distance at least $2\theta N$,
+including different translates of the same word. Indeed the
+bounded differences argument of \cref{rc:cor:code} leaves
+$(1-o(1))2^N$ candidates with the required distances from their own
+translates. Select greedily, deleting balls about all $N$
+translates each time. At most $N 2^{N H_2(2\theta)}$ candidates
+are removed per choice.
+
+Write $M=LN$. For each chosen word $v$, let $\sigma_v$ be its
+encoded preparation. In transport form
+\[
+     \omega_{v,j}=L^{-1}\sum_{s=0}^{L-1} U^{sN+j}\sigma_v,
+                              \qquad 0\le j<N.
+\]
+A single measurement followed by nearest-word decoding among
+all translates identifies $(v,j)$ from $\omega_{v,j}$ except
+with probability $\le a_0/\theta$, by the expected Hamming
+error and Markov's inequality. The measurement map is a
+contraction to the $\ell^1$ norm of outcome weights, also on
+complex combinations. For quantum systems this follows by duality
+from contractivity of a unital completely positive map. Each
+outcome column differs in $\ell^1$ from the corresponding point
+mass by at most $2a_0/\theta$. Thus
+\begin{equation}\label{rc:eq:l1}
+  \Big\|\sum_{v,j}c_{v,j}\omega_{v,j}\Big\|
+           \ge (1-2a_0/\theta)\sum_{v,j}|c_{v,j}| .
+\end{equation}
+In particular all these states are linearly independent.
+The step $U$ sends each column to the next one, except that
+the last goes to the first with error of norm at most $2/L$.
+For a given $\lambda$ take the span over $v$ of
+$N^{-1}\sum_j \lambda^{-j}\omega_{v,j}$. The error per such
+vector is at most $2/(LN)$, and \eqref{rc:eq:l1} gives the claim
+on the whole span. Fourier inversion shows directness.
+For storage simply average the preparations at all $M$ times
+and decode among the chosen words. The same argument without
+the shift gives the conclusion.
+\end{proof}
+
+This is a norm estimate on subspaces of approximate eigenvectors.
+A nonnormal map can have a very different spectrum, so counting
+actual finite-volume eigenvalues would need a further argument.
+
+\subsection{Cycles of states and spectral lines}\label{rc:sec:states}
+
+A bound for a prepared state at every time has observable consequences
+in stationary states. We derive them for the infinite lattice. Require
+the actual dynamics to repeat each period, with no externally changing
+bath state. Write $\Phi$ for the one-period map on observables and
+$\omega\Phi$ for its action on states. For the quantum systems use
+the quasi-local algebra, with the channels just constructed and no
+common bath. For \eqref{rc:od} use the Markov transition on probability
+measures, allowing bounded measurable readouts. Periodic channels
+with measurements mean the channel with records forgotten.
+We use weak-* compactness for quantum states. For \eqref{rc:od} the
+Feller, tightness and no-atom arguments in \cref{rc:sec:feller} give the
+corresponding compactness and continuity for the states and sign
+readouts used below. In particular the set of invariant probability
+measures is compact and metrizable, since it consists of one-period
+images and is closed. The quantum state space here is metrizable
+because the algebra is separable.
+
+\begin{theorem}[Ordered states]\label{rc:thm:order}
+Suppose a local phase readout at every cell gives $n\bmod p$ at
+period $n$ with error $\le a<1/2$, from one preparation, for all $n$.
+There are $p$ distinct states $\omega_j$,
+$\omega_j\Phi=\omega_{j+1\bmod p}$, giving phase $j$ with the same
+bound at every cell. If the map commutes with cell translations and
+the readouts are translates, these states may be taken translation
+invariant. For their stationary mixture $\bar\omega$, putting
+$\lambda=e^{2\pi i/p}$ and $D_x=\lambda^{\text{decoded phase at }x}$,
+\begin{equation}\label{rc:order}
+  |\bar\omega(D_x^*\Phi^n D_y)-\lambda^n|\le8a
+\end{equation}
+at arbitrary separation and time. Here the readouts are functions
+or diagonal observables. For a fixed binary memory the two
+preparations instead give two distinct invariant states.
+\end{theorem}
+\begin{proof}
+Average the evolving state at times $0,p,\ldots,(M-1)p$ and take a
+limit along a subsequence. Its image under $\Phi^p$ differs before
+the limit by two endpoint contributions divided by $M$. Thus the
+limit is fixed by $\Phi^p$. Its successive images have the required
+phase bounds by passage to the limit. They are distinct since the
+probability of the indicated label is greater than $1/2$. One can
+include a spatial average over boxes growing to the whole lattice
+when translations commute, since only a vanishing boundary fraction
+changes under a fixed translation. For \eqref{rc:order}, subtract
+$\lambda^j$ from $D_x$ and $\lambda^{j+n}$ from $D_y$ under
+$\omega_j$. Each difference has mean of modulus at most $2a$ in
+the corresponding state and mean square at most $4a$. The cross term
+has modulus at most $4a$ by Cauchy--Schwarz and the unital
+Schwarz inequality $(\Phi^n A)^*\Phi^n A\le\Phi^n(A^*A)$.
+Adding the two linear terms and averaging proves the estimate.
+For a memory average all successive periods for each preparation.
+\end{proof}
+
+For the register construction these are states with uniform local
+order, even though the initial patterns supplied by \cite{gacs86} are
+structured. For a cyclic word of least period $p$, even the single
+comparison in \cref{rc:thm:word} distinguishes the $p$ states by its
+future expectations if $2d(\rho)<1/2$. No degeneracy of individual
+symbols in the word can identify two of these states.
+
+\begin{theorem}[A continuum of stationary spectral lines]\label{rc:thm:lines}
+Fix one periodic transport dynamics from \cref{rc:thm:strings} on
+$\Z$ with $C\rho+h_*\le a<1/\pi$. Let $D$ read the binary field
+at the origin as $\pm1$. For every irrational $\alpha$ put
+$\lambda=e^{2\pi i\alpha}$. There exists a stationary state $\omega$
+such that
+\begin{equation}\label{rc:line}
+ \lim_{M\to\infty}\frac1M\sum_{n=0}^{M-1}\bar\lambda^n
+    \omega(D^*\Phi^n D)\ \ge\ (2/\pi-2a)^2 .
+\end{equation}
+In particular the value on the left is real. There is a nonzero
+bounded linear functional $L$ with $L\Phi=\lambda L$.
+The dynamics is the same for all these frequencies. The stationary
+state in \eqref{rc:line} can depend on the frequency.
+\end{theorem}
+\begin{proof}
+Prescribe the data $u_{-n}=\sgn\cos(2\pi n\alpha)$ for $n\ge0$,
+identifying signs with the two letters, and call the prepared state
+$\sigma$. Average the states $\sigma\Phi^n$, also keeping the point
+$\lambda^n$ on the unit circle as a classical variable. Pass to a
+subsequential limit of this joint state. For quantum systems this
+means states on continuous functions on the circle with values in
+the algebra. For the classical dynamics take the weak limit of joint
+laws, using product tightness. The joint state is invariant under
+the combined rotation and dynamics by the endpoint argument.
+Let $\omega$ be its physical marginal, and $L(A)$ its expectation
+of $\bar z A$ for circle coordinate $z$. Then
+\[
+ L\Phi=\lambda L,\qquad |L(A)|^2\le\omega(A^*A),\qquad
+ \Re L(D)\ge\int_0^1|\cos(2\pi v)|\,dv-2a=2/\pi-2a .
+\]
+The last inequality follows by equidistribution of an irrational
+rotation and the uniform letter error. In the classical case the
+joint invariance is an identity of measures and so applies to
+measurable functions, including the sign readout, whose averages
+also pass to the limit by \cref{rc:sec:feller}.
+
+Complete the observables modulo null vectors in the norm
+$\omega(A^*A)^{1/2}$. The map induced by $\Phi$ is a contraction
+by the unital Schwarz inequality. The mean ergodic theorem applied
+to $\bar\lambda\Phi$ gives convergence of the twisted averages
+to the orthogonal projection $P_\lambda$ onto its fixed vectors.
+The functional $L$ has norm at most one there and
+$L(P_\lambda D)=L(D)$. Thus the limit on the left of \eqref{rc:line}
+is $\norm{P_\lambda D}^2\ge |L(D)|^2$.
+\end{proof}
+
+The quantity in \eqref{rc:line} is a line in a stationary two-time
+correlation function. In a quantum system this is the ordered
+operator correlation. A measurement at the earlier time followed by
+state reduction is a separate protocol. In particular we have not
+assigned joint outcomes of noncommuting observables at different
+times.
+
+\begin{corollary}[Many stationary states]\label{rc:cor:many}
+The transport dynamics of \cref{rc:thm:lines} has uncountably many
+extreme invariant states. So does the storage dynamics of
+\cref{rc:thm:strings} when $C\rho+h_*<1/2$.
+\end{corollary}
+\begin{proof}
+Use the Choquet representation theorem for a compact metrizable
+convex set. If there were only countably many extreme invariant
+states, every invariant state would be a countable convex combination
+of them. For each extreme state the Hilbert space in the proof of
+\cref{rc:thm:lines} is separable. Unit-modulus eigenvectors at different
+eigenvalues of a contraction are orthogonal, since the contraction
+preserves inner products on the span of such vectors by equality
+in the contraction bound. Thus all these spaces together could give
+nonzero lines at only countably many frequencies. At any other
+frequency the correlations of a countable mixture also have zero
+line by bounded convergence. This contradicts \cref{rc:thm:lines}.
+
+For storage, averaging the orbit of the encoding of every sign
+string $u$ gives an invariant state $\omega_u$ with
+$u_x\omega_u(D_x)\ge1-2a>0$ everywhere. If $\nu_j$ enumerated all
+extreme invariant states, choose independent fair signs $u_x$.
+Almost surely $N^{-1}\sum_{x=1}^N u_x\nu_j(D_x)\to0$ simultaneously
+for all $j$, by the strong law for independent bounded centred
+variables. Fix one such string. Bounded convergence gives the same
+zero limit for every countable mixture, contradicting the estimate
+for $\omega_u$.
+\end{proof}
+
+These conclusions depend on the direction of the drive and the
+possibility of encoding an infinite spatial sequence. The line at
+an irrational frequency is not evidence for one stationary state
+with uncountably many spectral atoms. Separability in the last proof
+rules out that interpretation.
+
+
+\subsection{A stationary transport signal at many wavelengths}\label{rc:sec:band}
+
+We now use the same drive to carry an independent bit at each
+spatial position. A stationary mixture of encoded patterns can
+retain memory at a positive density of spatial modes. For transport
+there is a corresponding line in the joint spectrum of position
+and time. It is useful to make these assertions quantitative since
+a persistent autocorrelation by itself could come from a single
+collective variable.
+
+Let $D_x$ be the sign of the local decoded letter, and assume
+the infinite-chain error in \cref{rc:thm:strings} is at most $a<1/2$.
+Use periodic dynamics as in \cref{rc:sec:states}. A law of signs
+$u\in\{-1,1\}^\Z$ independent and fair at all sites can be
+joined to a stationary state of the physical system so that
+\begin{equation}\label{rc:eq:joining}
+ u'_x=u_{x-\ell},\qquad
+ \widehat\omega(u_x D_x)\ge 1-2a \quad\text{at all }x ,
+\end{equation}
+where the joint state $\widehat\omega$ is invariant under this
+update and the physical drive, and $\ell=0$ for storage, $1$ for
+transport. Indeed choose finitely supported random choices of input
+strings converging in law to the fair product, for instance random
+on $[-m,m]$ and fixed outside. Adjoin the string to each encoded
+preparation as a classical variable. Take a limit first in $m$
+and then of time averages of the joint states. One can start
+averaging after the first step for tightness of classical coordinates,
+or use uniformly bounded initial well positions. The string marginal
+is invariant in the first limit, and the estimate holds at every
+finite time and passes to the stationary limit by
+\cref{rc:sec:feller,rc:sec:states}. This avoids any need for a measurable
+choice of infinite encodings. If the drive and readouts are
+translation covariant one may also average spatial translates to
+obtain joint space and time stationarity. Denote the physical
+marginal by $\omega$.
+
+\begin{theorem}[Number of persistent modes]\label{rc:thm:rank}
+For storage, take any $N$ distinct sites and form the matrix
+\[
+ C_{xy}=\lim_{M\to\infty}\frac1M\sum_{n=0}^{M-1}
+    \left(\omega(D_x^*\Phi^nD_y)-
+              \overline{\omega(D_x)}\,\omega(D_y)\right).
+\]
+It is positive semidefinite. For every $0<\delta<1$ at most
+$4aN/\delta^2$ of its eigenvalues lie outside
+$[(1-\delta)^2,(1+\delta)^2]$. This requires no spatial symmetry.
+\end{theorem}
+\begin{proof}
+Work in the Hilbert space of the joint state as in
+\cref{rc:thm:lines}. The $u_x$ are orthonormal invariant vectors
+orthogonal to constants. Let $P$ project onto the invariant
+vectors perpendicular to constants. By mean ergodic convergence,
+$C$ is the Gram matrix of $P D_x$. Also
+$\norm{P D_x-u_x}^2\le\norm{D_x-u_x}^2\le4a$.
+Take the linear maps $B,J$ with columns $P D_x,u_x$ respectively.
+For any unit eigenvector $v$ of $B^*B$ with eigenvalue $s^2$
+outside the stated interval,
+$\norm{(B-J)v}\ge|s-1|>\delta$.
+Sum squares in an orthonormal eigenbasis and use
+$\sum_x\norm{P D_x-u_x}^2\le4aN$.
+\end{proof}
+
+For the next statement assume translation covariance. Write $S$
+for translation of observables, $S D_x=D_{x+1}$ and
+$S u_x=u_{x+1}$. Normalize wave number and frequency modulo
+$2\pi$. Let $\sigma_\ell$ be the image of normalized Lebesgue
+measure on the wave number circle by
+$k\mapsto(k,-\ell k)$ on the two-torus.
+
+\begin{theorem}[Weight on the dispersion relation]\label{rc:thm:band}
+There is a joint spectral probability measure $\mu$ with moments
+\begin{equation}\label{rc:eq:joint}
+   \int e^{i(k x+\omega' n)}\,d\mu(k,\omega')
+              =\omega(D_0^* S^x\Phi^n D_0)
+                    \quad (x\in\Z,\ n\ge0).
+\end{equation}
+Its part absolutely continuous with respect to $\sigma_\ell$
+has mass at least $(1-2a)^2$. Hence a positive fraction of the
+weight is spread over wave numbers at exactly zero frequency
+for storage, or exactly $\omega'=-k$ for transport. Subtracting
+the stationary mean leaves this lower bound unchanged.
+\end{theorem}
+\begin{proof}
+On the joint Hilbert space, spatial translation is unitary and
+commutes with the contraction $V$ induced by the joint time step.
+We recall the spectral construction for these two operators.
+Use formal time translates of a vector $v$ with inner products
+between translates $i\le j$ of $v,w$ given by
+$\langle v,V^{j-i}w\rangle$. This is a positive kernel. For
+example the isometry
+\[
+  (v,h_1,h_2,\ldots)\longmapsto
+    (Vv,(I-V^*V)^{1/2}v,h_1,h_2,\ldots)
+\]
+on the direct sum of copies of the Hilbert space realizes the
+kernel for nonnegative translates by iteration, and every finite
+list of integer translates can be shifted to nonnegative ones.
+After quotient and completion time shift is a unitary and $S$
+extends to a commuting unitary by acting on every translated
+vector. Their joint spectral projections therefore give
+\eqref{rc:eq:joint} for $D_0$. For $u_0$ the moments are
+$\ind_{\{x=\ell n\}}$, giving precisely $\sigma_\ell$.
+
+Take a $\sigma_\ell$-null set supporting the singular part of
+$\mu$. Its spectral projection annihilates $u_0$. By
+Cauchy--Schwarz the squared modulus of the overlap
+$\langle u_0,D_0\rangle$ is at most the $\mu$-mass of the
+complement. Use \eqref{rc:eq:joining}. The constant vector has
+spectral measure concentrated at $(0,0)$, a $\sigma_\ell$-null
+point, proving the final assertion.
+\end{proof}
+
+There is also an elementary description on the space of physical
+states themselves. In transport take the compact closure of the
+states reached from all encoded preparations after at least one
+period. For the classical version use the common tightness and
+no-atom properties of \cref{rc:sec:feller}. On this set
+$|\omega'(D_x)|\ge1-2a$ at every site. The map
+$\omega'\mapsto(\sgn\omega'(D_x))_x$ is continuous, is onto the
+full two-sided binary shift, and intertwines one period with a
+one-cell translation. Indeed these properties hold on the reached
+states by \cref{rc:thm:strings} and pass to limits. One can intersect
+all successive forward images of the compact set to make it
+invariant in both directions of inclusion, retaining surjectivity
+by compactness. This is a statement about expectations in states,
+and does not identify a typical single noisy sample with its exact
+encoded string.
+\endgroup

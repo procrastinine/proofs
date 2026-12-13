@@ -1,0 +1,708 @@
+\chapter{A circuit with an exact relevance threshold}\label{sec:fusion}
+
+We can separate the role of distance from that of the gate
+by making the entropy itself equal to a crossing indicator.
+This experiment uses parity measurements on a triangular
+lattice. Here the critical one-arm exponent is known, so we
+can evaluate the threshold, including the equality case.
+We begin with the percolation estimates and then construct
+the circuit that measures them.
+
+\section{Percolation on the triangular lattice}\label{sec:perc}
+
+We use the conventions of Nolin \cite{nolin-2008}. The triangular lattice $\mathbb T$ has vertex set $\Z^2$, written in oblique coordinates $(x,t)$ with respect to the basis $1,e^{i\pi/3}$; the neighbours of $(x,t)$ are $(x\pm1,t)$, $(x,t\pm1)$, $(x+1,t-1)$ and $(x-1,t+1)$. We call $t$ the \emph{row} (time) and $x$ the \emph{column}. For $z\in\Z^2$ let $\norm z_\infty$ be the maximum of the absolute coordinates, $S_n(z)=z+[-n,n]^2$ (a rhombus), $\partial S_n(z)$ the sites at distance exactly $n$, and $\mathring S_n(z)$ those at distance $<n$. A \emph{parallelogram} is $[a_1,a_2]\times[b_1,b_2]$. In site percolation of density $q$ each site is \emph{open} (black) with probability $q$ independently, otherwise \emph{closed}. A \emph{crossing} of a parallelogram is a path of sites of the parallelogram, all open (or all closed), joining two opposite sides. We write $\Pr_q$, and $\Pr=\Pr_{1/2}$.
+
+For $0\le m<n$ let $\pi(m,n)=\Pr(\partial S_m\conn\partial S_n)$ (an open path in $S_n\setminus\mathring S_m$), and $\pi(n)=\pi(0,n)=\Pr(0\conn\partial S_n)$, the critical \emph{one-arm probability}. Let $\pi_4(n)$ be the probability of four arms of alternating colours from $0$ to $\partial S_n$. For $q<1/2$ let $L(q)=L_{\epsilon_0}(q)=\min\{n:\Pr_q(\text{open left--right crossing of }[0,n]^2)\le\epsilon_0\}$ be the \emph{characteristic length}, for a fixed $\epsilon_0\in(0,1/2)$ (\cite[Section~3.1]{nolin-2008}); $L(1/2)=\infty$. Nolin's characteristic length $L^{\rm N}(q)$ is defined in the same way with crossings in his convention, in which the two end sites may have either colour (\cref{ext:rsw}). An all-open crossing of $[0,n]^2$, extended at each end by one site of the neighbouring column, is a crossing of $[-1,n+1]^2$ in that convention, and removing the end sites of a crossing of $[0,n+2]^2$ in that convention leaves an all-open crossing of $[1,n+1]^2$; hence $L(q)=L^{\rm N}(q)-2$. So Nolin's estimates for scales $\le L^{\rm N}(q)$ hold for scales $\le L(q)$, and those in which $L^{\rm N}(q)$ itself appears (\cref{ext:nearcritical}(b),(c),(e)) hold with $L(q)$ in its place whenever $L(q)\ge1$: then $L(q)\le L^{\rm N}(q)\le3L(q)$, and the critical one-arm and four-arm probabilities change by bounded factors between these two scales \cite[Proposition~15]{nolin-2008}. An all-open crossing of $[0,0]^2$ is one open site, so $L(q)\ge1$ if and only if $q>\epsilon_0$.
+
+\begin{extresult}[Correlation inequalities]\label{ext:fkg}
+For increasing events $A,B$ of independent site variables, $\Pr(A\cap B)\ge\Pr(A)\Pr(B)$ (Harris--FKG) and $\Pr(A\circ B)\le\Pr(A)\Pr(B)$, where $A\circ B$ is disjoint occurrence (van den Berg--Kesten). The same holds for decreasing events, and for product measures on site and link variables jointly. These are recalled in \cite[Section~2.3]{nolin-2008}, with references to \cite{harris-1960,van-den-berg-kesten-1985,grimmett-1999}.
+\end{extresult}
+
+\begin{extresult}[RSW at and near criticality]\label{ext:rsw}
+For every $k\ge1$ there is $\delta_k>0$ such that for all $n$, $\Pr_{1/2}$(open left--right crossing of $[0,kn]\times[0,n]$)$\ge\delta_k$ (\cite[Theorem~2 and the corollary following it]{nolin-2008}). More generally (\cite[Section~3.2]{nolin-2008}) there is $\delta_k(\epsilon_0)>0$ such that for all $q<1/2$ and all product measures with site densities between $q$ and $1-q$, the same crossing has probability $\ge\delta_k(\epsilon_0)$ for $n\le L(q)$; by the symmetry $q\leftrightarrow1-q$ the bound holds also for closed crossings. In~\cite{nolin-2008} the two end sites of a crossing, which lie on the sides, may have either colour; \cref{lem:circuits}(a) shows that the same bounds, with other constants $\delta_k>0$, hold for crossings all of whose sites are open, and we use $\delta_k$ in this sense. Consequently (\cref{lem:circuits}(b) and \cref{ext:fkg}), for every $K>1$ an open (or closed) circuit in $S_{Kn}(z)\setminus\mathring S_n(z)$ surrounding $S_n(z)$ exists with probability bounded below uniformly in $n$ (with $Kn\le L(q)$ off criticality).
+\end{extresult}
+
+\begin{definition}[Circuits]\label{def:circuit}
+Let $m<n$. A \emph{circuit of $S_n(z)\setminus\mathring S_m(z)$ surrounding $S_m(z)$} is a set $C$ of sites of $S_n(z)\setminus\mathring S_m(z)$, connected in $\mathbb T$, that shares a site with every path from a site of $S_m(z)$ to a site outside $S_n(z)$. It is \emph{open} (\emph{closed}) if all its sites are.
+\end{definition}
+
+\begin{lemma}[Planarity]\label{ext:planar}
+(a) (Hex.) In a parallelogram, every left--right path and every top--bottom path of sites share a site; and for every colouring there is either an open top--bottom crossing or a closed left--right crossing. (b) A path from a site of $S_m(z)$ to a site outside $S_n(z)$ shares a site with every circuit of $S_n(z)\setminus\mathring S_m(z)$ surrounding $S_m(z)$. (c) In a strip $\Z\times[b_1,b_2]$, let $\gamma$ be a path from $(x_1,b_1)$ to $(x_2,b_1)$, $x_1<x_2$, contained in rows $<b_2$. Every path from a site $(x,b_1)$, $x_1<x<x_2$, to row $b_2$ shares a site with $\gamma$.
+\end{lemma}
+
+\begin{proof}
+Map the site $(x,t)$ to the point $x+te^{i\pi/3}$ of the plane and join adjacent sites by segments. These segments are the edges of the tiling of the plane by unit equilateral triangles, so two of them either coincide or meet at most in a common endpoint. A path of sites thus becomes a polygonal curve, and two such curves that meet share a site.
+
+(a) The existence half is \cref{lem:rz:hex}, stated in the coordinates of \cref{def:rz:lattice}, which the map $(x,s)\mapsto(-x,s)$ identifies with those used here. For the first half, let the parallelogram be $P=[a_1,a_2]\times[b_1,b_2]$ with $a_1<a_2$, $b_1<b_2$; its image $\Pi$ in the plane is a Euclidean parallelogram, and an affine bijection $A$ maps $\Pi$ onto the square $[-1,1]^2$, the images of the left, right, bottom and top sides of $P$ onto $\{-1\}\times[-1,1]$, $\{1\}\times[-1,1]$, $[-1,1]\times\{-1\}$ and $[-1,1]\times\{1\}$. Since $\Pi$ is convex, the curve of a path of sites of $P$ lies in $\Pi$. The images under $A$ of the curves of a left--right and of a top--bottom path are therefore continuous paths in $[-1,1]^2$ joining the left side to the right side and the bottom side to the top side, respectively. By the lemma of Maehara~\cite{maehara-1984} such paths meet, so the two paths of sites share a site.
+
+(b) This is the defining property of a circuit surrounding $S_m(z)$ (\cref{def:circuit}).
+
+(c) We may assume that $\gamma$ is self-avoiding, by passing to a self-avoiding path with the same ends and a subset of its sites, and that the second path $\delta$ ends at its first visit to row $b_2$; then $\delta$ lies in rows $[b_1,b_2]$. Choose $M$ larger than the absolute values of all columns met by $\gamma$ and $\delta$, and let $P=[-M,M]\times[b_1-1,b_2]$. The sites $(-M,b_1-1),\dots,(x_1,b_1-1)$, then $\gamma$, then $(x_2,b_1-1),\dots,(M,b_1-1)$ form a left--right path $\Lambda$ of $P$, because $(x_1,b_1-1)$ is adjacent to $(x_1,b_1)$ and $(x_2,b_1)$ to $(x_2,b_1-1)$. The site $(x,b_1-1)$ followed by $\delta$ is a top--bottom path of $P$. By (a) they share a site. It is not in row $b_1-1$, where the second path has only the site $(x,b_1-1)$ and $\Lambda$ has only sites with columns $\le x_1$ or $\ge x_2$. So it is a site of $\gamma$ and of $\delta$.
+\end{proof}
+
+\begin{lemma}[Crossings and circuits from the cited RSW bounds]\label{lem:circuits}
+(a) Let $W,H\ge0$ and $k\ge1$ be integers with $W\le kH$. The probability that $[0,W]\times[0,H]$ has a left--right crossing all of whose sites are open is at least $\min\{\delta^{\rm N}_{k+1},2^{-k-1}\}$ at $q=\frac12$, where $\delta^{\rm N}_{k+1}$ is the constant of~\cite{nolin-2008} for crossings with ends of either colour; near criticality, for $\Pr_q$ with $L(q)\ge1$ and $H\le L(q)$, it is at least $\min\{\delta^{\rm N}_{k+1}(\epsilon_0),\epsilon_0^{k+1}\}$.
+(b) Let $K>1$, $n\ge1$, $N=\lfloor Kn\rfloor>n$, and suppose that each of the parallelograms $T=[-N,N]\times[n,N]$, $B=[-N,N]\times[-N,-n]$, $\mathrm{Le}=[-N,-n]\times[-N,N]$ and $\mathrm{Ri}=[n,N]\times[-N,N]$, translated by $z$, has an open crossing in its long direction (left--right for $T$ and $B$, top--bottom for $\mathrm{Le}$ and $\mathrm{Ri}$). Then the union of the four crossings is an open circuit of $S_N(z)\setminus\mathring S_n(z)$ surrounding $S_n(z)$.
+\end{lemma}
+
+\begin{proof}
+(a) If $H\le1$ then $W\le k$, and the event that the $W+1\le k+1$ sites of row $0$ are open has probability at least $2^{-k-1}$ at $q=\frac12$, and at least $q^{k+1}\ge\epsilon_0^{k+1}$ under $\Pr_q$ when $L(q)\ge1$, since then $q>\epsilon_0$ (\cref{sec:perc}). Let $H\ge2$. In the convention of~\cite{nolin-2008}, a left--right crossing of $[-1,W+1]\times[-1,H+1]$ consists of sites of $[0,W]\times[0,H]$, all open, and two end sites in the columns $-1$ and $W+1$; removing the end sites leaves a left--right crossing of $[0,W]\times[0,H]$ all of whose sites are open. A crossing of $[-1,W+1]\times[0,H]$ in that convention is one of $[-1,W+1]\times[-1,H+1]$, and the initial part, up to its first visit to column $W+1$, of a crossing of $[-1,(k+1)H-1]\times[0,H]$ is a crossing of $[-1,W+1]\times[0,H]$, since $W+2\le(k+1)H$. By translation invariance the probability is therefore at least that of a crossing of $[0,(k+1)H]\times[0,H]$ in the convention of~\cite{nolin-2008}, which is at least $\delta^{\rm N}_{k+1}$.
+
+(b) Take $z=0$. The four crossings lie in $S_N\setminus\mathring S_n$. \emph{Connectedness.} The initial part of the crossing of $T$, up to its first visit to column $-n$, is a left--right path of the corner $Q=[-N,-n]\times[n,N]$. The crossing of $\mathrm{Le}$ starts in row $-N<n$, ends in row $N$, and changes its row by at most one per step; after its last visit to row $n$ it stays in rows $>n$, so its final part from that visit is a top--bottom path of $Q$. By (a) of \cref{ext:planar} these share a site. The same holds at the other three corners, so the union $C$ is connected. \emph{Blocking.} Let $\gamma=(\gamma_0,\dots,\gamma_r)$ be a path from a site of $S_n$ to a site outside $S_N$. Let $i_1$ be its first index with $\norm{\gamma_{i_1}}_\infty>N$ and $i_0<i_1$ the last index before $i_1$ with $\norm{\gamma_{i_0}}_\infty\le n$. Since $\norm\cdot_\infty$ changes by at most one per step, $w=\gamma_{i_1-1}$ has $\norm w_\infty=N$, and all of $\gamma_{i_0},\dots,\gamma_{i_1-1}$ lie in $S_N$. Suppose that $w$ lies in row $N$; the other three cases (row $-N$, column $\pm N$) are symmetric, with $B$, $\mathrm{Le}$, $\mathrm{Ri}$ in place of $T$. Let $j$ be the last index in $[i_0,i_1-1]$ whose site has row $\le n$. Then $j<i_1-1$, the row of $\gamma_j$ is $n$, and $\gamma_{j+1},\dots,\gamma_{i_1-1}$ have rows in $(n,N]$. So $\gamma_j,\dots,\gamma_{i_1-1}$ is a top--bottom path of $T$, and by \cref{ext:planar}(a) it shares a site with the crossing of $T$.
+\end{proof}
+
+\begin{extresult}[One-arm exponent]\label{ext:onearm}
+$\pi(n)=n^{-5/48+o(1)}$ as $n\to\infty$. Lawler, Schramm and Werner~\cite[Theorem~1.1]{lawler-schramm-werner-2002} prove that the probability $\pi^{\rm e}(R)$ of an open path from the origin to the circle of radius $R$ about it is $R^{-5/48+o(1)}$. To pass to rhombi, note that in the embedding $(x,t)\mapsto x+te^{i\pi/3}$ the rhombus $S_n$ contains the disc of radius $\frac{\sqrt3}2n$ and is contained in the disc of radius $\sqrt3n$. An open path from $0$ to $\partial S_n$ ends at Euclidean distance $\ge\frac{\sqrt3}2n$, so $\pi(n)\le\pi^{\rm e}(\frac{\sqrt3}2n)$; an open path from $0$ that meets the circle of radius $\sqrt3n+1$ contains a site at Euclidean distance $>\sqrt3n$, hence outside $S_n$, and so passes through $\partial S_n$, whence $\pi(n)\ge\pi^{\rm e}(\sqrt3n+1)$. Also $\pi_4(n)=n^{-5/4+o(1)}$ (\cite[Theorem~20]{nolin-2008}, citing Smirnov--Werner). Thus $\pi(n)^2=n^{-\eta+o(1)}$ with $\eta=5/24$.
+\end{extresult}
+
+\begin{extresult}[Arm estimates; Nolin]\label{ext:arms}
+(a) (Quasi-multiplicativity, \cite[Proposition~16]{nolin-2008}.) $\pi(n_1,n_2)\pi(n_2,n_3)\asymp\pi(n_1,n_3)$ uniformly in $0\le n_1<n_2<n_3$. (b) (A priori bound, \cite[Eq.~(7.30)]{nolin-2008}; Nolin indicates its proof, and we give it in \cref{lem:apriori}.) $\pi(n,N)\ge C(n/N)^{1/2}$ for $1\le n<N$. (c) (\cite[Lemma~41, item~2 with $t=0$]{nolin-2008}.) $\sum_{x\in S_n}\Pr(0\conn x)\asymp n^2\pi(n)^2$. (d) (Five arms, \cite[Theorem~23, item~3, and Proposition~16]{nolin-2008}.) For the colour sequence $BWBWB$ the five-arm probability satisfies $\Pr(A_5(n,N))\asymp(n/N)^2$ for $1\le n<N$; since five arms $BWBWB$ contain four alternating arms, $\pi_4(n,N)\ge c(n/N)^2$. (The proof of \cite[Corollary~35]{nolin-2008} uses the stronger a-priori bound $\pi_4(n,N)\ge(N/n)^{\alpha'}\pi_5(n,N)\ge C(n/N)^{2-\alpha'}$, with an exponent $\alpha'>0$ of~\cite{nolin-2008}; we do not cite that bound, and a bound of the same form is proved in \cref{lem:retune-arms}(iv).) Nolin's one-arm event $A_{1,B}(z;m,n)$ leaves the colours of the two end sites of the arm free \cite[Sections~2.1 and~4.1]{nolin-2008}, while $\pi(m,n)$ asks for an all-open path. For $1\le m<n$, the part of an arm of $A_{1,B}(z;m-1,n+1)$ from its last visit to $\partial S_m(z)$ before its first visit to $\partial S_n(z)$ up to that visit contains neither end site, so $A_{1,B}(z;m-1,n+1)\subset\{\partial S_m(z)\conn\partial S_n(z)\}\subset A_{1,B}(z;m,n)$; for $m=0$ the same holds with the intersection of the independent events $\{z\text{ open}\}$ and $A_{1,B}(z;0,n+1)$ on the left. By extendability and quasi-multiplicativity \cite[Propositions~15 and~16]{nolin-2008} the outer probabilities are comparable, so $\pi(m,n)\asymp\Pr(A_{1,B}(0;m,n))$ for $0\le m<n$, and (a) and (c), which Nolin states in his convention, hold for $\pi$. For $\Pr_q$ the same holds at scales $1\le n\le L(q)$, since $L(q)=L^{\rm N}(q)-2$ (\cref{sec:perc}), with constants depending only on $\epsilon_0$; for $m=0$ the factor $\Pr_q(z\text{ open})=q$ exceeds $\epsilon_0$ because $L(q)\ge1$. Items (a) and (c) hold uniformly for product measures with densities between $q$ and $1-q$ and scales $\le L(q)$, $q<1/2$ (\cite[Propositions~15--16, Lemma~41]{nolin-2008}), and (b) holds for $\Pr_q$, $q<\frac12$, with $N\le L(q)$ (\cref{lem:apriori}).
+\end{extresult}
+
+\begin{lemma}[A priori bound for one arm]\label{lem:apriori}
+There is an absolute constant $c>0$ such that $\pi(n,N)\ge c\,(n/N)^{1/2}$ for all integers $1\le n<N$. For every $q<\frac12$, $\Pr_q(\partial S_n\conn\partial S_N)\ge c'(n/N)^{1/2}$ for $1\le n<N\le L(q)$, where $c'>0$ depends only on $\epsilon_0$.
+\end{lemma}
+
+\begin{proof}
+This is the argument that Nolin indicates for~\cite[Eq.~(7.30)]{nolin-2008}, a block version of~\cite[(3.15)]{van-den-berg-kesten-1985}; it uses only \cref{lem:circuits}(a) and \cref{ext:fkg}. Let $1\le n<N$, so $N\ge2$, and let $P=[-N,N]\times[0,N]$. By \cref{lem:circuits}(a) with $W=2N$, $H=N$ and $k=2$, with probability at least $\delta>0$ the parallelogram $P$ has a left--right crossing all of whose sites are open. Here $\delta=\delta^{\rm N}_3$ at $q=\frac12$, and $\delta=\delta^{\rm N}_3(\epsilon_0)$ for $\Pr_q$ when $N\le L(q)$; since $H\ge2$, the case $H\le1$ of \cref{lem:circuits}(a) does not arise.
+
+On this event choose such a crossing and pass to a self-avoiding path $\gamma=(\gamma_0,\dots,\gamma_r)$ with the same ends and a subset of its sites; $\gamma_0$ lies in column $-N$ and $\gamma_r$ in column $N$. The column changes by at most one at each step, so some $\gamma_i$ lies in column $0$: $\gamma_i=(0,s)$ with $0\le s\le N$. Let $k=\lfloor s/n\rfloor$ and $y_k=(0,kn)$. Then $\norm{\gamma_i-y_k}_\infty=s-kn<n$, and $k$ is one of the $\lfloor N/n\rfloor+1\le2N/n$ integers $0,1,\dots,\lfloor N/n\rfloor$.
+
+Consider the two halves $(\gamma_i,\gamma_{i-1},\dots,\gamma_0)$ and $(\gamma_i,\gamma_{i+1},\dots,\gamma_r)$. Along each, $\norm{\cdot-y_k}_\infty$ starts below $n$, ends at a value $\ge N$ (the last site lies in column $-N$ or $N$), and changes by at most one at each step. Let $a$ be the first index along the half at which it is $\ge N$, and $b<a$ the last index before $a$ at which it is $\le n$. Then it equals $N$ at $a$ and $n$ at $b$, and lies strictly between $n$ and $N$ in between. So the part of the half from $b$ to $a$ is an open path in $S_N(y_k)\setminus\mathring S_n(y_k)$ from $\partial S_n(y_k)$ to $\partial S_N(y_k)$. The two parts so obtained are disjoint: all their sites are at distance $\ge n$ from $y_k$, and the two halves of the self-avoiding path $\gamma$ share only $\gamma_i$, which is at distance $<n$. Hence the increasing event $E_k=\{\partial S_n(y_k)\conn\partial S_N(y_k)\}$, which depends on the sites of $S_N(y_k)$, occurs twice disjointly. By the van den Berg--Kesten inequality (\cref{ext:fkg}), translation invariance and the union bound,
+\[
+\delta\le\sum_{k=0}^{\lfloor N/n\rfloor}\Pr(E_k\circ E_k)\le\frac{2N}n\,\pi(n,N)^2 ,
+\]
+so $\pi(n,N)\ge(\delta/2)^{1/2}(n/N)^{1/2}$. The same computation with $\Pr_q$, which is a translation-invariant product measure, gives the second statement with $c'=(\delta^{\rm N}_3(\epsilon_0)/2)^{1/2}$.
+\end{proof}
+
+\begin{extresult}[Near-critical percolation; Nolin]\label{ext:nearcritical}
+Fix $\epsilon_0\in(0,1/2)$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item (\cite[Theorem~26]{nolin-2008}.) For every $j$ and colour sequence, $\Pr_q(\text{$j$ arms in }S_N\setminus\mathring S_n)\asymp\Pr_{1/2}(\text{same})$ uniformly in $q$ and $n_0(j)\le n\le N\le L(q)$, also with $\Pr_q$ replaced on the left by any product law with densities in $[q,1-q]$. Here $n_0(j)$ is the least scale at which $j$ arms fit, and $n_0(j)=0$ for $j\le6$ \cite[Section~4.1]{nolin-2008}. In particular, with the comparison of conventions in \cref{ext:arms}, $\Pr_q(0\conn\partial S_n)\asymp\pi(n)$ for $1\le n\le L(q)$.
+\item (\cite[Proposition~32, Theorem~31(i)]{nolin-2008}.) There are $\delta_*\in(0,\frac14]$ and $0<c_*\le C_*$, depending only on $\epsilon_0$, such that $c_*\le(\frac12-q)L(q)^2\pi_4(L(q))\le C_*$ for $q\in[\frac12-\delta_*,\frac12)$; Nolin's $\asymp$ in~\cite[Proposition~32]{nolin-2008} is a statement as $q\to\frac12$. Moreover $L(q)=\abs{q-\frac12}^{-4/3+o(1)}$ as $q\uparrow\frac12$.
+\item (Exponential decay, \cite[Section~2.2 and Lemma~37, Remark~38]{nolin-2008}.) For $q<1/2$, $\Pr_q(0\conn\partial S_n)\le C_1(q)e^{-C_2(q)n}$ (Nolin chooses $C_1$ after $q$); uniformly in $q<\frac12$ with $L(q)\ge1$, $\Pr_q(\text{left--right crossing of }[0,n]\times[0,kn])\le C^{(k)}_1e^{-C^{(k)}_2n/L(q)}$. Here crossings are in Nolin's convention: the sites other than the two end sites lie in the open rectangle $\left]0,n\right[\times\left]0,kn\right[$ and are open, and the end sites, in the columns $0$ and $n$, have either colour. A left--right crossing of $[0,n]\times[0,kn]$ all of whose sites are open contains, from its last visit to column $0$ before its first visit to column $n$, up to that visit, a crossing of $[0,n]\times[-1,kn+1]$ in Nolin's convention, hence, after translation by one row, one of $[0,n]\times[0,(k+2)n]$; so the bound holds for all-open crossings with $C^{(k+2)}_1,C^{(k+2)}_2$ in place of $C^{(k)}_1,C^{(k)}_2$.
+\item (Russo's formula, \cite[Theorem~1]{nolin-2008}.) If $A$ is an increasing event depending on finitely many sites, then $\frac{\dd}{\dd q}\Pr_q(A)=\sum_v\Pr_q(v\text{ is pivotal for }A)$.
+\item (\cite[Lemma~42 with $t=0$, Proposition~43 and Theorem~31(iii)]{nolin-2008}.) For $q<1/2$, $\chi(q):=\sum_x\Pr_q(0\conn x)$ is finite, and $\chi(q)\asymp L(q)^2\pi(L(q))^2$ with constants depending only on $\epsilon_0$, uniformly in $q<\frac12$ with $L(q)\ge1$. Moreover $\chi(q)=\abs{q-\frac12}^{-43/18+o(1)}$ as $q\uparrow\frac12$.
+\end{enumerate}
+\end{extresult}
+
+\begin{lemma}[Consequences used below]\label{lem:arm-consequences}
+There are absolute constants such that:
+\begin{enumerate}[label=(\alph*),nosep]
+\item for each fixed $K\ge1$, $\pi(\lfloor n/K\rfloor)\le C_K\pi(n)$ for $n\ge K$; $\pi(n,Kn)\ge c_K$; and $\pi(m)\pi(m,n)\le C\pi(n)$ for $m<n$;
+\item $\pi(n)\ge cn^{-1/2}$;
+\item $\pi(m)\le C(n/m)^{1/2}\pi(n)$ for $1\le m\le n$;
+\item $\pi(m)^2\le C(n/m)\pi(n)^2$ for $1\le m\le n$;
+\item $\sum_{j=1}^n\pi(j)\le Cn\pi(n)$, $\sum_{j=1}^n\pi(j)^2\le Cn\pi(n)^2\log(2n)$, and $c\,\pi(r)^2\le\Pr(u\conn v)\le C\pi(r)^2$ for $r=\norm{u-v}_\infty\ge1$.
+\end{enumerate}
+The same bounds hold for $\Pr_q$ with $q<1/2$, for scales $\le L(q)$, with the critical $\pi$ on the right-hand sides.
+\end{lemma}
+
+\begin{proof}
+(a) $\pi(n,Kn)\ge c_K$ because a left--right open crossing of the parallelogram $[n,Kn]\times[-n,n]$ joins $\partial S_n$ to $\partial S_{Kn}$, and has probability at least $\delta_{K}$ by \cref{ext:rsw}. Quasi-multiplicativity with $n_1=0$ gives $\pi(n)\ge c\pi(\lfloor n/K\rfloor)\pi(\lfloor n/K\rfloor,n)\ge c\,c_K\pi(\lfloor n/K\rfloor)$, and $\pi(m)\pi(m,n)\le C\pi(n)$. (b),(c) By \cref{ext:arms}(a) and \cref{lem:apriori}, $\pi(n)\ge c\pi(m)\pi(m,n)\ge c'\pi(m)(m/n)^{1/2}$; take $m=1$ for (b). (d) is the square of (c). (e) By (c), $\sum_j\pi(j)\le C\pi(n)n^{1/2}\sum_jj^{-1/2}\le Cn\pi(n)$, and by (d) $\sum_j\pi(j)^2\le Cn\pi(n)^2\sum_j j^{-1}$. For the two-point function: if $u\conn v$ then $u\conn\partial S_{\lceil r/2\rceil-1}(u)$ and $v\conn\partial S_{\lceil r/2\rceil-1}(v)$ in disjoint boxes, so $\Pr(u\conn v)\le\pi(\lceil r/2\rceil-1)^2\le C\pi(r)^2$ for $r\ge2$ (for $r=1$ use $\Pr\le1\le C\pi(1)^2$). Conversely, with $n=\lfloor r/32\rfloor$ (for large $r$), require $u\conn\partial S_{4n}(u)$, $v\conn\partial S_{4n}(v)$, open circuits in $S_{2n}\setminus\mathring S_n$ around $u$ and around $v$, and a bounded chain of RSW crossings of parallelograms of bounded aspect ratio, glued by transverse crossings, joining $S_n(u)$ to $S_n(v)$. By \cref{ext:planar}(b) these connect $u$ to $v$, and by FKG the probability is $\ge c\pi(4n)^2\ge c\pi(r)^2$. For bounded $r$ the claim is trivial. The near-critical statement follows in the same way from \cref{ext:arms} (uniform versions), \cref{lem:apriori} and \cref{ext:nearcritical}(a).
+\end{proof}
+
+\begin{lemma}[One arm between arbitrary scales]\label{lem:tri:ratio}
+For every $\delta>0$ there are positive $c_\delta,C_\delta$ such
+that, for $1\le r\le R$ and $x=5/48$,
+\[
+ c_\delta(R/r)^{x-\delta}\le\frac{\pi(r)}{\pi(R)}
+                    \le C_\delta(R/r)^{x+\delta}.
+\]
+In particular $\sum_{j=1}^R\pi(j)^2\le C R\pi(R)^2$.
+\end{lemma}
+
+\begin{proof}
+We give the uniformity argument, since the exponent from a fixed
+point in \cref{ext:onearm} alone would allow large fluctuations
+over shorter ranges of scales. For Euclidean annuli of inner to
+outer radius ratio $u$, Lawler, Schramm and Werner
+\cite[Theorem~1.2 and (3.1) in the proof of Theorem~1.1]{lawler-schramm-werner-2002}
+give bounds $c u^x,C u^x$ for a radial open crossing, for each
+fixed small $u$ once the outer radius is sufficiently large
+depending on $u$. Indeed their (3.1) uses the continuum probabilities
+at $u/2,2u$, and Theorem~1.2 bounds both by constant multiples
+of $u^x$. Use concentric discs inside and outside the rhombi,
+allowing a further factor two on each radius for end sites. Thus
+for each fixed sufficiently large integer $K$,
+$\pi(r,Kr)\asymp K^{-x}$ for $r\ge r_0(K)$, with comparison
+constants independent of $K$. By \cref{ext:arms}(a) the same
+estimate holds for $\pi(Kr)/\pi(r)$. Choose $K$ so large that
+both multiplicative losses are at most $K^\delta$. Multiply at
+successive radii $r,Kr,\ldots$ up to $R$ and use
+\cref{lem:arm-consequences}(a) for the last bounded ratio. Radii
+below $r_0(K)$ only affect the constants. Take $2(x+\delta)<1$
+and sum the resulting squares.
+\end{proof}
+
+\section{The circuit and its exact reduction to percolation}
+
+\begin{definition}[Spacetime graphs]\label{def:enhanced}
+Let $\mathbb T$ be the triangular lattice of \cref{sec:perc}. A \emph{domain} is a set $D\subset\Z^2$ of the form $X\times\{0,1,\dots,T\}$ or $X\times\Z_{\ge0}$, with $X=\{0,\dots,L\}$ (free sides) or $X=\Z$. Each site $v\in D$ carries an independent \emph{open} flag $\omega_v\in\{0,1\}$ with $\Pr(\omega_v=1)=q$. A \emph{link law} is a set $\mathcal E$ of unordered pairs $\{(x,t),(y,t)\}\subset D$ in the same row together with independent indicators $\ell_e$, $e\in\mathcal E$, independent of $\omega$, with $\Pr(\ell_e=1)=1-\exp(-\lambda\abs{x-y}^{-\alpha})$ for given $\lambda\ge0$, $\alpha\ge0$. The \emph{enhanced graph} $G$ has the open sites as vertices; two open sites are adjacent if they are $\mathbb T$-neighbours or if they form a pair $e\in\mathcal E$ with $\ell_e=1$ (an \emph{active link}). The \emph{ordinary graph} is the subgraph without links. For $s\ge0$ we write $E_s$ for the event that $G$ restricted to rows $\le s$ contains a path from an open site of row $0$ to an open site of row $s$.
+\end{definition}
+
+\begin{definition}[Cluster-fusion circuit]\label{def:fusion-circuit}
+Fix a finite domain with rows $0,\dots,T$, flags and links as in \cref{def:enhanced}; all of them are revealed in advance and recorded. The circuit acts on a reference qubit $R$, one qubit for each site of row $0$, and one qubit for each open site of rows $1,\dots,T$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item At step $0$ prepare $(\ket{0}_R\ket{0\cdots0}+\ket{1}_R\ket{1\cdots1})/\sqrt2$ on $R$ and row $0$, and measure every closed site of row $0$ in the $X$ basis.
+\item At step $s=1,\dots,T$: prepare $\ket+$ on each open site of row $s$; then measure $Z_uZ_v$ for every edge $\{u,v\}$ of $G$ that joins row $s$ to row $s-1$ or lies in row $s$ (vertical, diagonal and horizontal lattice edges and active links of row $s$); then measure every open qubit of row $s-1$ in the $X$ basis. We say that row $s-1$ is \emph{measured out}.
+\end{enumerate}
+All outcomes are recorded and occur with their Born probabilities. After step $s$ the unmeasured qubits are $R$ and the open qubits of row $s$. The \emph{reference entropy at time $s$} is $\E\,S(\rho_{R|m_s})$, where $m_s$ is the full record up to step $s$ (flags, links and outcomes) and $S$ is the von Neumann entropy in bits. The \emph{lifetime} is $\tau=\inf\{s:\rho_{R|m_s}\text{ is pure}\}$.
+\end{definition}
+
+\begin{lemma}[Commuting measurements may be reordered]\label{lem:reorder}
+Let $\{P_a\}$ and $\{Q_b\}$ be two projective measurements, on any finite-dimensional system, with $P_aQ_b=Q_bP_a$ for all $a,b$. Performing $\{P_a\}$ then $\{Q_b\}$ gives the same joint law of $(a,b)$ and the same post-measurement state as performing them in the opposite order. A preparation of a fresh qubit commutes with every operation on other qubits.
+\end{lemma}
+\begin{proof}
+The unnormalized post-measurement state is $Q_bP_a\rho P_aQ_b=P_aQ_b\rho Q_bP_a$; its trace is the joint probability.
+\end{proof}
+
+\begin{lemma}[Exact reduction to a crossing]\label{lem:fusion-crossing}
+In the circuit of \cref{def:fusion-circuit}, fix the flags and links. For every $s\le T$ and every record of positive probability, $\rho_{R|m_s}=I/2$ if $E_s$ occurs and $\rho_{R|m_s}$ is pure otherwise. Consequently the reference entropy at time $s$ equals $\Pr(E_s)$, and $\Pr(\tau>s)=\Pr(E_s)$.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat $s=T$; for $s<T$ apply the argument to the circuit stopped after step $s$, which is the circuit of the domain truncated at row $s$.
+
+\emph{Step 1: reordering.} All $ZZ$ measurements commute with one another. The $X$ measurement of a qubit $v$ of row $s-1$ is performed at step $s$, after every $ZZ$ measurement involving $v$: an edge of $G$ at $v$ lies in row $s-1$ (measured at step $s-1$) or joins rows $s-1$ and $s$ (measured at step $s$ before the $X$ measurements). Every operation performed after it acts on other qubits, so it commutes with them. By \cref{lem:reorder} the circuit has the same joint law of outcomes and the same final state as the following one: prepare all qubits; measure all $ZZ$ parities; then measure in the $X$ basis every qubit except $R$ and the open qubits of row $T$.
+
+\emph{Step 2: the parity measurements.} Let $V$ be the set of all circuit qubits other than $R$, write $V_0$ for row $0$ and $V_+=V\setminus V_0$. In the computational basis the initial state is
+\[
+\ket{\Psi_0}=2^{-(1+\abs{V_+})/2}\sum_{z\in A_\emptyset}\ket{z_R}\ket{z_V},\qquad A_\emptyset=\{z\in\F_2^{\{R\}\cup V}:z_v=z_R\ \forall v\in V_0\}.
+\]
+The measurement of $Z_uZ_v$ with outcome $m_e\in\F_2$ projects onto $\{z_u\oplus z_v=m_e\}$. After all parity measurements with outcome vector $m$ the unnormalized state is $2^{-(1+\abs{V_+})/2}\sum_{z\in A_m}\ket z$, where $A_m\subset A_\emptyset$ is the set of solutions of all parity constraints. Let $H$ be the graph on $\{R\}\cup V$ whose edges are those of $G$ together with $\{R,v\}$ for $v\in V_0$. The constraints defining $A_m$ are the edges of $H$, so $A_m$ is either empty (probability zero) or a coset $z^0+\mathcal K$, where $\mathcal K$ is spanned by the indicator vectors $\one_K$ of the connected components $K$ of $H$. Hence, on every record of positive probability, the state is $\bigotimes_K\ket{\mathrm{GHZ}_K}$ with
+$\ket{\mathrm{GHZ}_K}=(\ket{z^0_K}+\ket{z^0_K\oplus\one_K})/\sqrt2$.
+
+\emph{Step 3: the $X$ measurements.} Let $K$ be a component and $Q\subset K$ the measured qubits of $K$, with outcome string $x\in\F_2^Q$ (eigenvalue $(-1)^{x_i}$). Since $\langle x_i|b\rangle=2^{-1/2}(-1)^{x_ib}$ for the $X$ eigenbasis,
+\[
+(\bra{x}_Q\otimes I)\ket{\mathrm{GHZ}_K}=2^{-(\abs Q+1)/2}(-1)^{x\cdot z^0_Q}\big(\ket{z^0_{K\setminus Q}}+(-1)^{x\cdot\one_Q}\ket{z^0_{K\setminus Q}\oplus\one_{K\setminus Q}}\big).
+\]
+Let $K_R$ be the component of $R$ and $W=K_R\setminus(\{R\}\cup Q)$ the open qubits of row $T$ in $K_R$. If $W=\emptyset$, $R$ is left in the pure state $(\ket{z^0_R}\pm\ket{\bar z^0_R})/\sqrt2$. If $W\ne\emptyset$, $R$ and $W$ are left in $(\ket{z^0_R}\ket{z^0_W}\pm\ket{\bar z^0_R}\ket{\bar z^0_W})/\sqrt2$ with $\langle z^0_W|\bar z^0_W\rangle=0$, so the reduced state of $R$ is $I/2$. The other components are in a product state with $K_R$ and do not affect $\rho_R$.
+
+\emph{Step 4: identification.} $W\neq\emptyset$ means that some open site $w$ of row $T$ is joined to $R$ in $H$. Take a path in $H$ from $R$ to $w$ and its last visit to $R$; the next vertex is a site $v\in V_0$, which is open since closed sites of row $0$ have no other edges, and the rest of the path is a path of $G$ from $v$ to $w$. Conversely a path of $G$ from an open site of row $0$ to $w$ gives $W\ne\emptyset$. Thus $W\ne\emptyset$ if and only if $E_T$ occurs. The entropy of $\rho_R$ is $1$ on $E_T$ and $0$ otherwise on every record of positive probability; averaging over the record gives $\Pr(E_T)$. Since a pure reference stays pure (subsequent operations act on other qubits), $\{\tau>s\}=E_s$.
+\end{proof}
+
+\begin{remark}[Implementations and probes]\label{rem:fusion-implementation}
+(a) A $ZZ$ parity measurement can be realized by a CNOT, a $Z$ measurement of its target and the inverse CNOT. The circuit can be run with one data qubit per spatial site, by keeping a qubit across a time step when the site is open in both rows. Neither fact is used below.
+
+(b) \emph{Two stored probes.} In the ordinary circuit ($\lambda=0$) on a large free domain, attach two probe qubits prepared in $\ket+$ to sites $u,v$ by a $ZZ$ measurement when the site is open, measure all other qubits in the $X$ basis at the end, and keep the probes. The argument of \cref{lem:fusion-crossing} shows that the probes are in a common GHZ factor (so $\langle Z\otimes Z\rangle^2=1$) if $u\conn v$, and are otherwise independent $X$ eigenstates (so $\langle Z\otimes Z\rangle=0$). The Born mean of the squared correlation is therefore the two-point connectivity $\Pr(u\conn v)$, which by \cref{lem:arm-consequences}(e) is of order $\pi(\norm{u-v}_\infty)^2=\norm{u-v}_\infty^{-\eta+o(1)}$, $\eta=5/24$. This is the sense in which $\eta$ is the anomalous exponent of an independently measurable two-probe correlation of the short-range circuit.
+\end{remark}
+
+\section{The finite-square crossover}
+
+Let $Q_L=\{0,\dots,L\}^2$ and $q=1/2$. Let $\mathcal E_L$ be the set of same-row pairs $\{(x,t),(y,t)\}\subset Q_L$ with $L/3\le t\le 2L/3$ and $2L/5\le\abs{x-y}\le3L/5$, with the link law of \cref{def:enhanced}. Write $F_L(\lambda)=\Pr(E_L)$ for the probability of an open crossing from row $0$ to row $L$ of $Q_L$ in the enhanced graph; by \cref{lem:fusion-crossing}, $F_L(\lambda)$ is the reference entropy of the cluster-fusion circuit on $Q_L$ at time $L$. Put
+\[
+X_L=\lambda L^{3-\alpha}\pi(L)^2 .
+\]
+
+\begin{theorem}[Response of the critical reference entropy]\label{thm:crossover}
+For every $\alpha\ge0$ there are constants $0<c\le C<\infty$ and $L_0$, depending only on $\alpha$, such that for all $L\ge L_0$ and all $\lambda\ge0$
+\[
+c\min\{1,X_L\}\ \le\ F_L(\lambda)-F_L(0)\ \le\ C\min\{1,X_L\}.
+\]
+\end{theorem}
+
+\begin{corollary}[The threshold $3-\eta=67/24$]\label{cor:6724}
+Fix $\lambda>0$. If $0\le\alpha<67/24$, then $\liminf_{L\to\infty}[F_L(\lambda)-F_L(0)]>0$. If $\alpha>67/24$, then $F_L(\lambda)-F_L(0)\to0$. In terms of the circuit, distant parity measurements at separations in $[2L/5,3L/5]$ change the critical reference entropy by an amount bounded away from zero below $67/24$ and by a vanishing amount above it.
+\end{corollary}
+\begin{proof}
+By \cref{ext:onearm}, $X_L=\lambda L^{3-\alpha-5/24+o(1)}=\lambda L^{67/24-\alpha+o(1)}$; apply \cref{thm:crossover}.
+\end{proof}
+
+\begin{remark}\label{rem:fusion:1}
+At $\alpha=67/24$ the theorem gives $F_L(\lambda)-F_L(0)\asymp\min\{1,L^{o(1)}\}$; the factor $L^{o(1)}$ is that of $\pi(L)^2=L^{-5/24+o(1)}$ in \cref{ext:onearm}. The theorem itself does not use the value of $\eta$; the number $67/24$ enters only through \cref{ext:onearm}. The theorem is a first-order response at the short-range critical point to links in one macroscopic distance band and time window.
+\end{remark}
+
+The proof occupies the rest of this subsection. Constants $c,C$ depend only on $\alpha$ and may change from line to line.
+
+\begin{lemma}[A single link creating a crossing]\label{lem:pivotal-link}
+Let $\mathcal T_L$ be the set of triples $\tau=(x,y,t)$ with $\abs{x-\lfloor L/4\rfloor}\le L/100$, $\abs{y-\lfloor 3L/4\rfloor}\le L/100$, $\abs{t-\lfloor L/2\rfloor}\le L/100$, and put $u_\tau=(x,t)$, $v_\tau=(y,t)$. For large $L$, $\{u_\tau,v_\tau\}\in\mathcal E_L$ and $\abs{x-y}\le 0.53L$ (the floors contribute at most $\frac12$). Let $A_\tau$ be the event (of the site flags only) that in the ordinary graph of $Q_L$, $u_\tau$ is connected to row $0$, $v_\tau$ is connected to row $L$, and there is no crossing from row $0$ to row $L$. Then $\Pr(A_\tau)\ge c\,\pi(L)^2$ for all $\tau\in\mathcal T_L$ and large $L$.
+\end{lemma}
+
+\begin{proof}
+Fix $\tau$ and write $u=u_\tau$, $v=v_\tau$. Consider three disjoint regions of $Q_L$: $D_1=\{(x',t'):\abs{x'-x}\le L/50,\ 0\le t'\le t+L/50\}$, $D_2=\{(y',t'):\abs{y'-y}\le L/50,\ t-L/50\le t'\le L\}$, and the corridor $D_3=H_1\cup V\cup H_2$ with
+\[
+\begin{gathered}H_1=[0,0.51L]\times[0.79L,0.81L],\qquad V=[0.49L,0.51L]\times[0.19L,0.81L],\\ H_2=[0.49L,L]\times[0.19L,0.21L]\end{gathered}
+\]
+(integer points, coordinates rounded). For large $L$, $D_1$ lies in columns $[0.22L,0.28L]$ and rows $\le0.53L$, and $D_2$ in columns $[0.72L,0.78L]$ and rows $\ge0.47L$, so the three regions are disjoint.
+
+Let $n=\lfloor L/200\rfloor$ and let $B_1$ be the intersection of the events: $u\conn\partial S_{2n}(u)$; there is an open circuit in $S_{2n}(u)\setminus\mathring S_n(u)$ surrounding $S_n(u)$; and the parallelogram $[x-\lfloor n/2\rfloor,x+\lfloor n/2\rfloor]\times[0,t]$ has an open crossing from row $0$ to row $t$. All three are increasing events depending on sites of $D_1$. On $B_1$, the third crossing ends in $S_n(u)$ and starts outside $S_{2n}(u)$, so it meets the circuit (\cref{ext:planar}(b)); so does the arm from $u$; hence $u$ is connected to row $0$ inside $D_1$. By \cref{ext:fkg}, \cref{ext:rsw} and $\pi(2n)\ge\pi(L)$, $\Pr(B_1)\ge c\,\pi(L)$, since the parallelogram has aspect ratio at most $110$. Define $B_2$ symmetrically in $D_2$ (connection of $v$ to row $L$); $\Pr(B_2)\ge c\,\pi(L)$.
+
+Let $B_3$ be the event that $H_1$ and $H_2$ have closed left--right crossings and $V$ has a closed top--bottom crossing. These are decreasing events of aspect ratio at most $32$, so $\Pr(B_3)\ge c$ by \cref{ext:rsw} (applied to closed sites, which also have density $1/2$) and \cref{ext:fkg}. On $B_3$ the three crossings are connected: the last portion of the $V$-crossing after its last visit to row $\lceil0.79L\rceil$ is a top--bottom crossing of $O_1=[0.49L,0.51L]\times[0.79L,0.81L]$ (it cannot leave the column range of $V$), and the portion of the $H_1$-crossing after its last visit to column $\lceil0.49L\rceil$ is a left--right crossing of $O_1$; by \cref{ext:planar}(a) they share a site. The same holds in $O_2=[0.49L,0.51L]\times[0.19L,0.21L]$ for $V$ and $H_2$. So $B_3$ gives a closed path in $Q_L$ from column $0$ to column $L$, which by \cref{ext:planar}(a) excludes an open crossing from row $0$ to row $L$.
+
+$B_1,B_2,B_3$ depend on disjoint sets of sites, so they are independent, and $A_\tau\supset B_1\cap B_2\cap B_3$.
+\end{proof}
+
+\begin{lemma}[Second moment of the number of pivotal links]\label{lem:pivotal-second}
+Let $N=\sum_{\tau\in\mathcal T_L}\one_{A_\tau}$. Then $\E N\ge cL^3\pi(L)^2$ and $\E N^2\le C L^6\pi(L)^4$ for large $L$.
+\end{lemma}
+
+\begin{proof}
+$\abs{\mathcal T_L}\ge(L/50-1)^3$, so the first bound follows from \cref{lem:pivotal-link}. For the second, take $\tau=(x,y,t)$, $\tau'=(x',y',t')$, put $h=\abs{t-t'}$, $d_\ell=\max(\abs{x-x'},h)=\norm{u_\tau-u_{\tau'}}_\infty$ and $d_r=\max(\abs{y-y'},h)$. On $A_\tau\cap A_{\tau'}$ each of $u_\tau,u_{\tau'},v_\tau,v_{\tau'}$ is connected to a boundary row at distance $\ge0.49L$. Let $g(d)=\pi(\lfloor d/3\rfloor)^2$ for $d\ge3$ and $g(d)=\pi(\lfloor L/5\rfloor)$ for $d\le2$. If $d_\ell\ge3$, the boxes $S_{\lfloor d_\ell/3\rfloor}(u_\tau)$ and $S_{\lfloor d_\ell/3\rfloor}(u_{\tau'})$ are disjoint and each point has an arm across its box; if $d_\ell\le2$ we keep the single arm $u_\tau\conn\partial S_{\lfloor L/5\rfloor}(u_\tau)$. The same applies on the right. All boxes used on the left lie in columns $[0.04L,0.46L]$ and those on the right in $[0.54L,0.96L]$, so by independence
+\[
+\Pr(A_\tau\cap A_{\tau'})\le g(d_\ell)\,g(d_r).
+\]
+By \cref{lem:arm-consequences}(a),(c),(d), $g(d)\le C\pi(d)^2\le C(L/d)\pi(L)^2$ for $3\le d\le L$, and for $d\le2$, $g(d)\le C\pi(L)\le C L\pi(L)^2$ since $\pi(L)\ge cL^{-1/2}$. Hence $g(d)\le C\pi(L)^2L/(1+d)$. For fixed $t,t'$,
+\[
+\sum_{x,x'}\frac{L}{1+\max(\abs{x-x'},h)}\le (L+1)\,L\Big(\frac{2h+1}{1+h}+2\sum_{j=h+1}^{L}\frac1{1+j}\Big)\le C L^2\Big(1+\log\frac{L+1}{1+h}\Big),
+\]
+and the same for $y,y'$. Summing over $t,t'$,
+\[
+\E N^2\le C\pi(L)^4L^4\cdot 2(L+1)\sum_{h=0}^{L}\Big(1+\log\frac{L+1}{1+h}\Big)^2\le C\pi(L)^4L^6,
+\]
+because the summand is decreasing in $h$ and $\int_0^{L+1}(1+\log\frac{L+1}{s})^2\dd s=(L+1)\int_0^1(1-\log w)^2\dd w=5(L+1)$.
+\end{proof}
+
+\begin{lemma}[Path expansion]\label{lem:path-expansion}
+Let $D$ be a domain, $q\in[0,1]$, and suppose the enhanced graph of $D$ contains a path from a set $\mathcal A$ to a set $\mathcal B$ of sites but the ordinary graph does not. Then there are $k\ge1$ and distinct active links $\{u_1,v_1\},\dots,\{u_k,v_k\}$ such that the events
+\[
+\{\mathcal A\conn u_1\},\ \{v_1\conn u_2\},\ \dots,\ \{v_{k-1}\conn u_k\},\ \{v_k\conn\mathcal B\}
+\]
+(ordinary connections in $D$; $\{v\conn v\}$ means that $v$ is open) occur disjointly. Consequently, writing $P^D$ for ordinary connection probabilities in $D$,
+\begin{multline*}
+\Pr(\mathcal A\conn\mathcal B\text{ in }G,\ \text{not in the ordinary graph})\\
+\le\sum_{k\ge1}\sum_{u_1,v_1,\dots,u_k,v_k}P^D(\mathcal A\conn u_1)\prod_{i=1}^{k}\Pr(\ell_{\{u_i,v_i\}}=1)\prod_{i=1}^{k-1}P^D(v_i\conn u_{i+1})\,P^D(v_k\conn\mathcal B),
+\end{multline*}
+the sum running over sequences of pairs $\{u_i,v_i\}\in\mathcal E$.
+\end{lemma}
+
+\begin{proof}
+Contract each ordinary open cluster of $D$ to a vertex. A path of $G$ from $\mathcal A$ to $\mathcal B$ becomes a walk in the contracted graph from a cluster meeting $\mathcal A$ to a cluster meeting $\mathcal B$; a shortest such walk visits distinct clusters $C_0,\dots,C_k$, consecutive ones joined by active links $\{u_i,v_i\}$ with $u_i\in C_{i-1}$, $v_i\in C_i$. Since no ordinary cluster meets both sets, $k\ge1$, and the links are distinct. Open paths inside $C_0$ from $\mathcal A$ to $u_1$, inside $C_i$ from $v_i$ to $u_{i+1}$, and inside $C_k$ from $v_k$ to $\mathcal B$ are witnesses on pairwise disjoint sets of sites. For a fixed sequence of distinct pairs, the event that the connections occur disjointly and the links are active has probability at most the product of the probabilities, by the BK inequality (\cref{ext:fkg}, applied inductively to increasing events) and independence of links from sites. Dropping distinctness only adds nonnegative terms.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:crossover}]
+\emph{Lower bound.} Ordinary crossings are enhanced crossings, so $F_L(\lambda)-F_L(0)=\Pr(E_L\setminus E^{\rm ord}_L)$. Distinct triples give distinct pairs. On $A_\tau$, activation of $\{u_\tau,v_\tau\}$ creates a crossing. Condition on the site flags $\omega$. On $\{N\ge\E N/2\}$ the probability that none of the $N(\omega)$ pivotal links is active is $\prod\exp(-\lambda\abs{x-y}^{-\alpha})\le\exp(-\lambda(0.53L)^{-\alpha}N)\le\exp(-\lambda L^{-\alpha}\E N/2)$. By the Paley--Zygmund inequality and \cref{lem:pivotal-second}, $\Pr(N\ge\E N/2)\ge(\E N)^2/(4\E N^2)\ge c$. Hence $F_L(\lambda)-F_L(0)\ge c(1-e^{-cX_L})\ge c'\min\{1,X_L\}$.
+
+\emph{Upper bound.} Apply \cref{lem:path-expansion} with $D=Q_L$, $\mathcal A$ = row $0$, $\mathcal B$ = row $L$. Every link lies in a row $t\in[L/3,2L/3]$, so $P^D(\text{row }0\conn u_1)\le\pi(\lceil L/3\rceil-1)\le C\pi(L)$ and similarly $P^D(v_k\conn\text{row }L)\le C\pi(L)$ (\cref{lem:arm-consequences}(c)). For fixed $u$, $\sum_{v}\Pr(\ell_{\{u,v\}}=1)\le2(L/5+2)\lambda(2L/5)^{-\alpha}\le C\lambda L^{1-\alpha}$. For fixed $v$, $\sum_{u\in Q_L}P^D(v\conn u)\le\sum_{u\in S_L(v)}\Pr(v\conn u)\le CL^2\pi(L)^2$ by \cref{ext:arms}(c). Summing in the order $v_k,u_k,v_{k-1},\dots,u_1$, the $k$-link term is at most
+\[
+C\pi(L)\cdot(C\lambda L^{1-\alpha})^k(CL^2\pi(L)^2)^{k-1}\cdot(L+1)^2C\pi(L)\le C_1X_L(C_2X_L)^{k-1}.
+\]
+If $C_2X_L\le1/2$ the sum over $k$ is at most $2C_1X_L$; otherwise use the bound $1\le 2C_2X_L$. In both cases $F_L(\lambda)-F_L(0)\le C\min\{1,X_L\}$.
+\end{proof}
+
+\section{Retuning the critical square}\label{sec:retuning}
+
+We now let the open-site probability vary in the experiment of \cref{thm:crossover}. For $q\in[0,1]$ and $\lambda\ge0$ let $\Pr_{q,\lambda}$ be the joint law of the flags (density $q$) and of the links of $\mathcal E_L$ (strength $\lambda$) on $Q_L$, as in \cref{def:enhanced}. Let $E^{\rm ord}_L$ be the event that the ordinary graph of $Q_L$ has a path from row $0$ to row $L$, that is, an open top--bottom crossing of $Q_L$. Put
+\[
+F_L(q,\lambda)=\Pr_{q,\lambda}(E_L),\qquad r_L=\frac1{L^2\pi_4(L)} .
+\]
+Thus $F_L(\frac12,\lambda)$ is the quantity $F_L(\lambda)$ of \cref{thm:crossover}, $F_L(q,0)=\Pr_q(E^{\rm ord}_L)$, and by \cref{lem:fusion-crossing} $F_L(q,\lambda)$ is the reference entropy at time $L$ of the cluster-fusion circuit on $Q_L$ with flags of density $q$. The \emph{retuned density} $\hat q_L(\lambda)$ is the solution of $F_L(q,\lambda)=F_L(\frac12,0)$ (\cref{lem:retune-basic}). We prove that $\frac12-\hat q_L(\lambda)\asymp r_L\min\{1,X_L\}$ uniformly in $\lambda\ge0$ (\cref{thm:retuning}). The number $r_L$ is the width of the near-critical window at scale $L$: $L(q)\ge L$ when $\frac12-q\le c_0r_L$, and $L(q)\le L/K$ when $\frac12-q=A_Kr_L$ (\cref{lem:window}). Everything in this subsection concerns site percolation on the triangular lattice (\cref{rem:retuning-scope}).
+
+Throughout, $\norm\cdot=\norm\cdot_\infty$. The six neighbour vectors $\pm(1,0),\pm(0,1),\pm(1,-1)$ have norm one, so $\norm{u-z}$ changes by at most one at each step of a path. The \emph{sides} of $Q_L$ are its bottom (row $0$), top (row $L$), left (column $0$) and right (column $L$) sides. Constants $c,C$ are positive and finite and depend only on $\alpha$; they may change from line to line. The constant $\epsilon_0$ in the definition of $L(q)$ is fixed once and for all.
+
+\paragraph{Arm events.} We use the arm events of Nolin~\cite[Section~4.1]{nolin-2008}. A \emph{colour sequence} of length $j$ is a word in the letters $B$ (open) and $W$ (closed), taken up to cyclic permutation; it is \emph{non-constant} if both letters occur. For $z\in\Z^2$, $0\le n<N$ and a colour sequence $\sigma$ of length $j$, $A_{j,\sigma}(z;n,N)$ is the event that $S_N(z)\setminus\mathring S_n(z)$ contains $j$ disjoint paths (\emph{arms}) from $\partial S_n(z)$ to $\partial S_N(z)$ whose colours, in counterclockwise order, are given by $\sigma$. As in~\cite[Section~2.1]{nolin-2008}, the colours of the two end sites of an arm are not prescribed; all its other sites have the colour of the arm. For $n=0$ the arms start at $z$ and are disjoint apart from $z$; this is the reading under which~\cite[Remark~9]{nolin-2008} identifies a four-arm event with the event that $z$ is pivotal for a crossing. We write $\pi_4(n,N)=\Pr_{1/2}(A_{4,BWBW}(0;n,N))$, so that $\pi_4(N)=\pi_4(0,N)$ is the four-arm probability of \cref{sec:perc}. Truncating each arm at its first visit to $\partial S_N$ shows that $\pi_4(N)$ is nonincreasing in $N$.
+
+\begin{extresult}[Further arm estimates; Nolin]\label{ext:arms-further}
+In (a)--(d) the constants depend only on $j$, $\sigma$, $\eta$, $\eta'$ and $\epsilon_0$, and the bounds hold uniformly in $q\in(0,\frac12]$ and in the scales indicated, with $L(\frac12)=\infty$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item (Quasi-multiplicativity, \cite[Proposition~16]{nolin-2008}.) For every $j\le6$ and every $\sigma$,
+\[
+\Pr_q(A_{j,\sigma}(0;n_1,n_2))\,\Pr_q(A_{j,\sigma}(0;n_2,n_3))\asymp\Pr_q(A_{j,\sigma}(0;n_1,n_3))\qquad(0\le n_1<n_2<n_3\le L(q)).
+\]
+\item (Colour exchange, \cite[Proposition~19]{nolin-2008}.) If $\sigma,\sigma'$ are non-constant colour sequences of the same length $j\le6$, then $\Pr_{1/2}(A_{j,\sigma}(0;n,N))\asymp\Pr_{1/2}(A_{j,\sigma'}(0;n,N))$ for $0\le n<N$.
+\item (Five arms, \cite[Theorem~23, item~3]{nolin-2008}.) For every non-constant $\sigma$ of length $5$, $\Pr_{1/2}(A_{5,\sigma}(0;0,N))\asymp N^{-2}$ for $N\ge1$.
+\item (Well-separated arms, \cite[Definitions~6 and~8, and Proposition~11, item~2]{nolin-2008}.) Let $\eta\in(0,1)$ and $N\ge1$. A \emph{landing sequence of size $\eta$} on $\partial S_N$ is a sequence $I=(I_1,\dots,I_j)$ of disjoint intervals of $\partial S_N$ in counterclockwise order, each of length at least $\eta N$, at distance at least $2\sqrt\eta N$ from one another and from the corners of $S_N$. For such $I$ and $\sigma=(\sigma_1,\dots,\sigma_j)$, $\tilde A^{./\eta,I}_{j,\sigma}(0;n,N)$ is the event that there are arms $c_1,\dots,c_j$ as in $A_{j,\sigma}(0;n,N)$ whose end sites $z_i$ on $\partial S_N$ satisfy $z_i\in I_i$ and which are \emph{well-separated at scale $\eta$ on $\partial S_N$}: for each $i$, a parallelogram $r_i$ attached to $S_N$ at $z_i$ has a crossing $\tilde c_i$ of colour $\sigma_i$ parallel to the side of $z_i$, and a path all of whose sites have colour $\sigma_i$, contained in $\mathring S_{\sqrt\eta N}(z_i)$, joins a site of $c_i$ to a site of $\tilde c_i$. Here $r_i=z_i+[0,\sqrt\eta N]\times[-\eta N,\eta N]$, crossed from bottom to top, if $z_i$ lies on the right side of $S_N$; on the top, left and bottom sides $r_i$ is $z_i+[-\eta N,\eta N]\times[0,\sqrt\eta N]$, $z_i+[-\sqrt\eta N,0]\times[-\eta N,\eta N]$ and $z_i+[-\eta N,\eta N]\times[-\sqrt\eta N,0]$, crossed from left to right, from bottom to top and from left to right. The crossing $\tilde c_i$ is a crossing in the sense of~\cite[Section~2.1]{nolin-2008}: its sites other than its two end sites lie in the interior of $r_i$ and have colour $\sigma_i$. The event $\tilde A^{\eta',I'/.}_{j,\sigma}(0;n,N)$ is defined in the same way, with the separation conditions placed on $\partial S_n$ \cite[Section~4.2]{nolin-2008}. Then, for every $j\le6$, every $\sigma$, all landing sequences $I$ on $\partial S_N$ of size $\eta$ and $I'$ on $\partial S_{4N}$ of size $\eta'$, and all $N$ with $16N\le L(q)$,
+\[
+\Pr_q\big(\tilde A^{./\eta,I}_{j,\sigma}(0;0,N)\big)\,\Pr_q\big(\tilde A^{\eta',I'/.}_{j,\sigma}(0;4N,16N)\big)\asymp\Pr_q\big(A_{j,\sigma}(0;0,16N)\big).
+\]
+(This is \cite[Proposition~11, item~2]{nolin-2008} with $n_1=0$, $n_2=4N$, $n_3=16N$.)
+\end{enumerate}
+\end{extresult}
+
+In \cite{nolin-2008} the results in (a)--(d) are stated for arms starting on $\partial S_n$ with $n\ge n_0(j)$, and $n_0(j)=0$ for $j\le6$ \cite[Section~4.1]{nolin-2008}; they are stated for all product measures with densities between $q$ and $1-q$, and we use only $\Pr_q$. Nolin defines well-separateness on the boundaries of an annulus by reference to~\cite[Definition~6]{nolin-2008} (\cite[Section~4.2]{nolin-2008}); the definition in (d), with the parallelograms $r_i$ and the connection inside $\mathring S_{\sqrt\eta N}(z_i)$, is our formalization of that reference. Item (d) is used only in the proof of \cref{prop:retune-deriv}, where these details enter only Step~1; that step works for any choice of $r_i$ and of the connection radius proportional to $N$, after the constants $a_1$, $b_1$, $\ell_1$, $h_1$ and the sets $U_i$ there are adjusted.
+
+\begin{lemma}[Basic properties]\label{lem:retune-basic}
+Let $L\ge1$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For fixed $\lambda$, $q\mapsto F_L(q,\lambda)$ is a polynomial, strictly increasing on $[0,1]$, with $F_L(0,\lambda)=0$ and $F_L(1,\lambda)=1$. For fixed $q$, $\lambda\mapsto F_L(q,\lambda)$ is continuous and nondecreasing on $[0,\infty)$, and $F_L$ is jointly continuous.
+\item $F_L(\frac12,0)=\frac12$.
+\item For each $\lambda\ge0$ there is exactly one $\hat q_L(\lambda)\in[0,1]$ with $F_L(\hat q_L(\lambda),\lambda)=F_L(\frac12,0)$. It satisfies $0<\hat q_L(\lambda)\le\frac12$ and $\hat q_L(0)=\frac12$, and $\lambda\mapsto \hat q_L(\lambda)$ is nonincreasing and continuous.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Fix the link indicators $\ell=(\ell_e)_{e\in\mathcal E_L}$. The event $E_L$ is then an increasing event of the finitely many flags of $Q_L$. It fails when all sites are closed and occurs when all sites are open (column $0$ is then an open path from row $0$ to row $L$). Changing the closed sites to open one at a time, $E_L$ switches from failing to occurring at some step, and the site changed at that step is pivotal for $E_L$ in the configuration reached just before. For $q\in(0,1)$ every configuration of the flags has positive probability, so by Russo's formula (\cref{ext:nearcritical}(d)) $\frac{\dd}{\dd q}\Pr_q(E_L\mid\ell)>0$ on $(0,1)$. Averaging over $\ell$, whose law does not depend on $q$, shows that $F_L(\cdot,\lambda)$ is a polynomial, strictly increasing on $[0,1]$, with the stated values at $0$ and $1$. Writing $p_e(\lambda)=1-\exp(-\lambda\abs{x-y}^{-\alpha})$ for $e=\{(x,t),(y,t)\}$, we have $F_L(q,\lambda)=\sum_\ell\prod_e p_e(\lambda)^{\ell_e}(1-p_e(\lambda))^{1-\ell_e}\Pr_q(E_L\mid\ell)$, a finite sum of continuous functions of $(q,\lambda)$. Since $E_L$ is increasing in $\ell$ and each $p_e$ is nondecreasing in $\lambda$, the monotone coupling of the links ($\ell_e=\one\{U_e\le p_e(\lambda)\}$ with independent uniform $U_e$) shows that $F_L(q,\cdot)$ is nondecreasing.
+
+(b) By \cref{ext:planar}(a), for every colouring of $Q_L=[0,L]^2$ there is an open top--bottom crossing or a closed left--right crossing, and not both, since a top--bottom path and a left--right path of $Q_L$ share a site. Hence $\Pr_{1/2}(E^{\rm ord}_L)+\Pr_{1/2}(\text{closed left--right crossing})=1$. Exchanging the colours preserves $\Pr_{1/2}$, so the second probability equals that of an open left--right crossing. The map $(x,t)\mapsto(t,x)$ permutes the neighbour vectors, so it is an automorphism of $\mathbb T$; it maps $Q_L$ onto itself and left--right crossings onto top--bottom crossings, and it preserves $\Pr_{1/2}$. Hence the two probabilities are equal, and both are $\frac12$.
+
+(c) By (a) and (b), $F_L(0,\lambda)=0<\frac12=F_L(\frac12,0)\le F_L(\frac12,\lambda)$, so by continuity and strict monotonicity in $q$ there is exactly one solution, and it lies in $(0,\frac12]$; $\hat q_L(0)=\frac12$ by (b). If $\lambda<\lambda'$ then $F_L(\hat q_L(\lambda),\lambda')\ge F_L(\hat q_L(\lambda),\lambda)=\frac12=F_L(\hat q_L(\lambda'),\lambda')$, so $\hat q_L(\lambda')\le \hat q_L(\lambda)$. If $\lambda_k\to\lambda$ and $q_*$ is a limit point of $\hat q_L(\lambda_k)$, joint continuity gives $F_L(q_*,\lambda)=\frac12$, so $q_*=\hat q_L(\lambda)$; by compactness of $[0,1]$, $\hat q_L(\lambda_k)\to \hat q_L(\lambda)$.
+\end{proof}
+
+\begin{lemma}[Pivotal sites]\label{lem:retune-pivotal}
+For $v\in Q_L$ let $\mathrm{Piv}_v$ be the event that $v$ is pivotal for $E^{\rm ord}_L$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item On $\mathrm{Piv}_v$, for each side $s$ of $Q_L$ that does not contain $v$ there is a path $\beta_s$ of $Q_L\setminus\{v\}$ from a neighbour of $v$ to a site of $s$, all of whose sites are open if $s$ is the bottom or top side and closed if $s$ is the left or right side; these at most four paths are pairwise disjoint.
+\item Conversely, if $v$ lies on no side of $Q_L$ and $Q_L\setminus\{v\}$ contains paths from neighbours of $v$ to the bottom and to the top side all of whose sites are open, and paths from neighbours of $v$ to the left and to the right side all of whose sites are closed, then $\mathrm{Piv}_v$ occurs.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) With $v$ set open there is an open top--bottom crossing of $Q_L$. It passes through $v$, since otherwise it would also be present with $v$ closed, and we take it self-avoiding: $\gamma^o=(\gamma_0,\dots,\gamma_k)$ with $\gamma_j=v$. With $v$ set closed there is no open top--bottom crossing, so by \cref{ext:planar}(a) there is a closed left--right crossing $\gamma^c$. It also passes through $v$: otherwise it would be present with $v$ open, together with $\gamma^o$, and the two would share a site by \cref{ext:planar}(a). If $v$ is not in row $0$ then $j\ge1$, and $\gamma_0,\dots,\gamma_{j-1}$ is an open path from row $0$ to a neighbour of $v$. If $v$ is not in row $L$, then $\gamma_{j+1},\dots,\gamma_k$ is an open path from a neighbour of $v$ to row $L$. The same applies to $\gamma^c$, columns $0$ and $L$, and closed sites. The two parts of $\gamma^o$ are disjoint because $\gamma^o$ is self-avoiding, and likewise for $\gamma^c$; open and closed parts are disjoint.
+
+(b) With $v$ open, the two open paths together with $v$ form an open top--bottom crossing. With $v$ closed, the two closed paths together with $v$ form a closed path of $Q_L$ from column $0$ to column $L$; it shares a site with every top--bottom path of $Q_L$ (\cref{ext:planar}(a)), so there is no open top--bottom crossing.
+\end{proof}
+
+\begin{lemma}[Local FKG; {\cite[Lemma~12]{nolin-2008}}]\label{lem:local-fkg}
+Let $\mathcal A,\mathcal A^+,\mathcal A^-$ be disjoint finite sets of sites, and let $A^+,\tilde A^+$ be increasing and $A^-,\tilde A^-$ decreasing events depending only on the sites of $\mathcal A\cup\mathcal A^+$, $\mathcal A^+$, $\mathcal A\cup\mathcal A^-$ and $\mathcal A^-$, respectively. Then for every product measure $\Pr$ on the flags,
+\[
+\Pr(A^+\cap A^-\cap\tilde A^+\cap\tilde A^-)\ge\Pr(A^+\cap A^-)\,\Pr(\tilde A^+)\,\Pr(\tilde A^-).
+\]
+\end{lemma}
+
+\begin{proof}
+We reproduce Nolin's proof. Fix the configuration $\omega_{\mathcal A}$ on $\mathcal A$. Conditionally on it, $A^+\cap\tilde A^+$ depends only on the sites of $\mathcal A^+$ and $A^-\cap\tilde A^-$ only on those of $\mathcal A^-$, so they are independent. Conditionally on $\omega_{\mathcal A}$, $A^+$ and $\tilde A^+$ are increasing events of the sites of $\mathcal A^+$, so by \cref{ext:fkg} $\Pr(A^+\cap\tilde A^+\mid\omega_{\mathcal A})\ge\Pr(A^+\mid\omega_{\mathcal A})\Pr(\tilde A^+)$; similarly for the decreasing events. Hence $\Pr(A^+\cap A^-\cap\tilde A^+\cap\tilde A^-\mid\omega_{\mathcal A})\ge\Pr(A^+\cap A^-\mid\omega_{\mathcal A})\Pr(\tilde A^+)\Pr(\tilde A^-)$. Average over $\omega_{\mathcal A}$.
+\end{proof}
+
+\begin{lemma}[Arm bounds]\label{lem:retune-arms}
+There are $a\in(0,\frac12]$ and $C<\infty$ such that the following hold for all $q\in(0,\frac12]$ and $z\in\Z^2$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For $r\ge1$ let $\mathcal A_4(z;r)$ be the event that $S_r(z)\setminus\{z\}$ contains four pairwise disjoint paths from neighbours of $z$ to $\partial S_r(z)$, two with all sites open and two with all sites closed. Then $\Pr_q(\mathcal A_4(z;r))\le C\pi_4(r)$ for $1\le r\le L(q)$.
+\item For every non-constant $\sigma$ of length $5$ and $1\le n<N\le L(q)$, $\Pr_q(A_{5,\sigma}(z;n,N))\le C(n/N)^2$.
+\item For $1\le m<n$, $\Pr_q(A_{1,B}(z;m,n))\le C(m/n)^a$.
+\item For $1\le m<n$, $\pi_4(m,n)\ge C^{-1}(m/n)^{2-a}$. For $1\le m\le n$, $\pi_4(m)\le C\pi_4(n)(n/m)^{2-a}$, $m^2\pi_4(m)\le Cn^2\pi_4(n)$, $n^2\pi_4(n)\ge C^{-1}n^a$, and $\sum_{d=0}^n(d+1)\hat\pi_4(d)\le Cn^2\pi_4(n)$, where $\hat\pi_4(0)=1$ and $\hat\pi_4(d)=\pi_4(d)$ for $d\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For $r=1$ the bound holds with $C\ge1/\pi_4(1)$. Let $r\ge2$. The neighbours of $z$ lie on $\partial S_1(z)$, so the four paths, each restricted to its part from its last visit to $\partial S_1(z)$ before its first visit to $\partial S_r(z)$ up to that visit (so that its interior sites lie in the open annulus, as Nolin's arm events require), are disjoint monochromatic crossings of $S_r(z)\setminus\mathring S_1(z)$. In counterclockwise order their colours form $BWBW$ or $BBWW$, so $\mathcal A_4(z;r)\subset A_{4,BWBW}(z;1,r)\cup A_{4,BBWW}(z;1,r)$. By translation invariance, \cref{ext:nearcritical}(a) (for $r\le L(q)$) and \cref{ext:arms-further}(b), each of the two probabilities is at most $C\pi_4(1,r)$. By \cref{ext:arms-further}(a) at $q=\frac12$, $\pi_4(0,1)\pi_4(1,r)\le C\pi_4(r)$, and $\pi_4(0,1)>0$.
+
+(ii) By \cref{ext:nearcritical}(a), $\Pr_q(A_{5,\sigma}(z;n,N))\le C\Pr_{1/2}(A_{5,\sigma}(0;n,N))$. By \cref{ext:arms-further}(a),(c) at $q=\frac12$, $\Pr_{1/2}(A_{5,\sigma}(0;n,N))\le C\Pr_{1/2}(A_{5,\sigma}(0;0,N))/\Pr_{1/2}(A_{5,\sigma}(0;0,n))\le C'N^{-2}n^2$.
+
+(iii) By \cref{ext:rsw} with $K=2$ and colour symmetry at $q=\frac12$, there is $c_1>0$ such that for all $z$ and $\rho\ge1$, $\Pr_{1/2}$ gives probability at least $c_1$ to the event $\mathcal C_\rho$ that $S_{2\rho}(z)\setminus\mathring S_\rho(z)$ contains a closed circuit surrounding $S_\rho(z)$. This event is decreasing, so $\Pr_q(\mathcal C_\rho)\ge c_1$ for $q\le\frac12$. Let $k\ge1$ with $2\cdot4^km<n$. An arm $\gamma$ of $A_{1,B}(z;m,n)$ starts in $S_{4^km}(z)$ and ends outside $S_{2\cdot4^km}(z)$, so by \cref{ext:planar}(b) it shares a site with every circuit of $\mathcal C_{4^km}$. That site has norm in $[4^km,2\cdot4^km]\subset(m,n)$ about $z$, so it is not an end site of $\gamma$ and is open; hence $A_{1,B}(z;m,n)\cap\mathcal C_{4^km}=\emptyset$. The annuli $S_{2\cdot4^km}(z)\setminus\mathring S_{4^km}(z)$, $k\ge1$, are disjoint. Thus $\Pr_q(A_{1,B}(z;m,n))\le(1-c_1)^J$ with $J$ the number of $k\ge1$ with $2\cdot4^km<n$, and $J\ge\log_4(n/m)-\frac32$. This gives (iii) with $a=\min\{\frac12,\log_4\frac1{1-c_1}\}$.
+
+(iv) Let $1\le m<n$. If $A_{5,BWBWB}(0;m,n)$ occurs with arms $c_1,\dots,c_5$, the sites of $c_1,\dots,c_4$ other than their end sites form a set on which $A_{4,BWBW}(0;m,n)$ occurs, and the sites of $c_5$ other than its end sites form a disjoint set on which $A_{1,B}(0;m,n)$ occurs, because the colours of end sites are not prescribed. So $A_{5,BWBWB}(0;m,n)\subset A_{4,BWBW}(0;m,n)\circ A_{1,B}(0;m,n)$, where $\circ$ is the disjoint occurrence of arbitrary events defined before \cref{ext:ac:reimer}, all three being events of the sites of $S_n$. By \cref{ext:ac:reimer}(b) with $p=\frac12$, \cref{ext:arms}(d) and (iii),
+\[
+c(m/n)^2\le\Pr_{1/2}(A_{5,BWBWB}(0;m,n))\le\pi_4(m,n)\,\Pr_{1/2}(A_{1,B}(0;m,n))\le C\pi_4(m,n)(m/n)^a ,
+\]
+which is the first claim. By \cref{ext:arms-further}(a), $\pi_4(m)\pi_4(m,n)\le C\pi_4(n)$, which gives the second claim; for $m=n$ it is trivial. Multiplying by $m^2$ gives $m^2\pi_4(m)\le C\pi_4(n)n^{2-a}m^a\le Cn^2\pi_4(n)$, and $m=1$ gives $n^2\pi_4(n)\ge\pi_4(1)n^a/C$. Finally, by the second claim,
+\[
+\sum_{d=1}^n(d+1)\pi_4(d)\le 2C\pi_4(n)n^{2-a}\sum_{d=1}^nd^{a-1}\le 2C\pi_4(n)n^{2-a}\big(1+n^a/a\big)\le C'n^2\pi_4(n),
+\]
+and the term $d=0$ is $1\le Cn^2\pi_4(n)$ by the fourth claim.
+\end{proof}
+
+\begin{lemma}[Three arms in a half-plane]\label{lem:halfplane}
+Let $w=(x_w,t_w)\in\Z^2$, and let $\Pi$ be one of the closed half-planes $\{t\ge t_w\}$, $\{t\le t_w\}$, $\{x\ge x_w\}$, $\{x\le x_w\}$. For $1\le n<N$ let $H(w,\Pi;n,N)$ be the event that $\Pi\cap(S_N(w)\setminus\mathring S_n(w))$ contains three pairwise disjoint paths from $\partial S_n(w)$ to $\partial S_N(w)$, each with all its sites of one colour, and not all three of the same colour. There is $C$ such that $\Pr_q(H(w,\Pi;n,N))\le Cn/N$ for all $q\in(0,\frac12]$, $w$, $\Pi$ and $1\le n<N\le L(q)$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi(x,t)=(x+t,-t-1)$ and $\psi(x,t)=(-x-1,x+t)$. They are bijections of $\Z^2$ whose linear parts $(x,t)\mapsto(x+t,-t)$ and $(x,t)\mapsto(-x,x+t)$ permute the six neighbour vectors, so they are automorphisms of $\mathbb T$; $\varphi$ maps $\{t\ge0\}$ onto $\{t\le-1\}$ and $\psi$ maps $\{x\ge0\}$ onto $\{x\le-1\}$. Let $u=(x,t)$ with $t\ge0$ and $\norm u=\rho$. Then $\norm{\varphi(u)}=\max\{\abs{x+t},t+1\}\le2\rho+1$; and $\norm{\varphi(u)}>\rho/2$, because either $t\ge\rho/2$, or $t<\rho/2$, $\abs x=\rho$ and $\abs{x+t}>\rho/2$. In the same way $\rho/2<\norm{\psi(u)}\le2\rho+1$ when $x\ge0$. For $\Pi=\{t\ge t_w\}$, $\{t\le t_w\}$, $\{x\ge x_w\}$, $\{x\le x_w\}$ let $g(u)$ be $w+\varphi(u-w)$, $w-\varphi(w-u)$, $w+\psi(u-w)$, $w-\psi(w-u)$, respectively. Then $g$ is an automorphism of $\mathbb T$ mapping $\Pi$ onto $\Z^2\setminus\Pi$, and $\rho/2<\norm{g(u)-w}\le2\rho+1$ whenever $u\in\Pi$ and $\norm{u-w}=\rho$.
+
+Write $H=H(w,\Pi;n,N)$ and let $H'$ be the event that the configuration $\omega\circ g$ lies in $H$. Since $g$ is a bijection of $\Z^2$ and $\Pr_q$ is a product of identical factors, $\Pr_q(H')=\Pr_q(H)$. The event $H$ depends only on the sites of $\Pi$ and $H'$ only on those of $g(\Pi)=\Z^2\setminus\Pi$, so $\Pr_q(H)^2=\Pr_q(H\cap H')$.
+
+If $2n+1\ge\lfloor N/2\rfloor$ then $N\le8n$ and the claim holds with $C=8$. Otherwise put $n'=2n+1<N'=\lfloor N/2\rfloor$. On $H\cap H'$ take paths $\gamma_1,\gamma_2,\gamma_3$ for $H$ in $\omega$ and $\gamma'_1,\gamma'_2,\gamma'_3$ for $H$ in $\omega\circ g$. The paths $g(\gamma'_i)$ are disjoint paths of $\mathbb T$ in $\Z^2\setminus\Pi$, and in $\omega$ each of them has all its sites of the colour that $\gamma'_i$ has in $\omega\circ g$. Each $\gamma_i$ starts at norm $n\le n'$ about $w$ and ends at norm $N\ge N'$. Each $g(\gamma'_i)$ starts at norm at most $2n+1=n'$ and ends at norm larger than $N/2$, hence at least $N'$. Since the norm changes by at most one per step, each of these six paths contains a path from $\partial S_{n'}(w)$ to $\partial S_{N'}(w)$ inside $S_{N'}(w)\setminus\mathring S_{n'}(w)$: take the part from its last visit to $S_{n'}(w)$ before its first visit to $\partial S_{N'}(w)$. These six crossings are pairwise disjoint and monochromatic, and both colours occur among them. Five of them, chosen so that both colours occur, have in counterclockwise order a non-constant colour sequence $\sigma'$, so $A_{5,\sigma'}(w;n',N')$ occurs. There are at most $2^5$ sequences $\sigma'$, and $N'\le L(q)$, so by \cref{lem:retune-arms}(ii) $\Pr_q(H)^2\le2^5C(n'/N')^2\le C'(n/N)^2$.
+\end{proof}
+
+\begin{lemma}[The near-critical window]\label{lem:window}
+$r_L\le CL^{-a}$. There are $c_0>0$ and $L_0$ such that $L(q)\ge L$ whenever $L\ge L_0$ and $\frac12-c_0r_L\le q\le\frac12$. For every $K\ge1$ there are $A_K<\infty$ and $L_K$ such that $L(\frac12-A_Kr_L)\le L/K$ for $L\ge L_K$.
+\end{lemma}
+
+\begin{proof}
+The first claim is \cref{lem:retune-arms}(iv). By \cref{ext:nearcritical}(b) there are $\delta_*\in(0,\frac14]$ and $0<c_*\le C_*$ with $c_*\le(\frac12-q)L(q)^2\pi_4(L(q))\le C_*$ for $q\in[\frac12-\delta_*,\frac12)$. Let $C_1\ge1$ be such that $m^2\pi_4(m)\le C_1n^2\pi_4(n)$ for $1\le m\le n$ (\cref{lem:retune-arms}(iv)), put $c_0=c_*/(2C_1)$, and let $L_0$ be such that $c_0r_L\le\delta_*$ for $L\ge L_0$. If $q=\frac12$ then $L(q)=\infty$. If $\frac12-c_0r_L\le q<\frac12$ and $\ell=L(q)<L$, then $\frac12-q\ge c_*/(\ell^2\pi_4(\ell))\ge c_*/(C_1L^2\pi_4(L))=2c_0r_L$, a contradiction.
+
+Let $K\ge1$, $A_K=2C_*C_1K^2$, and let $L_K$ be such that $A_Kr_L\le\delta_*$ for $L\ge L_K$. Put $q=\frac12-A_Kr_L$ and $\ell=L(q)$, and suppose $\ell>L/K$. If $\ell\ge L$ then $\ell^2\pi_4(\ell)\ge C_1^{-1}L^2\pi_4(L)$; if $L/K<\ell<L$ then $\ell^2\pi_4(\ell)\ge K^{-2}L^2\pi_4(L)$, because $\pi_4$ is nonincreasing. In both cases $A_Kr_L=\frac12-q\le C_*/(\ell^2\pi_4(\ell))\le C_*C_1K^2r_L$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Derivative of the ordinary crossing]\label{prop:retune-deriv}
+There are $c_D,C_D>0$ and $L_0$ such that for $L\ge L_0$ and $q\in[\frac12-c_0r_L,\frac12]$
+\[
+c_DL^2\pi_4(L)\ \le\ \frac{\partial}{\partial q}F_L(q,0)=\sum_{v\in Q_L}\Pr_q(\mathrm{Piv}_v)\ \le\ C_DL^2\pi_4(L).
+\]
+Consequently $c_Ds/r_L\le F_L(\frac12,0)-F_L(\frac12-s,0)\le C_Ds/r_L$ for $0\le s\le c_0r_L$.
+\end{proposition}
+
+The two bounds on the derivative are the analogue for $Q_L$ of the estimate, for $n\le L(q)$, that the expected number of sites $x\in S_n$ with four alternating arms from $x$ to $\partial S_n$ is of order $n^2\pi_4(n)$, which~\cite[Remark~34]{nolin-2008} indicates without proof (the three-arm exponent in the half-plane enters near the boundary). The proof below covers the sites in the bulk, the sites near a side (\cref{lem:halfplane}) and those near a corner (\cref{lem:retune-arms}(iii)).
+
+\begin{proof}
+The identity is Russo's formula (\cref{ext:nearcritical}(d)) for the increasing event $E^{\rm ord}_L$. By \cref{lem:window}, $L(q)\ge L$ for the $q$ considered, so the near-critical bounds of \cref{ext:rsw,ext:nearcritical,ext:arms-further} and \cref{lem:retune-arms}(i),(ii) and \cref{lem:halfplane} apply at all scales up to $L$. The last statement follows by integrating over $[\frac12-s,\frac12]$.
+
+\emph{Upper bound.} For $v=(x,t)\in Q_L$ let $h=\min\{x,L-x\}$ and $\tau=\min\{t,L-t\}$, and let $d=\min\{h,\tau\}$ and $D=\max\{h,\tau\}$. Then $d$ is the distance from $v$ to the nearest side and $D=\norm{v-\kappa}$, where $\kappa$ is the nearest corner of $Q_L$. We bound $\Pr_q(\mathrm{Piv}_v)$ in three cases and use the paths $\beta_s$ of \cref{lem:retune-pivotal}(a).
+
+\emph{Bulk: $d\ge L/16$.} Put $\rho=\lfloor L/16\rfloor$. The point $v$ lies on no side, so all four paths $\beta_s$ exist, and each ends at distance at least $d\ge\rho$ from $v$. Their initial parts up to the first visit to $\partial S_\rho(v)$ show that $\mathcal A_4(v;\rho)$ occurs. By \cref{lem:retune-arms}(i),(iv), $\Pr_q(\mathrm{Piv}_v)\le C\pi_4(\rho)\le C'\pi_4(L)$. There are at most $(L+1)^2$ such sites.
+
+\emph{Near a side: $d<L/16$ and $D\ge1$.} Let $s$ be a side at distance $d$ from $v$, chosen to contain $\kappa$; if $\tau\le h$ it is the bottom or top side, otherwise the left or right side. Let $w$ be the site of the line of $s$ obtained by changing the row of $v$ to $0$ or $L$ (if $s$ is the bottom or top side) or its column to $0$ or $L$ (if $s$ is the left or right side). Let $\Pi$ be the closed half-plane bounded by the line of $s$ that contains $Q_L$. Then $\norm{v-w}=d$ and $\norm{w-\kappa}=D$; the side through $\kappa$ other than $s$ is at distance $D$ from $w$, the side opposite to $s$ at distance $L$, and the fourth side at distance $L-D\ge L/2$. Let $M=\lfloor L/16\rfloor$ if $D\ge L/8$ and $M=\lfloor D/2\rfloor$ if $D<L/8$. In both cases $M<D$, so the three sides other than $s$ are at distance larger than $M$ from $w$. Since $D\ge1$, $v$ lies on no side other than $s$, so the three paths $\beta_{s'}$, $s'\ne s$, exist. They start at neighbours $u$ of $v$, with $\norm{u-w}\le d+1\le n:=2d+1$, and end at distance larger than $M$ from $w$. They lie in $Q_L\subset\Pi$. Among them, the path ending on the side opposite to $s$ has one colour and the two paths ending on the sides adjacent to $s$ have the other. If $n<M$, their parts from the last visit to $S_n(w)$ before the first visit to $\partial S_M(w)$ show that $H(w,\Pi;n,M)$ occurs, an event of the sites $u\in\Pi$ with $n\le\norm{u-w}\le M$. If $d\ge1$, all four paths $\beta_s$ exist and end at distance at least $d$ from $v$, so $\mathcal A_4(v;d)$ occurs; it depends on the sites of $S_d(v)\subset S_{2d}(w)$, disjoint from those of $H(w,\Pi;n,M)$. By independence, \cref{lem:retune-arms}(i) and \cref{lem:halfplane},
+\begin{equation}\label{eq:retune-side}
+\Pr_q(\mathrm{Piv}_v)\le C\hat\pi_4(d)\min\Big\{1,\frac{2d+1}{M}\Big\},
+\end{equation}
+where the minimum is read as $1$ when $M=0$; when $n\ge M$ the event $H(w,\Pi;n,M)$ is not used and the minimum is $1$.
+
+\emph{Corners.} Suppose moreover $D<L/8$, so that $M=\lfloor D/2\rfloor$ and $\min\{1,(2d+1)/M\}\le C(d+1)/D$. The open path $\beta_{s''}$, where $s''$ is the bottom or top side not containing $\kappa$, exists and ends at distance $L$ from $\kappa$. It starts at a neighbour of $v$, at distance at most $D+1\le2D$ from $\kappa$. If $2D+1<\lfloor L/8\rfloor$, its part from the last visit to $S_{2D+1}(\kappa)$ before the first visit to $\partial S_{\lfloor L/8\rfloor}(\kappa)$ is an open arm of $Q_L\cap(S_{\lfloor L/8\rfloor}(\kappa)\setminus\mathring S_{2D+1}(\kappa))$. The event that such an arm exists depends only on sites at distance at least $2D+1$ from $\kappa$. The events $\mathcal A_4(v;d)$ and $H(w,\Pi;n,M)$ depend only on sites of $S_d(v)\cup S_M(w)\subset S_{2D}(\kappa)$, since $d+D\le2D$ and $M+D\le\frac32D$. By independence and \cref{lem:retune-arms}(iii), which applies at every scale for $q\le\frac12$, the bound \eqref{eq:retune-side} improves to
+\begin{equation}\label{eq:retune-corner}
+\Pr_q(\mathrm{Piv}_v)\le C\hat\pi_4(d)\,\frac{d+1}D\Big(\frac DL\Big)^a ;
+\end{equation}
+when $2D+1\ge\lfloor L/8\rfloor$ this follows from \eqref{eq:retune-side}, since then $(D/L)^a\ge c$.
+
+\emph{Summation.} For each $d<L/16$ at most $4(L+1)$ sites are at distance $d$ from a side, and for them $M\ge\lfloor L/16\rfloor$ unless $D<L/8$. By \eqref{eq:retune-side} and \cref{lem:retune-arms}(iv), the sites with $d<L/16$ and $D\ge L/8$ contribute at most
+\[
+4(L+1)\sum_{d=0}^{L}C\hat\pi_4(d)\frac{2d+1}{\lfloor L/16\rfloor}\le C\sum_{d=0}^L(d+1)\hat\pi_4(d)\le CL^2\pi_4(L).
+\]
+For a corner $\kappa$ and $0\le d\le D$, at most two sites have nearest corner $\kappa$, distance $d$ to the nearest side and distance $D$ to $\kappa$. The four corners themselves contribute at most $4$. By \eqref{eq:retune-corner} and \cref{lem:retune-arms}(iv), the sites with $1\le D<L/8$ contribute at most
+\[
+C\sum_{D=1}^{L}\Big(\frac DL\Big)^a\frac1D\sum_{d=0}^D(d+1)\hat\pi_4(d)\le C\sum_{D=1}^L\Big(\frac DL\Big)^aD\pi_4(D)\le C\pi_4(L)L^{2-2a}\sum_{D=1}^LD^{2a-1}\le CL^2\pi_4(L),
+\]
+using $\pi_4(D)\le C\pi_4(L)(L/D)^{2-a}$ and, since $a\le\frac12$, $\sum_{D\le L}D^{2a-1}\le1+L^{2a}/(2a)$. Finally $4\le CL^2\pi_4(L)$ by \cref{lem:retune-arms}(iv). Adding the three contributions gives the upper bound.
+
+\emph{Lower bound.} Let $z_c=(\lfloor L/2\rfloor,\lfloor L/2\rfloor)$, and fix $v=(x_v,t_v)$ with $\norm{v-z_c}\le L/16$. We show $\Pr_q(\mathrm{Piv}_v)\ge c\pi_4(L)$; since there are at least $L^2/100$ such $v$ for large $L$, this gives the lower bound. Fix $\eta=10^{-2}$, so $\sqrt\eta=\frac1{10}$. Let
+\[
+N=\lfloor L/32\rfloor,\quad a_1=\lfloor N/10\rfloor,\quad b_1=\lfloor N/100\rfloor,\quad \ell_1=\lceil N/200\rceil,\quad h_1=b_1-\ell_1-1 ,
+\]
+and take $L$ so large that $h_1\ge1$ and $a_1\ge3$. The landing sequence $I$ on $\partial S_N(v)$ consists of $I_1=v+\{N\}\times[-\ell_1,\ell_1]$, $I_2=v+[-\ell_1,\ell_1]\times\{N\}$, $I_3=v+\{-N\}\times[-\ell_1,\ell_1]$ and $I_4=v+[-\ell_1,\ell_1]\times\{-N\}$, on the right, top, left and bottom sides. The embedding $(x,t)\mapsto x+te^{i\pi/3}$ preserves orientation, so this is the counterclockwise order. Each $I_i$ has length $2\ell_1\ge\eta N$, and the $I_i$ are at distance at least $N-\ell_1\ge2\sqrt\eta N$ from one another and from the corners of $S_N(v)$, so $I$ has size $\eta$. Let $\sigma=(W,B,W,B)$, which is $BWBW$ up to cyclic permutation, and let $\tilde A$ be the translate by $v$ of $\tilde A^{./\eta,I}_{4,\sigma}(0;0,N)$. Thus the arms landing on the right and left sides are closed and those landing on the top and bottom sides are open.
+
+For each $i$ let $U_i$ be the set of sites outside $S_N(v)$ at distance at most $N/10$ from $I_i$, and define the parallelograms
+\[
+\begin{aligned}
+D_1&=[x_v+N+1,x_v+N+a_1-1]\times[t_v-h_1,t_v+h_1], & P_1&=[x_v+N+1,L]\times[t_v-h_1,t_v+h_1],\\
+D_3&=[x_v-N-a_1+1,x_v-N-1]\times[t_v-h_1,t_v+h_1], & P_3&=[0,x_v-N-1]\times[t_v-h_1,t_v+h_1],\\
+D_2&=[x_v-h_1,x_v+h_1]\times[t_v+N+1,t_v+N+a_1-1], & P_2&=[x_v-h_1,x_v+h_1]\times[t_v+N+1,L],\\
+D_4&=[x_v-h_1,x_v+h_1]\times[t_v-N-a_1+1,t_v-N-1], & P_4&=[x_v-h_1,x_v+h_1]\times[0,t_v-N-1].
+\end{aligned}
+\]
+All of them lie in $Q_L$ for large $L$, and $D_i\subset U_i$. Call a path of $D_i$ \emph{transverse} if it is a top--bottom path ($i=1,3$) or a left--right path ($i=2,4$). Let $\sigma_1=\sigma_3=$ closed and $\sigma_2=\sigma_4=$ open. Let $H_i$ be the event that $D_i$ contains a transverse path $\delta_i$ all of whose sites have colour $\sigma_i$, and that $(S_N(v)\setminus\{v\})\cup U_i$ contains a path all of whose sites have colour $\sigma_i$ from a neighbour of $v$ to a site of $\delta_i$. Let $E_i$ be the event that $P_i$ has a left--right crossing ($i=1,3$) or a top--bottom crossing ($i=2,4$) all of whose sites have colour $\sigma_i$.
+
+\emph{Step 1: $\tilde A\subset H_1\cap H_2\cap H_3\cap H_4$.} Take $i=1$; the other sides are the same after the obvious changes. On $\tilde A$ let $c_1$, $z_1=v+(N,t_1)$ with $\abs{t_1}\le\ell_1$, $r_1=z_1+[0,a_1]\times[-b_1,b_1]$, $\tilde c_1$, and the connecting path $\mu_1$ be as in \cref{ext:arms-further}(d); here $a_1=\lfloor\sqrt\eta N\rfloor$ and $b_1=\lfloor\eta N\rfloor$, so $r_1$ is the set of sites of the parallelogram of \cref{ext:arms-further}(d). The sites of $r_1$ and of $\mathring S_{\sqrt\eta N}(z_1)$ lie in $S_N(v)\cup U_1$, and none of them is $v$. The arm $c_1$ starts at $v$; the path $\mu_1$ joins a site $y$ of $c_1$ to a site $y'$ of $\tilde c_1$, and all sites of $\mu_1$, including $y$ and $y'$, are closed; $y\ne v$ because $\mu_1$ lies in $\mathring S_{\sqrt\eta N}(z_1)$. The sites of $c_1$ strictly between $v$ and its end site $z_1$ are closed, and so is $y$; so the part of $c_1$ from its last visit to $v$ before $y$ up to $y$, without its first site $v$, is a closed path from a neighbour of $v$ to $y$ in $S_N(v)\setminus\{v\}$. The sites of $\tilde c_1$ other than its end sites are closed and lie in the interior $[x_v+N+1,x_v+N+a_1-1]\times[t_v+t_1-b_1+1,t_v+t_1+b_1-1]$ of $r_1$. They form a path $\tilde c_1^\circ$ from row $t_v+t_1-b_1+1\le t_v-h_1$ to row $t_v+t_1+b_1-1\ge t_v+h_1$, and $y'$ is either on $\tilde c_1^\circ$ or a closed end site adjacent to it. The part of $\tilde c_1^\circ$ from its last visit to row $t_v-h_1$ before its first visit to row $t_v+h_1$ is a closed top--bottom path $\delta_1$ of $D_1$. Joining these pieces gives $H_1$.
+
+\emph{Step 2: $\bigcap_{i}(H_i\cap E_i)\subset\mathrm{Piv}_v$.} On $H_1\cap E_1$, let $\gamma$ be the closed left--right crossing of $P_1$. Its part from its last visit to column $x_v+N+1$ before its first visit to column $x_v+N+a_1-1$ is a left--right path of $D_1$, so it shares a site with $\delta_1$ by \cref{ext:planar}(a). Hence a neighbour of $v$ is joined in $Q_L\setminus\{v\}$ by a closed path to column $L$. In the same way $H_3\cap E_3$, $H_2\cap E_2$ and $H_4\cap E_4$ give a closed path to column $0$, an open path to row $L$ and an open path to row $0$. Since $v$ lies on no side, \cref{lem:retune-pivotal}(b) gives $\mathrm{Piv}_v$.
+
+\emph{Step 3: gluing.} Let $\mathcal A=S_N(v)$, $\mathcal A^+=U_2\cup U_4\cup P_2\cup P_4$ and $\mathcal A^-=U_1\cup U_3\cup P_1\cup P_3$. The sites of $\mathcal A^-$ satisfy $\abs{t-t_v}\le\ell_1+N/10<N$. A site of $U_2\cup U_4$ lies outside $S_N(v)$ and has $\abs{x-x_v}\le\ell_1+N/10<N$, hence $\abs{t-t_v}>N$; the sites of $P_2\cup P_4$ also have $\abs{t-t_v}>N$. So the three sets are disjoint. The event $A^+=H_2\cap H_4$ is increasing and depends on $\mathcal A\cup\mathcal A^+$; $A^-=H_1\cap H_3$ is decreasing and depends on $\mathcal A\cup\mathcal A^-$; $E_2\cap E_4$ is increasing and depends on $\mathcal A^+$; $E_1\cap E_3$ is decreasing and depends on $\mathcal A^-$. By \cref{lem:local-fkg}, \cref{ext:fkg} and Step 1,
+\[
+\Pr_q\Big(\bigcap_i(H_i\cap E_i)\Big)\ge\Pr_q(\tilde A)\prod_{i=1}^4\Pr_q(E_i).
+\]
+Each $P_i$ has width and height at most $L$ and short side at least $2h_1\ge N/100-6\ge L/4000$ for large $L$. By \cref{lem:circuits}(a), applied with the map $(x,t)\mapsto(t,x)$ for top--bottom crossings, $\Pr_q(E_i)\ge\delta$ for a constant $\delta>0$. For $i=2,4$ this uses the near-critical form, valid since $2h_1\le L\le L(q)$. For $i=1,3$ the event is decreasing, so its probability is at least its value at $q=\frac12$, where \cref{lem:circuits}(a) applies to closed crossings by colour symmetry.
+
+\emph{Step 4: the four-arm input.} Since $16N\le L/2\le L(q)$, \cref{ext:arms-further}(d), with the second factor bounded by one, \cref{ext:nearcritical}(a) and the monotonicity of $\pi_4$ give $\Pr_q(\tilde A)\ge c\Pr_q(A_{4,BWBW}(0;0,16N))\ge c'\pi_4(16N)\ge c'\pi_4(L)$.
+
+By Steps 2--4, $\Pr_q(\mathrm{Piv}_v)\ge c'\delta^4\pi_4(L)$.
+\end{proof}
+
+\begin{lemma}[Gain near criticality]\label{lem:retune-gain}
+There are $0<c_G\le C_G$ and $L_0$, depending only on $\alpha$, such that for $L\ge L_0$ and $\lambda\ge0$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $F_L(q,\lambda)-F_L(q,0)\le C_G\min\{1,X_L\}$ for all $q\in[0,\frac12]$;
+\item $F_L(q,\lambda)-F_L(q,0)\ge c_G\min\{1,X_L\}$ for all $q\in[\frac12-c_0r_L,\frac12]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) \Cref{lem:path-expansion} holds for every $q$. In the proof of the upper bound of \cref{thm:crossover}, every factor $P^D(\cdot)$ is the probability of an increasing event of the flags; under the monotone coupling of the flags it is nondecreasing in $q$, so for $q\le\frac12$ it is at most its value at $q=\frac12$. The link factors do not depend on $q$. Hence the bound $C\min\{1,X_L\}$ obtained there holds for all $q\in[0,\frac12]$.
+
+(b) Let $q\in[\frac12-c_0r_L,\frac12]$, so that $L(q)\ge L$ (\cref{lem:window}). In \cref{lem:pivotal-link}, $B_1$ and $B_2$ are intersections of increasing events: an arm from $u$ to $\partial S_{2n}(u)$, an open circuit in $S_{2n}(u)\setminus\mathring S_n(u)$, and an open crossing of a parallelogram of aspect ratio at most $110$, at scales at most $L\le L(q)$. By \cref{ext:nearcritical}(a), the near-critical bounds of \cref{ext:rsw} and \cref{ext:fkg}, $\Pr_q(B_i)\ge c\pi(L)$. The event $B_3$ is decreasing, so $\Pr_q(B_3)\ge\Pr_{1/2}(B_3)\ge c$. Hence $\Pr_q(A_\tau)\ge c\pi(L)^2$ and $\E_qN\ge cL^3\pi(L)^2$. In \cref{lem:pivotal-second}, $\Pr(A_\tau\cap A_{\tau'})$ is bounded by a product of probabilities of increasing one-arm events in disjoint boxes, each of which at $q\le\frac12$ is at most its value at $\frac12$; so $\E_qN^2\le CL^6\pi(L)^4$. The proof of the lower bound of \cref{thm:crossover} (conditioning on the flags and the Paley--Zygmund inequality) now gives $F_L(q,\lambda)-F_L(q,0)\ge c(1-e^{-cX_L})\ge c'\min\{1,X_L\}$.
+\end{proof}
+
+\begin{lemma}[The link-free slab]\label{lem:retune-slab}
+There are $A<\infty$ and $L_0$ such that $F_L(\frac12-Ar_L,\lambda)<\frac12$ for all $L\ge L_0$ and all $\lambda\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $t_0=\lceil L/3\rceil-1$. Every pair of $\mathcal E_L$ lies in a row $\ge\lceil L/3\rceil=t_0+1$. A path of the enhanced graph from row $0$ to row $L$ reaches row $t_0$ before any such row, because lattice steps change the row by at most one and links do not change it. So its part up to its first visit to row $t_0$ uses lattice steps only, and $E_L$ is contained in the event $E'$ that $[0,L]\times[0,t_0]$ has an open top--bottom crossing, whatever the links. By the automorphism $(x,t)\mapsto(t,x)$, $\Pr_q(E')$ is the probability of an open left--right crossing of $[0,t_0]\times[0,L]$. Such a crossing contains, from its last visit to column $0$ before its first visit to column $t_0$, up to that visit, a left--right crossing of $[0,t_0]\times[-1,L+1]$ in the sense of~\cite[Section~2.1]{nolin-2008}. Translating by one row, $[0,t_0]\times[0,L+2]\subset[0,t_0]\times[0,5t_0]$ for $L\ge12$. By \cref{ext:nearcritical}(c) with $k=5$, $\Pr_q(E')\le C^{(5)}_1e^{-C^{(5)}_2t_0/L(q)}$ for $q<\frac12$ with $L(q)\ge1$. Choose $K$ with $C^{(5)}_1e^{-C^{(5)}_2K/4}<\frac12$, and let $A=A_K$ and $L_0\ge\max\{L_K,12\}$ (\cref{lem:window}), so large that $Ar_L<\frac12-\epsilon_0$, hence $L(\frac12-Ar_L)\ge1$, for $L\ge L_0$. For $L\ge L_0$ and $q=\frac12-Ar_L$, $L(q)\le L/K$ and $t_0\ge L/4$, so $F_L(q,\lambda)\le\Pr_q(E')\le C_1e^{-C_2K/4}<\frac12$.
+\end{proof}
+
+\begin{theorem}[Retuning the critical square]\label{thm:retuning}
+For every $\alpha\ge0$ there are constants $0<a_*\le b_*<\infty$ and $L_0$, depending only on $\alpha$, such that for all $L\ge L_0$ and all $\lambda\ge0$ the retuned density $\hat q_L(\lambda)$ of \cref{lem:retune-basic} satisfies
+\[
+a_*\,r_L\min\{1,X_L\}\ \le\ \tfrac12-\hat q_L(\lambda)\ \le\ b_*\,r_L\min\{1,X_L\},\qquad r_L=\frac1{L^2\pi_4(L)},\quad X_L=\lambda L^{3-\alpha}\pi(L)^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Take $L_0$ so large that \cref{lem:window,prop:retune-deriv,lem:retune-gain,lem:retune-slab} hold for $L\ge L_0$. By \cref{lem:retune-basic}, $F_L(\frac12,0)=\frac12$, $F_L(\cdot,\lambda)$ is strictly increasing, and $\hat q_L$ is nonincreasing in $\lambda$; so $F_L(q,\lambda)\ge\frac12$ implies $\hat q_L(\lambda)\le q$, and $F_L(q,\lambda)<\frac12$ implies $\hat q_L(\lambda)>q$. If $\lambda=0$ both bounds read $0=0$. Let $\lambda>0$, so $X_L>0$. For $0\le s\le c_0r_L$ write
+\begin{equation}\label{eq:retune-split}
+F_L(\tfrac12-s,\lambda)=\tfrac12-\big[F_L(\tfrac12,0)-F_L(\tfrac12-s,0)\big]+\big[F_L(\tfrac12-s,\lambda)-F_L(\tfrac12-s,0)\big].
+\end{equation}
+
+\emph{Lower bound.} Let $a_*=\min\{c_0,c_G/C_D\}$. If $X_L\le1$, take $s=a_*r_LX_L\le c_0r_L$. By \cref{prop:retune-deriv,lem:retune-gain}(b), \eqref{eq:retune-split} is at least $\frac12-C_Da_*X_L+c_GX_L\ge\frac12$, so $\frac12-\hat q_L(\lambda)\ge a_*r_LX_L$. If $X_L>1$, let $\lambda_1=\lambda/X_L<\lambda$, for which $X_L=1$; then $\hat q_L(\lambda)\le \hat q_L(\lambda_1)\le\frac12-a_*r_L$.
+
+\emph{Upper bound.} Let $x_0=\min\{1,c_0c_D/(2C_G)\}$. If $X_L\ge x_0$, \cref{lem:retune-slab} gives $\frac12-\hat q_L(\lambda)<Ar_L\le(A/x_0)r_L\min\{1,X_L\}$. If $0<X_L<x_0$, take $s=(2C_G/c_D)r_LX_L<c_0r_L$. By \cref{prop:retune-deriv,lem:retune-gain}(a), \eqref{eq:retune-split} is at most $\frac12-2C_GX_L+C_GX_L<\frac12$, so $\frac12-\hat q_L(\lambda)<s$. Thus the upper bound holds with $b_*=\max\{A/x_0,2C_G/c_D\}$.
+\end{proof}
+
+\begin{corollary}[The threshold $67/24$ for the retuned density]\label{cor:retuning-6724}
+Fix $\lambda>0$, and let $a_*,b_*$ be the constants of \cref{thm:retuning}.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $0\le\alpha<67/24$, then $a_*\le(\frac12-\hat q_L(\lambda))/r_L\le b_*$ for all large $L$, and $\frac12-\hat q_L(\lambda)=L^{-3/4+o(1)}$.
+\item If $\alpha>67/24$, then $(\frac12-\hat q_L(\lambda))/r_L\asymp X_L\to0$, and $\frac12-\hat q_L(\lambda)=\lambda L^{49/24-\alpha+o(1)}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By \cref{ext:onearm}, $X_L=\lambda L^{67/24-\alpha+o(1)}$ and $r_L=L^{-3/4+o(1)}$, the latter from $\pi_4(L)=L^{-5/4+o(1)}$. For $\alpha<67/24$, $X_L\to\infty$, so $\min\{1,X_L\}=1$ for large $L$. For $\alpha>67/24$, $X_L\to0$, so $\min\{1,X_L\}=X_L$ for large $L$, and $r_LX_L=\lambda L^{-3/4+67/24-\alpha+o(1)}$. Apply \cref{thm:retuning}.
+\end{proof}
+
+At $\alpha=67/24$, \cref{thm:retuning} gives $(\frac12-\hat q_L(\lambda))/r_L\asymp\min\{1,L^{o(1)}\}$, with the factor $L^{o(1)}$ of \cref{ext:onearm}, as for \cref{cor:6724}.
+
+\begin{corollary}[Retuning the cluster-fusion circuit]\label{cor:retuning-circuit}
+Consider the cluster-fusion circuit on $Q_L$ (\cref{def:fusion-circuit}) with flags of density $q$ and the distant parity measurements of \cref{thm:crossover}, of strength $\lambda$. Let $\hat q_L(\lambda)$ be the density at which the reference entropy at time $L$ equals its value $\frac12$ at $q=\frac12$ without distant measurements. For every $\alpha\ge0$, uniformly in $\lambda\ge0$ and $L\ge L_0(\alpha)$,
+\[
+\tfrac12-\hat q_L(\lambda)\asymp\frac{\min\{1,X_L\}}{L^2\pi_4(L)} .
+\]
+For fixed $\lambda>0$, the shift measured in units of $r_L=1/(L^2\pi_4(L))$ stays of order one for $\alpha<67/24$ and tends to zero for $\alpha>67/24$.
+\end{corollary}
+
+\begin{proof}
+By \cref{lem:fusion-crossing}, whose proof does not use the value of the flag density, the reference entropy at time $L$ equals $F_L(q,\lambda)$; its value at $q=\frac12$, $\lambda=0$ is $\frac12$ by \cref{lem:retune-basic}(b). Apply \cref{thm:retuning,cor:retuning-6724}.
+\end{proof}
+
+\begin{remark}[Scope]\label{rem:retuning-scope}
+\Cref{thm:retuning,cor:retuning-6724,cor:retuning-circuit} concern site percolation on the triangular lattice, and the list of lattice-free ingredients in \cref{rem:general-eta} does not cover them. Besides those ingredients, the proof of \cref{thm:retuning} uses the identity $F_L(\frac12,0)=\frac12$, which rests on the self-matching property of $\mathbb T$ (\cref{lem:retune-basic}(b)), and the near-critical theory of~\cite{nolin-2008} (\cref{ext:nearcritical,ext:arms-further}), which is proved for this lattice. In particular, Nolin derives the five-arm bounds of \cref{ext:arms-further}(c) for every non-constant colour sequence from colour exchange (\cref{ext:arms-further}(b)), and he proves colour exchange for this lattice only~\cite[Remark~25]{nolin-2008}. The numbers $67/24$, $-3/4$ and $49/24$ in \cref{cor:retuning-6724} come from \cref{ext:onearm}.
+\end{remark}
+
+\section{The critical lifetime when the links act at every time}
+
+Let $\Sigma_L=\{0,\dots,L\}\times\Z_{\ge0}$, flags of density $q$, and let $\mathcal E$ be the set of all same-row pairs of $\Sigma_L$ at separation in $[2L/5,3L/5]$, in every row, with the link law of \cref{def:enhanced}. By \cref{lem:fusion-crossing} the lifetime of the cluster-fusion circuit on $\Sigma_L$ is $\tau_L=\inf\{s:E_s\text{ fails}\}$. For $\theta\in(0,1)$ let $\tau_L^{(\theta)}=\inf\{s:\Pr(\tau_L\le s)\ge\theta\}$ be its quantiles; the median is $\theta=1/2$.
+
+\begin{theorem}[Critical lifetime]\label{thm:band-lifetime}
+Fix $\lambda>0$ and $\theta\in(0,1)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $q=1/2$ and $1<\alpha<67/24$, then
+\[
+\lim_{L\to\infty}\frac{\log\log\tau_L^{(\theta)}}{\log L}=\lim_{L\to\infty}\frac{\log\log\E\tau_L}{\log L}=1-\frac{\alpha-1}{2-\eta}=\frac{67-24\alpha}{43}.
+\]
+\item If $q=1/2$ and $\alpha>67/24$, then $\tau^{(\theta)}_L\asymp L$ and $\E\tau_L\asymp L$.
+\item If $q=1/2$ and $\alpha=67/24$, then $\log\log\E\tau_L=o(\log L)$ and $\tau_L^{(\theta)}\ge cL$.
+\item If $q<1/2$ and $\alpha>1$, then $\tau^{(\theta)}_L\asymp\log L$ and $\E\tau_L\asymp\log L$. If $q>1/2$ and $\alpha\ge0$, then $\log\tau^{(\theta)}_L\asymp L$ and $\log\E\tau_L\asymp L$.
+\end{enumerate}
+The implied constants depend on $\alpha,\lambda,q,\theta$. In particular the threshold in $q$ is $1/2$ on both sides of $67/24$, and only the critical lifetime changes.
+\end{theorem}
+
+We first record the properties of ``heavy rows'' of a box, stated uniformly near criticality for later use in \cref{thm:bulk-shift}. Fix $\epsilon_0\in(0,1/2)$ in the definition of $L(q)=L_{\epsilon_0}(q)$ (\cref{ext:nearcritical}).
+
+\begin{definition}[Crossing cluster, heavy rows, good boxes]\label{def:heavy}
+A \emph{box} is a parallelogram $B=[a,a+b-1]\times[s_0,s_0+2b-1]$. Its \emph{crossing cluster} is the open cluster of the ordinary graph restricted to $B$ that meets all four sides of $B$, if it exists; it is unique, since a left--right and a top--bottom crossing of $B$ share a site (\cref{ext:planar}(a)). Its \emph{early} and \emph{late portions} are the rows with offsets $[b/4,3b/4)$ and $[5b/4,7b/4)$ from $s_0$. Its \emph{central columns} are those with offsets in $[b/4,3b/4)$. For $c_1>0$, a row is \emph{$c_1$-heavy} if it contains at least $c_1b\pi(b)$ central sites of the crossing cluster.
+\end{definition}
+
+\begin{lemma}[Heavy rows]\label{lem:heavy}
+There are absolute constants $c_1,c_h>0$ and $b_0$ such that for every $b\ge b_0$, every $q$ with $3b\le L(q)$ (in particular $q=1/2$), every box $B$ of width $b$ and every row $s$ in its early or late portion, $\Pr_q(s\text{ is }c_1\text{-heavy})\ge c_h$. The heaviness of a given row and the property ``at least $k$ heavy rows in a given set of rows'' are increasing events depending only on sites of $B$.
+\end{lemma}
+
+\begin{proof}
+Monotonicity: adding open sites can only enlarge the crossing cluster (the cluster containing the old one still meets all four sides), so these events are increasing. Constants below are uniform over $q$ with $3b\le L(q)$; this uniformity is supplied by \cref{ext:nearcritical}(a),(b) and the uniform forms of \cref{ext:rsw,ext:arms}, and at $q=1/2$ by the critical statements.
+
+Let $Y$ be the number of central sites of row $s$ in the crossing cluster. A central site $w$ of row $s$ has distance at least $b/4$ from the sides of $B$. It belongs to the crossing cluster if: $w\conn\partial S_{\lfloor b/8\rfloor}(w)$; there is an open circuit in $S_{\lfloor b/8\rfloor}(w)\setminus\mathring S_{\lfloor b/16\rfloor}(w)$; and each of four parallelograms of width $\lfloor b/32\rfloor$ joining $S_{\lfloor b/16\rfloor}(w)$ to the four sides of $B$ (for instance $[a,x_w]\times[s-\lfloor b/32\rfloor,s+\lfloor b/32\rfloor]$ for the left side) has an open crossing in its long direction. Each crossing meets the circuit by \cref{ext:planar}(b), as does the arm. These are increasing events with aspect ratios at most $40$, so by FKG $\Pr(w\in\text{crossing cluster})\ge c\,\pi_q(b/8)\ge c\,\pi(b)$. Hence $\E Y\ge c_0b\pi(b)$ for some absolute $c_0>0$.
+
+For two central sites $w,w'$ of row $s$ at distance $d\ge1$, both lie in the crossing cluster only if both are connected to $\partial S_{\lfloor b/4\rfloor}$ of themselves. If $d\ge 8$ and $2d\le b/8$, the events $w\conn\partial S_{\lfloor d/3\rfloor}(w)$, $w'\conn\partial S_{\lfloor d/3\rfloor}(w')$ and $\partial S_{2d}(w)\conn\partial S_{\lfloor b/4\rfloor}(w)$ use disjoint sets of sites, so the joint probability is at most $C\pi(d)^2\pi(d,b)\le C\pi(d)\pi(b)$ by \cref{lem:arm-consequences}(a),(c). If $2d>b/8$, the first two events give $C\pi(d)^2\le C\pi(d)\pi(b)$ (as $\pi(d)\le C\pi(b)$ for $d\ge b/16$). If $d<8$, one arm gives $C\pi(b)\le C\pi(1+d)\pi(b)$. Thus
+\[
+\E Y^2\le \sum_{w}\Big(1+\sum_{d=1}^{b}2C\pi(1+d)\pi(b)\Big)\le C\,b\,\pi(b)\cdot b\,\pi(b),
+\]
+using \cref{lem:arm-consequences}(e) for the off-diagonal terms and, for the diagonal terms $\sum_w1\le b$, the bound $b\le Cb^2\pi(b)^2$, which is $\pi(b)^2\ge c/b$ (\cref{lem:arm-consequences}(b), uniformly near criticality by \cref{ext:nearcritical}(a)). By Paley--Zygmund, $\Pr(Y\ge c_0b\pi(b)/2)\ge(\E Y)^2/(4\E Y^2)=:c_h>0$. Take $c_1=c_0/2$.
+\end{proof}
+
+\begin{lemma}[Good boxes]\label{lem:good}
+With $c_1$ as in \cref{lem:heavy}, call a box \emph{good} if its crossing cluster exists and it has at least $c_hb/8$ $c_1$-heavy rows in each of its early and late portions. There is an absolute $c_g>0$ with $\Pr_q(B\text{ good})\ge c_g$ under the hypotheses of \cref{lem:heavy}. Moreover, for any set $U$ of rows in the early (or late) portion, the event that $B$ is good and heavy at at least $c_5|U|$ rows of $U$ has probability at least $c_5:=c_g c_h/2$.
+\end{lemma}
+\begin{proof}
+The number $H$ of heavy rows in the early portion satisfies $\E H\ge c_hb/2$ and $H\le b/2$, so $\Pr(H\ge c_hb/4)\ge c_h/2$. Same for the late portion; both events are increasing, so by FKG $\Pr(\text{good})\ge c_h^2/4=:c_g$ (the threshold $c_hb/4\ge c_hb/8$). For the second claim, let $Z=\sum_{s\in U}\one\{B\text{ good and }s\text{ heavy}\}$. By FKG each summand has probability $\ge c_gc_h$, so $\E Z\ge c_gc_h|U|$ while $Z\le|U|$, whence $\Pr(Z\ge c_5|U|)\ge c_5$ with $c_5=c_gc_h/2$.
+\end{proof}
+
+\begin{lemma}[Transfer between generations]\label{lem:transfer}
+Let $\mathcal P$ be a set of $M$ good boxes, each with at least $c_hb/8$ heavy rows in a common set $J$ of $b/2$ rows (the late portion of each of them). Then the set $U\subset J$ of rows that are heavy for at least $c_3M$ boxes of $\mathcal P$, $c_3=c_h/32$, has $|U|\ge c_hb/16$.
+\end{lemma}
+\begin{proof}
+Let $h_s$ be the number of boxes of $\mathcal P$ heavy at row $s$. Then $\sum_{s\in J}h_s\ge Mc_hb/8$ and $h_s\le M$, so $|U|M+(b/2)c_3M\ge Mc_hb/8$, i.e.\ $|U|\ge c_hb/8-c_hb/64\ge c_hb/16$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:band-lifetime}(a), lower bound]
+Let $\gamma$ satisfy $(\alpha-1)/(2-\eta)<\gamma<1$ and $b=\lfloor L^\gamma\rfloor$. Let $I_{\rm left},I_{\rm right}$ be the column intervals of width $L/25$ centred at $L/4$ and $3L/4$; every cross pair has separation in $[0.46L,0.54L]\subset[2L/5,3L/5]$. Generation $j\ge0$ consists of $n=\lfloor (L/25)/(b+1)\rfloor$ disjoint boxes of width $b$, separated by single columns, in $I_{\rm left}$ if $j$ is even and in $I_{\rm right}$ if $j$ is odd, occupying rows $jb,\dots,(j+2)b-1$. The late portion of generation $j$ is the early portion of generation $j+1$ (both are the rows $jb+[5b/4,7b/4)$). Generations $j$ and $j+2$ use disjoint rows, so boxes of different generations are disjoint.
+
+Fix $\rho=\min(c_g,c_5)/8$ and $M=\lceil\rho n\rceil$. Let $\mathcal G_j$ be the event that there is a set $\mathcal P_j$ of $M$ good boxes of generation $j$ whose crossing clusters are connected to row $0$ by paths of the enhanced graph using only links of the rows $U_0,\dots,U_{j-1}$ defined below. Choose $\mathcal P_j$ by a fixed rule.
+
+\emph{Generation $0$.} Generation-$0$ boxes contain row $0$, so a crossing cluster meets row $0$. The boxes are independent and good with probability $\ge c_g$; by a Chernoff bound $\Pr(\mathcal G_0^c)\le e^{-cn}$.
+
+\emph{Step $j\to j+1$.} Let $\mathcal F_j$ be generated by the sites of generations $\le j$ and the links of rows $U_0,\dots,U_{j-1}$. On $\mathcal G_j$, \cref{lem:transfer} gives $\mathcal F_j$-measurable rows $U_j$ in the late portion of generation $j$ with $|U_j|\ge c_hb/16$. The sites of generation $j+1$ are disjoint from those of generations $\le j$ (generation $j-1$ is on the same side but in rows $<(j+1)b$), and the links between $I_{\rm left}$ and $I_{\rm right}$ in rows $U_j$ are not among those of rows $U_0,\dots,U_{j-1}$. Conditionally on $\mathcal F_j$, a candidate box $B'$ of generation $j+1$ \emph{succeeds} if it is good, heavy at $\ge c_5|U_j|$ rows of $U_j$, and one of the links between its crossing cluster and the crossing clusters of $\mathcal P_j$ in rows $U_j$ is active. By \cref{lem:good}, the first two properties have probability $\ge c_5$. On them, at each of $\ge c_5|U_j|$ rows, $B'$ has $\ge c_1b\pi(b)$ crossing-cluster sites and $\ge c_3M$ boxes of $\mathcal P_j$ have $\ge c_1b\pi(b)$ each; so there are at least $c\,Mb^3\pi(b)^2$ distinct eligible pairs, each active with probability $\ge 1-e^{-\lambda(0.54L)^{-\alpha}}$. The probability that none is active is at most
+\[
+\exp\big(-c\lambda L^{-\alpha}Mb^3\pi(b)^2\big)\le\exp\big(-c\rho\lambda L^{1-\alpha}b^2\pi(b)^2\big)=\exp\big(-L^{1-\alpha+\gamma(2-\eta)+o(1)}\big)\to0,
+\]
+by \cref{ext:onearm}, since $\gamma(2-\eta)>\alpha-1$. Different candidates use disjoint sites and disjoint sets of links, so conditionally on $\mathcal F_j$ the successes are independent with probability $\ge c_5/2$ for large $L$. Successful boxes are good and their crossing clusters are connected to row $0$. By a Chernoff bound, $\Pr(\mathcal G_{j+1}^c\cap\mathcal G_j)\le e^{-c_6n}$, with $c_6>0$ absolute because $\rho\le c_5/8$.
+
+\emph{Conclusion.} Let $J=\lfloor e^{c_6n/2}\rfloor$. With probability at least $1-e^{-cn}-Je^{-c_6n}\to1$, $\mathcal G_J$ holds. Then a crossing cluster of generation $J$ is connected to row $0$; it meets row $(J+2)b-1$, and all sites and links used lie in rows $\le(J+2)b-1$. Hence $\tau_L\ge J\ge\exp(cL^{1-\gamma})$ with probability tending to one, which bounds every quantile and the mean from below. Letting $\gamma\downarrow(\alpha-1)/(2-\eta)$ gives $\liminf\log\log\tau^{(\theta)}_L/\log L\ge1-(\alpha-1)/(2-\eta)$, and the same for the mean.
+\end{proof}
+
+\begin{lemma}[A slab that erases the reference]\label{lem:slab}
+Let $q=1/2$, $\alpha\ge0$, $1\le b\le L$ and $h=8b$. Let $Y=C_\alpha\lambda L^{1-\alpha}\,b^2\pi(b)^2$ with $C_\alpha$ as below. There are absolute constants $c_0,C_0>0$ such that if $C_0Y\log(2b)\le c_0/2$ and $C_0Y\le1/2$, then the probability that the enhanced graph restricted to the slab $\{0,\dots,L\}\times[t_0,t_0+h]$ contains no path from row $t_0$ to row $t_0+h$ is at least $(c_0/4)^{L/b+2}$.
+\end{lemma}
+
+\begin{proof}
+Partition row $t_0$ into at most $L/b+2$ intervals $I$ of width at most $b$. Let $F_I$ be the event that no path of the enhanced slab graph joins $I$ to row $t_0+h$. These are decreasing events of the independent site and link variables, and their intersection is the event in the lemma. By FKG it suffices to show $\Pr(F_I)\ge c_0/4$.
+
+\emph{Ordinary paths.} Connection probabilities in the slab are bounded by those in the infinite strip $\Z\times[t_0,t_0+h]$. Let $I=[x_0,x_0+b-1]\times\{t_0\}$. If the parallelograms $[x_0-2b,x_0-b]\times[t_0,t_0+4b]$ and $[x_0+2b,x_0+3b]\times[t_0,t_0+4b]$ have closed top--bottom crossings and $[x_0-2b,x_0+3b]\times[t_0+3b,t_0+4b]$ has a closed left--right crossing, these crossings are connected (as in the proof of \cref{lem:pivotal-link}) and form a closed path from row $t_0$ left of $I$ to row $t_0$ right of $I$ inside rows $<t_0+h$; by \cref{ext:planar}(c) no open path joins $I$ to row $t_0+h$. By RSW and FKG this has probability at least an absolute $c_0>0$.
+
+\emph{Paths with links.} By \cref{lem:path-expansion} with $\mathcal A=I$, $\mathcal B$ = row $t_0+h$, and comparison with the infinite strip, the probability of a path that is not ordinary is at most $\sum_{k\ge1}H^k\langle a,B^{k-1}f\rangle$, where, indexing rows by $t\in\{0,\dots,h\}$ relative to $t_0$,
+\[
+\begin{gathered}
+a_t=\sum_xP(I\conn(x,t)),\qquad f_t=\sup_xP((x,t)\conn\text{row }h),\\
+B_{ts}=\sum_{z\in\Z}P((0,t)\conn(z,s)),\qquad H=\sup_u\sum_v\Pr(\ell_{\{u,v\}}=1),
+\end{gathered}
+\]
+all ordinary probabilities in the infinite strip. Indeed, summing first over $v_k$ (same row as $u_k$) costs $H f_{t(u_k)}$, then summing over $u_k$ in row $s$ given $v_{k-1}$ in row $t$ costs $B_{ts}$ by horizontal translation invariance, and so on. We have $H\le 2(L/5+2)\lambda(2L/5)^{-\alpha}=:C_\alpha\lambda L^{1-\alpha}/C_0'$.
+
+$B$ is symmetric (translate by $-z$) and its operator norm on $\ell^2(\{0,\dots,h\})$ is at most its maximal row sum $\sup_t\sum_{(z,s)}P((0,t)\conn(z,s))$. Sites with $\abs z\le2b$ lie in $S_{9b}((0,t))$ and contribute at most $Cb^2\pi(b)^2$ by \cref{ext:arms}(c). For $\abs z>2b$, both endpoints need arms to distance $\lfloor b/4\rfloor$, and each of the at least $\abs z/(b+1)-2$ disjoint width-$b$ parallelograms spanning the strip between them must lack a closed top--bottom crossing (\cref{ext:planar}(a)); these events are independent, so the probability is at most $C\pi(b)^2(1-\delta_9)^{\abs z/(b+1)-2}$, whose sum over $z$ and the $h+1$ rows is $\le Cb^2\pi(b)^2$. So $\norm B\le Cb^2\pi(b)^2$. In the same way, $a_t\le Cb\,\pi(\max(t,1))+Cb\pi(b)\le Cb\,\pi(1+t)$ (a site at height $t$ near $I$ needs an arm of length $t$; farther ones pay the closed parallelograms; and $\pi(b)\le C\pi(1+t)$ for $t\le8b$), and $f_t\le C\pi(1+h-t)$. By \cref{lem:arm-consequences}(e),
+\[
+\norm a_2\norm f_2\le Cb\sum_{t=0}^{h}\pi(1+t)^2\le Cb^2\pi(b)^2\log(2b).
+\]
+Therefore the link contribution is at most $\sum_{k\ge1}H^k\norm B^{k-1}\norm a\norm f\le C'Y\log(2b)/(1-C'Y)$, where the absolute constant $C'$ collects the constants above. Take $C_0\ge2C'$. Then $C'Y\log(2b)\le c_0/4$ and $C'Y\le\frac14$, so the link contribution is at most $c_0/3$, and $\Pr(F_I)\ge c_0-c_0/3\ge c_0/4$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:band-lifetime}(a), upper bound, and (b),(c)]
+(a) Let $0<\gamma<(\alpha-1)/(2-\eta)$ and $b=\lfloor L^\gamma\rfloor$. Then $Y=L^{1-\alpha+\gamma(2-\eta)+o(1)}\to0$ as a power, so \cref{lem:slab} applies for large $L$. If the slab $[t_0,t_0+h]$ has no crossing, every path from row $0$ to row $t_0+h$ crosses it (take the part after the last visit to row $t_0$), so $\tau_L\le t_0+h$. Disjoint slabs $[k(h+1),k(h+1)+h]$ are independent, hence $\Pr(\tau_L>k(h+1))\le(1-e^{-CL/b})^k$, which gives $\tau^{(\theta)}_L\le C_\theta(h+1)e^{CL/b}$ and $\E\tau_L\le(h+1)e^{CL/b}$. Letting $\gamma\uparrow(\alpha-1)/(2-\eta)$ gives the matching upper limit.
+
+(c) At $\alpha=67/24$, $Y=L^{(\gamma-1)(2-\eta)+o(1)}\to0$ for every $\gamma<1$, so $\log\E\tau_L\le CL^{1-\gamma}$ for every $\gamma<1$. The lower bound $cL$ is that of (b).
+
+(b) \emph{Upper bound.} Take $b=L$, a single interval $I$ equal to row $t_0$ and slab height $L$. The clean crossing of the $(L+1)\times(L+1)$ parallelogram fails with probability $\ge c_0$ by RSW and \cref{ext:planar}(a). The link contribution is bounded as in \cref{lem:slab} (now $a_t\le CL\pi(1+t)$, $f_t\le C\pi(1+L-t)$, $\norm B\le CL^2\pi(L)^2$) by $CY_L\log(2L)/(1-CY_L)$ with $Y_L=C\lambda L^{3-\alpha}\pi(L)^2=L^{67/24-\alpha+o(1)}\to0$. So each slab of height $L$ kills the reference with probability $\ge c_0/2$, and $\tau^{(\theta)}_L,\E\tau_L\le CL$. \emph{Lower bound.} Place $K$ disjoint parallelograms of width $\lfloor L/(2K)\rfloor$ and the same height side by side along row $0$. Each has an open top--bottom crossing with probability $\ge\delta_1$ (\cref{ext:rsw}), independently; with $K$ large the probability that one does is $\ge1-(1-\delta_1)^K\ge\max(\theta,1/2)+\frac{1-\theta}2$, so $\tau^{(\theta)}_L\ge L/(2K)-1$. Ordinary crossings are enhanced crossings.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:band-lifetime}(d)]
+\emph{$q<1/2$.} By the exponential decay in \cref{ext:nearcritical}(c), $\chi_\kappa:=\sum_{z\in\Z^2}\Pr_q(0\conn z)e^{\kappa\abs{z_t}}<\infty$ for some $\kappa=\kappa(q)>0$, where $z_t$ is the time coordinate. By \cref{lem:path-expansion} with $\mathcal A=\{w\}$ for a site $w$ of row $0$ and $\mathcal B$ = row $s$, and since links do not change the time coordinate, the triangle inequality for time increments gives $e^{\kappa s}\le\prod_ie^{\kappa\abs{\Delta t_i}}$ over the ordinary segments, so
+\[
+\Pr(E_s)\le(L+1)e^{-\kappa s}\sum_{k\ge0}\chi_\kappa(H\chi_\kappa)^k\le 2(L+1)\chi_\kappa e^{-\kappa s}
+\]
+for large $L$, since $H\le C\lambda L^{1-\alpha}\to0$. This gives $\tau^{(\theta)}_L,\E\tau_L\le C\log L$. Conversely, the $L+1$ straight columns are independent and each is entirely open up to row $s$ with probability $q^{s+1}$, so $\Pr(E_s)\ge1-\exp(-(L+1)q^{s+1})$, which is close to one for $s\le\frac12\log L/\log(1/q)$.
+
+\emph{$q>1/2$.} If $E_s$ fails, by \cref{ext:planar}(a) there is a closed path in $\{0,\dots,L\}\times[0,s]$ from column $0$ to column $L$. It starts at one of $s+1$ sites and reaches distance $L$; closed sites form site percolation of density $1-q<1/2$, so by \cref{ext:nearcritical}(c) $\Pr(E_s^c)\le C(s+1)e^{-c_qL}$, and $\tau_L\ge e^{c_qL/2}$ with high probability. Conversely, a row with all sites closed has probability $(1-q)^{L+1}$ and kills every crossing through it, so $\Pr(\tau_L>s)\le(1-(1-q)^{L+1})^s$.
+\end{proof}
+
+\begin{remark}[What enters the exponent]\label{rem:general-eta}
+The proofs of \cref{thm:crossover,thm:band-lifetime} use the lattice only through: independent site percolation on a planar periodic lattice with order $L$ sites per row; RSW, FKG, BK and planar duality; the one-arm bounds of \cref{lem:arm-consequences}; and same-row links in two separated windows. The triangular lattice is used because it is the setting in which $\eta=5/24$ is proved. This list does not cover the retuning of \cref{sec:retuning}, which also uses the identity $F_L(\frac12,0)=\frac12$, a consequence of the self-matching property of the triangular lattice, and Nolin's colour exchange and five-arm bounds, which are proved for this lattice only (\cref{rem:retuning-scope}).
+\end{remark}
+
+\section{A homogeneous tail of links: the bulk threshold}
+
+Now let the domain be the half-plane $\mathbb H=\Z\times\Z_{\ge0}$, let $R\ge2$, and let $\mathcal E_R$ be the set of all same-row pairs at separation $r\ge R$, in every row, with the link law of \cref{def:enhanced} and $\alpha>1$, $\lambda>0$ fixed. Each site has finitely many active links almost surely, since $\sum_r\lambda r^{-\alpha}<\infty$. Let $\theta_R(q)=\Pr_q(o\conn\text{row }t\text{ for every }t)$, where $o=(0,0)$ and the connection to row $t$ uses rows $\le t$, and let
+\[
+q_c(R)=\inf\{q:\theta_R(q)>0\}.
+\]
+$\theta_R$ is nondecreasing in $q$ by the standard coupling. Let $\chi(q)=\sum_{z\in\Z^2}\Pr_q(0\conn z)$ be the ordinary susceptibility (the $z=0$ term is $q$); by \cref{rem:fusion-implementation}(b), $\chi(q)$ is the mean squared two-probe correlation of the short-range circuit, summed over space-time. Let $s_R=2\sum_{r\ge R}(1-e^{-\lambda r^{-\alpha}})$, so $c\lambda R^{1-\alpha}\le s_R\le C\lambda R^{1-\alpha}$ for $R\ge R_0(\lambda,\alpha)$, and let $w_R=1/(R^2\pi_4(R))$, the width of the critical window at scale $R$.
+
+\begin{theorem}[Bulk threshold shift]\label{thm:bulk-shift}
+Fix $\lambda>0$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $\alpha>1$ and every $q<1/2$ with $s_R\chi(q)<1$, the probability of reaching row $t$ from $o$ decays exponentially in $t$; in particular $\theta_R(q)=0$.
+\item For $1<\alpha<67/24$ there are $K<\infty$ and $R_1$ such that for $R\ge R_1$ every $q<1/2$ with $s_R\chi(q)\ge K$ has $\theta_R(q)>0$. Consequently $1/2\le s_R\chi(q_c(R))\le K$ and
+\[
+\tfrac12-q_c(R)=R^{-18(\alpha-1)/43+o(1)}\qquad(R\to\infty).
+\]
+\item For every $\alpha>1$ and $\epsilon>0$, $0\le\frac12-q_c(R)\le R^{-18(\alpha-1)/43+\epsilon}$ for large $R$. For $\alpha>67/24$ this gives $(\frac12-q_c(R))/w_R\to0$: the shift is smaller than the critical window at scale $R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of (a)]
+By \cref{ext:nearcritical}(c), $\chi_\kappa(q)=\sum_z\Pr_q(0\conn z)e^{\kappa\abs{z_t}}$ is finite for small $\kappa>0$ and decreases to $\chi(q)$ as $\kappa\downarrow0$ (monotone convergence), so $s_R\chi_\kappa(q)<1$ for some $\kappa>0$. Apply \cref{lem:path-expansion} in the box $[-N,N]\times[0,t]$ and let $N\to\infty$; as in the proof of \cref{thm:band-lifetime}(d), $\Pr(o\conn\text{row }t)\le e^{-\kappa t}\chi_\kappa\sum_k(s_R\chi_\kappa)^k$, because for any site $u$, $\sum_v\Pr(\ell_{\{u,v\}}=1)=s_R$.
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+\emph{A sufficient condition.} We show: there are $K_0=K_0(\alpha)<\infty$ and absolute $K_1<\infty$ and $b_1$ such that if $b\ge b_1$, $3b\le L(q)$, $R\ge K_1b$ and $\lambda R^{1-\alpha}b^2\pi(b)^2\ge K_0$, then $\theta_R(q)>0$.
+
+Let $W=\lfloor R/4\rfloor$ and, for $(m,j)\in\Z_{\ge0}^2$, let the region $\mathcal R_{m,j}$ consist of $n=\lfloor W/(b+1)\rfloor$ boxes of width $b$ (separated by single columns) tiling an interval of width $W$ centred at $10Rm+3R(j\bmod2)$, in rows $jb,\dots,(j+2)b-1$. Regions are pairwise disjoint: same-$j$ regions are $10R$ apart, regions with $j'=j\pm1$ have centres $\ge3R$ apart, and the others use disjoint rows. For a \emph{vertical} coarse edge $\{(m,j),(m,j+1)\}$ use the links between the two regions in the rows of the late portion of generation $j$; for a \emph{horizontal} edge $\{(m,j),(m+1,j)\}$ use the links between the two regions in the rows of their common early portion. All these separations lie in $[2R,11R]$, and different coarse edges use disjoint sets of links.
+
+Let $\rho>0$ be small and $M=\lceil\rho n\rceil$. Call a coarse edge \emph{good} if both regions have at least $M$ good boxes (\cref{lem:good}) and, for each direction and every set $\mathcal P$ of $M$ good boxes of one region, at least $M$ good boxes of the other region have crossing clusters joined by an active link of that edge to a crossing cluster of $\mathcal P$. Fix one direction and $\mathcal P$. Conditionally on the first region, the shared rows give, by \cref{lem:transfer} applied to the relevant portion, a set $U$ of $\ge c_hb/16$ rows at each of which $\ge c_3M$ boxes of $\mathcal P$ are heavy. As in the proof of \cref{thm:band-lifetime}(a), each box of the other region independently is good, heavy at $\ge c_5|U|$ rows of $U$, and linked, with probability at least $c_5(1-\exp(-c\rho\lambda R^{1-\alpha}b^2\pi(b)^2))\ge c_5/2$ once $K_0\ge K_0(\rho)$, because there are $\ge cMb^3\pi(b)^2$ eligible pairs, each active with probability $\ge1-\exp(-\lambda(11R)^{-\alpha})$, and $M\ge c\rho R/b$. For $\rho\le c_5/8$, fewer than $M$ successes has probability $\le e^{-c_6n}$. The number of choices of $\mathcal P$ is $\binom nM\le e^{n(H_{\rm bin}(\rho)+o(1))}$; choose $\rho$ also with $H_{\rm bin}(\rho)<c_6/2$ and $\rho<c_g/2$. A region has fewer than $M$ good boxes with probability $\le e^{-cn}$. Hence each coarse edge is bad with probability $\varepsilon\le Ce^{-c_7n}$, and edges with no common endpoint are independent.
+
+Since $n\ge cR/b\ge cK_1$, $\varepsilon$ is as small as we like. A Peierls argument on the quadrant $\Z_{\ge0}^2$ then shows that, with positive probability, $(0,0)$ lies in an infinite cluster of good edges: if its cluster is finite, the outer boundary of the union of the unit squares around its vertices gives a self-avoiding dual path of length $k\ge1$ from the bottom axis to the left axis crossing only bad edges; there are at most $(k+1)4^k$ such paths, and among the $k$ crossed edges at least $k/7$ have pairwise disjoint endpoints, so the probability is at most $\sum_k(k+1)4^k\varepsilon^{k/7}<1$. For each $J$, the regions $(m,j)$ with $j\le J$ and $m$ in a given column all have fewer than $M$ good boxes with positive probability, independently over $m$; so almost surely an infinite cluster reaches every coarse row $J$.
+
+Wire the finitely many sites of row $0$ in $\mathcal R_{0,0}$. Along a path of good edges from $(0,0)$, by induction each visited region contains $M$ good boxes whose crossing clusters are connected to this wired set (the crossing clusters of $\mathcal R_{0,0}$ meet row $0$; the definition of a good edge applies to every parent set, including for paths that descend). Since links do not change rows, the part of such a connection up to its first visit to row $t$ uses rows $\le t$. Hence with positive probability the finite wired set is connected to every row, so some site of it, and by translation invariance $o$, has $\theta_R(q)>0$.
+
+\emph{Location.} For $q\le q'<1/2$, $\Pr_q(0\conn z)\le\Pr_{q'}(0\conn z)\le Ce^{-c\norm z}$ (\cref{ext:nearcritical}(c)), so $\chi$ is continuous and nondecreasing on $[0,1/2)$, with $\chi(0)=0$ and $\chi(q)\to\infty$ as $q\uparrow1/2$ (\cref{ext:nearcritical}(e)). Choose $q_-<q_+$ with $s_R\chi(q_-)=1/2$, $s_R\chi(q_+)=K$. By (a), $q_c(R)\ge q_-$. At $q_+$, $L(q_+)\to\infty$ as $R\to\infty$; let $b=\lfloor L(q_+)/3\rfloor$. By \cref{ext:nearcritical}(e) and \cref{lem:arm-consequences}(a), $b^2\pi(b)^2\ge c\chi(q_+)=cK/s_R$, so $\lambda R^{1-\alpha}b^2\pi(b)^2\ge cK\ge K_0$ for $K$ large. Moreover $\chi(q_+)\asymp R^{\alpha-1}$ and $\chi\asymp L^2\pi(L)^2=L^{2-\eta+o(1)}$ give $b=R^{(\alpha-1)/(2-\eta)+o(1)}$; since $\alpha<3-\eta$, $b/R\to0$ as a power. So the sufficient condition holds and $q_c(R)\le q_+$ for large $R$. Then $1/2\le s_R\chi(q_c(R))\le K$, and $\chi(q)=(\frac12-q)^{-43/18+o(1)}$ (\cref{ext:nearcritical}(e)) with $s_R\asymp R^{1-\alpha}$ gives $\frac12-q_c(R)=R^{-18(\alpha-1)/43+o(1)}$.
+\end{proof}
+
+\begin{proof}[Proof of (c)]
+$q_c(R)\le1/2$: for $q>1/2$, \cref{ext:nearcritical}(c) applied to closed sites and \cref{ext:planar}(a) show that the parallelograms $[0,2^k]\times[0,2^{k+1}]$ (and their translates arranged as in \cite[Corollary~39]{nolin-2008}) have open crossings in the long direction with probability $\ge1-Ce^{-c2^k}$, and gluing them by FKG gives $\theta_R(q)\ge\theta_R^{\rm ord}(q)>0$. The upper bound follows from (a) and $q_-\le q_c(R)$ as above, for every $\alpha>1$. Finally $w_R=R^{-3/4+o(1)}$ by \cref{ext:onearm}, and $18(\alpha-1)/43>3/4$ exactly when $\alpha>67/24$.
+\end{proof}
+
+\begin{remark}\label{rem:fusion:2}
+In the fusion circuit, (a) and (b) mean that at $q$ slightly below $q_-(R)$ the reference qubit of a single seed is lost after a time exponential-tailed in its age, while slightly above $q_+(R)$ it survives forever with positive probability, at fixed $R$, in the infinite-width limit taken first. Part (b) is the bulk counterpart of \cref{thm:crossover}: the tail mass $s_R\asymp R^{1-\alpha}$ times the independently measurable short-range susceptibility at the new threshold stays between positive constants.
+\end{remark}

@@ -1,0 +1,1449 @@
+\begingroup
+
+\section{The first measurement to detect a disturbance}\label{sec:fd}
+
+\subsection{A question about coherent errors}\label{fd:sec:setup}
+
+How many wrong values can one weak interaction cause? Consider
+a region of $k$ qubits with prescribed basis values. If a
+Hamiltonian of norm $h$ acts for one unit of time in the
+absence of observation, the probability of any error at the
+end can be of order $h^2$. The errors could then include all
+$k$ qubits at once. In an apparatus in which each qubit is read
+at rate one, such an error would be detected after a time of
+order $1/k$. Can the shorter time available for interference
+compensate for the number of possible wrong readings?
+
+We will prove this compensation using the operator norm of
+the whole interaction, without decomposing it into terms
+for individual patterns of flipped spins. The first result
+concerns counts of \emph{failed tests}. A test compares one
+register with its prescribed value for a specified interval.
+The interval can contain many measurements and changes of
+prescription. It counts at most once, even if the register
+is repeatedly wrong. We then apply the estimate to a memory
+in which a wrong measurement can corrupt later prescriptions.
+
+\subsubsection{Measurements and prescriptions}
+
+Work first with a finite apparatus. Registers have a fixed
+finite basis and can be coupled to a bath of any finite
+dimension. A read measures some registers in that basis. It
+may also overwrite measured registers with basis values
+computed from the outcomes. All read values and prescriptions
+are retained in isolated records. A register unchanged by
+a read keeps its last prescription. The error tested is a
+disagreement of an incoming value with the last prescription,
+including at a read immediately preceding a new prescription.
+The intended answer to a long computation need not agree
+with its last local prescription.
+
+At each cell there is an independent Poisson process of rate
+$\gamma>0$ whose rings read its own register. They may read
+others as well. There may be arbitrary additional scheduled
+reads and overwrites. A test begins at preparation or an
+overwrite with a known correct value for its prescription,
+and closes with a read, including a final read if needed.
+Scheduled here means fixed before drawing the rate-$\gamma$
+processes. We can condition on other independent clocks and
+take their rings as scheduled. Overlapping tests at the same
+cell are excluded. We allow a choice of which intervals
+to test.
+
+At any time a test has a binary label. Before opening it
+is zero. While open it is one if a disagreement has already
+been read or if the live register differs from its current
+prescription. After closing it indicates whether the test
+failed. While a register is quantum these are orthogonal
+sectors, with no physical projection unless there is a read.
+In this description a read and an honest overwrite preserve
+all the labels. For example a live error at an overwrite
+is transferred to the record. The comparison at the new
+prescription begins with equality.
+
+\subsubsection{Interaction regions}
+
+Partition the selected tests into groups $i$. For each group
+there is a time interval $I_i$ of length at most $T$ and a
+Hamiltonian $H_i(t)$, supported in time on $I_i$, with
+$\norm{H_i(t)}\le h_i\le1$. At every instant this term
+may change open registers of group $i$, but it preserves
+the labels of all other groups. There are at most $k_i$
+tests of $i$ open at any one time. The total number of tests
+in the group is unrestricted. For the estimates below we
+require that \emph{omitting} $H_i$ leaves no mechanism to
+change a label of group $i$. In particular all other
+Hamiltonians, including unrestricted background terms, can
+only act diagonally on its tested registers while they are
+open, or otherwise preserve the following two data:
+\begin{itemize}
+\item the label of every test,
+\item the registers with live erroneous values on tests
+where no disagreement has yet been read.
+\end{itemize}
+Only the data of groups other than a term's own group are
+restricted in this way. The terms may all use the same bath,
+and they can also have arbitrary controls diagonal in other
+registers. Their coefficients can depend on the previous ring
+times and locations. The strength and time bounds must hold
+on every schedule. We take bounded, piecewise continuous
+dynamics between events and no access to future clocks.
+
+\begin{theorem}[Cost of a first detection]\label{fd:thm:moment}
+Let $N_i$ count failed tests in group $i$. For every subset
+$A$ of groups,
+\begin{equation}\label{fd:eq:moment}
+       \E\prod_{i\in A}N_i
+       \le\prod_{i\in A}
+          \left(\sqrt{4T/\gamma}\,h_i+C_T\sqrt{k_i}\,h_i^2\right)^2 .
+\end{equation}
+In particular, if $k_i h_i^2\le1$, one can use
+$\prod_{i\in A} C_{\gamma,T}h_i^2$ on the right.
+\end{theorem}
+
+A group can be a physical block of spins over a short window.
+The freedom to test many different intervals at a cell will
+be useful when the update rate has no deterministic upper
+bound on its number of rings. The theorem is a joint moment
+estimate, with no factorization assumption on the output
+state.
+
+\subsection{Integrating the amplitude up to the first error}\label{fd:sec:det}
+
+\begin{proof}[Proof of \cref{fd:thm:moment}]
+Purify the initial state. Include all measurement records
+in the output vector. The squared norm, summed over records
+and integrated against the clock law, gives probability.
+For an event already recorded, the subsequent physical
+propagators preserve that squared norm. Equivalently, one
+can use the direct sum of vectors for different records.
+At fixed clocks all the reads with their records are
+isometries.
+
+For $i\in A$ expand in $H_i$ on the ket, leaving the other
+terms in the unitary propagators. In an ordered integral an
+insertion of $-iH_i$ has norm at most $h_i$. Omit any zero
+terms, dividing the insertion by $h_i$ and keeping $h_i$
+outside. The times for each group are ordered within $I_i$,
+and their union determines the order in the evolution.
+The resulting series is absolutely convergent by the
+exponential series in $\sum_{i\in A}Th_i$.
+At the end multiply by $\prod_{i\in A}\sqrt{N_i}$, a
+diagonal weight on records. We seek an upper bound on
+the norm in this Hilbert space, before squaring.
+
+A group with no insertion has final count zero. Denote by
+$S\subseteq A$ the groups with exactly one insertion.
+For the others fix their numbers $j_i\ge2$ and all their
+insertion times. A single insertion can change at most
+$k_i$ labels, so on this contribution $N_i\le j_i k_i$
+for $i\notin S$ in $A$. We can take those square roots
+out as upper bounds, independently of the integrated times.
+The groups with just one insertion require a different
+argument.
+
+\paragraph{Integration at a fixed output.}
+For $i\in S$ let $s_i\in I_i$ be the time of its insertion.
+Write $v_\omega(s)$ for the resulting vector in final record
+$\omega$, including the clocks as part of $\omega$ and using
+normalized insertions. Write $q_i=N_i(\omega)$ and retain
+only records with all $q_i>0$. Denote by $u_i$ the time
+of the first disagreement read in group $i$. The vector
+vanishes unless $s_i\le u_i$ for every $i$. Moreover in
+a contributing component, immediately after $s_i$ there
+are exactly $q_i$ live wrong values in that group. Before
+the insertion all labels there were zero. After the insertion
+these labels cannot change again. This statement concerns
+the sector leading to the specified output, and it allows
+superpositions of different sets of wrong sites.
+
+For any $a>0$, by weighted Cauchy--Schwarz,
+\begin{align}
+ &\left(\prod_{i\in S}q_i\right)
+        \left\|\int v_\omega(s)\,ds\right\|^2 \nonumber\\
+ &\hspace{10mm}\le
+       a^{-|S|}\int_{\{s_i\le u_i\}}
+       \norm{v_\omega(s)}^2
+        \exp\left(a\sum_{i\in S}q_i(u_i-s_i)\right)\,ds .
+ \label{fd:eq:cs}
+\end{align}
+The times are always restricted to their intervals. Indeed,
+the integral of $q_i e^{-a q_i(u_i-s_i)}$ from $-\infty$
+to $u_i$ is $1/a$. This step uses the final count in the
+integration weight. There is no sum of separate amplitude
+bounds over all possible counts or all sets of affected sites.
+
+
+\paragraph{A bound with the insertion times fixed.}
+We show that for $a=\gamma/2$ the integrand on the right,
+summed over records and integrated over clocks at fixed $s$,
+is at most $2^{|S|}$, before the prefactor $a^{-|S|}$.
+For each $i\in S$, split the squared norm just after $s_i$
+into sectors according to the set of labels made one, dropping
+the empty sector. This is valid in this calculation at fixed
+times. Different sets have orthogonal final records, since
+these labels are preserved after their creation. Thus the
+sum of the squared norms gives exactly the desired sum, also
+with weights depending on the final counts and first reads.
+At a fixed time the split simply resolves an orthogonal
+direct sum following a contraction.
+
+Call group $i$ pending between its insertion and its first
+disagreement read. Let $Q$ be the sum of $q_i$ over pending
+groups and $D$ the number that have finished this wait. Give
+each squared norm the additional weight
+\begin{equation}\label{fd:eq:weight}
+               2^{-D}\exp\left(a\int_0^t Q(v)\,dv\right).
+\end{equation}
+Until a pending group is detected, all its $q_i$ erroneous
+registers are live. There are exactly $Q$ such registers
+at distinct cells, since the selected tests do not overlap
+at one cell. Each of their own rings finishes at least
+one wait. If a ring finishes several, the weight drops by
+at least a factor two. The sum of the unweighted squared
+norms across outcomes of a ring equals the incoming squared
+norm. The drift of the weighted sum from these rings is
+therefore at most $-\gamma Q/2$ times the weighted squared
+norm in each sector. All other rings can only lower it or
+leave it unchanged. This pays for the drift $aQ$ in
+\eqref{fd:eq:weight}.
+
+For precision, conditional on the past, in a time increment
+$dt$ each of the designated clocks rings with probability
+$\gamma\,dt+O(dt^2)$, with multiple rings contributing
+$O(dt^2)$ in finite volume. Between rings the Hamiltonian
+propagators preserve the current sector weights. Integrating
+this nonpositive drift between prescribed events proves
+that the expected weighted sum does not increase. At a
+scheduled read or inserted contraction the same comparison
+holds directly. New waits start without any increase of
+the weight, and the other insertions preserve the sectors
+of the pending groups. All counts and waiting intervals
+are bounded for the fixed finite list of tests. By the end,
+every nonzero sector under consideration has $D=|S|$, and
+$\int Q=\sum q_i(u_i-s_i)$. This proves the assertion.
+
+\paragraph{Summing the orders.}
+Integrate \eqref{fd:eq:cs} over the output and use Tonelli's
+theorem on its right. The time volume is at most $T^{|S|}$.
+After taking the square root the contribution from each
+single insertion is at most $h_i\sqrt{4T/\gamma}$.
+For every other group use the triangle inequality for its
+remaining time integrals and the sum over orders, giving
+\[
+         \sum_{j\ge2}\sqrt{j k_i}\,\frac{(Th_i)^j}{j!}
+                       \le C_T\sqrt{k_i}\,h_i^2 .
+\]
+The bound for the single insertions was uniform in the
+other fixed times. Summing over $S$ now gives the product
+of sums in \eqref{fd:eq:moment}, before squaring. This proves
+the theorem.
+\end{proof}
+
+The factor $h_i^2$ in the mean count cannot be improved,
+even when each nonzero error has size $k_i$. For example,
+start a block of $k$ qubits at zero and use
+$h X^{\otimes k}$ with independent basis measurements of
+rate one. Include a final read of the block at time one.
+The first read of any spin measures the superposition of
+the two strings. At each of the rate-$k$ read times and
+the final read, conditional on no change at earlier reads,
+the probability of seeing the other string is
+$\sin^2(h\Delta)$ for the preceding gap $\Delta$.
+Conditional on all the times, the probability of at least
+one such change is at least $c h^2\sum\Delta^2$ for
+$0<h\le1$, since $\sum\Delta^2\le1$. A first change makes
+all $k$ registers wrong. If we count only actual reads of
+each register, it suffices to require no further change
+through the final read. This has conditional probability
+at least $\exp(-C h^2)$, using
+$\cos^2 z\ge\exp(-C z^2)$ on $[0,1]$. With $R$ Poisson
+rings, $\sum\Delta^2\ge1/(R+1)$ and $\E R=k$. The mean
+count is thus at least $c' h^2$.
+
+
+\subsection{Counting reads after the first detection}\label{fd:sec:age}
+
+There is another way of using the reading times. It gives a
+bound independent of $k_i$ even for the repeated insertions,
+and will let us treat overlapping interactions. The price is
+a larger constant at long times.
+
+\begin{theorem}\label{fd:thm:all}
+For the groups of \cref{fd:sec:setup} with $h_i\le1$, of
+arbitrary sizes,
+\[
+        \E\prod_{i\in A}N_i\le
+              \prod_{i\in A}\frac{8}{\gamma}e^{9T} h_i^2 .
+\]
+\end{theorem}
+\begin{proof}
+We first specify an auxiliary record for each test. While the
+test is open and no disagreement has been read, mark the test
+if the rate-$\gamma$ clock of its own cell reads a disagreement.
+After any first disagreement read, by any clock or scheduled
+measurement, start an independent rate-$\gamma$ process of
+marks for that test, continuing even after it closes. These
+new marks have no physical effect. They only require information
+already in the records. Unrecorded live labels are never
+measured just to decide whether to issue a mark.
+
+At a cut write $Q_i$ for the diagonal operator counting
+one labels in the group, including live errors. On a sector
+with count $q$, the rate of marks is exactly $\gamma q$.
+Indeed the live erroneous registers with no earlier record
+have distinct own clocks, and the already recorded failures
+have their separate auxiliary clocks. Even a ring which
+happens to read errors on several registers can issue at
+most one mark, that of its own cell. If other errors are
+first detected at that ring, their auxiliary processes
+start afterwards. Thus different tests have no simultaneous
+marks. For any function of the counts and auxiliary records
+the resulting drift formula follows by summing the probabilities
+of the orthogonal read outcomes. In particular it is valid in
+a superposition of count sectors.
+
+Use the marks of group $i$ only during $I_i$. Start a variable
+$r_i$ at one, evolve it with $\dot r_i=1-r_i$, and halve it
+at each mark in the group. At the end of $I_i$ freeze it.
+The counts cannot change outside these intervals. Consider
+the commuting observables
+\[
+             P_i=(1+r_i)Q_i+\frac{8h_i^2}{\gamma}
+                                 (1-\log r_i) .
+\]
+The scalar terms multiply the identity. A mark decreases the
+first term by $r_iQ_i/2$ and increases the logarithmic term by
+$8h_i^2(\log2)/\gamma$. Thus the drift from the records, apart
+from the Hamiltonian, equals
+\[
+ (1-r_i)Q_i-\tfrac{\gamma}2r_i Q_i^2
+     +\tfrac{8h_i^2}{\gamma}(1-1/r_i)+8h_i^2(\log2) Q_i .
+\]
+On a fixed record, the commutator of $P_i$ with $H_i$
+has expectation in a vector $\psi$ of absolute value at most
+\[
+       4h_i\norm{\psi}\norm{Q_i\psi}
+           \le \tfrac{\gamma}2 r_i\norm{Q_i\psi}^2+
+                   \tfrac{8h_i^2}{\gamma r_i}\norm\psi^2 .
+\]
+Both terms on the right cancel negative terms in the drift.
+What remains is at most the expectation of $9P_i$.
+
+For $\prod_{i\in A}P_i$ the same calculation applies in each
+coordinate. All other factors commute with the Hamiltonian
+of that group and their square roots can be put into the
+vector. No mark changes two factors. Scheduled reads preserve
+the labels and have no immediate mark. The growth rate of the
+expectation is therefore bounded by $9\sum_{i\in A}\ind_{I_i}$
+times the expectation. These differentiations and integrations
+are justified in finite volume, since the total number of
+possible marks is bounded by a finite sum of Poisson counts,
+using independent full processes for the auxiliary clocks
+and retaining their marks only after detection. In particular
+all inverse powers of $r_i$ have finite moments on finite
+horizons. Initially $P_i=8h_i^2/\gamma$ on the input, and
+at the end $P_i\ge N_i$. Integration proves the claim.
+\end{proof}
+
+The decrease at a mark is proportional to the count, and
+the rate of marks is also proportional to the count. Together
+they pay for a squared count in the Hamiltonian estimate.
+The logarithm supplies the inverse of $r_i$ when many marks
+have occurred in a short time.
+
+\subsection{Finding many errors in an unknown region}\label{fd:sec:res}
+
+A majority failure will imply many bad tests on some short
+walk in space and time. We need an estimate that does not
+lose the decay with group size on taking a union over walks.
+Here is the probabilistic step, formulated without spin
+dynamics.
+
+Consider a finite set of tests partitioned into groups $G_i$,
+with $|G_i|\le C_0 k_i$, $k_i\ge1$. Write $N_i$ for the
+number of failed tests of $G_i$. Suppose
+\begin{equation}\label{fd:eq:joint}
+            \E\prod_{i\in A}N_i\le\prod_{i\in A}c_i,\qquad
+               c_i\le C_0\eps^2 k_i^{-2p}
+\end{equation}
+for every subset $A$, with $c_i\ge0$. Let $\mathcal F$ be
+a family of sets of tests contained in a common set of
+cardinality at most $C_0 n^D$, where $D>1$ and $n\ge1$.
+For each $1\le R<n$, suppose there is a list of at most
+$\exp(C_0 n/R)$ regions, each containing at most
+$C_0 n R^{D-1}$ tests, such that every member of $\mathcal F$
+is contained in a listed region. At $R\ge n$ use the common
+set alone. These are the resolution hypotheses of
+\cref{ms:sec:cover} with cardinality as volume.
+
+\begin{proposition}\label{fd:prop:res}
+If $p\ge0$ and $2p+1>D-1$, for each fixed $\delta>0$
+and sufficiently small $\eps$ the probability that some
+member contains at least $\delta n$ failed tests is at most
+\begin{equation}\label{fd:eq:res}
+                         C\eps^2 n^{D-2-2p}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $\eps=0$ the assertion is immediate. In the common
+set remove the parts of groups meeting it in more than
+$q_J$ places, where $q_j=2^j$ and $q_J$ is the largest
+such number at most $\lambda n$. Here $\lambda>0$ is a
+small constant. For $\lambda n<1$ a direct union bound
+on the common set proves the result with a larger constant.
+At most $C n^D/q_J$ groups are removed, each with
+$k_i>q_J/C_0$. By \eqref{fd:eq:joint} the chance that
+they supply at least $\delta n/2$ failures altogether
+is at most $C_\lambda\eps^2 n^{D-2-2p}$ by Markov's
+inequality.
+
+For the rest let $U$ be any set of tests in the common set
+and let $X_U$ be the maximum over $W\in\mathcal F$ of
+the number of failures in $U\cap W$. If each group meets
+$U$ in at most $q_j$ places, we will prove, for all real $l$,
+\begin{equation}\label{fd:eq:induct}
+       \E\left[\ind_{\{X_U\ge l\}}\prod_{i\in A}N_i\right]
+       \le \left(\prod_{i\in A}c_i\right)
+                 \min\{1,e^{-s_j(l-nh_j)}\}
+\end{equation}
+for any list $A$ of distinct groups disjoint from $U$.
+The cap by one follows from \eqref{fd:eq:joint}. Start at
+level $-1$ with $U$ empty, $h_{-1}=0$ and $X_U=0$.
+The additional weights in this induction allow conditioning
+costs to be counted without any independence assumption.
+
+At level $j$ cover the family by the list at resolution
+$R_j$. For one listed region $V$ use the groups
+\[
+        L=\{i:q_j/2<d_i=|G_i\cap U\cap V|\le q_j\}.
+\]
+Remove these groups from $U\cap V$ to get $U'$.
+On members covered by $V$ the count is at most
+$X_{U'}+\sum_{i\in L}Y_i$, where $Y_i$ is the number
+of failures in $G_i\cap U\cap V$. For $s=s_j$,
+\[
+             e^{sY_i}\le 1+N_i(e^{s d_i}-1)/d_i
+\]
+by the chord bound on $[0,d_i]$. Use exponential Markov
+on the sum and expand the product of these linear bounds.
+For every $A'=A\cup L'$, $L'\subseteq L$, the preceding
+level gives
+\[
+    \E\left[e^{s X_{U'}}\prod_{i\in A'}N_i\right]\le
+              C_* e^{s n h_{j-1}}\prod_{i\in A'}c_i ,
+\]
+provided $s_j/s_{j-1}$ is bounded above by some fixed
+$r<1$. Indeed integrate the tail of
+$(X_{U'}-n h_{j-1})_+$ in \eqref{fd:eq:induct} to obtain
+$C_*=1/(1-r)$. At level zero this estimate follows
+directly from \eqref{fd:eq:joint}.
+
+
+There are at most $2|V|/q_j$ members of $L$ because the
+groups are disjoint. Each has $c_i\le C\eps^2 q_j^{-2p}$.
+Consequently
+\[
+   \prod_{i\in L}\left(1+c_i(e^{s d_i}-1)/d_i\right)
+       \le \exp\left(C\eps^2 |V| e^{s q_j}q_j^{-2p-2}\right).
+\]
+Including the list size thus proves \eqref{fd:eq:induct} with
+\begin{equation}\label{fd:eq:cost}
+ h_j-h_{j-1}=
+       \frac{\log C_*}{n s_j}
+       +\frac{C\ind_{\{R_j<n\}}}{s_j R_j}
+       +\frac{C\eps^2 \min(R_j,n)^{D-1}e^{s_j q_j}}
+                    {s_j q_j^{2p+2}} .
+\end{equation}
+
+Choose $\sigma,\nu>0$ with $(1+\nu)(D-1)+\sigma<2p+1$,
+and put
+\[
+ R_j=K q_j^{1+\nu},\qquad
+ s_j=\{\sigma(1+\log q_j)+2\log(\eps_0/\eps)\}/q_j,
+               \qquad 0<\eps\le\eps_0 .
+\]
+The slope ratio is at most $(1+\log 2)/2<1$.
+The three sums in \eqref{fd:eq:cost} are bounded, respectively,
+by $C_\sigma\lambda$, $C_{\sigma,\nu}/K$ and
+$C_{\sigma,\nu,K}\eps_0^2$, by geometric series.
+Choose $\lambda$ small, $K$ large and $\eps_0$ small to
+obtain $h_J\le\delta/4$. We can require also that
+$\delta/(4\lambda)\ge1$ and
+$\sigma\delta/(4\lambda)>2p+2$.
+At $l=\delta n/2$ the bound \eqref{fd:eq:induct} for the
+retained tests and $A=\varnothing$ is now at most
+$C(\eps/\eps_0)^2 n^{-2p-2}$, using $q_J>\lambda n/2$.
+Together with the initial removal this proves \eqref{fd:eq:res}.
+\end{proof}
+
+It would be insufficient to control the probability of
+\emph{any} bad test of each group by $c_i$. The factor $1/d_i$
+in the chord estimate is a consequence of counting failures.
+It is the source of the extra power in \eqref{fd:eq:res}.
+
+\subsection{Majority voting with spatial groups}\label{fd:sec:majority}
+
+We now use independent Poisson clocks of rate one at sites
+of $\Z^d$ or a torus of side $m$, with $d\ge2$. A ring at $x$
+measures the bits $a$ at $x,x+e_1,\ldots,x+e_d$, then writes
+\begin{equation}\label{fd:eq:rule}
+             \ind\{a_x+\textstyle\sum_i a_{x+e_i}\ge2\}
+\end{equation}
+at $x$. Start in all zeros or all ones. For a collective
+readout count any fixed fraction $\theta>0$ of wrong spins
+in a coordinate row or in the whole torus as failure.
+Include any finite schedule of observations in the basis
+on the time horizon $H$. As usual a bound in infinite
+volume refers to local limits of finite experiments with
+the ordered exterior.
+
+The simplest grouping is a fixed partition of the lattice.
+For each block $B$ of the partition allow a single arbitrary
+matrix $H_B(v)$ acting on that block and a common bath at
+physical time $v$, with
+\begin{equation}\label{fd:eq:group}
+                  \norm{H_B(v)}\le\eps |B|^{-p}.
+\end{equation}
+One may use diagonal controls on other spins and additional
+arbitrarily strong terms diagonal in every spin. Decisions on
+the matrix may depend on prior clock times and locations.
+More generally, fix slots of a sufficiently large constant
+length $L$. For every slot and the next three slots together
+require a predetermined partition for which the Hamiltonian
+has the stated form during that window. Partitions for
+different windows need not coincide. For example, one can
+change a partition after a pause of four slots in the
+perturbation. These conditions concern the summed Hamiltonian
+during the window. No restriction on its decomposition into
+spin-flip patterns is imposed.
+
+\begin{theorem}\label{fd:thm:array}
+For $p>(d-1)/2$ and sufficiently small $\eps$ the single-site
+error on the infinite lattice is at most $C\eps^2$ at any
+prescribed time. On a torus add
+\begin{equation}\label{fd:eq:array}
+              C(1+H/m)(\eps^2 m^{d-1-2p}+e^{-cm}).
+\end{equation}
+Expression \eqref{fd:eq:array} alone bounds the chance of a
+collective failure at any of the scheduled times through $H$.
+\end{theorem}
+
+\paragraph{Inputs.}
+We use the deterministic walk and common event lemmas
+of~\cref{ms:sec:geometry} for \eqref{fd:eq:rule}, with the
+division of the clocks in~\cref{cu:sec:walks}. We give
+the probabilistic argument, including a bound on the
+number of tests in each group. The sharpness comparison
+for partitions that change rapidly below uses the separate
+construction in~\cref{sec:cf}.
+
+\begin{proof}
+An ordinary segment runs from an actual overwrite to the
+next overwrite of that spin, including the initial and final
+partial segments. A bad one contains a disagreement.
+A vacancy is a site-slot with no overwrite. The cited
+deterministic results have the following implications.
+\begin{enumerate}
+\item At a wrong site, for some dyadic $n\ge1$, there is
+a walk of length at most $C n$ with bounded steps in space
+and slot number starting at the observation, containing
+at least $c n$ distinct marks. Marks are vacancies and
+openings of bad segments, counting distinct actual openings.
+Some bad segment of possibly unbounded duration also
+opens within distance $C n$ of the observation.
+\item For a collective failure, or for a single-site walk of
+scale above a small multiple of $m$, there is such a walk
+with $n=m$ somewhere in a slab of $m$ slots enlarged on
+either end by $C m$ slots. This time its start is unrestricted
+within this box.
+\end{enumerate}
+Constant enlargements of the walks or bounded multiplicities
+of marks only change the constants.
+
+Independently colour the rings at each site as main and
+additional with rates $1-\gamma$ and $\gamma$, with
+$0<\gamma<1/2$. Exclude the event that, on any of the
+walks under consideration or its bounded enlargement,
+any of the following accounts for more than a sufficiently
+small fixed multiple of $n$:
+\begin{itemize}
+\item vacancies of main rings,
+\item the total number of additional rings,
+\item main openings beyond the first $M$ at each site-slot.
+\end{itemize}
+The excluded probability is at most $C e^{-cn}$.
+Indeed the number of walks is at most $e^{C'n}$ even
+allowing a polynomial number of starts in the slab.
+For each one there are at most $C''n$ distinct site-slots.
+Choose a sufficiently large exponential moment parameter
+to pay for the union bound. The one-location moments can
+be made as close to one as required by taking first $L$
+large for vacancies, then $\gamma$ small for additional
+rings and finally $M$ large for the excess count. For
+the latter use dominated convergence for $(1+P-M)_+$
+with $P$ Poisson of mean $L$. Each of the three counts
+is independent between distinct site-slots when treated
+separately.
+
+Condition on the main rings only. The tests are all intervals
+from retained main openings to the next main overwrite or
+end, of duration at most $3L$. Keep a comparison also at
+every intervening additional ring, including its old value
+and new prescription. A bad ordinary segment from such an
+opening gives a failed test. If the main interval was too
+long, the entire slot following the opening slot was vacant
+for the main process, with distinct charges to one cell
+and slot excluded by disjointness. Thus outside the stated
+exceptions at least $\delta n$ distinct tests along a walk
+must fail, for some fixed $\delta>0$. This is an implication
+of events. We do not condition on having few additional
+rings.
+
+Select one residue modulo four of the opening slot, losing
+at most a factor four in the required count and a union
+over four choices. For each such slot group its tests
+by the blocks of the partition for the four-slot window.
+Distinct chosen windows are disjoint in time. This fits
+\cref{fd:thm:moment} with $T=4L$, $k_i=|B|$ and
+$|G_i|\le M |B|$. All terms outside the window preserve
+the selected labels of this group. Within the window
+only its own term changes them. The additional rings are
+still independent at the specified rate. Since $p>1/2$,
+\eqref{fd:eq:joint} follows from \eqref{fd:eq:group}.
+
+The common set has $O(n^{d+1})$ tests. Record the boxes
+of side $\lceil R\rceil$ containing every $\lceil R\rceil$th
+point of a walk. After a polynomial choice in $1+n/R$
+for the first box, each next box has a bounded number
+of choices. Enlarge by a constant factor to cover the walk.
+This gives $\exp(O(n/R))$ regions with $O(nR^d)$ tests
+each. Applying \cref{fd:prop:res} with $D=d+1$ costs
+$C\eps^2 n^{d-1-2p}$. Include the exceptional probability
+and sum over the $O(1+H/m)$ enlarged slabs to obtain
+\eqref{fd:eq:array}.
+
+For a single site on an exceptional schedule we still
+need one genuine disagreement on a segment opening in
+the indicated box. Condition on all the clocks, and omit
+terms capable of changing any such spin during its segment.
+The event then has zero amplitude, and telescoping the
+unitaries gives a probability at most $C\eps^2 V_n^2$.
+Here $V_n$ is the space-time volume of the box plus the
+sum over its cells of the waits to the next overwrite
+after the end of the time range, with a bounded allowance
+for partial slots. Indeed the cost at one cell per unit
+time is at most $\eps$, also if block descriptions change
+from slot to slot. On the full schedule this comparison
+uses the original choices of coefficients on that schedule.
+The waits have bounded fourth moments, so
+$\norm{V_n}_{L^4}\le C n^{d+1}$. Cauchy--Schwarz bounds
+the exceptional probability with an error by
+$C\eps^2 n^{2d+2}e^{-cn/2}$. Summing over dyadic $n$
+gives the single-site conclusion.
+\end{proof}
+
+
+\subsection{A single line and an advancing region of ones}\label{fd:sec:lower}
+
+At first sight a line of ones in an array of zeros provides
+little help in destroying a bulk majority. Under \eqref{fd:eq:rule}
+the line can persist indefinitely without expanding. Its
+effect changes if there is a small local probability of
+creating a one. A zero with a permanent one ahead of it needs
+only a single such creation. As soon as it becomes one, its
+own vote and that neighbour suffice to maintain it.
+
+\begin{theorem}\label{fd:thm:lower}
+For $p>(d-1)/2$ the worst time to probability $1/3$ of
+a bulk majority failure under the window condition of
+\cref{fd:sec:majority} has order
+\[
+                        \eps^{-2}m^{2p+2-d}.
+\]
+Here the strength is fixed and sufficiently small. For
+$0\le p\le(d-1)/2$ one can make the error at a fixed site
+in the infinite lattice arbitrarily likely, for any fixed
+$\eps>0$. These lower examples require no timing information
+from the Poisson clocks. They leave the all-one preparation
+unchanged.
+\end{theorem}
+
+\begin{proof}
+It suffices to take $0<\eps\le1$. We use pulses on disjoint
+blocks. At the beginning of a pulse take a copy of the basis
+string in the bath, and use it to control the following
+Hamiltonian on block $B$. If $Z$ is the subset of initial
+zeros there, use $h\prod_{x\in Z} X_x$, with $X_x$ the
+Pauli flip, taking zero Hamiltonian if $Z$ is empty.
+The norm is at most $h$ on the direct sum over initial
+strings. A copy can be isolated to permit conditioning
+on this initial string, with another copy for use by the
+control. At the end take another copy. These are diagonal
+controls on spins in the sense of \cref{fd:sec:majority}.
+First treat the copies as instantaneous. The pulse terms
+are fixed operators, independent of the rings.
+
+A spin already one at pulse start is untouched by the
+Hamiltonian until the next copy. In particular a directed
+cycle of ones is preserved even during a pulse. More
+generally, if a site is one at a pulse boundary and one
+of its forward neighbours stays one thereafter, the site
+also stays one. This follows directly at each ring and
+inductively at the next pulse boundary. If no ring reads
+a block during a pulse of length $s$, the whole block
+ends at one with probability at least $\sin^2(hs)$.
+For any collection of such clean blocks the conditional
+probabilities factor given the initial string and clocks.
+Their tensor factors are untouched by all the updates
+during the pulse, and the rotations are separate.
+
+\paragraph{Local propagation.}
+For the spreading part of the construction use unit pulses
+on singleton blocks with $h=\eps$. Conditional on the past
+at the start of a pulse, any specified spin with an already
+permanent positive successor becomes permanently one with
+probability at least
+\begin{equation}\label{fd:eq:step}
+                 b=e^{-(d+1)}\sin^2\eps\ge c_d\eps^2 .
+\end{equation}
+For this bound require no ring reading that spin in the
+unit interval. If the successor is guaranteed only by an
+auxiliary process with an imposed one at a boundary, the
+same proof applies in that process. Along a prescribed
+positive coordinate path of length $l$ leading to a
+permanent one, advance backwards by one site for each
+success, using a new pulse at every attempt. After reaching
+the start declare subsequent attempts successful. If $Y$
+is the number of successes in $s$ pulses, conditioning
+successively gives
+\[
+               \PP(Y<l)\le e^l\E e^{-Y}
+                      \le e^l(1-b(1-e^{-1}))^s .
+\]
+Every site of the torus has such a path of length at most
+$dm$ to a given site. Thus if just one directed cycle has
+been obtained, $C_d\eps^{-2}m$ further pulses fill the torus
+except with probability $C e^{-cm}$. We use a union bound
+over the sites, so independence of the different advances
+is unnecessary.
+
+\paragraph{Creating the line.}
+In the first part of the experiment take as blocks all
+$m^{d-1}$ disjoint lines parallel to the first axis.
+Each pulse has length $1/m$ and strength $h=\eps m^{-p}$.
+Any line is clean with conditional probability at least
+$e^{-(d+1)}$, since at most $(d+1)m$ clocks read it.
+For $K$ clean lines the chance of some full line at the
+end of the pulse is at least
+$1-(1-\sin^2(h/m))^K$. This is concave in $K$, so its
+mean is at least the chord from zero to $m^{d-1}$ evaluated
+at $\E K$. Hence the conditional chance per pulse is at
+least
+\begin{equation}\label{fd:eq:line}
+                  c\min\{1,\eps^2 m^{d-3-2p}\}.
+\end{equation}
+Any full line is a permanent cycle. With $p>(d-1)/2$,
+$C\eps^{-2}m^{2p+3-d}$ pulses give arbitrarily high fixed
+success probability for large $C$. A pause of four full
+slots before beginning the singleton pulses allows the
+partition to change. This proves the upper bound on the
+worst lifetime. The lower bound follows from \eqref{fd:eq:array}.
+
+\paragraph{The infinite lattice and the endpoint.}
+Use a finite sequence of scales $m$ decreasing by a factor
+two. At each scale use at most $C_\eps m$ physical time,
+with $C_\eps$ specified independently of the number of
+scales. First try to produce a line for $m$ time units.
+Take the $m^{d-1}$ segments whose transverse coordinates
+are in $\{1,\ldots,m\}^{d-1}$ and whose first coordinate
+ranges from $0$ to $D m$, for a fixed large integer $D$.
+Replace $m$ in the pulse length and the interaction strength
+by the segment length $D m+1$, keeping the number of
+candidates unchanged. A full segment now occurs at some
+pulse boundary with conditional probability at least
+\[
+              1-\exp\left(-c_D m^2
+                   \min\{1,\eps^2 m^{d-3-2p}\}\right).
+\]
+For $p\le(d-1)/2$ this is bounded below by a positive
+constant depending on $\eps,D$ only.
+
+Following the line attempts, pause for four full slots,
+then use $C_d\eps^{-2}m$ unit singleton pulses in the
+box $[0,m]^d$, and pause again before changing the
+partition. Rounding and aligning the pauses with slots
+only changes the constant $C_\eps$. At the first full
+segment select its site with first coordinate zero.
+There is a path from the origin to this site of length
+at most $(d-1)m$ inside the box. The remaining time
+through all later scales is at most $2C_\eps m$,
+independently of $D$.
+
+The selected site cannot lose its value unless there
+are rings in order from the far end of the segment
+back to that site. Indeed at every pulse starting with
+a still occupied interval beginning at the selected site,
+the Hamiltonian leaves the ones there untouched, and
+only a ring with a lost successor can remove another one.
+Thus the loss probability is at most
+$e^{2C_\eps m}2^{-D m}$ by the exponential moment at
+$-1$ of successive rate-one waits. Take $D$ sufficiently
+large. To use \eqref{fd:eq:step} without conditioning on
+future survival, count subsequent attempts as successful
+if the required segment protection has already been lost.
+More explicitly, mark the potential loss front by these
+successive rings. Until it reaches the selected site, all
+the sites already reached in the backwards advance on
+the path keep their ones. If the front reaches that site
+during a unit pulse, credit a success as well. Conditional
+on the past, a clean pulse and a successful local rotation
+still suffice, or the attempt is credited automatically.
+The failure probability for the backwards advance is
+therefore $C e^{-cm}$ plus the loss probability of the
+segment. Once the origin is reached its path protects it
+through all the remaining scales on the same survival
+event.
+
+Apply this argument at the first successful scale, using
+fresh future clocks after the first full segment. Choose
+the smallest scale large enough for the two exponential
+errors to be small, then the number of scales large enough
+that the chance of no success is small. This gives the
+single-site assertion even at equality.
+
+In these finite experiments the copies can occupy intervals
+of arbitrarily small positive length. Choose their total
+duration so the probability of any relevant ring during them
+is as small as desired, allowing bounded extra time within
+the scale constants. They use only controls diagonal in the
+spins. Conditional on absence of such rings the instantaneous
+calculation applies, because the other clock increments have
+their original laws. This also explains why no clock record
+is needed.
+\end{proof}
+
+
+\subsection{Overlapping interactions}\label{fd:sec:overlap}
+
+A fixed partition is a strong restriction. For example, a
+sum of interactions on all rows and all columns of a square
+array does not respect it. We give a condition under which
+the same estimate holds for overlapping regions. It also
+specifies a restriction on the strength of smaller terms
+in the region of a large interaction.
+
+In each four-slot window used in \cref{fd:sec:majority} take
+a list of fixed nonempty supports $X_e$, with $k_e=|X_e|$,
+and pointwise bounds $h_e$ on the norms of the terms there.
+Choose positive weights $w_e$ and write $\lambda_e=h_e^2/w_e$.
+Assume
+\begin{align}
+ \sum_{e:\,x\in X_e} w_e &\le1,\qquad
+ \sum_{e:\, x\in X_e,\ k_e\ge k}\lambda_e
+                    \le\eps^2 k^{-2p}\quad(k\ge1),\label{fd:eq:charge}\\
+ \sup_e\sum_{x\in X_e}\sum_{f:\,x\in X_f}
+            \lambda_f k_f^\tau&\le C_0\eps^2
+                     \quad\text{for some }\tau>0 .\label{fd:eq:near}
+\end{align}
+Both bounds concern the list for that one window. The
+strength of any spin-diagonal control is still unrestricted,
+and information about previous rings is still allowed.
+By Cauchy--Schwarz \eqref{fd:eq:charge} implies that the sum
+of norms at a spin for $k_e\ge k$ is at most $\eps k^{-p}$.
+
+\begin{theorem}\label{fd:thm:overlap}
+If $p>(d-1)/2$, the conclusions of \cref{fd:thm:array} hold
+under \eqref{fd:eq:charge} and \eqref{fd:eq:near}. The lifetime
+example of \cref{fd:thm:lower} still applies. For $d>2$ the
+endpoint example satisfies these hypotheses on the lists
+as well.
+\end{theorem}
+
+For example, take all sizes between $K$ and $2K$ and
+$\sum_{e:\,x\in X_e}h_e\le c\eps K^{-p}$. For $c$ sufficiently
+small use $w_e=h_e/(c\eps K^{-p})$ after dropping zero terms.
+The bounds hold with any $0<\tau<2p-1$, independently of
+the number of overlaps. More generally, the sizes need
+only be comparable at intersecting supports if the summed
+strength bound holds locally with the corresponding scale.
+Another example has bounded incidence degree and
+$h_e\le c\eps k_e^{-p}$ with comparable intersecting sizes.
+Taking the reciprocal of the degree bound for $w_e$ suffices
+in this example. A single large support of size $K$ can
+also contain a bounded number of sites with singleton terms
+of strength $\eps$ up to constants. Singleton terms of this
+strength at \emph{all} its sites would cost order $K\eps^2$
+in \eqref{fd:eq:near}. The preparation in \cref{fd:prop:fast} has
+precisely this difficulty.
+
+\subsubsection{A preliminary mean estimate}\label{fd:sec:mean}
+
+We use the same reduction to tests as in \cref{fd:sec:majority}.
+In one window each site can account for at most $M$ tests,
+where $M$ is a fixed constant. For any sublist of the tests
+let $J_e$ be the ones located in $X_e$. Incidence means
+membership in $J_e$, regardless of which of those tests
+are open at a particular instant. Thus $|J_e|\le M k_e$,
+and for every test $i$, $\sum_{e:\,i\in J_e}w_e\le1$.
+Define the nonnegative matrix
+\[
+          L_{ef}=|J_e\cap J_f|\lambda_f .
+\]
+By \eqref{fd:eq:near},
+\begin{equation}\label{fd:eq:kernel}
+     \sum_f L_{ef}k_f^\tau\le C\eps^2,\qquad
+     \sum_e\lambda_e L_{ef}\le C\eps^2\lambda_f .
+\end{equation}
+Write $x_i$ for the zero-one test labels at the cut,
+$q_e=\sum_{i\in J_e}x_i$, and $\psi$ for a conditional
+vector. Counts and functions of labels in quadratic forms
+always denote diagonal operators. Initialize $r_e=1$ at
+the beginning of the window and use the evolution in
+\cref{fd:sec:age}, halving $r_e$ at every mark of a test in
+$J_e$. One mark can halve several of these variables, and
+the rate for each is $\gamma q_e$.
+
+\begin{lemma}\label{fd:lem:mean}
+At any time during the window, for every sublist $U$ of
+the tests,
+\[
+          \E\sum_{i\in U}x_i\le
+                   C\sum_{e:\,J_e\cap U\ne\varnothing}\lambda_e .
+\]
+In particular $\E q_e\le C\eps^2$ for each interaction.
+The estimates are uniform in the incoming state provided
+the tested labels start at zero.
+\end{lemma}
+\begin{proof}
+We give a linear version of the comparison to be used below.
+Let $T=4L_{\rm slot}$ be the length of the window, where
+$L_{\rm slot}$ is the slot length denoted by $L$ earlier.
+Write $D(t)=1+2(T-t)$ for $0\le t\le T$, and take
+\[
+        P=\sum_i b_i x_i\left(D(t)+\sum_{e:\,i\in J_e}w_e r_e\right)
+                  +A\sum_e\lambda_e g_e(-\log r_e)
+\]
+with nonnegative $b_i,g_e$. Put $B_e=\sum_{i\in J_e} b_i x_i$
+and $b_e^*=\max_{i\in J_e}b_i$ with empty maximum zero.
+The time derivative of the linear label term between marks
+is at most $-\sum_i b_i x_i$. Its mark drift is
+$-\frac\gamma2\sum_e w_e r_e q_e B_e$. To bound the commutator
+with $H_e$, subtract the part independent of $J_e$, which
+commutes with $H_e$. The remainder is between zero and
+$(2+2T)B_e$, and $B_e^2\le b_e^*q_e B_e$.
+Cauchy--Schwarz thus bounds its contribution by the expectation
+of
+\[
+      \tfrac\gamma2 w_e r_e q_e B_e+
+                       C_{T,\gamma}\lambda_e b_e^*/r_e .
+\]
+Take $g_e\ge b_e^*$ and $A\ge C_{T,\gamma}$. The continuous
+logarithmic drift pays the inverse-$r_e$ term at the cost
+of $A\sum_e\lambda_e g_e$. Its remaining mark drift is
+$A\gamma(\log2)\sum_e\lambda_e g_e q_e$.
+
+Set $B=1+A\gamma\log2$ and solve
+\[
+       g=u+B Lg,\qquad u_e=\ind_{\{J_e\cap U\ne\varnothing\}},
+       \qquad b_i=\ind_{\{i\in U\}}+
+                            B\sum_{e:\,i\in J_e}\lambda_e g_e.
+\]
+The nonnegative series for $g$ converges by \eqref{fd:eq:kernel}
+for small $\eps$, and
+$\sum_e\lambda_e g_e\le2\sum_e\lambda_e u_e$.
+By construction $b_e^*\le g_e$, and the negative continuous
+label derivative pays for the logarithmic mark drift.
+Initially $P=0$. Integration gives the assertion, using
+\eqref{fd:eq:kernel} again for $U=J_e$.
+\end{proof}
+
+
+\subsubsection{A smooth score for a family of walks}
+
+Fix the scale $n$ of a walk, the opening residue, and the
+main clocks. Use the common set of tests of that colour and
+the family $\mathcal F$ of walks from the proof of
+\cref{fd:thm:array}. Each leaf $W$ consists of the tests at
+the locations of one walk. There are at most $e^{C n}$
+leaves and at most $C n$ tests per leaf. We use a smooth
+maximum as in~\cref{ct:sec:family}, and need a comparison
+when a term has different intersection sizes at different
+resolutions. We give its proof.
+
+Take $q_j=2^j$ up to the largest $q_J\le\alpha n$, with
+$\alpha$ small and $n$ large for now. Use the lists at
+$R_j=K q_j^{1+\nu}$ of \cref{fd:sec:res}. For each leaf choose
+a containing region at each level. Leaves with all the same
+choices from $J$ down to $j$ form a node at level $j$.
+Its region $V$ is the choice at that level. Under each
+level-zero node keep the individual leaves. If needed,
+add a root with the common region, also with slope $s_J$.
+Use
+\[
+  s_j=\frac{a_0+\sigma\log q_j+\xi\log(1/\eps)}{q_j},
+ \qquad a_0>1,\quad 0<\sigma,\xi<1,\quad 0<\eps<1 .
+\]
+Thus slopes increase going down the tree. For nonnegative
+leaf scores $z_W$ replace the maximum at each node by
+$t^{-1}\log\sum_b e^{tF_b}$, with child scores $F_b$
+and the node's slope $t$. Let $F$ be the resulting root
+score and $\pi_W$ its partial derivatives with respect to
+$z_W$. These are probabilities, the products of the successive
+normalized exponentials along the paths. By convexity of
+log-sum-exp and monotonicity, $F$ is convex. For
+$s=s_J$, $a=\delta n/2$ set
+\[
+  \Phi(z)=\phi(F(z)),\qquad
+  \phi(y)=\frac1{ns}
+  \begin{cases}
+     e^{s(y-a)},&y\le a,\\
+     1+s(y-a),&y>a .
+  \end{cases}
+\]
+This gives a convex differentiable score with derivative
+$\phi'(F)\pi_W$ at each leaf, $\phi'\le1/n$ and
+$\phi'(y+d)\le e^{sd}\phi'(y)$ for $d\ge0$.
+
+We record two comparison rules. For an increase of leaf
+scores between zero and $D_0$, the mass of a subtree whose
+parent has slope $t$ changes by factors between
+$e^{-tD_0}$ and $e^{tD_0}$. Indeed the log ratio is the
+sum over edges of the parent slope times the difference
+of the increases at child and parent. After telescoping,
+the final child coefficient is $t$, all others are
+nonpositive and the coefficients sum to zero. Thus a
+leaf increase with $s_0D_0\le1$ changes every derivative
+of $\Phi$ by at most a factor $e^2$ in either direction.
+Also if an increase is supported only on leaves of $U$,
+each probability outside $U$ can only decrease, by the
+same telescoping. In particular $\pi(U)$ cannot decrease.
+
+Fix a window, and an interaction with $1\le |J_e|\le q_J$.
+Starting from above, stop on each branch at the first
+node of level $j$ whose region $V$ has
+$|J_e\cap V|>q_j/2$. The possible extra root need not be
+tested. Stop before reaching a leaf at level zero if the
+level-zero node meets $J_e$. The resulting disjoint subtrees
+contain every leaf meeting $J_e$. For a stopped node $c$
+write $j(c)$ for its level. Each leaf inside it meets
+$J_e$ in at most $q_{j(c)}$ sites by the parent test,
+or by the original size bound at the top level.
+Let $U_j$ be the union of stopped subtrees of levels
+at least $j$. Write
+\begin{equation}\label{fd:eq:G}
+     G_e(W)=\sum_{j=0}^J
+            \ind_{\{W\in U_j\}}\exp\{C_1 s_j q_j\}
+\end{equation}
+where $C_1$ is a sufficiently large constant depending
+only on $T$. Use $G_e=0$ if $J_e$ is empty.
+
+\begin{lemma}\label{fd:lem:fillcost}
+In a window let $H=2+2T$. Give test $i$ at leaf $W$ a
+coefficient
+\[
+        A_i\big(\ind_{\{i\in W\}}+\beta_i(W)\big),
+        \qquad 0\le A_i\le H,\quad \beta_i(W)\ge0 .
+\]
+Write $B_e(W)=\sum_{i\in J_e}\beta_i(W)$ and require
+$H(1+s_0)\max_W B_e(W)\le1$. Let $z(x)$ add the
+coefficients of all tests with label one to arbitrary
+fixed base scores. Write $m_e$ for $\Phi$ with $J_e$
+cleared, and use $F,\pi$ at $z(x)$. For every label
+$y$ equal to $x$ off $J_e$ and with $l=\sum_{i\in J_e}y_i>0$,
+\begin{equation}\label{fd:eq:fillcost}
+       \frac{\Phi(z(y))-m_e}{l}
+            \le C_H\phi'(F)\sum_W\pi_W (G_e(W)+B_e(W)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Call the cleared score vector $z^0$. In passing to $z(y)$
+first add the terms in $\beta$, then the indicator terms.
+The first change of leaf scores is at most $H B_e(W)$.
+By the bounded derivative ratio its effect is at most
+$e^2 H\phi'(F)\E_{\pi^0} B_e$, using $\pi^0$ at $z^0$
+and monotonicity of $\phi'$. To compare with $\pi$,
+perform the two additions for $x$ instead. The small first
+addition changes probabilities by at most a factor $e$.
+The second is supported on $U_0$. For a function with
+values between zero and one, the decrease in expectation
+in that second addition is at most the final mass of $U_0$,
+since every outside probability decreases. Thus
+$\E_{\pi^0} B_e\le e(\E_\pi B_e+\pi(U_0))$.
+
+Now consider the indicator addition for $y$. Let $\pi^*$
+be the probabilities immediately before this addition.
+At a stopped node $c$ the increase $\Delta_c$ is at most
+$H\min(l,q_{j(c)})$. At an ancestor of slope $t$ the
+function $g_t(v)=(e^{t v}-1)/t$ of the increase is the
+average of $g_t$ of the child increases, using the original
+child probabilities. Since $g_t(v)$ increases with $t$
+for $v\ge0$, iteration up to the stopped nodes gives
+\[
+        g_s(\Delta_{\rm root})
+          \le H l\sum_c\pi^*(c) \exp(H s_{j(c)}q_{j(c)}).
+\]
+Branches with no stopped node have zero increase.
+Integrating the bound on $\phi'$ shows that multiplication
+of this expression by the initial $\phi'$ bounds the increase
+of $\Phi$. This derivative is at most $e\phi'(F)$, and
+$\pi^*(c)\le e\pi^0(c)$ by the first addition.
+
+For a fixed $j$, pass from $z^0$ to $z(x)$ by first adding
+the $\beta$ terms and the indicator terms outside $U_j$.
+The change at every leaf is bounded by $1+H q_j$,
+since the remaining stopped subtrees have smaller levels.
+Every subtree in $U_j$ has parent slope at most $s_j$,
+or is the root. The remaining changes only increase the
+mass of $U_j$. Consequently
+\[
+          \pi^0(U_j)\le
+                  \exp\{s_j(1+H q_j)\}\pi(U_j).
+\]
+Summing by the level of $c$ proves \eqref{fd:eq:fillcost}
+with, for example, $C_1=2H+2$. This comparison uses no
+regularity of the shapes of the sets $J_e$.
+\end{proof}
+
+\subsubsection{Spreading the cost over intersecting supports}
+
+Call an edge large if $|J_e|>q_J$ and small otherwise.
+The list of small edges within one window uses the
+corresponding submatrix of $L$. For each $W$ choose
+nonnegative numbers $g_e(W)$ on small edges by
+\begin{equation}\label{fd:eq:gsolve}
+       g=G+B Lg,\qquad
+       \beta_i(W)=B\sum_{e\ {\rm small}:\,i\in J_e}\lambda_e g_e(W).
+\end{equation}
+Here and below $B$ is a sufficiently large fixed constant.
+Then $G_e+B_e=g_e$ on small edges. The choices depend on
+the lists and supports alone. The series in $B L$ converges
+for small $\eps$ by \eqref{fd:eq:kernel} and
+\begin{equation}\label{fd:eq:gavg}
+             \sum_{e\ {\rm small}}\lambda_e g_e(W)
+                   \le 2\sum_{e\ {\rm small}}\lambda_e G_e(W).
+\end{equation}
+
+Choose $\sigma,\xi>0$ small enough that $C_1\sigma<\tau$,
+$C_1\xi<1$, and with some $\nu>0$
+\[
+                        (1+\nu)d+C_1\sigma < 2p+1 .
+\]
+The largest nonzero level contributing to \eqref{fd:eq:G}
+has $q_j\le2M k_e$. Hence by the geometric series
+$G_e(W)\le C\eps^{-C_1\xi}k_e^\tau$. This also bounds
+$g_e(W)$ with a larger constant, using the first inequality
+in \eqref{fd:eq:kernel} in the norm $\sup_e |g_e|/k_e^\tau$.
+In particular for \emph{every} edge, even a large one,
+\begin{equation}\label{fd:eq:betasmall}
+              B_e(W)\le C\eps^{2-C_1\xi}.
+\end{equation}
+This verifies the smallness requirement of
+\cref{fd:lem:fillcost}, uniformly in $n$. It also makes
+$s_0\sum_{e:\,i\in J_e}\lambda_e g_e(W)$ arbitrarily
+small on small edges.
+
+To sum \eqref{fd:eq:gavg} over all windows, at any level $j$
+with a stop on the branch of $W$ the corresponding listed
+region $V_j(W)$ has more than $q_j/2$ incident tests of
+the edge. Every such edge has $k_e\ge q_j/(2M)$. By
+\eqref{fd:eq:charge} the sum of $\lambda_e$ for these edges
+across the windows is at most
+\[
+       C\eps^2 n\min(R_j,n)^d q_j^{-2p-1}.
+\]
+Indeed charge each test of the region and divide by
+$q_j/2$. A stop at level $j$ contributes at most
+$C\eps^{-C_1\xi}q_j^{C_1\sigma}$ to $G_e(W)$, including
+all lower levels. Our choice of powers therefore gives
+\begin{equation}\label{fd:eq:gfull}
+            \sum_{\text{windows}}\sum_{e\ {\rm small}}\lambda_e g_e(W)
+                  \le C_K\eps^{2-C_1\xi} n .
+\end{equation}
+For large edges the common set and the same counting
+argument give
+\begin{equation}\label{fd:eq:glarge}
+             \sum_{\text{windows}}\sum_{e\ {\rm large}}\lambda_e
+                   \le C_\alpha \eps^2 n^{d-2p}.
+\end{equation}
+
+\subsubsection{Comparison through one window}
+
+Within the window $0\le t\le T$ use $\Phi(z)$ with
+\begin{align}
+ z_W={}& z_W^{\rm past}+
+    \sum_i b_i(W)x_i\left(D(t)+\sum_{e:\,i\in J_e}w_e r_e\right)
+                         \nonumber\\
+      &+A\sum_{e\ {\rm small}}\lambda_e g_e(W)
+                    \big(T-t-\log r_e\big),
+               \qquad b_i(W)=\ind_{\{i\in W\}}+\beta_i(W).
+ \label{fd:eq:score}
+\end{align}
+The first term comprises the counts on completed windows
+and constants charged for subsequent windows. It depends
+only on records, so it commutes with every current
+Hamiltonian. We will take $A$ sufficiently large depending
+only on $T,\gamma$, then $B$ sufficiently large depending on
+these and $A$. The earlier smallness conditions on $\eps$
+are imposed after both choices.
+
+Add to $\Phi$ a scalar for large edges,
+\[
+             Z=\frac{A}{n}\sum_{e\ {\rm large}}
+                      \lambda_e(-\log r_e).
+\]
+Write $P=\Phi(z)$ and $m_e$ for $P$ with $J_e$ cleared.
+The next estimates are conditional on the current record.
+Inequalities for diagonal observables may be averaged
+against the squared vector in every label sector.
+
+\paragraph{Hamiltonian contribution.}
+Fix the exterior labels of $J_e$. Their sectors are invariant
+under $H_e$. Write $\Delta_e=P-m_e\ge0$ on this subspace,
+and let $D_e^*$ be the greatest ratio $\Delta_e/q_e$ where
+$q_e>0$, using zero for an empty set. Since the ratio
+bounds $\Delta_e^2$ by $D_e^* q_e\Delta_e$ and $m_e$ is
+constant on the subspace, the commutator has expectation
+in a vector $\psi$ of absolute value at most
+\begin{equation}\label{fd:eq:oplocal}
+       2 h_e\norm\psi\norm{\Delta_e\psi}
+          \le c_*\gamma w_e r_e\langle q_e\Delta_e\rangle_\psi+
+                     C_*\frac{\lambda_e}{r_e}D_e^*\norm\psi^2.
+\end{equation}
+The expectation here is unnormalized. Choose $c_*>0$ small
+as specified below. For small edges, by \cref{fd:lem:fillcost}
+the ratio maximum is bounded at \emph{each} label of the
+subspace by $C_H\phi'(F)\E_\pi g_e$. Thus the second term
+can be charged to the expectation of this diagonal bound
+with the same prefactor. For large edges the bound is
+$2H/n$ by $\phi'\le 1/n$, since changing $l$ bits increases
+any leaf from its cleared value by at most $2H l$.
+We use $\langle\cdot\rangle_\psi$ to sum the resulting
+bounds over the exterior sectors as well.
+
+\paragraph{Change at a mark.}
+Consider one mark of test $i$ at the current label.
+It has rate $\gamma x_i$. First apply the logarithmic
+increments in the small-edge sum in \eqref{fd:eq:score}.
+The increment at a leaf is
+\[
+          A(\log2)\sum_{e\ {\rm small}:\,i\in J_e}
+                                      \lambda_e g_e(W).
+\]
+Its product with $s_0$ is at most one for small $\eps$.
+The resulting increase of $P$ is bounded above by $e^2$
+times the derivative in this direction at the original
+scores, by the bounded derivative ratio. Let $P^+$ denote
+the score after just this increase, and $\Delta_e^+$
+its difference from clearing $J_e$ with the same increased
+constants. Integrating the derivative comparison along
+the line from cleared to original labels gives
+$\Delta_e^+\ge e^{-2}\Delta_e$.
+
+The remaining change halves $r_e$ for all $e$ incident
+to $i$ in the linear label part of \eqref{fd:eq:score}.
+At each leaf the decrease is at least the sum of the
+decreases for clearing $J_e$, multiplied separately by
+$w_e r_e/(2H)$, since each current coefficient of $b_j x_j$
+is at most $H$. These multipliers sum to at most one by
+\eqref{fd:eq:charge}. By monotonicity and convexity, $P^+$
+therefore decreases by at least
+\[
+                \sum_{e:\,i\in J_e}\frac{w_e r_e}{2H}
+                                            \Delta_e^+ .
+\]
+This is an estimate for a simultaneous change, with no
+assumption of independent clocks at the different edges.
+After summing the rates, the decrease pays the first
+term of \eqref{fd:eq:oplocal} with $c_*=e^{-2}/(2H)$.
+
+\paragraph{Continuous part.}
+Since $D'=-2$ and $\dot r_e=1-r_e$, the derivative of
+the linear label part is at most $-\sum_i b_i(W)x_i$
+at each leaf. It pays the log increments at small edges
+calculated above, because
+\[
+       \sum_i\beta_i(W)x_i =
+              B\sum_{e\ {\rm small}}\lambda_e g_e(W) q_e
+\]
+and $B$ can be taken at least $e^2 A\gamma\log 2$.
+The derivative of $T-t-\log r_e$ is $-1/r_e$.
+For $A$ large enough this pays the second term of
+\eqref{fd:eq:oplocal} at all small edges. For large edges
+the derivative of $Z$ similarly supplies $-A\lambda_e/(n r_e)$,
+with the remainder $A\lambda_e/n$ per edge. The log
+increments of $Z$ at marks cost
+$A\gamma(\log2)\lambda_e q_e/n$ per unit time.
+By \cref{fd:lem:mean} their total expected rate and that
+of the remainder are bounded by
+\[
+                      \frac Cn\sum_{e\ {\rm large}}\lambda_e .
+\]
+The preliminary mean estimate is applied to the actual
+state, without any weight from $P$. This is where it is
+useful that $Z$ was added outside $\Phi$.
+
+Scheduled reads preserve the labels, including as tests
+open and close. All differentiations are justified as in
+\cref{fd:sec:age}. At the end of the window $Z$ and the
+extra small-edge scores are nonnegative, and each
+coefficient of a test of $W$ is at least one. At the
+beginning $Z=0$ and all its tested labels are zero.
+Consequently we may bound the expectation of the final
+score, using just the ordinary counts on this window, by
+the expectation of the initial score with
+$A T\sum_{e\ {\rm small}}\lambda_e g_e(W)$ added to each
+leaf, plus $C T\sum_{e\ {\rm large}}\lambda_e/n$ as a
+scalar error.
+
+\begin{proof}[Completion of the proof of \cref{fd:thm:overlap}]
+On the event that a walk contains at least $\delta n$
+failed tests, the score with the final ordinary counts
+is at least $\delta/2$. Iterate the comparison backwards
+over windows, using \eqref{fd:eq:gfull} and \eqref{fd:eq:glarge}.
+The scalar error is at most $C\eps^2 n^{d-1-2p}$.
+The score at preparation has leaf values at most
+$C_K\eps^{2-C_1\xi} n$.
+
+The excess of $F$ over the greatest leaf is at most
+\[
+      C n\left(\frac1{s_0}+
+             \sum_{j=0}^J
+             \frac{\ind_{\{R_j<n\}}}{s_{\min(j+1,J)}R_j}\right).
+\]
+Indeed at each node add the log number of children divided
+by the slope, using the list bound at the level below it.
+The parentheses are bounded by $1/a_0+C_\nu/(K a_0)$
+up to a constant. Choose $a_0$ and $K$ large enough, then
+$\eps$ small enough, that $F$ at preparation is at most
+$\delta n/4$. The corresponding $\Phi$ is at most
+$(ns)^{-1}\exp(-s\delta n/4)$. Since
+$\alpha n/2< q_J\le\alpha n$, choosing $\alpha$ sufficiently
+small in terms of $\xi,\sigma,p,\delta$ bounds this by
+$C\eps^2 n^{-2p-2}$. For bounded $n$ before the first
+scale exists use \cref{fd:lem:mean} on the whole common set
+in each window, and \eqref{fd:eq:charge}. This proves the
+required walk probability at every scale. The clock
+exceptions and the sum over scales are unchanged because
+the total norm at a spin is at most $\eps$.
+
+Finally, in the line experiment the two partitions are
+separated by a pause, and each uses $w_e=1$ on disjoint
+supports. For $p>(d-1)/2$ choose $\tau$ with $0<\tau<2p-1$.
+The left side of \eqref{fd:eq:near} is then at most $\eps^2$.
+At the endpoint $p=(d-1)/2$ this argument applies if $d>2$.
+For $d=2$ the disjoint example at equality uses the class
+of \cref{fd:thm:lower}, since \eqref{fd:eq:near} with $\tau>0$
+would exclude that example.
+\end{proof}
+
+\subsection{How often can the groups change?}\label{fd:sec:fast}
+
+At a single instant there may be just one block Hamiltonian
+changing any given spin, but its group can be different at
+the next instant. Under that condition \cref{fd:thm:array} fails
+in the presence of a public record of the previous clock
+times and locations.
+
+\begin{proposition}\label{fd:prop:fast}
+Suppose only that at each instant there is a prescribed
+partition satisfying \eqref{fd:eq:group}, and allow the same
+access to ring times and locations as in \cref{fd:sec:majority}.
+At any fixed $p\ge0$, $\eps>0$, $\zeta>0$, one can take
+the all-zero preparation to all ones with probability
+tending to one in time at most
+\[
+            C_d\eps^{-2}m + m^{2p+1-d+\zeta}
+\]
+for $\eps\le1$. Consequently for $p>d/2$ the worst time
+to a fixed probability of majority failure has exponent
+$2p+1-d$. In the intervening range $(d-1)/2<p<d/2$
+order $m$ time can suffice at fixed strength.
+\end{proposition}
+\begin{proof}
+We use the partial-measurement rotation and directed
+crossing construction of~\crefrange{cf:sec:rotate}{cf:sec:proof}.
+Only one winding per candidate is needed, because the
+local propagation in \cref{fd:sec:lower} starts from any
+directed cycle. Work in each of the $m^{d-2}$ planes
+parallel to the first two axes, using one slope
+$1/(2J+1)$ of that construction. For its coordinates
+$x,y$ the centre lines have transverse coordinate
+$Jx-(J+1)y$ fixed modulo $m$. Since the coefficients
+are coprime, every residue occurs. Their strips have
+half-width $O(B)$ in that coordinate, with
+$B=\lceil(\log m)^A\rceil$ for a fixed sufficiently
+large $A$. Choose $c m/B$ well separated residues in
+each plane. Their supports are disjoint, each of size
+$O(m B)$.
+
+In each trial the weak preparation acts on singletons.
+The large rotation of duration $\tau=m^{-\alpha}$ then
+uses just the disjoint strips as blocks, with
+$N\ge c m^{d-1}/B$ alternatives. Unused sites can be
+singleton blocks. Use
+\[
+          h=\min\{c'\eps(m B)^{-p},1/(\sqrt N\tau)\}.
+\]
+This obeys \eqref{fd:eq:group} instantaneously. In the cited
+construction every measured variable is retired using
+the locations of past rings. On sets read during the
+pulse the branch laws agree, except on clock schedules of
+probability $o(1)$ excluded in that proof. The probability
+of a nonzero label on the good schedules is exactly
+$\sin^2(\sqrt N h\tau)$ and the corresponding single
+winding succeeds except for a relative $o(1)$ loss.
+The bounds there were uniform over the initial string,
+and the Hamiltonians preserve previously occupied cycles.
+Taking $2\alpha<\zeta$ and repeating this trial as in
+\cref{sec:cf} gives a directed cycle with probability
+tending to one in the second time term, with a constant
+multiple of $\log m$ time allowed from the first term
+when needed. Complete the experiment with the singleton
+pulses above. For $p>d/2$ the lower bound on time follows
+from the upper error estimate in~\cref{sec:cf}, since
+\eqref{fd:eq:group} at each instant implies its pointwise
+sum bound.
+\end{proof}
+
+The first detection estimate also allowed a controller to
+learn previous clock times. Its restriction is that there
+be no second interaction changing the same tested variables
+while the original comparison is pending. A local preparation
+and a subsequent collective rotation within one comparison
+interval violate this restriction. For partitions changing
+arbitrarily fast with no access to the clocks, the example
+does not determine the optimal exponent.
+
+\subsection{Finite results in Lean}\label{fd:sub:9}
+
+The accompanying Lean 4 project proves estimates for both
+ways of counting failures. In the namespace
+\texttt{Gacs.Detection}, \texttt{first\_reads} integrates
+the vector at the first insertion in each group, given
+the amplitude support and the equations for sector masses.
+The estimate for a sequence of contractions and time windows
+is \texttt{Run.waiting}. The summation for a convergent
+expansion is \texttt{expansion}.
+
+For the second method, \texttt{Cut.joint} proves the drift
+inequality from the norm and skew symmetry of the generators
+on real coordinates and preservation of the other counts.
+Given the absolutely continuous evolution equation for
+the expected product, \texttt{moments} gives the bound in
+\cref{fd:thm:all} with a separate time for each group.
+For overlapping terms, \texttt{Generator.interaction} proves
+the operator bound using a ratio constant on each sector,
+and \texttt{clearing} proves the simultaneous decrease
+from a monotone supporting functional. The derivation
+of the sector and record equations for the physical model
+and the construction of the scores for walks are analytic
+arguments here.
+
+In the namespace \texttt{Gacs.Growth}, \texttt{Pulse.protect}
+and \texttt{PulseStep.fills} prove the protection and
+subsequent growth from a line on the square torus, given
+the probability bound at each advance. The pulse
+implementation and the other dimensions are treated
+in \cref{fd:sec:lower}.
+\endgroup

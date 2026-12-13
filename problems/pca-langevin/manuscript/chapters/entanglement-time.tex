@@ -1,0 +1,1111 @@
+\begingroup
+\newcommand{\mi}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\renewcommand{\dd}{\mathrm d}
+\renewcommand{\cD}{\mathcal D}
+\renewcommand{\cS}{\mathcal S}
+\newcommand{\eb}{\mathrm{ref}}
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\full}{\mathrm{full}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\op}[1]{\lVert#1\rVert_\infty}
+\section{Entanglement lifetimes under local depolarization}\label{sec:et}
+
+\subsection{Which entanglement disappears?}\label{et:sec:results}
+
+A single depolarizing qubit eventually forgets enough information
+that it cannot be entangled with any reference. Applying such a
+channel independently to many qubits also makes their joint
+state fully separable~\cite{ga}. Now let the spins interact.
+Even if the total Hamiltonian is small, one term could affect the
+whole system. We ask how the answer depends on the number of
+spins acted on at once.
+
+In the Schr\"odinger picture consider
+\begin{equation}\label{et:eq:model}
+ \dot\rho=\sum_{x=1}^n(\mathcal U_x-\id)\rho-i[H(t),\rho],
+ \qquad H(t)=\sum_{\varnothing\ne X\subseteq [n]} H_X(t).
+\end{equation}
+Here $\mathcal U_x$ replaces qubit $x$ by $\mi/2$ independently
+of everything else, $H_X$ is supported on $X$, and the terms
+are Hermitian and piecewise continuous. There is no restriction
+on the geometry of $X$. The single-spin channel at time $t$
+without the Hamiltonian is
+$\cD_t=\mathcal U+e^{-t}(\id-\mathcal U)$.
+All logarithms are natural. For a nondecreasing $w(k)\ge1$ write
+\begin{equation}\label{et:eq:weight}
+ \|H\|_w=\sup_{x,s\ge0}\sum_{X\ni x} w(|X|)
+        \int_s^{s+1}\op{H_X(t)}\,\dd t,\qquad
+ a_*=\liminf_{k\to\infty} k^{-1}\log w(k).
+\end{equation}
+The bound is on the displayed interaction. We allow multiple
+terms on one support, summing their costs.
+
+There are three different experiments.
+\begin{enumerate}
+\item[\textup{R.}] Initially the spins may be entangled with any
+reference system. Does the channel break all entanglement between
+the reference and the collection of spins?
+\item[\textup{B.}] For every initial spin state, is the output
+separable across every bipartition of the spins? The decomposition
+can depend on the partition.
+\item[\textup{S.}] For every initial spin state, is the output a
+mixture of product states on the individual spins?
+\end{enumerate}
+A uniform guarantee means there exist $T<\infty$ and $\eps>0$
+such that the answer is yes at every $t\ge T$, for every $n$
+and all interactions with $\|H\|_w\le\eps$.
+
+\begin{theorem}[Strength and number of spins]\label{et:thm:tails}
+The necessary and sufficient conditions for a uniform guarantee are
+\[
+\begin{array}{c|c}
+ \text{experiment}&\text{condition}\\ \hline
+ \mathrm R & a_*>0\\
+ \mathrm B & a_*>\tfrac12\log 2\\
+ \mathrm S & a_*>\tfrac12\log 3 .
+\end{array}
+\]
+In B and S the respective conclusion holds also with a reference
+as one additional party, for arbitrary joint input. B extends to
+every partition into a fixed bounded number of groups, with $T$
+and $\eps$ allowed to depend on this bound. When the condition
+fails, counterexamples at every prescribed $t>0$ can be taken
+time independent with $\sum_X w(|X|)\op{H_X}$ arbitrarily small.
+The initial spin state for the B and S counterexamples is a product.
+\end{theorem}
+
+For instance, if $\frac12\log 2<a_* \le\frac12\log 3$, weak
+interactions can leave a state outside the convex hull of products
+even after all bipartitions have become separable. Here one can
+use the very same evolution and time for both assertions, by
+making the counterexample at a time past the B guarantee.
+Separability across every bipartition does not require the
+corresponding convex decompositions to agree.
+
+The first threshold is also a distinction between a bounded time
+and a growing one. Write $t_{\rm EB}$ for the first time at which
+the channel from time zero breaks all entanglement with references.
+This property persists under later evolution on the spins.
+
+\begin{theorem}[Finite-size times]\label{et:thm:log}
+For \eqref{et:eq:model} with arbitrary Hamiltonians,
+\[
+                         t_{\rm EB}\le 2\log n+O(1).
+\]
+There are time-independent examples on $n$ qubits with
+$t_{\rm EB}\ge\log n-O(\log\log n)$ for which the sum of term
+norms tends to zero faster than every inverse power of $n$.
+More generally for $w(k)=\exp(c k^\alpha)$, $c>0$ and
+$0<\alpha<1$, one can have $\sum_Xw(|X|)\op{H_X}\to0$ and
+\[
+              t_{\rm EB}\ge(1-\alpha)\log n-O(\log\log n).
+\]
+\end{theorem}
+
+Pastawski, Kay, Schuch and Cirac~\cite{pk} obtained logarithmic
+bounds for the operational problem of protecting quantum
+information and constructed a protecting Hamiltonian. The lower
+bounds here concern an exact property of a channel, which can be
+tested even by postselection on an extremely rare result. With
+our weak Hamiltonians the channel can be extremely close in
+diamond norm to one that already breaks entanglement. In
+\cref{et:sec:read} we quantify the cost of postselection and give
+the sharp leading time $\tfrac12\log n$ for a classical bit read
+with fixed advantage, allowing arbitrary Hamiltonians.
+
+\paragraph{Published inputs.}
+We use King's hypercontractivity theorem for qubit depolarization
+\cite[Corollary 2]{king}, the separable balls of Gurvits and
+Barnum~\cite{gb1,gb2}, and the usual monotonicity of quantum
+relative entropy under channels for the readout bound.
+Their normalizations are specified below. The examples and
+the comparison of local perturbations are derived here.
+
+\subsection{Two bounds for a noisy interval}\label{et:sec:smooth}
+
+Use normalized trace $\tr=\Tr/2^m$ on $m$ qubits and normalized
+Schatten norms $\norm{A}_p=(\tr |A|^p)^{1/p}$. Hermitian
+matrices form a real Hilbert space for $p=2$. The Pauli strings
+$P$ are orthonormal, and $\cD_t^{\otimes m}$ multiplies a string
+of weight $j$ by $e^{-tj}$, with multiplicity $\binom mj3^j$.
+
+Consider a product of independent depolarizing evolutions with total
+duration $T$, interspersed with Hermiticity preserving linear maps
+contractive in all these norms and with adjoints having the same
+property. This includes unitary conjugations. It also includes
+normalized insertions of perturbations, since
+\[
+     \norm{[H,A]}_p\le 2\op H\norm A_p
+\]
+and the adjoint satisfies the same estimate.
+
+\begin{lemma}[Smoothing and singular values]\label{et:lem:smooth}
+Let $\Phi$ be such a product on $m$ spins.
+\begin{enumerate}
+\item For $p>1$ and $q=1+(p-1)e^{2T}$,
+$\norm{\Phi(A)}_q\le\norm A_p$. In particular the norm from
+$2$ to $\infty$ is at most $\exp(m\log 2/(1+e^{2T}))$.
+\item The sum of its Hilbert-space singular values is at most
+$(1+3e^{-T})^m$. If all intervening maps preserve identity and
+trace, the bound on the traceless space is $(1+3e^{-T})^m-1$.
+\end{enumerate}
+Both conclusions hold also for continuous Hamiltonian evolution
+as in \eqref{et:eq:model}.
+\end{lemma}
+\begin{proof}
+Use King's inequality for each depolarizing interval, advancing
+the exponent by the indicated formula. The intervening maps
+contract at the current exponent. For the last step use
+$\op A\le 2^{m/q}\norm A_q$.
+
+For the singular-value assertion, the product of the $j$ largest
+singular values is the norm of the $j$th exterior power, as is
+seen from a singular value decomposition. By submultiplicativity
+it is bounded by the product for $\cD_T^{\otimes m}$, since the
+order of the diagonal multipliers is the same on each interval.
+For two decreasing lists of log singular values $u_i,v_i$ with
+these partial-sum inequalities,
+$\sum_i(u_i-a)_+\le\sum_i(v_i-a)_+$ by maximizing over
+prefixes. Integrate against $e^a\,\dd a$ to obtain the sum bound,
+with zero singular values allowed as $-\infty$.
+The argument restricts to the traceless subspace when it is
+invariant and orthogonal to a fixed identity. Finally the
+alternating products of the Hamiltonian and dissipative
+evolutions converge to the continuous evolution by first-order
+expansion on a time subdivision at fixed volume.
+\end{proof}
+
+Associate to $\Phi$ its Choi matrix in the normalization
+\begin{equation}\label{et:eq:choi}
+          J(\Phi)=\sum_P P^{\mathsf T}\otimes\Phi(P).
+\end{equation}
+This is $4^m$ times the output on a normalized maximally
+entangled pair. The identity matrix corresponds to complete
+depolarization. A decomposition into positive factors on input
+and output gives a measure-and-prepare map by
+$\Phi(A)=\tr_{\rm in}[(A^{\mathsf T}\otimes\mi)J(\Phi)]$.
+For trace preserving maps the effects sum to identity, using
+ordinary trace to express probabilities. If the output factors
+are themselves separable on some partition, every output
+including a reference admits that partition with the reference
+as an extra party.
+
+Split the product into a first interval of length $s$, a middle
+of length $u$ and a last interval of length $s$, $2s+u=T$.
+Write a singular value decomposition in the middle. Applying the
+adjoint of the first interval to its right singular vectors and
+the last interval to its left singular vectors gives
+\begin{equation}\label{et:eq:smooth}
+ J(\Phi)=\sum_i \lambda_i A_i^{\mathsf T}\otimes B_i,\quad
+ \sum_i\lambda_i\le(1+3e^{-u})^m,\quad
+ \op{A_i},\op{B_i}\le \exp\!\left(\frac{m\log 2}{1+e^{2s}}\right)
+\end{equation}
+with Hermitian factors. For actual unital trace preserving
+evolution we can remove the identity term and subtract one from
+the sum bound. If the remaining
+$\sum_i\lambda_i\op{A_i}\op{B_i}$ is at most one, the Choi
+matrix is separable across input and output. Indeed, for Hermitian
+contractions $A,B$,
+\[
+  \mi\otimes\mi\pm A\otimes B
+   =\tfrac12\sum_{\sigma=\pm1}
+    (\mi+\sigma A)\otimes(\mi\pm\sigma B).
+\]
+Use $s=\tfrac12\log n$ and $u=\log n+\log 30$ for $m=n$.
+The norm product in \eqref{et:eq:smooth} is at most $4$, and the
+remaining sum is at most $e^{1/10}-1<1/4$. This proves the upper
+bound in \cref{et:thm:log}.
+
+\subsection{Small interactions on many overlapping sets}\label{et:sec:small}
+
+For each experiment fix the output partition, a single group
+in R. Write $\cS_F$ for the closed cone of positive sums of
+products on the input party and on the output groups restricted
+to the spins of $F$. Closedness follows by normalizing each
+nonzero term to trace one and using compactness of the convex
+hull. The cones are preserved by tensor products on disjoint
+spin sets and by tracing out spins on both sides. We use the
+order $A\preceq B$ when $B-A\in\cS_F$, and
+$A\preceq_\pm B$ when both $A$ and $-A$ are below $B$.
+
+Let $g$ equal $0,\frac12\log 2,\frac12\log 3$ in R, B, S,
+respectively. For any Hermitian output matrix $B$ on $m$ spins,
+\begin{equation}\label{et:eq:balls}
+   \mi\pm B \text{ are separable on the output partition if }
+     C_0 e^{gm}\op B\le1 .
+\end{equation}
+For R use $C_0=1$. In B, with at most $l$ groups, the
+Gurvits--Barnum ball~\cite{gb1} allows ordinary Frobenius norm
+at most $2^{1-l/2}$ for $l\ge2$. Use $C_0=2^{l/2}$ and the
+bound $2^{m/2}\op B$ on that norm. In S the improved qubit
+ball~\cite[Theorem 1]{gb2} allows Frobenius norm at most
+$\sqrt{2^m/(3^{m-1}+1)}$ for $m\ge2$, so $C_0=1$ works.
+One spin follows directly by positivity. The constants in
+\eqref{et:eq:balls} do not depend on the sizes of the groups.
+
+\begin{lemma}[A local order bound]\label{et:lem:order}
+Use the product in \cref{et:lem:smooth} on $m$ spins, with total
+duration $T$ and with all insertions contractive as there.
+Let $J_0(F)=J(\cD_T^{\otimes m})$, $|F|=m$. Then for $T>\log 3$
+\begin{equation}
+   J(\Phi)\preceq_\pm C_0\exp[(g+\eta(T))m]\, J_0(F),\qquad
+   \eta(T)=\log(1+3e^{-T/2})+
+   \frac{2\log 2}{1+e^{T/2}}-\log(1-3e^{-T}).\label{et:eq:oneblock}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \eqref{et:eq:smooth} with $s=T/4$ and $u=T/2$. The two-sign
+identity below that equation with the output ball
+\eqref{et:eq:balls} gives
+$A^{\mathsf T}\otimes B\preceq_\pm
+ C_0e^{gm}\op A\op B\,\mi$. For one spin the reference matrix
+is identity plus three terms $e^{-T}P^{\mathsf T}\otimes P$,
+$P=X,Y,Z$. Thus $J_0(\{x\})\succeq(1-3e^{-T})\mi$ even in
+the finest partition. Tensor the lower bounds on the reference
+to obtain \eqref{et:eq:oneblock}.
+\end{proof}
+
+We now give a version of the deletion argument
+of~\cref{eb:sec:sign} in this order. It avoids a penalty
+in the number of unaffected spins. Let each mark $i$ have
+nonempty support $F_i$, write $F(A)=\bigcup_{i\in A}F_i$,
+and let $W(A)$ be a Hermitian matrix on the input and output
+of $F(A)$, with $W(\varnothing)=1$. Suppose
+\[
+ W(A\cup B)=W(A)\otimes W(B)\quad
+      (F(A)\cap F(B)=\varnothing),\qquad
+ W(A)\preceq_\pm\left(\prod_{i\in A} b_i\right)J_0(F(A)).
+\]
+Here $b_i\ge0$ and the reference matrices are products of
+one-spin-pair matrices of positive trace in the cone.
+Write $\widehat W(A)$ for $W(A)$ tensored with the reference
+on the complement.
+
+\begin{lemma}[Summing in the separable cone]\label{et:lem:cone}
+Let $r_i\in[0,1/2]$, $c_{ij}\ge1$ satisfy
+\[
+ b_i\prod_j c_{ij}\le r_i,\qquad
+ 1+r_j\le c_{ij}(1-r_j)\quad\text{if }F_i\cap F_j\ne\varnothing .
+\]
+Then $Z(L)=\sum_{A\subseteq L}\widehat W(A)$ belongs to the cone
+for any finite set $L$ of optional marks. For $j\notin L$,
+\[
+ (1-r_j) Z(L)\preceq Z(L\cup\{j\})\preceq(1+r_j)Z(L).
+\]
+\end{lemma}
+\begin{proof}
+In addition to membership of $Z(L)$ prove for $A\cap L=\varnothing$
+\[
+   \sum_{B\subseteq L}\widehat W(A\cup B)
+     \preceq_\pm K(A,L)Z(L),\qquad
+   K(A,L)=\prod_{i\in A}\left(b_i\prod_{j\in L}c_{ij}\right).
+\]
+For $L=\varnothing$ this is the local hypothesis.
+For $j\in L$ put $L'=L\setminus\{j\}$. By induction with
+$A=\{j\}$ on $L'$ we get the two deletion bounds and hence
+membership of $Z(L)$. If $F(A)$ misses $F(L)$, write
+$Z(L)=J_0(F(A))\otimes Z'$. The second factor belongs to
+the smaller cone by partial trace and division by the reference
+trace. The forced sum is $W(A)\otimes Z'$, giving the result.
+Otherwise choose $j\in L$ meeting $F(A)$. Split by absence
+or presence of $j$, obtaining by induction the two-sided
+order bound with right hand side
+\[
+ [K(A,L')+K(A\cup\{j\},L')] Z(L')
+  \preceq (1+r_j) K(A,L') Z(L')
+  \preceq (1-r_j) K(A,L) Z(L')
+  \preceq K(A,L) Z(L).
+\]
+All comparisons used only cone addition, positive scaling,
+and tensor products on disjoint sets.
+\end{proof}
+
+In the Lean calculation~\cite{lean},
+\texttt{Gacs.LocalWeights.Control.cone\_deletion} proves the
+two order inequalities, and
+\texttt{Gacs.LocalWeights.Interaction.sum\_mem} takes an
+exponential bound on a support union. To match its linear
+replacement maps, trace out both sides on $F(A)$, divide by
+the reference trace there, then put back either the reference
+or $W(A)$. On elements of the cone the required two-sided
+bound follows by tensoring the local inequality with the
+positive partial trace.
+
+\begin{proof}[Sufficiency in \cref{et:thm:tails}]
+Take $a_*>g$. Choose $\lambda>0$ and $T>\log 3$ so large
+in time and small in $\lambda$ that $g+\eta(T)+\lambda<a_*$.
+Approximate the evolution on an interval of length $T$ by
+alternating independent depolarization on small time slices
+$I$ with the factors
+$\id+D_i$ where
+$D_i=-i[\int_I H_X(t)\,\dd t,\cdot]$, $F_i=X$.
+For fixed volume and time these approximants converge, since
+the error per slice is $O(|I|^2)$ and the product norm stays
+bounded. We need no positivity of the individual factors.
+
+Expand in the chosen differences. On spins untouched by the
+chosen set $A$, the result is the reference channel, and on
+$F(A)$ write $W(A)$ for the Choi matrix. These terms factor
+on disjoint supports. On dividing each $D_i$ by
+$d_i=2\int_I\op{H_X(t)}\,\dd t$ we are in
+\cref{et:lem:order}, with zero terms omitted. Therefore the local
+order hypothesis holds with
+\[
+ b_i=C_0d_i e^{(g+\eta(T))|F_i|},
+ \qquad r_i=b_i e^{\lambda |F_i|}.
+\]
+Indeed $|F(A)|\le\sum_{i\in A}|F_i|$ and $C_0\ge1$.
+There is a constant $C_1$ such that
+$e^{(g+\eta(T)+\lambda)k}\le C_1 w(k)$ for every $k$.
+It follows that
+$\delta=\max_x\sum_{i:\,x\in F_i} r_i$ is at most
+$2C_0C_1\lceil T\rceil\eps$.
+Take this below $\min(1/2,\lambda/4)$ and set
+$c_{ij}=\exp(4r_j|F_i\cap F_j|)$.
+The two conditions of \cref{et:lem:cone} follow from
+$\prod_jc_{ij}\le e^{4\delta|F_i|}$ and
+$1+r\le(1-r)(1+4r)$ for $0\le r\le1/2$.
+The full approximating Choi matrix therefore belongs to
+the cone. Pass to the limit by closedness and use the last
+interval of length $T$ for all longer times.
+\end{proof}
+
+\subsection{A rare test of entanglement with a reference}\label{et:sec:rare}
+
+We next prove the lower time bounds and necessity in R. We give
+a time-independent Hamiltonian with a particularly simple spectrum.
+Its terms commute. Four data spins interact with $L$ disjoint
+groups of $k$ additional spins, called flags. Write $X,Y,Z$ for
+the Pauli matrices and use the projector
+\[
+       P=\tfrac14(\mi+X^{\otimes4})(\mi+Z^{\otimes4})
+\]
+on the data. The stabilizers commute and $P$ has rank four.
+Start with a maximally entangled pair between a qubit reference
+and a two-dimensional subspace of $P$, and with all flags in
+$\ket0$. Use
+\begin{equation}\label{et:eq:flags}
+    H=\theta\sum_{j=1}^L P\otimes X^{\otimes k}_{j},
+      \qquad n=4+kL,\quad\theta>0 .
+\end{equation}
+At the end at time $T$, keep just the outcome with data in $P$
+and every flag in $\ket1$. The operation is local to the array,
+so a conditionally entangled result certifies entanglement before
+the test.
+
+The depolarizing generator on a data spin is equivalently
+$\sum_{\sigma=X,Y,Z}(\sigma\,\cdot\,\sigma-\id)/4$.
+Condition on the rate-three Poisson process of all data jumps
+and their Pauli labels. These jumps move the data between the
+four joint eigenspaces of the stabilizers. Every individual
+jump changes at least one eigenvalue. Between jumps the data are
+unchanged and the flag Hamiltonians are on precisely when both
+eigenvalues are positive. In fact, on each eigenspace $P$ is a
+scalar, so the conditional state factors between data with
+reference and the $L$ flag groups at all times. Write
+$G\subseteq[0,T]$ for the times with Hamiltonians on. The
+conditional probability of all the required flag readings is
+$f(G)^L$ for a single-group probability $f(G)$.
+
+\subsubsection{The response of one flag group}
+
+Set
+\[
+ v=e^{-T},\quad p=(1+v)/2,\quad q=(1-v)/2,\quad
+ b(u)=(e^{-u}+v)/2,\qquad
+ J(G)=\int_G\int_G b(|s-t|)^k\,\dd s\,\dd t .
+\]
+\begin{lemma}\label{et:lem:flag}
+For every such $G$,
+\begin{equation}\label{et:eq:flag}
+ |f(G)-\theta^2 J(G)|
+ \le q^k(1+\theta^2 T^2)+(2\theta T)^4 e^{2\theta T}p^k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand in the flag Hamiltonian, taking left and right multiplications
+by the product of $X$'s separately. On each flag the initial
+matrix is $(\mi+Z)/2$. The identity part alternates between
+$\mi$ and $X$ at successive insertions. It is damped by
+$e^{-A}$, where $A$ is the total time during which an odd number
+of insertions have already occurred. The $Z$ part always has
+trace zero, and hence is damped by $v$. With an odd total number
+the final diagonal vanishes. For an even number, with $r$ left
+multiplications, the scalar on a single flag is
+\[
+                 (e^{-A}-(-1)^r v)/2 .
+\]
+The sign follows by commuting $Z$ through the left
+multiplications. All $k$ flags have the same history, so one
+takes its $k$th power. With no insertion the answer is $q^k$.
+Two insertions on the same side have absolute scalar at most
+$q$ per flag. One on either side gives the positive coefficient
+$(-i\theta)(i\theta)$ and scalar $b(|s-t|)$. The two orders
+give the full square $G\times G$. All orders at least four have
+absolute scalar at most $p$ per flag, with ordered integral and
+side choices bounded at order $l$ by $(2\theta T)^l/l!$.
+\end{proof}
+
+For $k\ge 2/T$, $T$ bounded away from zero and $T=O(\log k)$,
+put
+\[
+  d_k=\frac{1}{kT}+kT e^{-k/4}
+     +\frac{k}{T}\left[\theta^{-2}(q/p)^k+\theta^2 T^4\right] .
+\]
+Suppose $\theta T\le1$ and $d_k=o(1)$. Uniformly in $G$,
+\begin{equation}\label{et:eq:loss}
+ f([0,T])>0,\qquad
+ \frac{f(G)}{f([0,T])}
+       \le \exp\!\left(Cd_k-\frac{|[0,T]\setminus G|}{T}\right).
+\end{equation}
+Indeed, let $B=\int_0^T b(u)^k\,\dd u$ and
+$D=\int_0^T u b(u)^k\,\dd u$.
+We have $B\ge c p^k/k$, by $b(u)/p\ge e^{-u}$. Also
+$b(u)/p\le e^{-\min(u,1)/4}$, so
+$D\le C p^k(k^{-2}+T^2e^{-k/4})$.
+Now $J(G)\le 2B|G|$ and $J([0,T])=2(TB-D)$.
+Divide \eqref{et:eq:flag} by $2\theta^2 TB$. The resulting
+error and $D/(TB)$ are $O(d_k)$. The ratio is at most
+$|G|/T+O(d_k)$, which implies \eqref{et:eq:loss}.
+
+\subsubsection{Which histories pass?}
+
+\begin{lemma}\label{et:lem:return}
+If $L/T>3$, the total success probability from histories with
+at least one data jump divided by that from no data jump is
+bounded above by
+\begin{equation}\label{et:eq:return}
+       \exp(C Ld_k)\left[\exp\left(\frac{9T}{L/T-3}\right)-1\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+The no-jump probability with the required flag result is
+$e^{-3T}f([0,T])^L$. In the ratio, \eqref{et:eq:loss} charges the
+time away from the code at rate $r=L/T$. To pass the final data
+test each departure must return. Decompose the jumps into excursions
+starting with a departure and ending at the first subsequent return.
+Each has at least two jumps. After dividing by the no-jump
+probability the ordered time densities carry a factor three
+per jump. We may bound the total probability of compatible
+Pauli labels by one for each proposed excursion pattern.
+For an excursion with $j\ge2$ jumps the $j-1$ gaps are spent
+away from the code. Extending each gap integral to the half-line
+costs at most $3^j/r^{j-1}$ including the jump rates. The sum
+over $j$ is $9/(r-3)$. For $l$ excursions the ordered start
+times have volume at most $T^l/l!$, after dropping the constraints
+of not passing the next start or the endpoint. Sum over $l\ge1$.
+\end{proof}
+
+Whenever \eqref{et:eq:return} is less than one, the accepted state
+has overlap greater than $1/2$ with the initial entangled pair,
+since no data jump leaves it exactly unchanged. No product
+state with the reference can have this overlap. This argument
+makes no claim of a large success probability.
+
+\begin{proof}[Necessity in R and the lower bounds in \cref{et:thm:log}]
+For any fixed $T>0$, take $L$ large enough that the square
+bracket in \eqref{et:eq:return} is less than $1/2$. When $a_*=0$,
+choose a subsequence along which $\log w(k+4)=o(k)$ and set
+$\theta=e^{-\beta k}$ for fixed
+$0<2\beta<\log(p/q)$. Then $Ld_k\to0$ and
+$L\theta w(k+4)\to0$, proving necessity.
+
+For growing times take $L=\lceil(\log k)^3\rceil$. First set
+\[
+       \theta=e^{-(\log k)^2},\qquad
+       T=\log k-3\log\log k .
+\]
+Since $(q/p)^k\le e^{-2ke^{-T}}$, one has $Ld_k\to0$ and
+$T^2/L\to0$. For the stretched exponential weight take
+\[
+       \theta=e^{-2c(k+4)^\alpha},\qquad
+       T=(1-\alpha)\log k-2\log\log k .
+\]
+The same limits hold and $L\theta w(k+4)\to0$.
+In both cases \eqref{et:eq:return} tends to zero. For arbitrary
+large $n$ take the largest $k$ with $4+kL\le n$ and leave the
+other spins uncoupled. Then $\log k=\log n-O(\log\log n)$.
+\end{proof}
+
+The accepted pair can also be certified by a negative partial
+transpose across the reference cut. The partial transpose of
+its target rank-one projection has largest eigenvalue $1/2$,
+since on its two-dimensional factors it is half the swap.
+Meanwhile, the diamond distance of the actual channel to
+independent depolarization is at most $2TL\theta$ by one
+Duhamel expansion, using contractivity of the two evolutions.
+The latter channel breaks entanglement for $T\ge\log 3$ by
+the one-spin calculation in \cref{et:lem:order}.
+
+\subsection{Spin entanglement created by weak interactions}\label{et:sec:spin}
+
+For B and S the counterexamples can start from product states
+and need no reference. A small signal on one spin can be
+transferred to an observable on many spins whose expectation
+in every relevant separable state is very small. At the two
+equality cases in \cref{et:thm:tails} we also use the residual
+local polarization on those spins.
+
+Let spin zero have initial density $\mi+Z$ in normalized trace.
+On $k$ other spins let the initial density be a product $D_0$
+of $\mi\pm b Z$ with $0\le b\le1/8$ and denote the unperturbed
+density on them at time $s$ by $D_s$, with $b_s=b e^{-s}$.
+Write $b_T=\mu$, $F=D_T^{-1/2}$. Filtering by $F$ preserves
+each of the separability cones at issue because it is a product
+of one-spin matrices. No normalization is needed for a cone
+test. Let
+\begin{equation}\label{et:eq:Hwrite}
+          H=\theta Y_0\otimes A,\qquad A=A^\dagger .
+\end{equation}
+Write $\rho_T$ for the normalized-trace density on all spins.
+The response of $X_0\otimes F A F$ to first order in $\theta$ is
+\begin{align}
+ \tr[(X_0\otimes F A F)\rho_T]
+    &=2\theta e^{-T}\int_0^T L_s(A)\,\dd s+\mathcal E,\label{et:eq:first}\\
+ L_s(A)&=\tr\left[F A F\,\cD_{T-s}^{\otimes k}
+                     \left(\tfrac12\{A,D_s\}\right)\right].\notag
+\end{align}
+Indeed $-i[Y,Z]=2X$ and the part from the identity on spin zero
+is orthogonal to $X$. For any effect $B$ tested on the remaining
+spins and a norm-one observable on spin zero, the remainder
+after first order has absolute value bounded by
+\begin{equation}\label{et:eq:remainder}
+       \op B(2\theta T\op A)^2 e^{2\theta T\op A}
+\end{equation}
+by expanding in the commutator and using trace-norm contractivity.
+Here and below $\theta>0$. With $\mi$ on spin zero and any such
+$B$, the first-order term vanishes by the Pauli trace on spin zero.
+
+\subsubsection{A balanced cut}\label{et:sec:cut}
+
+Take $k=2m$ and give the two halves of the $k$ spins opposite
+biases, one positive, the other negative. Let $A$ swap the two
+halves. In each opposed pair the two local factors of $F$ multiply
+to $(1-\mu^2)^{-1/2}\mi$, so
+$F A F=(1-\mu^2)^{-m}A$. For the single-pair swap $S$,
+\[
+  \cD_{T-s}^{\otimes2}(S)=r^2 S+(1-r^2)\mi/2,\qquad r=e^{-(T-s)} .
+\]
+Use $S^2=\mi$ and $\Tr[S(B\otimes C)]=\Tr(BC)$. Thus
+\begin{equation}\label{et:eq:balanced}
+ L_s(A)=\left(\frac{r^2+(1-r^2)(1-b_s^2)/4}
+                         {1-\mu^2}\right)^m .
+\end{equation}
+The partial transpose of $A$ on the negative half is positive,
+being the outer product of the unnormalized maximally entangled
+vector. Consequently positive partial transpose across that cut
+would require
+\[
+      \tr[(X_0\otimes F A F)\rho_T]\le
+      \tr[(\mi\otimes F A F)\rho_T].
+\]
+The right side equals $2^{-m}$ up to the error
+\eqref{et:eq:remainder} with $B=FAF$, since at zeroth order
+$F D_T F=\mi$. For fixed $T>0$ the integral on the left
+in \eqref{et:eq:first} is at least
+$c k^{-1}(1-\mu^2)^{-k/2}$ for large $k$, by integrating over
+the last $1/k$.
+
+If $a_*\le g=\frac12\log2$, choose any fixed $b\in(0,1/8]$
+and then $g<\beta<g-\frac12\log(1-\mu^2)$.
+Along a subsequence take $k$ even with
+$\log w(k+1)<(\beta-\epsilon)k$ for some $\epsilon>0$,
+possible by monotonicity and rounding down. Use
+$\theta=e^{-\beta k}$. The first-order term dominates both
+$2^{-m}$ and the two remainders, whereas $w(k+1)\theta\to0$.
+This proves failure of B including at equality, with negative
+partial transpose.
+
+\subsubsection{The convex hull of spin products}\label{et:sec:full}
+
+For S take all the biases positive. Put $N=3^k$ and use the
+Hermitian matrix
+\[
+ A=N^{-1/2}\sum_{P\in\{X,Y,Z\}^{\otimes k}}\epsilon_P P
+\]
+with signs to be chosen. Always $\tr A^2=1$. Let $h(A)$
+be the supremum of the absolute expectation of $A$ in a
+product state. A fully separable $\rho_T$ would satisfy
+\begin{equation}\label{et:eq:wit}
+  \tr[(X_0\otimes F A F)\rho_T]\le
+             h(A)\tr[(\mi\otimes F^2)\rho_T].
+\end{equation}
+The last trace has zeroth-order value one and zero first derivative.
+
+\begin{lemma}[Choosing the observable]\label{et:lem:signs}
+For every fixed $T>0$ and $0\le b\le1/8$, for all sufficiently
+large $k$ there is a choice of signs with
+\begin{align}
+   \op A\le 4k,\qquad h(A)\le 2k\,3^{-k/2},\qquad
+   \int_0^T L_s(A)\,\dd s\ge \frac{c}{k}
+         \left(\frac{1+2/\sqrt{1-\mu^2}}3\right)^k .\label{et:eq:signs}
+\end{align}
+When $b=0$, the same signs satisfying the first two bounds
+give $L_s(A)=e^{-k(T-s)}$ for every $T$.
+\end{lemma}
+\begin{proof}
+First take independent fair signs. For unit Bloch vectors at
+the $k$ spins the squared product coefficients of the Pauli
+strings sum to one, so the probability that the absolute
+expectation exceeds $k/\sqrt N$ is at most $2e^{-k^2/2}$.
+This follows by multiplying the moment generating functions
+and using $\cosh z\le e^{z^2/2}$. A Euclidean $1/(2k)$ net
+of the sphere has size at most $(1+4k)^3$ by disjoint-ball
+packing. Testing its $k$-fold product costs $\exp(O(k\log k))$.
+Changing the vectors one by one changes the multilinear form
+by at most $h(A)/2$, since the norm on unit vectors equals
+the norm on the Bloch balls. This proves the bound on $h(A)$
+except on an event of probability $e^{-\Omega(k^2)}$.
+
+For the operator norm, in $\E\tr A^{2j}$ every surviving
+word can be paired at equal letters. There are at most
+$(2j)^j$ pairings and $N^j$ assignments of letters per
+pairing, and every normalized trace has modulus at most one.
+Thus $\E\tr A^{2j}\le(2j)^j$. Taking $j=k^2$ and using
+$\op A^{2j}\le2^k\tr A^{2j}$ gives the same small exceptional
+probability for the norm bound.
+
+In the mean of $L_s(A)$ only the diagonal Pauli pairs survive.
+On each spin with $X$ or $Y$ the one-site factor in the trace
+is $r/\sqrt{1-\mu^2}$, with $r=e^{-(T-s)}$.
+For $Z$ it is $(r-\mu b_s)/(1-\mu^2)$, nonnegative because
+$\mu=r b_s$. These identities follow by multiplying
+$(\mi+\mu Z)^{-1/2}$ on both sides of the Pauli matrix and
+using the self-adjointness of depolarization. Both orders
+in the anticommutator give the same real factors. Consequently
+\[
+  \E L_s(A)=\left[\frac13\left(
+       \frac{2r}{\sqrt{1-\mu^2}}+
+       \frac{r-\mu b_s}{1-\mu^2}\right)\right]^k .
+\]
+The base at $s=T$ is the one in \eqref{et:eq:signs}, and has
+bounded derivative near $T$ uniformly in $k$. Integration
+over the last $1/k$ gives the claimed order for the mean.
+The contribution from the two exceptional events is negligible
+because deterministically $|L_s(A)|\le(1-\mu)^{-k}3^k$.
+This proves existence. At $b=0$ every Pauli string used has
+weight $k$ and $\tr A^2=1$, giving the last assertion.
+\end{proof}
+
+Take $g=\frac12\log3$. If $a_*\le g$, fix $b\in(0,1/8]$
+and take
+\[
+        g<\beta<g+\log\left(\frac{1+2/\sqrt{1-\mu^2}}3\right).
+\]
+Again choose $k$ along a subsequence with
+$\log w(k+1)<(\beta-\epsilon)k$ and use $\theta=e^{-\beta k}$.
+In \eqref{et:eq:remainder} the filter costs at most
+$(1-\mu)^{-k}$ and the operator norms only polynomial factors.
+Since $-\log(1-\mu)<g$, both remainders are
+$o(e^{-g k})$. By \eqref{et:eq:signs} the signal in
+\eqref{et:eq:first} is exponentially larger than $2k e^{-gk}$,
+violating \eqref{et:eq:wit}, while $w(k+1)\theta\op A\to0$.
+This finishes the proof of \cref{et:thm:tails}.
+
+\subsection{Linear times for entanglement among the spins}\label{et:sec:linear}
+
+The thresholds for B and S have a second interpretation.
+They give the leading worst-case times on a finite array.
+For either experiment let $g$ have the value in \cref{et:sec:small}.
+Write $t_g$ for the infimum of times after which the respective
+spin conclusion holds for every initial state and every later
+observation. This convention allows new entanglement to be
+generated at a later time. For $a\ge0$, put $w_a(k)=e^{ak}$.
+
+\begin{theorem}[Time per spin]\label{et:thm:linear}
+Without a bound on the Hamiltonian,
+$t_g\le gn+O(\log(n+1))$. For every $a\ge0$,
+\begin{equation}\label{et:eq:linear}
+ \lim_{\eps\downarrow0}\limsup_{n\to\infty}
+       \sup_{\|H\|_{w_a}\le\eps}\frac{t_g}{n}=(g-a)_+ .
+\end{equation}
+The same holds with $\liminf$. The lower bounds for $a<g$
+are attained to $O(\log n)$ by static Hamiltonians with
+$\sum_X e^{a|X|}\op{H_X}\to0$. At $a=g$ such examples can
+have $t_g\ge\tfrac12\log n-O(\log\log n)$. With the global
+bound $\sup_s\sum_X e^{g|X|}\int_s^{s+1}\op{H_X(t)}\,\dd t
+\le K$ for a fixed $K$, one always has $t_g=O_K(\log(n+1))$.
+\end{theorem}
+\begin{proof}
+For the unrestricted upper bound, in \eqref{et:eq:smooth} take
+$s=\tfrac12\log n$ and $u=gn+\log n+C$. Remove the identity
+term. Equation \eqref{et:eq:balls} and the two-sign decomposition
+give the result when
+$4C_0e^{gn}[\exp(3e^{-gn-C})-1]\le1$. This holds for a fixed
+large $C$. It even gives separability with the input reference
+as an extra party.
+
+For \eqref{et:eq:linear} use this same division into three intervals
+followed by an additional interval of length $\tau\ge1$.
+Write $\Psi$ for this last evolution. We will bound $\Psi(B)$
+in the order with just the output groups as parties.
+Suppose $\norm B_2\le1$, always true for the $B_i$ in
+\eqref{et:eq:smooth} by Hilbert-space contractivity. Expand the
+last interval in the Hamiltonian terms by the ordered series.
+For a fixed list of insertions with support union $F$, $m=|F|$,
+extract the product of the $2\op{H_X(t)}$. On $F$ the remaining
+map is a contraction in normalized Hilbert--Schmidt norm.
+On the complement the map is independent depolarization
+of duration $\tau$.
+
+To estimate this term, write
+$B=\sum_P B_P\otimes P$ in the Pauli basis on the complement.
+Then $\sum_P\norm{B_P}_2^2\le1$. On $F$ the ball estimate
+\eqref{et:eq:balls} also holds with normalized $\norm{\cdot}_2$
+in place of operator norm for B and S, by the very same
+Frobenius bounds. For the empty set use the scalar bound.
+On the complement $\mi\pm P$ are fully separable by diagonalizing
+each Pauli factor locally. Applying the two-sign identity and
+Cauchy--Schwarz gives a two-sided order bound by the identity
+times
+\[
+ C_0e^{gm}\sum_P e^{-\tau |P|}\norm{B_P}_2
+ \le C_0e^{gm}(1+3e^{-2\tau})^{(n-m)/2},
+\]
+where $|P|$ is Pauli weight. Use
+$gm\le(g-a)_+ n+a\sum |X|$ in each term. The ordered
+integrals then sum to give
+\begin{equation}\label{et:eq:last}
+ \Psi(B)\preceq_\pm
+ C_0\exp\left[(g-a)_+ n+\tfrac32 ne^{-2\tau}+
+            2\lceil\tau\rceil n\eps\right]\mi .
+\end{equation}
+In the last term $n\eps$ can be replaced by a global bound
+on the integrated weighted sum over a unit interval. All estimates
+hold by absolute convergence, also for the zero-insertion term.
+
+The last evolution is unital. Apply \eqref{et:eq:last} to the
+$B_i$ in the previous three intervals. With $s=\tfrac12\log n$
+the input factors have norm at most two. Thus it suffices to
+take $u$ equal to the exponent in \eqref{et:eq:last} plus
+$\log n+C$, again by the two-sign identity. First let
+$n\to\infty$ and $\eps\downarrow0$ with $\tau$ fixed, then
+let $\tau\to\infty$. This proves the upper bound. At $a=g$
+under a global bound take $\tau=\max(1,\tfrac12\log n)$
+instead, giving the logarithmic estimate.
+
+For the lower bounds when $a<g$ use the same constructions
+with $b=0$, $k=n-1$ (or one less for parity),
+$\theta=k^{-8}e^{-a(k+1)}$ and $T=(g-a)k-12\log k$.
+The first term of \eqref{et:eq:first} is at least
+$c\theta e^{-T}/k$ by \eqref{et:eq:balanced} or
+\cref{et:lem:signs}. The error bound can now be multiplied
+by $e^{-T}$. In detail, the identity part of the initial density
+is unchanged, and its traceless part $Z_0\otimes\mi$ has
+normalized Hilbert--Schmidt norm one. Each commutator preserves
+tracelessness, and the product depolarizations on this subspace
+have norm at most $e^{-t}$ over time $t$. The ordered series
+therefore gives \eqref{et:eq:remainder} times $e^{-T}$ by
+Hilbert--Schmidt duality. Since $\op A\le 4k$,
+the error relative to the signal is $O(\theta k^6)=o(1)$.
+The signal dominates $2k e^{-gk}$, proving the claimed lower
+bounds even for the vanishing global strength.
+
+At $a=g$ use $b=1/8$, the same $\theta$, and
+$T=\frac12\log k-\log\log k$. The enhancement factors in
+\eqref{et:eq:balanced} and \eqref{et:eq:signs} are at least
+$\exp(c k\mu^2)=\exp(c'(\log k)^2)$ over the last $1/k$
+in the integrated lower bounds. For \cref{et:lem:signs} this
+refers to the lower bound on the mean before choosing signs.
+The derivative bound there is uniform and the exceptional-event
+estimate still works after multiplication by $T$. Hence the
+enhancement dominates every polynomial loss. In
+\eqref{et:eq:remainder} the filter costs at most
+$(1-\mu)^{-k}=\exp(o(k))$, giving negligible errors.
+\end{proof}
+
+\subsection{The critical strength under pulses and steady fields}\label{et:sec:pulses}
+
+The size of a term in \eqref{et:eq:weight} is integrated over unit
+intervals. A Hamiltonian can therefore be very large for a short
+time. To see when this matters, consider instead
+\begin{equation}\label{et:eq:pt}
+     \sup_{x,t}\sum_{X\ni x}e^{a|X|}\op{H_X(t)}\le\eps .
+\end{equation}
+The following statement concerns B and S, with $g$ and $t_g$
+as in \cref{et:sec:linear}. Write $\mathcal T_n$ for the supremum
+of $t_g$ at fixed $a,\eps$ under the indicated bound.
+
+\begin{theorem}[Pointwise and integrated strengths]\label{et:thm:pulse}
+For $0\le a<g$, under \eqref{et:eq:pt} and at any sufficiently small
+fixed $\eps>0$,
+\[
+       \mathcal T_n=(g-a)n+O_{a,\eps}(\log(n+1)).
+\]
+At $a=g$ and fixed sufficiently small $\eps>0$,
+\[
+  \begin{array}{c|c}
+      \text{bound through each spin}&\mathcal T_n\\ \hline
+      \eqref{et:eq:pt} & \Theta(\log(n+1))\\
+      \|H\|_{w_g}\le\eps & \Theta(n).
+  \end{array}
+\]
+For the second lower bound one can take $c\eps^2 n$ for all
+large $n$ with a numerical $c>0$. In the first row the lower
+bound uses a time-independent Hamiltonian.
+\end{theorem}
+
+\subsubsection{Pulling back a separability test}\label{et:sec:dual}
+
+To test a separability cone of output states, use all Hermitian
+matrices $W$ with $\tr(W\rho)\ge0$ on that cone. These tests
+suffice by separation of closed convex cones in finite dimension.
+Every nonzero test can be normalized to $\tr W=1$ because the
+identity is interior by \eqref{et:eq:balls}. For $S\subseteq[n]$
+let $W_S$ be the normalized partial trace onto $S$, identified
+when convenient with its tensor product with the identity on
+the other sites. This operation is an orthogonal projection in
+normalized Hilbert--Schmidt norm. The ball on $S$ and duality give
+\begin{equation}\label{et:eq:test}
+         \norm{W_S}_2^2\le C_0^2 e^{2g|S|}.
+\end{equation}
+Indeed test the embedded ball in the direction
+$-W_S/\norm{W_S}_2$, using the normalized Hilbert--Schmidt
+form of the ball as in \cref{et:thm:linear}. This estimate is
+needed on every subset, even for a single fixed bipartition.
+
+Evolve $W$ backwards in physical time, using the adjoint of
+\eqref{et:eq:model}. In elapsed backwards time $v$ this is again
+the same equation, with negative, time-reversed Hamiltonian.
+Write $E_S=\norm{W_S}^2_2$ along this evolution.
+
+\begin{lemma}[A bound for all partial traces]\label{et:lem:dual}
+Let $0<a\le g$, $z_0=e^{2a}$, $B=\sqrt{z_0/(z_0-1)}$ and
+$\kappa=2-4B\eps>0$. Under \eqref{et:eq:pt},
+\begin{equation}\label{et:eq:dual}
+     \max_{S}\frac{E_S(v)}{z(v)^{|S|}}
+           \le \max_{S}\frac{E_S(0)}{z_0^{|S|}},\qquad
+     z(v)=1+(z_0-1)e^{-\kappa v}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a maximizing set $S$ for the current ratio, put
+\[
+ D_i=E_S-E_{S\setminus\{i\}},\qquad
+ D=\sum_{i\in S}D_i .
+\]
+Then $D_i\ge(1-1/z)E_S$ for $i\in S$. The depolarization
+contribution to $\dot E_S$ is $-2D$ by orthogonal projection.
+
+For the commutator on $X$ only $W_{S\cup X}$ is needed in
+the inner product with $W_S$, since the other spins can be
+traced out. The part $W_S$ of $W_{S\cup X}$ gives zero by
+skew adjointness. On the testing side $W_{S\setminus X}$
+commutes with the Hamiltonian on $X$, so can also be subtracted.
+By Cauchy--Schwarz the absolute contribution is bounded by
+\begin{equation}\label{et:eq:cross}
+  4\op{H_X}
+       \sqrt{(E_S-E_{S\setminus X})(E_{S\cup X}-E_S)}.
+\end{equation}
+There is no contribution unless $X$ meets $S$. The first
+difference is at most $D_X=\sum_{i\in S\cap X}D_i$ by counting
+the squared Pauli coefficients nontrivial anywhere in $S\cap X$.
+The second is at most $(z^{|X|}-1)E_S$ by maximality.
+For $1\le z\le z_0$ use
+\[
+ z^k-1\le(z-1)\frac{z_0^k-1}{z_0-1},\qquad
+             (z-1)E_S\le z D_X .
+\]
+Hence the square root in \eqref{et:eq:cross} is at most
+$B e^{a|X|}D_X$. Summing over $X$ costs at most $4B\eps D$.
+Thus $\dot E_S\le-\kappa D\le
+-\kappa|S|(1-1/z)E_S$, exactly the bound making the derivative
+of $E_S/z^{|S|}$ nonpositive. The maximum of finitely many
+locally absolutely continuous functions is locally absolutely
+continuous. At points of simultaneous differentiability with
+the maximum, any maximizing function has its derivative.
+Integration proves \eqref{et:eq:dual}.
+\end{proof}
+
+For the estimate on all sets in \cref{et:lem:dual}, the Lean
+proof~\cite{lean} works in real string coordinates.
+The results are \texttt{smoothing} and \texttt{after\_log}
+in the namespace \texttt{Gacs.Depolarization}.
+There $w=e^a$, the skew
+matrices have their single-term norm and support hypotheses,
+and the coefficient equation is assumed differentiable.
+The separable balls, the witness interpretation and
+hypercontractivity are used separately in this section.
+
+At $v=\kappa^{-1}\log n$ the factor $z(v)^n$ is bounded.
+By \eqref{et:eq:test} and \eqref{et:eq:dual} every test pulled back
+through this final interval has Hilbert--Schmidt norm at most
+$C e^{(g-a)n}$. Its trace stays one. In an earlier interval
+of length $(g-a)n+C'$ its traceless part contracts by
+$\exp(-(g-a)n-C')$, since the Hamiltonian is skew adjoint
+and all nonconstant Pauli strings decay at rate at least one.
+A further earlier interval of length $\frac12\log n$ converts
+the resulting bound into operator norm at most $2C e^{-C'}$
+by \cref{et:lem:smooth}. Take $C'$ large enough that this is
+at most one. The original test then has nonnegative expectation
+on every evolved state. Thus, for $0<a\le g$,
+\begin{equation}\label{et:eq:pttime}
+       t_g\le(g-a)n+(\kappa^{-1}+\tfrac12)\log n+O_a(1).
+\end{equation}
+For $a=0$ use \cref{et:thm:linear} directly. The static examples
+there prove the matching linear coefficient for $a<g$ and
+logarithmic order at equality.
+
+\subsubsection{Two short pulses at the end}\label{et:sec:lastpulse}
+
+We prove the remaining lower bound. Leave spin zero polarized
+and all others maximally mixed. After free depolarization for
+time $T$ the density in normalized trace is
+$\mi+e^{-T}Z_0$. First apply the unitary of integrated
+Hamiltonian $\theta Y_0\otimes A$ on spin zero and $k$ selected
+spins. Then use disjoint four-spin unitaries, each coupling
+selected spins to extra spins that were maximally mixed.
+Their product is $U$. On the other spins the coefficient of
+$X_0$ in the final density is exactly
+\begin{equation}\label{et:eq:coefficient}
+    e^{-T}U\big(\sin(2\theta A)\otimes\mi\big)U^\dagger .
+\end{equation}
+The coefficient of $\mi_0$ is the identity. The first pulse
+will cost at most $\eps/2$ in \eqref{et:eq:weight} and each
+spin participates in at most one second pulse of cost at most
+$\eps/2$. It suffices to verify strict violations in the ideal
+pulse limit. For each fixed $n$ replace each pulse by a constant
+Hamiltonian on a sufficiently short interval with the same integral.
+In time rescaled to unit length the depolarizing part tends to
+zero in norm. Thus strict violations persist with finite heights.
+
+\paragraph{A pulse for B.}
+For $k=2m$ use the swap $A$ from \cref{et:sec:cut}. To each pair
+add a second pair crossing the same cut. In each block write
+$S_1,S_2$ for the swaps and $V=S_1 S_2$. Choose orthonormal
+vectors $u,v$ with swap eigenvalues $(-,-)$ and $(+,-)$
+respectively. Rotate their real plane by angle
+$\delta=\eps e^{-4g}/2$, fixing its orthogonal complement.
+Call the unitary $U_1$. Directly,
+\[
+ \Tr V=4,\qquad
+ \Tr[V U_1 S_1 U_1^\dagger]=8+4\sin^2\delta .
+\]
+Indeed the two eigenvalue products on that plane are initially
+both negative and their sum becomes $-2\cos(2\delta)$.
+Use $U_1$ on every block and take
+$\theta=\eps e^{-g(k+1)}/2$. Since $A^2=\mi$, the ratio of
+the $X_0$ test to the $\mi_0$ test with the total swap
+$V^{\otimes m}$ is
+\[
+             e^{-T}\sin(2\theta)(2+\sin^2\delta)^m .
+\]
+At $g=\frac12\log2$ this exceeds one when
+$T=c\eps^2 m$ for sufficiently small numerical $c$ and
+large $m$. As in \cref{et:sec:cut}, this contradicts positivity
+of the partial transpose.
+
+\paragraph{A pulse for S.}
+We need a fixed four-qubit Hermitian $K$, $\op K\le1$,
+such that $U_1=\exp(-i\delta K)$ sends every product of
+four pure qubits to a state whose first spin has Bloch vector
+of length at most $1-c_1\delta^2$ for all sufficiently small
+$\delta>0$. To see existence, write the product vector as
+$u\otimes v$, one qubit times three. It suffices that
+\[
+   \norm{[(\mi-uu^\dagger)\otimes(\mi-vv^\dagger)]
+                        K(u\otimes v)}\ge c_2>0
+\]
+uniformly, where the tensor of the two projections acts on the
+whole vector $K(u\otimes v)$. Choose $K$ at random uniformly
+in the Hermitian Frobenius unit ball. For fixed input the
+projection of $K(u\otimes v)$ has seven complex coordinates
+with a bounded joint density. Indeed in an adapted orthonormal
+basis these are seven off-diagonal entries of one column,
+and the law is unitarily invariant. The probability of norm
+below $r$ is $O(r^{14})$. The four Bloch spheres admit a
+net of mesh $r$ of size $O(r^{-12})$, and the norm in question
+is uniformly Lipschitz in the four rank-one projectors. One
+can see the latter by writing it as the Frobenius norm of the
+projected $K$ times the input projection. A union bound at
+sufficiently small mesh proves existence. In bases starting
+with $u,v$, the two-row coefficient matrix of the evolved
+pure state has first entry $1+O(\delta)$ and all other entries
+$O(\delta)$. The sum of squares of the two-column minors
+using its first column is at least $c_2^2\delta^2/2$ for small
+$\delta$ by the first-order expansion. This lower bounds the
+determinant of the reduced qubit, proving the Bloch length
+assertion. The bound holds also for mixed product inputs
+by convexity.
+
+Take $k$ of these blocks and use $A$ of \cref{et:lem:signs}.
+Each selected spin is the first spin of one block. Use the
+inverse rotation in the second pulse, so that
+$U^\dagger=U_1^{\otimes k}$ with $\delta=\eps e^{-4g}/2$.
+The absolute product expectation of
+$W=U(A\otimes\mi)U^\dagger$ is at most
+$(1-c_1\delta^2)^k\, 2k\,3^{-k/2}$. Indeed after $U^\dagger$
+the selected spins have a product of reduced states, and
+every term of $A$ is multilinear of degree one in each Bloch
+vector. Take $\theta=\eps e^{-g(k+1)}/(8k)$.
+By \eqref{et:eq:coefficient} the expectation of $X_0\otimes W$
+is at least $e^{-T}\theta$ since $\tr A^2=1$ and
+$x\sin(2\theta x)\ge\theta x^2$ on its spectrum for large $k$.
+At $g=\frac12\log3$ this exceeds the product bound for
+$T=c\eps^2 k$ with sufficiently small $c$ and large $k$.
+Unused spins can always be left uncoupled. This proves
+\cref{et:thm:pulse}.
+
+\subsection{What can be read without a rare outcome?}\label{et:sec:read}
+
+For a state $\rho$ in ordinary trace convention write
+$D(\rho\Vert\mi/2^n)$ for its relative entropy from the
+maximally mixed state, in nats. Under \eqref{et:eq:model}
+\begin{equation}\label{et:eq:ent}
+      D(\rho_t\Vert\mi/2^n)
+       \le e^{-2t} D(\rho_0\Vert\mi/2^n)\le n e^{-2t}\log 2 .
+\end{equation}
+Indeed, in \cref{et:lem:smooth} use the normalized-trace density
+$2^n\rho_0$ and let $p$ decrease to one. Differentiating the
+log of its normalized norm at one gives the relative entropy,
+including for singular densities by $0\log0=0$. On the output
+side the exponent changes $e^{2t}$ times as fast.
+
+If two equiprobable messages can be read with a fixed advantage
+above $1/2$, then $t\le\frac12\log n+O(1)$. For example apply
+relative entropy monotonicity to the binary test in \eqref{et:eq:ent}.
+Binary relative entropy bounds twice the squared probability
+difference from below, by its second derivative. Each message's
+probability of the first answer differs from that on the maximally
+mixed state by at most $\sqrt{n e^{-2t}\log 2/2}$. Conversely,
+with $H=0$ prepare all spins in the same indicated basis state.
+The signed sum has mean $ne^{-t}$ and variance at most $n$.
+At $t=\frac12\log n-C$ the error of majority is at most
+$e^{-2C}$, by Chebyshev's inequality.
+
+\begin{proposition}[Probability of recovering a pair]\label{et:prop:success}
+Start with a maximally entangled qubit pair and encode one
+member in the array by a channel. Apply any final decoding on
+the array that reports success or failure and, on success, a
+qubit. If the conditional overlap with the target maximally
+entangled pair is $F>1/2$ and the success probability is $p$,
+then
+\[
+                 p\,(4F-1)^2\le 18 n e^{-2t}\log 2 .
+\]
+\end{proposition}
+\begin{proof}
+In suitable bases the target projection is
+$(\mi+\sum_{j=1}^3 \sigma_j^{\mathsf T}\otimes\sigma_j)/4$.
+For one Pauli pair the conditional sign correlation is at least
+$(4F-1)/3$. Measure the reference in that basis at the start,
+leaving a fair sign and two possible encoded states. By
+\eqref{et:eq:ent} the relative entropy of the sign and array from
+the independent fair sign and maximally mixed array is at most
+$n e^{-2t}\log 2$, by averaging over the signs. Apply the
+decoder and on success record whether the two signs agree.
+Under the independent comparison this answer is fair, conditional
+on success. The relative entropy chain rule and the binary bound
+give at least $p((4F-1)/3)^2/2$. A zero comparison probability
+of success implies zero actual probability, since the comparison
+array has full rank.
+\end{proof}
+
+Thus the existence of reference entanglement near $\log n$
+can be compatible with almost complete loss of the reliable
+signal. There is also a difference in the opposite direction
+for other noise models. The driven chains and time-independent
+ordered lattices in~\cref{sec:eb} can remember a classical
+message after all reference entanglement is gone.
+\endgroup

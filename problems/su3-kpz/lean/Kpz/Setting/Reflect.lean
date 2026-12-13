@@ -1,4 +1,5 @@
-import Kpz.Setting.Swap
+import Kpz.Setting.SwapDefinition
+import Kpz.Fibre.ChargeWave
 
 /-!
 # The reflection symmetry (proof of lem:symmetries)

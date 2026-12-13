@@ -1,0 +1,951 @@
+\appendix
+\part*{Appendices}\addcontentsline{toc}{part}{Appendices}
+
+
+\section{Proof of the explanation lemma with idle points}\label{app:records}
+
+This appendix proves \cref{thm:records}, in the setting of \cref{sec:records-statement}. The construction follows G\'acs's explanation trees for Toom's rule~\cite{gacs21}, with two changes: idle points, at which the excuses are the own input, and a second linear functional, which bounds the number of non-trivial nodes.
+
+Let $\cN:=W\cap\Theta$ be the set of \emph{noise points}. By \hyp{H0}, $W\setminus\cN$ has no point in layer $0$.
+
+\paragraph{Excuses.} For $v=(k,x)\in W\setminus\cN$ write $\bar v=(k-1,x)$, $v^{(1)}=(k-1,x+e_1)$ and $v^{(2)}=(k-1,x+e_2)$.
+\begin{itemize}
+\item If $v$ rings, then $v\notin\Theta$, and \hyp{H-ring} gives that at least two of $\bar v,v^{(1)},v^{(2)}$ lie in $W$. Put $E_0(v)=\bar v$ if $\bar v\in W$, else $v^{(2)}$; $E_1(v)=\bar v$ if $\bar v\in W$, else $v^{(1)}$; $E_2(v)=v^{(1)}$ if $v^{(1)}\in W$, else $v^{(2)}$. If $\bar v\notin W$ then $v^{(1)},v^{(2)}\in W$, and if $v^{(1)}\notin W$ then $v^{(2)}\in W$; so every $E_j(v)$ lies in $W$.
+\item If $v$ idles, put $E_0(v)=E_1(v)=E_2(v)=\bar v$, which lies in $W$ by \hyp{H-idle}.
+\end{itemize}
+Each $E_j(v)$ is an input of $v$, called an \emph{excuse}. Let $d_j(v)=\site(E_j(v))-x$. Ring points have $d_0\in\{0,e_2\}$, $d_1\in\{0,e_1\}$, $d_2\in\{e_1,e_2\}$, and idle points have $d_0=d_1=d_2=0$. Hence
+\begin{equation}\label{eq:ring-criterion}
+d_2(v)\ne0\iff v\text{ rings};\qquad d_0(v)\ne0\text{ or }d_1(v)\ne0\ \Longrightarrow\ v\text{ rings}.
+\end{equation}
+
+\paragraph{Polar functionals.} On sites, and on points through their sites, define
+\[
+L_0=-y_1,\quad L_1=-y_2,\quad L_2=y_1+y_2;\qquad L'_0=y_2,\quad L'_1=y_1,\quad L'_2=-y_1-y_2 .
+\]
+Both triples sum to $0$. $L$ is G\'acs's triple for NEC majority~\cite{gacs21}; $L'$ is a second one.
+
+\begin{lemma}[Gains]\label{lem:gains}
+Let $v_0,v_1,v_2\in W\setminus\cN$, $u_j=E_j(v_j)$ and $d_j=d_j(v_j)$. Then
+\[
+\sum_jL_j(u_j)-\sum_jL_j(v_j)=[d_2\ne0],\qquad\sum_jL'_j(u_j)-\sum_jL'_j(v_j)=[d_0\ne0]+[d_1\ne0]-[d_2\ne0].
+\]
+\end{lemma}
+
+\begin{proof}
+$L_0(u_0)-L_0(v_0)=-(d_0)_1=0$ since $d_0\in\{0,e_2\}$; $L_1(u_1)-L_1(v_1)=-(d_1)_2=0$ since $d_1\in\{0,e_1\}$; and $L_2(u_2)-L_2(v_2)=(d_2)_1+(d_2)_2=[d_2\ne0]$ since $d_2\in\{0,e_1,e_2\}$. Likewise $L'_0$ gains $(d_0)_2=[d_0\ne0]$, $L'_1$ gains $(d_1)_1=[d_1\ne0]$, and $L'_2$ gains $-[d_2\ne0]$.
+\end{proof}
+
+So $L$ gains exactly at rings, and $L'$ gains whenever pole $0$ or pole $1$ moves and loses $1$ exactly when $L$ gains. The \emph{fork vectors} are $\cF=\{\pm e_1,\pm e_2,\pm(e_1-e_2)\}$, the nonzero differences of two elements of $\{0,e_1,e_2\}$. Every $L_j$ and every $L'_j$ changes by at most $1$ along a fork vector.
+
+\paragraph{Arrows, clusters and forks.}
+\begin{itemize}
+\item An \emph{arrow} $p\to q$ means $p\in W\setminus\cN$ and $q=E_j(p)$ for some $j$. Arrows join points of $W$, and $\tim(q)=\tim(p)-1$.
+\item $\ConnLE_t(p,q)$ means that $p$ and $q$ are joined by a finite sequence of arrows, each traversed in either direction, through points of time at most $t$.
+\item \emph{Clusters}: for $p,q\in W$, $p\approx q$ if and only if $\tim(p)=\tim(q)=t$ and $\ConnLE_t(p,q)$. This is an equivalence relation on $W$. A noise point is alone in its cluster: no arrow leaves it, and the arrows entering it start one step later.
+\item The \emph{downset} of $p$ is $\Dn(p)=\{q:\ConnLE_{\tim(p)}(p,q)\}$. It depends only on the cluster of $p$, and for distinct clusters $X\ne X'$ of the same time, $\Dn(X)\cap\Dn(X')=\emptyset$: a common point would connect them through times at most $t$.
+\item \emph{Forks.} For $v\in W\setminus\cN$ with $\tim(v)=t$ write $\GF_v(p,q)$ if there is an \emph{apex} $w$ with $\tim(w)=t$, $\ConnLE_t(v,w)$, $w\in W\setminus\cN$, $p=E_i(w)$ and $q=E_{i'}(w)$ for some $i,i'$. This relation is symmetric. A point $p\in W$ with $\tim(p)=t-1$ and $\ConnLE_t(v,p)$ is \emph{good for $v$}. Both ends of a fork are good, and $\approx$ preserves goodness among points of time $t-1$.
+\item If $\GF_v(p,q)$ with $p\ne q$, then the apex rings (an idle point has three equal excuses), $\site(q)-\site(p)\in\cF$, and the apex is determined by $p$ and $\site(q)-\site(p)$: writing $\site(p)=y+\hat p$ and $\site(q)=y+\hat q$ with $y=\site(w)$ and $\hat p,\hat q\in\{0,e_1,e_2\}$, each nonzero difference $\hat q-\hat p$ arises from exactly one ordered pair $(\hat p,\hat q)$, and $w=(\tim(p)+1,\site(p)-\hat p)$.
+\item $\Conn_v$ is the reflexive-transitive closure of $\approx\cup\GF_v$ on the points good for $v$.
+\end{itemize}
+
+\begin{lemma}[Connectivity of the cause graph]\label{lem:cause}
+Let $v\in W\setminus\cN$, $t=\tim(v)$, and $\ConnLE_t(v,w)$. Then $w\in W$, and:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item if $\tim(w)=t$, then $w\notin\cN$ and $\Conn_v(E_j(v),E_{j'}(w))$ for all $j,j'$;
+\item if $\tim(w)<t$, there is a point $w_0$ with $\tim(w_0)=t-1$, $\Conn_v(E_0(v),w_0)$ and $\ConnLE_{t-1}(w_0,w)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Induction on the length of a connecting sequence $v=p_0,p_1,\dots,p_\ell=w$. Membership $w\in W$ is clear, since arrows join points of $W$. For $\ell=0$, $w=v\notin\cN$, and $E_j(v),E_{j'}(v)$ are equal or joined by the fork with apex $v$. For the induction step let $p=p_{\ell-1}$, for which the claim holds.
+
+\emph{Arrow $p\to w$} ($w=E_i(p)$, $p\in W\setminus\cN$, $\tim(w)=\tim(p)-1<t$). If $\tim(p)=t$, part (i) for $p$ gives $\Conn_v(E_0(v),E_i(p))$; take $w_0=w$. If $\tim(p)<t$, part (ii) for $p$ gives $w_0$ with $\ConnLE_{t-1}(w_0,p)$, and we append the arrow, both of whose ends have time at most $t-1$.
+
+\emph{Arrow $w\to p$} ($p=E_i(w)$, $w\in W\setminus\cN$, $\tim(w)=\tim(p)+1\le t$). If $\tim(w)=t$, then $\tim(p)=t-1$, and part (ii) for $p$ gives $w_0$ of time $t-1$ with $\Conn_v(E_0(v),w_0)$ and $\ConnLE_{t-1}(w_0,p)$, so $w_0\approx p$. For all $j,j'$: $E_j(v)$ and $E_0(v)$ are joined by the fork with apex $v$; $E_0(v)$ is $\Conn_v$-joined to $w_0\approx p=E_i(w)$; and $E_i(w)$ and $E_{j'}(w)$ are joined by the fork with apex $w$, which is admissible since $\ConnLE_t(v,w)$ and $w\in W\setminus\cN$. If $\tim(w)<t$, extend the $\ConnLE_{t-1}$ chain given by (ii) for $p$ by the arrow.
+\end{proof}
+
+\begin{lemma}[Spanning]\label{lem:spanning}
+Let $\approx$ be an equivalence relation and $\GF$ a symmetric relation on a set, and let $u_0,u_1,u_2$ be pairwise joined by chains of $\approx$- and $\GF$-steps. Then there are $c_0\approx c_1\approx c_2$ and, for each $j$, a \emph{leg}
+\[
+c_j=p'_0\ \overset{\GF}{-}\ p_1\approx p'_1\ \overset{\GF}{-}\ p_2\approx p'_2\ \cdots\ \overset{\GF}{-}\ p_{\ell_j}\approx p'_{\ell_j}=u_j\qquad(\ell_j\ge0;\ \ell_j=0\text{ means }c_j=u_j),
+\]
+such that the class of $c_0$ and the classes of all points $p_i$ of all three legs are pairwise distinct.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf G$ be the graph whose vertices are the $\approx$-classes, with an edge between distinct classes $X,Y$ when $\GF(s,s')$ for some $s\in X$, $s'\in Y$. The classes $U_j\ni u_j$ lie in one component. Take a shortest path $\pi$ from $U_0$ to $U_1$ and a shortest path $\pi'$ from $U_2$ to $U_0$, and let $Z$ be the first vertex of $\pi'$ that lies on $\pi$. The paths from $Z$ to $U_0$ and to $U_1$ along $\pi$, and from $Z$ to $U_2$ along the reversed initial segment of $\pi'$, are simple and pairwise meet only in $Z$. Along the path $Z=X_0,\dots,X_\ell=U_j$ choose for each edge a witness pair $\GF(s_i,s'_i)$ with $s_i\in X_{i-1}$, $s'_i\in X_i$, and put $p_i=s'_i$, $p'_i=s_{i+1}$ for $i<\ell$, $p'_\ell=u_j$, and $c_j=s_1$ (or $c_j=u_j$ if $\ell=0$).
+\end{proof}
+
+\paragraph{Explanation trees.} For a cluster $X\subseteq W$ of time $t$ and \emph{poles} $v=(v_0,v_1,v_2)\in X^3$ we define a labelled rooted plane tree $\cT(X,v)$, by recursion on $t$.
+\begin{itemize}
+\item \emph{Leaf.} If $v_0\in\cN$, then $X=\{v_0\}$, $v_0=v_1=v_2$, and $\cT(X,v)$ is a single leaf.
+\item \emph{Node.} Otherwise every $v_j\in W\setminus\cN$, by \cref{lem:cause}(i) with $v=v_0$ and $w=v_j$. Put $u_j=E_j(v_j)$ and $d=(d_j(v_j))_j$. By \cref{lem:cause}(i), $\Conn_{v_0}(E_0(v_0),E_j(v_j))$ for $j=1,2$, so $u_0,u_1,u_2$ are pairwise $\Conn_{v_0}$-connected. If $u_0,u_1,u_2$ lie in one cluster $Z$, put $c_j=u_j$ and let all legs be empty. Otherwise apply \cref{lem:spanning}, with $\approx$ and $\GF_{v_0}$ on the points good for $v_0$, to obtain centre poles $c_j$ in a cluster $Z$ and legs. The node is labelled $d$. Its children, in this order, are the \emph{centre} $\cT(Z,(c_0,c_1,c_2))$ and, for $j=0,1,2$ and $i=1,\dots,\ell_j$, the \emph{leg child} $\cT(A_{j,i},\pi^{(j)}_i)$, where $A_{j,i}$ is the cluster of the point $p_i$ of leg $j$ and the poles $\pi^{(j)}_i$ have $p'_i$ at index $j$ and $p_i$ at the two other indices. The edge to the leg child is labelled $(j,\phi_{j,i})$ with $\phi_{j,i}=\site(p_i)-\site(p'_{i-1})\in\cF$ (where $p'_0=c_j$); it is nonzero because the two points lie in distinct clusters.
+\end{itemize}
+All children are clusters of time $t-1$ consisting of points good for $v_0$: $u_j$ is reached by an arrow from $v_j\in X$, $c_j$ (if its leg is nonempty) and the $p_i$ are excuses of apexes, and $p'_i\approx p_i$. The recursion stops, because times decrease and layer $0$ contains no point of $W\setminus\cN$.
+
+A node is \emph{trivial} if $d=(0,0,0)$ and $u_0,u_1,u_2$ lie in one cluster. A trivial node has exactly one child, the centre, whose poles are those of the node moved down by one time step. A node with $d=0$ that is not trivial has a nonempty leg (if all legs are empty then $u_j=c_j\in Z$), hence at least two children.
+
+The \emph{recorded point} of a node with poles $v$ is: for a leaf, $v_0\in\cN$; for a trivial node, $v_2$, which idles by~\eqref{eq:ring-criterion}; for a non-trivial node that is not a leaf, $v_2$ if $d_2\ne0$, else $v_0$ if $d_0\ne0$, else $v_1$ if $d_1\ne0$, and else the apex of the first fork $c_j\overset{\GF}{-}p_1$ of the first nonempty leg. In the last case the apex has two distinct excuses $c_j\ne p_1$, so it rings; it has time $t$ and is $\ConnLE_t$-connected to $v_0$, so it lies in $X$; and it is not a noise point. In the other cases~\eqref{eq:ring-criterion} shows that the recorded pole rings. So the recorded point of a non-trivial node that is not a leaf is a ring point of $X\setminus\cN$.
+
+\begin{lemma}[Spans]\label{lem:spans}
+For every cluster $X\subseteq W$ of time $t$ and poles $v\in X^3$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the nodes of $\cT(X,v)$ are pairwise distinct clusters, all contained in $\Dn(v_0)$;
+\item the leaves are pairwise distinct noise points; write $f+1$ for their number;
+\item let $R_2$ be the number of nodes with $d_2\ne0$ and $Q$ the number of nodes with $d_0\ne0$ or $d_1\ne0$. Then
+\[
+\textup{(I)}\quad\sum_jL_j(v_j)+R_2\le f,\qquad\textup{(II)}\quad\sum_jL'_j(v_j)+Q-R_2\le f .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Induction on $t$. For a leaf the spans vanish, since the poles coincide and each triple sums to zero, and $f=R_2=Q=0$, $X=\{v_0\}\subseteq\Dn(v_0)$. At a node, the children are distinct clusters of time $t-1$, by \cref{lem:spanning} or because there is only the centre.
+
+(a) By induction the nodes of the subtree of a child $Y$ lie in $\Dn(Y)$, and $\Dn(Y)\subseteq\Dn(v_0)$ because the poles of $Y$ are good for $v_0$ and $\ConnLE_{t-1}$ implies $\ConnLE_t$. For distinct children, $\Dn(Y)\cap\Dn(Y')=\emptyset$, so the subtrees have disjoint nonempty sets of node clusters. The root $X$ has time $t$, larger than that of all descendants.
+
+(b) This follows from (a) and induction; moreover $f(X)+1=\sum_Y(f(Y)+1)$, i.e.\ $f(X)=f(Z)+\sum_{j,i}(f(A_{j,i})+1)$.
+
+(c) \emph{Leg $j$.} The child $A_{j,i}$ has $L$-span $L_j(p'_i)+\sum_{j'\ne j}L_{j'}(p_i)=L_j(p'_i)-L_j(p_i)$, so (I) for it reads $L_j(p'_i)-L_j(p_i)+R_2(A_{j,i})\le f(A_{j,i})$. Along the fork, $L_j(p_i)-L_j(p'_{i-1})\le1$. Summing over $i$, the sum telescopes from $p'_0=c_j$ to $p'_{\ell_j}=u_j$:
+\[
+L_j(u_j)-L_j(c_j)+\sum_iR_2(A_{j,i})\le\sum_i\big(f(A_{j,i})+1\big).
+\]
+\emph{Centre.} $\sum_jL_j(c_j)+R_2(Z)\le f(Z)$. \emph{Gain.} \Cref{lem:gains} gives $\sum_jL_j(v_j)+[d_2\ne0]=\sum_jL_j(u_j)$. Adding up,
+\[
+\sum_jL_j(v_j)+[d_2\ne0]+R_2(Z)+\sum_{j,i}R_2(A_{j,i})\le f(Z)+\sum_{j,i}\big(f(A_{j,i})+1\big)=f(X),
+\]
+which is (I), since $R_2(X)=[d_2\ne0]+\sum_YR_2(Y)$. For (II) the same computation with $L'$ applies, because $L'$ sums to zero and changes by at most $1$ along forks, with $Q-R_2$ in place of $R_2$; by \cref{lem:gains} the gain is $[d_0\ne0]+[d_1\ne0]-[d_2\ne0]\ge[d_0\ne0\vee d_1\ne0]-[d_2\ne0]$, and $Q(X)=[d_0\ne0\vee d_1\ne0]+\sum_YQ(Y)$.
+\end{proof}
+
+\begin{lemma}[The explanation tree]\label{lem:tree}
+Let $\mathbf r=(K,x_0)\in W$, let $X_{\mathbf r}$ be its cluster and $\cT=\cT(X_{\mathbf r},(\mathbf r,\mathbf r,\mathbf r))$; let $n$ be its number of leaves and $\na$ its number of non-trivial nodes that are not leaves. Then:
+\begin{enumerate}
+\item the leaves are $n\ge1$ distinct points of $\Theta$;
+\item $\na\le4(n-1)$;
+\item the recorded points of all nodes are pairwise distinct; those of trivial nodes idle, and those of non-trivial nodes that are not leaves ring and are not in $\Theta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+1 is \cref{lem:spans}(b). For 2: at the root both spans vanish, so (I) gives $R_2\le f$ and (II) gives $Q\le f+R_2\le2f$. In a finite rooted tree $\sum_{\text{non-leaves}}(\#\text{children}-1)=\#\text{leaves}-1$, so at most $f$ nodes have two or more children. A non-trivial node that is not a leaf has $d_2\ne0$ (counted by $R_2$), or $d_0\ne0$ or $d_1\ne0$ (counted by $Q$), or $d=0$ and at least two children. Hence $\na\le f+2f+f=4(n-1)$. For 3: each recorded point lies in the cluster of its node, and these clusters are distinct by \cref{lem:spans}(a); the rest was shown with the definition, a recorded point of a non-trivial node that is not a leaf lying in $W\setminus\cN$, hence not in $\Theta$.
+\end{proof}
+
+\paragraph{Shapes and records.} The \emph{labelled tree} is $\cT$ with its node labels $d\in\{0,e_2\}\times\{0,e_1\}\times\{0,e_1,e_2\}$ (twelve values) and its leg-edge labels $(j,\phi)\in\{0,1,2\}\times\cF$ (eighteen values); the centre is the first child. A trivial node is recognizable from the labels: $d=0$ and one child. \emph{Compressing} the tree contracts every maximal run of trivial nodes, which is a path. The \emph{compressed shape} is the plane tree on the leaves and the non-trivial nodes, with the same labels. Its \emph{chain lengths} are the numbers $m_w\ge0$ of trivial nodes directly above each compressed node $w$, below its nearest non-trivial ancestor or, for the top node, from the root on.
+
+\begin{lemma}[Positions and counting]\label{lem:shapes}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The labelled tree and $\mathbf r$ determine the poles of every node and every recorded point.
+\item The compressed shape and the chain lengths determine the labelled tree. If $w$ has poles at time $t_w$ with pole $2$ at site $y_w$, the trivial nodes above $w$ record exactly the idle points $(t_w+i,y_w)$, $i=1,\dots,m_w$.
+\item The number of compressed shapes with $n$ leaves and $\na$ non-trivial nodes that are not leaves is at most $4^{\na+n-1}\,12^{\na}\,18^{n-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For a node $\mathfrak n$ with poles $v$ let $\varrho(\mathfrak n)=(\site(v_1)-\site(v_0),\site(v_2)-\site(v_0))$. \emph{Bottom-up:} a leaf has $\varrho=0$. At a node, $\site(u_j)=\site(v_j)+d_j$ and $\site(u_j)=\site(c_j)+\Delta_j$ with $\Delta_j=\sum_i\big(\phi_{j,i}+\site(p'_i)-\site(p_i)\big)$. Here $\site(p'_i)-\site(p_i)$ is the difference between pole $j$ and another pole of $A_{j,i}$, a function of $\varrho(A_{j,i})$ and $j$, and $\site(c_j)-\site(c_0)$ is read off from $\varrho(Z)$. So $\varrho(\mathfrak n)$ is a function of the labels and of the values of $\varrho$ at the children. \emph{Top-down:} the root has poles $\mathbf r$. Given the poles of a node, $u_j=(t-1,\site(v_j)+d_j)$, $c_j$ has site $\site(u_j)-\Delta_j$, and along leg $j$, $p_1=c_j+\phi_{j,1}$, $p'_1=p_1+(\site(p'_1)-\site(p_1))$, $p_2=p'_1+\phi_{j,2}$, and so on. The recorded point is a pole, or the apex determined by $p'_0=c_j$ and $\phi_{j,1}$.
+
+(ii) The centre of a trivial node has the poles of the node moved down by one step, so the chain above $w$ consists of the poles of $w$ moved up by $1,\dots,m_w$, and each of its nodes records its pole $2$.
+
+(iii) The compressed shape is a rooted plane tree on $\na+n$ nodes, and there are at most $\mathrm{Cat}_{\na+n-1}\le4^{\na+n-1}$ of them. Each non-trivial node carries $d$ (twelve choices). Every non-trivial node has exactly one centre child, so the number of non-centre edges is $(\na+n-1)-\na=n-1$, each carrying $(j,\phi)$ (eighteen choices).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:records}]
+The procedure of \cref{lem:shapes}(ii) and (i) reconstructs, from any explanation record $\varrho$ and any point $\mathbf r$, a labelled tree and its poles, without reference to $W$, $c$ or $\Theta$. Let $N_\varrho$ be the tuple of recorded points of its leaves, $R_\varrho$ the tuple of recorded points of its non-trivial nodes that are not leaves, in the order of the plane tree, and the chain above $w$ the recorded points of the trivial nodes above $w$, which by \cref{lem:shapes}(ii) are $(t_w+i,y_w)$, $i=1,\dots,m_w$. Under \hyp{H0}, \hyp{H-ring}, \hyp{H-idle} and $\mathbf r\in W$, let $\varrho$ be the record of the tree $\cT$ of \cref{lem:tree}. Its reconstruction is $\cT$ itself, and \cref{lem:tree} gives $n\ge1$, $\na\le4(n-1)$ and properties (i)--(iv). The count is \cref{lem:shapes}(iii).
+\end{proof}
+
+\section{Proof of the existence and uniqueness lemma}\label{app:wellposed}
+
+This appendix proves \cref{lem:wellposed}. Write $Y_x=q_x-\sigma B_x$. Then~\eqref{eq:model} is the system of integral equations
+\[
+Y_x(t)=q_x(0)+\int_0^tb_x\big(s,Y(s)+\sigma B(s)\big)\,ds,\qquad b_x(s,q)=h(q_x)+Jm_x(q)+g_x(s,q).
+\]
+
+\emph{Step 1 (a priori bound).} Let $Y_x$ be absolutely continuous with $Y'_x=h(Y_x+\sigma B_x)+f_x$ and $|f_x|\le F$. If $Y_x\ge\beta_x+1+F$, then $w=Y_x+\sigma B_x\ge1+F$ and $Y'_x\le h(1+F)+F=(1+2F)-(1+F)^3<0$, since $h$ is decreasing on $[1,\infty)$. \Cref{lem:compare} in its mirror form, with $\ell\equiv\max(M_0,\beta_x+1+F)$, and its reflection give $|Y_x|\le\max(M_0,\beta_x+1+F)$, hence $|q_x|\le M_0+2\beta_x(\tau)+1+F$. This holds for every continuous solution, one coordinate at a time.
+
+\emph{Step 2 (growth of the noise).} $\Pr(\beta_x(\tau)\ge r)\le2e^{-r^2/(2\sigma^2\tau)}$ by the reflection principle. This is summable over $x$ with $r=|x|+1$. By the Borel--Cantelli lemma, almost surely $\beta_x(\tau)\le|x|+C_\tau(\omega)$ for all $x$ and all $\tau\in\N$. With Step 1, every continuous solution satisfies $\sup_{t\le\tau}\sup_xe^{-|x|}|q_x(t)|<\infty$.
+
+\emph{Step 3 (finite systems).} For $\Lambda_n=\{|x|\le n\}$ solve the equations for $x\in\Lambda_n$ with $q_y=q_y(0)$ frozen for $y\notin\Lambda_n$. The integrand is measurable in $s$, bounded on bounded sets, and Lipschitz in $Y$ on bounded sets uniformly in $s\le\tau$: $h$ is smooth, $B$ is continuous, $Jm_x$ is $J/c_\chi=10$-Lipschitz in the sup norm, and $g_x$ is $L_g$-Lipschitz. Picard iteration gives a unique local solution, and Step 1 makes it global on $[0,\tau]$; call it $q^n$. For adaptedness, let $h_R$ be globally Lipschitz with $h_R=h$ on $[-R,R]$, for deterministic $R$. With $h_R$ in place of $h$ the integrand is globally Lipschitz, Picard iteration converges on all of $[0,\tau]$, and its iterates at time $t$ are $\cF_t$-measurable. By uniqueness for the truncated equation, its solution equals $q^n$ on the event $\{M_0+2\max_{\Lambda_n}\beta_x(\tau)+1+F\le R\}$, on which $q^n$ stays in $[-R,R]$ by Step 1. These events increase to the whole space as $R\to\infty$, so $q^n(t)$ is an almost sure limit of $\cF_t$-measurable variables.
+
+\emph{Step 4 (Cauchy property).} Let $L_I=10+L_g$ and $R=\max(1,R_g)$, and use the one-sided bound
+\[
+\big(h(u)-h(v)\big)\,\sgn(u-v)=|u-v|\,(1-u^2-uv-v^2)\le|u-v| .
+\]
+For $m>n$ and $x\in\Lambda_n$, $D_x=|Y^m_x-Y^n_x|$ is absolutely continuous with $D_x(0)=0$ and, almost everywhere,
+\[
+D'_x\le D_x+L_I\max_{|y-x|\le R}|q^m_y-q^n_y| .
+\]
+For $y\in\Lambda_n$ the last difference is $D_y$. For $y\notin\Lambda_n$ it is at most $Q_y:=2M_0+2\beta_y+1+F$, by Step 1. With $\Delta(t)=\max_{x\in\Lambda_n}e^{-|x|}D_x(t)$ and $\eta_n=\sup_{|y|>n}e^{-|y|}Q_y$, which tends to $0$ almost surely by Step 2, and $e^{-|x|}\le e^Re^{-|y|}$ for $|y-x|\le R$,
+\[
+\Delta(t)\le\int_0^t\big[(1+L_Ie^R)\Delta+L_Ie^R\eta_n\big]ds .
+\]
+Gronwall's inequality gives $\Delta(t)\le L_Ie^R\eta_n\tau\,e^{(1+L_Ie^R)\tau}\to0$. So each $Y^n_x$ converges uniformly on $[0,\tau]$. The integrands converge pointwise, since $b_x$ depends continuously on finitely many coordinates, and they are bounded by Step 1. So the limit solves the equations, it is adapted as a limit of adapted processes, and it satisfies $|q_x|\le Q_x\le C(1+|x|)$.
+
+\emph{Step 5 (uniqueness).} For two continuous solutions, which lie in the class of Step 2, $\Delta(t)=\sup_xe^{-|x|}|Y_x-\tilde Y_x|$ is bounded and measurable and satisfies $\Delta(t)\le(1+L_Ie^R)\int_0^t\Delta$. Iterating gives $\Delta\equiv0$.\qed
+
+
+\section{Evaluation of the constants of the inertial lattice}\label{sl:app:constants}
+
+Floating-point numerics were used only to evaluate the constants of \cref{sl:part:inertial} listed below. Suprema of one-variable functions were computed on a grid of mesh $10^{-5}$ on $[0,40]$ and rounded up in the last digit shown.
+
+\paragraph{Grid error.} On $[3,\infty)$ each integrand is decreasing (checked on the grid up to $40$; beyond, the term $-c y^4$ with $c\ge\frac12$ dominates), and its value at $y=3$ ($\le-11.7$ for $\Psi$, $\le0.09$ for $C_c$, $13.68$ for $c_\zeta$) is below the supremum, so every supremum is attained in $[0,3]$. There each integrand is $81$-Lipschitz (the largest slope is $80.1$, for $\Psi(0)$), so the grid maximum is within $81\cdot10^{-5}/2<4.1\cdot10^{-4}$ of the supremum. This error is below every margin used: $\Psi(0.0501)$ has margin $1.7\cdot10^{-3}$, and the induced error in $\sigma_\Delta$ is below $10^{-4}$, against its smallest margin $2.4\cdot10^{-4}$ (at $\beta=0.0501$).
+
+\paragraph{Values.}
+\begin{itemize}
+\item $f_c=0.384900$, $\kappa=0.515100$, $u_c=1.009967$, and $\min_{u\ge0}(\frac12u^3-u)=-0.5443\ge-(J-g_0)$ \hyp{C1}.
+\item \hyp{C2}: $a+2w=0.75$; $a-F\delta_s-w=0.1=c_\chi$.
+\item \hyp{C3}: $h(0.365)=0.316373$ and $h(0.635)=0.378952$, so $\mu=0.216373$ and $\mu\delta_s=0.0541$; $b-\nu_s-w=1.465\ge0.5774$, $\mu'=0.579220$ and $\mu'\delta_s=0.1448$.
+\item $H_S=-h(1.725)+1.1=4.5080$, and $\nu_s+H_S/\gamma^2=0.033<w$ at $\gamma=14$.
+\item \hyp{C4}: $R_K(6.5)=2.52357$ at $\gamma=14$, so $Q_K=2.58$ and $2.58^3-2.58+1.1=15.6935\le H_K=15.70$. Then $2\nu_s+H_K/196+e^{-49}=0.10011\le0.125$.
+\item \hyp{C5}: $G(a)=0.98036+2.44606+0.41667=3.84309$, $\delta_s-\nu_s/\kappa=0.230586$, ratio $16.667$. $I_+\le\frac{0.535}{0.5792}+\frac1{0.6125\cdot8}=1.128$, since $v^3-v-F\ge\mu'$ on $[1.465,2]$ and $v^3-v-F\ge0.6125v^3$ on $[2,\infty)$; $\delta_s-\nu_s/\mu'=0.23274$, ratio $4.85$. (The numerical value of $I_+$ is $0.454$.)
+\item The table of \cref{sl:sec:in-energy}, at $\gamma=14$: $\Psi(0,0.0201,0.0501,0.0801)=9.1529$, $9.9329$, $11.4883$, $13.7452$; $C_c=4.694$, $4.996$, $5.467$, $5.963$; $\sigma_\Delta=2.0786$, $2.3907$, $2.9668$, $3.7311$; $c_\zeta=19.137$.
+\item \Cref{sl:lem:in-apriori}: $\rho_*=0.426814$, $\ln(1/\rho_*)=0.851408$, $\rho_*16^{1/6}=0.677525$, $1/(1-\rho_*16^{1/6})=3.1010$; $\frac34+3.7311/0.573186=7.2594$; $e^{0.851408\cdot6}=165.4$; $0.7178\cdot14^{-0.514}=0.185$. The ratio in the proof of (a) is $1005.7/(1.3057\cdot10^7)=7.7\cdot10^{-5}$.
+\item $72\cdot48^4\cdot18^5=7.2221\cdot10^{14}$; $3^{1/54}=1.02055$; $54\cdot3^{1/54}=55.11$; $T_0=1/(540000\cdot38.916)=4.758\cdot10^{-8}$; $\frac{3456}{47}\cdot55.12=4053$.
+\item $\alpha(14)=22$, $\alpha(10^5)=111$, $L_3(10^5)=129$ and $288/129=2.23$.
+\end{itemize}
+
+
+\section{Continuity of Stinespring dilations}\label{qt:app:dilation}
+
+\begin{lemma}\label{qt:lem:dilation-general}
+Let $E_1,E_2$ be channels on a finite-dimensional Hilbert space $H$ with Kraus ranks $k_1,k_2$ and $\dia{E_1-E_2}\le\varepsilon$. Let $K$ be a Hilbert space with $\dim K\ge k_1+k_2$ and $V^0:H\to H\otimes K$ a Stinespring isometry of $E_2$. Then there is a Stinespring isometry $V:H\to H\otimes K$ of $E_1$ with $\|V-V^0\|\le\varepsilon^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+Let $V_i:H\to H\otimes K_i$ be minimal Stinespring isometries of $E_i$, with $\dim K_i=k_i$.
+
+\emph{1. A contraction.} For a contraction $U:K_2\to K_1$ and a density matrix $\rho$ on $H$ put
+\[
+g(U,\rho):=2-2\,\mathrm{Re}\,\Tr\big(\rho\,V_1^\dagger(\one\otimes U)V_2\big).
+\]
+For a unit vector $\psi$, $\|V_1\psi-(\one\otimes U)V_2\psi\|^2\le2-2\,\mathrm{Re}\langle V_1\psi,(\one\otimes U)V_2\psi\rangle=g(U,\ket\psi\bra\psi)$. The function $g$ is continuous and affine in each argument, and the contractions and the density matrices form compact convex sets. By Sion's minimax theorem~\cite{sion},
+\[
+\min_U\max_\rho g(U,\rho)=\max_\rho\min_Ug(U,\rho)=2-2\min_\rho F(\rho),\qquad F(\rho):=\big\|\Tr_H\big(V_2\rho V_1^\dagger\big)\big\|_1,
+\]
+because $\Tr(\rho V_1^\dagger(\one\otimes U)V_2)=\Tr_{K_1}(UX)$ with $X:=\Tr_H(V_2\rho V_1^\dagger):K_1\to K_2$, and the maximum of $\mathrm{Re}\Tr(UX)$ over contractions $U$ is $\|X\|_1$.
+
+\emph{2. The bound.} Let $\psi_\rho\in H\otimes R$ purify $\rho$. The vectors $\phi_i:=(V_i\otimes\one_R)\psi_\rho$ purify $\sigma_i:=(E_i\otimes\id_R)(\ket{\psi_\rho}\bra{\psi_\rho})$, with purifying systems $K_i$. Every purification of $\sigma_2$ in $H\otimes R\otimes(K_1\oplus K_2)$ has the form $(\one\otimes W)\phi_2$ with $W:K_2\to K_1\oplus K_2$ an isometry, and the contractions $K_2\to K_1$ are exactly the operators $\iota_1^\dagger W$, where $\iota_1:K_1\to K_1\oplus K_2$ is the inclusion. So Uhlmann's theorem~\cite{uhlmann} gives
+\[
+\|\sqrt{\sigma_1}\sqrt{\sigma_2}\|_1=\max_U\big|\langle\phi_1,(\one\otimes U)\phi_2\rangle\big|=\max_U\big|\Tr_{K_1}(UX)\big|=F(\rho),
+\]
+the maximum over contractions $U:K_2\to K_1$. By the Fuchs--van de Graaf inequality~\cite{fvdg}, $2-2\|\sqrt{\sigma_1}\sqrt{\sigma_2}\|_1\le\|\sigma_1-\sigma_2\|_1\le\dia{E_1-E_2}\le\varepsilon$. Hence $\max_\rho\min_Ug\le\varepsilon$, and by step~1 there is a contraction $U_*$ with $g(U_*,\rho)\le\varepsilon$ for every $\rho$.
+
+\emph{3. An isometry.} The map $J:K_2\to K_1\oplus K_2$, $Jk:=U_*k\oplus(\one-U_*^\dagger U_*)^{1/2}k$, is an isometry with $\iota_1^\dagger J=U_*$. The isometries $V'_1:=(\one\otimes\iota_1)V_1$ and $V'_2:=(\one\otimes J)V_2$ dilate $E_1$ and $E_2$, and for a unit vector $\psi$
+\[
+\|V'_1\psi-V'_2\psi\|^2=2-2\,\mathrm{Re}\langle V_1\psi,(\one\otimes U_*)V_2\psi\rangle=g(U_*,\ket\psi\bra\psi)\le\varepsilon .
+\]
+
+\emph{4. Into $K$.} Embed $K_1\oplus K_2$ isometrically into $K$; this keeps the bound. Now $V'_2$ and $V^0$ are two Stinespring isometries of $E_2$ into $H\otimes K$. With $\Omega:=\sum_i\ket i\ket i\in H\otimes H'$ ($H'\cong H$), the vectors $(V'_2\otimes\one)\Omega$ and $(V^0\otimes\one)\Omega$ purify the same state on $H\otimes H'$ with purifying system $K$; comparing Schmidt decompositions, there is a unitary $Q$ of $K$ (here $\dim K<\infty$ is used) with $(\one\otimes Q\otimes\one)(V'_2\otimes\one)\Omega=(V^0\otimes\one)\Omega$, and since $X\mapsto(X\otimes\one)\Omega$ is injective, $(\one\otimes Q)V'_2=V^0$. Put $V:=(\one\otimes Q)V'_1$. It dilates $E_1$, and $\|V-V^0\|=\|V'_1-V'_2\|\le\varepsilon^{1/2}$.
+\end{proof}
+
+\begin{lemma}\label{qt:lem:dilation}
+In the circuit of \cref{qt:sec:circuit-model}, every location $o$ has a Stinespring isometry $V_o$ of $E_o$ into $K_o$ with $\|V_o-V^0_o\|\le\varepsilon^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+Apply \cref{qt:lem:dilation-general} with $H=H_{\sigma_o}$, $E_1=E_o$, $E_2=E^0_o\otimes\id$, $V^0=V^0_o$ and $K=K_o$: both Kraus ranks are at most $4^{|\sigma_o|}$, and $\dim K_o=2\cdot4^{|\sigma_o|}$.
+\end{proof}
+
+\begin{remark}[Why the environment is doubled]\label{qt:rem:ksw}
+Continuity theorems for Stinespring dilations are due to Kretschmann, Schlingemann and Werner~\cite{ksw-tit,ksw-jfa}; we have included the short proof above in the form needed here. The size of the environment matters. For $H=\CC^3$, a one-dimensional environment, $V_1=\one$ and $V_2=\mathrm{diag}(1,\omega,\omega^2)$ with $\omega=e^{2\pi i/3}$, the minimum of $\|uV_1-V_2\|^2$ over phases $u$ is $3$, while the diamond distance of the two channels is at most $2$. In the larger space $K_1\oplus K_2$ of the proof this obstruction does not arise; this is why $K_o$ is twice as large as needed for a dilation.
+\end{remark}
+
+\section{Micro-step approximations}\label{qt:app:trotter}
+
+\begin{lemma}\label{qt:lem:trotter}
+Let $\Lambda$ be finite and $0=t_0<t_1<\dots<t_J=T$. For $\theta\in[t_{j-1},t_j)$ let $\cL(\theta)=\cL^{(j)}_0+\varepsilon\sum_z\cK_z(\theta)$, where $\cL^{(j)}_0=\gamma\sum_{x\in\Lambda}(E^{(j)}_x-\id)$ with channels $E^{(j)}_x$, and the $\cK_z(\theta)$ are as in~\eqref{qt:eq:pert}, with coefficients that are continuous on $[0,T]$ except at finitely many points, where they have one-sided limits. Let $\cP(\theta',\theta)$ be the propagator of $\cL$. For a grid $\theta_k=k\,dt$, $k=0,\dots,K$, $dt=T/K$, that contains $t_0,\dots,t_J$ and has $\varepsilon\,dt\le1$, let
+\[
+X_k:=\Big(\mathop{\bigcirc}_z\Phi_{z,k}\Big)\circ\Big(\mathop{\bigcirc}_xe^{dt\,\gamma(E^{(j)}_x-\id)}\Big)\qquad\big([\theta_k,\theta_{k+1})\subseteq[t_{j-1},t_j)\big),
+\]
+with arbitrary fixed orders of the factors and $\Phi_{z,k}$ as in \cref{qt:sec:floquet}, Step~1, with the coefficients evaluated at $\theta_k$. Then $\dia{X_{K-1}\circ\dots\circ X_0-\cP(T,0)}\to0$ as $dt\to0$. In particular all readout probabilities of the micro-step circuit converge to those of the propagator.
+\end{lemma}
+
+The Floquet circuit of \cref{qt:sec:floquet} is the case $t_j=j\tau$, and the circuit of \cref{qt:sec:async-quantum} is the case $J=1$ (with the index $k$ shifted by one).
+
+\begin{proof}
+The system is finite and the coefficients are bounded, so $\Lambda_\cL:=\sup_\theta\dia{\cL(\theta)}<\infty$. By \cref{qt:lem:propagator} in \cref{qt:app:LR}, the propagator, the solution of $\partial_{\theta'}\cP(\theta',\theta)=\cL(\theta')\cP(\theta',\theta)$ with $\cP(\theta,\theta)=\id$, exists and is completely positive and trace preserving. Hence $\dia{\cP(\theta',\theta)}=1$, and $\cP(\theta',\theta)-\id=\int_\theta^{\theta'}\cL(\theta'')\cP(\theta'',\theta)\,d\theta''$ gives $\dia{\cP(\theta',\theta)-\id}\le\Lambda_\cL(\theta'-\theta)$. Put $Y_k:=\cP(\theta_{k+1},\theta_k)$, so that $Y_{K-1}\cdots Y_0=\cP(T,0)$ and $\dia{Y_{k-1}\cdots Y_0}=\dia{\cP(\theta_k,0)}=1$. The $X_k$ are channels, so $\dia{X_{K-1}\cdots X_{k+1}}=1$, and by telescoping and the submultiplicativity of the diamond norm
+\[
+\Big\|\prod_kX_k-\prod_kY_k\Big\|_\diamond\le\sum_k\dia{X_{K-1}\cdots X_{k+1}}\,\dia{X_k-Y_k}\,\dia{Y_{k-1}\cdots Y_0}=\sum_k\dia{X_k-Y_k}.
+\]
+Each factor $e^{dt\gamma(E_x-\id)}$ equals $\id+dt\,\gamma(E_x-\id)+O(dt^2)$, and $M\rho M^\dagger=\rho-i\varepsilon\,dt[H_z,\rho]-\frac12\varepsilon\,dt\{\Gamma_z,\rho\}+O(dt^2)$, so $\Phi_{z,k}=\id+\varepsilon\,dt\,\cK_z(\theta_k)+O(dt^2)$; hence $X_k=\id+dt\,\cL(\theta_k)+O(dt^2)$, uniformly in $k$ and in any order of the factors. Moreover
+\[
+Y_k-\id-dt\,\cL(\theta_k)=\int_{\theta_k}^{\theta_{k+1}}\big(\cL(\theta)\cP(\theta,\theta_k)-\cL(\theta_k)\big)\,d\theta,
+\]
+whose norm is at most $dt\sup_{\theta\in[\theta_k,\theta_{k+1}]}\big(\dia{\cL(\theta)-\cL(\theta_k)}+\Lambda_\cL\dia{\cP(\theta,\theta_k)-\id}\big)$. For all $k$ such that $[\theta_k,\theta_{k+1}]$ contains no discontinuity point of the coefficients, this is $dt\cdot o(1)$ uniformly in $k$, by uniform continuity on the closed pieces. For the boundedly many remaining $k$, $\dia{X_k-Y_k}=O(dt)$. So $\sum_k\dia{X_k-Y_k}\le K\,dt\cdot o(1)+O(dt)\to0$. Readout probabilities are continuous in the trace norm.
+\end{proof}
+
+\section{A Lieb--Robinson bound and comparison of box evolutions}\label{qt:app:LR}
+
+\paragraph{Setting.} Every site of $\Z^2$ carries one or two qubits, and $\mathcal A_\Sigma$ is as in \cref{qt:sec:Z2-lindblad}. For a linear map $\mathcal M$ on $\mathcal A_S$ (Schr\"odinger picture), $\mathcal M^\dagger$ denotes its adjoint for $\langle X,Y\rangle=\Tr X^\dagger Y$; both act on $\mathcal A_\Lambda$, $\Lambda\supseteq S$, as $\mathcal M\otimes\id$. We write $\|\mathcal M^\dagger\|_{\rm cb}$ for the completely bounded norm of $\mathcal M^\dagger$ on $(\mathcal A_S,\|\cdot\|)$, so that $\|(\mathcal M^\dagger\otimes\id)X\|\le\|\mathcal M^\dagger\|_{\rm cb}\|X\|$.
+
+A \emph{GKLS term} on $S$ is a map $\mathcal M\rho=-i[H,\rho]+\sum_j\big(L_j\rho L_j^\dagger-\tfrac12\{L_j^\dagger L_j,\rho\}\big)$ with $H=H^\dagger$ and finitely many $L_j\in\mathcal A_S$; put $\Gamma:=\sum_jL_j^\dagger L_j$. Then $\mathcal M^\dagger(\one)=0$ and $\|\mathcal M^\dagger\|_{\rm cb}\le2\|H\|+2\|\Gamma\|$: the map $X\mapsto i[H,X]$ has cb norm at most $2\|H\|$, the map $X\mapsto\sum_jL_j^\dagger XL_j$ is completely positive with cb norm $\|\Gamma\|$, and $X\mapsto\frac12\{\Gamma,X\}$ has cb norm at most $\|\Gamma\|$. For a channel $E$ on $S$ with Kraus operators $A_a$, $\gamma(E-\id)$ is the GKLS term with $L_a=\gamma^{1/2}A_a$ and $H=0$, and $\|(\gamma(E-\id))^\dagger\|_{\rm cb}\le\gamma(\|E^\dagger\|_{\rm cb}+1)=2\gamma$. In particular the stage terms of \cref{qt:sec:floquet-model,qt:sec:async-model} have cb norm at most $2\gamma$, and the perturbation terms $\varepsilon\cK_z$ at most $4\varepsilon$.
+
+A \emph{local generator family} on a finite $\Lambda\subset\Z^2$ over $[0,T]$ is $\cL(\theta)=\sum_{j\in J}\mathcal M_j(\theta)$ with $J$ finite, where each $\mathcal M_j(\theta)$ is a GKLS term on a fixed support $S_j\subseteq\Lambda$ whose coefficients are piecewise continuous on $[0,T]$: finitely many discontinuities, with one-sided limits there.
+
+\begin{lemma}[Propagator]\label{qt:lem:propagator}
+There is a unique family $\cP(t,s)$, $0\le s\le t\le T$, of linear maps on $\mathcal A_\Lambda$, continuous in $(t,s)$, with $\cP(t,s)=\id+\int_s^t\cL(u)\cP(u,s)\,du$. It satisfies $\cP(t,u)\cP(u,s)=\cP(t,s)$; $\partial_t\cP(t,s)=\cL(t)\cP(t,s)$ and $\partial_s\cP(t,s)=-\cP(t,s)\cL(s)$ at continuity points of $\cL$; and each $\cP(t,s)$ is completely positive and trace preserving, so that $\cP(t,s)^\dagger$ is unital and completely positive and $\|\cP(t,s)^\dagger X\|\le\|X\|$. If $\Lambda\subseteq\Lambda'$, the propagator of $\cL\otimes\id_{\Lambda'\setminus\Lambda}$ is $\cP\otimes\id$.
+\end{lemma}
+
+\begin{proof}
+The integral equation is a linear Volterra equation with a bounded, piecewise continuous coefficient on a finite-dimensional space. Its Dyson series $\sum_n\int_{s<u_1<\dots<u_n<t}\cL(u_n)\cdots\cL(u_1)\,du_1\cdots du_n$ converges in norm and is the unique continuous solution, by Gr\"onwall's inequality. Uniqueness gives the composition law and the last sentence, and differentiation of the series with respect to its limits of integration gives the derivatives.
+
+\emph{Complete positivity.} Fix $s<t$, put $dt:=(t-s)/N$, $\theta_k:=s+k\,dt$, and let $\lambda_\cL:=\sup_\theta\|\cL(\theta)\|$ in an operator norm on the linear maps of $\mathcal A_\Lambda$. With products ordered so that later times stand to the left, telescoping gives
+\[
+\cP(t,s)-\prod_ke^{dt\,\cL(\theta_k)}=\sum_k\cP(t,\theta_{k+1})\big[\cP(\theta_{k+1},\theta_k)-e^{dt\,\cL(\theta_k)}\big]\prod_{i<k}e^{dt\,\cL(\theta_i)},
+\]
+and all outer factors have norm at most $e^{\lambda_\cL T}$. Moreover
+\[
+\cP(\theta_{k+1},\theta_k)-e^{dt\,\cL(\theta_k)}=\int_{\theta_k}^{\theta_{k+1}}\Big[\big(\cL(u)-\cL(\theta_k)\big)\cP(u,\theta_k)+\cL(\theta_k)\big(\cP(u,\theta_k)-e^{(u-\theta_k)\cL(\theta_k)}\big)\Big]du,
+\]
+whose norm is at most $dt\,\vartheta_k\,e^{\lambda_\cL T}+2\lambda_\cL\,dt\,(e^{\lambda_\cL dt}-1)$, where $\vartheta_k:=\sup_{u\in[\theta_k,\theta_{k+1}]}\|\cL(u)-\cL(\theta_k)\|$. By uniform continuity on the closed pieces, $\vartheta_k\to0$ uniformly over the intervals that contain no discontinuity; the other intervals, at most as many as there are discontinuities, have $\vartheta_k\le2\lambda_\cL$. So the difference tends to $0$ as $N\to\infty$.
+
+Each $e^{dt\,\cL(\theta)}$ is completely positive and trace preserving. Indeed, $\cL(\theta)$ is a GKLS term on $\Lambda$; write $\cL(\theta)=\mathcal J+\mathcal H$ with $\mathcal J\rho=\sum_jL_j\rho L_j^\dagger$ and $\mathcal H\rho=Z\rho+\rho Z^\dagger$, $Z:=-iH-\frac12\Gamma$. Then $e^{dt\,\mathcal J}=\sum_n(dt)^n\mathcal J^n/n!$ and $e^{dt\,\mathcal H}\rho=e^{dt\,Z}\rho\,e^{dt\,Z^\dagger}$ are completely positive, hence so is $e^{dt\,\cL(\theta)}=\lim_n\big(e^{dt\,\mathcal J/n}e^{dt\,\mathcal H/n}\big)^n$ (Lie product formula), and $\Tr\circ\cL(\theta)=0$ gives $\Tr\circ e^{dt\,\cL(\theta)}=\Tr$. Norm limits of completely positive trace-preserving maps are completely positive and trace preserving. Finally, a unital completely positive map $\Phi$ has norm $\|\Phi(\one)\|=1$ (Russo--Dye).
+\end{proof}
+
+\begin{lemma}[Duhamel formula]\label{qt:lem:duhamel}
+Let $\cL,\cL'$ be local generator families on the same $\Lambda$, with propagators $\cP,\cP'$. For $X\in\mathcal A_\Lambda$ and $0\le s\le t\le T$,
+\[
+\cP'(t,s)^\dagger X-\cP(t,s)^\dagger X=\int_s^t\cP(u,s)^\dagger\big(\cL'(u)-\cL(u)\big)^\dagger\cP'(t,u)^\dagger X\,du .
+\]
+\end{lemma}
+
+\begin{proof}
+The map $u\mapsto\cP'(t,u)\cP(u,s)$ is continuous on $[s,t]$ and, off finitely many points, differentiable with derivative $-\cP'(t,u)\big(\cL'(u)-\cL(u)\big)\cP(u,s)$, by \cref{qt:lem:propagator}. Integrating from $s$ to $t$ and taking adjoints gives the claim.
+\end{proof}
+
+\begin{lemma}[Lieb--Robinson bound]\label{qt:lem:LR}
+Let $\cL=\sum_j\mathcal M_j$ be a local generator family on a finite $\Lambda$ with $\|\mathcal M_j(\theta)^\dagger\|_{\rm cb}\le\bar\gamma$ for all $j$ and $\theta$. Put $\kappa:=\max_j\#\{j':S_{j'}\cap S_j\ne\emptyset\}$ and, for $Y\subseteq\Lambda$, $n(Y):=\#\{j:S_j\cap Y\ne\emptyset\}$. For $\Sigma,Y\subseteq\Lambda$ let $\ell(Y,\Sigma)$ be the least $n\ge1$ for which there is a chain $j_1,\dots,j_n$ with $S_{j_1}\cap Y\ne\emptyset$, $S_{j_i}\cap S_{j_{i-1}}\ne\emptyset$ for $1<i\le n$, and $S_{j_n}\cap\Sigma\ne\emptyset$, and $\ell(Y,\Sigma):=\infty$ if there is none. Let $X\in\mathcal A_\Sigma$ with $\|X\|\le1$, and put $X(s):=\cP(T,s)^\dagger X$. If $\Sigma\cap Y=\emptyset$, then for every linear map $\mathcal Z$ on $\mathcal A_Y$ with $\mathcal Z(\one)=0$ and every $s\in[0,T]$,
+\[
+\big\|(\mathcal Z\otimes\id)X(s)\big\|\le\|\mathcal Z\|_{\rm cb}\,n(Y)\sum_{n\ge\ell(Y,\Sigma)}\kappa^{n-1}\frac{(\bar\gamma(T-s))^n}{n!}.
+\]
+If every $S_j$ has diameter at most $D$, then $\ell(Y,\Sigma)\ge{\rm dist}(Y,\Sigma)/D$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathfrak Z_Y$ be the set of maps $\mathcal Z'\otimes\id$ with $\mathcal Z'$ linear on $\mathcal A_Y$, $\mathcal Z'(\one)=0$ and $\|\mathcal Z'\|_{\rm cb}\le1$, and put $c_Y(s):=\sup_{\mathcal Z''\in\mathfrak Z_Y}\|\mathcal Z''(X(s))\|\le\|X\|\le1$. As a supremum of continuous functions of $s$, $c_Y$ is lower semicontinuous, hence measurable.
+
+Let $\cL^{Y^c}:=\sum_{j:S_j\cap Y=\emptyset}\mathcal M_j$, with propagator $\cP^{Y^c}$. Each $\mathcal Z''\in\mathfrak Z_Y$ commutes with every $\mathcal M_j(u)^\dagger$ with $S_j\cap Y=\emptyset$, since they act on different tensor factors. Hence $\mathcal Z''$ commutes with $\cP^{Y^c}(u,s)^\dagger$: both $\mathcal Z''\cP^{Y^c}(u,\cdot)^\dagger$ and $\cP^{Y^c}(u,\cdot)^\dagger\mathcal Z''$ solve $\partial_sF(s)=-\cL^{Y^c}(s)^\dagger F(s)$ with $F(u)=\mathcal Z''$. \Cref{qt:lem:duhamel}, with $\cP^{Y^c}$ in place of $\cP$ and $\cP$ in place of $\cP'$, gives
+\[
+\mathcal Z''(X(s))=\cP^{Y^c}(T,s)^\dagger\mathcal Z''(X)+\int_s^T\cP^{Y^c}(u,s)^\dagger\sum_{j:S_j\cap Y\ne\emptyset}\mathcal Z''\mathcal M_j(u)^\dagger X(u)\,du .
+\]
+If $\Sigma\cap Y=\emptyset$, then $X=\one_Y\otimes X'$ and $\mathcal Z''(X)=0$; in general $\|\mathcal Z''(X)\|\le1$. Moreover $\mathcal M_j(u)^\dagger/\bar\gamma\in\mathfrak Z_{S_j}$, so $\|\mathcal Z''\mathcal M_j(u)^\dagger X(u)\|\le\bar\gamma\,c_{S_j}(u)$. With the contractivity of $\cP^{Y^c}(u,s)^\dagger$ (\cref{qt:lem:propagator}),
+\[
+c_Y(s)\le[\Sigma\cap Y\ne\emptyset]+\bar\gamma\sum_{j:S_j\cap Y\ne\emptyset}\int_s^Tc_{S_j}(u)\,du .
+\]
+Iterate this inequality $N$ times, starting from $Y$ with $\Sigma\cap Y=\emptyset$. The term of order $n$ is the sum, over the chains $(j_1,\dots,j_n)$ that start at $Y$, of $[S_{j_n}\cap\Sigma\ne\emptyset]\,\bar\gamma^n(T-s)^n/n!$. It vanishes for $n<\ell(Y,\Sigma)$, and there are at most $n(Y)\kappa^{n-1}$ chains of length $n$. The remainder after $N$ steps is at most $n(Y)\kappa^{N-1}(\bar\gamma(T-s))^N/N!$, which tends to $0$. Scaling $\mathcal Z$ gives the factor $\|\mathcal Z\|_{\rm cb}$. For the last claim, a chain of length $n$ from $Y$ to $\Sigma$ gives ${\rm dist}(Y,\Sigma)\le\sum_i{\rm diam}\,S_{j_i}\le nD$.
+\end{proof}
+
+\begin{proposition}[Comparison of two generators]\label{qt:prop:comparison}
+Let $\Lambda\subseteq\Lambda'$ be finite subsets of $\Z^2$. Let $\cL$ be a local generator family on $\Lambda$, regarded on $\Lambda'$ as $\cL\otimes\id$, and $\cL'$ one on $\Lambda'$, with propagators $\cP,\cP'$. Assume, for constants $D\ge1$, $\bar\gamma$, $\kappa$ and $\nu$:
+\begin{enumerate}[label=(\alph*)]
+\item every term of $\cL'$ has a support of diameter at most $D$ and cb norm at most $\bar\gamma$;
+\item $\cL'(\theta)-\cL(\theta)=\sum_i\mathcal M'_i(\theta)$, a finite sum of piecewise continuous maps on $\mathcal A_{S'_i}$ with ${\rm diam}\,S'_i\le D$, $\mathcal M'_i(\theta)^\dagger(\one)=0$ and $\|\mathcal M'_i(\theta)^\dagger\|_{\rm cb}\le\bar\gamma$;
+\item there are a set $\Lambda_0\subseteq\Lambda$ and points $y_i\in S'_i\setminus\Lambda_0$ such that every $y\in\Z^2$ equals $y_i$ for at most $\nu$ indices $i$;
+\item every support of a term of $\cL'$, and every $S'_i$, meets at most $\kappa$ supports of terms of $\cL'$.
+\end{enumerate}
+Let $\Sigma\subseteq\Lambda_0$, $R:={\rm dist}(\Sigma,\Z^2\setminus\Lambda_0)$, and suppose that $n_R:=\lceil R/D\rceil-1\ge1$. Then for $X\in\mathcal A_\Sigma$ with $\|X\|\le1$ and $0\le s\le T$,
+\begin{equation}\label{qt:eq:comparison}
+\big\|\cP'(T,s)^\dagger X-\cP(T,s)^\dagger X\big\|\le8\nu\,\bar\gamma T\,|\Sigma|\,D^2\sum_{n\ge n_R}(n+1)^2\frac{(\kappa\bar\gamma T)^n}{n!}.
+\end{equation}
+If moreover $n_R\ge2e^2\kappa\bar\gamma T$, the right-hand side is at most $24\,\nu\,\bar\gamma T\,|\Sigma|\,D^2\,2^{-n_R}$.
+\end{proposition}
+
+\begin{proof}
+By \cref{qt:lem:duhamel} and the contractivity of $\cP(u,s)^\dagger$,
+\[
+\big\|\cP'(T,s)^\dagger X-\cP(T,s)^\dagger X\big\|\le\int_s^T\sum_i\big\|\mathcal M'_i(u)^\dagger X'(u)\big\|\,du,\qquad X'(u):=\cP'(T,u)^\dagger X .
+\]
+Since ${\rm dist}(y_i,\Sigma)\ge R>D\ge{\rm diam}\,S'_i$, the set $S'_i$ does not meet $\Sigma$. \Cref{qt:lem:LR} for $\cL'$, with $Y=S'_i$, $\mathcal Z=\mathcal M'_i(u)^\dagger$ and $n(S'_i)\le\kappa$, gives
+\[
+\big\|\mathcal M'_i(u)^\dagger X'(u)\big\|\le\bar\gamma\,\varphi(\ell_i),\qquad\varphi(\ell):=\sum_{n\ge\ell}\frac{(\kappa\bar\gamma T)^n}{n!},
+\]
+where $\ell_i:=\ell(S'_i,\Sigma)\ge{\rm dist}(S'_i,\Sigma)/D\ge({\rm dist}(y_i,\Sigma)-D)/D$, that is, $\ell_i\ge\lceil{\rm dist}(y_i,\Sigma)/D\rceil-1$. A sphere of radius $k\ge1$ in $\Z^2$ has $8k$ points, so $\#\{y:{\rm dist}(y,\Sigma)=k\}\le8k|\Sigma|$, and every $y_i$ has ${\rm dist}(y_i,\Sigma)\ge R$. Since $\varphi$ is nonincreasing,
+\begin{align*}
+\sum_i\varphi(\ell_i)&\le8\nu|\Sigma|\sum_{k\ge R}k\,\varphi\big(\lceil k/D\rceil-1\big)=8\nu|\Sigma|\sum_{n\ge n_R}\frac{(\kappa\bar\gamma T)^n}{n!}\sum_{R\le k\le D(n+1)}k\\
+&\le8\nu|\Sigma|D^2\sum_{n\ge n_R}(n+1)^2\frac{(\kappa\bar\gamma T)^n}{n!},
+\end{align*}
+and the integral over $u\in[s,T]$ gives~\eqref{qt:eq:comparison}. For the second claim put $\lambda:=\kappa\bar\gamma T$. For $n\ge n_R\ge2e^2\lambda$ we have $\lambda^n/n!\le(e\lambda/n)^n\le(2e)^{-n}$, and $(n+1)^2\le1.5\,e^n$ for all $n\ge0$, since $(n+1)^2e^{-n}\le4/e<1.48$. So the sum is at most $1.5\sum_{n\ge n_R}2^{-n}=3\cdot2^{-n_R}$.
+\end{proof}
+
+
+\section{Computer-assisted checks and supplementary scripts}\label{app:checks}
+
+A few steps of the proofs in \cref{part:sl,part:tq} are finite lists of explicit inequalities: invariant polygons for an oscillator forced by an adversary, suprema of explicit functions, swing bounds, the hypotheses of the theorems of \cref{part:tq} for the rows of its tables, and the enclosure of one solution of an ordinary differential equation by Taylor series with remainder (\cref{tq:prop:target-obstruction}). They are verified by computer, in exact rational interval arithmetic with outward rounding, except for parts of the verification of the families of polygons for $\frac4{25}\le\kappa\le\frac14$ of the family for three readers at $\kappa=\frac14$, and of the certificate of the refined hold in \cref{part:tq}, which use floating-point numbers with outward rounding (\cref{tq:sec:cert-cells,tq:sec:cert-raised,tq:sec:refined-cert}). In both cases a strict inequality $a<b$ is accepted only if the upper end point of the enclosure of $a$ lies below the lower end point of the enclosure of $b$. Otherwise floating point is used only to construct candidates, such as the vertices of the polygons, which are then checked, to print, and in runs that no proof uses; nothing is cached between runs. The eighteen programs, one Python data module and six data files listed below are supplementary material to this paper. The programs are written in Python and use the standard library only, except \texttt{refined\_hold\_cert.py} and \texttt{refined\_hold\_kappa\_cert.py}, which also use numpy.
+\begin{itemize}
+\item \texttt{critical\_check.py}: the hold polygons, the energy sources and the response for friction of order one, and the expelling protocol (\cref{sl:part:critical}); described in \cref{sl:app:script}.
+\item \texttt{check\_sharp.py}: the hypotheses of \cref{tq:thm:capped,tq:thm:quartic} for the rows of \cref{tq:tab:capped,tq:tab:published,tq:tab:quartic,tq:tab:flat}.
+\item \texttt{friction\_schedule\_check.py}: the computer-assisted steps for the friction schedule of the simulations, which call \texttt{check\_sharp.py} for the hypotheses other than the hold.
+\item \texttt{readers\_check.py}: the steps that control the readers of the memory oscillator; its arithmetic and its construction and check of reader polygons are also used by \texttt{interval\_quarter\_check.py}.
+\item \texttt{interval425\_check.py}: the published protocol for every ratio of couplings in $[\frac18,\frac4{25}]$.
+\item \texttt{interval\_quarter\_check.py}, with the data files \texttt{iq\_cert\_0.json}, \dots, \texttt{iq\_cert\_4.json}: the published protocol for every ratio of couplings in $[\frac4{25},\frac14]$ (\cref{tq:sec:proof-joint-quarter}), described in \cref{tq:app:check}. It is run as shown, and the SHA-256 hashes of the six files are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -I -B interval\_quarter\_check.py -{}-jobs=N}
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\texttt{interval\_quarter\_check.py}: & \texttt{6b1293e2713a6c772caa0edad089b060}\\
+ & \texttt{68d02568b826d9d787add6dbc1e2ceb7}\\[2pt]
+\texttt{iq\_cert\_0.json}: & \texttt{cc73ffa883d019097edeaba0fa56d94d}\\
+ & \texttt{fbe9564bd66606e32b3aa47e5c9696b3}\\[2pt]
+\texttt{iq\_cert\_1.json}: & \texttt{f1e1f1ca1df62ee21291098b4968d392}\\
+ & \texttt{5aec40c2c3ea7cfef99d1a1ccbbe5efe}\\[2pt]
+\texttt{iq\_cert\_2.json}: & \texttt{3f92190080dd5a1d7ad9b5db70975bd9}\\
+ & \texttt{468d5a0331c5b0126795bb0bd3f96d97}\\[2pt]
+\texttt{iq\_cert\_3.json}: & \texttt{8ef3e3d5b636d91f23b31c69598b456a}\\
+ & \texttt{5ceab00d87e65364a6d857943e6a436b}\\[2pt]
+\texttt{iq\_cert\_4.json}: & \texttt{a3b9235c173b9e7553d42cb0336920ed}\\
+ & \texttt{5db6c855cd4f616b88a471a77147c740}
+\end{tabular}
+\end{center}
+\item \texttt{durations\_check.py}: the conditions of the sizes for the shorter stages of the friction schedule of the simulations on $[\frac4{25},\frac14]$, which \texttt{durations\_sqrt50\_check.py} imports, and the bounds on $\Ecat$ and $\Tf$ of \cref{tq:thm:fs-short,tq:thm:fs-seven} (\cref{tq:sec:short}), described in \cref{tq:app:check}. It imports \texttt{check\_sharp.py} and reads the five data files above. It is run as shown, and its SHA-256 hash is as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -I -B durations\_check.py}
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\texttt{durations\_check.py}: & \texttt{351538281ea91b7c4d5329704f971c1e}\\
+ & \texttt{da8c44e5d41163b13b0a85513ff0fdd7}
+\end{tabular}
+\end{center}
+\item \texttt{hold\_raise\_check.py}, with the data file \texttt{hr\_cert\_raised.json}: the joint hold with three readers at $\kappa=\frac14$ (\cref{tq:lem:reader-quarter,tq:prop:cert-raised}, \cref{tq:sec:hold-raised}), described in \cref{tq:app:check}. It imports \texttt{readers\_check.py} and \texttt{check\_sharp.py}. It is run as shown, and the SHA-256 hashes of the two files are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -I -B hold\_raise\_check.py -{}-raised -{}-jobs=N}
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\texttt{hold\_raise\_check.py}: & \texttt{20b0bcda2545dee0eb26e489e0fffc44}\\
+ & \texttt{b69ccf69b1c63b02338117ab311e2775}\\[2pt]
+\texttt{hr\_cert\_raised.json}: & \texttt{0d948b94c9d00b212d2755fe9d6a160a}\\
+ & \texttt{6eb8c88122108ca9f9b5c7cdb17e9636}
+\end{tabular}
+\end{center}
+\item \texttt{durations\_sqrt50\_check.py}: the conditions of the shorter stages and of the catch for \cref{tq:thm:fs-short,tq:thm:fs-seven}, and the hold intervals $[\frac{11}{20},\frac{131}{100}]$ and $[\frac{123}{200},\frac{131}{100}]$ read from the data (\cref{tq:prop:short-conditions,tq:lem:hold-short}), described in \cref{tq:app:check}. It imports \texttt{durations\_check.py} and \texttt{check\_sharp.py}, and reads the five data files \texttt{iq\_cert\_0.json}, \dots, \texttt{iq\_cert\_4.json} and the data file \texttt{hr\_cert\_raised.json}. It is run as shown, and its SHA-256 hash is as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -I -B durations\_sqrt50\_check.py}
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\texttt{durations\_sqrt50\_check.py}: & \texttt{c93697faa4f655d275d553c98f466dc9}\\
+ & \texttt{c8fdee50b291d115bc79e9c5131f3411}
+\end{tabular}
+\end{center}
+\item \texttt{target\_hold\_check.py}: the friction schedule of the simulations with the target interpolated, for $\kappa\le\frac1{13}$, and the failure of the joint hold at $\kappa=\frac14$ and $\kappa=\frac{81}{400}$ (\cref{tq:thm:fs-target,tq:prop:target-polygons,tq:lem:floor,tq:prop:target-obstruction,tq:cor:target-route}), described in \cref{tq:app:check}. It imports \texttt{readers\_check.py} and \texttt{check\_sharp.py}, and before it imports them it asserts that their SHA-256 hashes are those shown below. It is run as shown, and the SHA-256 hashes of the three files are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -I -B target\_hold\_check.py}
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\texttt{target\_hold\_check.py}: & \texttt{dc63822108ff7a27d118e47400366f24}\\
+ & \texttt{6abfbe824bec0259c76c16dfaadc4138}\\[2pt]
+\texttt{readers\_check.py}: & \texttt{cbe24cb200874098f3fbc29b99b2d9e8}\\
+ & \texttt{6ec00010035ae094ccb9b01d3be67073}\\[2pt]
+\texttt{check\_sharp.py}: & \texttt{0f52d5b1c005dfa41c4321a246757bf3}\\
+ & \texttt{7d5d0d53e6ccc419c4a7a4a443c65bc1}
+\end{tabular}
+\end{center}
+\item \texttt{refined\_hold\_check.py}: the consistency checks for the half-hexagons and the contagion rules, and the validated integration of \cref{tq:thm:one-held} (\cref{tq:sec:refined-toom,tq:sec:refined-limits}), described in \cref{tq:app:check}. It imports \texttt{target\_hold\_check.py}, and through it \texttt{readers\_check.py} and \texttt{check\_sharp.py}, and before it imports them it asserts that their SHA-256 hashes are those shown above. It is run as shown, and its SHA-256 hash is as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -I -B refined\_hold\_check.py}
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\texttt{refined\_hold\_check.py}: & \texttt{107e1bb20c360770629ce902492ce423}\\
+ & \texttt{8a3339cc5fbec272d1569cc18ce6020f}
+\end{tabular}
+\end{center}
+\item \texttt{refined\_hold\_cert.py}: the certificate of the refined hold at $\kappa=\frac14$ (\cref{tq:prop:rh-cert}, \cref{tq:sec:refined-cert}), described in \cref{tq:app:check}. It uses numpy. It reads \texttt{readers\_check.py}, \texttt{check\_sharp.py}, \texttt{target\_hold\_check.py} and \texttt{refined\_hold\_check.py} once, asserts that their SHA-256 hashes are those shown above, and executes exactly the bytes it has hashed. It is run as shown, and its SHA-256 hash is as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -I -B refined\_hold\_cert.py}
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\texttt{refined\_hold\_cert.py}: & \texttt{3d21dff584c95a096fd0fe3c155cfb3f}\\
+ & \texttt{0e0ee80a3c9e58bc4596157a3bc9cc63}
+\end{tabular}
+\end{center}
+\item \texttt{refined\_hold\_short\_check.py}: the target interpolated at $\kappa=\frac14$ with short stages, and the move stage $\sqrt{50}$ (\cref{tq:lem:rh-short,tq:prop:short-conditions-target,tq:prop:sqrt50-route,tq:prop:sqrt50-sufficient}), described in \cref{tq:app:check}. It reads \texttt{check\_sharp.py}, \texttt{durations\_check.py} and \texttt{durations\_sqrt50\_check.py} once, asserts that their SHA-256 hashes are those shown above, and executes exactly the bytes it has hashed; it also asserts the hash of \texttt{refined\_hold\_cert.py}, which it does not execute. It is run as shown, and its SHA-256 hash is as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -I -B refined\_hold\_short\_check.py}
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\texttt{refined\_hold\_short\_check.py}: & \texttt{a0e238eb475d1240d12da58bf85f81fc}\\
+ & \texttt{c6ec905d8a5d0f113f7acd54152ca878}
+\end{tabular}
+\end{center}
+\item \texttt{refined\_hold\_rate\_check.py}: the speed bound at $\kappa=\frac14$ and the constants of the explicit rate (\cref{tq:prop:speed-quarter,tq:cor:rate-quarter}, \cref{tq:sec:refined-rate}), described in \cref{tq:app:check}. It reads \texttt{readers\_check.py}, \texttt{check\_sharp.py} and \texttt{target\_hold\_check.py} once, asserts that their SHA-256 hashes are those shown above, and executes exactly the bytes it has hashed. It is run as shown, and its SHA-256 hash is as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -I -B refined\_hold\_rate\_check.py}
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\texttt{refined\_hold\_rate\_check.py}: & \texttt{67d61c1904d4485def57f03068098324}\\
+ & \texttt{1546c1f1e1972c64c15fc09df889ebce}
+\end{tabular}
+\end{center}
+\item \texttt{refined\_hold\_kappa\_cert.py}: the certificate of the refined hold for every $\kappa\in[\frac1{13},\frac14]$ (\cref{tq:thm:rh-kappa,tq:thm:refined-kappa}), described in \cref{tq:app:check}. It uses numpy. It reads \texttt{readers\_check.py}, \texttt{check\_sharp.py}, \texttt{target\_hold\_check.py}, \texttt{refined\_hold\_check.py} and the data module \texttt{refined\_hold\_kappa\_data.py} once, asserts that their SHA-256 hashes are those shown here, and executes exactly the bytes it has hashed. It is run as shown, and the SHA-256 hashes of the program and of the data module are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -I -B refined\_hold\_kappa\_cert.py}
+\end{tabular}
+\\[4pt]
+\begin{tabular}{@{}ll@{}}
+\texttt{refined\_hold\_kappa\_cert.py}: & \texttt{8a704abc358722821c74c1e5905d1e17}\\
+ & \texttt{3ac9de320cf16f8277eae9e2f0fb926d}\\
+\texttt{refined\_hold\_kappa\_data.py}: & \texttt{58d7557d86eac3b4ab4fcb5d15d56dcd}\\
+ & \texttt{280a11ce6999b23a2583af25b75e4b58}
+\end{tabular}
+\end{center}
+\item \texttt{small\_friction\_check.py}: the constants and the swing certificate of the failure of the memory at small friction (\cref{sl:part:small}); described in \cref{sl:app:small}.
+\item \texttt{small\_friction\_feedback\_check.py}: the constants of the time-independent feedback force at small friction (\cref{sl:sec:sf-feedback}); described in \cref{sl:app:feedback}.
+\item \texttt{check\_published.py}: floating-point spot checks of inequalities and evaluations of constants; no proof uses it.
+\end{itemize}
+The programs for \cref{part:tq} are described in \cref{tq:app:check}. Thirteen of them import from their own folder, or in four cases load and execute after checking their hashes, one or more of the following six programs: \texttt{check\_sharp.py}, \texttt{readers\_check.py}, \texttt{target\_hold\_check.py}, \texttt{refined\_hold\_check.py}, \texttt{durations\_check.py} and \texttt{durations\_sqrt50\_check.py}. One of them also checks the hash of \texttt{refined\_hold\_cert.py}, and \texttt{refined\_hold\_kappa\_cert.py} also loads the data module \texttt{refined\_hold\_kappa\_data.py}. The programs \texttt{interval\_quarter\_check.py} and \texttt{durations\_check.py} read the five data files \texttt{iq\_cert\_0.json}, \dots, \texttt{iq\_cert\_4.json}; the program \texttt{hold\_raise\_check.py} reads the data file \texttt{hr\_cert\_raised.json}; and the program \texttt{durations\_sqrt50\_check.py} reads all six data files. So all eighteen programs, the data module and the six data files are kept in one folder.
+\subsection{The verification for friction of order one}\label{sl:app:script}
+
+\subsubsection{The ancillary script}\label{sl:app:script-what}
+
+All computer-assisted steps of \cref{sl:part:critical} are carried out by the ancillary script \texttt{critical\_check.py} ($773$ lines, Python~3.10, standard library only; SHA-256 \texttt{293f55a275eda1c1\ldots eaf25f396}). It is run as
+\begin{center}
+\texttt{python3.10 -I critical\_check.py}
+\end{center}
+takes about $35$ seconds on a current laptop, prints the verified constants, and ends with \texttt{ALL CHECKS PASSED}. Every check is an assertion; a failed check stops the script with an error.
+
+\paragraph{Arithmetic.} Every number that enters a check is an interval with rational endpoints (\texttt{fractions.Fraction}), rounded outward to multiples of $2^{-80}$ after every operation. The functions $\exp$ and the constant $\ln2$ are enclosed by series with explicit remainders, and square roots by exact integer square roots. A strict inequality $a<b$ is accepted only if $\sup a<\inf b$. Floating-point numbers are used only to construct candidates (the polygon vertices, which are then converted exactly to dyadic rationals, and numerical targets for suprema, which are then verified) and to print. Nothing is cached between runs. The values in the tables of \cref{sl:part:critical} are rounded outward; some intermediate printouts are rounded to nearest.
+
+\paragraph{What is checked.}
+\begin{itemize}
+\item \emph{Model.} $q_*\in(1.3247179,1.3247180)$ by bisection with exact sign checks; $U_*$, $Q_0=0.316158$, $\frac12(q_*^2-1)=0.37743$ and $H(1,0)=0.182258$ by interval evaluation. $27\cdot0.385^2\ge4$ gives $f_c\le0.385$. The bounds $m_\gamma\le\frac14$, $\psi_\gamma\le\frac1{16}$ and $\delta\le\frac78$ are elementary (\cref{sl:sec:crit-model}).
+\item \emph{Polygons} (\cref{sl:lem:crit-hold}). Vertex counts $1000$ and $600$, $\qmin=3851449/2^{24}$ and $1466303/2^{22}$, and \hyp{B1}--\hyp{B3}, exactly. The edge inequalities $m_e<0$ at $\gamma\in\{\frac{39}{50},14\}$ with $N=0$ for $\Pz$ and at $\gamma\in\{\frac9{10},14\}$ with $N=\frac1{200}$ for $\Po$, each by a centred-form enclosure of the cubic with bisection. A SHA-256 prefix of each vertex list is printed.
+\item \emph{Speed} (\cref{sl:lem:crit-speed}). $\Pz$: $S_1\ge0.1578$, $S_2\ge0.3100$, $\qup\le1.860$. $\Po$: $S_1\ge0.2723$, $S_2\ge0.3437$, $\qup\le1.825$. Exact rational evaluation at the vertices.
+\item \emph{Rows} (\cref{sl:lem:crit-sources,sl:lem:crit-response}). For each row and both of its ends: $\lambda^2<Q_0$, $A_c>0$ and $\lambda>\frac c4$; $S_r$, $S_a$ and $\Sh$ (at $T>0$) by rigorous suprema of the four quartics $g_{s_1s_2}$; $S_r/c<E_1$; $H>E_1$ on all edges of the polygon, by quartic enclosures.
+\item \emph{A priori bound at $T=0$.} $E_0=S_a/c+10^{-3}$, rounded up, with $E_0\ge10$ and $7.5+7\lambda<E_0$. ($U(-2)-U_*=4+1.43226=5.4323$ and $2+5.4323\le7.5$ are elementary.)
+\item \emph{A priori bound at $T>0$} (\cref{sl:lem:crit-apriori}). $\Nth=8\Ns$, $\theta=\frac12$; the coefficients $\beta_i$ of~\eqref{sl:eq:crit-Ups}, maximized coefficientwise over the ends of the row; $D_0$, $j_*$, $j_*(1-\rhoHc)\ge\rhoHc$ and $\rhoHc2^{4/s}\le e^{-c\delta_a/3}$; the tails of \cref{sl:tab:levels}; $E_0=\max(S_a/c+\text{tail},H(1,0))$.
+\item \emph{Windows.} $d$ is the least integer with $E_0/(E_1-S_r/c)\le e^{c(d+1)\delta_a}$, an exact interval check.
+\item \emph{Noise constants} (\cref{sl:sec:crit-levels}). $\rho\le e^{-3.6}\le0.027324$; $s_{\min}=140$; $\Sigma_w\le2.03066$; $a_s=\frac{12311}{5000000}$ with $a_s\Sigma_w<\Ns$; $L_1-d-r-1\ge2r-1$ and $s\le L_1$; $2\gamma_br\delta(\gamma_b)\le n_\gamma$, exactly.
+\item \emph{Theorem constants} (\cref{sl:thm:crit-main}). $(2n_\gamma)^{1/(3L_1)}\le2^{\lceil\log_2(2n_\gamma)\rceil/(3L_1)}$; $9(L_1/r+1)10^{-10}\le10^{-6}$; $c_*=\inf[a_s^2/(6eL_1)]$; a rational $\Lstar$ with $e^{\Lstar}\ge2\cdot72\cdot48^4(d+1)^5K_\eps$ (exactly) and $e^{\Lstar}>10^{10}$; $T_0=c_*/\Lstar$; $C=(\frac{192}{47}(d+1)+1)K_\eps$.
+\item \emph{\Cref{sl:cor:crit-T0}.} $\eps_0=1/(2\cdot72\cdot48^4(d+1)^5)$ and $\frac{192}{47}(d+1)$, exactly, rounded outward in the table.
+\item \emph{Expulsion} (\cref{sl:prop:crit-sharp}). $q_b$ and $q_+$ by bisection with exact sign checks; $\theta_8=\frac{11}{100}>q_b$. Five left and four right swings at $\gamma=\frac7{10}$, with $1500$ cells and $8$ iterations each, in exact interval arithmetic. Asserted: $\theta_8<u_j<q_+$, $h(\theta_8)>g_0$, $h(u_j)>g_0$, $v_{j+1}>\max(q_+,v_j)$, the signs of $U'$ on the first cell of each swing, and that the last left swing reaches $q_b^-$.
+\end{itemize}
+The floating-point Runge--Kutta bisection of \cref{sl:rem:crit-numerics} is not part of the script. The rows $(\lambda,c)$ and the parameters of the polygon construction were chosen by hand and by a few floating-point trials; they enter the proofs only through the certified checks above.
+
+\subsubsection{Output}\label{sl:app:script-output}
+
+The output of the run used for this paper (Python~3.10.22, $34.5$ seconds of user time) follows. The swing lines at the end list, for each swing, its direction, its starting point and the end of the certified range as floating-point numbers; for left swings, which are all aimed at $q_b^-$, a flag records whether the swing is certified all the way down to $q_b^-$. The certified values are the outward-rounded ones in the proof of \cref{sl:prop:crit-sharp}.
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true,breakatwhitespace=false,columns=fullflexible]
+q* in [1.324717957, 1.324717957]  U(q*) in [-1.432257884, -1.432257884]  Q0 in [0.3161582497, 0.3161582497]
+H(1,0) in [0.1822578845, 0.1822578845]
+Pi_0: 1000 vertices, q_min=3851449/16777216, q in [0.229564, 1.700517], P in [-1.068231, 1.116373]; edges OK at gamma=39/50,14 with N=0; speed S1>=1578e-4 S2>=3100e-4 Qup<=1860e-3
+    vertex list sha256: 0a00a4f60a80090b
+Pi_1: 600 vertices, q_min=1466303/4194304, q in [0.349594, 1.669860], P in [-0.995302, 1.032932]; edges OK at gamma=9/10,14 with N=1/200; speed S1>=2723e-4 S2>=3437e-4 Qup<=1825e-3
+    vertex list sha256: 6dbb6ab5dccd1118
+T>0: r=16 J0=2 rho<=0.027324 Sigma_w<=2.030655 a_s=12311/5000000
+rows (T=0 first, then T>0):
+T=0 [39/50,6/5] lam=17/50 c=3/25 Sr<=6607/1000000 Sa<=606843/200000 E0<=25.2861 d=158 delta_a=1/4
+T=0 [6/5,9/5] lam=7/25 c=9/100 Sr<=5957/1000000 Sa<=20291/12500 E0<=18.0374 d=199 delta_a=1/4
+T=0 [9/5,14/5] lam=1/5 c=3/50 Sr<=629/200000 Sa<=1019/1000 E0<=16.9843 d=290 delta_a=1/4
+T=0 [14/5,4] lam=7/50 c=1/25 Sr<=491/500000 Sa<=656627/1000000 E0<=16.4167 d=420 delta_a=1/4
+T=0 [4,6] lam=2/25 c=1/40 Sr<=133/200000 Sa<=210599/500000 E0<=16.8489 d=677 delta_a=1/4
+T=0 [6,9] lam=3/50 c=3/200 Sr<=443/1000000 Sa<=143113/500000 E0<=19.0827 d=777 delta_a=3/8
+T=0 [9,14] lam=1/25 c=1/100 Sr<=297/1000000 Sa<=190409/1000000 E0<=19.0419 d=777 delta_a=9/16
+T>0 [9/10,6/5] lam=17/50 c=3/25 Sr<=151/25000 Sa<=3143/1250 E0<=21.0481 d=152 delta_a=1/4 S_half<=2352523/500000 s=140 L1=200 j*=276 tail<=9.47e-02 ngam=10
+T>0 [6/5,9/5] lam=7/25 c=9/100 Sr<=8653/1000000 Sa<=207273/125000 E0<=18.5565 d=207 delta_a=1/4 S_half<=23403/8000 s=186 L1=255 j*=360 tail<=1.32e-01 ngam=15
+T>0 [9/5,14/5] lam=1/5 c=3/50 Sr<=3023/500000 Sa<=262071/250000 E0<=17.6702 d=309 delta_a=1/4 S_half<=109917/62500 s=279 L1=357 j*=528 tail<=1.99e-01 ngam=23
+T>0 [14/5,4] lam=7/50 c=1/25 Sr<=1371/1000000 Sa<=683953/1000000 E0<=17.4054 d=430 delta_a=1/4 S_half<=17217/15625 s=417 L1=478 j*=778 tail<=3.07e-01 ngam=33
+T>0 [4,6] lam=2/25 c=1/40 Sr<=619/500000 Sa<=223891/500000 E0<=18.4664 d=708 delta_a=1/4 S_half<=720419/1000000 s=667 L1=756 j*=1230 tail<=5.55e-01 ngam=73
+T>0 [6,9] lam=3/50 c=3/200 Sr<=71/62500 Sa<=78161/250000 E0<=21.9270 d=840 delta_a=3/8 S_half<=48733/100000 s=741 L1=888 j*=1364 tail<=1.08e+00 ngam=163
+T>0 [9,14] lam=1/25 c=1/100 Sr<=4/3125 Sa<=234159/1000000 E0<=25.7247 d=924 delta_a=9/16 S_half<=323743/1000000 s=741 L1=972 j*=1364 tail<=2.31e+00 ngam=393
+theorem constants (T>0):
+[9/10,6/5]: d=152 L1=200 n_gam=10 K_eps<=39226e-3 c_rate>=18585e-13  T0>=37716e-15  P(q<qmin)<= 24557e0 exp(-c_rate/T)
+[6/5,9/5]: d=207 L1=255 n_gam=15 K_eps<=48218e-3 c_rate>=14576e-13  T0>=28571e-15  P(q<qmin)<= 41020e0 exp(-c_rate/T)
+[9/5,14/5]: d=309 L1=357 n_gam=23 K_eps<=69269e-3 c_rate>=10411e-13  T0>=19507e-15  P(q<qmin)<= 87790e0 exp(-c_rate/T)
+[14/5,4]: d=430 L1=478 n_gam=33 K_eps<=90306e-3 c_rate>=77763e-14  T0>=14064e-15  P(q<qmin)<= 15909e1 exp(-c_rate/T)
+[4,6]: d=708 L1=756 n_gam=73 K_eps<=14436e-2 c_rate>=49167e-14  T0>=84413e-16  P(q<qmin)<= 41824e1 exp(-c_rate/T)
+[6,9]: d=840 L1=888 n_gam=163 K_eps<=16840e-2 c_rate>=41858e-14  T0>=70643e-16  P(q<qmin)<= 57870e1 exp(-c_rate/T)
+[9,14]: d=924 L1=972 n_gam=393 K_eps<=18344e-2 c_rate>=38241e-14  T0>=63932e-16  P(q<qmin)<= 69334e1 exp(-c_rate/T)
+T=0 corollary constants:
+[39/50,6/5]: d=158  eps0 <= 12873e-24 suffices;  P(q<qmin(Pi_0)) <= 64954e-2 eps0
+[6/5,9/5]: d=199  eps0 <= 40881e-25 suffices;  P(q<qmin(Pi_0)) <= 81703e-2 eps0
+[9/5,14/5]: d=290  eps0 <= 62691e-26 suffices;  P(q<qmin(Pi_0)) <= 11888e-1 eps0
+[14/5,4]: d=420  eps0 <= 98914e-27 suffices;  P(q<qmin(Pi_0)) <= 17199e-1 eps0
+[4,6]: d=677  eps0 <= 91311e-28 suffices;  P(q<qmin(Pi_0)) <= 27698e-1 eps0
+[6,9]: d=777  eps0 <= 45895e-28 suffices;  P(q<qmin(Pi_0)) <= 31783e-1 eps0
+[9,14]: d=777  eps0 <= 45895e-28 suffices;  P(q<qmin(Pi_0)) <= 31783e-1 eps0
+qmin(Pi_0)=0.229564 qmin(Pi_1)=0.349594
+V4 at gamma=7/10: q_b in [0.101031257881, 0.101031257881], q_+* in [1.347672765017, 1.347672765017], theta=11/100
+    ('left', 1.324717957244746, 0.7194009366261517, False)
+    ('right', 0.7194009366261517, 1.6118753700931177)
+    ('left', 1.6118753700931177, 0.37801934511989704, False)
+    ('right', 0.37801934511989704, 1.6890096725599486)
+    ('left', 1.6890096725599486, 0.21218974690853645, False)
+    ('right', 0.21218974690853645, 1.7138902032404715)
+    ('left', 1.7138902032404715, 0.13113795819438742, False)
+    ('right', 0.13113795819438742, 1.724312678743771)
+    ('left', 1.724312678743771, 0.10103125788101082, True)
+ALL CHECKS PASSED
+\end{lstlisting}
+
+\subsection{The verification for small friction}\label{sl:app:small}
+
+The ancillary script \texttt{small\_friction\_check.py} carries out all computer-assisted steps of \cref{sl:part:small} ($450$ lines, Python~3.10, standard library only; SHA-256 \texttt{8471297b6cbd70b1\ldots 2db5a90f4a}). It imports no other file. It is run as
+\begin{center}
+\texttt{python3.10 -I -B small\_friction\_check.py}
+\end{center}
+takes about $20$ seconds, prints the verified constants and the swing certificate, and ends with \texttt{ALL CHECKS PASSED}. Every check is an assertion.
+
+\paragraph{Arithmetic.} Exact rational numbers. Polynomials with rational coefficients are evaluated exactly at rational points. Ranges on a cell are exact where the interval Horner enclosure of the derivative excludes $0$; otherwise the cell is bisected, to depth at most $6$, and the mean-value form is used. Square roots are enclosed by exact integer square roots at the scale $2^{80}$, and every sum in the bracket is rounded outward to a multiple of $2^{-80}$. Sign checks on intervals use bisection to depth at most $40$ and accept only if the enclosure is strictly signed. Floating-point numbers are used only to print, and nothing is cached.
+
+\paragraph{What is checked.}
+\begin{itemize}
+\item \emph{Constants} (\cref{sl:sec:sf-sync,sl:sec:sf-swings,sl:sec:sf-protocol}). $V_{\rm eff}<0$ on $(0,Z_{\rm lo}]$: $V_{\rm eff}'<0$ on $[\frac1{10},\frac{13}{10}]$, $V_{\rm eff}''>0$ on $[\frac{13}{10},Z_{\rm lo}]$, $V_{\rm eff}(\frac1{10})<0$ and $V_{\rm eff}(Z_{\rm lo})=-0.0478$, and $V_{\rm eff}<0$ on $(0,\frac1{10}]$; $s_b<Z_{\rm lo}$ and $V_{\rm eff}(1)=-\frac65$; (F1)--(F3), with the enclosures of $q_s$ and $q_+$, $q_+>\frac{131}{100}$, and the uniqueness of $q_+$ in its enclosure; $U_L'>0$ and $U_R'>0$ on $[3,\infty)$; the rest points $r_1$, $r_1'$, $r_2$ of the braked legs of \cref{sl:lem:sf-capture}, with $V_{\rm eff}<E_\flat$ there and their uniqueness, and $q^3-q+\frac{11}{10}<0$ on $[-3,-Z_{\rm lo}]$.
+\item \emph{Constants of \cref{sl:sec:sf-field}}, which do not depend on $\gb$ and $\gamma$. $V_{\rm eff}+\frac{1387}{1000}>0$ on $[\frac1{10},3]$ and at $3$ and $\frac1{10}$; $2(\frac{19}{50}+\frac{1387}{1000})<\bar P^2$; $1<q_*<\frac{133}{100}<s_b$, $V_{\rm eff}(1)=-\frac65$, $V_{\rm eff}(\frac{159}{100})<-\frac65$ and $V_{\rm eff}(\frac{203}{100})>\frac{19}{100}$; $V_{\rm eff}(r_1),V_{\rm eff}(r_2)<-\frac{138}{100}$; the inequalities $\frac{118}{100}\ell_-\ge\frac25$, $\frac{147}{100}\ell_--\frac{13}{100}\ell_+>0$ and $\frac{18}{10}\ell_--\frac{13}{100}\ell_+\ge\frac25$ of \cref{sl:lem:sf-gain}; $\frac{\ell_-}5-\frac1{22}-\frac1{250000}>0$ (\cref{sl:lem:sf-theta}); $\frac25-\frac{11}{50}\cdot\frac1{10}>0$ (proof of \cref{sl:thm:sf-field}); and $\frac{(1/10)^2}{4\cdot11^4}<\frac1{22}-\frac1{100}$ (\cref{sl:lem:sf-capture}).
+\item \emph{Swings} (\cref{sl:thm:sf-T0}). The chain of $29$ right and left reference swings at $\gamma_\star=\frac3{40}$, with $1500$ cells and eight iterations each; asserted: $v_j>q_+$, $0<u_j<\frac{13}{10}$, the signs of $U'$ on the first cell of each swing, and that the last left swing passes $q_e$.
+\end{itemize}
+
+\paragraph{Output.} The output of the run used for this paper (CPython~3.10.22) follows. In step $j$, ``R from $u$'' is the reference right swing from $u_{j-1}$ and ``reaches $v$'' is $v_j$; ``L from $v$ reaches $r$'' is the reference left swing from $v_j$ toward $q_e$ with certified reach $r_j$, and $u_j=\max(\vartheta,\lceil r_j\rceil)$.
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true,breakatwhitespace=false,columns=fullflexible]
+A. constants
+  Veff(ZLO): -0.04781596
+  s/5 (bound for the crossing energy): 0.38
+  ZLO/5 (capture threshold): 0.396
+  Veff(1) (energy of the all-plus state): -1.2
+  q_s: 0.00909098, 0.00909098
+  kappa1=U_L'(q_b): 0.045000125
+  q_+: 1.34767, 1.34767
+  leftward rest points: [-1.30073658075, -1.30073658075], [-0.00909097739379, -0.00909097739379], -1.38105, -0.000454551
+  rightward rest point: [-1.34767276502, -1.34767276502], -1.38112
+  Veff(-1/10): -0.054975
+A'. constants for fields of size eps (gamma <= eps/3)
+  lambda, Lambda: 0.373333333, 1.62666667
+  2(19/50 - VMIN), PBAR^2: 3.534, 3.5344
+  Veff(159/100), Veff(203/100): -1.2062276, 0.205004203
+  gains: case A, case B (pre), case B: 0.440533333, 0.337333333, 0.460533333
+  theta-passage margin (units eps^2): 0.0292081212
+B. swing certificate at gamma_ref = 3/40, 1500 cells per swing
+  step  1: R from u <= 1.000000 reaches v >= 1.618667;  L from v reaches 0.926942
+  step  2: R from u <= 0.926942 reaches v >= 1.663568;  L from v reaches 0.857504
+  step  3: R from u <= 0.857504 reaches v >= 1.703076;  L from v reaches 0.791775
+  step  4: R from u <= 0.791775 reaches v >= 1.738368;  L from v reaches 0.728392
+  step  5: R from u <= 0.728392 reaches v >= 1.768788;  L from v reaches 0.670536
+  step  6: R from u <= 0.670536 reaches v >= 1.796444;  L from v reaches 0.614091
+  step  7: R from u <= 0.614091 reaches v >= 1.821361;  L from v reaches 0.558385
+  step  8: R from u <= 0.558385 reaches v >= 1.842674;  L from v reaches 0.508523
+  step  9: R from u <= 0.508523 reaches v >= 1.862225;  L from v reaches 0.460639
+  step 10: R from u <= 0.460639 reaches v >= 1.879295;  L from v reaches 0.416095
+  step 11: R from u <= 0.416095 reaches v >= 1.894089;  L from v reaches 0.374002
+  step 12: R from u <= 0.374002 reaches v >= 1.907585;  L from v reaches 0.334781
+  step 13: R from u <= 0.334781 reaches v >= 1.919698;  L from v reaches 0.297311
+  step 14: R from u <= 0.297311 reaches v >= 1.929735;  L from v reaches 0.265481
+  step 15: R from u <= 0.265481 reaches v >= 1.939007;  L from v reaches 0.234502
+  step 16: R from u <= 0.234502 reaches v >= 1.945423;  L from v reaches 0.211979
+  step 17: R from u <= 0.211979 reaches v >= 1.951704;  L from v reaches 0.189288
+  step 18: R from u <= 0.189288 reaches v >= 1.958163;  L from v reaches 0.165159
+  step 19: R from u <= 0.165159 reaches v >= 1.962448;  L from v reaches 0.148546
+  step 20: R from u <= 0.148546 reaches v >= 1.965873;  L from v reaches 0.135725
+  step 21: R from u <= 0.135725 reaches v >= 1.968861;  L from v reaches 0.124141
+  step 22: R from u <= 0.124141 reaches v >= 1.972360;  L from v reaches 0.109926
+  step 23: R from u <= 0.109926 reaches v >= 1.974987;  L from v reaches 0.099559
+  step 24: R from u <= 0.099559 reaches v >= 1.977111;  L from v reaches 0.089143
+  step 25: R from u <= 0.089143 reaches v >= 1.979260;  L from v reaches 0.078706
+  step 26: R from u <= 0.078706 reaches v >= 1.981442;  L from v reaches 0.065611
+  step 27: R from u <= 0.065611 reaches v >= 1.982745;  L from v reaches 0.055103
+  step 28: R from u <= 0.055103 reaches v >= 1.984992;  L from v reaches 0.030080
+  step 29: R from u <= 0.030080 reaches v >= 1.988247;  L from v reaches 0.005000  (passes q_b: escape)
+  N = 29 left phases (theta-rule on L_1..L_28)
+ALL CHECKS PASSED
+\end{lstlisting}
+
+\subsection{The verification for the feedback force}\label{sl:app:feedback}
+
+The ancillary script \texttt{small\_friction\_feedback\_check.py} checks the constants (K1)--(K9) of \cref{sl:sec:sf-feedback} ($246$ lines, Python~3.10, standard library only; SHA-256 \texttt{468b71deed30be40\ldots 1cc40d}). It imports no other file. It is run as
+\begin{center}
+\texttt{python3.10 -I -B small\_friction\_feedback\_check.py}
+\end{center}
+takes about $1$ second, and ends with \texttt{ALL CHECKS PASSED}. Every check is an assertion.
+
+\paragraph{Arithmetic.} As in \cref{sl:app:small}: exact rational numbers, exact ranges of $V_{\rm eff}$ on cells where the interval Horner enclosure of $V_{\rm eff}'$ excludes $0$ and the mean-value form after bisection (depth at most $6$) otherwise, sign checks by bisection to depth at most $40$ with strictly signed enclosures, square roots enclosed by exact integer square roots at the scale $2^{80}$, and every partial sum rounded outward to a multiple of $2^{-80}$. Each integral $\int w\sqrt{2(e-V_{\rm eff})}$ is bounded by a Riemann sum over cells of width at most $\frac1{2400}$, on a grid that contains $\frac1{10}$, $\frac13$ and $\frac12$, so that $V_{\rm eff}$ is one polynomial and $w$ is affine on each cell; an upper bound uses $\max w$ and the lower end of the range of $V_{\rm eff}$, a lower bound uses $\min w\ge0$ (asserted) and the upper end. Floating-point numbers are used only for printing, and nothing is cached.
+
+\paragraph{What is checked.} The point values of (K9); $V_{\rm eff}+\frac{1387}{1000}>0$ on $[\frac1{10},3]$ and at its ends, and $2(e_0+\frac{1387}{1000})<4$ (K1); the rational inequalities of (K8); and the six integral bounds with (K2)--(K7). The recorded output is
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true,breakatwhitespace=false,columns=fullflexible]
+  V(13/10), V(159/100), V(198/100), V(2011/1000): -1.380975, -1.206228, -0.047816, 0.105668
+  A+ (upper), B0 (lower): 1.144941, 5.813745
+  A1 (lower), L (upper), G1 = A1 - 2L: 0.280096, 0.097804, 0.084488
+  A2 (lower), L2 (upper), A2 - L2: 1.065687, 0.102304, 0.963382
+  2 gamma_max A+ (< e0 = 1/10): 0.076329
+  V(1/3): -0.335802
+  2(A2 - L2), needed: 1.926764, 0.365921
+  (11/32 + L2)/30 (< 1/40): 0.014868
+ALL CHECKS PASSED
+\end{lstlisting}
+Here \texttt{V} is $V_{\rm eff}$ and \texttt{L} is $L_1$.
+
+\subsection{The computer check}\label{tq:app:check}
+
+The hypotheses of \cref{tq:thm:capped,tq:thm:quartic} are finitely many inequalities between explicit functions of the parameters. For the twenty rows of \cref{tq:tab:capped,tq:tab:published,tq:tab:quartic,tq:tab:flat} they are verified by the program \texttt{check\_sharp.py}. The computer-assisted steps of \cref{tq:sec:fs,tq:sec:polygons,tq:sec:polygons-fs,tq:sec:limit-quarter}, including the two rows of \cref{tq:tab:fs}, are verified by a second program, \texttt{friction\_schedule\_check.py}, which calls \texttt{check\_sharp.py} for the hypotheses other than the hold. Those of \cref{tq:sec:joint} are verified by a third program, \texttt{readers\_check.py}, which also calls \texttt{check\_sharp.py} (\cref{tq:lem:qsup} at $\kappa=\frac4{25}$ and $\kappa=\frac14$), and by a fourth, \texttt{interval425\_check.py}, which imports both (\cref{tq:lem:qsup}(i) on the rows of \cref{tq:tab:polygons-425}, \cref{tq:lem:polygons-425} and \cref{tq:prop:other-425}). The computer-assisted steps of \cref{tq:sec:proof-joint-quarter} (\cref{tq:lem:reader-cells,tq:prop:other-interval,tq:prop:cert-cells}) are verified by a fifth program, \texttt{interval\_quarter\_check.py}, which imports \texttt{readers\_check.py} and \texttt{check\_sharp.py} and reads the five data files \texttt{iq\_cert\_0.json}, \dots, \texttt{iq\_cert\_4.json} of \cref{tq:sec:cert-cells}. A sixth program, \texttt{durations\_check.py}, which imports \texttt{check\_sharp.py} and reads the five data files, contains the conditions of the sizes for the shorter stages of \cref{tq:sec:short} and verifies the bounds on $\Ecat$ and $\Tf$ of \cref{tq:thm:fs-short,tq:thm:fs-seven}. The computer-assisted steps of \cref{tq:sec:hold-raised} (\cref{tq:lem:reader-quarter,tq:prop:cert-raised}) are verified by a seventh program, \texttt{hold\_raise\_check.py}, which imports \texttt{readers\_check.py} and \texttt{check\_sharp.py} and reads the data file \texttt{hr\_cert\_raised.json}, and those of \cref{tq:sec:short} (\cref{tq:lem:hold-short,tq:prop:short-conditions}) by an eighth, \texttt{durations\_sqrt50\_check.py}, which imports \texttt{durations\_check.py} and \texttt{check\_sharp.py} and reads the six data files. A ninth program, \texttt{target\_hold\_check.py}, which imports \texttt{readers\_check.py} and \texttt{check\_sharp.py}, verifies the computer-assisted steps of \cref{tq:sec:fs-target,tq:sec:polygons-target,tq:sec:limit-target} (\cref{tq:thm:fs-target,tq:prop:target-polygons,tq:lem:floor,tq:prop:target-obstruction,tq:cor:target-route}). A tenth program, \texttt{refined\_hold\_check.py}, which imports \texttt{target\_hold\_check.py}, checks the combinatorial statements of \cref{tq:sec:refined-toom,tq:sec:refined-limits} on finite windows and verifies the integration of \cref{tq:thm:one-held}, and an eleventh, \texttt{refined\_hold\_cert.py}, which loads the ninth and the tenth together with \texttt{readers\_check.py} and \texttt{check\_sharp.py}, verifies the certificate of the refined hold (\cref{tq:thm:rh-quarter,tq:prop:rh-cert}). A twelfth program, \texttt{refined\_hold\_short\_check.py}, which loads \texttt{check\_sharp.py}, \texttt{durations\_check.py} and \texttt{durations\_sqrt50\_check.py}, verifies the computer-assisted steps of \cref{tq:sec:refined-short} (\cref{tq:lem:rh-short,tq:prop:short-conditions-target,tq:prop:sqrt50-route,tq:prop:sqrt50-sufficient}). A thirteenth program, \texttt{refined\_hold\_rate\_check.py}, which loads \texttt{readers\_check.py}, \texttt{check\_sharp.py} and \texttt{target\_hold\_check.py}, verifies the speed bound and the constants of \cref{tq:sec:refined-rate} (\cref{tq:prop:speed-quarter,tq:cor:rate-quarter}), and a fourteenth, \texttt{refined\_hold\_kappa\_cert.py}, which loads the ninth and the tenth together with \texttt{readers\_check.py}, \texttt{check\_sharp.py} and the data module \texttt{refined\_hold\_kappa\_data.py}, verifies the certificate of \cref{tq:sec:refined-kappa} (\cref{tq:thm:rh-kappa,tq:thm:refined-kappa}). These fourteen programs, the data module, the six data files, and a further program, \texttt{check\_published.py}, that no proof uses (see the end of this appendix), are supplementary material to this paper. The programs are written in plain Python and use the standard library only, except the eleventh and the fourteenth, which also use numpy.
+
+\paragraph{What is verified.} For every row of \cref{tq:tab:capped,tq:tab:published} the program evaluates all constants of \cref{tq:sec:constants} and verifies every inequality of \eqref{tq:eq:A0}, \hyp{A2}, \hyp{Ha} or \hyp{Hb}, \hyp{A4} and \hyp{A5}, with the durations and the numbers $t_1,s_2,r_3,s_B$ shown in the tables, and for the rows of \cref{tq:tab:capped} the inequality~\eqref{tq:eq:mono} of \cref{tq:prop:interval}. For every row of \cref{tq:tab:quartic} it evaluates the constants of \cref{tq:sec:quartic-statements} and verifies every inequality of \hyp{Q0}, \hyp{Q2}, \hyp{Ha} or \hyp{Hb}, \hyp{Q4} and \hyp{Q5}, the inequality~\eqref{tq:eq:mono} in rows QB to QE, and the lower bound on $\Ecat$ in the last column. It does the same for the four rows of \cref{tq:tab:flat}: for rows P3 and P4 as for the rows of \cref{tq:tab:published}, and for rows QP3 and QP4 as for those of \cref{tq:tab:quartic}, with the lower bound $\Ecat\ge8.66\cdot10^{-4}$. The values of $\chi_5$, $\chi_7$ and of their derivatives at rational points are exact rational numbers. Hypothesis~\eqref{tq:eq:A1} holds for the tangent parabola by \cref{tq:sec:pins} and needs no computation.
+
+\paragraph{The arithmetic.} Every quantity is an interval with rational end points, represented exactly (Python's \texttt{fractions.Fraction}); after each operation the end points are rounded outwards to multiples of $2^{-96}$. Square roots are enclosed by integer square roots. The functions $\exp$, $\log$, $\sin$, $\cos$ and the number $\pi$ are enclosed by partial sums of their series with explicit bounds on the remainders, and the powers $\frac43$ and $\frac13$ in $C_\gamma$ are computed through $\exp$ and $\log$. An inequality $a<b$ is accepted only if the upper end point of the interval of $a$ is below the lower end point of the interval of $b$. No floating-point number enters a verified inequality. The decimal numbers in the tables, and the smallest durations quoted after them, are rounded floating-point values that the program prints for information; the statements that are verified are the inequalities.
+
+\paragraph{Numerical statements in the text.} The program also checks, in the same arithmetic, the numerical statements that are used in the proofs or quoted in the text: $c_0=\frac8{3\sqrt3}\in(1.5396,1.5397)$; in the proof of \cref{tq:lem:sharp}, $12\cdot\frac65-4\cdot\frac{216}{125}-\frac8{\sqrt3}>c_0$ and $\frac85>c_0$; in \cref{tq:rem:Fstar}, $\sqrt{m_A}\,A\,(1-2A/m_A)/\sqrt2>0.31$ for $A=\frac25$ and $\gamma=\frac1{10}$, and the value between $0.296$ and $0.297$ of the same expression for $\gamma=1$ (\cref{tq:sec:limits}); in \cref{tq:prop:notheld}, $\frac{32}{27}+\frac15\sqrt{2c_0}<c_0$; for \hyp{B2} with $\gamma_3=4\sqrt2$ and $\lamB=\frac12$, $s_B^0=4-2\sqrt2-\frac14>0.92$; in \cref{tq:sec:limits}, that $16(4+\vk)<\sqrt{1728}\,\vk$ fails at $\vk=\frac52$; in \cref{tq:rem:Tf}, $56\log(896\cdot3^{21})<1700$; in \cref{tq:lem:initq}, $\frac{20}{19}(1.205+1.155\cdot2)\ge3.7>3.04\ge3+\frac{1+\sqrt2}{64}$; in \cref{tq:rem:twoterms}, $\frac12\cdot64^2\cdot1700\ge3.4\cdot10^6$; and in item~2 of \cref{sec:open-tq}, for $\chi_5$ with $\theta=0$ at $\kappa=\frac14$, that at $A=\frac3{20}$ the row fails \hyp{H3$'$} and no other hypothesis, with the two sides $0.1798$ and $0.1238$, and the three inequalities stated there: $m_AA^2<\frac12P_S'^2$ at $A=0.106$, the bounds $0.920$ and $0.874$ on $[0.106,0.113]$, and $2cA(2-A)+2A/(2-A)^2\ge1$ at $A=0.113$. The remaining arithmetic of the proofs is exact: $12\cdot\frac65-4\cdot\frac{216}{125}=7.488$, $V'(\frac65)=2.112$, $V(\frac54)=\frac{81}{256}$, and the decimal bounds $\frac8{\sqrt3}<4.62$, $\frac{32}{27}<1.1852$ and $\sqrt{2c_0}<1.755$.
+
+\paragraph{The second program.} The program \texttt{friction\_schedule\_check.py} is run without arguments, from a folder that also contains \texttt{check\_sharp.py}. With Python~3.10 it takes about $90$ seconds and ends with the line \texttt{ALL CHECKS PASSED}; every check is an assertion, and the program stops at the first one that fails. It verifies:
+\begin{itemize}
+\item for \cref{tq:lem:force-quarter}: it asserts $3\kappa\Db Q_r>\frac{117}{100}$, from the lower bound in part (i), $3\kappa\Db\Mb>\frac{27}{25}$ and $\vartheta(15)\big(\frac{201}{200}+\Mb+2P^\flat\big)>\frac1{100}$, and prints the lower ends $Q_r\ge1.3792$, $3\kappa\Db Q_r\ge1.1718$ and $0.0133$ and the value $\Fb=1.1907$ at $N_0=\gb=\frac1{400}$; it asserts $M(-X,b,b)<0$ at $b=-\frac98$ and $b=\frac{11}{25}$, hence on $[-\frac98,\frac{11}{25}]$ by convexity in $b$;
+\item for \cref{tq:prop:expel,tq:prop:dip}: the certificate of \cref{tq:sec:limit-quarter} for each of the five phases, with $1500$ cells per phase and the steps of \cref{tq:lem:onestep}; the signs of $W'$ on every start interval, first cell and stopping region; $\overline Y_j<0$ at the end of every upper march, $\underline Y_i>0$ up to the end point of the last phase, $0<q<2$ on all turning intervals; and the totals $t_{\rm esc}\le\frac{917}{100}$ and $\le\frac{712}{100}$;
+\item for \cref{tq:lem:poly-one,tq:lem:fs-polygons}: (E1)--(E4) for the ten polygons, at both ends of each interval of $\gamma$, and $q(\Pi_j)\subset[0.54,1.46]$; that the intervals $[\gamma_a,\gamma_b]$ are contiguous, $0.708^2\ge\frac12$ and $0.089^2\le\frac4{500}$; and the numbers of \cref{tq:lem:fs-constants}: $P^\flat/(2d^\flat)>8^{-1/2}$, $P^\flat-8^{-1/2}d^\flat>0$, $a_q<M'$ and $P_S'-\sqrt\kappa\,d>0$ at each $\kappa_b$, $a_q(\frac18)<1.0065$ and $P_S'(\frac18)<0.2792$; the number $F_A^b$ is the upper end point of the interval value of $3\kappa_b\Db Q_r(\kappa_b)$, computed from the formulas of \cref{tq:sec:constants};
+\item for \cref{tq:tab:fs}: the function \texttt{evaluate} of \texttt{check\_sharp.py} for rows P5 and QP5, with the hold in the form \hyp{Hb} with $A=\frac{23}{50}$. The three conditions \hyp{H1$'$}--\hyp{H3$'$} are removed, by their labels, from its list of conditions, and every other condition must hold: $24$ in row P5 and $23$ in row QP5, among them the lower bound $\Ecat\ge\frac{43}{100000}$ in row QP5. The program also checks $\Fb<0.632$ and that the hold interval is $[\frac{27}{50},\frac{73}{50}]$.
+\end{itemize}
+\emph{Arithmetic.} The program has its own interval class: every quantity is an interval with rational end points, which are rounded outwards to multiples of $2^{-80}$ after every operation. Square roots are enclosed by integer square roots and $\exp$ by its series with an explicit bound on the remainder. A strict inequality $a<b$ is accepted only if the upper end point of $a$ is below the lower end point of $b$. The function \texttt{evaluate} of \texttt{check\_sharp.py} uses the arithmetic described above, with rounding to multiples of $2^{-96}$. Floating-point numbers are used in three places only, none of which enters a verified inequality: to construct candidate vertices of the polygons, which are then rounded to dyadic rationals with denominator $2^{24}$ and enter the proofs only through the exact checks (E1)--(E4); to choose the end points of the grids of the swings and the intervals $[\gamma_a,\gamma_b]$, which are fixed in the program as decimal fractions; and to print. Nothing is cached between runs. The decimal numbers that the program prints, and that appear in \cref{tq:tab:fs-polygons}, in \cref{tq:lem:poly-one} and in \cref{tq:prop:expel,tq:prop:dip}, are rounded to the digits shown; the statements that are verified are the inequalities listed above.
+
+\emph{The construction of the polygons}, which no proof uses: the vertices are points equally spaced in arc length on the closed orbit of the extremal inclusion, integrated in floating point by the fourth-order Runge--Kutta method. This inclusion has a slightly smaller friction $\gamma'$, a noise bound $N'$ and a force bound $\varphi'$ that are slightly larger than those to be certified, and it chooses the signs of the noise and of the force that maximise the outward component of the velocity; in particular the force is $+\varphi'(q)$ while the oscillator moves to the right and $-\varphi'(q)$ while it moves to the left. The two points of the orbit with extreme $q$ are added as vertices, where the switching force has corners; the points are rounded to the dyadic grid, and vertices that are not strict right turns are deleted. The parameters are $(\gamma',N',\varphi')=(0.995,\,0.007,\,0.88)$ for $\Pi_{\rm c}$ and $(0.998,\,0.005,\,1.066\,\chiA'+0.006)$ for $\Pi_{\rm A}$; for $\Pi_j$ they are $0.996\,\gamma_a$, $N^b+0.0025$ and $(1.006\,F_A^b+0.002)\chiA'+\gb^b+0.003$, and the orbit is run for $40+12/\gamma'$ cycles.
+
+\paragraph{The third program.} The program \texttt{readers\_check.py} is run without arguments from a folder that also contains \texttt{check\_sharp.py}, which it imports from its own folder; it prints the name and a SHA-256 prefix of the imported file. With Python~3.10 it takes about $17$ seconds and ends with the line \texttt{ALL CHECKS PASSED}; every check is an assertion, and the program stops at the first one that fails. It uses the interval class of \texttt{friction\_schedule\_check.py}, with end points rounded outwards to multiples of $2^{-80}$, and verifies:
+\begin{itemize}
+\item for \cref{tq:lem:qsup}: at $\kappa=\frac14$, with $N_0=\gb=\frac1{400}$ and the enclosures of $a_q$ and $P_S'$ given by the formulas of \cref{tq:sec:constants}, $\alr<0<\ber$ and $\Qsup\le\frac{133077}{100000}$; at $\kappa=\frac4{25}$, with $N_0=\frac1{500}$ and $\gb=\frac1{625}$ exactly and with $a$ and $P$ the upper end points of the enclosures of $a_q$ and $P_S'$ computed by \texttt{check\_sharp.py}, $\alr<0<\ber$ and $\Qsup<Q_r$; it prints the bounds $a_q\le1.00662$, $P_S'\le0.27945$, $\Qsup\le1.37098$ and $Q_r\ge1.44922$.
+\end{itemize}
+It also checks statements that no proof in this work uses: a polygon at the single friction $\frac45$ for the shaped bound with the amplitude $\frac{74547}{100000}$, with $q\ge0.5362$, and the hypotheses other than the hold at $\kappa=\frac4{25}$ with the numbers of \cref{tq:thm:fs-425}, both of which \cref{tq:lem:polygons-425} and \cref{tq:prop:other-425} supersede; the two identities of \cref{tq:lem:reader-triangle}, on $\{0,1,2\}^3$ for three values of $X$ (both sides are affine in each of $a,b,c$; the lemma is proved by hand); a reader polygon for $\kappa=\frac14$ alone, which the polygon $\cP_3$ of \cref{tq:lem:reader-cells} supersedes; and the hypotheses other than the hold at $\kappa=\frac14$ with the hold interval $[\frac35,\frac75]$ and other auxiliary numbers. Floating-point numbers are used only to construct candidate vertices, which are rounded to dyadic rationals, and to print.
+
+\paragraph{The fourth program.} The program \texttt{interval425\_check.py} is run without arguments from a folder that also contains \texttt{readers\_check.py} and \texttt{check\_sharp.py}. It imports both from its own folder, checks that they come from there, prints their SHA-256 prefixes and modifies neither. With Python~3.10 it takes about $105$ seconds and ends with the line \texttt{ALL CHECKS PASSED}; every check is an assertion. It verifies:
+\begin{itemize}
+\item for \cref{tq:lem:qsup}(i): for each row of \cref{tq:tab:polygons-425} and each of $16$ equal pieces of $[\gamma_a/2,\gamma_b/2]$, the enclosures of $a_q$ and $P_S'$ as interval functions of $\lambda=\sqrt\kappa$, $\alr<0<\ber$ and $3\kappa\Db\Qsup\le F_A^b$; that $N^b=\gamma_b/400$ and $\gb^b=\gamma_b^2/400$; $q_G\ge\frac{89}{100}$, $a_q\le\frac{101}{100}$ and $P_S'\le\frac{29}{100}$; and that its enclosures of $a_q$ and $P_S'$ overlap those of \texttt{check\_sharp.py} at $\kappa=\frac18$ and $\kappa=\frac4{25}$;
+\item for \cref{tq:lem:polygons-425}: for each row, (E1)--(E4) at $\gamma_a$ and at $\gamma_b$ with $N=N^b$ and $\varphi=F_A^b\chiA'+\gb^b$, and $\frac{107}{200}<q<\frac{293}{200}$ at all vertices; over the five polygons, $\frac{5441}{10^4}\le q\le\frac{12935}{10^4}$ and a margin of at least $\frac{91}{10^4}$ above $\frac{107}{200}$; that the rows are contiguous, with $\gamma_a=\frac{707}{1000}$ and $(\frac{707}{1000})^2<\frac12$ in the first row and $\gamma_b=\frac45$ in the last; it prints a SHA-256 prefix of each list of vertices;
+\item for \cref{tq:prop:other-425}: the function \texttt{evaluate} of \texttt{check\_sharp.py} at $\kappa=\frac4{25}$ for both pins, every condition except \hyp{H1$'$}--\hyp{H3$'$}; the changed function described in the proof of \cref{tq:prop:other-425}, with the replaced line occurring once and with output identical to that of \texttt{evaluate} at $\kappa=\frac18,\frac9{64},\frac4{25}$ for both pins; and, on each of the $35$ intervals of $\kappa$ and for both pins, every condition except \hyp{H1$'$}--\hyp{H3$'$}, and $q_G\ge\frac{89}{100}$, $a_q\le\frac{101}{100}$, $P_S'\le\frac{29}{100}$.
+\end{itemize}
+It uses the interval classes of \texttt{readers\_check.py}, with end points rounded outwards to multiples of $2^{-80}$, and of \texttt{check\_sharp.py}, with $2^{-96}$. The polygons are constructed anew on every run, in floating point, and their vertices are rounded to dyadic rationals with denominator $2^{32}$; on another platform the construction may give other vertices, with other prefixes, and the proofs use only what the program asserts about them. \emph{The construction}, which no proof uses: the closed orbit of the extremal inclusion with the friction $(1-\epsilon)\gamma_a$, the noise bound $N^b+\epsilon$ and the force bound $(F_A^b+\epsilon)\chiA'+\gb^b+\epsilon$, $\epsilon=4\cdot10^{-4}$, run for $40+12/\gamma$ cycles by the fourth-order Runge--Kutta method with step $10^{-3}$, and one further period with step $2\cdot10^{-5}$. Along that period a vertex is placed whenever the speed times the accumulated turning angle exceeds $5\cdot10^{-4}$, or the arc length exceeds $0.02$, and at the points with extreme $q$ and $u$; after rounding, vertices that are not strict right turns are deleted. Placing the vertices by the turning of the orbit, instead of equally in arc length, keeps the excess of the edge functions over their values on the orbit uniform along the polygon, so a small inflation $\epsilon$ suffices.
+
+\paragraph{The fifth program.} The program \texttt{interval\_quarter\_check.py} is run as \texttt{python3 -I -B interval\_quarter\_check.py -{}-jobs=N} from a folder that also contains \texttt{readers\_check.py}, \texttt{check\_sharp.py} and the five data files \texttt{iq\_cert\_0.json}, \dots, \texttt{iq\_cert\_4.json}. It imports \texttt{readers\_check.py}, and through it \texttt{check\_sharp.py}, from its own folder, checks that both come from there, prints a SHA-256 prefix of \texttt{check\_sharp.py} and the full SHA-256 of each data file, and modifies neither program. It ends with the line \texttt{ALL CHECKS PASSED}; every check is an assertion, and the program refuses to run under the option \texttt{-O}, which would remove the assertions. The option \texttt{-{}-jobs=N} spreads C5 over $N$ processes and changes nothing else; with Python~3.10 the run takes about half an hour of processor time in all. It verifies, in this order:
+\begin{itemize}
+\item for \cref{tq:lem:reader-cells} (section~A of its output): that the $\lambda$-cells cover $[\frac25,\frac12]$; on each $\lambda$-cell, the enclosures of part~(i), $\alr<0<\ber$ and $\Qsup\le Q(\lambda)$ on every interval of the adaptive cover, and the polygon $\cP_c$, constructed anew by the functions of \texttt{readers\_check.py} and checked by them at $\lambda=1$, $N_0=\frac1{200}$ and $\gb=\frac1{100}$ with the box $B_c$; it prints a SHA-256 prefix of each list of vertices;
+\item for \cref{tq:prop:other-interval} (section~B): the function \texttt{evaluate} of \texttt{check\_sharp.py} at $\kappa=\frac14$ for both pins, every condition except \hyp{H1$'$}--\hyp{H3$'$}; the changed function, with the replaced line occurring once and with output identical to that of \texttt{evaluate} at $\kappa=\frac4{25},\frac{49}{256},\frac14$ for both pins; and, on each of the $90$ intervals of $\kappa$ and for both pins, every condition except \hyp{H1$'$}--\hyp{H3$'$}, that the enclosures of the end points of the hold interval contain $\frac{109}{200}$ and $\frac{291}{200}$, and that $g_0=\frac1{150}$ is at most the lower end point of the enclosure of $(\cw-2N_0/\nu_3)/(1+\lamB/\nu_3)$;
+\item for \cref{tq:prop:cert-cells} (section~C): that each data file records its $\lambda_c$ and $Q_c$ and that the five files agree in the normals, the grid and the directions; C1--C5 on each $\lambda$-cell, with the counts of \cref{tq:tab:cert-cells}; that $B_c'\subset\cD$; and that the number of pairs in C5 is $2\cdot256$ times the number of grid cells of C3.
+\end{itemize}
+\emph{Arithmetic.} Section~A uses the rational interval arithmetic of \texttt{readers\_check.py}, with end points rounded outwards to multiples of $2^{-80}$, square roots enclosed by integer square roots and $\exp$ by its series with an explicit bound on the remainder. The reader polygons are checked in exact rational arithmetic, and the bounds of \cref{tq:lem:reader-cells}(i) are rounded outward to multiples of $10^{-6}$ before they are used. Section~B uses the arithmetic of \texttt{check\_sharp.py}. The checks C1--C4 use exact fractions, except for two steps that use floating-point numbers with outward rounding: the test by which C3 discards grid cells, and the offsets $\mathsf e^c_j$ of $\widetilde\cP_c$. C5 uses intervals with floating-point end points. After every addition, subtraction, multiplication and division the result is moved outward by one unit in the last place (\texttt{math.nextafter}). The only divisions are by exact powers of two, the quotients $1/(2Q)$ and $1/(2Q^2)$, and one correctly rounded integer division per coordinate of each vertex $z_k$ at a node, computed from the integer data. A rational constant is enclosed by its correctly rounded floating-point value and the two neighbouring floating-point numbers. The centres of the boxes are floating-point numbers, and their half-widths are rounded up. A strict inequality is accepted only as a strict bound on a whole box, and an enclosure that is not a number never lets a box pass. Nothing is cached: the reader polygons are constructed anew, and the data files are read and hashed on every run; each process of C5 reads the two files of its $\lambda$-cell again and stops unless their SHA-256 equal those computed first, and the program asserts that the tasks of C5 cover every column of the grid of every $\lambda$-cell exactly once. Every numeric entry of the data is asserted to be an integer, and every denominator a power of two; the values $\lambda_c$ and $Q_c$ recorded in the files are compared exactly with those of \cref{tq:tab:cells}. The imported programs are compiled from source on every run, so that no stored bytecode is read.
+
+\paragraph{The sixth program.} The program \texttt{durations\_check.py} is run as \texttt{python3 -I -B durations\_check.py} from a folder that also contains \texttt{check\_sharp.py} and the five data files \texttt{iq\_cert\_0.json}, \dots, \texttt{iq\_cert\_4.json}. It imports \texttt{check\_sharp.py} from its own folder, checks that it comes from there, prints the full SHA-256 of \texttt{check\_sharp.py} and of itself, and modifies neither. It reads the data files on every run and compares their full SHA-256 with those of \cref{app:checks}. The imported program is compiled from source into a new empty directory, so that no stored bytecode is read. The program ends with the line \texttt{ALL CHECKS PASSED}; every check is an assertion, and the program refuses to run under the option \texttt{-O}. With Python~3.10 the run takes about $20$ seconds. It verifies, in this order:
+\begin{itemize}
+\item (section~A of its output) the route of \cref{tq:thm:fs-interval} with stages shorter than those of that theorem; no proof uses this section;
+\item (section~B) the conditions of an earlier version of the shorter stages, with another catch, at $\kappa=\frac14$ with $\utM=\frac{37}4$ and on the $90$ intervals of $\kappa$ with $\utM=\frac{23}2$; no proof uses this part. At its end, for \cref{tq:thm:fs-short,tq:thm:fs-seven}: the bounds on $\Ecat$ in \cref{tq:thm:fs-short}, which include the bound in \cref{tq:thm:fs-seven}, the enclosures of $\Tf$ quoted after \cref{tq:thm:fs-short}, and $(2\sqrt\kappa+4\sqrt2)\cdot12\le80$, so that $C_1\le160$ for $\tmax=12$;
+\item (section~C) a bound for that earlier catch after a move stage of length $\sqrt{50}$; no proof uses this section;
+\item for \cref{tq:lem:hold-short} (section~D, which the eighth program runs again): for each data file its SHA-256, $n_0=(1,0)$, $n_{128}=(-1,0)$ and the grid, which is the same for the five files, and, in exact fractions, $-\hat h^c_{128}\ge\frac{11}{20}$ and $\hat h^c_0\le\frac{131}{100}$ at all $1485$ nodes of the grid.
+\end{itemize}
+\emph{Arithmetic.} Sections~A to~C use the interval arithmetic of \texttt{check\_sharp.py}, with end points rounded outwards to multiples of $2^{-96}$; on each interval of $\kappa$, $\kappa$ is an interval and $\sqrt\kappa$ is enclosed. Inequalities between exact rational numbers are decided exactly. The interval version of the function \texttt{evaluate} used in section~A is built in memory, as in \texttt{interval\_quarter\_check.py}. No floating-point number enters a check; floating point is used only to print, and printed bounds are rounded outward.
+
+\paragraph{The seventh program.} The program \texttt{hold\_raise\_check.py} is run as
+\begin{center}
+\texttt{python3 -I -B hold\_raise\_check.py -{}-raised -{}-jobs=N}
+\end{center}
+from a folder that also contains \texttt{readers\_check.py}, \texttt{check\_sharp.py} and the data file \texttt{hr\_cert\_raised.json}. It imports \texttt{readers\_check.py}, and through it \texttt{check\_sharp.py}, from its own folder, checks that both come from there, prints its own SHA-256, compares the full SHA-256 of the two imported programs and of the data file with values recorded in it and prints them, and modifies neither program. The option \texttt{-{}-raised} selects the data file \texttt{hr\_cert\_raised.json} and reads from it the lower end $q_1=\frac{123}{200}$, a string parsed exactly; the program asserts $\frac35<q_1<\frac{131}{100}$. Without this option the program checks another data file, which no proof in this work uses. The option \texttt{-{}-jobs=N} spreads C5 over $N$ processes and changes nothing else; with Python~3.10 and $N=8$ the run takes about $36$ seconds. The program ends with the line \texttt{ALL CHECKS PASSED}; every check is an assertion, and the program refuses to run under the option \texttt{-O}. It verifies, in this order:
+\begin{itemize}
+\item for \cref{tq:lem:reader-quarter} (section~A of its output): the polygon $\cP_*$, constructed anew by the functions of \texttt{readers\_check.py} and checked by them in exact rational arithmetic at $\lambda=\frac12$ with the box $B$, with the bounds stated in the lemma; and again, as in \cref{tq:lem:reader-cells}(ii) at $\lambda=\frac12$, $\alr<0<\ber$ and $\Qsup\le\frac{1363}{1024}$; it prints a SHA-256 prefix of the list of vertices;
+\item (section~B) the function \texttt{evaluate} of \texttt{check\_sharp.py} at $\kappa=\frac14$ for both pins with the hold interval $[\frac35,\frac75]$ and other auxiliary numbers, every condition except \hyp{H1$'$}--\hyp{H3$'$}; no proof in this work uses these conditions. This section also prints the enclosures $q_G\ge0.899116$, $a_q\le1.007081$ and $P_S'\le0.280108$ used in C4;
+\item for \cref{tq:prop:cert-raised} (section~C): that the data file records $\lambda=\frac12$, $Q=\frac{1363}{1024}$ and $q_1$, and its normals, grid and directions; C1--C5, with the counts stated in the proof of \cref{tq:prop:cert-raised}; that $B'\subset\cD$; and that the number of pairs in C5 is $2\cdot256$ times the number of grid cells selected for C5.
+\end{itemize}
+\emph{Arithmetic.} Section~A uses the rational interval arithmetic of \texttt{readers\_check.py}, with end points rounded outwards to multiples of $2^{-80}$, and section~B that of \texttt{check\_sharp.py}. The checks C1--C4 use exact fractions, except for two steps that use floating-point numbers with outward rounding: the test that selects the grid cells of C5, and the offsets $\mathsf e_j$ of $\widetilde\cP$. C5 uses intervals with floating-point end points, as in the fifth program: after every addition, subtraction and multiplication the result is moved outward by one unit in the last place; the only divisions are by exact powers of two and the correctly rounded integer divisions that give the vertices $z_k$ at the nodes; a rational constant is enclosed by its correctly rounded floating-point value and the two neighbouring floating-point numbers, and $Q$, $2Q$ and $\frac{27}{64}$ are asserted to be exact floating-point numbers. A strict inequality is accepted only as a strict bound on a whole box, and an enclosure that is not a number never lets a box pass. Nothing is cached: the reader polygon is constructed anew, and the data file is read and hashed on every run; each process of C5 reads the data file again and stops unless its SHA-256 equals that computed first, and the program asserts that the tasks of C5 cover every column of the grid exactly once. Every numeric entry of the data is asserted to be an integer, and every denominator a power of two; $\lambda$, $Q$ and $q_1$ are strings, parsed exactly. The imported programs are compiled from source into a new empty directory, so that no stored bytecode is read.
+
+\paragraph{The eighth program.} The program \texttt{durations\_sqrt50\_check.py} is run as
+\begin{center}
+\texttt{python3 -I -B durations\_sqrt50\_check.py}
+\end{center}
+from a folder that also contains \texttt{durations\_check.py}, \texttt{check\_sharp.py}, the five data files \texttt{iq\_cert\_0.json}, \dots, \texttt{iq\_cert\_4.json} and the data file \texttt{hr\_cert\_raised.json}. It imports \texttt{durations\_check.py} and \texttt{check\_sharp.py} from its own folder, compares their full SHA-256 with values recorded in it, prints them and its own, and modifies neither; it does not import \texttt{hold\_raise\_check.py}. The imported programs are compiled from source into a new empty directory. The program ends with the line \texttt{ALL CHECKS PASSED}; every check is an assertion, and the program refuses to run under the option \texttt{-O}. With Python~3.10 the run takes about $140$ seconds. In its output the conditions $\frac4{25}\le\kappa\le\frac14$, \hyp{Ly}, \hyp{Ly$'$}, $\sqrt\kappa\,\utM\ge2$, \hyp{Sz0}--\hyp{Sz4} and \hyp{St1}--\hyp{St6} carry the labels (K), (L), (L$'$), (K$'$), (S0)--(S4) and (T1)--(T6), and \hyp{Ca0}--\hyp{Ca6} the labels (R0)--(R6). It verifies, in this order:
+\begin{itemize}
+\item (sections~A and~B of its output) the conditions and the catch at $\kappa=\frac14$ with a move stage of length $\frac{707}{100}$ for two other hold intervals; no proof uses these sections;
+\item for \cref{tq:prop:short-conditions}(a),~(b) (section~C): at $\kappa=\frac14$ with the hold interval $[\frac{11}{20},\frac{131}{100}]$, for each of the three pairs $(\utM,\utR)$ with its split, and on each of the $90$ intervals of $\kappa$ with $(\utM,\utR)=(11,7)$, the fifteen conditions for both pins, $\Tmin=\frac{1009}{6400}$, $T_g>0$, $q_G>0$, the box~\eqref{tq:eq:box}, the data of \cref{tq:lem:catch} and \hyp{Ca0}--\hyp{Ca6}, with the numbers of the bottom part of \cref{tq:tab:short};
+\item for \cref{tq:lem:hold-short} (section~D): section~D of \texttt{durations\_check.py}, described above;
+\item for \cref{tq:prop:short-conditions}(c) (section~E): the SHA-256 of \texttt{hr\_cert\_raised.json}, compared with the value of \cref{app:checks}; that it records $\lambda=\frac12$, $Q=\frac{1363}{1024}$ and $q_1=\frac{123}{200}$, $n_0=(1,0)$, $n_{128}=(-1,0)$ and the grid of \cref{tq:sec:cert-raised}; in exact fractions, $-\hat h_{128}\ge\frac{123}{200}$ and $\hat h_0\le\frac{131}{100}$ at all $1485$ nodes; and then, at $\kappa=\frac14$ with $\utM=\utR=7$ and the hold interval $[\frac{123}{200},\frac{131}{100}]$, the fifteen conditions for both pins, $\Tmin=\frac{169761}{640000}$, $T_g>0$, $q_G>0$, the box and \hyp{Ca0}--\hyp{Ca6}.
+\end{itemize}
+It also asserts that its fifteen conditions are the first fifteen labels of the list of section~B of \texttt{durations\_check.py}, and that the ten it leaves out are the hold condition of that list and the nine conditions of the earlier catch. \emph{Arithmetic.} All checks use the interval arithmetic of \texttt{check\_sharp.py}, with end points rounded outwards to multiples of $2^{-96}$, and exact fractions; on each interval of $\kappa$, $\kappa$ is an interval and $\sqrt\kappa$ is enclosed. The data of the catch are constructed anew on every run. No floating-point number enters a check; floating point is used only to print, and printed bounds are rounded outward.
+
+\paragraph{The ninth program.} The program \texttt{target\_hold\_check.py} is run as
+\begin{center}
+\texttt{python3 -I -B target\_hold\_check.py}
+\end{center}
+from a folder that also contains \texttt{readers\_check.py} and \texttt{check\_sharp.py}. Before it imports either of them, it computes their full SHA-256 from the bytes on disk and asserts that they equal the values recorded in it, which are those of \cref{app:checks}; so a modified program is rejected before any of its code runs. It then imports \texttt{readers\_check.py}, and through it \texttt{check\_sharp.py}, from its own folder, checks that they come from there, and modifies neither. The imported programs are compiled from source into a new empty directory, which is removed at exit, so that no stored bytecode is read. The program prints its own SHA-256 and those of the two imported programs, refuses to run under the option \texttt{-O}, since every check is an assertion, and ends with the line \texttt{ALL CHECKS PASSED}. With Python~3.10 the run takes about $95$ seconds. It verifies, in this order:
+\begin{itemize}
+\item for \cref{tq:lem:floor} (section~A of its output): the lower bounds $T_*\ge0.142190$ at $\kappa=\frac14$ and $T_*\ge0.132073$ at $\kappa=\frac{81}{400}$, with $N_0=\sqrt\kappa/200$ and $\gb=\kappa/100$, and $T_*^0\ge0.115931$ and $T_*^0\ge0.106446$; and $M(-X,b,b)<T_*$ for $b=0.5404$ and $b=0.5341$, and $M(-X,b,b)<T_*^0$ for $b=0.5239$ and $b=0.5180$, at the same two ratios. Section~A also evaluates the function \texttt{evaluate} of \texttt{check\_sharp.py} at $\kappa=\frac14$ and $\theta=0$ for both pins, with the auxiliary numbers, the hold interval $[\frac{109}{200},\frac{291}{200}]$ and the durations of \cref{tq:thm:fs-interval}: every condition except \hyp{H1$'$}--\hyp{H3$'$} holds, $24$ for the capped pin and $23$ for the quartic pin, with $\Tmin\ge0.1495$. These conditions confirm, at $\kappa=\frac14$, that the hypotheses other than the hold do not depend on $\theta$, and the proof of \cref{tq:cor:refined-quarter} refers to them;
+\item (section~B) the identities $\Tt=ad+s$, $d(\rho-\Tt)=d\rho-ad^2-ds$ and $\dhi\mp Xs-d=\frac12(X\mp b)(X\mp c)$ of the proof of \cref{tq:lem:one-reader}, and two further identities, on a grid of $150$ points. This is a consistency check only, since the identities are proved by expansion;
+\item for \cref{tq:prop:target-obstruction,tq:cor:target-route} (section~C): the admissibility of the data, with $a_q\ge\frac{201}{200}$ and $P_S'\ge P^\flat\ge0.27716$; the validated integration described in the proof of \cref{tq:prop:target-obstruction}, with the times $t^*$, the bounds on $q(t^*)$, the ranges of $q$ over all a priori boxes, the numbers of steps and of steps of order $0$, and the widths at $t^*$, below $3\cdot10^{-8}$ in case (a) and below $3\cdot10^{-9}$ in case (b); and $\vartheta(15)\big(\frac{201}{200}+\Mb+P^\flat/\sqrt\kappa\big)\ge0.0133$ at $\kappa=\frac14$ and $\ge0.0262$ at $\kappa=\frac{81}{400}$;
+\item for \cref{tq:thm:fs-target,tq:prop:target-polygons} (section~D): with $\theta=0$, the function \texttt{evaluate} of \texttt{check\_sharp.py} on rows P5 and QP5 of \cref{tq:tab:fs} at $\kappa=\frac18$, and on the same rows at $\kappa=\frac1{13}$ with the durations of \cref{tq:thm:fs-target} and $\Ecat\ge2.66\cdot10^{-4}$, every condition except \hyp{H1$'$}--\hyp{H3$'$} ($24$ for the capped pin and $23$ for the quartic pin, $\Tmin\ge0.1415$); then, for the rows of \cref{tq:tab:target-polygons}, that the intervals $[\gamma_a,\gamma_b]$ are contiguous, $0.5548^2\ge\frac4{13}$, $0.5548^2\le\frac48$ and $0.0447^2\le\frac4{2000}$; on each row, $a_q<M'$, $P_S'-\sqrt{\kappa_b}\,(M'-a_q)>0$ and $Q_r(\kappa_b)\ge\frac54$, so that $Q_r$ is given by the closed form used in \cref{tq:lem:target-monotone} and \cref{tq:lem:one-reader} applies; the numbers $A_{\rm in}^b$, $B_{\rm in}^b$, $C_{\rm out}^b$, $N^b$, $\gb^b$ and the bounds shown in the table; and, for the polygon of the row, (E1)--(E3), the edge test of \cref{tq:lem:polygon-asym} at $\gamma_a$ and at $\gamma_b$ as described in the proof of \cref{tq:prop:target-polygons}, the ranges of $q$ and $u$, $q(\Pi_j)\subset[0.54,1.46]$, the number of vertices and a SHA-256 prefix of the list of vertices. It also checks the inequality of the remark after \cref{tq:prop:target-polygons} on each row, and the two inequalities of \cref{tq:lem:one-reader} and its equality case on a grid; no proof uses these two checks.
+\end{itemize}
+The prefixes of the twelve vertex lists, row by row, are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}llllll@{}}
+1: & \texttt{24be7a5d734b3c9d} & 5: & \texttt{2ac3f33462bfa1fa} & 9: & \texttt{80c10f3dd2ce2952}\\
+2: & \texttt{3c7c5b04b7b4d9da} & 6: & \texttt{2601fd9b2cd85796} & 10: & \texttt{c25fa942906c4bde}\\
+3: & \texttt{272a6a5125e9375d} & 7: & \texttt{0d821b01a359b67a} & 11: & \texttt{8f988b831007df87}\\
+4: & \texttt{35c11445f3bd7127} & 8: & \texttt{6cd4c9b1ea52a1d7} & 12: & \texttt{54c78c1b3476cf13}
+\end{tabular}
+\end{center}
+\emph{Arithmetic.} Sections~A and~D use the rational interval arithmetic of \texttt{readers\_check.py} and of \texttt{check\_sharp.py}, with end points rounded outwards to multiples of $2^{-80}$ and $2^{-96}$; the polygons are checked in exact fractions, with the polynomial helpers and the centred form with bisection of \texttt{readers\_check.py}, as in \cref{tq:lem:polygon}. Section~C uses intervals whose end points are integers times $2^{-256}$, with outward rounding after every multiplication and every division by an integer, and rational intervals for $P^\flat$ and $\vartheta(15)$. Floating-point numbers are used only to construct candidate vertices and to print, and printed bounds are rounded outward. \emph{Construction.} The candidate vertices of row $j$ are taken on a numerically computed closed orbit of the extremal motion for~\eqref{tq:eq:phi-asym}, pushed away from the barrier by $\varphi_{\rm out}$ while $q$ increases and toward it by $\varphi_{\rm in}$ while $q$ decreases, with the friction $0.996\,\gamma_a$, the noise $N^b+0.0025$, and the numbers $1.006A_{\rm in}^b+0.002$, $1.006B_{\rm in}^b$, $1.006C_{\rm out}^b+0.002$ and $\gb^b+0.003$. The vertices are equally spaced in arc length, together with the points of largest and smallest $q$, rounded to dyadic rationals of denominator $2^{24}$; vertices at which the polygon does not turn strictly to the right are deleted. The construction uses only the operations $+,-,\times,\div$ and the square root, which IEEE~754 arithmetic rounds correctly, so the vertex lists are reproducible; the rounded vertices are the certificate, and nothing is cached.
+
+\paragraph{The tenth program.} The program \texttt{refined\_hold\_check.py} is run as
+\begin{center}
+\texttt{python3 -I -B refined\_hold\_check.py}
+\end{center}
+from a folder that also contains \texttt{target\_hold\_check.py}, \texttt{readers\_check.py} and \texttt{check\_sharp.py}. Before it imports any of them it computes their full SHA-256 from the bytes on disk and asserts that they equal the values recorded in it, which are those of \cref{app:checks}. It then imports \texttt{target\_hold\_check.py}, and through it the other two, from its own folder, with the precautions of the ninth program: the imported programs are compiled into a new empty directory that is removed at exit, the program refuses to run under the option \texttt{-O}, prints its own SHA-256 and those of the imported programs, and ends with the line \texttt{ALL CHECKS PASSED}. It verifies:
+\begin{itemize}
+\item (section~A) on finite windows and in exact arithmetic, as a consistency check of statements proved in the text: the six other inputs of the readers of a site and the pattern $(2,1,1)$ of each half-hexagon (\cref{tq:lem:half-hexagons}); $\sF_r(\mathbb H_i)=\mathbb H_i$ and $0\notin\NEC_r(\mathbb H_i)$ for $r\le4$ (\cref{tq:lem:eroder}(i)); $B_R\subset\phi^{\mathrm{NEC},(2)}_r(B_R)$ for $R\le3$, $r\le4$ (\cref{tq:lem:five-of-six}); and both claims of \cref{tq:lem:static-closure} for $k\le7$;
+\item for \cref{tq:thm:one-held} (section~B): for the three constant inputs, the validated integration described in the proof of \cref{tq:prop:target-obstruction}, with the code of \texttt{target\_hold\_check.py}, with the times $t^*$, the bounds on $q(t^*)$ and their comparison with $0.5239$ and $0.5404$, the ranges of $q$ over all a priori boxes, the numbers of steps and of steps of order $0$, and the widths at $t^*$, below $2\cdot10^{-12}$; and the admissibility of the initial data for every $g_1\le1$ and all $N_0>0$, $\gb\ge0$.
+\end{itemize}
+
+\paragraph{The eleventh program.} The program \texttt{refined\_hold\_cert.py} is run as
+\begin{center}
+\texttt{python3 -I -B refined\_hold\_cert.py}
+\end{center}
+with Python~3.10 and numpy, from a folder that also contains \texttt{readers\_check.py}, \texttt{check\_sharp.py}, \texttt{target\_hold\_check.py} and \texttt{refined\_hold\_check.py}. It imports numpy first. It then reads the four programs once, asserts their full SHA-256, which are those of \cref{app:checks}, and executes exactly the bytes it has hashed as the modules, without the import system, so that no stored bytecode, compiled module or package can take their place. It refuses to run under the option \texttt{-O}, ends with the line \texttt{ALL CHECKS PASSED}, prints no timings, and takes about $24$ minutes on one core. No result is read from disk. It verifies, in this order:
+\begin{itemize}
+\item (section~0) for both pins, the conditions of \cref{tq:prop:other-interval} at $\kappa=\frac14$ with $\theta=0$, $24$ for the capped pin and $23$ for the quartic pin, with $q_G\ge0.899116$, $a_q\le1.007081$ and $P_S'\le0.280108$, the same enclosures for both pins; and $I$, $m$ and $\beta'$ of \cref{tq:thm:rh-quarter};
+\item (section~B) the node tables of the maxima of the force of one reader, by the bounds described after \cref{tq:lem:rc-force};
+\item (section~G, which calls the sections~C, D and~E) the envelopes of the readers (\cref{tq:lem:rc-envelopes}), $G_0'\subset\mathsf P_\star(0)$, the slice check of every slice with envelopes computed there (\cref{tq:lem:rc-slice}), every containment (\cref{tq:lem:rc-contain}), the closure (\cref{tq:lem:rc-closure}), the bands, the counts of slices, and the final range of $q$; these are the statements of \cref{tq:prop:rh-cert}.
+\end{itemize}
+\emph{Arithmetic.} Floating-point intervals with outward rounding after every operation, and the exact dyadic intervals of \texttt{readers\_check.py} for the envelopes. Section~F, the construction of the polygons, is floating point and only proposes data; every proposal is checked in section~G, and if it were wrong an assertion would fail. The construction is deterministic, but on another platform or numpy version it may propose slightly different data; every run that ends with \texttt{ALL CHECKS PASSED} is a valid certificate, and the run used for this paper (CPython~3.10.22, numpy~2.2.0) printed the numbers given after \cref{tq:prop:rh-cert}.
+
+\paragraph{The twelfth program.} The program \texttt{refined\_hold\_short\_check.py} is run as
+\begin{center}
+\texttt{python3 -I -B refined\_hold\_short\_check.py}
+\end{center}
+with Python~3.10, from a folder that also contains \texttt{check\_sharp.py}, \texttt{durations\_check.py}, \texttt{durations\_sqrt50\_check.py} and \texttt{refined\_hold\_cert.py}. It reads the first three once, asserts their full SHA-256, which are those of \cref{app:checks}, and executes exactly the bytes it has hashed as the modules, so that nothing is imported from disk after the hashing; the temporary directories that the executed modules set for compiled bytecode stay empty under \texttt{-B} and are removed at exit. It asserts the SHA-256 of \texttt{refined\_hold\_cert.py}, whose result it cites, but does not execute it. It refuses to run under the option \texttt{-O}, uses the standard library only, prints its own SHA-256 and those of the four files, takes about $9$ seconds on one core, and ends with the line \texttt{ALL CHECKS PASSED}. It verifies:
+\begin{itemize}
+\item for \cref{tq:lem:rh-short} (section~A): $I$, $m$ and $\beta'=\frac{557}{1024}$, the inclusion of $[0.56205,1.22962]$ in $I$, and $\Tmin=\frac{1009}{6400}$ for $I$ and for $[\frac{11}{20},\frac{131}{100}]$;
+\item for \cref{tq:lem:rh-short}(i) and \cref{tq:prop:short-conditions-target} (section~B): for each of the three pairs and for both pins, the fifteen conditions with the constants of \cref{tq:lem:sizes-short-target}, the comparison with the evaluation for $\theta=1$, in which only $F^\circ$, $\bar F$, $\mathrm{mem}^\circ$ and $\bar\Lambda$ differ, the enclosures of $q_G$, $a_q$ and $P_S'$, the box~\eqref{tq:eq:box}, and the data of the catch, whose digests are compared with those of the recorded run of the eighth program;
+\item for \cref{tq:prop:sqrt50-sufficient,tq:prop:sqrt50-route} (section~C): the conditions at $\utM=\frac{707}{100}$ for the lower ends $\frac{1217}{2000}$ and $\frac{373}{625}$ and the data of their catches, with digests compared with sections~A and~B of the recorded run of the eighth program; the enclosure of the solution of \cref{tq:prop:sqrt50-route} at the end of the move stage, the hypotheses of \cref{tq:lem:par} for the mirrored parallelogram, and $T^*$.
+\end{itemize}
+\emph{Arithmetic.} The rational interval arithmetic of \texttt{check\_sharp.py}; every check is an assertion. The output used for this paper (CPython~3.10.22) has $42$ lines; it was reproduced line for line by a run in the folder of the supplementary material.
+
+\paragraph{The thirteenth program.} The program \texttt{refined\_hold\_rate\_check.py} is run as
+\begin{center}
+\texttt{python3 -I -B refined\_hold\_rate\_check.py}
+\end{center}
+with Python~3.10 or later, from a folder that also contains \texttt{readers\_check.py}, \texttt{check\_sharp.py} and \texttt{target\_hold\_check.py}. It reads these three once, asserts their full SHA-256, which are those of \cref{app:checks}, and executes exactly the bytes it has hashed as the modules. It refuses to run under the option \texttt{-O}, uses the standard library only, prints its own SHA-256 and those of the three files, takes under a second, and ends with the line \texttt{ALL CHECKS PASSED}. It verifies:
+\begin{itemize}
+\item (section~0) the constants $q_G\ge0.899116$, $a_q\le1.007081$, $P_S'\le0.280108$ and $Q_r\le1.398481$ of the rows of \cref{tq:cor:refined-quarter}, which pass their $24$ and $23$ conditions;
+\item (section~A) as a consistency check of \cref{tq:lem:dual}, for $r=1,\dots,4$ and by exact computation of $\NEC_r$ at the origin on a finite window: $\cW_r\subset[-r,r+1]^2$, the values of $\varphi_r$ at $\underline0$ and $\underline1$, that $N_1,N_2,N_3$ are one-sets, minimal one-sets $A_s\subset N_s$ that attain the edge speeds $(0,0,1)$, and $R=3r+2$;
+\item (section~B) \cref{tq:prop:speed-quarter} in outward-rounded rational interval arithmetic, and the integers $r$ of \cref{tq:cor:rate-quarter};
+\item (section~C) for each $r$, rigorous enclosures of $\log_{10}C_r$, $\log_{10}\epsilon_r$, $\log(896/\epsilon_r)$, $T_r$ and $\cNn$, compared with the definitions, $C_r\epsilon_r<1$, and the bounds stated in \cref{tq:cor:rate-quarter}.
+\end{itemize}
+\emph{Arithmetic.} The rational interval arithmetic of \texttt{check\_sharp.py} and its rigorous logarithm; every check is an assertion. The output used for this paper (CPython~3.10.22) has $37$ lines; it was reproduced line for line by a run in a folder containing copies of the files of the supplementary material.
+
+\paragraph{The fourteenth program.} The program \texttt{refined\_hold\_kappa\_cert.py} is run as
+\begin{center}
+\texttt{python3 -I -B refined\_hold\_kappa\_cert.py}
+\end{center}
+with Python~3.10 and numpy. It needs, in the same folder, four programs of \cref{app:checks}, namely \texttt{readers\_check.py}, \texttt{check\_sharp.py}, \texttt{target\_hold\_check.py} and \texttt{refined\_hold\_check.py}, and the data module \texttt{refined\_hold\_kappa\_data.py}. It is a copy of \texttt{refined\_hold\_cert.py} with the changes described in the proof of \cref{tq:thm:rh-kappa}. It reads the five files once, asserts their full SHA-256, which are those of \cref{app:checks}, and executes exactly the bytes it has hashed. The data module contains the nine intervals of $\kappa$, their rows, $\beta'$, horizons and bands of $q$; these are design data, each checked where it enters. The program starts one process per interval of $\kappa$, with the same interpreter, prints their outputs in order, and asserts that each process exited normally, printed the same SHA-256 of the program, and ended with \texttt{CELL $k$ PASSED}; it ends with \texttt{ALL CHECKS PASSED} and prints no timings. On each interval it verifies the conditions of (i) in the proof of \cref{tq:thm:rh-kappa} on every subinterval, the node table, and the chain of \cref{tq:sec:refined-cert} with the envelopes and the vector field of (ii) and (iii) there. \emph{Arithmetic.} As for the eleventh program, with $\kappa$, $\lambda$, $\gamma_1$, $N_0$ and $\gb$ as intervals. The run used for this paper (CPython~3.10.22, numpy~2.2.0) took about $41$ minutes with nine processes and printed $329$ lines; the certified ranges of $q$ are those stated in \cref{tq:thm:rh-kappa}. The program and the files it executes are byte-identical to those of that run.
+
+\paragraph{Runs that no proof uses.} Called with the argument \texttt{sanity}, the program \texttt{check\_sharp.py} samples the identities~\eqref{tq:eq:Lnu-dot} and~\eqref{tq:eq:Lw-dot} at random points, integrates~\eqref{tq:eq:hold-ode} numerically with adversarial forces for \cref{tq:lem:par,tq:lem:anyfriction}, and produces the two runs with $\gamma=0.2$ and $\gamma=0.5$ mentioned in item~2 of \cref{sec:open-tq}. Its function \texttt{suggest} computes, in floating point, the smallest durations for which \hyp{A5} or \hyp{Q5} holds; these are the values quoted after the tables, and the verified durations are those of the tables. Called with the argument \texttt{numerics}, the program \texttt{friction\_schedule\_check.py} integrates the feedback laws of item~2 of \cref{sec:open-tq} by the fourth-order Runge--Kutta method with step $2\cdot10^{-3}$ up to the time $150$ and bisects in $F$. The program \texttt{check\_published.py} tests, in floating point, inequalities of an earlier version of these arguments at random points and evaluates its constants. These runs are not used in any proof.
+
+
+\section{Notation for the published two-step protocol}\label{tq:app:notation}
+
+Positions and momenta are $q,p$; $u=p-\zeta$ is the momentum with the noise removed (\cref{tq:sec:reduced}). Units: $\vpin=1$ from \cref{tq:sec:protocol-def} on.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+Symbol & Meaning & Defined in\\\hline
+\endhead
+$\kappa$ & ratio $v_I/\vpin$ of the spring strength to the pin strength & \cref{tq:sec:protocol-def}\\
+$\theta\in[0,1]$ & $0$: the target is interpolated; $1$: the energy is interpolated & \eqref{tq:eq:target}\\
+$V$, $\Vc$; $\Qc,k_\pm$; $\cV$ & quartic pin $(q^2-1)^2$; capped pin; its parameters and class & \cref{tq:sec:pins}\\
+$E$, $\Ec$ & energies $\frac12p^2+V$, $\frac12p^2+\Vc$ & \cref{tq:sec:pins}\\
+$\chi$; $\cX(L,X)$; $\chiA,\chi_\varepsilon,\chiS,\chi_5,\chi_7$ & interpolation function, its class, the five examples ($\chi_5$, $\chi_7$: flat at the wells) & \eqref{tq:eq:chi-class}, \cref{tq:sec:protocol-def}\\
+$M$; $\Mb,\Db$ & multilinear majority; maxima of $|M|$ and $|\partial_jM|$ on $[-X,X]^3$ & \cref{tq:sec:protocol-def}\\
+$\inp(x)$; readers of $y$ & $(x,x+e_1,x+e_2)$; the sites $y,y-e_1,y-e_2$ & \cref{tq:sec:protocol-def}\\
+$\sA,\sB$ & the two registers; memory and active alternate & \cref{tq:sec:protocol-def}\\
+$s_h$, $\bs_h$ & sign of the move in half-cycle $h$; prescribed sign of the memory register & \cref{tq:sec:protocol-def}\\
+$\Tt_{x,h}$ & target of the active oscillator at $x$ & \eqref{tq:eq:target}\\
+$\beta_y$ & back-action on the memory oscillator at $y$ & \eqref{tq:eq:backaction}\\
+$g$, $\gb$ & perturbing force and its sup norm & \cref{tq:sec:protocol-def}\\
+$\gamma_1,\gamma_2,\gamma_3$; $\nu_1,\nu_3$ & frictions: memory and active in the move stage, both in the relax stage; $\nu_i=\gamma_i/2$ & \cref{tq:sec:protocol-def,tq:sec:constants}\\
+$t_h$; $\tM,\tR,\tmax$ & start of half-cycle $h$; durations of the stages and their bound & \cref{tq:sec:protocol-def}\\
+$\eta(x,h)$ & sign of the memory oscillator at $x$ at $t_h$ & \cref{tq:sec:protocol-def}\\
+$\slot=(a,h)$ & slot: an oscillator and a half-cycle & \cref{tq:sec:thermal}\\
+$\zeta_{a,h}$; $N(a,h)$ & noise process of a slot; noise amplitude & \eqref{tq:eq:zeta}\\
+$N_0$; $\cNn$ & noise scale; $N_0^2/2e^2$ & \cref{tq:sec:thermal}\\
+$\lev(a,h)$ & level of a slot: $N_08^{\ell-1}<N\le N_08^\ell$ & \cref{tq:sec:thermal}\\
+$S_j$, $\Delta_0$ & $j$-fold sum of $\{0,e_1,e_2\}$; $\{0,e_1,e_2\}-\{0,e_1,e_2\}$ & \cref{tq:sec:thermal}\\
+$\cR(\slot,\ell)$, $\cR_\infty(\slot)$ & space-time points that a kick of level $\ell$ can spoil; the same without limit in time & \cref{tq:sec:thermal}\\
+$\Thf$; $\Thc$; $\Theta$ & thermal set; its catastrophic part; $\Thf\cup\Thc$ & \cref{tq:sec:thermal}\\
+$\lcat$; $\pcat$, $\Ecat$ & catastrophic level; probability of such a level and its exponent & \eqref{tq:eq:pcat}\\
+$C_1,p_\ell,\mathsf m_\ell,\tilde p_\ell$; $\epsN(T)$; $\TN$ & probability constants; constant of the product bound; its temperature range & \cref{tq:sec:thermal}\\
+$\delta(\epsilon)$; $\Tf$ & Peierls bound for Toom's rule; temperature threshold & \cref{tq:sec:thermal}, \cref{tq:thm:capped}\\
+$c_0$ & $\frac8{3\sqrt3}$, the largest restoring force of the well & \cref{tq:sec:constants}\\
+$\lambda_\pm$; $\vartheta$; $\rhoN$ & decay rates of the interaction well; $(1+\lambda_-t)e^{-\lambda_-t}$; $\gamma_2N_0/\kappa$ & \cref{tq:sec:constants}\\
+$\katq,\kb$; $\kb_*$ & kernels of the move stage; $\sup\kb$ & \cref{tq:sec:kernels}\\
+$q_m,a_w,\psi$ & constants and function of the relax stage & \cref{tq:sec:constants}\\
+$\nu_L,\vk_L,\varpi,e_L,\Lcap$; $\cL_\nu$ & constants of the Lyapunov function $\cL_\nu$ of the relax stage & \cref{tq:sec:constants}, \cref{tq:lem:Lnu}\\
+$q_2,w_2,u_2,c_2$ & bounds on $\{\cL\le1+e_L\}$ & \cref{tq:sec:constants}\\
+$a_q$; $P_S,P_S'$ & bounds on position and momentum of a settled oscillator & \cref{tq:sec:constants}\\
+$\cS$; $G_\sigma$; $q_G$, $g_1$ & settled set; good set of the well $\sigma$; its inner edge & \eqref{tq:eq:good}\\
+$M'$; $Q_r,Q_r^0$; $R$ & $\Mb+\gb/\kappa$; bounds on a reader; $Q_r+(1-\theta)\Mb$ & \cref{tq:sec:constants}\\
+$[\qh_-,\qh_+]$; $\LH$; $\Fb$ & hold interval; $\max\chi'$ on it; bound on the force on a held oscillator & \eqref{tq:eq:Fb}\\
+$\omega_\pm$; $\Tmin$ & range of $\chi$ on the hold interval; least size of a target with two good inputs & \cref{tq:sec:constants}\\
+$q_w,q_w^+,u_w$ & bounds at the end of the move stage for a written oscillator & \cref{tq:sec:constants}\\
+$q_\pm$, $h_\pm$, $h_1$, $h_3$, $q_{\vk}$ & parallelogram of the hold and its functions & \cref{tq:lem:par}, \cref{tq:sec:hyp}\\
+$A$, $m_A$, $\Lw$ & hold for any friction: radius, constant, Lyapunov function & \cref{tq:lem:anyfriction}\\
+$F_*(\gamma)$ & tolerated sup norm of a time-dependent force & \cref{tq:rem:Fstar}\\
+\hyp{A3s}, \hyp{Q3s}; $F_A$ & shaped hold; amplitude $3\kappa\Db R$ of the shaped bound $F_A\chi'(q)+\gb$ & \cref{tq:def:shaped}, \cref{tq:sec:fs}\\
+\hyp{A3r}, \hyp{Q3r}; $\rho_i,w_i,b_i,c_i,d_i,\Tt_i$ & joint hold of a memory oscillator and its three readers; the variables of~\eqref{tq:eq:joint} & \cref{tq:def:joint}\\
+\hyp{A3a}, \hyp{Q3a}; $A_{\rm in},B_{\rm in},C_{\rm out}$; $\varphi_{\rm in},\varphi_{\rm out}$ & asymmetric hold for $\theta=0$; $3\kappa\Db Q_r$, $3\kappa\Db^2$, $\frac34\kappa(Q_r+\Db/X)^2$; bounds on the force on a held oscillator toward and away from the barrier & \cref{tq:def:asym}, \eqref{tq:eq:phi-asym}\\
+\hyp{A3r$^0$}, \hyp{Q3r$^0$} & joint hold of a memory oscillator and its three readers for $\theta=0$ & \cref{tq:def:joint-target}\\
+$T_*$, $T_*^0$ & lower bounds on $\Tmin$ that \hyp{W1}, \hyp{B0}, \hyp{B2} impose, for given noise constants and for $N_0=\gb=0$ & \cref{tq:lem:floor}\\
+$G_0$ & initial set $\{q_G\le q\le a_q,\ |u|\le P_S'\}$ of a held memory oscillator & \cref{tq:def:joint}, \cref{tq:sec:proof-joint-quarter}\\
+$\dlo,\dhi,c_X$; $\cK_a$ & $\frac12(1-X^2)$, $\frac12(1+X^2)$, $\frac12(X+\frac1X)$; the reader triangle & \cref{tq:sec:proof-joint-quarter}, \cref{tq:lem:reader-triangle}\\
+$\Tth,\Tt_\pm$; $\Ttl$ & targets at the vertices of $\cK_a$; the mean target at $d=\dlo$ & \cref{tq:sec:aggregate}\\
+$\lambda_c$, $Q_c$; $\iota$; $Q=Q(\lambda)$ & nodes $\frac25+\frac c{40}$ of $\lambda=\sqrt\kappa$ and their control bounds; position $(\lambda-\lambda_c)/(\lambda_{c+1}-\lambda_c)$ in the $\lambda$-cell $[\lambda_c,\lambda_{c+1}]$; control bound $(1-\iota)Q_c+\iota Q_{c+1}$ on the readers & \cref{tq:sec:proof-joint-quarter}, \cref{tq:tab:cells}\\
+$v_i$; $P_0$; $e$ & $\rho_i+w_i/\sqrt\kappa$; initial set of a reader; edge test of a reader polygon & \cref{tq:lem:cascade,tq:lem:reader-scaling}\\
+$a_c^+,P_c^+,\pi_c^+,q_{G,c}^-$; $B_c$; $\cP_c$ & bounds on $a_q,P_S',P_S'/\lambda,q_G$ over the $\lambda$-cell $c$; initial box of the readers there; reader polygon & \cref{tq:lem:reader-cells}\\
+$\bar\rho,\bar v,\bar\delta$; $\zb$; $P_0'$, $\cP_c'$ & reader means, $\bar\delta=\bar v-\bar\rho$; $(\bar\rho,\bar\delta)$; $P_0$, $\cP_c$ in the coordinates $(\rho,v-\rho)$ & \cref{tq:sec:aggregate}\\
+$\sfp,\sfs$ & controls of the aggregate system & \cref{tq:lem:aggregate}\\
+$\cC_3(\bar\rho)$; $\rho_{\rm hi},\rho_{\rm lo}$ & controls $(\sfs,\sfp)$ of three readers with mean position $\bar\rho$; bounds in it & \cref{tq:sec:three-readers}, \eqref{tq:eq:controls3}\\
+$\cP_*$, $\cP_*'$ & reader polygon at $\kappa=\frac14$; in the coordinates $(\rho,v-\rho)$ & \cref{tq:lem:reader-quarter}\\
+$n_k,\hat h_k$; $\Pi(\zb)$; $z_k,\ell_k$; $\cT,\cD$; $\widetilde\cP$, $\Omega$ & normals and supports; family of polygons; its vertices and edge lengths; triangulation; outer polygon, $\widetilde\cP\cap\{|\bar\rho|\le Q\}$ & \cref{tq:lem:family}\\
+$\hat h^c_k$; $\mathsf t_j,\mathsf e^c_j$; $\widetilde\cP_c$; $q_\pm^c$ & supports of the node $c$; directions and offsets of $\widetilde\cP_c$; outer polygon of the $\lambda$-cell $c$; bounds on $q$ there & \cref{tq:sec:cert-cells}, \cref{tq:prop:cert-cells}\\
+$\Qinf,\Qsup$; $\alr,\ber$ & time-resolved bound on a critically damped reader and its supremum; its constants & \cref{tq:lem:reader-time}\\
+$F_A^b$, $N^b$, $\gb^b$; $\Pi'_j$ & bounds on the amplitude, the noise and the perturbation on a row of \cref{tq:tab:polygons-425}; its polygon & \cref{tq:lem:qsup,tq:lem:polygons-425}\\
+$\Pi$, $z_e$, $S_e$, $\nu_e$, $d_e$; $m_e$; $\varphi$ & polygon, vertices, edges, outward normals, edge functions; edge test; force bound & \cref{tq:sec:polygons}, \cref{tq:lem:polygon}\\
+$B$ & the box $[0.89,1.01]\times[-0.29,0.29]$ & \cref{tq:sec:polygons}\\
+$\Pi_{\rm c},\Pi_{\rm A}$; $\Pi_j$ & polygons at friction one; polygons for the schedule of the simulations & \cref{tq:lem:poly-one}, \cref{tq:lem:fs-polygons}\\
+$P^\flat$, $d^\flat$ & lower bound on $P_S'$; upper bound on $M'-a_q$ & \cref{tq:sec:polygons-fs}\\
+$U_{\rm L},U_{\rm R}$; $W$; $Y$ & potentials of the switched force; potential of a swing; $\frac12u^2$ as a function of position & \cref{tq:sec:limit-quarter}\\
+$\cw,\qrel,g_0,\lamB,\qtop,\fthree$ & auxiliary numbers of the write hypothesis & \cref{tq:sec:hyp}\\
+$t_1,s_2,r_3,s_B$; $\tS$ & parts of the relax stage; $t_1+s_2+r_3$ & \cref{tq:sec:hyp}, \cref{tq:lem:settled}\\
+$k,K,c_k,\lamc,\mu$; $\Cc_\gamma$; $\cGc$ & constants and global Lyapunov function, capped pin & \cref{tq:sec:constants}, \cref{tq:lem:Gc}\\
+$\Gsc$; $\qbc,\pbc$; $\Qcsh,\Fcsh,\Xsh,\Bc$; $\Gamma_K,\Lambda_K$ & sizes and derived bounds, capped pin & \cref{tq:sec:constants}\\
+$\lamP$; $C_\gamma$; $\cG$ & constants and global Lyapunov function, quartic pin & \eqref{tq:eq:Cq}, \cref{tq:lem:G}\\
+$\Gs$; $\bar q,\bar p$; $\Psi$; $\Qsh,\Fsh,B_X$; $\Gcat,\Sc,\varsigma$; $\Gamma_Q,\Lambda_Q$ & sizes and derived bounds, quartic pin & \cref{tq:sec:quartic-statements}\\
+$\Gamma_h(a)$; $m_h(a)$ & size of an oscillator at $t_h$; budget of its cone & \cref{tq:sec:constants,tq:sec:sizes}\\
+$\utM,\utR$ & lower bounds on $\tM,\tR$ & \cref{tq:sec:short}\\
+$V_\bullet$; $\cG_\lambda$; $\lambda,\alpha,\beta$ & the pin $\Vc$ or $V$; Lyapunov function $\frac12u^2+V_\bullet(q)+\lambda uq$; its coefficient, its free rate and an auxiliary number & \cref{tq:sec:short}, \cref{tq:lem:lyap}\\
+$A_u$, $A_{uq}$, $D_{\rm L}$, $a_4$, $a_2$, $k_\bullet$, $\ell_u$, $\ell_q$; $C_P$, $C_F$, $C$ & constants of \cref{tq:lem:lyap}; its constant $C=C_P+C_F$ & \cref{tq:lem:lyap}\\
+$D_\lambda,k_\lambda,b_\lambda,s_\lambda$; $\check q_\lambda,\check p_\lambda$; $\upsilon,\Sigma$; $\varepsilon_{\rm Y}$ & constants of $\cG_\lambda$; bounds on its sublevel sets; change of $\lambda$; Young parameter & \cref{tq:lem:lyap-props}\\
+$\tilde\katq,\tilde\kb$; $\katq_0,\kb_0,\kb_0',\tilde\katq_0,\tilde\kb_0$; $\tilde I$, $\phi_u$ & kernels in the relax coordinate $c=q+u/\nu_3$; values at $\utM$; constants of the move stage & \cref{tq:sec:short}\\
+$T_g$; $q_{\rm lo},q_{\rm hi},c_{\rm lo},c_{\rm hi}$ & $\Tmin-\gb/\kappa$; box for a written oscillator at the end of the move stage & \cref{tq:sec:short}, \eqref{tq:eq:box}\\
+$\lambda_i,\alpha_i,\beta_i$ ($i=\mathrm M,\mathrm R$); $\cG_{\rm M},\cG_{\rm R}$; $\varepsilon_{\rm J},\varepsilon_{\rm RM},\varepsilon_{\rm MR},\varepsilon_{\rm s}$ & numbers of the Lyapunov functions of the move and the relax stage; these functions; splitting numbers & \cref{tq:sec:short-sizes}, \cref{tq:tab:short}\\
+$\Gamma^\circ,\Gamma^\bullet$; $\Psi_\bullet$; $\Gamma_\ell$ & base and increment of the sizes; $64$ or $4096$; bound on the sizes below the catastrophic level & \cref{tq:sec:short-sizes}\\
+superscripts ${}^\circ$, ${}^\bullet$; $C_{P,i}^\circ,C_{P,i}^\bullet,C_{F,i},C_{\rm R}$; $c_u,c_q$ & base part and increment of a bound in the size recursion; constants of the two stages & \cref{tq:sec:short-sizes}\\
+\hyp{Ly}, \hyp{Ly$'$}, \hyp{Sz0}--\hyp{Sz4} & conditions of the size recursion & \cref{tq:sec:short-sizes}\\
+$\bar\Gamma$, $\bar Q_\rho$, $\bar F$, $\bar C_{\rm M}$, $\bar G_{\rm M}$, $\bar\Lambda$, $\bar C_{\rm R}$; $\Gamma_{\rm s}$, $q_{\rm s}$, $w_{\rm s}$, $c_{\rm s}$, $u_{\rm s}$, $d_{\rm s}$, $Z_{\rm s}$; \hyp{St1}--\hyp{St6} & bounds for an oscillator off the thermal set; settling bounds; their conditions & \cref{tq:lem:settle-short}\\
+$\hat N,\hat\Pi$; $k,m$; $(y,z)$; $\mathsf M$; $(y^*,z^*)$ & bounds on the noise and on $\fthree/\nu_3$; slope and intercept of a chord below $\psi$; solution of the phase system; its matrix; its equilibrium & \eqref{tq:eq:phase}, \cref{tq:lem:phase}\\
+$t_j$, $J$; $(\underline q_j,\underline c_j)$; $k_j,m_j,a_j,b_j,e_j,\varrho_j$; $w_j$; $(\underline q,\underline c)$ & phases of the comparison solution; its starting points; chords, their intervals and bounds; initial velocity of a phase; the comparison solution & \cref{tq:lem:catch}, \cref{tq:tab:short}\\
+$d_C$, $Z_0$, $\hat A,\hat a,\hat Z_0,\hat d_C,\hat q_G$; $\hat U(s)$; $s_3$, $r_3'$, $u_{\max}$ & bounds for the box; their rational upper bounds; bound on $q$ in the relax stage; times and bound for the end of the catch & \cref{tq:lem:catch}, \cref{tq:tab:short}\\
+\hyp{Ca0}--\hyp{Ca6} & conditions of the catch & \cref{tq:lem:catch}\\
+$\ddtq,\ddtq',\ddtq''$ & indicator of the defects and its majorants & \cref{tq:sec:proofs,tq:sec:proof-quartic}
+\end{longtable}

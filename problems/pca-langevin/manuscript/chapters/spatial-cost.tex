@@ -1,0 +1,1471 @@
+\begingroup
+\newcommand{\MI}{\mathsf I}
+\newcommand{\Hb}{h}
+\newcommand{\tv}{\mathrm{TV}}
+\renewcommand{\dist}{\operatorname{dist}}
+\newcommand{\trd}{\mathsf d}
+\section{The spatial correlations required to protect a string}\label{sec:sc}
+
+\subsection{Storage and spatial correlations}\label{sc:sec:setup}
+
+A local memory must make information available near the
+point where one wants to read it. If every spin there can
+be overwritten before it is consulted, the rest of the
+system must also contain information about that letter.
+We quantify this requirement for a block, allowing its
+letters to be read with a nonzero error. The argument
+requires storage of a positive density of information.
+One bit shared by a whole ferromagnet does not meet this
+hypothesis.
+
+Take finite or infinite arrays of finite-dimensional
+spins, using diagonal states for classical systems. For
+a state $\rho$ write $\MI(B:E)=S(B)+S(E)-S(BE)$ for
+the mutual information of two disjoint regions, with
+von Neumann entropy $S$ in nats. Use $\MI(H:B\mid E)$
+for the conditional mutual information, the difference
+$\MI(H:BE)-\MI(H:E)$. Here $H$ will be a classical
+variable left untouched by the dynamics. It can be
+correlated with the initial spins in any way. All
+subsequent dynamics acts only on the array, independently
+of $H$. If an apparatus retains information between
+steps it must be included in the array. Write
+$\trd(\rho,\sigma)=\norm{\rho-\sigma}_1/2$ for trace
+distance and $h(a)=-a\log a-(1-a)\log(1-a)$ for binary
+entropy.
+
+For a block $B$ of $k$ sites let $H$ consist of $k$
+independent fair bits. At each observation time assume
+that a binary measurement in $B$ for each letter predicts
+it with error at most $a<1/2$. The measurements need
+not be performed during the evolution. By the entropy
+chain rule, data processing and the binary error bound,
+\begin{equation}\label{sc:eq:rate}
+        \MI_t(H:B)\ge R k,\qquad R=\log 2-h(a)>0 .
+\end{equation}
+Indeed $S(H\mid B)$ is bounded by the sum of the
+single-bit conditional entropies, each bounded by the
+entropy of the corresponding error flag. In the main
+information estimates only \eqref{sc:eq:rate} and
+$S(H)\le k\log 2$ are needed. One may also use a
+moving block, for instance to read a string translated
+one site per period.
+
+For the moment consider a finite system. For the channel
+$\Phi_t$ from observation $t$ to $t+1$, assume that
+for each relevant block $B$ there is a decomposition
+\begin{equation}\label{sc:eq:erasure}
+ \Phi_t=b^k\Psi_{t,B}\Tr_B+(1-b^k)\Xi_{t,B},
+                    \qquad 0<b<1 ,
+\end{equation}
+where the two maps after the weights are channels.
+Thus a random branch ignores the entire input in $B$.
+A larger branch probability suffices by splitting it.
+We do not need an observable flag for this branch, or
+a joint decomposition for different blocks.
+
+\begin{theorem}\label{sc:thm:budget}
+Suppose \eqref{sc:eq:erasure} holds at $0\le t<T$ for
+blocks $B_t$ of $k$ sites with complements $E_t$.
+Then
+\begin{align}
+  b^k\sum_{t<T}\MI_t(H:B_t\mid E_t)&\le S(H),
+                      \label{sc:eq:budget}\\
+ \MI_t(B_t:E_t)&\ge \MI_t(H:B_t)
+                     -\MI_t(H:B_t\mid E_t).\label{sc:eq:spatial}
+\end{align}
+In particular if \eqref{sc:eq:rate} holds and
+$k\le(1-\eps)\log T/\log(1/b)$, $0<\eps<1$, then
+\[
+       \MI_t(B_t:E_t)\ge Rk-k T^{-\eps/2}
+\]
+except at a fraction at most $(\log2)T^{-\eps/2}$
+of times. The conclusion is uniform in the size of
+the array.
+\end{theorem}
+\begin{proof}
+Write $F_t$ for the information between $H$ and the
+whole array. Append the branch flag in
+\eqref{sc:eq:erasure}. It is independent of $H$, so
+data processing gives
+\[
+ F_{t+1}\le (1-b^k)F_t+b^k\MI_t(H:E_t).
+\]
+Sum and use $0\le F_t\le S(H)$. The difference between
+the two sides of \eqref{sc:eq:spatial} is
+$\MI_t(B_t:E_t\mid H)\ge0$. The last claim follows
+by counting terms larger than $kT^{-\eps/2}$.
+\end{proof}
+
+There are two immediate consequences. First, if
+$\MI_t(B_t:E_t)\le M$ at every time and $Rk>M$,
+then $T\le k\log2/[b^k(Rk-M)]$. As long as blocks of
+the required length fit in the array, a constant
+information bound across cuts bounds the storage time
+independently of array size. Second, suppose the same
+storage guarantee holds for \emph{each} length-$k$
+interval on a finite ring. Summing \eqref{sc:eq:budget}
+over starting positions gives the same exceptional
+fraction for pairs of positions and times. If the
+physical law is spatially invariant one can use the
+same information estimate at all translated cuts at
+each good time.
+
+\subsubsection{Sources of input erasure}\label{sc:sec:examples}
+
+A finite-range probabilistic cellular automaton with
+independent outputs and a uniform positive lower bound
+on every letter has \eqref{sc:eq:erasure}. Split off an
+independent fresh letter at each output with probability
+$\lambda>0$. At most $Dk$ readers consult $B$ for a
+constant $D$, and all can be fresh simultaneously with
+probability at least $\lambda^{Dk}$. This argument
+works equally for a layer of local noisy gates if
+one can erase the input before any required gate reads
+it. Later channels are unrestricted.
+
+Another example is a finite-time evolution made of
+independent Poisson updates by local channels, at
+bounded total rate per site and with uniformly bounded
+supports. Suppose each site is covered by a designated
+replacement clock of rate at least $\nu>0$, independent
+of the other update processes. Such a clock replaces
+its entire support by a fixed state. Choose at most $k$
+of them to cover $B$. During a fixed time interval
+at the start of the step require each chosen clock
+to ring and exclude all other clocks meeting their
+union. The union has bounded size per chosen clock
+and the event has probability at least $b^k$. The
+replacements may overlap. Since no other update
+uses the original inputs there, the branch factors
+through $\Tr_B$. This includes classical single-site
+positive updates in continuous time and quantum
+channels given by random local operations.
+
+In an infinite system it is enough to have the same
+property for restrictions to finite regions containing
+the block with a fixed margin. We next allow arbitrary
+bounded coherent interactions operating even during
+the attempted erasures.
+
+\subsection{Continuous local interactions}\label{sc:sec:GKLS}
+
+Take subsets of $\Z^d$ or periodic boxes, with bounded
+local dimension $q$. Assume that during an initial
+interval of fixed length in each step the generator is
+\begin{equation}\label{sc:eq:gen}
+       \sum_X\mathcal K_X(s)
+       +\sum_i\gamma_i(\mathcal R_i-\id),\qquad
+        \mathcal R_i\rho=\tau_i\otimes\rho_{-i}.
+\end{equation}
+Here $\gamma_i\ge\gamma>0$, $\tau_i$ are fixed states,
+and the $\mathcal K_X$ are bounded, piecewise continuous
+Lindblad generators of bounded range, with
+$\sup_{s,i}\sum_{X\ni i}\norm{\mathcal K_X(s)}_\diamond
+\le J$. Rates are bounded above. The later evolution
+in the finite case is any channel. In the infinite
+case we assume bounded time and local propagation
+over the whole step, as specified in \cref{sc:sec:infinite}.
+The Hamiltonian terms can be as large as allowed by
+the fixed bound $J$.
+
+\begin{theorem}\label{sc:thm:continuous}
+For any sufficiently small fixed $u>0$ inside the
+initial interval define
+\[
+      b(u)=1-e^{-\gamma u},\qquad
+      e(u)=C u(1+|\log u|).
+\]
+With a constant $C$ depending only on the local bounds,
+\eqref{sc:eq:budget} holds in the form
+\begin{equation}\label{sc:eq:continuous}
+ \frac1T\sum_{t<T}\MI_t(H:B_t\mid E_t)
+       \le \frac{S(H)}{T b(u)^k}+ k e(u).
+\end{equation}
+Thus one still has a lower bound proportional to
+$\log T$ for spatial information at almost all times
+when \eqref{sc:eq:rate} holds, by fixing $e(u)$
+sufficiently small and taking $k$ a sufficiently
+small positive multiple of $\log T$.
+\end{theorem}
+
+We use a locality estimate on the entropy produced
+when terms in a small region are changed. For states
+at distance $\delta\le1/2$ the conditional entropy
+of a system of dimension $m$ given any other system
+changes by at most
+\begin{equation}\label{sc:eq:continuity}
+         2\delta\log m+2h(\delta)
+\end{equation}
+by the conditional entropy continuity bound~\cite{Winter}.
+Only $m$ occurs in this expression.
+
+\begin{lemma}\label{sc:lem:local}
+Fix any schedule of single-site replacements during
+$[0,u]$. Compare two evolutions as in \eqref{sc:eq:gen}
+with this schedule, one omitting a collection of
+$\mathcal K_X$ meeting a given site $i$. From a
+common input with any reference $H$, the mutual
+informations of the final array with $H$ differ by
+at most $C u(1+|\log u|)$.
+\end{lemma}
+\begin{proof}
+For $j\ge0$ the distance of the two final states on
+$H$ and the sites at distance at least $j$ from $i$
+is bounded by
+\begin{equation}\label{sc:eq:tail}
+                    C_1u e^{-c j}.
+\end{equation}
+Here both the reference and the distant region can be
+arbitrarily large. We include the propagation argument.
+In the Duhamel formula for their difference, act on the
+backward evolved observable of norm one by an omitted
+adjoint term, initially supported within bounded distance
+of $i$. For an operator map supported on $X$, of
+completely bounded norm one and annihilating the identity,
+remove all generator terms meeting $X$. The disjoint
+terms commute past the map. On a time interval between
+replacements this bounds its action by the norm at the
+later endpoint plus the integral of the norms of the
+meeting terms acting on the evolved observable. At a
+scheduled replacement off $X$ use commutation and
+contractivity. At a replacement meeting $X$ one can
+instead carry the map through the jump by composition
+on its right. It is still supported on $X$, annihilates
+identity and has norm at most one. Equivalently take
+the supremum over such maps at every endpoint.
+
+Iterating gives paths of intersecting supports starting
+near $i$ and reaching the observed set, with total
+weight at length $l$ at most $(C_2 u)^l/l!$ up to a
+fixed factor, by the per-site bound. No term acts on
+$H$. The first omitted insertion contributes at most
+$Ju$, and at least $c_2j-C_3$ additional steps are
+needed. Summing, for instance with an exponential
+weight on length, proves \eqref{sc:eq:tail}.
+
+Expand the entropy of the array into shell entropies
+given all farther shells, and do the same with $H$
+included in the conditioning. The shell at distance
+$j$ has at most $C_4(1+j)^d$ sites. For small enough
+$u$, \cref{sc:eq:tail,sc:eq:continuity} bound the difference
+of the two mutual informations by
+\[
+ C_5\sum_{j\ge0}
+      \left[u e^{-cj}(1+j)^d+h(C_1u e^{-cj})\right]
+       \le C u(1+|\log u|).
+\]
+All constants are uniform in the schedule.
+\end{proof}
+
+\begin{proof}[Proof of \cref{sc:thm:continuous}]
+Expose the initial replacement schedule. If every
+site of $B_t$ is replaced during $[0,u]$, omit all
+other generator terms meeting $B_t$ during that
+interval. The resulting state at $u$ depends only
+on the initial exterior marginal, even with an
+entangled input. Restore the terms in at most $k$
+groups, assigning each to one site that it meets.
+By \cref{sc:lem:local} the information with $H$ at $u$
+is at most $\MI_t(H:E_t)+ke(u)$. Subsequent evolution
+can only decrease it. On all schedules the upper
+bound $F_t$ is also available. The event has probability
+at least $b(u)^k$. Revealing and then forgetting the
+schedule gives
+\begin{equation}\label{sc:eq:loss}
+ F_t-F_{t+1}\ge b(u)^k
+       \big[\MI_t(H:B_t\mid E_t)-k e(u)\big]_+ ,
+\end{equation}
+where $[x]_+=\max(x,0)$. Summation proves
+\eqref{sc:eq:continuous}. For the assertion about almost
+all times use the positive part in \eqref{sc:eq:loss}.
+\end{proof}
+
+\subsection{How far does the information extend?}\label{sc:sec:infinite}
+
+Call the two cases \emph{exact} when \eqref{sc:eq:erasure}
+holds, and \emph{continuous} when using \eqref{sc:eq:gen}
+and \eqref{sc:eq:loss}. For the exact case put $e=0$.
+Assume now that for nested finite volumes $W\subset V$
+the final state on $W$ in one step can be computed
+from the initial restriction to $V$ with error at most
+\begin{equation}\label{sc:eq:prop}
+          K |W| e^{-c\,\dist(W,V^c)}
+\end{equation}
+in trace distance, also with any untouched reference.
+Require the finite channel used for the comparison to
+satisfy the corresponding erasure estimate for blocks
+a fixed distance inside $V$. Finite propagation in a
+circuit gives this immediately. For bounded local
+Lindblad generators over a bounded time omit the
+terms crossing the boundary and apply the same path
+bound as in \cref{sc:lem:local}, summing in reverse order
+from $W$ with a factor $|W|$. One can add a fixed
+spatial translation to each step to follow a transported
+message. For the translated channel one may use a local
+restriction followed by translation of the required
+outputs and arbitrary filling elsewhere.
+
+\begin{proposition}\label{sc:prop:window}
+Suppose the blocks of $k$ cells move a bounded distance
+per step. For $T\ge2$, $1\le k\le T$, one can choose
+finite sets $V_t$ containing $B_t$ within radius
+$K_0(T+1)\log(T+1)$ of $B_t$ such that
+\begin{equation}\label{sc:eq:window}
+ \sum_{t<T}
+  \big[\MI_t(H:B_t\mid V_t\setminus B_t)-ke\big]_+
+          \le \frac{S(H)+T^{-2}}{b^k}.
+\end{equation}
+Here $b,e$ are as in \eqref{sc:eq:erasure} or
+\cref{sc:thm:continuous}.
+\end{proposition}
+\begin{proof}
+Use successive neighbourhoods of backward radii
+$(T+1-t)\lceil C_0\log(T+1)\rceil$, with $C_0$ large
+enough for the motion and the fixed margin.
+Use $F_t=\MI_t(H:V_t)$. Replacing the true output in
+$V_{t+1}$ by the local channel from $V_t$ changes
+$F_{t+1}$ by at most $T^{-3}$ by
+\cref{sc:eq:prop,sc:eq:continuity}, applied with the
+conditioned system $H$ of dimension at most $2^k$.
+Indeed $|V_t|$ is at most polynomial in $T$, and one
+can choose the exponent in the error arbitrarily large
+by increasing $C_0$. Here we use binary messages as
+above, or the same bound on their alphabet size.
+Apply \eqref{sc:eq:loss} or its exact counterpart on the
+finite system, discarding unused outputs. Summing gives
+\eqref{sc:eq:window}.
+\end{proof}
+
+Suppose from now on that there is a joint stationary
+state of the system and the message in the frame of
+the stored or transported letters. Equivalently, one
+step, followed if needed by an inverse spatial shift,
+preserves the joint state with the message held fixed.
+This includes the stationary joining of independent
+bits with the memories in~\cref{sec:rc}. Only a finite
+set of bits is used at a time.
+
+\begin{corollary}\label{sc:cor:volume}
+For every fixed $B$ and finite classical message $H$
+in the stationary joining,
+\begin{equation}\label{sc:eq:all}
+      \MI(H:\text{whole array})=\MI(H:B^c).
+\end{equation}
+The two informations are suprema over finite
+restrictions. In particular $\MI(B:B^c)\ge\MI(H:B)$.
+For $k$-bit messages satisfying \eqref{sc:eq:rate}, and any
+fixed $0<\eta<R$, there is a constant $C_\eta$ such
+that already
+\begin{equation}\label{sc:eq:finite}
+   \MI(B:V\setminus B)\ge (R-\eta)k
+\end{equation}
+for the $e^{C_\eta k}$ neighbourhood $V$ of $B$
+and all large $k$.
+\end{corollary}
+\begin{proof}
+With $B,H$ fixed use \cref{sc:prop:window} in the stationary
+frame. Choose a time in the first half with summand
+at most twice the average, so $V_t$ exhausts the
+lattice as $T\to\infty$. Both terms of the conditional
+mutual information converge by monotonicity, giving
+a difference at most $ke$. For the continuous case now
+let $u\downarrow0$. This proves \eqref{sc:eq:all}. A
+fixed finite $H$ of larger dimension only changes the
+constant in the continuity argument. For growing $k$
+first choose $e<\eta/2$, then $T=\lceil e^{Ck}\rceil$
+with $C>\log(1/b)$. The minimum summand is exponentially
+small and the radius is at most $e^{C_\eta k}$ by
+increasing $C_\eta$. Apply \eqref{sc:eq:spatial} with the
+finite exterior and then data processing under enlargement.
+\end{proof}
+
+\subsection{Which information can survive?}\label{sc:sec:quantum}
+
+Two consequences require no spatial symmetry and no
+storage assumption. First, any quantum entanglement
+between a fixed reference and a bounded group of
+physical spins must disappear locally, even when the
+choice of spins changes with time. Second, the choice
+of an extreme stationary state is a classical variable
+that can be measured arbitrarily far away.
+
+\subsubsection{Entanglement with a reference}\label{sc:sec:squash}
+
+For a finite-dimensional quantum system $H$ untouched
+by the dynamics let $F_t$ be the supremum of $\MI_t(H:V)$
+over finite $V$. It is bounded by $2S(H)$. Define
+\[
+      e_k(t)=\sup_{|B|\le k} E_{\rm sq}(H:B)_t ,
+\]
+where squashed entanglement~\cite{CW} is half the
+infimum of $\MI(H:B\mid E)$ over quantum extensions.
+We use its faithfulness in fixed dimensions~\cite{BCY,LW}.
+
+\begin{theorem}\label{sc:thm:squash}
+For finite arrays and for the infinite systems of
+\cref{sc:sec:infinite}, at every $k\ge1$,
+\begin{equation}\label{sc:eq:squash}
+ b^k\sum_{t\ge0}[2e_k(t)-ke]_+\le 2 S(H).
+\end{equation}
+Use $e=0$ in the exact case. In the continuous case the
+estimate holds for each allowed $u$, with $b=b(u)$ and
+$e=e(u)$. In either case $e_k(t)\to0$ for fixed $k$,
+and the distance to the set of separable states on
+$H$ and any $k$ spins tends to zero uniformly over their
+locations. In particular any invariant joint state with
+$H$ is separable across $H$ and the array.
+\end{theorem}
+\begin{proof}
+The one-step loss estimates use data processing and the
+flag identity, valid also for quantum $H$. For a finite
+system they give $F_t-F_{t+1}\ge b^k[2E_{\rm sq}(H:B)_t-
+ke]_+$ since the actual remaining array is an extension
+and $|B|\le k$. On the infinite lattice take any such
+$B$. Compute the step on a growing finite output region
+from a larger finite input region containing $B$ with
+margin tending to infinity. Take the margin large enough
+that \eqref{sc:eq:prop} tends to zero including the volume
+prefactor. Apply the finite estimate, with the initial
+information bounded above by $F_t$ and the extension
+taken in the input region. The conditional entropy
+continuity bound on the fixed $H$ justifies the limit.
+Take the supremum over $B$ and sum in time.
+For fixed $u$ this gives $\limsup e_k(t)\le ke(u)/2$.
+Send $u$ to zero in the continuous case. Faithfulness
+with its norm bound and equivalence of norms at fixed
+dimensions give the trace distance statement. For a
+stationary joint state all finite restrictions are
+separable across this cut. Extending their array factors
+by any product state gives approximation by convex
+mixtures of product states on local observables.
+\end{proof}
+
+For instance, if at every time a decoder on $k$ sites
+can give one member of a Bell pair with a reference
+qubit, then $e_k(t)\ge\log 2$ by data processing and
+purity of the decoded pair. The same reasoning gives
+a fixed positive lower bound for fidelity bounded
+strictly above the separable threshold (squared
+fidelity $1/2$). Thus for $T$ such times the decoder
+must use $\Omega(\log T)$ spins in the exact case.
+In the continuous case one obtains
+$\Omega(\log T/\log\log T)$ by taking
+$u=c/[k\log(2+k)]$ with $c$ sufficiently small in
+\eqref{sc:eq:squash}. The estimates allow collective
+quantum codes with growing support. They also allow
+entanglement \emph{among} the physical spins to be
+created indefinitely.
+
+\subsubsection{Distinguishing phases outside any finite set}
+
+Consider now a fixed one-step channel on an infinite
+spin lattice, satisfying the preceding exact or
+continuous hypotheses. Take the algebra generated by
+the local matrix algebras with norm closure. Write
+$\mathcal K$ for the compact metrizable convex set of
+stationary states, with the topology of convergence on
+local observables, and $\partial_e\mathcal K$ for its
+extreme points. For measures on $\mathcal K$ write
+$\bar\mu=\int\theta\,d\mu(\theta)$ for the barycentre.
+For a set $W$ of sites use the supremum of finite
+trace distances on $W$ as the distance $\trd_W$.
+
+\begin{theorem}\label{sc:thm:simplex}
+For any two probability measures $\mu,\nu$ supported
+on $\partial_e\mathcal K$ and every finite $B$,
+\begin{equation}\label{sc:eq:simplex}
+     \trd_{B^c}(\bar\mu,\bar\nu)=
+                    \norm{\mu-\nu}_{\tv}.
+\end{equation}
+In particular the stationary states form a Choquet
+simplex. Two distinct extreme states can be distinguished
+to arbitrary accuracy by a measurement supported on
+finitely many sites outside $B$. These conclusions
+apply also to stationary states of each fixed positive
+integer power of the step.
+\end{theorem}
+
+We use the recovery theorem of Fawzi and
+Renner~\cite{FR}. For a finite state on $H,A,E$
+there is a channel on $E$ with output $AE$ for which
+the recovered joint state from $HE$ has trace distance
+at most $\sqrt{\MI(H:A\mid E)}$ from the actual
+state. This follows from the fidelity form, in nats,
+and the trace distance bound by purified distance.
+
+\begin{proof}
+First take any finite ensemble of stationary states
+with classical label $H$. Given any target region $A$
+and finite forbidden region $B$, use \eqref{sc:eq:all}
+with the deleted set $A\cup B$. On enlarging a finite
+$E$ in its complement, $\MI(H:A\mid E)$ tends to zero
+since $\MI(H:E)$ tends to the information in the whole
+system. By recovery and disposal of the retained output
+$E$, one channel acting far from $A\cup B$ can reproduce
+the ensemble on $A$ with arbitrarily small average trace
+error, including the labels. Repeat with all previous
+input regions forbidden. This gives any fixed number
+$m$ of disjoint decoding regions, whose decoders can
+be applied simultaneously. Each of the $m$ output
+marginals with $H$ has the same accuracy. No independence
+of the copies has been assumed.
+
+Use as label space the compact space
+$\{0,1\}\times\mathcal K$ with distribution
+$\xi=(\delta_0\otimes\mu+\delta_1\otimes\nu)/2$.
+The input conditional on $(i,\theta)$ is $\theta$.
+Take finite partitions of the label space of mesh
+tending to zero, and for each use the finite ensemble
+of the conditional barycentres on its parts of positive
+weight. Apply the preceding construction with increasing
+targets $A$ exhausting the lattice, error tending to
+zero, and $B$ always forbidden. Use the channels so
+obtained on the original labelled state, retaining the
+full labels. Extend each output copy by fixed product
+states beyond the target.
+
+Take a subsequential weak limit of these joint states
+of the labels and $m$ copies. In the limit, conditional
+on $(i,\theta)$, the marginal of every copy is $\theta$
+almost surely. Indeed testing with a continuous function
+of the label and a local observable gives the required
+identity by approximating the function by its values
+on the partition. To write conditional states explicitly
+one can take Radon--Nikodym derivatives of the finite
+matrix entries against $\xi$ on a countable exhaustion,
+using positivity, unit trace and consistency off a
+common null set.
+
+Average the time evolutions of the $m$ copies
+\emph{independently} over $0,\ldots,n-1$ and take
+another subsequential limit as $n\to\infty$. The
+marginals with the label are unchanged by stationarity.
+The limit conditional states are invariant in each factor
+separately, by the endpoint bound $2/n$ on tests of
+norm one and a countable dense family of observables.
+For an extreme marginal $\theta$ this forces the
+conditional joint state to be $\theta^{\otimes m}$.
+In fact conditioning the first copy on any effect of
+the others gives a positive invariant functional
+dominated by $\theta$. Extremality makes it a multiple
+of $\theta$, so the first copy factors out. Continue
+with the remaining copies.
+
+Every operation used on the two inputs before the
+limits was independent of their actual label and used
+only $B^c$. Hence by data processing and convergence on
+finite observables,
+\[
+ \trd\left(\int\theta^{\otimes m}\,d\mu,\,
+            \int\theta^{\otimes m}\,d\nu\right)
+               \le \trd_{B^c}(\bar\mu,\bar\nu),
+\]
+using the same finite-restriction convention on the
+copies. As $m$ grows, the left side tends to
+$\norm{\mu-\nu}_{\tv}$. To see this, choose a countable
+separating family of local effects and measure each
+on infinitely many fresh copies. Empirical means give
+all their expectations by the strong law, and these
+determine $\theta$ measurably by compactness. The
+variation of the resulting outcome laws is the supremum
+over finite tests, by approximation with cylinder sets.
+The opposite inequality in \eqref{sc:eq:simplex} follows
+by mixing. Existence of a representing measure on the
+extreme points is the metrizable Choquet theorem, and
+\eqref{sc:eq:simplex} gives uniqueness. For an integer
+power use the first step's erasure and subsequent data
+processing, enlarging the propagation constants.
+\end{proof}
+
+\subsubsection{A classical record in the spatial tail}\label{sc:sec:tail}
+
+For a classical stationary joining with a time-independent
+message in its moving frame, let $X_t$ be the physical
+row. For any bounded function $f$ of finitely many
+message letters put $g(X_t)=\E[f\mid X_t]$.
+Then
+\begin{equation}\label{sc:eq:tailrecord}
+     g(X_t)=g(X_{t+1})\quad\text{almost surely},\qquad
+     g(X_t)\text{ is measurable in the two-sided spatial tail}.
+\end{equation}
+Indeed $H,X_t,X_{t+1}$ form a Markov chain, so
+$\E[g(X_t)\mid X_{t+1}]=g(X_{t+1})$ and stationarity
+makes the two squared norms equal. For the second
+claim, \eqref{sc:eq:all} says that the conditional law
+of the finite message given a row is unchanged by
+deleting any finite set. This follows from the
+conditional relative entropy identity, or by taking
+limits of conditional probabilities along a finite
+exhaustion. Apply reverse martingale convergence to
+exteriors of increasing boxes. The tail here is the
+intersection of the exterior sigma algebras, completed
+up to null sets.
+
+For example, in the stationary joining of a classical
+one-dimensional memory with independent fair signs $U_i$,
+take as a new sign $V_i$ the sign of $\E[U_i\mid X_t]$,
+with a fixed tie rule. It is time independent in the
+moving frame, belongs to the tail and has error at most
+$a$ if there is a local readout of that accuracy. If
+the joining is spatially invariant, $V$ is a spatial
+factor with entropy rate at least $\log 2-h(a)$ by
+the binary error bound on every interval. This gives
+an exact invariant record of positive entropy rate.
+It need not identify all the original input letters
+without error.
+
+\subsection{Two ends of a chain}\label{sc:sec:chain}
+
+Return to a translation-invariant stationary joining
+on a line with one fair bit per site and
+\eqref{sc:eq:rate} for every interval. Spatial invariance
+is assumed for the joint state of bits and spins.
+Use $B$ for a middle interval of $k$ cells and $L,D$
+for adjacent intervals immediately to its left and right,
+each of length $n$. Write $H=U_B$. Choose $n\ge e^{Ck}$
+with $C$ large enough for a prescribed accuracy below.
+
+There is an important distinction between the union
+of the two ends and either end separately. If
+$S_m$ is the entropy of $m$ consecutive sites of a
+translation-invariant finite-dimensional chain, strong
+subadditivity implies that $S_{m+1}-S_m$ decreases to
+the entropy rate $s=\lim_m S_m/m$. Consequently
+\begin{equation}\label{sc:eq:side}
+    \MI(B:L)=S_k+S_n-S_{n+k}\le S_k-ks=o(k)
+\end{equation}
+uniformly in $n$, and the same holds on the right.
+Apply this both to the physical chain and to the
+larger chain with the message bits adjoined. Thus each
+single end has $o(k)$ information also about $H$.
+
+\begin{theorem}\label{sc:thm:ends}
+For every $\eta>0$ and sufficiently large $C,k$, uniformly
+for $n\ge e^{Ck}$,
+\begin{align}
+ \MI(H:LD)&\ge(R-\eta)k,\qquad
+ \MI(B:LD)\ge(R-\eta)k,\label{sc:eq:both}\\
+ \MI(L:D\mid B)&\ge(R-\eta)k,\qquad
+ \MI(L:BD)\ge(R-\eta)k.\label{sc:eq:cond}
+\end{align}
+In particular the mutual information across a cut of
+two adjacent length-$n$ intervals is $\Omega(\log n)$.
+The same order lower bound holds between intervals of
+length $n$ separated by a gap of length
+$\lfloor c\log n\rfloor$ for some $c>0$.
+
+For every channel $\Lambda$ from $B$ to $BD$ the
+distance
+\[
+     \trd\big(\rho_{LBD},(\id_L\otimes\Lambda)\rho_{LB}\big)
+\]
+is bounded below by a positive constant, and similarly
+with the ends exchanged. The distance is also bounded
+below uniformly for approximation by any state with
+$o(k)$ information across the cut $L:BD$.
+\end{theorem}
+\begin{proof}
+Use the window in the proof of \cref{sc:cor:volume} with
+loss at most $\eta k/3$. The information about $H$ in
+the finite exterior there is at least the information in
+$B$ minus the loss. Both estimates pass to $LD$ by
+enlargement. Next use the identity
+\[
+ \MI(L:D\mid B)=
+ \MI(L:D)+\MI(B:LD)-\MI(B:L)-\MI(B:D).
+\]
+The last two terms are $o(k)$ by \eqref{sc:eq:side}. This
+proves \eqref{sc:eq:cond}. Take $k$ a small fixed multiple
+of $\log n$ and use ends of length $\lfloor n/2\rfloor$,
+so the two adjacent intervals fit after enlargement.
+Deleting $g$ sites next to a cut loses at most
+$2g\log q$ in mutual information by the conditional
+entropy bounds. This proves the claim with a gap.
+
+Let $\sigma$ be any comparison state. On writing
+$\delta=\trd(\rho,\sigma)$, for $\delta\le1/2$ one
+has
+\begin{align}
+ \MI_\rho(B:LD)-\MI_\rho(B:D)
+ &\le \MI_\sigma(L:BD)
+             +4\delta k\log q+4h(\delta).\label{sc:eq:comparison}
+\end{align}
+Indeed the difference on the left is
+$S(B\mid D)-S(B\mid LD)$, and the corresponding
+difference for $\sigma$ is at most $\MI_\sigma(L:BD)$.
+Apply \eqref{sc:eq:continuity}. The left side is at least
+$(R-\eta)k-o(k)$. For a recovered state the information
+on the right is at most $\MI_\rho(L:B)=o(k)$ by
+data processing. This proves the distance estimates.
+\end{proof}
+
+One can read a consequence of the first two equations
+directly as a decoding experiment. In the exact case,
+\cref{sc:prop:window} gives $\MI(H:B\mid E)\le e^{-c'k}$
+for a finite $E\subseteq LD$ by taking $T=\lceil e^{C'k}\rceil$
+with $C'$ sufficiently large. Recovery on $E$ followed
+by any decoder on $B$ can therefore reproduce its
+joint statistics with $H$ up to $e^{-c'k/2}$. In
+particular a joint measurement on the two ends reads
+each letter with error at most $a+e^{-c'k/2}$.
+No measurement on either end alone has nonvanishing
+mean advantage over fair guessing across the block
+as $k\to\infty$. Indeed the sum of the individual
+bit informations is at most the block information,
+so this follows from \eqref{sc:eq:side} and the binary
+error bound. The measurement on the two ends is
+allowed to act collectively. This conclusion makes
+no assertion about decoding them by separate local
+measurements and classical communication.
+
+With continuous interactions, the same decoding
+statement with error $a+o(1)$ follows by taking
+$u=k^{-3}$ and allowing $n\ge\exp(Ck\log k)$.
+In either case one may require the decoder to ignore
+any larger fixed central interval by applying the
+argument with that interval as the erased set and
+increasing the size of the two ends accordingly.
+
+\subsection{Linear tensor representations at fixed error}\label{sc:sec:rank}
+
+Across a bipartition $A:D$ define $r$ to be the least
+number of product operators in a linear expression for
+a matrix. This is the operator Schmidt rank. An open
+matrix product operator has rank at most the bond
+dimension at a single cut and at most the product of
+the two bond dimensions bounding an internal interval.
+These statements follow by leaving the cut indices
+unsummed. We give two kinds of bound, one using just
+information and the other using the probability of
+a successful readout.
+
+\subsubsection{An information bound for arbitrary positive outputs}
+
+\begin{lemma}\label{sc:lem:rank}
+Every bipartite density matrix $\sigma$ of operator
+Schmidt rank $r$ satisfies
+\begin{equation}\label{sc:eq:rank}
+       \MI_\sigma(A:D)\le\log r .
+\end{equation}
+No positivity of the separate factors is required.
+For any effect $0\le P\le I$,
+\begin{equation}\label{sc:eq:test}
+       \Tr\sigma P\le
+       \sqrt{r\,\Tr[(\sigma_A\otimes\sigma_D)P]}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Restrict each factor to its marginal support. Use
+eigenbases of the marginals with eigenvalues $a_i,b_j$,
+and put $\tau=\sigma_A\otimes\sigma_D$. The matrix
+with entries $\sigma_{ij,kl}/\sqrt{a_i b_l}$,
+rows $(i,k)$ and columns $(j,l)$, has rank at most $r$.
+It has operator norm at most one. Indeed
+\[
+ |\Tr\sigma(X\otimes Y)|^2\le
+       \Tr\sigma_A X^\dagger X\,\Tr\sigma_D YY^\dagger
+\]
+by Cauchy--Schwarz, pairing $I\otimes Y^\dagger$
+with $X\otimes I$. The weights on $X_{ki}$ and
+$Y_{lj}$ are $a_i$ and $b_l$. This is the normalized
+correlation matrix used for quantum maximal
+correlation~\cite{Beigi}. Its squared Hilbert--Schmidt
+norm is at most $r$. By Hermiticity and the arithmetic
+and geometric mean inequality,
+\[
+    Q=\Tr(\tau^{-1/4}\sigma\tau^{-1/4})^2
+       =\sum_{ij,kl}\frac{|\sigma_{ij,kl}|^2}
+                          {\sqrt{a_i b_l a_k b_j}}
+       \le\sum_{ij,kl}\frac{|\sigma_{ij,kl}|^2}{a_i b_l}
+       \le r.
+\]
+Pair this weighted matrix with $\tau^{1/4}P\tau^{1/4}$
+in the trace inner product. The squared norm of the
+latter is at most $\Tr\tau P^2\le\Tr\tau P$ by the
+same elementary mean inequality in the eigenbasis
+of $\tau$. This proves \eqref{sc:eq:test}.
+
+To see why this square also bounds the entropy, write
+$\sigma=VV^\dagger$ with the columns of $V$ orthogonal,
+of squared lengths $p_e>0$. Index rows by $z=(i,j)$
+and put $w_{ez}=|V_{ze}|^2$,
+$d_z=1/\sqrt{a_i b_j}$, $s_e=\sum_z w_{ez}d_z$.
+The matrix $V^\dagger\tau^{-1/2}V$ has diagonal $s_e$
+and squared Hilbert--Schmidt norm $Q$, so
+$\sum_e s_e^2\le Q$. Jensen's inequality first with
+weights $w_{ez}/p_e$ at fixed $e$ and then with
+weights $p_e$ gives
+\begin{align*}
+ \MI_\sigma(A:D)
+  &=\sum_e p_e\log p_e+2\sum_{e,z}w_{ez}\log d_z\\
+  &\le\sum_e p_e\log(s_e^2/p_e)
+       \le \log\sum_e s_e^2\le\log r.
+\end{align*}
+In the equality we used that summing $w_{ez}$ over
+$e$ gives the diagonal of the state, hence the two
+specified marginals on further summation.
+\end{proof}
+
+For instance \cref{sc:thm:ends} implies polynomial growth
+in $n$ of the bond dimension across the middle cut
+even for approximations by states with a sufficiently
+small fixed trace error. More generally, in the finite
+system of \cref{sc:thm:budget} at a good time, every state
+$\sigma$ within distance $\delta\le1/2$ of the physical
+row satisfies
+\begin{equation}\label{sc:eq:fixed}
+  \log r_{B_t:E_t}(\sigma)
+      \ge R k-k T^{-\eps/2}-4\delta k\log q-4h(\delta).
+\end{equation}
+Use \eqref{sc:eq:continuity} on the two entropies of
+$B_t$ in the mutual information and \cref{sc:lem:rank}.
+With \cref{sc:thm:continuous} the same proof costs an
+additional $ke(u)$ at the corresponding good times.
+
+\subsubsection{A readout test across a single cut}\label{sc:sec:test}
+
+In the stationary chain we can do more for accurate
+binary readouts. In particular, an approximation with
+small rank can fail even when one is willing to allow
+trace distance close to one. The proof uses the joint
+readout of the two ends. It does not need a positive
+tensor description of the approximating operator.
+
+Suppose $Z$ is the $k$-letter outcome of a simultaneous
+measurement in $B$ and $Y$ is the corresponding estimate
+from $LD$. Both have expected Hamming error at most
+$(a+o(1))k$ against the fair word $H$. The preceding
+decoding experiment gives these hypotheses for
+$n\ge e^{Ck}$ in the exact case and $n\ge e^{Ck\log k}$
+in the continuous case, with $C$ sufficiently large.
+Fix $0<d<1/4$ such that
+\[
+           2a<d,\qquad \alpha=\log2-h(d)-h(2d)>0 .
+\]
+
+\begin{theorem}\label{sc:thm:test}
+For every $0<\xi<\alpha$ and every comparison law
+$\zeta$ on the left end $L$ there is an effect $P$ on
+$LBD$ with
+\begin{equation}\label{sc:eq:universal}
+       \Tr\rho P\ge 1-2a/d-o(1),\qquad
+       \sup_{\lambda_{BD}}\Tr[(\zeta\otimes\lambda_{BD})P]
+                \le e^{-\xi k}.
+\end{equation}
+The error tending to zero is uniform in $\zeta$. In
+particular the distance from $\rho$ is at least
+$1-2a/d-o(1)$ for each of the following classes across
+$L:BD$.
+\begin{enumerate}
+\item States $\sigma$ with $\MI_\sigma(L:BD)=o(k)$,
+including recoveries from the middle in \cref{sc:thm:ends}.
+\item States with $\limsup k^{-1}\log r<\alpha$.
+\item Trace-one linear approximations, allowing signed
+or complex factors and even a nonpositive final
+operator, with $\limsup k^{-1}\log r<\alpha/2$.
+\end{enumerate}
+Here distance to a trace-one matrix means half the
+trace norm of the difference.
+\end{theorem}
+\begin{proof}
+First measure $Z$, keeping the result as a classical
+register. On $LZD$ let $W$ be the test that a
+measurement producing $Y$ from $LD$ gives a string
+within $2dk$ of $Z$. Write
+$M=\Tr_L[(\zeta\otimes I)W]$ on $ZD$, a positive
+contraction diagonal in $Z$. Condition the actual
+state after reading $Z$ on the good event
+$G=\{\dist(Z,H)\le dk\}$, where distance here is
+Hamming distance. Write $p=\PP(G)\ge1-a/d-o(1)$
+and $\rho^G$ for the normalized conditional state
+after dropping $H$. The event is used only to estimate
+the test. Since $H$ is uniform, every atom of
+$\rho^G_Z$ is at most
+$e^{-k(\log2-h(d))}/p$. For a fixed string $Y$,
+there are at most $e^{kh(2d)}$ choices of $Z$ passing
+the test. Both ball estimates follow by bounding their
+size with the product Bernoulli law of the indicated
+radius fraction. Hence
+\[
+       \Tr[(\rho^G_Z\otimes\rho^G_D)M]
+                        \le e^{-\alpha k}/p .
+\]
+Furthermore $p\MI_{\rho^G}(Z:D)\le\MI_\rho(Z:D)+\log2
+=o(k)$ by adjoining the event bit, the chain rule,
+data processing and \eqref{sc:eq:side}.
+
+Let $Q$ be the spectral projection of $M$ on
+$[0,e^{-\xi k}]$. Its complement has probability at
+most $e^{-(\alpha-\xi)k}/p$ for the product in the
+last display. Under $\rho^G_{ZD}$ the probability is
+$o(1)$ by binary data processing of relative entropy.
+Indeed a test of probabilities $s,t$ has divergence
+at least $s\log(1/t)-\log 2$. Thus on the good
+subensemble inserting $Q$ before $W$ changes acceptance
+by $o(1)$, by trace Cauchy--Schwarz applied to the
+two error terms with $I-Q$. The actual probability of
+$G$ and $\dist(Y,H)\le dk$ is at least
+$1-2a/d-o(1)$ by Markov's inequality. The effect $QWQ$
+with $Q$ extended by the identity on $L$ therefore
+has the required acceptance. Its reduction against
+$\zeta$ is $QMQ\le e^{-\xi k}I$. Pull back by the
+measurement of $Z$ to obtain \eqref{sc:eq:universal}.
+
+For a comparison state take $\zeta=\sigma_L$. Binary
+data processing bounds its acceptance by
+$(\MI_\sigma(L:BD)+\log2)/(\xi k)$. Alternatively,
+\eqref{sc:eq:test} gives $\sqrt{r e^{-\xi k}}$.
+This proves the first two conclusions.
+
+For a trace-one approximating operator take its Hermitian
+part $A$, which at most doubles the rank and can only
+decrease the distance. We may suppose $\norm A_1\le3$
+since otherwise the distance exceeds one. In the real
+space of Hermitian matrices the rank $r'$ of $A$ is
+the rank of its real coefficient matrix in Hermitian
+bases, so $r'\le 2r$. Choose a trace-norm unit basis
+$X_1,\ldots,X_{r'}$ of its left span with coordinate
+functionals of norm one. Such a basis follows by
+maximizing absolute determinant among tuples in the
+unit ball. Extend the functionals without increasing
+their norm. Then $A=\sum_j X_j\otimes Y_j$ with
+$\norm{Y_j}_1\le3$, by trace norm duality. Use
+$\zeta=\sum_j|X_j|/r'$. Since
+$\pm X_j\otimes Y_j\le |X_j|\otimes |Y_j|$,
+\eqref{sc:eq:universal} gives
+\[
+                   |\Tr AP|\le3(r')^2 e^{-\xi k}.
+\]
+Choose $\xi$ sufficiently near $\alpha$ and use trace
+duality for the trace-zero Hermitian difference.
+\end{proof}
+
+\subsubsection{Separated regions}
+
+Already \eqref{sc:eq:comparison} implies a lower bound in
+trace distance from product for two long regions with
+an intervening gap. To see this, let $G$ be the first
+$g$ sites of $B$ next to $L$, let $J=(BD)\setminus G$,
+and suppose $\rho_{LJ}$ is within distance $\delta$
+of a product state. By Uhlmann's theorem and the
+fidelity inequalities, that product state has an
+extension $\sigma_{LGJ}$ at distance at most
+$\sqrt{2\delta}$ from $\rho_{LGJ}$. One may purify
+the latter state using further ancillas and discard
+them after choosing the second purification. But
+\[
+          \MI_\sigma(L:GJ)\le 2g\log q
+\]
+by the chain rule and the product marginal. Taking
+$g$ a sufficiently small positive multiple of $k$
+contradicts \eqref{sc:eq:comparison} for small enough
+fixed $\delta$. Thus even the trace distance to the
+product of the actual marginals of two separated
+regions need not decrease with the gap. In these
+stationary memories it stays bounded away from zero
+for suitable regions at every large gap. This statement
+allows measurements on an entire large region and does
+not by itself exclude exponential decay of correlations
+of observables on bounded sets.
+
+\subsubsection{Approximating a finite-time row by signed tensors}
+
+Here there need be no spatial symmetry, no channels
+decoding the two ends, and no assumption of small
+error beyond positive information rate. We use a
+general rank bound with smoothing on the smaller
+observed system.
+
+\begin{lemma}\label{sc:lem:signed}
+Let $A$ have dimension $m$ and let $\rho$ be a state
+on $AE$. If a matrix $Y$ of operator Schmidt rank
+$r$ satisfies $\norm{\rho-Y}_1\le\delta$ with
+$0<\delta<1/16$, then
+\begin{equation}\label{sc:eq:signed}
+ \MI_\rho(A:E)\le
+       \log\frac{4(1+\delta)r^2}{1-\delta}
+       +8\sqrt\delta\log m+4h(2\sqrt\delta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the Hermitian part $Z$ of $Y$. As in the proof
+of \cref{sc:thm:test} it is a sum of at most $2r$ terms
+$X_j\otimes Y_j$ with $\norm{X_j}_1\le1$ and
+$\norm{Y_j}_1\le1+\delta$. Hence $Z\le X$ for
+$X=4(1+\delta)r^2\tau_A\otimes\tau_E$ for some states
+$\tau_A,\tau_E$. Indeed use the tensor product of the
+sums of the absolute values on the two sides, padding
+the coefficient after normalization. With
+$N=(\rho-Z)_+$, put $P=X+N$. Then $P\ge\rho$ and
+$\Tr N\le\delta$. Write $\rho=P^{1/2}C P^{1/2}$
+with $0\le C\le I$, and put $\rho'=X^{1/2}C X^{1/2}$.
+We have $1-\delta\le\Tr\rho'\le1$. Also
+\[
+       \norm{P^{1/2}-X^{1/2}}_2^2\le\Tr N
+\]
+by operator monotonicity of the square root, where
+the norm is Hilbert--Schmidt. Factoring both states
+with $C^{1/2}$ and applying trace Cauchy--Schwarz
+to the difference gives $\norm{\rho-\rho'}_1\le
+2\sqrt\delta$. Normalize $\rho'$ to a state $\sigma$.
+It is at distance at most $2\sqrt\delta$ from $\rho$,
+and is bounded above by $X/(1-\delta)$. Operator
+monotonicity of the logarithm now bounds its divergence
+to $\tau_A\otimes\tau_E$ by the logarithm in
+\eqref{sc:eq:signed}, by regularization at zero if needed.
+This divergence is at least $\MI_\sigma(A:E)$ by the
+chain rule. Apply \eqref{sc:eq:continuity} twice.
+\end{proof}
+
+Combining \cref{sc:lem:signed,sc:thm:budget}, for any fixed
+sufficiently small norm error (depending on $R,q$),
+every linear approximation of the row across
+$B_t:E_t$ has rank at least $e^{ck}$ at the good
+times, with $c>0$. This remains true in the continuous
+case if $e(u)<R/4$ and the time and size are chosen
+as in \cref{sc:thm:continuous}. If the approximations are
+matrix product operators of maximum bond dimension
+$D$, one has $D^2\ge e^{ck}$ for contiguous $B_t$.
+Nothing in the argument assigns probabilities to the
+bond indices.
+
+\subsection{Applications to a one-dimensional memory}\label{sc:sec:gacs}
+
+The distinction between protecting one bit and
+protecting an entire string is particularly important
+on a line. We use the deterministic long-string theorem
+of G\'acs~\cite[Theorem 3.3 of the revised text]{gacs01}.
+The assumptions and transfer to physical drives are
+given in detail in~\cref{sec:rc}. The required input
+is a fixed finite-state chain with a structured encoding
+of any binary word on a ring of $N$ sites or on $\Z$,
+whose output at each site has error at most
+\begin{equation}\label{sc:eq:gacs}
+        C\rho+t\rho^{h_0(N)},\qquad
+           h_0(N)=c_0^{\sqrt{\log N}},\quad c_0>1
+\end{equation}
+after $t$ updates. The second term vanishes on the
+infinite chain. The small parameter $\rho$ controls
+joint faults at distinct sites of one step conditional
+on the entire past, by $\rho^l$ for $l$ prescribed
+sites. In particular a PCA with independent small
+fresh uniform replacement probabilities qualifies.
+The time unit of a two-stage implementation may give
+a factor two on $t$. One may also have a fixed small
+additional readout error in the quantum case.
+We use this published storage statement separately
+from any self-organization claim.
+
+\begin{theorem}\label{sc:thm:gacs}
+There are fixed one-dimensional positive-rate PCAs and
+driven local Lindblad systems, the latter including an
+open range of weak local coherent perturbations, with
+the following properties.
+\begin{enumerate}
+\item Encode independent fair bits in a ring of length
+$N$. For some $b_0>1$, at a fraction tending to one
+of times up to $T_N=\lfloor\exp(b_0^{\sqrt{\log N}})\rfloor$,
+the row averaged over the bits and noise requires
+matrix product bond dimension at least
+\[
+                     \exp(c b_0^{\sqrt{\log N}})
+\]
+at any sufficiently small fixed trace norm error.
+The bound holds also for signed approximations. The
+quantum states in this example are fully separable at
+the observation times.
+\item For spatially invariant choices of the drive, on
+the infinite line there is a stationary state for which
+\cref{sc:thm:ends} holds. With the local error chosen small
+enough, \cref{sc:thm:test} holds with ends of length
+$\lceil e^{Ck}\rceil$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For a PCA use the example just described. In the
+Lindblad construction of~\cref{rc:sec:buffer} each
+period implements two updates. Local Poisson updates
+of rate $\gamma$ are measure-and-prepare channels.
+There are also terms on bounded blocks $Q_z$ covering
+both banks at every site, of the form
+\[
+       \nu(\mathcal R_z-\id)+\mathcal D_z(s)
+\]
+where $\mathcal R_z$ is complete replacement by the
+maximally mixed state on $Q_z$. For sufficiently
+small Hermiticity-preserving trace-annihilating
+$\mathcal D_z$ in diamond norm this equals
+\[
+ \frac{\nu}{2}(\mathcal R_z-\id)+
+ \frac{\nu}{2}\left(\mathcal R_z+
+                       2\mathcal D_z(s)/\nu-\id\right).
+\]
+The map $\mathcal R_z+2\mathcal D_z(s)/\nu$ is a
+channel because the Choi matrix of $\mathcal R_z$
+is strictly positive and there are boundedly many
+local dimensions. Thus there is an exact Poisson
+representation with designated replacement clocks
+as in \cref{sc:sec:examples}. Independently, the positive
+expansion in a product basis of density matrices
+in~\cref{rc:thm:buffer}
+gives full separability and \eqref{sc:eq:gacs} with the
+indicated modifications. One chooses the perturbation
+strength small enough for both bounds. This leaves a
+positive interval of allowed strengths, independent
+of $N$. These clocks are part of the generator and
+are not a monitoring protocol.
+
+Choose $1<b_0<c_0$ so that the growing term in
+\eqref{sc:eq:gacs} tends to zero uniformly through
+$T_N$. Fix the other errors sufficiently small, and
+take $k=\lfloor c_1\log T_N\rfloor$ for a sufficiently
+small constant $c_1>0$. This fits on the ring since
+$k=N^{o(1)}$. Apply \cref{sc:thm:budget,sc:lem:signed} to
+one such interval and the bits originally written
+there. This proves the first claim. The lower bound
+exceeds every power of $N$ since
+$b_0^{\sqrt{\log N}}/\log N\to\infty$.
+
+For the infinite claim keep the input string as an
+untouched classical variable. Take local limits of
+joint preparations with the strings uniform on
+increasing intervals, and then average over time
+and space. Compactness on finite marginals, locality
+of the dynamics and the uniform reading guarantee
+give a stationary joining with independent fair
+letters, as in~\cref{rc:sec:band}. For transport
+one uses the moving frame. The product-state mixtures
+remain separable on every finite set. Apply the
+stationary results above.
+\end{proof}
+
+These are properties of a mixture over stored words.
+They do not give a lower bound for every individual
+word. They also do not infer a long storage time
+from a large bond dimension. The implication proved
+here starts with local readability and erasure noise.
+
+\subsection{One observation time for every small region}\label{sc:sec:all}
+
+The preceding bound concerns a specified cut. If a tensor
+representation may reorder the cells, or choose its tree after
+the state is known, we need the bound at many cuts at the same
+time. There can be far more cuts than observation times. The
+way around this is to keep track of the entire stored message.
+
+\begin{theorem}[Simultaneous spatial information]\label{sc:thm:all}
+Let $H$ be a uniform string of $N$ independent bits and $Y_t$
+a classical array, at $0\le t\le L$, evolving by Markov kernels
+independent of $H$. The cell spaces may be standard Borel.
+For every set $B$ of $k$ cells, $1\le k\le K$, write $E=B^c$.
+Assume the following for $t<L$.
+\begin{enumerate}
+\item With probability at least $b^k$, $0<b<1$, a branch of
+the transition ignores $Y_{t,B}$ as in \eqref{sc:eq:erasure}.
+\item From $Y_{t,B}$ alone a stochastic decoder $Z_{t,B}$
+can read $k$ distinct letters of $H$, each with error at
+most $a<1/2$. The indices may depend on $B,t$.
+\end{enumerate}
+Set $R=\log 2-h(a)>0$. Except at most
+\begin{equation}\label{sc:eq:every}
+                  \frac{2N\log 2}{R b^K}
+\end{equation}
+times, \emph{every} such $B$ satisfies
+\begin{equation}\label{sc:eq:readable}
+          \MI(Z_{t,B}:Y_{t,E})\ge Rk/2 .
+\end{equation}
+This holds for all the indicated decoders at once. At these same
+times, for all sufficiently large $k\le K$, any approximation to
+the law of $Y_t$ within a sufficiently small fixed total variation
+norm has rank at least $e^{c k}$ across $B:E$, where $c>0$ depends
+only on $a$. The approximation may be a signed or complex measure.
+Here rank is the minimum number of product measures in a linear
+decomposition across the cut and the norm is the mass of the
+variation measure.
+\end{theorem}
+
+\begin{proof}
+Let $F_t=\MI(H:Y_t)$. For each proposed $B$, exposing the branch
+as in \cref{sc:thm:budget} gives
+\[
+  F_t-F_{t+1}\ge b^k\MI(H:Y_{t,B}\mid Y_{t,E}).
+\]
+The chain rule and conditional data processing bound this conditional
+information from below by
+\[
+ \MI(H:Z_{t,B})-\MI(Z_{t,B}:Y_{t,E})
+             \ge kR-\MI(Z_{t,B}:Y_{t,E}).
+\]
+Indeed, subtracting the first difference from
+$\MI(H:Z_{t,B}\mid Y_{t,E})$ leaves
+$\MI(Z_{t,B}:Y_{t,E}\mid H)\ge0$. The binary error estimate
+\eqref{sc:eq:rate} applies just to the selected letters. These
+arguments require only conditional entropies of finite variables,
+even for continuous $Y$. At a time with any violation the loss
+is at least $b^K R/2$. Sum the loss using $0\le F_t\le N\log2$.
+There is no sum over the choices of $B$.
+
+For the rank assertion apply the decoder on $B$ and take a finite
+partition of the exterior observations retaining at least $Rk/3$
+of information. Such partitions exist by approximating the posterior
+probabilities of the finitely many decoder outputs by simple
+functions, or by partitioning their probability simplex into small
+cells and using continuity of entropy. Both operations contract
+the variation norm and preserve an upper bound on product rank.
+Represent the resulting finite arrays as diagonal matrices. Now
+\cref{sc:lem:signed} with $m=2^k$ gives the claim, by taking
+$8\sqrt\delta\log 2<R/6$ and $\delta<1/16$.
+\end{proof}
+
+\begin{corollary}[Freedom to choose the ordering]\label{sc:cor:tree}
+Suppose $L/N\to\infty$. Take
+\[
+    K=\min\left\{\left\lfloor N/2\right\rfloor,
+    \left\lfloor\frac{\log(L/N)}{2\log(1/b)}\right\rfloor\right\}.
+\]
+At a fraction tending to one of these times the maximum bond
+dimension of a matrix product representation is at least $e^{c'K}$,
+in \emph{any} site order, at the same fixed error. The same holds
+for every tree of tensors with one leaf per cell and degree bounded
+by a fixed $\Delta\ge2$, with $c'$ allowed to depend on $\Delta$.
+For a quantum array it suffices that $Y_t$ be the outcomes of a
+product measurement of the state at time $t$. The conclusion then
+applies to approximations of that state in trace norm.
+\end{corollary}
+\begin{proof}
+The exceptional fraction is $O(\sqrt{N/L})$. In any ordering
+take the first $K$ cells. Cutting even a periodic matrix product
+there gives at most the square of the maximum bond dimension
+in product terms. On a tree rooted at an internal vertex descend
+to a smallest subtree with at least $\lfloor K/\Delta\rfloor$
+leaves. For large $K$ it is internal, has at most $K$ leaves
+and cannot be the whole tree. Cutting its edge exhibits rank at
+most the bond dimension there. For a quantum array the local
+measurement preserves the rank upper bound and contracts trace
+norm, including for non-Hermitian approximants by duality with
+the unital completely positive adjoint.
+\end{proof}
+
+\subsubsection{Two physical ways to erase an input}
+
+We give the details for the same two-stage rule simulation used
+for storage. In each case $Y_t$ has the law of a measurement one
+could actually make. A single chain of stochastic kernels for these
+laws suffices. We need no assumption that repeated laboratory
+measurements would have that joint law.
+
+\begin{lemma}[A measurement before a noisy update]\label{sc:lem:povm}
+Consider a measure-and-prepare stage as in \eqref{eb:eq:MP} with
+a common local input measurement $\{M_j\}_{j=1}^q$ on a cell.
+Suppose $M_j\ge \lambda{\boldsymbol 1}_{\rm cell}/q$ for some $0<\lambda<1$,
+where ${\boldsymbol 1}_{\rm cell}$ denotes the identity on the cell.
+The product measurement with local effects
+\begin{equation}\label{sc:eq:probe}
+               N_j=\frac{M_j-\lambda{\boldsymbol 1}_{\rm cell}/q}{1-\lambda}
+\end{equation}
+has outcome laws that evolve by classical kernels with independent
+input replacements of probability $\lambda$ per cell, followed by
+arbitrary stochastic processing. The stage itself has the erasure
+decomposition \eqref{sc:eq:erasure} with $b=\lambda$.
+\end{lemma}
+\begin{proof}
+Measure $N$ and replace each outcome by a fresh uniform label with
+probability $\lambda$, independently. The joint effects for the
+resulting labels are exactly the products of the $M_j$. Apply the
+given classical kernel, prepare the output and, to compute the
+next law, measure $N$ there. If all the labels in $B$ are replaced,
+summing the original effects on those cells gives the identity.
+Thus this branch acts through the exterior marginal, even for
+inputs entangled with a reference. Subsequent channels in the
+step are unrestricted if only the outcome law of the next $N$
+measurement is wanted.
+\end{proof}
+
+In \cref{eb:thm:ca} group both spins of a cell into a single input
+measurement. Each effect is positive definite because the simplex
+perturbations used before \cref{eb:lem:margin} have norm strictly
+less than the smallest diagonal entry. The measurement is fixed
+independently of the perturbation, so one $\lambda$ works for all
+sizes and times. At period boundaries call the outcomes of
+\eqref{sc:eq:probe} the row $Y$. Its local randomized conversion
+to $M$ gives exactly the first indices used as the current symbols
+in the next stage of \cref{eb:thm:ca}. Take a history extending
+one stage beyond the requested time to see this directly. Hence
+the same accuracy holds for local decoding from $Y$.
+
+\begin{lemma}[A thermal interval]\label{sc:lem:thermal}
+For $T>0$ over a duration $2u>0$ let
+\[
+  dq=(-q^3+b(t,q))\,dt+\sqrt{2T}\,dW,\qquad |b|\le e_0=1/64 ,
+\]
+with $b$ uniformly Lipschitz in position and piecewise continuous
+in time. The transition law from every $q\in\R$ dominates the same
+subprobability measure of mass at least $\lambda(T,u)>0$.
+The measure may depend on the force, but the bound is independent
+of it and is uniform on compact positive temperature intervals.
+\end{lemma}
+\begin{proof}
+On $[0,u]$ require $\sup|\sqrt{2T}W|\le1$. While
+$v=q-\sqrt{2T}W$ has $|v|\ge4$, its absolute value decreases
+at rate at least $|v|^3/8$. Integrate the inequality for $|v|^{-2}$.
+Thus $|q_u|\le A=1+\max(4,2/\sqrt u)$, regardless of the
+starting point. The probability of the imposed event is positive.
+
+Use a new Brownian motion $W$ for the second interval. Start a
+lower solution at $-A$ driven by $W$. From any $x\in[-A,A]$
+run another solution driven by $-W$ until it meets the lower
+solution, and by $W$ thereafter. Its driver is Brownian by the
+martingale characterization, and the two solutions agree after
+meeting. Until meeting, the difference is at most
+$2A+2e_0t-2\sqrt{2T}W_t$ by monotonicity of the cubic drift.
+Consequently on $\{\sqrt{2T}W_u>A+e_0u\}$ they have already met.
+The final law of the lower solution restricted to this event,
+multiplied by the first event's probability, is the required
+common measure. The two Brownian probabilities have positive
+lower bounds on the stated temperature intervals.
+\end{proof}
+
+For \cref{rc:thm:cusp} take $Y$ to be all positions just after
+the write interval of the second stage of each period. The next
+quarter time unit has precisely this scalar drift on every
+coordinate, with independent noises and local forces in the
+conditional version of the theorem. The lemma with $u=1/8$ gives
+an independent erasing branch per coordinate. For $d_0$ coordinates
+per cell use $b=\lambda(T,1/8)^{d_0}$. To decode at a cell one can
+sample the rest of the period locally, conditional on its observed
+positions, and use the resulting signs. This reproduces the
+ordinary readout, including for the smoothed potential on a compact
+temperature interval. The positions themselves are the measured
+row for the rank bound. A bound of this kind for the signs alone
+would require another argument.
+
+\begin{theorem}[Storage, transport and the cost of a readable string]\label{sc:thm:joint}
+Fix $0<a<1/2$. Each of the following systems admits a single
+two-stage rule that stores a binary string $u$ and transports
+another binary string $v$ one cell to the right per period.
+\begin{enumerate}
+\item A finite-alphabet probabilistic cellular automaton with
+strictly positive transition probabilities.
+\item A chain of overdamped Langevin oscillators with the forces
+of the conditional case of \cref{rc:thm:cusp}, at sufficiently
+low fixed positive temperature. One smooth choice works throughout
+a prescribed compact subinterval of that range.
+\item A locally driven quantum chain with bounded Lindblad terms
+as in \cref{eb:thm:ca}, for every sufficiently small perturbation
+in \eqref{eb:eq:norm}, including Hamiltonians coupling the two
+strings. Each stage destroys entanglement with every reference
+and leaves a mixture of products on the spins.
+\end{enumerate}
+The letters at site $x$ after $n$ periods estimate $u_x,v_{x-n}$
+with error at most $a$ each. This holds on the infinite line for
+all $n$, and on all sufficiently large rings of $N$ cells for
+\[
+        0\le n\le L_N=\lfloor\exp(d^{\sqrt{\log N}})\rfloor
+           \qquad(d>1).
+\]
+The infinite dynamics has the locality and regularity assumptions
+of the corresponding implementation. The preparation encodes
+both strings. No spatial homogeneity of this preparation is required.
+
+Now keep $v$ fixed and choose $u$ by independent fair coins. At a
+fraction tending to one of the periods $1,\ldots,L_N$ the law
+averaged over $u$ and the noise obeys \eqref{sc:eq:readable}
+simultaneously for all regions of at most $c_1\log L_N$ cells,
+with $c_1>0$. Use the automaton symbols, the positions at the
+thermal observation time just specified, or the outcomes of
+\eqref{sc:eq:probe} at a quantum period boundary. Consequently
+every ordering and every bounded-degree tree in
+\cref{sc:cor:tree} requires maximum bond dimension at least
+\begin{equation}\label{sc:eq:joint}
+                      \exp(c_2 d^{\sqrt{\log N}})
+\end{equation}
+for some $c_2>0$, even at a sufficiently small fixed norm error.
+For the quantum chain the same conclusion holds for the
+unmeasured state. These constants need not be uniform as the
+thermal noise or the replacement rate tends to zero.
+\end{theorem}
+
+\begin{proof}
+Use two fields of the deterministic encoded rule in
+\eqref{rc:long}, applied separately, with the second output
+translated by one cell at every even stage as in
+\cref{rc:thm:strings}. This is one rule on a product alphabet
+of fixed size and bounded range. Translating the second field
+back at each step gives the original rule there. A violation
+in either field implies one in the joint symbol. Conditional on
+the complete joint past the bounds \eqref{rc:G} therefore hold
+on each field separately, and conditioning again gives the
+bound for its own past. Independence of fields is unnecessary.
+
+For the automaton replace the prescribed output symbol by a
+uniform one with small independent probability. For the other
+two cases apply \cref{rc:thm:cusp,rc:cor:cusp,eb:thm:ca}.
+Choose $\rho$ so $C\rho<a/2$ in \eqref{rc:long} and
+$1<d<c$ with $c$ as there. The remaining term for $2L_N$
+steps is less than $a/2$ for all sufficiently large $N$.
+The joint symbol at a site can be measured once for both
+estimates. In the quantum case either the basis at a terminal
+time or the randomized probe described above gives the promised
+accuracy. For the thermal probe the local draw completes the period.
+
+Apply \cref{sc:thm:all} to the full stored string. For the
+automaton use the reader argument of \cref{sc:sec:examples},
+and for the other cases the preceding two lemmas. Time zero for
+this application is the first observed period. One further
+transition after the last observation needs no decoding guarantee.
+Since $\log N=o(\log L_N)$ and $\log L_N=o(N)$, the choice of
+$K$ in \cref{sc:cor:tree} gives both conclusions. In particular
+\eqref{sc:eq:joint} grows faster than any polynomial in $N$.
+\end{proof}
+
+On the line, taking $v_x=w_{-x\bmod p}$ gives the prescribed
+word $w$ at the origin while the other string remains readable.
+The same choice is available on a ring when $p$ divides $N$.
+The rule and the alphabet here do not depend on $p$. Unlike the
+finite register comparison of \cref{rc:thm:word}, this application
+uses the conditional error bound and the encoded string theorem.
+A subharmonic response refers to periodic physical coefficients,
+including the perturbation. Accuracy is per requested letter
+and time.
+
+\subsection{Finite statements in Lean}\label{sc:sec:lean}
+
+For a finite classical system, the accompanying Lean
+project~\cite{lean} proves the loss on a branch that
+reads only the exterior, the spatial inequality and
+the sum over observations in
+\texttt{Gacs/ErasureBudget.lean} and
+\texttt{Gacs/SpatialInformation.lean}.
+\texttt{SpatialPCA}, \texttt{BinaryRate} and
+\texttt{SpatialCost} apply these estimates to positive
+parallel updates with a permutation for each
+displacement. They derive \eqref{sc:eq:rate} for a
+simultaneous deterministic decoder with correlated
+errors, and bound both the time count and the lifetime.
+
+The finite classical argument for simultaneous regions is in
+\texttt{Gacs/AllRegions.lean}. A decoder may randomize and may
+read a different subset of the fair bits in each region.
+The theorem \texttt{Incidence.all\_regions} bounds the number
+of times at which any allowed region has a deficit in mutual
+information across the cut. It uses an independent local update
+with a fresh component followed by arbitrary stochastic processing.
+For a positive multilinear state on products of observables,
+\texttt{Gacs/LocalProbe.lean} proves positivity and normalization
+of \eqref{sc:eq:probe}, the equality of the outcome laws and the
+bound on all regions given the stochastic transition of the
+measurement outcomes. The construction of the quantum dynamics and
+the diffusion estimate \cref{sc:lem:thermal} are analytic.
+
+For a general finite quantum state,
+\texttt{Gacs/QuantumRank.lean} proves \eqref{sc:eq:rank}
+starting from a complex positive semidefinite matrix
+of trace one. The proof takes both partial traces,
+diagonalizes, restricts to nonzero supports and
+computes the information from the three spectra.
+It also gives the bound directly from a sum of
+product operators. The recovery, continuous-time,
+infinite-system and approximation results, including
+\eqref{sc:eq:test}, are analytic.
+\endgroup

@@ -1,4 +1,5 @@
 import Kpz.LaxChain.Transfer
+import Kpz.Transport.MomentsWeight
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 /-! Fourier's positive-kernel representation of fractional signed spatial moments. -/
@@ -8,12 +9,9 @@ open Filter MeasureTheory Set Real
 open scoped Topology
 namespace Kpz.Transport
 
-def weight (p k : ℝ) := |k| ^ (-1 - p)
 def fractionalKernel (p k : ℝ) := (1 - Real.cos k) * weight p k
 def momentNormalizer (p : ℝ) := ∫ k in Ioi 0, fractionalKernel p k
 def kernelMajorant (p k : ℝ) := min (k ^ 2) 2 * weight p k
-
-theorem weight_nonneg (p k : ℝ) : 0 ≤ weight p k := Real.rpow_nonneg (abs_nonneg _) _
 
 private theorem weighted_integrable {p : ℝ} (hp : 0 < p) (hp2 : p < 2) {f : ℝ → ℝ}
     (hm : Measurable f) (h0 : ∀ k, 0 ≤ f k) (hlo : ∀ k, f k ≤ k ^ 2) (hhi : ∀ k, f k ≤ 2) :

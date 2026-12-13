@@ -1,0 +1,417 @@
+\chapter{The lifetime of a critical ring}\label{sec:ring}
+
+In a nearest-neighbour circuit the graph for one surviving qubit
+is planar after unrolling the ring. What makes the lifetime
+difficult to compute is the constraint on every row. Locally
+this constraint costs little. Once the observed region is as
+large as the ring, the entire row can tell the two laws apart
+almost perfectly. A crossing can still have nearly the same
+probability under both laws.
+
+\section{The independent comparison}
+
+\begin{lemma}[Exact counts versus independent counts]\label{lem:tv}
+Let $N\ge8$, $G\ge1$, $0\le m\le N$, $t\ge1$ and $1\le k\le N/4$. Each of $t$ independent layers consists of $G$ independent draws from a law $\mu$ on unordered pairs of $\Z_N$ in which each site lies in a draw with probability $2/N$, and an independent uniform $m$-subset of measured sites. Fix $K\subset\Z_N$ with $\abs K=k$ and a set $\mathcal E$ of pairs meeting $K$. Let $\mathsf Q$ be the joint law of the counts $n_s(e)$ of draws equal to $e\in\mathcal E$ and the indicators $o_s(x)$ that $x\in K$ is unmeasured, $s\le t$. Let $\mathsf Q'$ make all these variables independent with $n_s(e)\sim\mathrm{Poisson}(G\mu(e))$ and $o_s(x)\sim\mathrm{Bernoulli}((N-m)/N)$. Then $\norm{\mathsf Q-\mathsf Q'}_{\rm TV}\le2k\sqrt t/N$.
+\end{lemma}
+
+\begin{proof}
+We bound the relative entropy $\mathrm{KL}(\mathsf Q\Vert\mathsf Q')$ and apply Pinsker's inequality $\norm{\cdot}_{\rm TV}\le\sqrt{\mathrm{KL}/2}$. Layers, and gates and masks within a layer, are independent under both laws, so the relative entropy is additive.
+
+\emph{Gates.} Let $x=\mu(\mathcal E)\le2k/N\le\frac12$. Under $\mathsf Q$ the total $Y=\sum_en_s(e)$ is $\mathrm{Bin}(G,x)$, under $\mathsf Q'$ it is $\mathrm{Poisson}(Gx)$, and in both cases, given the total, the counts are multinomial with probabilities $\mu(e)/x$. So the relative entropy equals $\mathcal D(x)=\mathrm{KL}(\mathrm{Bin}(G,x)\Vert\mathrm{Poisson}(Gx))=\E\ln\frac{(G)_Y}{G^Y}+G[(1-x)\ln(1-x)+x]$, with $(G)_y$ the falling factorial. Differentiating, with $J\sim\mathrm{Bin}(G-1,x)$, $\mathcal D'(x)=G\,\E\ln(1-J/G)-G\ln(1-x)\le G\ln\frac{1-x+x/G}{1-x}\le\frac x{1-x}$ by Jensen. As $\mathcal D(0)=0$, $\mathcal D(x)\le-\ln(1-x)-x\le x^2\le4k^2/N^2$.
+
+\emph{Masks.} List $K=\{x_1,\dots,x_k\}$ and let $q=(N-m)/N$. Given the first $j$ indicators, of which $J'$ are ones, $x_{j+1}$ is unmeasured with probability $q_j'=(N-m-J')/(N-j)$. $J'$ is hypergeometric, so $\E q'_j=q$ and $\Var q'_j=jq(1-q)/((N-1)(N-j))$. By the chain rule and $\mathrm{KL}(\mathrm{Ber}(q')\Vert\mathrm{Ber}(q))\le(q'-q)^2/(q(1-q))$, the mask contributes at most $\sum_{j<k}j/((N-1)(N-j))\le k^2/(2(N-1)(N-k))\le k^2/N^2$ (trivially $0$ if $q\in\{0,1\}$).
+
+Over $t$ layers the relative entropy is at most $5tk^2/N^2$, and Pinsker gives $\norm{\mathsf Q-\mathsf Q'}_{\rm TV}\le\sqrt{5t/2}\,k/N$.
+\end{proof}
+
+We use the box-crossing theorem for anisotropic bond percolation.
+
+\begin{extresult}[Grimmett--Manolescu~{\cite[Theorem~1.3(a)]{grimmett-manolescu-2013}}]\label{ext:gm-bxp}
+Let $p_h,p_v\in(0,1)$ with $p_h+p_v=1$, and consider bond percolation on $\Z^2$ with horizontal bonds open with probability $p_h$ and vertical bonds with probability $p_v$, independently. For every $a>0$ there is $\delta>0$ such that for all large $n$ every box of size $an\times n$ (any position and orientation) possesses open crossings with probability at least $\delta$. Here, with $\Z^2$ embedded in the plane with straight edges, a \emph{box of size $h\times l$} is the image $f([0,h]\times[0,l])$ of a rectangle under a rotation and translation $f$, and it \emph{possesses open crossings} if there are two open paths of $\Z^2$, viewed as arcs in the plane, whose intersections with the box are arcs, the first with one endpoint in each of $f(\{0\}\times[0,l])$ and $f(\{h\}\times[0,l])$, the second with one endpoint in each of $f([0,h]\times\{0\})$ and $f([0,h]\times\{l\})$. For the box convention see the definitions preceding Definition~1.2 of \cite{grimmett-manolescu-2013}.
+\end{extresult}
+
+The \emph{nearest-neighbour circuit} is the full-budget circuit of \cref{def:block-circuit} in which every gate acts on $\{x,x+1\}$ with $x$ uniform; it is the formal $\alpha=\infty$ member of the family. In its local limit (\cref{lem:tv}) horizontal bonds are open with probability $1-e^{-1}$ and vertical bonds with probability $1-p$, which is critical when $p=p_{\rm nn}:=1-e^{-1}$.
+
+\section{A linear lifetime and a narrow transition}
+
+\begin{theorem}[Linear critical lifetime with exact budgets]\label{thm:nn-linear}\leanmark{step}{thm:nn-linear}
+On $\Z_N$ use $G=\lfloor gN\rfloor$ independent uniform nearest-neighbour gate draws and exactly $\lfloor(1-e^{-g})N\rfloor$ measurements per layer, with any fixed $g>0$. For Haar gates and encoder and every $d\ge2$, the mean and every fixed quantile of the exact purification time are of order $N$. More precisely, for every $\varepsilon>0$ there are $a>0$, $c>0$ and $C<\infty$ depending only on $g,\varepsilon$ such that for large $N$,
+\[
+ \Pr(\tau>\lfloor aN\rfloor)\ge 1-\varepsilon,\qquad
+ \Pr(\tau>t)\le C e^{-ct/N}\quad(t\ge0).
+\]
+At each $N,t$ the same bounds hold for the mean reference entropy in the limit $d\to\infty$. In particular $z=1$ at both the full and the half budget.
+\end{theorem}
+
+One can also remove both constraints without changing the distribution
+of the rescaled time by more than a polynomially small error. Let
+$\tau_{\rm ind}$ denote the first failed vertical crossing time for
+independent bonds on the same cylinder, with horizontal probability
+$1-e^{-g}$ and vertical probability $e^{-g}$. Equivalently use
+independent Poisson numbers of gates of mean $gN$ and independent
+measurement flags of probability $1-e^{-g}$.
+
+\begin{theorem}[Equivalence of the two critical time distributions]\label{thm:nn-law}\leanmark{step}{thm:nn-law}
+In the setting of \cref{thm:nn-linear}, for some $\delta>0$,
+\[
+ \sup_{t\ge0}\big|\Pr(\tau>t)-\Pr(\tau_{\rm ind}>t)\big|=O(N^{-\delta}).
+\]
+For every fixed $q>0$,
+$\abs{\E[(\tau/N)^q]-\E[(\tau_{\rm ind}/N)^q]}=O_q(N^{-\delta})$,
+decreasing $\delta$ if necessary. In particular the means have ratio
+tending to one, and the two rescaled times have the same subsequential
+limits in distribution.
+\end{theorem}
+
+\begin{theorem}[Width of the nearest-neighbour transition]\label{thm:nn-window}
+Keep $g>0$ and the exact gate budget of \cref{thm:nn-linear}. Measure
+exactly $\lfloor pN\rfloor$ sites, and let $h=1-e^{-g}$.
+For the critical independent law of probabilities $(h,1-h)$ let
+$A(N)$ be the probability of four alternating arms from a fixed
+sufficiently large radius to $N$, and put $w(N)=1/(N^2 A(N))$.
+Let $\tau_{\rm ind}(p)$ denote the independent time with vertical
+probability $1-p$ and $\tau(p)$ the exact Haar purification time
+at the prescribed budgets. On every compact time interval
+$0<a\le t/N\le b<\infty$,
+\[
+  \sup_{0\le p\le1}\big|\Pr(\tau(p)>t)-\Pr(\tau_{\rm ind}(p)>t)\big|
+       \longrightarrow0 .
+\]
+Uniformly for $|p-h|\le C_0 w(N)$ with any fixed $C_0$, the error
+is polynomially small and the probabilities are bounded away from
+zero and one. For any sequence of rates, the mean and each fixed
+interior quantile $T_N$ of $\tau(p)$ satisfy
+\[
+ \frac{T_N}{N}\longrightarrow
+ \begin{cases}
+   0 & (p-h)/w(N)\to+\infty,\\
+   \infty & (p-h)/w(N)\to-\infty.
+ \end{cases}
+\]
+Within each of the bounded windows above, $T_N\asymp N$.
+\end{theorem}
+
+The proof in \cref{app:nc} requires near-critical estimates when only
+the probability of a vertical bond changes. They will also determine
+the response of the bulk transition to long gates beyond a cutoff.
+We have $N^{-1}=o(w(N))$ by \cref{lem:nc:growth}, so that rounding
+a budget is small compared with the window.
+
+One can also ask which crossings occur \emph{together} in one
+realization of the circuit. For instance, one might choose an encoding
+time after seeing the whole measurement schedule. Agreement of the
+separate time distributions would say little about this experiment.
+
+Consider a cylinder of circumference $N$ and height at most $C_1 N$.
+Call the horizontal bonds at one height a row, and the vertical bonds
+between two successive heights another row. For $1\le b\le N$ let
+$\mathcal X_b$ record the following binary answers.
+\begin{itemize}[nosep]
+\item In every axis-parallel lattice rectangle with both side lengths
+at least $b$ and spatial width less than $N$, is there a crossing
+between the two vertical sides? Is there one between the horizontal
+sides? Include both primal and dual tests, with the dual rectangles
+on the dual grid.
+\item In every full slab of height at least $b$, is there a crossing
+from its bottom to its top?
+\end{itemize}
+Use rectangles embedded in the cylinder, allowing the spatial
+interval to pass across the periodic seam. Each test uses only
+bonds of the sample. In particular no discretization of the possible
+corner positions beyond the lattice is needed.
+
+Partition the bonds into groups of size $N_s\ge M$, according to
+which bonds share a budget. A group can be a whole row, part of
+a row or a set extending over many layers.
+
+\begin{theorem}[Joint law of the crossings]\label{thm:nn:joint}
+Suppose the groups are independent and the law within each group
+is invariant under permutations. In a group of marginal density
+$q_s$ let the occupied count $K_s$ satisfy
+\[
+     \E F(K_s)\le \E F(\mathrm{Bin}(N_s,q_s))
+                     \quad\text{for every convex }F .
+\]
+At each bond let $q_s$ differ from $h$ for a horizontal bond and
+$1-h$ for a vertical bond by at most $C_0 w(N)$. Let $P'$ make all the bonds independent
+with these same marginals. There are $\nu>1$ and $C<\infty$ such
+that
+\[
+ d_{\mathrm{TV}}\big(\mathcal L(\mathcal X_b),
+                      \mathcal L_{P'}(\mathcal X_b)\big)
+                  \le C N^2 b^{-\nu}
+ \begin{cases}
+    M^{-1}&\text{if each group lies in one row},\\
+    M^{-\nu/2}&\text{for arbitrary groups}.
+ \end{cases}
+\]
+If another independent law has probabilities within the same
+window and differs from $P'$ by at most $u$ on each bond, the
+bound for comparison to that law increases by at most $C u N^2 b^{-\nu}$.
+The exponent may be chosen depending only on $h$.
+\end{theorem}
+
+When each budget applies to one whole row, the first bound is
+$CN b^{-\nu}$. For a fixed number of groups of size comparable
+to $N^2$ the second bound is $C N^{2-\nu} b^{-\nu}$. In both cases
+one may resolve lengths a power smaller than $N$. Thus fixing
+separate counts of horizontal and vertical bonds in a spacetime
+sample also leaves its large-scale crossing law unchanged.
+
+In particular take the exact nearest-neighbour circuit with
+$|p-h|\le C_0 w(N)$ and the independent schedule of
+\cref{thm:nn-window}. For some $\kappa>0$ they can be coupled
+so that, with probability $1-O(N^{-\kappa})$, \emph{all} answers
+at $b=\lceil N^{1-\kappa}\rceil$ agree. The same holds if all
+the gate and measurement counts differ from their prescriptions
+by at most $N^\kappa$, with arbitrary correlations of the counts
+between layers, provided the placements are independent uniform
+draws and subsets conditional on the counts. One may even split each row into groups of size at least
+$N^{1-\kappa}$ and impose the prescriptions separately, with the
+same tolerance in each group. Indeed, conditional on the counts,
+the change in each marginal is $O(N^{2\kappa-1})$,
+which is $o(w(N))$ for sufficiently small $\kappa$. The count
+condition follows from \cref{lem:bond:second}. Take
+$(1-\kappa)\nu>1+3\kappa$ and couple the finite vectors by
+their common mass, then sample each schedule conditional on its
+vector. By \cref{lem:row-graph,thm:generic-rank} the full slabs
+give the exact survival tests for every starting layer at once,
+using a fresh Haar encoding at each proposed start. The proof
+is in \cref{app:nc:joint}.
+
+\begin{theorem}[Time scales on the two sides of the transition]\label{thm:nn-times}
+In \cref{thm:nn-window} let $n=n_N\to\infty$, $n\le N$, and
+suppose $|p-h|\asymp w(n)$. The mean and every fixed interior
+quantile $T_N$ of the exact purification time satisfy
+\begin{align}
+ T_N&\asymp n\ln(eN/n) &&(p>h),\label{eq:nn:fast}\\
+ cN\exp(cN/n)&\le T_N\le CN\exp(CN/n) &&(p<h).\label{eq:nn:slow}
+\end{align}
+These bounds persist if, independently for each draw, with
+probability $s$ we replace the nearest pair by a draw from
+any translation-invariant pair law, provided $sF(n)$ is sufficiently
+small. Here $F(n)=n^2\pi_\square(n)^2$ at the given $g$.
+The smallness constant may depend on $g$ and the comparison constants
+in $|p-h|\asymp w(n)$.
+For $|p-h|=O(w(N))$ and $sF(N)=O(1)$ one has $T_N\asymp N$.
+\end{theorem}
+
+Thus for any $p\to h$ outside the window one can take the first $n$
+for which $n^2 A(n)\ge1/|p-h|$. Indeed this quantity grows by at most
+a factor four in one step, and \cref{lem:nc:growth} shows that
+$n=o(N)$. With more measurements one can store the qubit in any one
+of order $N/n$ spatial intervals. With fewer measurements it takes
+a simultaneous obstruction across that many intervals to destroy
+the memory. The proof is in \cref{app:nc:times}.
+
+At the critical rate, comparing all the draws and masks by
+\cref{lem:tv} only reaches squares of side of order $N^{2/3}$.
+To reach time $N$, the proof in \cref{app:bond:life} compares
+the probabilities of connection events themselves. It uses the
+expansion in \cref{app:exact} and a four-arm bound which requires
+no exact arm exponent.
+
+\begin{corollary}[Fixed rates off criticality]\label{cor:nn:fixed}
+Fix $g>0$ and $0<p<1$ different from $h=1-e^{-g}$. For the
+nearest-neighbour Haar circuit with both counts fixed, the
+mean and every fixed interior quantile of $\tau$ are
+$e^{\Theta(N)}$ when $p<h$. When $p>h$ they are
+$\kappa_\ast^{-1}\ln N+O(1)$, where $\kappa_\ast$ is the inverse
+correlation time of the independent lattice.
+\end{corollary}
+
+\begin{proof}
+For $p<h$, choose $g'<g$ and $v'<1-p$ such that
+$1-e^{-g'}+v'>1$. Couple the independent lattice at these
+parameters below the exact ring row by row as in
+\cref{lem:ac:coupling}, using the initial segment of a common
+Poisson list of gates and a common random ordering of the sites.
+The failure probability per row is $O(e^{-cN})$. In a slab of
+height $t$, failure of the independent crossing requires a closed
+dual circuit winding around the cylinder. From some dual site
+this circuit reaches distance $\lfloor N/3\rfloor$ in an embedded
+box. The dual is subcritical by \cref{ext:ac:gm}, so summation
+over the sites costs at most $C N(t+1)e^{-c'N}$. The bottom
+and top rows may be wired for the existence of a crossing.
+Thus for $t=\lfloor e^{aN}\rfloor$ with $a>0$ small,
+$\Pr(\tau>t)\to1$ by \cref{thm:generic-rank,lem:row-graph}.
+Use \cref{lem:ac:fatal} for the other direction.
+
+For $p>h$ the independent primal clusters have finite mean size
+by \cref{ext:ac:gm}. Apply \cref{thm:ac:log-coefficient} with
+all weight on distance one. Its proof also gives the distribution
+of the remaining rank in the last few layers.
+\end{proof}
+
+\section{The size of the surviving register}\label{sec:nn:capacity}
+
+One surviving direction in addition to a pure state suffices to
+keep a reference qubit mixed. To test a larger register, let
+$C_t=C_\Gamma(t)$ be the minimum cut for all $N$ inputs,
+$C_0=N$, and put
+\[
+             \tau_k=\min\{t:C_t<k\},\qquad m=N-\lfloor pN\rfloor .
+\]
+On every feasible record the Hartley entropy of an initially
+maximally mixed ring is $C_t\log_2 d$ almost surely. A register
+of $k$ qudits, maximally entangled with a reference and encoded
+by a Haar isometry, retains full reference rank exactly until
+$\tau_k$. This follows by applying \cref{thm:generic-rank}(ii)
+with $s=d^k$. In particular $\tau_1=\tau$. These clocks test rank,
+which alone imposes no lower bound on the smaller nonzero
+eigenvalues. Since $C_1=m$ and the ranks cannot increase, we
+need only consider $1\le k\le m$.
+
+\begin{theorem}[Critical register lifetimes]\label{thm:nn:capacity}
+Use the exact budgets of \cref{thm:nn-times} with
+$|p-h|\le C_0 w(N)$, allowing any of the replacements there with
+$s F(N)\le C_0$. Uniformly in $1\le k\le m$, the mean and every
+fixed interior quantile of $\tau_k$ are of order $N/k$. There are
+$c,C,A>0$ and an integer $t_0$ such that
+\begin{align}
+ e^{-CN/t}\le \Pr(\tau_k\le t)&\le e^{-cN/t}
+       &&(t_0\le t\le c N/k),\label{eq:nn:early}\\
+ e^{-C k^2 t/N}\le \Pr(\tau_k>t)&\le e^{-c k^2 t/N}
+       &&(t\ge A N/k).\label{eq:nn:late}
+\end{align}
+In particular $\E C_t\asymp N/t$ for $1\le t\le N$. With
+probability at least $1-Ce^{-cN/T}$ one has
+$cN/t\le C_t\le CN/t$ simultaneously for $1\le t\le T\le N$,
+for each choice of $T$.
+\end{theorem}
+
+The quadratic cost in \eqref{eq:nn:late} is related to
+Aizenman's estimate for many spanning clusters in independent
+critical percolation~\cite{aiz-spanning}. Here the paths may all
+belong to one cluster. They can even pass through the same gates,
+and the order of the gates can change the answer. The proof
+works at fixed counts even when the probability in question is
+exponentially small in the number of gates.
+
+\begin{theorem}[Register lifetimes outside the window]\label{thm:nn:plateau}
+In \cref{thm:nn-times} suppose $n=o(N)$ and $sF(n)$ sufficiently
+small. Put $M=N/n$ and $\ell_k=\min(n,N/k)$.
+\begin{enumerate}[label=(\alph*)]
+\item For $p>h$, put $D_k=\ell_k\ln(eN/(k\ell_k))$.
+The mean and every fixed interior quantile of $\tau_k$ are of
+order $D_k$ uniformly for $1\le k\le m$. Moreover
+\[
+ e^{-Ckt/\ell_k}\le\Pr(\tau_k>t)\le e^{-ckt/\ell_k}
+                  \qquad(t\ge A D_k).
+\]
+\item For $p<h$, with probability at least $1-Ce^{-cM}$,
+\[
+         c M\le C_t\le C M
+            \qquad(n\le t\le N e^{cM})
+\]
+simultaneously. For $k\le cM$ the mean and fixed interior
+quantiles of $\tau_k$ are between $N e^{c'M}$ and $N e^{C'M}$.
+For $k\ge A M$ up to $m$ they are of order $N/k$, and
+\eqref{eq:nn:late} holds in this range.
+\end{enumerate}
+In both cases $\E C_t\asymp N/t$ for $1\le t\le n$, with the
+simultaneous estimate of \cref{thm:nn:capacity} for $T\le n$.
+\end{theorem}
+
+Thus the lifetime of one qudit can represent only a small part of
+the decay. On the side with fewer measurements the circuit first
+loses all but order $N/n$ of its rank in qudit units. The remaining
+order $N/n$ lasts exponentially long in that same number. This
+statement leaves open the detailed time dependence within constant
+factors of the plateau height. Both proofs are in
+\cref{app:nc:capacity}.
+
+A related observable sums the rank in qudit units over time.
+For a fixed schedule $V=\sum_{t\ge1} C_t=\sum_{k=1}^m(\tau_k-1)$.
+The next consequence distinguishes the growth of this quantity
+from the lifetime of the last qudit.
+
+\begin{corollary}[Time integral of the Hartley entropy]\label{cor:nn:integral}
+In the critical window of \cref{thm:nn:capacity} the mean and
+fixed interior quantiles of $V$ are of order $N\ln N$. Moreover
+\[
+ e^{-Cx}\le\Pr(V\ge xN)\le e^{-cx}\qquad(x\ge A\ln N).
+\]
+For the case $p>h$ of \cref{thm:nn:plateau} the mean and fixed
+interior quantiles are of order $N\ln n$, even when $N/n$ diverges
+arbitrarily fast.
+\end{corollary}
+
+\begin{proof}
+For the mean sum the width bounds to time $n$, using $n=N$
+in the window. In the case $p>h$, \eqref{eq:nn:fade} bounds
+the remaining contribution by $O(N)$. Up to $\sqrt n$ the
+simultaneous lower bound holds with probability tending to one
+and already gives $cN\ln n$. For upper quantiles use Markov's
+inequality.
+
+In the window, up to time $N$ bound $V/N$ by
+$\sum_{2^i\le N}(2^i/N) C_{2^i}$. By \eqref{eq:nn:many},
+for $y\ge1$ each term with $r=2^i$ exceeds
+$C_4+y\sqrt{r/N}$ with probability at most
+$\exp(-c y\sqrt{N/r})$ for $C_4$ sufficiently large. Summing
+the probabilities costs at most $Ce^{-cy}$, while the thresholds
+sum to at most $C(\ln N+y)$. Beyond time $N$ bound the remaining
+contribution to $V/N$ by the sum of the widths of consecutive
+independent slabs of height $N$, up to the first of zero width.
+Indeed on the interval $[jN,(j+1)N)$ the width is at most that
+of slab $j$, counting from one. The slab width $X$ has a uniform
+exponential tail and $\Pr(X=0)\ge c$, so for fixed small $a>0$
+one has $\E[e^{aX}\one_{\{X>0\}}]\le1-c/2$. The geometric sum
+gives a uniform exponential moment. This proves the remaining
+upper bounds. For the lower tail estimate at large $x$ use
+$V\ge\tau_1-1$ and \eqref{eq:nn:late}.
+\end{proof}
+
+\section{Entanglement of several intervals}\label{sec:nn:pairing}
+
+A spatial cut probes paths with \emph{both} ends at the time of
+observation. Start the nearest-neighbour circuit from a pure product
+and write $S_0(A,t)$ for the entropy in bits given by the logarithm
+of the Schmidt rank of a nonempty proper region $A$ after $t$ layers.
+For a single interval one expects logarithmic growth at criticality
+from the minimal cut picture of Skinner, Ruhman and Nahum
+\cite{skinner-ruhman-nahum-2019}. For many intervals, a short gap
+between two of them can cost much less than two well separated ends.
+The following pairing rule takes this into account for any number
+of intervals.
+
+Mark the midpoint of each bond of the ring at which membership
+in $A$ changes. Their set $D$ has even cardinality. For a
+nonnegative function $f$ of circular distance, put
+\[
+  Q_f(D)=\min_{\mathcal P}
+       \sum_{\{x,y\}\in\mathcal P} f(\operatorname{dist}(x,y)),
+\]
+where the minimum is over partitions of $D$ into pairs. There is
+no restriction on the pairing. In the critical window take $n=N$.
+Outside it use $n$ in \cref{thm:nn-times}. Put $\chi=1$ on the
+side $p<h$ outside the window, and $\chi=0$ otherwise.
+
+\begin{theorem}[Spatial rank for arbitrary regions]\label{thm:nn:pairing}
+Take Haar gates at any $d\ge2$, nearest neighbours only and the
+exact counts of \cref{thm:nn:capacity} or \cref{thm:nn:plateau}.
+For any $t\ge1$ and any fixed choice of $A$, set
+\[
+   f(r)=\ln(1+\min(r,t,n))+\chi\,\frac{\min(r,t)}n,\qquad
+   Q=Q_f(D),\qquad X=\frac{S_0(A,t)}{\log_2 d}.
+\]
+Uniformly in the region, time and dimension,
+\begin{equation}\label{eq:nn:pairing}
+ \E X\asymp Q,\qquad
+ \Pr(X<cQ)\le Ce^{-cQ},\qquad
+ \Pr(X\ge x)\le Ce^{-cx}\quad(x\ge C Q).
+\end{equation}
+\end{theorem}
+
+For an interval write $u=\min(|A|,N-|A|,t)$. Its mean entropy in
+qudit units is of order $\ln(1+u)$ in the window,
+$\ln(1+\min(u,n))$ on the side with more measurements and
+$\ln(1+\min(u,n))+u/n$ on the side with fewer. In particular
+at long times on this last side the entropy per site of a large
+interval is of order $1/n$ when its length is much greater than
+$n\ln n$ and at most half the ring. This is also the order of the
+fraction of the register left on the plateau in \cref{thm:nn:plateau}.
+The entropy of the whole ring in that theorem is for a maximally
+mixed input. The present theorem uses a product input. Its proof
+in \cref{app:nc:pairing} is geometric.

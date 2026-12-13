@@ -1,0 +1,1044 @@
+\begingroup
+\newcommand{\tagt}{\mathbb Z_S}
+\newcommand{\tagx}{\mathbb Z_P}
+\newcommand{\lab}{\mathcal D}
+\newcommand{\fields}{\mathcal F}
+\newcommand{\good}{\mathcal G}
+\newcommand{\Th}{\Theta}
+\section{A hierarchy of periods in space and time}\label{sec:ho}
+
+\subsection{What can be observed?}\label{ho:sec:overview}
+
+Consider a chain whose local dynamics is the same at all sites and
+repeats after each drive period. We will construct a stationary,
+translation invariant state and a bounded observable $A$ of the
+chain. Write $\Phi$ for one period on observables and $\Th$ for
+translation by one site. For every pair
+\begin{equation}\label{ho:eq:frequencies}
+     q=\frac{2\pi a}{P^j},\qquad
+     \omega=\frac{2\pi b}{S^l},\qquad
+     a,b\in\Z,\quad j,l\ge0 ,
+\end{equation}
+the correlation has a line of strictly positive weight,
+\begin{equation}\label{ho:eq:line}
+ \lim_{u,v\to\infty}\frac1{uv}
+   \sum_{x=0}^{u-1}\sum_{n=0}^{v-1}e^{-i(qx+\omega n)}
+       \langle A^*\Th^x\Phi^n A\rangle>0 .
+\end{equation}
+Here $P,S$ are fixed large integers. We can take $A$ self-adjoint
+and local up to an exponentially small tail, although the weights
+need not have a useful lower bound simultaneously. For each finite
+set of digits we also give a direct way to recover them with high
+probability. One can do so at arbitrarily late times on an infinite
+chain. On finite rings the probability and time estimates are
+given below.
+
+There are two separate reasons for this result. First, in
+G\'acs's one-dimensional construction~\cite{gacs86} the state of
+a working block contains its position and the time within its
+work period. Higher levels count larger blocks and longer periods.
+A correct reading at level $j$ gives the $j$th digits of the two
+phases, provided both the time and the position are aligned with
+level $j$. We prove a concentration bound for these readings.
+Second, knowledge of the lower digits tells us where and when
+to look for the next ones. The resulting phase variables can
+be recovered within the physical state even when observables
+used to read different digits do not commute.
+
+Our use of G\'acs's rule is different from using just two stable
+trajectories to make a clock~\cref{rc:sec:registers}. We use the
+finite simulation and the local correction property of the same
+hierarchy to get information about all its scales. A single
+hierarchy gives the densely spaced lines in \eqref{ho:eq:frequencies}.
+We do not assert incommensurate frequencies in this state.
+Another way to obtain sharp frequencies, by transporting a prescribed
+string, is discussed in~\crefrange{rc:sec:string}{rc:sec:band}. That argument
+uses a later theorem and a stronger condition on the noise.
+
+\subsubsection{Noise, parameters and assumptions}
+
+Write $M$ for the finite alphabet nearest-neighbour rule with the
+extra computation field in~\cite[Section 9]{gacs86}, and $\eta(t,x)$
+for the actual history. The error set consists of the points
+$(t,x)$ with
+\[
+ \eta(t+1,x)\ne M(\eta(t,x-1),\eta(t,x),\eta(t,x+1)).
+\]
+A deviation at $(t,x)$ from a particular noiseless history
+is a different event. All we require of the noise is
+\begin{equation}\label{ho:eq:P}
+    \PP\{\text{all points in }F\text{ are errors}\}
+         \le \rho^{|F|}
+\end{equation}
+for every finite set of distinct updates. The bound is imposed on
+the physical lattice before any periodic repetition. It concerns
+the joint law of a history and permits correlated errors.
+We take $\rho$ sufficiently small and write $b_0=\log(1/\rho)$.
+The starting states will be encoded and can be prepared as
+products of specified, generally different, local states.
+
+We use the following deterministic results of~\cite{gacs86}.
+The parameters in its equation (5.1) are
+\[
+     P=5\cdot 2^w,\qquad
+     S=(2w^2+1)(2w^3+1)3^w,\qquad
+     \alpha=\log_P 2>0 ,
+\]
+where $S$ is denoted by $T$ there and $w$ is sufficiently large.
+In particular $S$ is odd. We use the self-simulation of Section 9,
+the computation of aligned blocks in Lemmas 10.2 and 10.3, and
+the descent to the next smaller level in Lemma 11.2. We state
+precisely the features needed in \cref{ho:sec:det}. These are
+substantial inputs about one particular automaton. We do not
+use a stochastic domination by independent errors or the later
+self-organization theorem.
+For the probability estimates we use the packing lemma proved
+in~\cref{cr:sec:packing}. The physical implementations use
+the error estimates of~\cref{sec:rc,sec:sd}. The spectral argument uses
+weak compactness of states, the unital Schwarz inequality, the
+Hilbert space mean ergodic theorem, the Baire category theorem
+and the Choquet representation theorem for compact metrizable
+convex sets.
+
+\subsection{Reading the hierarchy on a ring}\label{ho:sec:ring}
+
+Take a ring of $m=B P^k$ cells, $k\ge1$, where $B$ is a
+multiple of $P$ larger than a fixed constant depending on the
+rule. One can take $B$ fixed while $k$ grows. At level $j\le k$
+the $i$th block consists of $[iP^j,(i+1)P^j)$ modulo $m$.
+An aligned reading at level $j$ is made at time $hS^j$.
+There is a function $\lab_j$ of just the $P^j$ symbols in
+that block, independent of $i,h$, with the desired output
+\begin{equation}\label{ho:eq:digits}
+                  (i\bmod P,\ h\bmod S).
+\end{equation}
+It can also report failure, which we count as wrong.
+At level zero these are fields of one cell.
+
+\begin{theorem}[Counters and data]\label{ho:thm:ring}
+One fixed rule $M$ admits preparations with the following
+properties under \eqref{ho:eq:P}. Fix a horizon $H\ge1$ in
+microscopic steps and a fraction $0<\theta<1$.
+
+\begin{enumerate}
+\item The preparation can encode an arbitrary binary word of
+length $B$, with a choice of stationary storage or translation
+by one position per level-$k$ step. Except on an event of
+probability at most
+\begin{equation}\label{ho:eq:global}
+              C m(H+1)\exp[-c b_0\,2^k],
+\end{equation}
+at every aligned level-$k$ reading through $H$ the entire
+word is recovered by a function on each block, and all the
+level-$k$ counters are correct.
+\item Off the same exceptional event, the probability of at
+least $\theta N$ wrong counters at $N$ specified distinct
+level-$j$ blocks at a fixed aligned time through $H$ is at most
+\begin{equation}\label{ho:eq:local}
+                  C\exp[-c_\theta b_0\, 2^j N^\alpha].
+\end{equation}
+This bounds the intersection with the complement of the exception.
+For one counter the bound can be taken as $C(A\rho)^{2^j}$
+there.
+\item For fixed $B$ and $H\le\exp(c_1 b_0 m^\alpha)$, except
+with probability at most $\exp(-c_2 b_0 m^\alpha)$, fewer than
+a fraction $\theta$ of the counters are wrong at every level
+and every aligned time through $H$. The same holds restricting
+to each residue class of the block index modulo $P$.
+\end{enumerate}
+Constants do not depend on $k,H,\rho$ or the word. In the
+first two parts they can also be taken independent of $B$.
+\end{theorem}
+
+Thus the memory cost per stored bit is $P^k$, and the logarithm
+of the time in the estimate, apart from the prefactor in
+\eqref{ho:eq:global}, is proportional to $(P^k)^\alpha$ at fixed
+small noise. For example with $P^k$ of order $m^\lambda$,
+$0<\lambda<1$, one can store order $m^{1-\lambda}$ bits
+with whole-word error exponentially small in $m^{\lambda\alpha}$
+through exponentially many times on that scale. The decoder
+reads the data every $S^k$ microscopic steps. We claim no
+constant density of data at those lifetimes.
+
+\subsubsection{The deterministic input and its use}\label{ho:sec:det}
+
+Here are details of the application of~\cite{gacs86}. Lift the
+ring to $\Z$ by repetition. We describe a noiseless past and
+continue the given finite history without further errors.
+The resulting space-time domain is the whole integer plane,
+so that all the block margins in the definitions of protected
+cells are available.
+
+Write $V_a=[0,S^a)\times[0,P^a)$ on the integer lattice.
+Multiply both lengths by $w$ for a window $wV_a$. A set is
+$0$-sparse if empty and $a$-sparse if, in every translate of
+$wV_a$, it is $(a-1)$-sparse after removal of some translate of
+$3wV_{a-1}$. A restriction to a smaller set preserves sparsity,
+by induction. The condition at level $a$ implies the one at
+level $a+1$ by the same heredity.
+
+\paragraph{How to read a block.}
+Use the value $x^j[h,i]$ and aligned set $L_j(h)$ of
+\cite[pp.~49--50]{gacs86}, with the physical history as $x^0$.
+At level zero the fields for time and address are $\tau,\pi$.
+Membership of an aligned cell requires the live state with
+$\pi=i\bmod P$, $\tau=h\bmod S$. At the higher levels membership
+requires the block to be formatted and to have these fields in
+its decoded value. Write $L^j$ for the union of the microscopic
+work rectangles of the members of $L_j$.
+
+In particular the decoded value at an aligned time $h S^j$
+can be computed from the symbols in the block at that instant.
+Indeed the recursive formatting test (10.1) uses only the
+$P$ children with indices $iP,\ldots,iP+P-1$ at time $hS$ in
+child units. Their required time and address residues are zero
+and their offsets in the parent, respectively. Thus no outside
+time or position is needed to run the test. The simulated state
+in that test is unique. In the three inner repetitions of the
+code, an interval of $2w^2$ exceptional positions can affect
+at most one repetition of any given letter since $2w^2<2^w$.
+The three letters therefore determine each symbol of the
+injective code by majority. Apply the test recursively, with
+the default dead state on failure, and read the address and
+time fields of the resulting state. This defines $\lab_j$.
+The decoder can fail on a dead state. In particular it is correct
+whenever the corresponding cell belongs to $L_j(h)$. A level-$k$
+reading may also return the extra computation field of that
+same state.
+
+\paragraph{Preparing a live periodic background.}
+The code $\phi_*$ in~\cite[Sections 8--9]{gacs86} replaces one
+symbol by $P$ symbols. In the noiseless simulation a row of
+encoded symbols becomes the encoding of its update after
+$S$ steps, with block boundaries unchanged, by the simulation
+identity (3.1). We use it only on live computations.
+For clarity about periodic boundary conditions, take a spatially
+constant row of the special states with $X=\mathrm{Single}$.
+Such rows evolve among themselves by (M14), so there is a
+periodic orbit among them by finiteness. Choose it in both time
+directions. Encode it once, using $\phi_*$ at the work-period
+boundaries and the intervening noiseless evolution. The resulting
+trajectory has spatial period $P$ and at microscopic time $h$
+has the live symbols with $\pi=i\bmod P,\ \tau=h\bmod S$.
+
+This last fact is the live-background calculation of
+\cite[Lemma 9.1]{gacs86}. At a boundary the code puts the addresses
+in order with common phase zero. During a period there are no
+breaks inside a block, no dead neighbours to be occupied, and
+no incomplete blocks. Hence the repair procedures leave the
+live row intact, with time increasing by one. The final vote
+writes the code of the next live state, since the special state
+stays in the special set. The same argument applies to encoding
+a row of ordinary aligned live cells whose updates all stay live.
+It does not depend on any other field of the special state.
+
+Use this period-$P$ background on $B$ cells. On these cells
+replace the auxiliary field $\mathrm{Misc}$ of (M13) by a
+binary computation of the universal rule $U$. That field evolves
+by $U$ independently of the other fields, which do not inspect
+it. In choosing $U$ as in~\cite[p.~39]{gacs86}, include the two
+fixed programs that return the centre symbol or the left symbol
+on a pair of symbols sharing that program. They fit by taking
+the constant machine bound sufficiently large before constructing
+$M$. Thus this field can hold or shift the word, and it too
+has a noiseless past on the ring. Denote the resulting
+bi-infinite trajectory by $a(h,i)$.
+
+Encode $a$ a further $k$ times. More precisely, for each
+encoding use the code at all multiples of $S$ and fill between
+them by the noiseless computation just described. This gives
+a consistent past and the prescribed starting row
+$\phi_*^k(a(0,\cdot))$ on $m$ sites. At times $h S^k$ in the
+noiseless part, the level-$k$ values decode to $a(h,i)$
+and every level-$k$ cell is aligned. At time zero this follows
+by direct recursion from the code, even for a history changed
+at every later step. The construction uses the special state
+only above the levels whose counters we want to read.
+
+\begin{lemma}\label{ho:lem:propagate}
+If the lifted error set is $k$-sparse then $x^k[h,i]=a(h,i)$
+and $i\in L_k(h)$ for every $h,i$.
+For a given point $z$ at level $j<k$, membership of the
+microscopic point in $L^j$ follows if in addition a sequence
+of specified rectangles $R_{u+1}(z)$, $j\le u<k$, has
+$u$-sparse errors. The rectangles contain $z$ and have side
+lengths at most $C S^{u+1},C P^{u+1}$.
+\end{lemma}
+\begin{proof}
+By the main lemma, Lemma 10.3 of~\cite{gacs86}, the history is
+$k$-organized. Lemma 10.2 then gives the correct next value
+whenever three consecutive cells are in $L_k(h)$.
+This proves the first assertion by induction starting at zero,
+since $a$ stays aligned and live. The negative times follow
+from the chosen past.
+
+For the second assertion start at $R_j=\{z\}$. At each larger
+level $l$ choose integers $h,i$ with
+\begin{align*}
+ R_{l-1}&\subset (hS^l,iP^l)+
+         [S^l/2,2S^l)\times[0,2P^l),\\
+ R_l&=(hS^l,iP^l)+
+      [-0.4w S^l,2S^l)\times[-0.4w P^l,0.4w P^l).
+\end{align*}
+The side lengths of $R_{l-1}$ are less than $S^l/4,P^l/4$
+respectively for large $w$, so these choices exist. Fix them
+independently of errors. Descend from $l=k$. If $R_l\subset L^l$,
+the required six consecutive cells at $h$ are aligned, and
+the two central outputs prescribed by $M$ are live. For the
+latter assertion, at the top use the first part. Below it,
+both the cells at $h$ and their successors at $h+1$ belong to
+the aligned set. Apply Lemmas 10.2 and 10.3 on $R_l$ itself,
+where $(l-1)$-sparsity implies $l$-sparsity. The indicated
+cells and their successors have the required protection margins
+of $0.2w$ cells backwards in time and on each spatial side,
+including the smaller blocks used to decode them. Thus their
+values and membership there are the same as on the whole plane.
+Lemma 11.2 of~\cite{gacs86} now gives $R_{l-1}\subset L^{l-1}$.
+The initial inclusion for $l=k$ holds everywhere, so induction
+gives the assertion. This is the descent on p.~54 of~\cite{gacs86},
+stopped at the requested level.
+\end{proof}
+
+\subsubsection{Controlling all scales with one exceptional event}
+
+\begin{proof}[Proof of \cref{ho:thm:ring}]
+Use failure of $k$-sparsity on the periodic lift as the exceptional
+event. The important issue is that different lifts of a single
+physical error cannot be charged twice. We recall the counting
+argument of~\cref{cr:sec:hierarchy}.
+
+Failure of $u$-sparsity in a box of sides $C S^{u+1},C P^{u+1}$
+implies one of at most $A^{2^u}$ specified sets of $2^u$ distinct
+errors inside that box. Indeed, at level $v$ use tiles of sides
+$2w S^v,2w P^v$ whose origins are on the grid with half those
+spacings. Every level-$v$ window is in one tile. Failure of
+$(v+1)$-sparsity in the current restricted set requires two
+disjoint tiles on which the restriction fails $v$-sparsity.
+Otherwise all bad tiles intersect pairwise and are contained
+in one translate of $3w V_v$, by their grid indices.
+Removing that translate would leave a $v$-sparse set on every
+tile and hence globally. Split recursively in the two disjoint
+tiles, retaining the restriction to the parent. All side ratios
+are fixed so there are boundedly many choices per split. The
+$2^u$ nonempty terminal restrictions are disjoint, with boundedly
+many choices of one error in each.
+
+For the exceptional event, failure somewhere implies failure
+of $k$-sparsity in a level-$k$ window. Indeed the offending
+window still witnesses failure for the restriction to it.
+Its time origin can be chosen among at most $H+wS^k+1$
+integers, since there are no faults outside the experiment,
+and its space origin modulo $m$. Its width is $w P^k<m$ by
+the choice of $B$, so the projection of the witness is injective.
+By \eqref{ho:eq:P} the probability is bounded by
+\[
+                  m(H+wS^k+1)(A\rho)^{2^k}.
+\]
+The factor $1+w S^k$ can be absorbed into the constant to the
+power $2^k$. This proves \eqref{ho:eq:global} and the decoding
+claim by \cref{ho:lem:propagate}.
+
+For a wrong level-$j$ counter off this event, apply
+\cref{ho:lem:propagate} to the first point of its work rectangle.
+There is a failing scale $j\le u<k$. The rectangle $R_{u+1}$
+has width less than $m$ for the same choice of $B$. Project the
+witness just counted to the physical ring. Give it cost
+$n=2^{u-j}$ and weight $\rho^{2^j n}$. The total weight per
+root at cost $n$ is at most $((A\rho)^{2^j})^n$. The joint
+bound for disjoint supports follows directly from \eqref{ho:eq:P}.
+An intersecting witness of no greater cost has its root at
+cyclic distance at most $C' P^u$ in microscopic sites, so
+among level-$j$ blocks there are at most
+\[
+                 C'' P^{u-j}=C''n^{1/\alpha}
+\]
+possible such roots. This is the point of measuring distance
+in the units of the requested level. Apply the packing lemma
+of~\cref{cr:sec:packing} with $q=(A\rho)^{2^j}$ and tilt parameter
+$\tfrac12\log(1/q)$. Its smallness requirement is uniform in
+$j$, and gives \eqref{ho:eq:local}. The single-block estimate
+follows by simply summing the weights.
+
+Finally $N=m/P^{j+1}$ for a specified address residue and
+$2^j N^\alpha=m^\alpha/2$. Sum over all residues, levels and
+times, including \eqref{ho:eq:global} only once. For $B$ fixed
+one has $2^k=(m/B)^\alpha$. Decreasing $c_1$ and the allowed
+noise rate absorbs all prefactors. This proves the theorem.
+\end{proof}
+
+\begin{corollary}[Local period multiplication on a ring]\label{ho:cor:finite}
+Fix $p\ge1$ and a binary word of length $p$. A finite number
+of registers per site gives the word in cyclic order, one letter
+per pair of updates. On the rings of \cref{ho:thm:ring} with fixed
+$B$, a prescribed positive fraction of wrong local readings
+at any time through $\exp(c_1 b_0 m^\alpha)$ has probability
+at most $\exp(-c_2 b_0 m^\alpha)$. Each individual reading
+has error $O(\rho)$ in this range.
+\end{corollary}
+\begin{proof}
+Use the counter of level zero. Start one trajectory at the
+encoded row and the other one step later. For the latter
+prepend the noiseless step in the proof. Their ideal time
+fields differ at every update. Use $p$ pairs of registers as
+in~\cref{rc:sec:registers}, permuting the $2p$ registers cyclically
+after each update and comparing the time fields of the two
+members of the first pair. Each pair initially consists of
+the first trajectory and one of the two trajectories according
+to its letter. Number pairs opposite to the motion so the
+letters are read in forward order. Following any one register
+preserves \eqref{ho:eq:P}. A wrong comparison requires a wrong
+time field. Split the fraction in two and use \cref{ho:thm:ring}
+and a union bound. The extra step for the advanced trajectory
+only changes the constants.
+\end{proof}
+
+\paragraph{Scope of the ring estimates.}
+The use of a self-similar preparation matters here. A long
+interval cut from a stable infinite history, wrapped into a ring
+without matching ends, has no such justification beyond the
+time at which the readout can see the seam. The restriction on
+$m$ ensures a fit of the entire hierarchy to the chosen depth.
+One can instead use a finite line with two tracks and fixed joins
+at the ends by folding an even ring, at the cost of spatially
+different couplings at the joins. None of these bounds assumes
+perfect protection of a clock register.
+
+\subsection{The stationary phase variables}\label{ho:sec:limit}
+
+The same finite preparations lead to a stationary statement
+about one system in the thermodynamic limit. Use one fixed
+choice of $M$ with two consecutive updates per period. The
+alphabet and local interactions will not change as the number
+of digits increases. We specify the implementations and limits
+to avoid requiring an infinite noisy history of quantum measurement
+results.
+
+\subsubsection{Physical realizations and passage to the line}\label{ho:sec:physical}
+
+The following realizations all give \eqref{ho:eq:P} at as small a
+fixed $\rho$ as required.
+\begin{itemize}
+\item For a classical finite-range probabilistic cellular automaton
+use independent local choices with probability at least $1-\rho$
+of the prescribed symbol. More generally a finite-range random
+update driven by fresh local randomness works whenever the
+joint bound holds.
+\item In a quantum circuit dephase the three input symbols in
+their basis and write $M$ in a second bank. Interchange banks
+at the next step. Allow small diamond-norm changes of the gates
+and idle operations in a bounded-depth local architecture.
+Alternatively perform each stage by local update channels at
+Poisson rate $\gamma$ in a Lindblad equation. Choose a sufficiently
+large fixed rate times stage duration and allow weak bounded-range
+Lindblad perturbations, including arbitrary local Hamiltonian
+terms. We use the joint history bound of~\cref{rc:sec:q}
+with no common bath. The final measurement reads the current bank.
+The dynamics defining the stationary state has no intermediate
+measurements. For each indicated time it suffices to apply the
+history bound to a separate experiment ending at that time.
+\item In the smooth reciprocal Langevin drive of~\cref{sec:sd},
+overdamped or with fixed positive mass, use a binary encoding
+of each symbol and a fixed decoding on unused strings. The
+update uses the decoded inputs. A violation requires a bit
+error at the output, so the product rate is multiplied by at
+most the number of bits per symbol. The drive can be fixed for
+all sufficiently small positive temperatures. The bounded
+Lipschitz force perturbations there are allowed.
+\end{itemize}
+In each case require the physical dynamics to repeat each period.
+For the joint space and time statement require also covariance
+under single-cell translations. For example, the ideal local
+channels in one stage of the quantum circuit commute. A general
+perturbation of a fixed coloured gate schedule need only preserve
+a larger unit cell. In that case the time result below still
+applies. The translation invariant Lindblad and oscillator
+examples require no colouring.
+
+We first take the infinite-volume limit at fixed time. Use
+$B$ fixed, $k\to\infty$, with the origin at a level-$k$ block
+edge, in preparations of \cref{ho:thm:ring}. Choose a subsequence
+along which all initial symbols on each finite interval become
+constant. Bounded physical preparations encoding them then
+converge locally as well. In the absence of translation
+covariance we may approximate the actual forces or channels on
+increasing boxes by ones on the rings that agree on increasing
+interior intervals and obey the same uniform bounds. We can
+always complete the boundary by ideal operations, keeping the
+same finite range and a bounded depth. For a fixed time,
+local convergence of the physical laws or expectations follows
+by finite propagation for a circuit and by the finite-time
+bounds of~\cref{rc:sec:q} and~\crefrange{sd:sec:limits}{sd:sec:mass}
+for the generators and the Langevin equations. For the latter,
+all sign tests after a positive time have null boundaries in
+the limiting laws. The same facts allow passage of fixed
+cylinder probabilities in the classical finite-state case.
+
+Thus on the line, from a single prepared state $\sigma$, all
+the estimates \eqref{ho:eq:local} hold with no exceptional term.
+For any fixed time, level and list of probes it is enough to let
+$k\to\infty$ first, since \eqref{ho:eq:global} then vanishes.
+A negative block index is interpreted modulo the ring length
+before the limit. Because $m$ is divisible by $P^{j+1}$, the
+residues at level $j$ are unchanged. The result applies at
+\emph{all} finite times of the limiting dynamics.
+
+\subsubsection{Keeping the origins when taking a stationary limit}
+
+For an integer $D>1$ let $\mathbb Z_D=\varprojlim\Z/D^j\Z$
+denote compatible residues, with their compact group topology.
+A uniform element has independent uniform base-$D$ digits.
+We will use the group
+\[
+                   K=\tagx\times\tagt ,
+\]
+with coordinates $(y,z)$, uniform measure $dg$, and translations
+$U_x(y,z)=(y+1,z)$ and $U_t(y,z)=(y,z+2)$. This way of advancing
+a sequence of digits is called an odometer. The $2$ records the
+two steps per drive period. It is a unit modulo every power of
+$S$.
+
+Let $\Th$ move an observable at site zero to site one and $\Phi$
+evolve an observable for one period. Average the states
+$\sigma\Th^a\Phi^n$ over $0\le a,n<L$ while keeping the
+classical labels
+\[
+                          y=a,\qquad z=2n
+\]
+as points of $K$. Take a subsequential limit $\Omega$ of the
+joint states. Its physical marginal $\omega_*$ is stationary
+and translation invariant, and its label marginal is uniform
+on $K$, since every pair of finite residues is asymptotically
+uniform. The endpoint terms in the two averages give invariance
+of $\Omega$ under each of the joint evolutions
+\begin{equation}\label{ho:eq:lift}
+   f A\longmapsto (f\circ U_x)\Th A,\qquad
+   f A\longmapsto (f\circ U_t)\Phi A ,
+\end{equation}
+where $f$ depends only on the labels and $A$ only on the system.
+The labels are auxiliary variables used to take the limit.
+
+For the quantum case these are weak-* limits on the continuous
+functions on $K$ with values in the quasi-local algebra.
+For a finite alphabet use compactness of configuration space.
+In the Langevin case use joint weak limits with the product
+topology on the coordinates. The uniform local tails, passage
+of the period map to limits and absence of atoms at sign
+boundaries follow from the reset and finite-time approximation
+estimates in~\crefrange{sd:sec:limits}{sd:sec:mass}. More explicitly, the
+uniform bounds on local second moments allow truncating the
+dynamics to a finite neighbourhood in any fixed number of
+periods with vanishing local mean error, uniformly in the
+averages and their limits. Finite-dimensional propagation of
+bounded continuous cylinder tests is continuous in the initial
+conditions. Tightness and truncation therefore give the measure
+identities \eqref{ho:eq:lift}, which also hold on bounded measurable
+functions. Absence of atoms follows by using one final period
+under invariance. These arguments apply with a finite label
+residue imposed, since its indicator is continuous.
+
+At alignment, the joint state has a simple test. For $j\ge0$
+put
+\[
+                    C_j=\{y=z=0\bmod(P^j,S^j)\},
+\]
+meaning $P^j\mid y$ and $S^j\mid z$. Apply $\lab_j$ at the
+origins $0,P^{j+1},\ldots,(N-1)P^{j+1}$. Output the most frequent
+pair, with a fixed tie and failure convention. Let $M_{j,N,d}$
+be the indicator or diagonal projection of reporting the pair
+$d$ in $\Z/P\Z\times\Z/S\Z$. They sum to the identity.
+Write $d_j(g)$ for the two $j$th digits, starting with $j=0$.
+On $C_j$ the required pair is the same at all the probes.
+By \eqref{ho:eq:local} the error is at most
+\begin{equation}\label{ho:eq:e}
+                  e_{j,N}=C e^{-c b_0 2^j N^\alpha}.
+\end{equation}
+Precisely, on any cylinder $C$ of residues contained in
+$C_j\cap\{d_j=d\}$,
+\begin{equation}\label{ho:eq:cyl}
+              \Omega\big(\ind_C(1-M_{j,N,d})\big)
+                              \le |C| e_{j,N},
+\end{equation}
+where $|C|$ is uniform measure. This follows before the limit
+on every qualifying summand, and passes to the limit by the
+preceding continuity facts.
+
+If only time periodicity is assumed, omit the spatial average
+and the space label. Keep the origin fixed, with $y=0$ in
+the tests. All the preceding conclusions involving time and
+the time digits still hold.
+
+
+\subsection{A snapshot of the phase}\label{ho:sec:recover}
+
+The labels in the average may at first seem to describe an
+external record. In fact both labels can be read inside the
+physical system. We give a decoder that measures all selected
+cells at the same instant and then uses only classical computation.
+The decoder does not need the actual channel or the temperature.
+
+\subsubsection{Continuing a measured row}
+
+Given a row of measured symbols, append a noiseless future under
+$M$. In a finite experiment ending at the measurement, this
+extension has exactly the same error set. In the quantum case
+apply~\cref{rc:sec:q} with this measurement as the final
+readout. We obtain a law on classical histories up to and including
+this row. The continuation is part of the decoder, so no assertion
+about the subsequent physical evolution is needed. In using local
+tests we may imagine the whole row measured and discard the unused
+outcomes. The test has the same law as a measurement of just the
+required sites.
+
+Suppose the row is at time $t$ and the spatial origin for our test
+is physical site $x$. Given the first $j$ digits of $x,t$, the
+quantities
+\begin{equation}\label{ho:eq:offset}
+         a_j=(-x\bmod P^j),\qquad d_j=(-t\bmod S^j)
+\end{equation}
+in the least nonnegative convention are known. At the new time
+$t_j=t+d_j$, use $\lab_j$ at offsets
+\[
+             a_j,\ a_j+P^{j+1},\ \ldots,\ a_j+(N-1)P^{j+1}.
+\]
+Subtract the two known carries into digit $j$ and choose the
+most frequent result. The carries are determined by whether
+$a_j,d_j$ are nonzero. By \eqref{ho:eq:local}, on the branch
+using the correct lower digits the error probability off the
+exception is at most $e_{j,N}$ in \eqref{ho:eq:e}, taking
+$\theta=1/2$. One bounds the event of the first wrong digit by
+the error of the test using the \emph{true} lower digits. There
+is no conditioning on the success of the earlier tests.
+
+\begin{theorem}[One simultaneous measurement]\label{ho:thm:decode}
+On a ring with fixed $B$, the row at any time $t$ through
+$\exp(c_1 b_0 m^\alpha)$ determines both $x\bmod P^{k+1}$ and
+$t\bmod S^{k+1}$ with error at most $\exp(-c_2 b_0 m^\alpha)$,
+uniformly in $x,t$. On the line, for every $l\ge1$, an interval
+of length $C P^l$ suffices to read both residues through $l$
+digits with error at most
+\begin{equation}\label{ho:eq:joint}
+                  C\exp[-c b_0 (P^l)^{\log_S2}] .
+\end{equation}
+The line statement holds at every time from the limiting
+preparation of \cref{ho:sec:physical}. In the stationary joint
+state it holds conditional on any fixed finite residues of
+the two origins. On an interval displaced by $x$ from the
+reference site, the space label is $y+x$, so the known
+displacement is subtracted from the result. In the time-only
+version one takes $y=0$ and uses just the time component of
+the answer.
+\end{theorem}
+\begin{proof}
+On the ring take $N=m/P^{j+1}$ at each level in the preceding
+procedure. There are no errors after the measurement, so
+\cref{ho:thm:ring} gives the result for all digits by a union
+bound, using the horizon up to measurement. The formula
+applies to every possible position and step of the observation
+without giving those values to the decoder.
+
+There is a locality issue for the line. Computing $d_j$
+microscopic updates directly can cost a radius of order $S^j$,
+much larger than $P^j$. We prove the local estimate first on
+arbitrarily large rings. Fix $l$, put $R=P^l$ and
+\[
+                    v=\lfloor\log_S R\rfloor .
+\]
+Take $k>l$, so the top is above all levels used. For $j<v$
+take $N=P^{l-j-1}$, compute the noiseless future directly and use
+the preceding procedure. This needs at most $R$ forward steps
+and the furthest sampled block ends within $2R$ sites. Off the
+exception the total error at these lower digits is bounded by
+$Cl\exp(-c b_0 2^{l-1})$.
+
+For the other digits compute the row at time $t_v$ by at most
+$R$ microscopic steps. Decode the aligned level-$v$ values
+on an interval from this row. Use the value at offset $a_v$
+to read digit $v$. To proceed, observe that
+\[
+             t_{j+1}-t_j=q_j S^j,\qquad 0\le q_j<S .
+\]
+Once digit $j$ is known we know $q_j$ and the grouping into
+blocks for the next level. Evolve the level-$j$ row already
+computed by $q_j$ steps of $M$ \emph{at that level}. Group
+the resulting aligned cells into their parents, applying the
+one-level formatting test with aligned live children. Use the
+parent value at offset $a_{j+1}$ for the next digit, and
+continue. Put any fixed output on an invalid input. The radius
+needed, measured in microscopic cells, is bounded by
+\begin{equation}\label{ho:eq:cone}
+          3R+S\sum_{j=v}^{l-1}P^j\le C R.
+\end{equation}
+Indeed each level-$j$ step adds at most $P^j$ to the radius,
+and a parent uses only its own children. This estimate permits
+a constant $C$ depending on the rule.
+
+Here is the justification for replacing so many microscopic
+updates by one step of $M$ on a larger scale. Consider the
+calculation at the correct offsets, including its dependencies.
+For each level-$j$ cell used at or above level $v$, require
+membership in $L_j$ at the indicated aligned times, including
+the input triples of all updates and the children in every
+grouping. Also require $j$-sparsity locally at each such
+update, on a box centred there of sides $4w S^j,4w P^j$.
+This box includes the protection margins of the cells and
+successors and the smaller cells used to decode them.
+By Lemmas 10.2 and 10.3 of~\cite{gacs86} on that box, each
+computed update of $M$ then gives exactly the next decoded
+value in the continued history. At a grouping the recursion
+defining $x^{j+1}$ gives the next row since the children are
+aligned. Inducting on the computation, all the values used
+are the actual decoded ones and the digits are correct.
+
+Off the common exception, each required membership fails
+with probability at most $C(A\rho)^{2^j}$ by the proof of
+\cref{ho:thm:ring}, which bounds failure of membership itself.
+The extra sparsity tests have the same bound by the splitting
+argument. All their spatial widths are smaller than the
+ring for $k$ large enough. The number of tests is at most
+$C^l$ by \eqref{ho:eq:cone} and the fixed bound $S$ on steps per
+level. Thus the added probability is bounded by
+$C^l(A'\rho)^{2^v}$. Since $2^v\ge R^{\log_S2}/2$, this and
+the lower-digit estimate are bounded by \eqref{ho:eq:joint}
+with adjusted constants. The same argument handles $v=0$,
+with the measured symbols as the initial row.
+
+Pass first to the line at fixed $l,t,x$ to remove the
+exception \eqref{ho:eq:global}. The decoder is a function of
+finitely many measured symbols. All the bounds are uniform
+in $t,x$ before taking the limit. Hence they pass to the
+stationary averages also when restricted to any cylinder of
+labels. The algorithm itself uses only offsets relative to
+the observed row, not the labels retained in those averages.
+\end{proof}
+
+In particular a finite ring has a readable clock with
+$S^{k+1}$ phases when sampled once per two steps. Since $S$ is
+odd, the time residues give the period count modulo $S^{k+1}$.
+One can use a common classical history for any predetermined
+series of actual basis measurements in the implementations
+of~\cref{rc:sec:q}. Applying the decoder separately to
+each measured row amounts to discarding subsequent history
+for that test. A union bound preserves the exponential scale
+for all such tests through a smaller exponential horizon.
+
+\paragraph{Imperfect detection.}
+Recording a wrong symbol on a random set of sites obeying
+\eqref{ho:eq:P} in that one layer with rate $\eta$ is also allowed.
+For a measurement at $t\ge1$ simply change the labels in the
+last row and continue from them. For a specified list of $n$
+faults in the modified history, split it into $r$ requested old
+faults and $n-r$ detection errors in all possible ways. For
+each split the probability is at most
+$\rho^{r/2}\eta^{(n-r)/2}$ by Cauchy--Schwarz. Thus
+$\sqrt{\rho}+\sqrt{\eta}$ is a sufficient new rate, with no
+independence assumption. At an initial row having a noiseless
+predecessor the same argument uses that predecessor. For the
+stationary claim the added detection procedure can in particular
+be an independent memoryless observation channel at every site.
+
+\subsubsection{Information shared by distant intervals}
+
+\begin{corollary}\label{ho:cor:mi}
+Let $I,J$ be disjoint intervals of $L$ sites at arbitrary
+separation in the stationary state of \cref{ho:sec:limit}.
+Measure the symbol rows independently on the two intervals,
+using the prescribed basis in the quantum case. The classical
+mutual information of the outcomes satisfies
+\begin{equation}\label{ho:eq:mi}
+   I(\eta_I:\eta_J)\ \ge\ (1+\log_P S)\log L-O(1).
+\end{equation}
+The bound holds also with sufficiently small independent local
+detection errors. For the time-only state without spatial symmetry
+one obtains $\log_P S$ in place of $1+\log_P S$.
+\end{corollary}
+\begin{proof}
+Use the largest $l$ with $C P^l\le L$ in \cref{ho:thm:decode},
+centring the required region inside each interval. The two
+answers estimate the same label $Z$ after subtraction of the
+known spatial offsets. This label is uniform on $(PS)^l$
+values. If $e$ denotes the bound \eqref{ho:eq:joint}, both
+conditional entropies of $Z$ given a respective outcome row
+are at most $\log 2+ e\,l\log(PS)$, by specifying whether
+the decoder failed and, in case of failure, the label.
+By the chain rule,
+\[
+ I(\eta_I:\eta_J)
+       \ge H(Z)-H(Z\mid\eta_I)-H(Z\mid\eta_J).
+\]
+The joint distribution used here exists because disjoint
+basis readouts commute, and the classical labels were included
+in $\Omega$. Substitution yields \eqref{ho:eq:mi}. Removing the
+space label removes $l\log P$ from the argument.
+\end{proof}
+
+The bound is on information available in ordinary classical
+readings. It gives no lower bound on entanglement. There is
+also no need to invoke an effect that propagates between the
+two intervals during the measurement.
+
+
+There is a quantitative consequence even at fixed precision.
+Write $D_L$ for the least number of terms in a linear
+representation of the outcome matrix on $I,J$ as a sum of
+products of a function on $I$ and a function on $J$, allowing
+a total variation error $\delta<1/2$. Factors may be signed.
+Then
+\begin{equation}\label{ho:eq:rank}
+       D_L\ \ge\ (1-2\delta-o(1))(PS)^l
+               \ \ge\ c_\delta L^{1+\log_P S}
+\end{equation}
+for the choice of $l$ in the proof. Indeed, process the two
+outcomes into the label estimates separately. This cannot
+increase matrix rank or total variation distance. The resulting
+matrix is within total variation distance $\delta+2e$ of the
+uniform diagonal matrix $I_n/n$, $n=(PS)^l$, by coupling to the
+common true label. If $Q$ projects orthogonally off the column
+space of the approximating matrix $A$, then
+\[
+       1-\operatorname{rank}(A)/n
+       =\Tr Q(I_n/n-A)\le 2\delta+4e,
+\]
+since each entry of $Q$ has modulus at most one. This proves
+\eqref{ho:eq:rank}. For example, a finite-alphabet or quantum
+state approximated on the enclosing segment by an open-boundary
+matrix product operator requires at least this bond dimension
+across a cut separating the two intervals, at trace distance
+$\delta$. Indeed contracting all indices except the one at the
+cut gives such a product expansion of the measurement matrix.
+For a closed chain with two cuts it is the product of their
+bond dimensions that is bounded below. This conclusion does
+not require positivity of intermediate matrices.
+
+\subsection{Sharp lines in space and time}\label{ho:sec:spectrum}
+
+Let $\mathcal H$ be the Hilbert space obtained by completing
+physical observables in $\|A\|_2^2=\omega_*(A^*A)$ after
+identifying null vectors. In the quantum case use quasi-local
+observables. In the classical case this gives the usual $L^2$
+space, with bounded continuous cylinder functions dense.
+Stationarity and the unital Schwarz inequality make $\Phi$
+a contraction on $\mathcal H$. With translation covariance
+$\Th$ is a commuting unitary.
+
+\begin{theorem}[A stationary hierarchy]\label{ho:thm:spectrum}
+In each of the translation invariant realizations of
+\cref{ho:sec:physical}, for all sufficiently small product rates
+there is a stationary translation invariant state in which
+$\mathcal H$ contains an isometric copy of $L^2(K,dg)$.
+On this space $\Th,\Phi$ act by composition with $U_x,U_t$
+respectively. Every pair \eqref{ho:eq:frequencies} occurs in
+\eqref{ho:eq:line} for one and the same self-adjoint observable
+$A$. One can take $A$ to have approximants on $[-r,r]$
+with uniform error at most $C e^{-r}$ for every $r$.
+Without spatial symmetry the same conclusions hold for the
+time group alone and time correlations.
+\end{theorem}
+\begin{proof}
+First complete observables in the joint state $\Omega$,
+including the classical labels. The physical subspace is a
+closed copy of $\mathcal H$ and the functions of the labels
+give an isometric copy of $L^2(K)$. We show the latter is in
+the former. For a cylinder $C$ on the first $l$ digits let
+$F$ be the effect of the measurement of \cref{ho:thm:decode}
+declaring that cylinder. If the decoding error is at most
+$\epsilon$, then
+\[
+ \|F-\ind_C\|_{2,\Omega}^2
+ \le \Omega\big(\ind_C(1-F)+(1-\ind_C)F\big)\le\epsilon ,
+\]
+using $0\le F\le1$ and the centrality of the label indicator.
+For fixed $l$ use the decoder for an increasing number of
+digits and discard the extra ones, then use density of cylinder
+functions. The two joint evolutions \eqref{ho:eq:lift} extend
+as contractions and agree with the physical operators on
+their physical subspace. This proves the claimed actions.
+
+The characters
+\[
+   \chi(y,z)=\exp\left(2\pi i
+            \left(\frac{a y}{P^j}+\frac{b' z}{S^l}\right)\right)
+\]
+are evaluated using the finite residues. They give unit joint
+eigenvectors with eigenvalues $e^{iq},e^{i\omega}$ whenever
+$2b'\equiv b\bmod S^l$. Such a $b'$ always exists. By the
+mean ergodic theorem the two twisted averages on $\mathcal H$
+converge strongly to the orthogonal projections onto the two
+eigenspaces. The projections commute, since they are strong
+limits of uniformly bounded averages of commuting operators.
+The double average converges strongly to their product, also
+when both lengths tend to infinity at different rates. For
+example subtract the limit in the time average first, using
+the norm bound one on the space average. Thus the left side
+of \eqref{ho:eq:line} is the squared projection norm onto the
+joint eigenspace, at least $|\langle\chi,A\rangle|^2$.
+
+To choose one observable, use the real Banach space of sequences
+$(A_r)_{r\ge0}$ of bounded self-adjoint observables on $[-r,r]$
+with $\sum_r e^r\|A_r\|<\infty$, taking bounded continuous
+functions in the classical case. For each of the countably many
+characters the linear map
+$(A_r)\mapsto\langle\chi,\sum_r A_r\rangle$ is continuous
+and nonzero by density of finite local tests and complex linear
+span. Its kernel has empty interior. By Baire there is one
+sequence outside all these kernels. Its sum has the required
+tail bound. The proof with only the time variable omits $\Th$
+and uses the same argument.
+\end{proof}
+
+\begin{corollary}[Cycles for one fixed drive]\label{ho:cor:cycles}
+For every $l\ge1$ the same one-period evolution has a cycle
+of states of least period $S^l$. Its members are distinguishable
+with arbitrarily small error in a sufficiently large bounded
+region. With spatial symmetry the joint phase can also be
+chosen modulo $P^j$ for any $j$.
+\end{corollary}
+\begin{proof}
+Condition the joint state on the desired time residues and,
+if desired, on one spatial residue. The physical marginals
+move as stated by \eqref{ho:eq:lift}, and adding two is transitive
+on time residues. They are distinct by \cref{ho:thm:decode}.
+For unequal depths read both groups to the larger depth and
+discard the extra digits.
+\end{proof}
+
+There is an interpretation in terms of long-range correlations
+even though the order need not have a large amplitude in any
+one microscopic observable. For each character and any
+$\epsilon>0$ take a finite-region observable $D$ with
+$\|D-\chi\|_{2,\Omega}<\epsilon$. Then for every $x,n$,
+\[
+ \left|\omega_*(D^*\Th^x\Phi^n D)-e^{i(qx+\omega n)}\right|
+                       \le 2\epsilon+\epsilon^2 .
+\]
+This follows by expanding both factors and using contraction.
+It is uniform in separation and time. For a quantum system
+this formula uses an ordered operator correlation.
+\Cref{ho:thm:decode} gives a separate operational statement about
+a single readout.
+
+\subsubsection{Extremality and information at arbitrarily large distance}
+
+One might ask if the hierarchy of lines is due to mixing together
+unrelated stationary states, each with very few lines. In fact
+the spectrum and the information estimate can be obtained in a
+state extremal for the two symmetries jointly.
+
+\begin{theorem}\label{ho:thm:extreme}
+In the translation invariant setting there is a state extreme
+among the translation invariant stationary states for which
+\cref{ho:thm:spectrum,ho:cor:mi} and \eqref{ho:eq:rank} hold. The phase
+indicators can be recovered by measurements outside every fixed
+finite set. In the quantum representation they define central
+projections in the weak closure of the physical algebra. With
+only time periodicity one can obtain the time spectrum and
+the phase projections in a state extreme among stationary
+states.
+\end{theorem}
+\begin{proof}
+Use the Choquet representation of the joint state $\Omega$
+by extremes in the compact metrizable convex set of joint states
+invariant under \eqref{ho:eq:lift}. If space is omitted retain
+only time invariance and the time label. All such states have
+the uniform label marginal, since each finite residue group is
+acted on transitively.
+
+Here are the compactness details. In the finite-alphabet and
+quantum cases invariance is closed on a compact metrizable state
+space, with the quantum algebra separable. In the Langevin case
+use weak convergence of joint laws. The bounds used in
+\cref{ho:sec:physical} hold uniformly over invariant laws. In fact
+for a single physical coordinate or its weighted position and
+velocity norm $X$, the reset estimate in~\crefrange{sd:sec:limits}{sd:sec:mass}
+gives after a period
+\[
+                   X'\le r X+C(1+W),\qquad r<1 ,
+\]
+where $W$ is a sum of a bounded number of Brownian suprema.
+The overdamped estimate can use $r=0$. The bound is independent
+of other initial coordinates. Iterate the inequality in a
+stationary law. The first term $r^n X$ tends to zero in
+probability even without a moment assumption, and the remaining
+geometric sum has uniformly bounded second moment by the
+triangle inequality in $L^2$. Truncation gives a common bound
+on second moments at each site. This gives tightness and
+closedness by the finite-region approximation of
+\cref{ho:sec:physical}. All limits are supported on configurations
+of at most linear growth by the moment bound in one dimension.
+Thus the classical convex set is compact metrizable as well.
+
+Take the single snapshot decoder with $l$ digits in the proof
+of \cref{ho:thm:decode}, first at the reference site. Its error
+averaged over the extreme components is bounded by
+\eqref{ho:eq:joint}. Hence for almost every component the same
+bound, with smaller $c$ and a component-dependent constant,
+holds for every $l$, by Markov's inequality and summability.
+This argument applies to bounded measurable tests of classical
+laws by the barycentre identity for measures. With spatial
+symmetry it holds equally at every displacement by invariance.
+If desired, include independent local detection noise at a
+fixed sufficiently small rate in this selection as well.
+Without spatial symmetry, include also the decoder at a
+sequence of intervals going to infinity, one such interval
+for each $l$. Fix such an extreme component $\widetilde\Omega$
+and denote its physical marginal by $\widetilde\omega$.
+The averaged error within that component suffices for
+\cref{ho:cor:mi}, \eqref{ho:eq:rank} and the Hilbert space argument
+of \cref{ho:thm:spectrum}. For a fixed cylinder take an increasing
+number of digits and discard the unwanted ones.
+
+For each cylinder $C$, this supplies local projections or
+indicators $F_l$ at distances tending to infinity, with
+\[
+                 F_l\to\ind_C \quad\text{in }
+                 L^2(\widetilde\Omega).
+\]
+Take the ideal detector here. They converge also after right
+multiplication by any fixed physical observable $A$, by
+commuting past a local approximation to $A$ and using the
+uniform norm bound. For classical bounded measurable $A$
+use commutativity directly. In the quantum case this proves
+strong convergence on the physical Hilbert space, first on
+local vectors and then by density. The limit is multiplication
+by $\ind_C$ there. It belongs to the weak closure of the
+physical algebra and commutes with every local observable.
+
+It remains to check that extremality passes to the marginal.
+Suppose $\widetilde\omega=t\omega_1+(1-t)\omega_2$ with invariant
+physical states and $0<t<1$. Each component is dominated by
+a constant times $\widetilde\omega$ on positive observables.
+Extend $\omega_i$ to the joint system by
+\[
+          \Omega_i(\ind_C A)=\lim_l\omega_i(F_l A).
+\]
+Cauchy--Schwarz and that domination show existence of the limit
+and independence of the approximating sequence, using the
+preceding right-multiplication convergence. For positive $A$
+the limit is positive since $F_l$ asymptotically commutes
+with $A^{1/2}$. Additivity and consistency follow by the same
+convergence for a finite partition. These cylinder functionals
+therefore define joint states, by uniform density for the
+quantum algebra and by consistent finite-residue laws in the
+classical case. In the latter case the functional for each
+cylinder defines a measure since it is dominated by a constant
+times the marginal. Their mixture is $\widetilde\Omega$.
+
+For either acting map $D$ with label action $U$, let $F_l'$
+approximate $\ind_C\circ U$. Then
+\[
+             D(F_l A)- F_l' D(A)\longrightarrow 0
+                \quad\text{in } L^2(\widetilde\omega).
+\]
+Indeed in the joint space the two terms have the same limit
+$(\ind_C\circ U)D(A)$ by contractivity and the convergence
+just proved. Domination transfers the identity of limiting
+expectations to $\omega_i$. Its invariance now shows that
+$\Omega_i$ is jointly invariant. Extremality of
+$\widetilde\Omega$ gives $\Omega_i=\widetilde\Omega$, as required.
+\end{proof}
+
+For joint extremality the qualification about the symmetries
+is important. A fixed spatial phase need not move under the
+time evolution. Similarly the time phase is invariant under
+translations. These facts allow decomposition if just one
+symmetry is imposed on the space-time invariant state.
+\endgroup

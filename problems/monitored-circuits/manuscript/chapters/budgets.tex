@@ -1,0 +1,997 @@
+\chapter{Exact row counts and independent flags}\label{app:exact}
+
+This appendix compares flags with an exact number of open sites in every row with Bernoulli flags. Its results are used in \cref{sec:cutoff-measure}. The comparison expands the exact row law around the Bernoulli law of the same density (\cref{prop:exact:expand}). Every term of the expansion is the Bernoulli probability that every point of a finite set is influential for the event, and these terms are summed with multi-point pivotal bounds built from annuli around the points. For the crossing event of a parallelogram with $n+1\le cN$ sites in each of its $h$ rows the error is $O((h+h^{5/8}\log^2n)/N)$, which is $O(h/N)$ when $h\ge\log^{16/3}n$ (\cref{thm:exact:crossing}), and for the annulus events of the one-arm event at radius $\rho\le cN$ it is $O(\rho/N)$ (\cref{thm:exact:annulus}); $N$ is the number of sites of a row. If the multi-point influence probabilities carry a common factor, so does the error (\cref{lem:exact:transfer-K}); for the event that two sites at distance $r$ are connected inside a box this factor is $\pi(\min\{\lfloor r/8\rfloor,L(q)\})^2$ (\cref{thm:exact:two}). Without a condition on the row sums the error is at most $\frac12(e^\Phi-1)$, where $N\Phi$ is a sum over the rows of squared row sums of the influence profiles (\cref{prop:exact:transfer}(i)). For the event that a band of width of order $N$ winding once around the cylinder has no open path between its two boundary curves, $\Phi\to0$; so with $N/2+1$ open sites per row this event has probability bounded below, and with it the event that a slab of at most $N/2+2$ rows has no open path from its bottom row to its top row (\cref{thm:exact:circ}). From these we derive one-arm bounds, up to scales of order $N$ near $q=\frac12$, and exponential decay for the exact law (\cref{prop:exact:onearm,prop:exact:onearm-N,lem:exact:decay,prop:exact:gamma}), and its weighted susceptibility up to a factor $1+o(1)$ at all scales below $N^{\theta_*}$, $\theta_*<1$ (\cref{thm:exact:gamma2}). The only inequality that we use for the exact law itself is the van den Berg--Kesten inequality of \cref{lem:flag-bk}; every arm, crossing and RSW estimate is used for Bernoulli flags only.
+
+Throughout the appendix the constant $\epsilon_0$ in the definition of $L(q)$ (\cref{sec:perc}) is fixed, and constants called absolute may depend on it.
+
+\section{Setting and Bernoulli inputs}\label{app:exact:setting}
+
+\paragraph{The two laws.} Let $N\ge2$ and consider the cylinder $\Z_N\times\Z$ with the triangular adjacency taken modulo $N$, as in \cref{sec:cutoff}; row $t$ consists of the sites with second coordinate $t$. Fix an integer $1\le m\le N-1$ and put $q=m/N$. Under the \emph{exact law} $\Pr^{\rm ex}$ the sets of open sites of the rows are independent, and the open set of each row is uniform among its $m$-subsets. Under $\Pr_q$ the flags are independent Bernoulli variables of mean $q$. On the cylinder $\Z_L\times\Z_{\ge0}$ of \cref{sec:cutoff-measure}, the flags under an exact measurement budget $k_t\equiv k$ have the law $\Pr^{\rm ex}$ with $N=L$ and $m=k$, restricted to the rows $t\ge0$. We write $L_*(q)=L(\min\{q,1-q\})$, so that $L_*(\frac12)=\infty$.
+
+\paragraph{Distances on the cylinder.} For sites $z=(x,t)$ and $z'=(x',t')$ of the cylinder put $\norm{z-z'}=\max\{\abs{x-x'}_N,\abs{t-t'}\}$, where $\abs\cdot_N$ is the distance in $\Z_N$; this is the least sup-norm distance $\norm{\tilde z-\tilde z'}_\infty$ between lifts $\tilde z,\tilde z'\in\Z^2$ of $z,z'$. Let $S_r(z)$, $\partial S_r(z)$ and $\mathring S_r(z)$ be the sets of sites at distance at most $r$, exactly $r$ and less than $r$ from $z$; we use these notations also for real $r\ge0$. The norm of $u-z$ changes by at most one at each step of a path. A site has at most two sites of its row at each distance $k\ge1$; in a row at row distance $\delta\ge1$ from it, at most $2\delta+1$ sites are at distance $\delta$, at most two at each distance $k>\delta$, and none at a distance $k<\delta$.
+
+\paragraph{Planar lift.} Let $I$ be a set of at most $N/2$ consecutive columns. Lifting the columns of $I$ to consecutive integers identifies $I\times\Z$ with a vertical strip of $\mathbb T$: two sites of $I\times\Z$ are adjacent in the cylinder if and only if their lifts are adjacent in $\mathbb T$, because the columns of two neighbours differ by $0$ or $\pm1$ modulo $N$, while two columns of $I$ differ by less than $N-1$ as integers. As they differ by less than $N/2$, the distance of two sites of $I\times\Z$ is the sup-norm distance of their lifts. Every set and every event below that lives in such a strip is read in this planar copy. There $\norm\cdot=\norm\cdot_\infty$, and $S_r(z)$, $\partial S_r(z)$ and $\mathring S_r(z)$ are as in \cref{sec:perc}. If $2r+1\le N/2$, the set $S_r(z)$ has at most $N/2$ consecutive columns and is read in this way; its lift is the rhombus $z+[-r,r]^2$.
+
+\paragraph{Arm events.} For a site $z$ and an integer $r\ge1$ let $\mathcal A_4(z;r)$ be the event of \cref{lem:retune-arms}(i): $S_r(z)\setminus\{z\}$ contains four pairwise disjoint paths from neighbours of $z$ to $\partial S_r(z)$, two with all sites open and two with all sites closed. For integers $1\le a<b$ let $\mathcal A_4(z;a,b)$ be the event that $S_b(z)\setminus\mathring S_a(z)$ contains four pairwise disjoint paths from $\partial S_a(z)$ to $\partial S_b(z)$, two with all sites open and two with all sites closed. We put $\mathcal A_4(z;0,b)=\mathcal A_4(z;b)$. For $w$ and $\Pi$ as in \cref{lem:halfplane} and integers $1\le a<b$, $H(w,\Pi;a,b)$ is the event of that lemma. An event of one of these kinds whose radii violate the stated conditions (for instance $a\ge b$) is the sure event. With $\pi_4(a,b)$ as in the paragraph on arm events in \cref{sec:retuning}, we put $\pi_4(a,b)=1$ for $a\ge b$ and $\pi_4(r)=\pi_4(0,r)=1$ for $r\le0$. Throughout,
+\[
+\beta=\tfrac{19}{16}\in(1,\tfrac32).
+\]
+
+\begin{lemma}[Bernoulli inputs]\label{lem:exact:bern}
+There are absolute constants $C_A,C_H,C_Q,C_{\rm qm},C_\beta\ge1$ such that the following hold.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For $q\in(0,1)$, every site $z$ and $1\le r\le L_*(q)$, $\Pr_q(\mathcal A_4(z;r))\le C_A\pi_4(r)$. For integers $1\le a<b\le L_*(q)$, $\Pr_q(\mathcal A_4(z;a,b))\le C_A\pi_4(a,b)$, and $\Pr_q(H(w,\Pi;a,b))\le C_Ha/b$ for all $w,\Pi$ as in \cref{lem:halfplane}.
+\item $\pi_4(r)\le C_Q\pi_4(R)$ for all integers $0\le r\le R\le4r+6$.
+\item $\pi_4(a,b)\le C_{\rm qm}\pi_4(b)/\pi_4(a)$ for all integers $0\le a<b$.
+\item $\pi_4(r)\le C_\beta(r+1)^{-\beta}$ for all integers $r\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let first $q\le\frac12$, so that $L_*(q)=L(q)$. The first bound is \cref{lem:retune-arms}(i). For the second, the four paths of $\mathcal A_4(z;a,b)$ are disjoint monochromatic crossings of $S_b(z)\setminus\mathring S_a(z)$, and in counterclockwise order their colours form $BWBW$ or $BBWW$; so $\mathcal A_4(z;a,b)\subset A_{4,BWBW}(z;a,b)\cup A_{4,BBWW}(z;a,b)$. By translation invariance, \cref{ext:nearcritical}(a) (as $b\le L(q)$) and \cref{ext:arms-further}(b), each of the two probabilities is at most $C\pi_4(a,b)$. The third bound is \cref{lem:halfplane}. For $q>\frac12$ exchange the colours: the three events are invariant under the exchange (the event $H$ asks for three paths not all of one colour), $\Pr_q$ becomes $\Pr_{1-q}$, and $L_*(q)=L(1-q)$.
+
+(ii) For $r\ge1$, \cref{lem:retune-arms}(iv) gives $\pi_4(r)\le C\pi_4(R)(R/r)^{2-a}\le10^2C\pi_4(R)$, since $R/r\le10$. For $r=0$ we have $R\le6$, and $\pi_4(0)=1\le\pi_4(R)/\pi_4(6)$ because $\pi_4$ is nonincreasing.
+
+(iii) For $a=0$ this is an identity. For $a\ge1$ apply \cref{ext:arms-further}(a) at $q=\frac12$ with $j=4$, $\sigma=BWBW$ and $(n_1,n_2,n_3)=(0,a,b)$.
+
+(iv) By \cref{ext:onearm}, $\pi_4(r)=r^{-5/4+o(1)}$, so $\pi_4(r)\le Cr^{-19/16}\le2^\beta C(r+1)^{-\beta}$ for $r\ge1$; and $\pi_4(0)=1$.
+\end{proof}
+
+\section{The expansion}\label{app:exact:expansion}
+
+For a site $w$ put $e_w=\omega_w-q$, where $\omega_w\in\{0,1\}$ is its flag, and for a finite set $T$ of sites put $e_T=\prod_{w\in T}e_w$ ($e_\emptyset=1$). For a set $V$ of sites and a row $t$ let $V_t$ be the set of sites of $V$ in row $t$. For a function $f$ of the flags and a finite set $T$ of sites let
+\[
+\partial_Tf(\omega)=\sum_{\eta\in\{0,1\}^T}(-1)^{\abs T-\abs\eta}f(\eta,\omega_{T^c}),
+\]
+a function of the flags off $T$, where $\abs\eta$ is the number of ones in $\eta$. For an event $E$ let $J_T(E)$ be the event, of the flags off $T$, that for every $w\in T$ there is $\eta\in\{0,1\}^{T\setminus\{w\}}$ with $\one_E(\eta,1_w,\omega_{T^c})\ne\one_E(\eta,0_w,\omega_{T^c})$: every point of $T$ is influential for $E$ for some setting of the other points of $T$.
+
+\begin{lemma}[Moments of a row]\label{lem:exact:moments}
+Let $q=m/N\in[\frac14,\frac34]$, let $T$ be a set of $j$ sites of one row with $1\le j\le N/2$, and put $\mu_j=\abs{\E^{\rm ex}[e_T]}$, which by exchangeability depends only on $j$. Then $\mu_1=0$ and
+\[
+\mu_j\le\sqrt2\,(q(1-q))^j\,\Gamma\big(\tfrac{j+1}2\big)\Big(\frac{K_\mu}N\Big)^{j/2},\qquad K_\mu=\frac{\pi^2}{q(1-q)}\le\frac{16\pi^2}3 .
+\]
+\end{lemma}
+
+\begin{proof}
+$\mu_1=0$ because $\E^{\rm ex}\omega_w=m/N=q$. The row under $\Pr^{\rm ex}$ is the row under $\Pr_q$ conditioned on $\{\sum_x\omega_x=m\}$, the sum running over the $N$ sites of the row. With $\varphi(\theta)=1-q+qe^{i\theta}$ and Fourier inversion for the integer variable $\sum_x\omega_x$,
+\[
+\E^{\rm ex}[e_T]=\frac{\E_q[e_T\one\{\sum_x\omega_x=m\}]}{\Pr_q(\sum_x\omega_x=m)}=\frac{\int_{-\pi}^{\pi}e^{-i\theta m}\varphi(\theta)^{N-j}\big(\E_q[e_we^{i\theta\omega_w}]\big)^j\,\dd\theta}{\int_{-\pi}^{\pi}e^{-i\theta m}\varphi(\theta)^N\,\dd\theta}.
+\]
+Here $\E_q[e_we^{i\theta\omega_w}]=q(1-q)(e^{i\theta}-1)$ and $\abs{e^{i\theta}-1}\le\abs\theta$. Also $\abs{\varphi(\theta)}^2=1-2q(1-q)(1-\cos\theta)\le\exp(-4q(1-q)\theta^2/\pi^2)$ on $[-\pi,\pi]$, since $1-\cos\theta=2\sin^2(\theta/2)\ge2\theta^2/\pi^2$ there. With $a=2q(1-q)/\pi^2$ and $N-j\ge N/2$, the numerator is at most
+\[
+(q(1-q))^j\int_\R\abs\theta^je^{-aN\theta^2/2}\,\dd\theta=(q(1-q))^j\,\Gamma\big(\tfrac{j+1}2\big)\Big(\frac{aN}2\Big)^{-(j+1)/2}.
+\]
+The denominator is $2\pi\Pr(\mathrm{Bin}(N,q)=m)=2\pi\binom Nm2^{-NH(q)}$, where $H$ is the binary entropy, because $q^m(1-q)^{N-m}=2^{-NH(q)}$ for $q=m/N$. By the bound $\binom Nm\ge2^{NH(m/N)}(8m(N-m)/N)^{-1/2}$ of MacWilliams and Sloane~\cite[Chapter~10, Lemma~7]{macwilliams-sloane-1977} (\cref{sec:assumptions}), the denominator is at least $2\pi(8Nq(1-q))^{-1/2}$. Hence
+\[
+\mu_j\le(q(1-q))^j\,\Gamma\big(\tfrac{j+1}2\big)\Big(\frac2{aN}\Big)^{j/2}\cdot\Big(\frac2{aN}\Big)^{1/2}\frac{(8Nq(1-q))^{1/2}}{2\pi},
+\]
+and $2/a=K_\mu$, $(2/(aN))^{1/2}(8Nq(1-q))^{1/2}/(2\pi)=(8\pi^2)^{1/2}/(2\pi)=\sqrt2$.
+\end{proof}
+
+\begin{lemma}[Coefficients]\label{lem:exact:coef}
+For every event $E$ of finitely many flags and every finite nonempty set $T$ of sites, $\E_q[\one_Ee_T]=(q(1-q))^{\abs T}\E_q[\partial_T\one_E]$ and $\abs{\partial_T\one_E}\le2^{\abs T-1}\one_{J_T(E)}$.
+\end{lemma}
+
+\begin{proof}
+For one site and a function $g$ of its flag, $\E_q[(\omega_w-q)g(\omega_w)]=q(1-q)(g(1)-g(0))$; apply this to the sites of $T$ one after the other, which is allowed under the product measure $\Pr_q$. The function $\partial_T\one_E$ is a sum of $2^{\abs T}$ numbers in $[0,1]$, $2^{\abs T-1}$ of them with the sign $+$ and the others with the sign $-$, so it lies in $[-2^{\abs T-1},2^{\abs T-1}]$. For $w\in T$, $\partial_T\one_E$ is a signed sum over $\eta\in\{0,1\}^{T\setminus\{w\}}$ of the differences $\one_E(\eta,1_w,\cdot)-\one_E(\eta,0_w,\cdot)$, so it vanishes unless one of these differences is nonzero. As this holds for every $w\in T$, $\partial_T\one_E$ vanishes off $J_T(E)$.
+\end{proof}
+
+\begin{proposition}[Expansion around Bernoulli flags]\label{prop:exact:expand}
+Let $q=m/N\in[\frac14,\frac34]$, and let $V$ be a finite set of sites with $\abs{V_t}\le N/2$ for every row $t$. For every event $E$ of the flags of $V$,
+\[
+\Pr^{\rm ex}(E)=\sum_{T\subseteq V}\Big(\prod_t\E^{\rm ex}[e_{T_t}]\Big)\E_q[\partial_T\one_E].
+\]
+Consequently, with $\mathcal T(V)$ the set of nonempty $T\subseteq V$ such that no row contains exactly one point of $T$, and $w(j)=\sqrt2\,2^{-j}\,\Gamma(\frac{j+1}2)(K_\mu/N)^{j/2}$,
+\begin{equation}\label{eq:exact:X}
+\abs{\Pr^{\rm ex}(E)-\Pr_q(E)}\le\frac12\sum_{T\in\mathcal T(V)}\ \prod_{t:\,T_t\ne\emptyset}w(\abs{T_t})\ \Pr_q\big(J_T(E)\big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The rows are independent under both laws. For a row $t$ the law of $\omega_{V_t}$ under $\Pr^{\rm ex}$ has a density $h_t$ with respect to $\Pr_q$, a function on $\{0,1\}^{V_t}$. The functions $e_S$, $S\subseteq V_t$, form an orthogonal basis of $L^2(\Pr_q)$ on $\{0,1\}^{V_t}$, with $\E_q[e_S^2]=(q(1-q))^{\abs S}$. Hence $h_t=\sum_{S\subseteq V_t}\E^{\rm ex}[e_S](q(1-q))^{-\abs S}e_S$, and
+\[
+\Pr^{\rm ex}(E)=\E_q\Big[\one_E\prod_th_t\Big]=\sum_{T\subseteq V}\prod_t\frac{\E^{\rm ex}[e_{T_t}]}{(q(1-q))^{\abs{T_t}}}\,\E_q[\one_Ee_T].
+\]
+\Cref{lem:exact:coef} gives the identity. The term $T=\emptyset$ is $\Pr_q(E)$, and the terms in which some row contains exactly one point of $T$ vanish, since $\mu_1=0$. For the others, \cref{lem:exact:coef,lem:exact:moments} and $q(1-q)\le\frac14$ bound the absolute value of the term by
+\[
+2^{\abs T-1}\Pr_q(J_T(E))\prod_t\mu_{\abs{T_t}}\le\frac12\Pr_q(J_T(E))\prod_{t:\,T_t\ne\emptyset}2^{\abs{T_t}}\sqrt2\,4^{-\abs{T_t}}\Gamma\big(\tfrac{\abs{T_t}+1}2\big)\Big(\frac{K_\mu}N\Big)^{\abs{T_t}/2}. \qedhere
+\]
+\end{proof}
+
+\section{Single-linkage clusters, profiles and the transfer bound}\label{app:exact:abstract}
+
+In this subsection we bound the right side of \eqref{eq:exact:X} for events whose multi-point influence probabilities have a product form over clusters. The bound is deterministic once that product form is given, and we state it for a general system of profiles (\cref{def:exact:profiles}), so that it applies to crossing events (\cref{app:exact:crossing}), to the annulus events of the one-arm event (\cref{app:exact:annulus}), with a prefactor (\cref{lem:exact:transfer-K}) to two-point connections (\cref{app:exact:two}), and to the blocking event of a band that winds around the cylinder (\cref{app:exact:band}).
+
+\paragraph{Single-linkage clusters.} Let $T$ be a finite nonempty set of sites of the cylinder, with the distances of \cref{app:exact:setting}. For an integer $s\ge0$ let $G_s(T)$ be the graph on $T$ in which $x\sim y$ if $\norm{x-y}\le s$, and let $\mathcal C(T)$ be the set of vertex sets of connected components of the graphs $G_s(T)$, $s\ge0$. It contains the singletons and $T$, and it is laminar: two of its elements are nested or disjoint, because components grow with $s$. For $C\in\mathcal C(T)$ let $D_C=\mathrm{dist}(C,T\setminus C)$ ($D_T=\infty$), let $s_C$ be the least $s$ for which $C$ is connected in $G_s(T)$ (so $s_C=0$ for singletons), and, for $C\ne T$, let the \emph{parent} of $C$ be the least element of $\mathcal C(T)$ strictly containing $C$. Distances between sites are integers.
+
+\begin{lemma}[Clusters]\label{lem:exact:elong}
+Let $T$ be finite and nonempty.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For $C\in\mathcal C(T)$, $s_C\le\mathrm{diam}\,C$ and $s_C<D_C$; if $C\ne T$ has parent $P$, then $D_C=s_P$.
+\item $\abs{\mathcal C(T)}\le2\abs T-1$.
+\item $\displaystyle\sum_{C\in\mathcal C(T),\ \abs C\ge2}\log\max\Big\{1,\frac{\min\{\mathrm{diam}\,C,D_C\}}{s_C}\Big\}\le4\abs T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $C$ is a component of $G_s(T)$ exactly when it is connected in $G_s(T)$ and $D_C>s$, that is, for the integers $s$ with $s_C\le s<D_C$; this set is nonempty, so $s_C<D_C$. $C$ is connected in $G_{\mathrm{diam}\,C}(T)$, so $s_C\le\mathrm{diam}\,C$. Let $P'$ be the component of $G_{D_C}(T)$ containing $C$; it contains a point at distance $D_C$ from $C$, so $P'\supsetneq C$. Every $C''\in\mathcal C(T)$ with $C''\supsetneq C$ is a component of some $G_s(T)$ that contains a point outside $C$, so $s\ge D_C$ and $C''\supseteq P'$. Hence $P'=P$. $P$ is connected in $G_{D_C}(T)$, and in $G_s(T)$ only for $s\ge D_C$ (it contains $C$ and a point outside $C$); so $s_P=D_C$.
+
+Fix a minimum spanning tree $M$ of the complete graph on $T$ with edge lengths $\norm{x-y}$. For every $s$ the edges of $M$ of length at most $s$ span the components of $G_s(T)$: if $x,y$ lie in one component but the path of $M$ between them used an edge $e$ of length $>s$, a path of $G_s(T)$ from $x$ to $y$ would contain an edge $f$ joining the two components of $M$ minus $e$, and $M-e+f$ would be a shorter spanning tree. So every $C\in\mathcal C(T)$ spans a subtree $M_C$ of $M$, all of whose edges have length at most $s_C$. For $\abs C\ge2$ the \emph{children} of $C$, the elements of $\mathcal C(T)$ with parent $C$, are the components of $G_{s_C-1}(T)$ contained in $C$ (by the description of parents in (a)); there are $k_C\ge2$ of them, they partition $C$, and $M_C$ has exactly $k_C-1$ edges between different children, each of length exactly $s_C$. Every edge of $M$ is such an edge for exactly one cluster, the least cluster containing both its ends. Hence $\sum_{\abs C\ge2}(k_C-1)=\abs T-1$.
+
+(b) There are at most $\abs T-1$ clusters with $\abs C\ge2$, since each has $k_C-1\ge1$, and $\abs T$ singletons.
+
+(c) Any two points of $C$ are joined by a path in $M_C$, whose edges are inter-child edges of clusters $C'\subseteq C$, each used once; so $\mathrm{diam}\,C\le\sum_{C'\subseteq C,\abs{C'}\ge2}(k_{C'}-1)s_{C'}=:S_Cs_C$, and $S_C\ge1$. For $C\ne T$ let $\lambda_C=D_C/s_C=s_{\mathrm{par}(C)}/s_C>1$. The term of $C$ is at most $\log2$ if $C\ne T$ and $\lambda_C<2$, and at most $\log S_C\le S_C$ otherwise. Fix $C'$ with $\abs{C'}\ge2$, and let $C^{(1)}\subsetneq C^{(2)}\subsetneq\dots$ be the clusters $C\supseteq C'$ with $C\ne T$ and $\lambda_C\ge2$. Then $s_{C^{(1)}}\ge s_{C'}$ and $s_{C^{(i+1)}}\ge s_{\mathrm{par}(C^{(i)})}=\lambda_{C^{(i)}}s_{C^{(i)}}\ge2s_{C^{(i)}}$, so $\sum_is_{C'}/s_{C^{(i)}}\le2$, and the term $C=T$ adds at most $s_{C'}/s_T\le1$. Therefore
+\[
+\sum_{C:\,C=T\text{ or }\lambda_C\ge2}S_C=\sum_{C'}(k_{C'}-1)s_{C'}\sum_{C\supseteq C':\,C=T\text{ or }\lambda_C\ge2}\frac1{s_C}\le3\sum_{C'}(k_{C'}-1)=3(\abs T-1),
+\]
+and the total is at most $3\abs T+\abs T\log2\le4\abs T$.
+\end{proof}
+
+\begin{definition}[Profile systems]\label{def:exact:profiles}
+Let $N\ge2$, $q=m/N\in[\frac14,\frac34]$, $n\ge1$, $C_P\ge1$, and let $J,K\ge1$ be integers. A \emph{profile system} with constants $(C_P,J,K)$ consists of the following data.
+\begin{itemize}[nosep]
+\item A finite set $W$ of sites of the rows $s_1\le s\le s_2$ of the cylinder, with $1\le\abs{W_s}\le n+1\le N/2$ for each of these rows; put $h=s_2-s_1+1$.
+\item An event $A$ of the flags of $W$.
+\item For each $x\in W$ a nonincreasing function $\Xi_x$ on $\{0,1,2,\dots\}\cup\{\infty\}$ with values in $(0,1]$ and $\Xi_x(0)=1$, and an integer $r^*_x\in[1,n]$ with $\Xi_x(r)=\Xi_x(\infty)$ for $r\ge r^*_x$.
+\item For each row $s$ parameters $\bar\tau_{s,1},\dots,\bar\tau_{s,J}\in\{0,1,2,\dots\}\cup\{\infty\}$ such that, for each $j$, every finite value of $\bar\tau_{\cdot,j}$ is taken by at most four rows of any $8n$ consecutive rows; and for each $y\in W$ a parameter $\sigma_y\in\{0,1,2,\dots\}\cup\{\infty\}$ such that in each row every finite value of $\sigma$ is taken by at most $K$ sites.
+\end{itemize}
+We read $(\tau+1)^{1-\beta}=0$ if $\tau=\infty$, and for integers $v\ge1$ we put
+\[
+\hat h(\tau;v)=C_P\big(v^{-\beta}\one\{v\le\tau\}+(\tau+1)^{1-\beta}v^{-1}\one\{v>\tau\}\big),\qquad\hat\Xi_s(v)=\sum_{j=1}^J\hat h(\bar\tau_{s,j};v),
+\]
+and $\hat g_y(v)=C_P(\sigma_y+1)^{1-\beta}v^{-1}\one\{v>\sigma_y\}$. These data are required to satisfy:
+\begin{enumerate}[label=(P\arabic*),nosep]
+\item For every finite nonempty $T\subseteq W$ and every choice of $c_C\in C$, $C\in\mathcal C(T)$, there are numbers $f_C>0$ with $\Pr_q(J_T(A))\le\prod_{C\in\mathcal C(T)}f_C$, $f_C\le C_P$, and $f_C\le C_P\,\Xi_{c_C}(D_C)/\Xi_{c_C}(\mathrm{diam}\,C)$ whenever $\mathrm{diam}\,C\le D_C$.
+\item $\Xi_x(2r)\ge\Xi_x(r)/C_P$ for all $x\in W$ and $r\ge1$.
+\item $\Xi_x(R)/\Xi_x(r)\le C_P\,\Xi_y(R)/\Xi_y(r)$ whenever $x,y\in W$, $\norm{x-y}\le r\le R\le\infty$ and $r\ge1$.
+\end{enumerate}
+\begin{enumerate}[label=(P4$^*$),nosep]
+\item If $y\in W_s$ and $1\le v<r^*_y$, then $\Xi_y(v)\le\hat\Xi_s(v)+\hat g_y(v)$.
+\end{enumerate}
+A \emph{profile system with constant $C_P$} is one with constants $(C_P,1,1)$ in which $\sigma_y=\infty$ for every $y$ and each finite value of $\bar\tau_s:=\bar\tau_{s,1}$ is taken by at most four rows. Then $\hat g_y\equiv0$, and (P4$^*$) is the condition
+\begin{enumerate}[label=(P4),nosep]
+\item If $y\in W_s$ and $1\le v<r^*_y$, then $\Xi_y(v)\le C_P\big(v^{-\beta}\one\{v\le\bar\tau_s\}+(\bar\tau_s+1)^{1-\beta}v^{-1}\one\{v>\bar\tau_s\}\big)$.
+\end{enumerate}
+For such systems we also use the condition
+\begin{enumerate}[label=(P5),nosep]
+\item $b_s:=\sum_{y\in W_s}\Xi_y(\infty)\le C_P\big(1+(\bar\tau_s+1)^{1-\beta}\log(2n)\big)$ for every row $s$.
+\end{enumerate}
+\end{definition}
+
+By (P2), applied $\lceil\log_2(r'/r)\rceil$ times, with $\gamma_P=\log_2C_P$,
+\begin{equation}\label{eq:exact:doubling}
+\Xi_x(r)\le C_P\Big(\frac{r'}r\Big)^{\gamma_P}\Xi_x(r')\qquad(1\le r\le r').
+\end{equation}
+
+\paragraph{Arborescences.} An \emph{arborescence} on a finite set $T$ is a spanning tree of $T$ directed towards a root $r$; write $p(x)$ for the parent of $x\ne r$. Its weight is $\Xi_r(\infty)\prod_{x\ne r}\Xi_x(\norm{x-p(x)})$, and $\mathsf G(T)$ is the largest weight of an arborescence on $T$; $\mathsf G(\emptyset)=1$ and $\mathsf G(\{x\})=\Xi_x(\infty)$.
+
+\begin{lemma}[Telescoping]\label{lem:exact:tele}
+In a profile system with constants $(C_P,J,K)$, $\Pr_q(J_T(A))\le C_{\rm t}^{\abs T}\mathsf G(T)$ for every finite nonempty $T\subseteq W$, with $C_{\rm t}=C_P^4e^{4\gamma_P}$.
+\end{lemma}
+
+\begin{proof}
+Fix a minimum spanning tree $M$ of $T$ and a vertex $r$, and orient $M$ towards $r$. For $C\in\mathcal C(T)$ let $c_C$ be the vertex of $C$ closest to $r$ in $M$. It is unique, because $C$ spans a subtree of $M$ (proof of \cref{lem:exact:elong}), and every path of $M$ from $C$ to $r$ passes through $c_C$. Let $f_C$ be the numbers of (P1) for these centres.
+
+\emph{Elongation.} Let $C\in\mathcal C(T)$ with $\abs C\ge2$, $d=\mathrm{diam}\,C$, $D=D_C$ and $c=c_C$. If $d\le D$, (P1) and \eqref{eq:exact:doubling} with $1\le s_C\le d$ give $f_C\le C_P\Xi_c(D)/\Xi_c(d)\le C_P^2(d/s_C)^{\gamma_P}\Xi_c(D)/\Xi_c(s_C)$. If $d>D$, then $D<\infty$, and \eqref{eq:exact:doubling} with $s_C<D$ gives $1\le C_P(D/s_C)^{\gamma_P}\Xi_c(D)/\Xi_c(s_C)$, so again $f_C\le C_P^2(D/s_C)^{\gamma_P}\Xi_c(D)/\Xi_c(s_C)$. For singletons $f_C\le C_P\Xi_c(D_C)=C_P\Xi_c(D_C)/\Xi_c(s_C)$. By \cref{lem:exact:elong}(b),(c),
+\[
+\Pr_q(J_T(A))\le\prod_Cf_C\le C_P^{2(2\abs T-1)}e^{4\gamma_P\abs T}\prod_{C\in\mathcal C(T)}\frac{\Xi_{c_C}(D_C)}{\Xi_{c_C}(s_C)} .
+\]
+
+\emph{Telescoping.} Let $x\in T$. If $x=c_{C''}$ and $x\in C\subseteq C''$, then $c_C=x$, since $x$ is the vertex of $C''$ closest to $r$. So the clusters with centre $x$ form a chain $\{x\}=C^0\subsetneq C^1\subsetneq\dots\subsetneq C^k$ in which $C^{i}$ is the parent of $C^{i-1}$, and by \cref{lem:exact:elong}(a) $s_{C^i}=D_{C^{i-1}}$. Their factors telescope to $\Xi_x(D_{C^k})/\Xi_x(s_{\{x\}})=\Xi_x(D_{C^k})$. If $C^k=T$ then $x=r$ and the product is $\Xi_r(\infty)$. Otherwise let $P$ be the parent of $C^k$; its centre is not $x$, so $r\notin C^k$, and the first edge of the path of $M$ from $x$ to $r$ joins $x$ to $p(x)\notin C^k$. That path runs inside $P$ until it reaches $c_P$, so the edge $\{x,p(x)\}$ is an edge of $M_P$ between two children of $P$, and its length is $s_P=D_{C^k}$. Hence the product over $\mathcal C(T)$ is the weight of the oriented tree $M$, which is at most $\mathsf G(T)$.
+\end{proof}
+
+\begin{lemma}[Addition]\label{lem:exact:add}
+In a profile system with constants $(C_P,J,K)$, for every finite $T\subseteq W$ and $x\in W\setminus T$,
+\[
+\mathsf G(T\cup\{x\})\le K_{\rm a}\,\Xi_x(\mathrm{dist}(x,T))\,\mathsf G(T),\qquad K_{\rm a}=C_P^9,
+\]
+with $\mathrm{dist}(x,\emptyset)=\infty$. Consequently, for $X\subseteq W$ and distinct $u_1,\dots,u_j\in W\setminus X$,
+\[
+\mathsf G(X\cup\{u_1,\dots,u_j\})\le K_{\rm a}^j\,\mathsf G(X)\,\min_\sigma\prod_{i=1}^j\Xi_{u_{\sigma(i)}}\big(\mathrm{dist}(u_{\sigma(i)},X\cup\{u_{\sigma(1)},\dots,u_{\sigma(i-1)}\})\big),
+\]
+the minimum running over the permutations $\sigma$ of $\{1,\dots,j\}$.
+\end{lemma}
+
+\begin{proof}
+For $T=\emptyset$ this is the definition. Let $T\ne\emptyset$, and among the arborescences of largest weight on $T\cup\{x\}$ take one, $A^*$, of least total length $\sum_y\norm{y-p(y)}$.
+
+\emph{Degree.} Let $y_i\ne y_j$ be children of $x$ in $A^*$ with $\norm{y_i-y_j}<\norm{x-y_j}$. Making $y_i$ the parent of $y_j$ gives an arborescence, because the subtrees of distinct children are disjoint; it does not lower the weight, as $\Xi_{y_j}$ is nonincreasing, and it lowers the total length, contrary to the choice of $A^*$. Hence $\norm{y_i-y_j}\ge\max\{\norm{x-y_i},\norm{x-y_j}\}$ for any two children. Choose $z_i\in\Z^2$ lifting $y_i-x$ with $\norm{z_i}_\infty=\norm{y_i-x}$ (\cref{app:exact:setting}); then $z_i-z_j$ lifts $y_i-y_j$, so $\norm{z_i-z_j}_\infty\ge\norm{y_i-y_j}\ge\max\{\norm{z_i}_\infty,\norm{z_j}_\infty\}$. If $\norm{z_i}_\infty\le\norm{z_j}_\infty$, then
+\[
+\Big\Vert\frac{z_i}{\norm{z_i}_\infty}-\frac{z_j}{\norm{z_j}_\infty}\Big\Vert_\infty\ge\frac{\norm{z_i-z_j}_\infty}{\norm{z_i}_\infty}-\norm{z_j}_\infty\Big(\frac1{\norm{z_i}_\infty}-\frac1{\norm{z_j}_\infty}\Big)\ge1 .
+\]
+Split the unit sphere of $\norm\cdot_\infty$ in $\R^2$, the boundary of $[-1,1]^2$, into eight half-open segments of length one; two points of one segment are at distance less than one. So $x$ has $d\le8$ children.
+
+\emph{Re-attachment.} If $d=0$, then $x\ne r$, and $\mathrm{wt}(A^*)=\Xi_x(\norm{x-p(x)})\,\mathrm{wt}(A^*\setminus x)\le\Xi_x(\mathrm{dist}(x,T))\mathsf G(T)$. Let $d\ge1$, and order the children $y_1,\dots,y_d$ of $x$ so that $r_i=\norm{x-y_i}$ increases; $r_1\ge\mathrm{dist}(x,T)$. Build an arborescence $A'$ on $T$ by deleting $x$, making $y_1$ the parent of $y_j$ for $j\ge2$, and making $p(x)$ the parent of $y_1$ if $x\ne r$, or $y_1$ the root if $x=r$. For $j\ge2$, $\norm{y_j-y_1}\le2r_j$, so by (P2) the factor of $y_j$ changes by at most $C_P$. If $x\ne r$, let $s=\norm{x-p(x)}\ge\mathrm{dist}(x,T)$. If $s\ge r_1$, then $\norm{y_1-p(x)}\le2s$, and (P2) and (P3) (with $r=r_1$, $R=s$) give
+\[
+\frac{\mathrm{wt}(A^*)}{\mathrm{wt}(A')}\le C_P^{d-1}\frac{\Xi_x(s)\,\Xi_{y_1}(r_1)}{\Xi_{y_1}(\norm{y_1-p(x)})}\le C_P^d\frac{\Xi_x(s)\,\Xi_{y_1}(r_1)}{\Xi_{y_1}(s)}\le C_P^{d+1}\Xi_x(r_1).
+\]
+If $s<r_1$, then $\norm{y_1-p(x)}\le2r_1$ and the ratio is at most $C_P^d\Xi_x(s)$. If $x=r$, (P3) with $R=\infty$ gives the ratio $C_P^{d-1}\Xi_x(\infty)\Xi_{y_1}(r_1)/\Xi_{y_1}(\infty)\le C_P^d\Xi_x(r_1)$. In all cases $\mathrm{wt}(A^*)\le C_P^9\Xi_x(\mathrm{dist}(x,T))\mathsf G(T)$, as $\Xi_x$ is nonincreasing. The consequence follows by adding the points in the order $\sigma$, for every $\sigma$.
+\end{proof}
+
+\paragraph{Row sums.} In a profile system, put $b_s=\sum_{y\in W_s}\Xi_y(\infty)$ for a row $s$, and for a set $X\subseteq W$ with no point in row $s$ put $B_s(X)=\sum_{y\in W_s}\Xi_y(\mathrm{dist}(y,X))$, so that $B_s(\emptyset)=b_s$. For $x\in W$ outside row $s$ put $\Delta_s(x)=\sum_{y\in W_s}(\Xi_y(\norm{y-x})-\Xi_y(\infty))$. Let $\nu=\lceil\log_2n\rceil+1$ and $\mathcal D=\{2^i:0\le i<\nu\}$, so that every integer in $[1,n]$ lies in $[v,2v)$ for exactly one $v\in\mathcal D$. For $v\in\mathcal D$ put
+\[
+\Sigma_s(v)=\sum_{y\in W_s:\,r^*_y>v}\Xi_y(v),\qquad\Sigma^v_s(x)=\sum_{y\in W_s:\,r^*_y>v,\ \norm{y-x}<2v}\Xi_y(v),
+\]
+and put
+\[
+c_s(x)=2C_{\rm w}\sum_{v\in\mathcal D}v^{\beta-1}\,\Sigma_s(v)\Sigma^v_s(x),\qquad C_{\rm w}=\sum_{i\ge0}2^{-(\beta-1)i}.
+\]
+Each $\hat h(\tau;\cdot)$ is nonincreasing: both branches decrease, and at the switch $\hat h(\tau;\tau)=C_P\tau^{-\beta}>C_P(\tau+1)^{-\beta}=\hat h(\tau;\tau+1)$ if $1\le\tau<\infty$. So $\hat\Xi_s$ is nonincreasing, and $\hat\Xi_s(1)=JC_P\ge C_P$, as $\hat h(\tau;1)=C_P$ for every $\tau$. Let $\hat F_s(0)=0$ and $\hat F_s(k)=\sum_{i=1}^k\hat\Xi_s(i)$ for integers $k\ge1$, extend $\hat F_s$ linearly on each interval $[k-1,k]$, and put $\mathsf M_s=2\hat F_s(n)$. As its slopes are positive and nonincreasing, $\hat F_s$ is increasing and concave, and $\hat F_s(y)/y$ is nonincreasing on $(0,\infty)$. The terms $\hat g_y$ satisfy, for every row $s$,
+\begin{align}
+\sum_{y\in W_s}\hat g_y(v)&\le\tfrac{16}{13}KC_P\,v^{1-\beta}\qquad\text{for every integer }v\ge1,\label{eq:exact:F1}\\
+\sum_{y\in W_s}\hat g_y(d_y)&\le\tfrac{19}3KC_P=:E_\sigma\qquad\text{for all integers }d_y\ge1.\label{eq:exact:F2}
+\end{align}
+Indeed, $\hat g_y(v)\ne0$ only if $\sigma_y\le v-1$, and each value of $\sigma$ is taken by at most $K$ sites of the row, so the left side of \eqref{eq:exact:F1} is at most $KC_Pv^{-1}\sum_{i=1}^vi^{1-\beta}\le KC_Pv^{-1}\int_0^vx^{1-\beta}\,\dd x$, and $2-\beta=\frac{13}{16}$. And $\hat g_y(d)\ne0$ forces $d\ge\sigma_y+1$, and then $\hat g_y(d)\le C_P(\sigma_y+1)^{-\beta}$; as $\sum_{k\ge1}k^{-\beta}\le1+\int_1^\infty x^{-\beta}\,\dd x=\frac\beta{\beta-1}=\frac{19}3$, this gives \eqref{eq:exact:F2}.
+
+\begin{lemma}[Excess in one row]\label{lem:exact:rearr}
+In a profile system with constants $(C_P,J,K)$ put $C_{\rm e}=\frac{22}3C_P$, $\lambda_\sigma=1+\frac{19K}6$ and, for a row $s$ and an integer $p\ge1$, $\Upsilon_s(p)=2p\,\hat F_s\big(\frac{n+1}{2p}\big)$. For every row $s$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\sum_{u\in W_s\setminus Y}\big(\Xi_u(\mathrm{dist}(u,Y))-\Xi_u(\infty)\big)\le\lambda_\sigma\Upsilon_s(\abs Y)$ for every nonempty $Y\subseteq W_s$;
+\item $\Upsilon_s$ is nondecreasing, and $2C_P\le\Upsilon_s(p)\le p\,\mathsf M_s$;
+\item $\Upsilon_s(p)\le2JC_{\rm e}\,p\,\big(1+\log(1+\frac{n+1}{2p})\big)$;
+\item $\mathsf M_s\le C\big(1+\sum_{j=1}^J(\bar\tau_{s,j}+1)^{1-\beta}\log(2n)\big)$ with $C$ depending only on $(C_P,J)$, and $\mathsf M_s\le\frac{38}3JC_P$ if $\bar\tau_{s,j}=\infty$ for all $j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) With $m=(n+1)/(2p)$, $\Upsilon_s(p)=(n+1)\hat F_s(m)/m$, which is nondecreasing in $p$ because $\hat F_s(y)/y$ is nonincreasing in $y$. As $m\le(n+1)/2\le n$ and $\hat F_s$ is increasing, $\Upsilon_s(p)\le2p\hat F_s(n)=p\,\mathsf M_s$. And $\Upsilon_s(p)\ge\Upsilon_s(1)=2\hat F_s(\frac{n+1}2)\ge2\hat F_s(1)=2\hat\Xi_s(1)\ge2C_P$, as $\frac{n+1}2\ge1$.
+
+(a) Let $p=\abs Y$ and $m=(n+1)/(2p)$. For $u\in W_s\setminus Y$ let $d_u=\mathrm{dist}(u,Y)$, an integer $\ge1$, and $E_u=\Xi_u(d_u)-\Xi_u(\infty)$. If $d_u\ge r^*_u$, then $E_u=0$; otherwise (P4$^*$) gives $E_u\le\Xi_u(d_u)\le\hat\Xi_s(d_u)+\hat g_u(d_u)$. By \eqref{eq:exact:F2} the terms $\hat g_u(d_u)$ add up to at most $E_\sigma$, which is at most $\frac{E_\sigma}{2C_P}\Upsilon_s(p)=\frac{19K}6\Upsilon_s(p)$ by (b). It remains to bound $\sum_u\hat\Xi_s(d_u)$ by $\Upsilon_s(p)$. Let $a_k$ be the number of $u\in W_s\setminus Y$ with $d_u=k$. A site has at most two sites of its row at each distance $k\ge1$ (\cref{app:exact:setting}), whatever the shape of $W_s$; so $a_k\le2p$. Also $\sum_ka_k\le\abs{W_s}\le n+1=2pm$, and $\sum_u\hat\Xi_s(d_u)=\sum_{k\ge1}a_k\hat\Xi_s(k)$. Put $\theta_k=\min\{1,\max\{0,m-k+1\}\}$, $d_k=a_k-2p\theta_k$ and $k_0=\lceil m\rceil\ge1$. Then $\sum_k\theta_k=m$ and $\sum_k\theta_k\hat\Xi_s(k)=\hat F_s(m)$, as $\hat F_s$ is linear on $[k_0-1,k_0]$. For $k<k_0$ we have $\theta_k=1$, so $d_k\le0$, and $\hat\Xi_s(k)\ge\hat\Xi_s(k_0)$; for $k>k_0$ we have $\theta_k=0$, so $d_k\ge0$, and $\hat\Xi_s(k)\le\hat\Xi_s(k_0)$. So $d_k\hat\Xi_s(k)\le d_k\hat\Xi_s(k_0)$ for every $k$ (trivially for $k=k_0$), and
+\[
+\sum_kd_k\hat\Xi_s(k)\le\hat\Xi_s(k_0)\sum_kd_k=\hat\Xi_s(k_0)\Big(\sum_ka_k-2pm\Big)\le0,
+\]
+and $\sum_ka_k\hat\Xi_s(k)\le2p\sum_k\theta_k\hat\Xi_s(k)=2p\hat F_s(m)=\Upsilon_s(p)$.
+
+(c) For an integer $k\ge1$ and every $\tau$, using $(\tau+1)^{1-\beta}\le1$ and $\sum_{i\ge1}i^{-\beta}\le\frac{19}3$,
+\[
+\sum_{i=1}^k\hat h(\tau;i)\le C_P\Big(\sum_{i\ge1}i^{-\beta}+(\tau+1)^{1-\beta}\sum_{i=1}^ki^{-1}\Big)\le C_P\Big(\frac{19}3+1+\log k\Big)\le C_{\rm e}(1+\log k),
+\]
+so $\hat F_s(k)\le JC_{\rm e}(1+\log k)$. For real $y>0$, $\hat F_s(y)\le\hat F_s(\lceil y\rceil)$ and $\log\lceil y\rceil\le\log(1+y)$, so $\hat F_s(y)\le JC_{\rm e}(1+\log(1+y))$. Take $y=(n+1)/(2p)$.
+
+(d) The middle bound of the last display, with $k=n$ and summed over $j$, gives $\mathsf M_s=2\hat F_s(n)\le2C_P\sum_j(\frac{19}3+(\bar\tau_{s,j}+1)^{1-\beta}(1+\log n))$, which is at most $C(1+\sum_j(\bar\tau_{s,j}+1)^{1-\beta}\log(2n))$ since $\log(2n)\ge\log2$; if all $\bar\tau_{s,j}=\infty$, the second terms are absent and $\mathsf M_s\le\frac{38}3JC_P$.
+\end{proof}
+
+\begin{lemma}[Packing]\label{lem:exact:pack}
+In a profile system with constants $(C_P,J,K)$ there is $C$, depending only on $(C_P,J,K)$, such that for every row $s$, every $X\subseteq W$ with no point in row $s$, and every $x\in W$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $B_s(X)\le b_s+\sum_{x'\in X}\Delta_s(x')$;
+\item $B_s(X)^2\le2b_s^2+\sum_{x'\in X}c_s(x')$;
+\item $\sum_{s}c_s(x)\le Cn$ and $\sum_s\mathsf M_s\Delta_s(x)\le Cn$, the sums running over the rows $s$ other than that of $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By (P4$^*$), $\Xi_y(v)\le\hat\Xi_s(v)+\hat g_y(v)$ if $y\in W_s$ and $1\le v<r^*_y$. As in \cref{app:exact:setting}, in a row $s$ at distance $\delta=\abs{s-t}\ge1$ from the row $t$ of a site $x$, the sites $y$ with $\norm{y-x}=k$ number at most $2\delta+1$ if $k=\delta$, at most $2$ if $k>\delta$, and none if $k<\delta$; in the row of $x$ there are at most two at each distance $k\ge1$.
+
+(a) For $X\ne\emptyset$, $\Xi_y(\mathrm{dist}(y,X))=\max_{x'\in X}\Xi_y(\norm{y-x'})\le\Xi_y(\infty)+\sum_{x'\in X}(\Xi_y(\norm{y-x'})-\Xi_y(\infty))$.
+
+(b) For $y\in W_s$ let $d_y=\mathrm{dist}(y,X)\ge1$ and $E_y=\Xi_y(d_y)-\Xi_y(\infty)$. If $E_y>0$ then $d_y<r^*_y\le n$, so $d_y\in[v,2v)$ for one $v\in\mathcal D$, $r^*_y>v$ and $E_y\le\Xi_y(v)$. Let $b_s(v)$ be the sum of the $E_y$ with $d_y\in[v,2v)$. Then $b_s(v)\le\Sigma_s(v)$, and, charging each $y$ to one point $x'\in X$ with $\norm{y-x'}=d_y<2v$, $b_s(v)\le\sum_{x'\in X}\Sigma^v_s(x')$. By the Cauchy--Schwarz inequality over $\mathcal D$ with the weights $v^{\mp(\beta-1)/2}$, and $\sum_{v\in\mathcal D}v^{1-\beta}\le C_{\rm w}$,
+\[
+(B_s(X)-b_s)^2=\Big(\sum_vb_s(v)\Big)^2\le C_{\rm w}\sum_vv^{\beta-1}\,\Sigma_s(v)\sum_{x'\in X}\Sigma^v_s(x')=\frac12\sum_{x'\in X}c_s(x'),
+\]
+and $B_s(X)^2\le2b_s^2+2(B_s(X)-b_s)^2$.
+
+(c) Let $t$ be the row of $x$ and $v\in\mathcal D$, so $v<2n$. A row $s$ has fewer than $4v$ sites $y$ with $\norm{y-x}<2v$, and none if $\abs{s-t}\ge2v$. By (P4$^*$) and \eqref{eq:exact:F1},
+\[
+\Sigma_s(v)\le(n+1)\hat\Xi_s(v)+\tfrac{16}{13}KC_Pv^{1-\beta},\qquad\Sigma^v_s(x)\le\big(4v\hat\Xi_s(v)+\tfrac{16}{13}KC_Pv^{1-\beta}\big)\one\{\abs{s-t}<2v\}.
+\]
+Moreover $\hat\Xi_s(v)^2\le J\sum_j\hat h(\bar\tau_{s,j};v)^2$ and $\hat h(\tau;v)^2\le2C_P^2(v^{-2\beta}+(\tau+1)^{2-2\beta}v^{-2}\one\{\tau<v\})$. The fewer than $4v$ rows with $\abs{s-t}<2v$ lie in a set of fewer than $8n$ consecutive rows, so for each $j$ at most four of them have each finite value of $\bar\tau_{s,j}$. Hence, as $\beta<\frac32$ and $\sum_{k=1}^vk^{1-\beta}\le\frac{16}{13}v^{2-\beta}$, the sums over these rows satisfy
+\begin{align*}
+\sum_s\hat\Xi_s(v)^2&\le2JC_P^2\sum_j\Big(4v^{1-2\beta}+4v^{-2}\sum_{k=1}^vk^{2-2\beta}\Big)\le Cv^{1-2\beta},\\
+\sum_s\hat\Xi_s(v)&\le C_P\sum_j\Big(4v^{1-\beta}+4v^{-1}\sum_{k=1}^vk^{1-\beta}\Big)\le Cv^{1-\beta}.
+\end{align*}
+The product $\Sigma_s(v)\Sigma^v_s(x)$ has four terms, and their sums over $s$ are at most
+\[
+4(n+1)v\sum_s\hat\Xi_s(v)^2,\quad\tfrac{16}{13}KC_P(n+1)v^{1-\beta}\sum_s\hat\Xi_s(v),\quad\tfrac{64}{13}KC_Pv^{2-\beta}\sum_s\hat\Xi_s(v),\quad\big(\tfrac{16}{13}KC_P\big)^2v^{2-2\beta}\cdot4v .
+\]
+Each is at most $C(nv^{2-2\beta}+v^{3-2\beta})\le Cnv^{2-2\beta}$, as $v<2n$. So $\sum_s\Sigma_s(v)\Sigma^v_s(x)\le Cnv^{2-2\beta}$, and, as $v^{\beta-1}v^{2-2\beta}=2^{-(\beta-1)i}$ for $v=2^i$, $\sum_sc_s(x)\le2C_{\rm w}Cn\sum_{v\in\mathcal D}v^{1-\beta}\le2C_{\rm w}^2Cn$. For $\Delta_s(x)$: a term is nonzero only if $1\le\norm{y-x}<r^*_y\le n$, and then it is at most $\hat\Xi_s(\norm{y-x})+\hat g_y(\norm{y-x})$; by \eqref{eq:exact:F2} the second parts add up to at most $E_\sigma$. With $\delta=\abs{s-t}$, the counts above give $\Delta_s(x)=0$ for $\delta\ge n$ and, for $1\le\delta<n$,
+\[
+\Delta_s(x)\le(2\delta+1)\hat\Xi_s(\delta)+2\sum_{k=\delta+1}^{n}\hat\Xi_s(k)+E_\sigma\le C\Big(\delta^{1-\beta}+1+\sum_j(\bar\tau_{s,j}+1)^{1-\beta}\log(2n)\Big).
+\]
+By \cref{lem:exact:rearr}(d), with $\delta^{1-\beta}\le1$ in the cross terms and $(\sum_ja_j)^2\le J\sum_ja_j^2$ for $a_j=(\bar\tau_{s,j}+1)^{1-\beta}$, each such row has
+\[
+\mathsf M_s\Delta_s(x)\le C\Big(\delta^{1-\beta}+1+\sum_j(\bar\tau_{s,j}+1)^{1-\beta}\log(2n)+\sum_j(\bar\tau_{s,j}+1)^{2-2\beta}\log^2(2n)\Big),
+\]
+where the terms of $j$ with $\bar\tau_{s,j}=\infty$ vanish. There are at most two such rows for each $\delta$, so at most $2n$ in all; they lie in a set of fewer than $2n$ consecutive rows, so for each $j$ at most four of them have each finite value of $\bar\tau_{s,j}$. As $k\mapsto k^{1-\beta}$ and $k\mapsto k^{2-2\beta}$ are decreasing,
+\begin{align*}
+\sum_s\mathsf M_s\Delta_s(x)&\le C\Big(2\sum_{\delta=1}^n\delta^{1-\beta}+2n+4J\log(2n)\sum_{k=1}^{2n}k^{1-\beta}+4J\log^2(2n)\sum_{k=1}^{2n}k^{2-2\beta}\Big)\\
+&\le C\big(n+n^{2-\beta}\log(2n)+n^{3-2\beta}\log^2(2n)\big)\le Cn,
+\end{align*}
+since $2-\beta=\frac{13}{16}$ and $3-2\beta=\frac58$ are less than $1$.
+\end{proof}
+
+\begin{lemma}[One row]\label{lem:exact:row}
+In a profile system with constants $(C_P,J,K)$, let $\bar w(j)=C_{\rm t}^jw(j)$ for $j\ge2$, with $w(j)$ as in \cref{prop:exact:expand}, and for a row $s$ and $X\subseteq W$ with no point in row $s$ put
+\[
+\Psi_s(X)=\sum_{U\subseteq W_s,\ \abs U\ge2}\bar w(\abs U)\,e^{\abs U}\,\frac{\mathsf G(X\cup U)}{\mathsf G(X)} .
+\]
+There are $c_{\rm r},C_{\rm r}>0$, depending only on $(C_P,J,K)$, such that if $n+1\le c_{\rm r}N$, then
+\[
+\log\big(1+\Psi_s(X)\big)\le\frac{C_{\rm r}}N\big(B_s(X)^2+\mathsf M_sB_s(X)\big)
+\]
+for every row $s$ and every such $X$.
+\end{lemma}
+
+\begin{proof}
+Write $B=B_s(X)$, and let $\Psi^{(j)}$ be the part of $\Psi_s(X)$ with $\abs U=j$. By \cref{lem:exact:add}, bounding the minimum over $\sigma$ by the average, the sum over $j$-sets $U$ is at most $\bar w(j)e^jK_{\rm a}^j/j!$ times the sum, over ordered $j$-tuples $(u_1,\dots,u_j)$ of distinct sites of $W_s$, of $\prod_i\Xi_{u_i}(\mathrm{dist}(u_i,X\cup\{u_1,\dots,u_{i-1}\}))$. For a set $Y\subseteq W_s$ and $u\in W_s\setminus Y$, $\Xi_u$ is nonincreasing and both values below are at least $\Xi_u(\infty)$, so
+\begin{align*}
+\Xi_u(\mathrm{dist}(u,X\cup Y))&=\max\big\{\Xi_u(\mathrm{dist}(u,X)),\Xi_u(\mathrm{dist}(u,Y))\big\}\\
+&\le\Xi_u(\mathrm{dist}(u,X))+\big(\Xi_u(\mathrm{dist}(u,Y))-\Xi_u(\infty)\big).
+\end{align*}
+Summing over $u\in W_s\setminus Y$ and using \cref{lem:exact:rearr}(a), $\sum_u\Xi_u(\mathrm{dist}(u,X\cup Y))\le B+\lambda_\sigma\Upsilon_s(\abs Y)$ if $Y\ne\emptyset$, and $\le B$ if $Y=\emptyset$. Summing over $u_j$, then $u_{j-1}$, and so on, and using that $\Upsilon_s$ is nondecreasing (\cref{lem:exact:rearr}(b)), the tuple sum is at most
+\[
+B\prod_{i=2}^j\big(B+\lambda_\sigma\Upsilon_s(i-1)\big)\le B\big(B+\Upsilon_j\big)^{j-1}\le2^{j-2}B\big(B^{j-1}+\Upsilon_j^{j-1}\big),\qquad\Upsilon_j:=\lambda_\sigma\Upsilon_s(j-1)>0.
+\]
+
+By Legendre's duplication formula, $\Gamma(\frac{j+1}2)/j!=\sqrt\pi\,2^{-j}/\Gamma(\frac j2+1)$. With $c_0=C_{\rm t}eK_{\rm a}(16\pi^2/3)^{1/2}$ and $\Gamma(\frac j2+1)\ge(j/(2e))^{j/2}$ (since $\Gamma(y+1)\ge\int_y^\infty u^ye^{-u}\,\dd u\ge y^ye^{-y}$), we get
+\[
+\Psi^{(j)}\le\frac{z^j}{\Gamma(\frac j2+1)}+\frac B{\Upsilon_j}\,\hat y_j^{\,j},\qquad z=\frac{c_0B}{\sqrt N},\quad\hat y_j=c_0\Upsilon_j\Big(\frac{2e}{jN}\Big)^{1/2}.
+\]
+Since $\abs U\le\abs{W_s}\le n+1$, only $2\le j\le n+1$ occur, and then $p=j-1\in[1,n]$. As $\log t\le2(\sqrt t-1)$ for $t\ge1$, we have $1+\log(1+x)\le2\sqrt{1+x}$ for $x\ge0$; so by \cref{lem:exact:rearr}(c) and $j>p$, with $C'_{\rm e}=\lambda_\sigma JC_{\rm e}$,
+\[
+\frac{\Upsilon_j^2}j\le\frac{16C'^2_{\rm e}p^2}p\Big(1+\frac{n+1}{2p}\Big)=16C'^2_{\rm e}\Big(p+\frac{n+1}2\Big)\le24C'^2_{\rm e}(n+1).
+\]
+Put $c_{\rm r}=(192e\,c_0^2C'^2_{\rm e})^{-1}$. If $n+1\le c_{\rm r}N$, then $\hat y_j^2\le48e\,c_0^2C'^2_{\rm e}(n+1)/N\le\frac14$, so $\hat y_j^{\,j}\le2^{2-j}\hat y_j^2$. By \cref{lem:exact:rearr}(b), $\Upsilon_j\le\lambda_\sigma(j-1)\mathsf M_s$, so the second terms add up to at most
+\[
+\sum_{j\ge2}\frac B{\Upsilon_j}\,2^{2-j}\hat y_j^2=\sum_{j\ge2}2^{2-j}\,\frac{2e\,c_0^2B\,\Upsilon_j}{jN}\le\frac{2e\lambda_\sigma c_0^2B\mathsf M_s}N\sum_{j\ge2}2^{2-j}=\frac{4e\lambda_\sigma c_0^2B\mathsf M_s}N.
+\]
+For the first terms, split $j$ into even values $2k$ and odd values $2k+1$, $k\ge1$. Since $\Gamma(k+\frac32)/k!=\sqrt\pi(2k+1)!!/(2\cdot(2k)!!)\ge\sqrt\pi/2$,
+\[
+\sum_{j\ge2}\frac{z^j}{\Gamma(\frac j2+1)}\le\sum_{k\ge1}\frac{z^{2k}}{k!}\Big(1+\frac{2z}{\sqrt\pi}\Big)=(e^{z^2}-1)\Big(1+\frac{2z}{\sqrt\pi}\Big)\le2(e^{z^2}-1)e^{z^2}\le2(e^{2z^2}-1),
+\]
+using $2z/\sqrt\pi\le z^2+1/\pi$. Since $1+2(e^{2z^2}-1)\le e^{4z^2}$ and $\log(1+a+b)\le\log(1+a)+b$ for $a,b\ge0$,
+\[
+\log(1+\Psi_s(X))\le4z^2+\frac{4e\lambda_\sigma c_0^2B\mathsf M_s}N\le\frac{4e\lambda_\sigma c_0^2}N\big(B^2+\mathsf M_sB\big),
+\]
+which is the claim with $C_{\rm r}=4e\lambda_\sigma c_0^2$.
+\end{proof}
+
+\begin{proposition}[Transfer for a profile system]\label{prop:exact:transfer}
+\begin{enumerate}[label=(\roman*),nosep]
+\item There is $c_{\rm T}>0$, depending only on $(C_P,J,K)$, such that for every profile system with constants $(C_P,J,K)$ and $n+1\le c_{\rm T}N$,
+\[
+\abs{\Pr^{\rm ex}(A)-\Pr_q(A)}\le\tfrac12\big(e^\Phi-1\big),\qquad\Phi=\frac{C_{\rm r}}N\sum_{s=s_1}^{s_2}\big(2b_s^2+\mathsf M_sb_s\big),
+\]
+where $C_{\rm r}$ is the constant of \cref{lem:exact:row}.
+\item Let $c_{\rm T}$ be the constant of (i) for $(C_P,1,1)$. There is $C_{\rm T}>0$, depending only on $C_P$, such that for every profile system with constant $C_P$ that satisfies (P5) and has $n+1\le c_{\rm T}N$,
+\[
+\abs{\Pr^{\rm ex}(A)-\Pr_q(A)}\le C_{\rm T}\,\frac{h+h^{5/8}\log^2(2n)}N ;
+\]
+in particular the error is at most $2C_{\rm T}h/N$ if $h\ge\log^{16/3}(2n)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $c_{\rm r},C_{\rm r}$ be the constants of \cref{lem:exact:row} and $C$ that of \cref{lem:exact:pack}, for $(C_P,J,K)$, and put $\kappa=C_{\rm r}$. By \cref{lem:exact:pack}(c), $\sigma_0:=\frac1N\sup_{x\in W}\sum_s(c_s(x)+\mathsf M_s\Delta_s(x))\le2Cn/N$, where the sum runs over the rows other than that of $x$. Put $c_{\rm T}=\min\{c_{\rm r},(2C_{\rm r}C)^{-1}\}$. Then $n+1\le c_{\rm T}N$ gives the hypothesis of \cref{lem:exact:row} and $\kappa\sigma_0\le1$.
+
+For $s_1\le t\le s_2+1$ put $\phi_s=\frac{C_{\rm r}}N(2b_s^2+\mathsf M_sb_s)$, $\Phi_t=\sum_{s\ge t}\phi_s$ and $g_t(x)=\sum_{s\ge t}(c_s(x)+\mathsf M_s\Delta_s(x))$ for $x$ in a row below $t$. For $X\subseteq W$ contained in the rows below $t$ let
+\[
+Z_t(X)=\sum_{U_t,\dots,U_{s_2}}\ \prod_{s=t}^{s_2}\bar w(\abs{U_s})\ \frac{\mathsf G(X\cup U_t\cup\dots\cup U_{s_2})}{\mathsf G(X)},
+\]
+the sum running over $U_s\subseteq W_s$ with $\abs{U_s}\ne1$, and $\bar w(0)=1$. We claim that
+\[
+Z_t(X)\le\exp\Big(\Phi_t+\frac\kappa N\sum_{x\in X}g_t(x)\Big).
+\]
+For $t=s_2+1$ both sides equal $1$. Let $t\le s_2$ and assume the claim for $t+1$. Splitting off $U=U_t$, using the claim for $Z_{t+1}(X\cup U)$ and $g_{t+1}(u)\le N\sigma_0$ for $u\in U$,
+\[
+Z_t(X)\le\exp\Big(\Phi_{t+1}+\frac\kappa N\sum_{x\in X}g_{t+1}(x)\Big)\Big(1+\sum_{\abs U\ge2}\bar w(\abs U)e^{\kappa\sigma_0\abs U}\frac{\mathsf G(X\cup U)}{\mathsf G(X)}\Big),
+\]
+and the last factor is at most $1+\Psi_t(X)$. By \cref{lem:exact:row} and \cref{lem:exact:pack}(a),(b),
+\[
+\log(1+\Psi_t(X))\le\frac{C_{\rm r}}N\Big(2b_t^2+\sum_{x\in X}c_t(x)+\mathsf M_tb_t+\mathsf M_t\sum_{x\in X}\Delta_t(x)\Big)=\phi_t+\frac\kappa N\sum_{x\in X}\big(c_t(x)+\mathsf M_t\Delta_t(x)\big),
+\]
+which is the claim for $t$.
+
+By \eqref{eq:exact:X} with $V=W$ and \cref{lem:exact:tele},
+\[
+\abs{\Pr^{\rm ex}(A)-\Pr_q(A)}\le\frac12\sum_{T\in\mathcal T(W)}\prod_t\bar w(\abs{T_t})\,\mathsf G(T)=\frac12\big(Z_{s_1}(\emptyset)-1\big)\le\frac12\big(e^{\Phi_{s_1}}-1\big),
+\]
+and $\Phi_{s_1}=\Phi$.
+
+(ii) A profile system with constant $C_P$ has constants $(C_P,1,1)$, so (i) applies. By (P5) and \cref{lem:exact:rearr}(d), $2b_s^2+\mathsf M_sb_s\le C(1+(\bar\tau_s+1)^{2-2\beta}\log^2(2n))$, without the second term if $\bar\tau_s=\infty$. Each finite value of $\bar\tau_s$ is taken by at most four rows, $2-2\beta=-\frac38$, and $k\mapsto k^{-3/8}$ is decreasing, so $\sum_s(\bar\tau_s+1)^{2-2\beta}\le4\sum_{k=1}^hk^{-3/8}\le4\int_0^hx^{-3/8}\,\dd x=\frac{32}5h^{5/8}$, and $\Phi_{s_1}\le C_{\rm T}(h+h^{5/8}\log^2(2n))/N$ for a constant $C_{\rm T}$ depending only on $C_P$. If $\Phi_{s_1}\le1$, then $\frac12(e^{\Phi_{s_1}}-1)\le\Phi_{s_1}$; otherwise $\abs{\Pr^{\rm ex}(A)-\Pr_q(A)}\le1<\Phi_{s_1}$. Finally, $h^{5/8}\log^2(2n)\le h$ if $h\ge\log^{16/3}(2n)$.
+\end{proof}
+
+\begin{lemma}[Transfer with a prefactor]\label{lem:exact:transfer-K}
+Let the data of a profile system with constant $C_P$ satisfy (P2)--(P5) and, in place of (P1), the following condition for some $\mathsf K>0$:
+\begin{enumerate}[label=(P1$'$),nosep]
+\item for every finite nonempty $T\subseteq W$ and every choice of $c_C\in C$, $C\in\mathcal C(T)$, there are numbers $f_C>0$ with $\Pr_q(J_T(A))\le\mathsf K\prod_{C\in\mathcal C(T)}f_C$, $f_C\le C_P$, and $f_C\le C_P\,\Xi_{c_C}(D_C)/\Xi_{c_C}(\mathrm{diam}\,C)$ whenever $\mathrm{diam}\,C\le D_C$.
+\end{enumerate}
+Let $c_{\rm T},C_{\rm T}$ be the constants of \cref{prop:exact:transfer}(ii) for $C_P$. If $n+1\le c_{\rm T}N$ and $\Phi^*:=C_{\rm T}(h+h^{5/8}\log^2(2n))/N\le1$, then
+\[
+\abs{\Pr^{\rm ex}(A)-\Pr_q(A)}\le\mathsf K\,\Phi^* .
+\]
+\end{lemma}
+
+\begin{proof}
+The proof of \cref{lem:exact:tele} uses (P1) only through the inequality $\Pr_q(J_T(A))\le\prod_Cf_C$ and the bounds on the $f_C$; under (P1$'$) it gives $\Pr_q(J_T(A))\le\mathsf K\,C_{\rm t}^{\abs T}\mathsf G(T)$. The rest of the proof of \cref{prop:exact:transfer} concerns $\mathsf G$ only and uses (P2)--(P5). So \eqref{eq:exact:X} gives $\abs{\Pr^{\rm ex}(A)-\Pr_q(A)}\le\mathsf K\cdot\frac12\big(Z_{s_1}(\emptyset)-1\big)\le\mathsf K\cdot\frac12\big(e^{\Phi_{s_1}}-1\big)$ with $\Phi_{s_1}\le\Phi^*\le1$, and $\frac12(e^\Phi-1)\le\Phi$ for $0\le\Phi\le1$.
+\end{proof}
+
+\section{Annuli around clusters}\label{app:exact:annuli}
+
+The bounds (P1) for crossing and annulus events come from families of annuli placed around the clusters of $\mathcal C(T)$: a full annulus around the centre of each cluster, and, for clusters close to a horizontal line of the domain, a half annulus around the projection of the centre on that line. This subsection collects what the two cases have in common.
+
+\begin{lemma}[Disjointness]\label{lem:exact:disjoint}
+Let $T$ be finite and nonempty, and let $c_C\in C$ for $C\in\mathcal C(T)$. For each $C$ let $Q_C\subseteq S_{b_C}(c_C)\setminus\mathring S_{2\,\mathrm{diam}\,C}(c_C)$ with $b_C\le D_C/3$. For each $C$ in a subfamily $\mathcal C^{\rm h}\subseteq\mathcal C(T)$ let moreover $w_C$ be a site with $\tau_C:=\norm{w_C-c_C}\le D_C/6$, and $Q^{\rm h}_C\subseteq S_{b^{\rm h}_C}(w_C)\setminus\mathring S_{a^{\rm h}_C}(w_C)$ with $a^{\rm h}_C=2\,\mathrm{diam}\,C+2\tau_C+1$ and $b^{\rm h}_C\le D_C/6$; assume $b_C\le\tau_C$ if $C\in\mathcal C^{\rm h}$ and $Q_C\ne\emptyset$. Then the sets $Q_C$, $C\in\mathcal C(T)$, and $Q^{\rm h}_C$, $C\in\mathcal C^{\rm h}$, are pairwise disjoint.
+\end{lemma}
+
+\begin{proof}
+All these sets lie in $S_{D_C/3}(c_C)$: $Q_C$ because $b_C\le D_C/3$, and $Q^{\rm h}_C$ because $\tau_C+b^{\rm h}_C\le D_C/3$. If $Q_C\ne\emptyset$ and $C\in\mathcal C^{\rm h}$, then $Q_C\subseteq S_{\tau_C+b_C}(w_C)\subseteq S_{2\tau_C}(w_C)$, which lies in the hole $\mathring S_{a^{\rm h}_C}(w_C)$ of $Q^{\rm h}_C$. Let $C\ne C'$. By laminarity they are nested or disjoint. If $C\subsetneq C'$, any $x\in C'\setminus C$ gives $D_C\le\norm{x-c_C}\le\mathrm{diam}\,C'$, and $\norm{c_C-c_{C'}}\le\mathrm{diam}\,C'$, so $S_{D_C/3}(c_C)\subseteq S_{\frac43\mathrm{diam}\,C'}(c_{C'})$. Since $\abs{C'}\ge2$, $\mathrm{diam}\,C'\ge1$, and this set lies in the hole $\mathring S_{2\,\mathrm{diam}\,C'}(c_{C'})$ of $Q_{C'}$ and in the hole $\mathring S_{a^{\rm h}_{C'}}(w_{C'})$ of $Q^{\rm h}_{C'}$, as $\frac43\mathrm{diam}\,C'+\tau_{C'}<a^{\rm h}_{C'}$. If $C\cap C'=\emptyset$, then neither is $T$, $c_{C'}\notin C$ gives $\norm{c_C-c_{C'}}\ge D_C$, and likewise $\norm{c_C-c_{C'}}\ge D_{C'}$; so $\norm{c_C-c_{C'}}>D_C/3+D_{C'}/3$ and $S_{D_C/3}(c_C)\cap S_{D_{C'}/3}(c_{C'})=\emptyset$.
+\end{proof}
+
+For integers $\tilde\rho,\tau,m\ge0$ define, for $r\in\{0,1,2,\dots\}\cup\{\infty\}$,
+\begin{equation}\label{eq:exact:profile}
+\Xi(r)=\pi_4(\min\{r,\tilde\rho\})\,\zeta(r),\qquad\zeta(r)=\frac{\tau+1}{\kappa(r)},\qquad\kappa(r)=\max\{\tau+1,\min\{r,m\}\}.
+\end{equation}
+$\Xi$ is nonincreasing, takes values in $(0,1]$, and $\Xi(0)=1$; if $m=0$ then $\zeta\equiv1$.
+
+\begin{lemma}[One cluster]\label{lem:exact:factor}
+Let $\Xi$ be as in \eqref{eq:exact:profile}, and let $d\ge0$ be an integer and $D\in\{d,d+1,\dots\}\cup\{\infty\}$. Put $b=\min\{\lfloor D/3\rfloor,\tilde\rho-1\}$, and $F_4=C_A\pi_4(2d,b)$ if $2d<b$, $F_4=1$ otherwise. If $6\tau\le D$ and $m\ge1$, let $a^{\rm h}=2d+2\tau+1$, let $b^{\rm h}$ be an integer with $b^{\rm h}\ge\min\{D,m\}/6-1$, and put $F_{\rm h}=C_Ha^{\rm h}/b^{\rm h}$ if $a^{\rm h}<b^{\rm h}$ and $F_{\rm h}=1$ otherwise; in all other cases put $F_{\rm h}=1$. Then $F_4\le C_A$, $F_{\rm h}\le C_H$, and
+\[
+F_4F_{\rm h}\le C_F\,\frac{\Xi(D)}{\Xi(d)},\qquad C_F=48\,C_AC_HC_{\rm qm}C_Q^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The first two bounds are clear. We show $F_4\le C_AC_{\rm qm}C_Q^2\,\pi_4(\min\{D,\tilde\rho\})/\pi_4(\min\{d,\tilde\rho\})$ and $F_{\rm h}\le48C_H\,\zeta(D)/\zeta(d)$. Put $u=\min\{d,\tilde\rho\}\le v=\min\{D,\tilde\rho\}$. If $b=\lfloor D/3\rfloor$ then $D\le3b+2$, and otherwise $\tilde\rho=b+1$; so $v\le3b+2$ whenever $b\ge0$, and $b\le v$.
+
+\emph{Four-arm factor.} Let $2d<b$. Then $d<\tilde\rho$, so $u=d$. If $d=0$, $F_4=C_A\pi_4(b)\le C_AC_Q\pi_4(v)$ by \cref{lem:exact:bern}(ii). If $d\ge1$, \cref{lem:exact:bern}(iii),(ii) give $\pi_4(2d,b)\le C_{\rm qm}\pi_4(b)/\pi_4(2d)\le C_{\rm qm}C_Q^2\pi_4(v)/\pi_4(d)$. Let $2d\ge b$, so $F_4=1$. If $u=v$ the ratio is $1$. Otherwise $\tilde\rho\ge1$ (if $\tilde\rho=0$ then $u=v=0$), so $b\ge0$, $d<\tilde\rho$, $u=d$, and $d<v\le3b+2\le6d+2$. Two applications of \cref{lem:exact:bern}(ii), from $d$ to $\min\{v,4d+6\}$ and then to $v\le16d+30$, give $\pi_4(d)\le C_Q^2\pi_4(v)$.
+
+\emph{Half factor.} Put $m_D=\min\{D,m\}$. If $m_D\le\tau+1$, then $\zeta(D)=\zeta(d)=1$ and $F_{\rm h}\le C_H$. Let $m_D>\tau+1$; then $m\ge1$, and $\zeta(D)/\zeta(d)=\kappa(d)/m_D$. If $d\ge m_D$ this ratio is at least $1$. Let $d<m_D$; then $\kappa(d)=\max\{\tau+1,d\}\ge(d+\tau+1)/2$. If $6\tau>D$, then $F_{\rm h}=1$ and $\kappa(d)/m_D\ge(\tau+1)/D\ge\frac16$. Let $6\tau\le D$. If $m_D<12$, then $\kappa(d)/m_D\ge\frac1{12}$. If $m_D\ge12$, then $b^{\rm h}\ge m_D/12$; when $a^{\rm h}<b^{\rm h}$, $F_{\rm h}\le12C_Ha^{\rm h}/m_D\le24C_H(d+\tau+1)/m_D\le48C_H\kappa(d)/m_D$, and when $a^{\rm h}\ge b^{\rm h}$, $F_{\rm h}=1$ and $\kappa(d)/m_D\ge a^{\rm h}/(4m_D)\ge\frac1{48}$. In all cases $F_{\rm h}\le48C_H\zeta(D)/\zeta(d)$.
+\end{proof}
+
+\begin{lemma}[Profiles]\label{lem:exact:profile}
+For sites $x$ let $\tilde\rho_x,\tau_x,m_x\ge0$ be integers, and let $\Xi_x$ and $\kappa_x$ be defined by \eqref{eq:exact:profile} with these parameters.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\Xi_x(2r)\ge\Xi_x(r)/(2C_Q)$ for every integer $r\ge0$.
+\item Let $1\le r\le R\le\infty$ and $\abs{\tilde\rho_x-\tilde\rho_y}\le r$. Assume that (b1) $\abs{\tau_x-\tau_y}\le r$ and $\abs{m_x-m_y}\le r$, or that (b2) $\kappa_x(R)\le8\kappa_x(r)$ and $\kappa_y(R)\le8\kappa_y(r)$. Then $\Xi_x(R)/\Xi_x(r)\le8C_Q^2\,\Xi_y(R)/\Xi_y(r)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\min\{r,\tilde\rho\}\le\min\{2r,\tilde\rho\}\le2\min\{r,\tilde\rho\}$, so \cref{lem:exact:bern}(ii) gives $\pi_4(\min\{2r,\tilde\rho\})\ge\pi_4(\min\{r,\tilde\rho\})/C_Q$; and $\kappa(2r)\le2\kappa(r)$.
+
+(b) Write $\Xi_x(R)/\Xi_x(r)=p_x/g_x$ with $p_x=\pi_4(\min\{R,\tilde\rho_x\})/\pi_4(\min\{r,\tilde\rho_x\})\le1$ and $g_x=\kappa_x(R)/\kappa_x(r)\ge1$, and likewise for $y$. We first show $p_x\le C_Q^2p_y$. If $\tilde\rho_x\le r$, then $p_x=1$ and $\tilde\rho_y\le2r$, so $p_y=1$ or $p_y\ge\pi_4(2r)/\pi_4(r)\ge1/C_Q$. If $\tilde\rho_x\ge4r$, then $\tilde\rho_y\in[\frac34\tilde\rho_x,\frac54\tilde\rho_x]$ and $\tilde\rho_y>r$, so $p_x=\pi_4(\min\{R,\tilde\rho_x\})/\pi_4(r)$ and $p_y=\pi_4(\min\{R,\tilde\rho_y\})/\pi_4(r)$; if $\min\{R,\tilde\rho_y\}>\min\{R,\tilde\rho_x\}$, the latter equals $\tilde\rho_x$ and the former is at most $\frac54\tilde\rho_x$, and \cref{lem:exact:bern}(ii) gives $p_x\le C_Qp_y$. If $r<\tilde\rho_x<4r$, then $p_x\le1$ and $\tilde\rho_y<5r$, so $p_y=1$ or $p_y\ge\pi_4(5r)/\pi_4(r)\ge C_Q^{-2}$.
+
+It remains to show $g_y\le8g_x$. Under (b2), $g_y\le8\le8g_x$. Under (b1) we show $g_y\ge g_x/4$; the hypotheses are symmetric in $x$ and $y$, so also $g_x\ge g_y/4$. As $\kappa$ is $1$-Lipschitz in $(\tau,m)$ for the maximum of the two coordinate differences, $\abs{\kappa_x(s)-\kappa_y(s)}\le r$ for every $s$. If $m_x\le r$, then $g_x=1\le g_y$. Otherwise $\kappa_x(r)\ge r$, so $\kappa_y(r)\le\kappa_x(r)+r\le2\kappa_x(r)$. If $\kappa_x(R)\ge2r$, then $\kappa_y(R)\ge\kappa_x(R)/2$ and $g_y\ge g_x/4$. If $\kappa_x(R)<2r$, then $g_x<2\le2g_y$. Altogether $\Xi_x(R)/\Xi_x(r)=(p_x/p_y)(g_y/g_x)\,\Xi_y(R)/\Xi_y(r)\le8C_Q^2\,\Xi_y(R)/\Xi_y(r)$.
+\end{proof}
+
+\section{Crossing events}\label{app:exact:crossing}
+
+\paragraph{Setting.} Let $q=m/N\in[\frac14,\frac34]$ and $\ell=L_*(q)$. Let $P=[a_1,a_2]\times[b_1,b_2]$ be a parallelogram contained in the lift of a set of at most $N/64$ consecutive columns, with $n=a_2-a_1\ge1$ and $H=b_2-b_1\ge1$; it has $h=H+1$ rows of $n+1$ sites. Let $A$ be the event that $P$ has an open left--right crossing, or the event that it has an open top--bottom crossing. For $x\in P$ put $\tau_x=\min\{x_2-b_1,b_2-x_2\}$, $\eta_x=\min\{x_1-a_1,a_2-x_1\}$ and $\rho_x=\min\{\tau_x,\eta_x\}$. Let $w_x=(x_1,b_1)$ and $\Pi_x=\{t\ge b_1\}$ if $\tau_x=x_2-b_1$, and $w_x=(x_1,b_2)$ and $\Pi_x=\{t\le b_2\}$ otherwise. Then $\norm{x-w_x}=\tau_x$, $S_r(x)\subseteq P$ if and only if $r\le\rho_x$, every site of a side of $P$ is at norm at least $\rho_x$ from $x$, and $\tau,\eta,\rho$ are $1$-Lipschitz for $\norm\cdot$.
+
+\begin{lemma}[Annuli for crossings]\label{lem:exact:annuli}
+Let $T\subseteq P$ be finite and nonempty. A \emph{full annulus} for $T$ is $(c;a,b)$ with $c\in P$ and integers $0\le a<b\le\min\{\rho_c-1,\ell\}$, such that $T\cap\mathring S_a(c)\ne\emptyset$ if $a\ge1$, $c\in T$ if $a=0$, and $Q=S_b(c)\setminus\mathring S_a(c)$ (for $a=0$: $Q=S_b(c)\setminus\{c\}$) contains no point of $T$. A \emph{half annulus} for $T$ is $(w,\Pi;a,b)$ with $w$ on the line $\{t=b_1\}$ or $\{t=b_2\}$, $\Pi$ the closed half-plane bounded by this line that contains $P$, and integers $1\le a<b\le\min\{H-1,\ell\}$ with $a_1+b+1\le w_1\le a_2-b-1$, such that $T\cap\mathring S_a(w)\ne\emptyset$ and $Q=\Pi\cap(S_b(w)\setminus\mathring S_a(w))$ contains no point of $T$. For every family of full and half annuli for $T$ whose sets $Q$ are pairwise disjoint,
+\[
+\Pr_q(J_T(A))\le\prod_{\rm full}C_A\pi_4(a,b)\prod_{\rm half}C_H\frac ab .
+\]
+\end{lemma}
+
+\begin{proof}
+Every set $Q$ lies in $P$. Let $\omega\in J_T(A)$, a configuration of the flags off $T$, and $u\in T$. Since $A$ is increasing, there is a configuration $\omega^{(u)}$ that agrees with $\omega$ off $T$ and in which $u$ is pivotal for $A$: $\omega^{(u)+}\in A\not\ni\omega^{(u)-}$, where $\omega^{(u)\pm}$ is $\omega^{(u)}$ with $u$ open, resp.\ closed. Let $\gamma$ be a self-avoiding open crossing of $P$ in $\omega^{(u)+}$ in the direction of $A$; it contains $u$, since otherwise it would be open in $\omega^{(u)-}$. By \cref{ext:planar}(a), applied to $\omega^{(u)-}$ or to the complementary colouring, $\omega^{(u)-}$ has a closed crossing of $P$ in the other direction; take a self-avoiding one, $\delta$. By \cref{ext:planar}(a), $\gamma$ and $\delta$ share a site; it is open in $\omega^{(u)+}$ and closed in $\omega^{(u)-}$, so it is $u$. Removing $u$ splits $\gamma$ and $\delta$ into at most four paths that start at neighbours of $u$, end on the four sides of $P$, lie in $P$, avoid $u$ and are pairwise disjoint: the two pieces of $\gamma$ are open, the two pieces of $\delta$ closed, in $\omega^{(u)}$. A piece is nonempty if $u$ is not on the side at which it ends.
+
+\emph{Full annulus $(c;a,b)$.} Take $u\in T\cap\mathring S_a(c)$, or $u=c$ if $a=0$. Since $\rho$ is $1$-Lipschitz and $\rho_c\ge b+1\ge a+2$, $\rho_u\ge2$, so $u$ lies on no side and the four pieces are nonempty. They start at norm at most $\max\{a,1\}$ from $c$ and end at norm at least $\rho_c\ge b+1$ from $c$. Since the norm changes by at most one at each step, the part of each piece from its last visit to $S_a(c)$ before its first visit to $\partial S_b(c)$ (for $a=0$: its initial part up to its first visit to $\partial S_b(c)$) joins $\partial S_a(c)$ to $\partial S_b(c)$ in $Q$. So $\mathcal A_4(c;a,b)$ occurs in $\omega^{(u)}$. It depends only on the flags of $Q$, and $Q\cap T=\emptyset$, so it occurs in $\omega$.
+
+\emph{Half annulus $(w,\Pi;a,b)$.} Say $w$ lies on $\{t=b_1\}$; the other case is the same with the top and bottom sides exchanged. Take $u\in T\cap\mathring S_a(w)$. Then $u$ lies on neither vertical side, which are at horizontal distance at least $b+1$ from $w$, and not on the top side, since $u_2-b_1<a<b\le H-1$. So the pieces ending on the left, right and top sides are nonempty. They are pairwise disjoint, lie in $P\subseteq\Pi$, are monochromatic, and are not all of one colour: in the left--right case the left and right pieces are open and the top piece is closed, in the top--bottom case the top piece is open and the other two are closed. They start at norm at most $a$ from $w$ and end at norm at least $b+1$, as the vertical sides are at horizontal distance at least $b+1$ from $w$ and the top side is at vertical distance $H\ge b+1$. Cutting them as before gives $H(w,\Pi;a,b)$ in $\omega^{(u)}$, hence in $\omega$.
+
+So $J_T(A)$ is contained in the intersection of the events of the annuli. They depend on the flags of the pairwise disjoint sets $Q$, so they are independent under $\Pr_q$, and \cref{lem:exact:bern}(i) bounds their probabilities; all radii are at most $\ell=L_*(q)$.
+\end{proof}
+
+\begin{lemma}[Annuli around clusters, crossings]\label{lem:exact:hier}
+Let $T\subseteq P$ be finite and nonempty, and let $c_C\in C$ for $C\in\mathcal C(T)$. Write $c=c_C$, $d=\mathrm{diam}\,C$, $D=D_C$, and put $b_C=\min\{\lfloor D/3\rfloor,\min\{\rho_c,\ell\}-1\}$. For $C$ with $6\tau_c\le D$ put $a^{\rm h}_C=2d+2\tau_c+1$ and $b^{\rm h}_C=\min\{\lfloor D/6\rfloor,\eta_c-1,H-1,\ell\}$. Then
+\[
+\Pr_q(J_T(A))\le\prod_{C\in\mathcal C(T)}F_4(C)\prod_{C:\,6\tau_c\le D_C}F_{\rm h}(C),
+\]
+where $F_4(C)=C_A\pi_4(2d,b_C)$ if $2d<b_C$ and $F_4(C)=1$ otherwise, and $F_{\rm h}(C)=C_Ha^{\rm h}_C/b^{\rm h}_C$ if $a^{\rm h}_C<b^{\rm h}_C$ and $F_{\rm h}(C)=1$ otherwise.
+\end{lemma}
+
+\begin{proof}
+Take the full annuli $(c_C;2d,b_C)$ with $2d<b_C$ and the half annuli $(w_{c_C},\Pi_{c_C};a^{\rm h}_C,b^{\rm h}_C)$ with $6\tau_{c_C}\le D_C$ and $a^{\rm h}_C<b^{\rm h}_C$. The radius conditions of \cref{lem:exact:annuli} hold by the choice of $b_C$ and $b^{\rm h}_C$; for the half annuli note that $w_1=c_1$ and that the vertical sides are at horizontal distance at least $\eta_c\ge b^{\rm h}_C+1$ from $w_{c_C}$. Points of $C$ are at norm at most $d$ from $c_C$, which is less than $2d$ if $d\ge1$; points of $T\setminus C$ are at norm at least $D>b_C$. So $(c_C;2d,b_C)$ is a full annulus for $T$. For the half annulus, $c_C\in T\cap\mathring S_{a^{\rm h}_C}(w_{c_C})$, points of $C$ are at norm at most $d+\tau_c<a^{\rm h}_C$ from $w_{c_C}$, and points of $T\setminus C$ at norm at least $D-\tau_c\ge\frac56D>b^{\rm h}_C$. The sets $Q$ are pairwise disjoint by \cref{lem:exact:disjoint}: $b_C\le D/3$, $\tau_c\le D/6$ and $b^{\rm h}_C\le D/6$ when a half annulus is present, and then $b_C\le\rho_c-1\le\tau_c$. Apply \cref{lem:exact:annuli}.
+\end{proof}
+
+\begin{theorem}[Transfer for crossings]\label{thm:exact:crossing}
+For every $K_1\ge1$ there are $c_X,C_X>0$, depending only on $K_1$, such that the following holds in the setting of this subsection. If $n\le K_1\min\{H,L_*(q)\}$ and $n+1\le c_XN$, then
+\[
+\abs{\Pr^{\rm ex}(A)-\Pr_q(A)}\le C_X\,\frac{h+h^{5/8}\log^2(2n)}N .
+\]
+\end{theorem}
+
+\begin{proof}
+Note $\ell\ge n/K_1>0$, so $\ell\ge1$. For $x\in P$ let $\tilde\rho_x=\min\{\rho_x,\ell\}$, $m_x=\min\{\eta_x,H,\ell\}$, let $\Xi_x$ be defined by \eqref{eq:exact:profile} with the parameters $\tilde\rho_x,\tau_x,m_x$, and let $r^*_x=\max\{m_x,1\}\le n$. Since $\tau_x\le H$, $\tilde\rho_x\le m_x$; so $\Xi_x$ is constant on $[m_x,\infty]$, and if $m_x=0$ then $\tilde\rho_x=0$ and $\Xi_x\equiv1$. For a row $s$ of $P$ let $\bar\tau_s$ be the common value of $\tau_x$ on the row; each value is taken by at most two rows. We show that $W=P$, the event $A$, the functions $\Xi_x$, the integers $r^*_x$ and the parameters $\bar\tau_s$ form a profile system (\cref{def:exact:profiles}) with a constant $C_P$ depending only on $K_1$ that satisfies (P5); \cref{prop:exact:transfer}(ii) then gives the claim with $c_X=c_{\rm T}$ and $C_X=C_{\rm T}$. The rows have $n+1\le N/64$ sites.
+
+(P1) Given centres $c_C$, \cref{lem:exact:hier} gives $\Pr_q(J_T(A))\le\prod_Cf_C$ with $f_C=F_4(C)F_{\rm h}(C)$, where $F_{\rm h}(C)=1$ if $6\tau_c>D_C$. These are the factors of \cref{lem:exact:factor} for $\Xi=\Xi_c$, $d=\mathrm{diam}\,C$ and $D=D_C$: indeed $b_C=\min\{\lfloor D/3\rfloor,\tilde\rho_c-1\}$, and $b^{\rm h}_C\ge\min\{D/6-1,m_c-1\}\ge\min\{D,m_c\}/6-1$. So $f_C\le C_AC_H\le C_F$, and $f_C\le C_F\Xi_c(D_C)/\Xi_c(\mathrm{diam}\,C)$ when $\mathrm{diam}\,C\le D_C$.
+
+(P2) and (P3) follow from \cref{lem:exact:profile}, with the constants $2C_Q$ and $8C_Q^2$: $\tilde\rho$, $\tau$ and $m$ are $1$-Lipschitz, so (b1) holds whenever $\norm{x-y}\le r$.
+
+(P4) Let $y$ be in row $s$, $\tau=\bar\tau_s$ and $1\le v<r^*_y$. Then $v<m_y$, so $v<\eta_y$, $v<\ell$, $\min\{v,\tilde\rho_y\}=\min\{v,\tau\}$ and $\min\{v,m_y\}=v$. Hence $\Xi_y(v)=\pi_4(v)$ if $v\le\tau$, and $\Xi_y(v)=\pi_4(\tau)(\tau+1)/v$ if $v>\tau$. By \cref{lem:exact:bern}(iv) both are at most $C_\beta(v^{-\beta}\one\{v\le\tau\}+(\tau+1)^{1-\beta}v^{-1}\one\{v>\tau\})$.
+
+(P5) Let $\tau=\bar\tau_s$. Each value $e$ of $\eta_y$ is taken by at most two sites $y$ of row $s$, and $\Xi_y(\infty)\le\pi_4(\min\{\tau,e,\ell\})(\tau+1)/\max\{\tau+1,\min\{e,H,\ell\}\}$. Put $S_\beta=\sum_{k\ge0}\pi_4(k)\le C_\beta\sum_{k\ge0}(k+1)^{-\beta}$. If $\tau\ge\ell$, then $\Xi_y(\infty)\le\pi_4(\min\{e,\ell\})$, and $b_s\le2S_\beta+(n+1)\pi_4(\ell)\le2S_\beta+2K_1C_\beta$, since $n+1\le2K_1\ell$ and $\pi_4(\ell)\le C_\beta\ell^{-1}$. If $\tau<\ell$, the sites with $e\le\tau$ contribute at most $2S_\beta$, and, since $1/\max\{\tau+1,\min\{e,H,\ell\}\}\le1/e+1/H+1/\ell$, those with $e>\tau$ contribute at most
+\[
+2\pi_4(\tau)(\tau+1)\Big(\sum_{e=1}^n\frac1e+\frac{n+1}H+\frac{n+1}\ell\Big)\le2C_\beta(\tau+1)^{1-\beta}\big(1+\log n+4K_1\big).
+\]
+Since $\log(2n)\ge\log2$, in both cases $b_s\le C(K_1)(1+(\tau+1)^{1-\beta}\log(2n))$.
+\end{proof}
+
+\section{The annulus event of the one-arm event}\label{app:exact:annulus}
+
+We use the following planar duality statement for $\mathbb T$. For a set $C$ of sites, $\partial_{\rm ext}C$ is the set of sites not in $C$ that are adjacent to a site of $C$.
+
+\begin{extresult}[Surrounding cycles; Kesten]\label{ext:exact:dual}
+Let $C$ be a finite nonempty set of sites of $\mathbb T$ that is connected in $\mathbb T$. There is a simple cycle $(v_0,v_1,\dots,v_k=v_0)$ of $\mathbb T$, $k\ge3$, all of whose sites lie in $\partial_{\rm ext}C$, that surrounds $C$: every path from a site of $C$ to a site outside a parallelogram containing $C\cup\partial_{\rm ext}C$ contains a site of the cycle. Source: \cite[Chapter~2]{kesten-1982}; $\mathbb T$ is a triangulation of the plane, hence self-matching, and the statement is the separation theorem for a matching pair applied to the cluster $C$.
+\end{extresult}
+
+\emph{Consequence (C1).} If such a cycle surrounds $C$, $c\in C$ and $c\notin S_r(x)$, then the cycle has a site outside $S_r(x)$. Indeed some coordinate $i$ has $\abs{c_i-x_i}>r$, and the sites $c-s\,\mathrm{sgn}(x_i-c_i)e_i$, $s\ge0$, where $e_1=(1,0)$ and $e_2=(0,1)$ are neighbour vectors, form a path from $c$ that avoids $S_r(x)$ and leaves every parallelogram.
+
+\paragraph{The event $U$.} For a site $z$ and integers $1\le r_1<\rho$ let $B=S_{r_1}(z)$, $W=S_\rho(z)\setminus B$, and let $U=U_z(r_1,\rho)$ be the event that $W$ contains an open path $(y_0,\dots,y_k)$ with $y_0$ adjacent to a site of $B$ and $y_k\in\partial S_\rho(z)$. It is increasing and depends only on the flags of $W$. For $x\in W$ let $d_B(x)=\norm{x-z}-r_1$, the distance from $x$ to $B$, and $\rho''_x=\min\{\rho-\norm{x-z},d_B(x)\}$; then $S_r(x)\subseteq W$ for $0\le r<\rho''_x$, and $\rho''$ is $1$-Lipschitz. For a site $z$ and an integer $r\ge1$ let $A_z(r)$ be the event that $S_r(z)$ contains an open path from $z$ to $\partial S_r(z)$; then $\Pr_q(A_z(r))=\Pr_q(0\conn\partial S_r)$, which is $\pi(r)$ at $q=\frac12$. All these sets are read in a planar lift when $2\rho+1\le N/2$.
+
+\begin{lemma}[Splitting the one-arm event]\label{lem:exact:split}
+For $1\le r_1<\rho$, $A_z(\rho)\subseteq A_z(r_1)\circ U_z(r_1,\rho)$. Hence $\Pr^{\rm ex}(A_z(\rho))\le\Pr^{\rm ex}(A_z(r_1))\Pr^{\rm ex}(U_z(r_1,\rho))$ if $2\rho+1\le N/2$. There is $C_a$, depending only on $\epsilon_0$, such that $\Pr_q(U_z(r_1,\rho))\le C_a\pi(r_1+1,\rho)$ for $q\in(0,1)$ and $r_1+1<\rho\le L_*(q)$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma=(\gamma_0=z,\dots,\gamma_m)$ be an open path of $S_\rho(z)$ from $z$, stopped at its first visit to $\partial S_\rho(z)$. Let $e$ be its first index on $\partial S_{r_1}(z)$ and $e'\ge e$ its last index in $B$; $e'<m$. The path $\gamma[0,e]$ witnesses $A_z(r_1)$, and $\gamma[e'+1,m]$, which is disjoint from it, lies in $W$ and starts at a neighbour of $\gamma_{e'}\in B$, witnesses $U_z(r_1,\rho)$. The second claim follows from \cref{lem:flag-bk}, applied to $\Pr^{\rm ex}$ with $L=N$: both events are increasing events of the flags of the finitely many rows of $S_\rho(z)$. A path as in the definition of $U$ has all its sites at norm at least $r_1+1$ from $z$ and starts on $\partial S_{r_1+1}(z)$, so $U\subseteq\{\partial S_{r_1+1}(z)\conn\partial S_\rho(z)\}$, an open path in $S_\rho(z)\setminus\mathring S_{r_1+1}(z)$. For $q\le\frac12$ we have $L_*(q)=L(q)$, and its $\Pr_q$-probability is at most $C_a\pi(r_1+1,\rho)$ by \cref{ext:nearcritical}(a) with $j=1$ and the comparison of conventions in \cref{ext:arms}. For $q>\frac12$ exchange the colours: $\Pr_q$ becomes $\Pr_{1-q}$, and the open path a closed one. \Cref{ext:nearcritical}(a) with $j=1$ for the closed colour, at scales $\le L(1-q)=L_*(q)$, compares its probability with that of the same event at $\frac12$, which by colour symmetry is the probability of the open one; so the same bound holds after enlarging $C_a$.
+\end{proof}
+
+From now on fix $z$ and integers $\rho\ge16$ and $1\le r_1\le\rho/4$, and put $H_U=\rho-r_1-2$. Since $r_1\le\rho/4$ and $\rho\ge16$, $H_U\ge\frac34\rho-2\ge\frac58\rho$.
+
+\begin{lemma}[Pivotal sites of $U$]\label{lem:exact:geomU}
+Let $u\in W$ be pivotal for $U$ in a configuration $\omega$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Let $c\in W$ and integers $0\le a<b\le\rho''_c-1$ with $\norm{u-c}<a$, or $u=c$ if $a=0$. Then $\mathcal A_4(c;a,b)$ occurs in $\omega$.
+\item Let $w$ be a site and $\Pi\supseteq S_\rho(z)$ a closed half-plane $\{t\le t_0\}$ or $\{t\ge t_0\}$, and let $1\le a<b$ with $\norm{u-w}+1\le a$, $\norm{z-w}>b$, and $\norm{y-w}>b$ for every site $y$ adjacent to a site of $B$. Then $H(w,\Pi;a,b)$ occurs in $\omega$.
+\item Let $w=(w_1,z_2+r_1+1)$ and $\Pi=\{t\ge z_2+r_1+1\}$, or $w=(w_1,z_2-r_1-1)$ and $\Pi=\{t\le z_2-r_1-1\}$, and let $1\le a<b\le H_U$ with $\abs{w_1-z_1}+b\le r_1$, $u\in\Pi$ and $\norm{u-w}+1\le a$. Then $\Pi\cap W\cap(S_b(w)\setminus\mathring S_a(w))$ contains three pairwise disjoint paths from $\partial S_a(w)$ to $\partial S_b(w)$, one open and two closed in $\omega$; so $H(w,\Pi;a,b)$ occurs in $\omega$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\omega^{u\pm}$ be $\omega$ with $u$ open, resp.\ closed. Take a self-avoiding open path of $W$ in $\omega^{u+}$ from a site adjacent to $B$ to $\partial S_\rho(z)$, stopped at its first visit to $\partial S_\rho(z)$: $\gamma=(\gamma_0,\dots,\gamma_m)$. It contains $u$, say $u=\gamma_j$. Put $\gamma^{(1)}=(\gamma_{j-1},\dots,\gamma_0)$ if $j\ge1$ and $\gamma^{(2)}=(\gamma_{j+1},\dots,\gamma_m)$ if $j<m$; they are open in $\omega$, disjoint and avoid $u$. Let $C$ be the union of $B$ and the set of sites of $W$ that are joined to a site adjacent to $B$ by an open path of $W$ in $\omega^{u-}$. It is finite and connected, and $C\cap\partial S_\rho(z)=\emptyset$ because $\omega^{u-}\notin U$. So $C\subseteq\mathring S_\rho(z)$, and $\partial_{\rm ext}C\subseteq S_\rho(z)\setminus B=W$. Every $y\in\partial_{\rm ext}C$ is closed in $\omega^{u-}$, since otherwise $y\in C$. Let $\Gamma$ be the cycle of \cref{ext:exact:dual} for $C$; its sites lie in $W$, are closed in $\omega^{u-}$ and are not in $C\supseteq B$.
+
+The site $u$ lies on $\Gamma$. Otherwise the sites of $\Gamma$ are closed in $\omega^{u+}$. Consider the path that runs inside $B$ from $z$ to a site of $B$ adjacent to $\gamma_0$, then along $\gamma$, then from $\gamma_m$ straight away from $z$ in a coordinate $i$ with $\abs{(\gamma_m-z)_i}=\rho$. It starts in $C$ and leaves every parallelogram, so it meets $\Gamma$; not in $B\subseteq C$, and not after $\gamma_m$, since those sites are outside $S_\rho(z)$. So it meets $\Gamma$ at a site of $\gamma$, which is open in $\omega^{u+}$, a contradiction. Relabel so that $v_0=u$. Then $\Gamma'=(v_1,\dots,v_{k-1})$ is a simple path between two neighbours of $u$ that avoids $u$; its sites are closed in $\omega$, so it is disjoint from $\gamma$. By (C1), for every $c'\in C$ and every box $S_r(x)$ with $c'\notin S_r(x)$, $\Gamma$ has a site outside $S_r(x)$.
+
+\emph{Arm extraction.} Let $x$ be a site and $r\ge1$ with $\norm{v_1-x},\norm{v_{k-1}-x}\le r$, and suppose that some $v_s$, $1\le s\le k-1$, has $\norm{v_s-x}>r$. Since the norm changes by at most one at each step, the first index $a'$ and the last index $b'$ with $\norm{v_{a'}-x}=r=\norm{v_{b'}-x}$ satisfy $a'<s<b'$, and $(v_1,\dots,v_{a'})$ and $(v_{k-1},\dots,v_{b'})$ are disjoint closed paths in $S_r(x)$ from $v_1$, resp.\ $v_{k-1}$, to $\partial S_r(x)$. If $1\le r_0<r$ and a path starts at norm at most $r_0$ from $x$ and reaches norm $r$, its part from its last visit to $S_{r_0}(x)$ before its first visit to $\partial S_r(x)$ joins $\partial S_{r_0}(x)$ to $\partial S_r(x)$ in $S_r(x)\setminus\mathring S_{r_0}(x)$ (the \emph{cut} at $S_{r_0}(x)$).
+
+(i) If $a\ge1$, $d_B(u)\ge d_B(c)-(a-1)\ge3$ and $\rho-\norm{u-z}\ge3$; if $a=0$, $u=c$ and both are at least $b+1\ge2$. So $u$ is not adjacent to $B$, $j\ge1$, and $u\notin\partial S_\rho(z)$, $j<m$. Also $z\notin S_b(c)$, as $\norm{z-c}\ge d_B(c)>b$; so $\Gamma$ has a site outside $S_b(c)$, and it is not $u=v_0$. The ends $v_1,v_{k-1}$ of $\Gamma'$, and $\gamma_{j-1}$, $\gamma_{j+1}$, are at norm at most $\max\{a,1\}$ from $c$. The path $\gamma^{(1)}$ ends at $\gamma_0$, at norm at least $d_B(c)-1\ge b$ from $c$, and $\gamma^{(2)}$ ends on $\partial S_\rho(z)$, at norm at least $\rho-\norm{c-z}\ge b+1$. Arm extraction with $x=c$ and $r=b$, followed by the cut at $S_a(c)$ (for $a=0$, the initial parts up to the first visit to $\partial S_b(c)$), gives two open and two closed pairwise disjoint paths that witness $\mathcal A_4(c;a,b)$.
+
+(ii) Since $\norm{u-w}<a<b<\norm{\gamma_0-w}$, $u\ne\gamma_0$ and $j\ge1$. As $z\notin S_b(w)$, $\Gamma$ has a site outside $S_b(w)$, and it is not $u$. The ends of $\Gamma'$ and $\gamma_{j-1}$ are at norm at most $\norm{u-w}+1\le a$ from $w$, and $\gamma^{(1)}$ ends at $\gamma_0$, at norm greater than $b$. Arm extraction with $x=w$ and $r=b$, and the cut at $S_a(w)$, give one open and two closed pairwise disjoint paths from $\partial S_a(w)$ to $\partial S_b(w)$ in $S_b(w)\setminus\mathring S_a(w)$; they lie in $S_\rho(z)\subseteq\Pi$, as $\gamma$ and $\Gamma$ do.
+
+(iii) Say $w_2=z_2+r_1+1$; the other case is the same reflected in $t$. As $\abs{u_1-z_1}\le\abs{w_1-z_1}+\norm{u-w}<r_1$ and $u_2-z_2<r_1+1+a\le\rho-1$, $\norm{u-z}<\rho$, so $j<m$. The site $c=(w_1,z_2-r_1)$ lies in $B$ and $\norm{c-w}=2r_1+1>b$, so $\Gamma$ has a site outside $S_b(w)$, and it is not $u$. The ends of $\Gamma'$ and $\gamma_{j+1}$ are at norm at most $a$ from $w$, and $\gamma^{(2)}$ ends on $\partial S_\rho(z)$, at norm at least $\rho-\norm{w-z}=\rho-r_1-1>b$ from $w$. Arm extraction and the cut give two closed paths and one open path, pairwise disjoint, from $\partial S_a(w)$ to $\partial S_b(w)$ in $S_b(w)\setminus\mathring S_a(w)$, made of sites of $W$. Finally $W\cap S_b(w)\subseteq\Pi$: a site $y\in S_b(w)$ with $y_2\le z_2+r_1$ has $y_2\ge z_2+r_1+1-b>z_2-r_1$ and $\abs{y_1-z_1}\le\abs{w_1-z_1}+b\le r_1$, so $y\in B$.
+\end{proof}
+
+\begin{lemma}[Annuli for $U$]\label{lem:exact:annuliU}
+Let $q\in(0,1)$ with $\rho\le L_*(q)$, and let $T\subseteq W$ be finite and nonempty. Admissible annuli for $T$ are of three kinds, and in each the set $Q$ must contain no point of $T$:
+\begin{itemize}[nosep]
+\item \emph{full} $(c;a,b)$: $c\in W$, $0\le a<b\le\rho''_c-1$, $T\cap\mathring S_a(c)\ne\emptyset$ if $a\ge1$, $c\in T$ if $a=0$, and $Q=S_b(c)\setminus\mathring S_a(c)$ ($S_b(c)\setminus\{c\}$ if $a=0$);
+\item \emph{outer half} $(w,\Pi;a,b)$: $w$ on the row $z_2+\rho$ and $\Pi=\{t\le z_2+\rho\}$, or $w$ on the row $z_2-\rho$ and $\Pi=\{t\ge z_2-\rho\}$; $1\le a<b\le H_U$, $\abs{w_1-z_1}+b\le\rho$, $T\cap\mathring S_a(w)\ne\emptyset$, and $Q=\Pi\cap(S_b(w)\setminus\mathring S_a(w))$;
+\item \emph{inner half} $(w,\Pi;a,b)$: $w$ and $\Pi$ as in \cref{lem:exact:geomU}(iii), $1\le a<b\le H_U$, $\abs{w_1-z_1}+b\le r_1$, $T\cap\Pi\cap\mathring S_a(w)\ne\emptyset$, and $Q=\Pi\cap(S_b(w)\setminus\mathring S_a(w))$.
+\end{itemize}
+For every family of admissible annuli with pairwise disjoint sets $Q$,
+\[
+\Pr_q(J_T(U))\le\prod_{\rm full}C_A\pi_4(a,b)\prod_{\rm half}C_H\frac ab .
+\]
+\end{lemma}
+
+\begin{proof}
+Every $Q$ lies in $W$. For a full annulus, $S_b(c)\subseteq W$ as $b<\rho''_c$. For an outer half annulus at the row $z_2+\rho$, $Q$ lies in the rows $z_2+\rho-b,\dots,z_2+\rho$, which are above $B$ because $b\le H_U$, and in the columns within $b$ of $w_1$, which are within $\rho$ of $z_1$. For an inner half annulus above $B$, $Q$ lies in the rows $z_2+r_1+1,\dots,z_2+r_1+1+b$, with $r_1+1+b\le2r_1+1\le\rho$, and in columns within $r_1$ of $z_1$. Let $\omega\in J_T(U)$ and $u\in T$. As $U$ is increasing, $u$ is pivotal for $U$ in a configuration $\omega^{(u)}$ that agrees with $\omega$ off $T$. For a full annulus take $u\in T\cap\mathring S_a(c)$ ($u=c$ if $a=0$), and apply \cref{lem:exact:geomU}(i). For an outer half annulus take $u\in T\cap\mathring S_a(w)$ and apply \cref{lem:exact:geomU}(ii): $\norm{u-w}+1\le a$, $\norm{z-w}\ge\rho>b$, and every site $y$ adjacent to $B$ has $\norm{y-z}\le r_1+1$, hence $\norm{y-w}\ge\rho-r_1-1>H_U\ge b$. For an inner half annulus take $u\in T\cap\Pi\cap\mathring S_a(w)$ and apply \cref{lem:exact:geomU}(iii). In each case the event depends only on the flags of $Q$, which contains no point of $T$, so it occurs in $\omega$. The sets $Q$ are disjoint, the events are independent under $\Pr_q$, and \cref{lem:exact:bern}(i) applies, all radii being at most $\rho\le L_*(q)$.
+\end{proof}
+
+\paragraph{Types and profiles.} Call $x\in W$ a \emph{band} point if $\abs{x_2-z_2}>r_1$, and for band points put
+\[
+\tau^{\rm out}_x=\rho-\abs{x_2-z_2},\qquad\tau^{\rm in}_x=\abs{x_2-z_2}-r_1-1,\qquad\Lambda=\tau^{\rm in}_x+\tau^{\rm out}_x=\rho-r_1-1 .
+\]
+For all $x\in W$ put $\eta^{\rm out}_x=\rho-\abs{x_1-z_1}$, and, if $\abs{x_1-z_1}\le r_1$, $\eta^B_x=r_1-\abs{x_1-z_1}$. A band point $x$ is of \emph{outer type} if $\tau^{\rm out}_x\le\tau^{\rm in}_x$; then put $\tau_x=\tau^{\rm out}_x$ and $m_x=\min\{\eta^{\rm out}_x,H_U\}$, let $w_x$ be the site of the row $z_2\pm\rho$ nearer to $x$ in the column of $x$, and $\Pi_x$ the half-plane bounded by that row that contains $S_\rho(z)$. A band point $x$ is of \emph{inner type} if $\tau^{\rm in}_x<\tau^{\rm out}_x$ and $\abs{x_1-z_1}\le r_1$; then put $\tau_x=\tau^{\rm in}_x$ and $m_x=\min\{\eta^B_x,H_U\}$, let $w_x$ be the site of the row $z_2\pm(r_1+1)$ nearer to $x$ in the column of $x$, and $\Pi_x$ the half-plane bounded by that row that does not meet $B$. All other points of $W$ are of \emph{type $0$}, with $\tau_x=m_x=0$. In each case $\norm{x-w_x}=\tau_x$ for points of outer or inner type. Let $\Xi_x$ be defined by \eqref{eq:exact:profile} with the parameters $\rho''_x,\tau_x,m_x$; so $\Xi_x(r)=\pi_4(\min\{r,\rho''_x\})$ for points of type $0$. Put $r^*_x=\max\{\rho''_x,m_x,1\}\le\rho$. For a row $s$ with $\abs{s-z_2}>r_1$ let $\bar\tau_s=\min\{\tau^{\rm in}_x,\tau^{\rm out}_x\}$ for any $x$ in the row, and $\bar\tau_s=\infty$ for the rows through $B$. Whether a band point is of outer type depends only on its row, and $\bar\tau_s=\tau_x$ for every point $x$ of outer or inner type in row $s$. Each finite value of $\bar\tau$ is taken by at most four rows.
+
+\begin{lemma}[Annuli around clusters, $U$]\label{lem:exact:hierU}
+Let $q\in(0,1)$ with $\rho\le L_*(q)$, let $T\subseteq W$ be finite and nonempty, and let $c_C\in C$ for $C\in\mathcal C(T)$. Write $c=c_C$, $d=\mathrm{diam}\,C$, $D=D_C$, and put $b_C=\min\{\lfloor D/3\rfloor,\rho''_c-1\}$. For $C$ such that $c$ is of outer or inner type and $6\tau_c\le D$, put $a^{\rm h}_C=2d+2\tau_c+1$ and $b^{\rm h}_C=\min\{\lfloor D/6\rfloor,m_c-1\}$. Then, with $F_4$ and $F_{\rm h}$ as in \cref{lem:exact:hier},
+\[
+\Pr_q(J_T(U))\le\prod_{C\in\mathcal C(T)}F_4(C)\prod_{C:\,\text{half}}F_{\rm h}(C).
+\]
+\end{lemma}
+
+\begin{proof}
+Take the full annuli $(c_C;2d,b_C)$ with $2d<b_C$, and the half annuli $(w_c,\Pi_c;a^{\rm h}_C,b^{\rm h}_C)$ with $a^{\rm h}_C<b^{\rm h}_C$. The full annuli are admissible as in the proof of \cref{lem:exact:hier}. For an outer-type centre, $\abs{w_1-z_1}=\rho-\eta^{\rm out}_c$, so $\abs{w_1-z_1}+b^{\rm h}_C\le\rho-1$; for an inner-type centre, $\abs{w_1-z_1}=r_1-\eta^B_c$, so $\abs{w_1-z_1}+b^{\rm h}_C\le r_1-1$. In both cases $b^{\rm h}_C\le H_U-1$ and $c\in\Pi_c$. Points of $C$ are at norm at most $d+\tau_c<a^{\rm h}_C$ from $w_c$, and points of $T\setminus C$ at norm at least $\frac56D>b^{\rm h}_C$. For an outer-type centre, $\rho''_c\le\rho-\norm{c-z}\le\tau^{\rm out}_c$; for an inner-type centre, $\norm{c-z}=\abs{c_2-z_2}$ and $\rho''_c\le d_B(c)=\tau^{\rm in}_c+1$. So $b_C\le\tau_c$ when a half annulus is present, and \cref{lem:exact:disjoint} shows that the sets $Q$ are pairwise disjoint. Apply \cref{lem:exact:annuliU}.
+\end{proof}
+
+\begin{lemma}[Profiles for $U$]\label{lem:exact:profU}
+There is an absolute constant $C$ such that:
+\begin{enumerate}[label=(\alph*),nosep]
+\item if $x,y\in W$, $\norm{x-y}\le r\le R\le\infty$ and $r\ge1$, then $\Xi_x(R)/\Xi_x(r)\le8C_Q^2\,\Xi_y(R)/\Xi_y(r)$;
+\item if $y$ lies in row $s$ and $1\le v<r^*_y$, then $\Xi_y(v)\le C_\beta\big(v^{-\beta}\one\{v\le\bar\tau_s\}+(\bar\tau_s+1)^{1-\beta}v^{-1}\one\{v>\bar\tau_s\}\big)$;
+\item $\sum_{y\in W_s}\Xi_y(\infty)\le C\big(1+(\bar\tau_s+1)^{1-\beta}\log(2\rho)\big)$ for every row $s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We verify the hypotheses of \cref{lem:exact:profile}(b). $\rho''$ is $1$-Lipschitz. If $x$ and $y$ have the same type, $\tau$ and $m$ are restrictions of $1$-Lipschitz functions, so (b1) holds. Let the types differ, and put $g_x=\kappa_x(R)/\kappa_x(r)\le\max\{\tau_x+1,m_x\}/\kappa_x(r)$. We show $g_x\le8$; the cases below cover every ordered pair of distinct types, so also $g_y\le8$, and (b2) holds. If $x$ is of type $0$, $g_x=1$. If $m_x\le r$, $g_x=1$. Two cases recur. If $m_x<\Lambda$ and $\tau_x+1>\Lambda/2-r$: when $r\ge\Lambda/8$, $\kappa_x(r)\ge\min\{r,m_x\}\ge m_x/8$ and $\kappa_x(r)\ge\tau_x+1$, so $g_x\le8$; when $r<\Lambda/8$, $\tau_x+1>\frac38\Lambda>\frac38m_x$, so $g_x\le\frac83$. Note $m_x\le H_U<\Lambda$ always.
+
+Let $x$ be of inner type, above $B$ say. If $\abs{y_1-z_1}>r_1$, then $\eta^B_x<\abs{y_1-x_1}\le r$; if $y$ is below $B$, $\norm{x-y}>2r_1\ge\eta^B_x$; in both cases $m_x\le r$. Otherwise $y$ is a band point above $B$ with $\abs{y_1-z_1}\le r_1$ that is not of inner type, so it is of outer type: $\tau^{\rm in}_y\ge\Lambda/2$, and $\tau_x=\tau^{\rm in}_x\ge\Lambda/2-r$; the recurring case applies. Let $x$ be of outer type, above $B$ say, so $\tau^{\rm out}_x\le\Lambda/2$. If $y$ is a band point above $B$, it is of inner type or of type $0$, so $\tau^{\rm in}_y<\tau^{\rm out}_y$, $\tau^{\rm out}_y>\Lambda/2$ and $\tau_x>\Lambda/2-r$. If $\abs{y_2-z_2}\le r_1$, then $\tau^{\rm in}_x\le r-1$ and $\tau_x=\Lambda-\tau^{\rm in}_x\ge\Lambda-r$. In both cases the recurring case applies. If $y$ is below $B$, then $r\ge x_2-z_2\ge\rho-\Lambda/2\ge\rho/2>m_x/2$, so $\kappa_x(r)\ge m_x/2$ and $g_x\le2$.
+
+(b) A point of type $0$ has $m_y=0$, $r^*_y=\max\{\rho''_y,1\}$ and $\Xi_y(v)=\pi_4(v)$ for $v<\rho''_y$; and for every $v\ge1$, $\pi_4(v)\le C_\beta(v+1)^{-\beta}$ is at most the right side, because $(v+1)^{1-\beta}\le(\bar\tau_s+1)^{1-\beta}$ when $v>\bar\tau_s$. Let $y$ be of outer type, $\tau=\tau_y=\bar\tau_s$. Then $d_B(y)\ge\tau^{\rm in}_y+1>\tau$, so $\rho''_y=\min\{\tau,\eta^{\rm out}_y\}$; as $\tau\le\Lambda/2<H_U$, $\rho''_y\le m_y$ and $r^*_y=\max\{m_y,1\}$. For $1\le v<m_y$, $\Xi_y(v)=\pi_4(\min\{v,\tau\})(\tau+1)/\max\{\tau+1,v\}$, which is bounded as in the proof of \cref{thm:exact:crossing}, (P4). Let $y$ be of inner type, $\tau=\tau_y=\bar\tau_s$. Then $d_B(y)=\tau+1<\tau^{\rm out}_y+1$, so $\rho''_y=\tau+1$. For $v\le\tau$, $\Xi_y(v)\le\pi_4(v)$. For $\tau<v<r^*_y$ we have $v<m_y$, so $\Xi_y(v)=\pi_4(\tau+1)(\tau+1)/v\le C_\beta(\tau+1)^{1-\beta}v^{-1}$.
+
+(c) Put $S_\beta=\sum_{k\ge0}\pi_4(k)$. In a row through $B$ all points are of type $0$, outside $B$; for such a point let $e=\abs{y_1-z_1}-r_1\ge1$. Then $d_B(y)=e$ and $\rho-\norm{y-z}=\eta^{\rm out}_y=\rho-r_1-e$, so $\Xi_y(\infty)=\pi_4(\min\{e,\rho-r_1-e\})$; each value of the minimum is taken by at most four sites of the row, and the sum is at most $4S_\beta$. In a band row whose points are of outer type, with $\tau=\bar\tau_s$, group the points by $e=\eta^{\rm out}_y$, at most two per value: $\Xi_y(\infty)\le\pi_4(\min\{\tau,e\})(\tau+1)/\max\{\tau+1,\min\{e,H_U\}\}$, and as in the proof of \cref{thm:exact:crossing}, (P5), the sum is at most $2S_\beta+2C_\beta(\tau+1)^{1-\beta}(1+\log(2\rho)+(2\rho+1)/H_U)$, with $(2\rho+1)/H_U\le\frac{16}5+\frac8{5\rho}\le4$. In a band row whose points are not of outer type, $\tau=\bar\tau_s=\tau^{\rm in}$ and $\tau^{\rm out}>\Lambda/2\ge\rho/4$ (as $\Lambda\ge\frac34\rho-1\ge\frac\rho2$). Inner-type points, grouped by $e=\eta^B_y$, contribute at most $2\pi_4(\tau)(\tau+1)\sum_{e=0}^{r_1}(1/\max\{1,e\}+1/H_U)\le2C_\beta(\tau+1)^{1-\beta}(3+\log(2\rho))$. For a point of type $0$ in the row put $e=\abs{y_1-z_1}-r_1\ge1$. Then $d_B(y)\ge\max\{e,\tau+1\}$ and $\rho-\norm{y-z}=\min\{\eta^{\rm out}_y,\tau^{\rm out}\}$, so $\Xi_y(\infty)\le\pi_4(\eta^{\rm out}_y)+\pi_4(\tau^{\rm out})+\pi_4(\max\{e,\tau+1\})$. Summed over the at most $2\rho+1$ such points, this is at most $2S_\beta+(2\rho+1)C_\beta(\rho/4)^{-\beta}+2(\tau+1)\pi_4(\tau+1)+2S_\beta\le C(1+(\tau+1)^{1-\beta})$.
+\end{proof}
+
+\begin{theorem}[Transfer for the annulus event]\label{thm:exact:annulus}
+There are absolute constants $c_U,C_U>0$ such that the following holds. Let $q=m/N\in[\frac14,\frac34]$, $\rho\ge16$, $1\le r_1\le\rho/4$, $\rho\le L_*(q)$, and let $S_\rho(z)$ lie in the lift of a set of at most $N/64$ consecutive columns. If $2\rho+1\le c_UN$, then
+\[
+\abs{\Pr^{\rm ex}(U_z(r_1,\rho))-\Pr_q(U_z(r_1,\rho))}\le C_U\,\frac\rho N .
+\]
+\end{theorem}
+
+\begin{proof}
+$W$ meets each of the $h=2\rho+1$ rows of $S_\rho(z)$ in at least one and at most $2\rho+1$ sites; put $n=2\rho$. We show that $W$, the event $U$, the profiles $\Xi_x$, the integers $r^*_x\in[1,n]$ and the parameters $\bar\tau_s$ form a profile system with an absolute constant $C_P$ that satisfies (P5). (P1): by \cref{lem:exact:hierU} and \cref{lem:exact:factor}, applied with $\tilde\rho=\rho''_c$, $\tau=\tau_c$ and $m=m_c$; a centre of type $0$ has $m_c=0$ and no half annulus, and otherwise $b^{\rm h}_C\ge\min\{D_C/6-1,m_c-1\}\ge\min\{D_C,m_c\}/6-1$; (P2): \cref{lem:exact:profile}(a); (P3), (P4) and (P5): \cref{lem:exact:profU}, with $\log(2\rho)\le\log(2n)$. \Cref{prop:exact:transfer}(ii) applies when $n+1=2\rho+1\le c_{\rm T}N$, with error at most $C_{\rm T}((2\rho+1)+(2\rho+1)^{5/8}\log^2(4\rho))/N$. The function $x\mapsto x^{-3/8}\log^2(2x)$ on $[1,\infty)$ has its maximum where $\log(2x)=\frac{16}3$, with value $2^{3/8}(16/3)^2e^{-2}<5$; with $x=2\rho+1$ and $\log(4\rho)\le\log(2x)$ this gives $(2\rho+1)^{5/8}\log^2(4\rho)\le5(2\rho+1)$. As $2\rho+1\le\frac{33}{16}\rho$, the error is at most $13C_{\rm T}\rho/N$. Take $c_U=c_{\rm T}$ and $C_U=13C_{\rm T}$.
+\end{proof}
+
+\section{Two-point connections}\label{app:exact:two}
+
+\paragraph{Polygons.} For a simple cycle $J$ of $\mathbb T$ let $\abs J\subset\R^2$ be the polygon formed by the segments between consecutive sites of $J$, in the embedding $(x,t)\mapsto x+te^{i\pi/3}$ of the proof of \cref{ext:planar}. By the Jordan curve theorem for polygons~\cite[Theorem~4.1.1]{diestel-2017}, $\R^2\setminus\abs J$ has exactly two regions, a bounded one ${\rm int}\,J$ and an unbounded one ${\rm ext}\,J$, and $\abs J$ is the frontier of each. Two distinct edges of $\mathbb T$ meet at most in a common end (proof of \cref{ext:planar}), and a segment between neighbours contains no site other than its ends. Hence:
+\begin{enumerate}[label=(J\arabic*),nosep]
+\item a path of $\mathbb T$ with no site on $J$ lies, together with its segments, in one region of $\R^2\setminus\abs J$, which is ${\rm ext}\,J$ if the path has a site outside a parallelogram containing $J$; a segment from a site $x$ of $J$ to a neighbour not on $J$ meets $\abs J$ only at $x$;
+\item if $x$ is a site of $J$ and $U$ is a small enough disc about $x$, then $U\setminus\abs J$ consists of two open sectors bounded by the two segments of $J$ at $x$, and they lie in different regions, since $x$ is on the frontier of both.
+\end{enumerate}
+
+\begin{lemma}[A cluster lies inside its surrounding cycle]\label{lem:exact:inside}
+Let $C$ be a finite nonempty set of sites, connected in $\mathbb T$, and let $\Gamma$ be a cycle for $C$ as in \cref{ext:exact:dual}. Then $C\subseteq{\rm int}\,\Gamma$.
+\end{lemma}
+
+\begin{proof}
+No site of $\Gamma\subseteq\partial_{\rm ext}C$ lies in $C$, so by (J1) $C$ lies in one region of $\R^2\setminus\abs\Gamma$. Suppose that it is ${\rm ext}\,\Gamma$.
+
+\emph{No outer chord.} Let $\alpha,\beta$ be sites of $\Gamma$ that are neighbours in $\mathbb T$ but not consecutive on $\Gamma$, and suppose that the open segment between them lies in ${\rm ext}\,\Gamma$. The two arcs $\Gamma_1,\Gamma_2$ of $\Gamma$ between $\alpha$ and $\beta$ have sites $w_1,w_2$ other than $\alpha,\beta$. The polygonal arcs $\abs{\Gamma_1}$, $\abs{\Gamma_2}$ and $[\alpha,\beta]$ have the same ends and are otherwise disjoint, so by~\cite[Lemma~4.1.2]{diestel-2017} the complement of their union $\Theta$ has three regions, with frontiers $\abs\Gamma$, $\abs{\Gamma_1}\cup[\alpha,\beta]$ and $\abs{\Gamma_2}\cup[\alpha,\beta]$; the first is ${\rm int}\,\Gamma$, since ${\rm int}\,\Gamma$ does not meet $\Theta$ and is a region of $\R^2\setminus\abs\Gamma\supseteq\R^2\setminus\Theta$. The sites and segments of $C$ avoid $\Theta$, so $C$ lies in one of the other two regions, say in the region $F_1$ with frontier $\abs{\Gamma_1}\cup[\alpha,\beta]$. The site $w_2$ has a neighbour $c\in C$, and the segment from $w_2$ to $c$ meets $\Theta$ only at $w_2$. So $w_2$ lies in the closure of $F_1$ but not in $F_1$, hence on $\abs{\Gamma_1}\cup[\alpha,\beta]$, whose sites are those of $\Gamma_1$. This is false, so no such chord exists.
+
+\emph{Escape.} The open triangles of the tiling by the triangles of $\mathbb T$ lie in ${\rm int}\,\Gamma$ or in ${\rm ext}\,\Gamma$. Removing the sites, a closed discrete set, from the connected open set ${\rm ext}\,\Gamma$ leaves a connected set, the union of the open triangles and of the open segments contained in ${\rm ext}\,\Gamma$. A small disc about a site $c\in C$ avoids $\abs\Gamma$, so the triangles at $c$ lie in ${\rm ext}\,\Gamma$, and so do the triangles outside a parallelogram containing $\abs\Gamma$. Hence a triangle at $c$ and a triangle all of whose sites lie outside a parallelogram containing $C\cup\partial_{\rm ext}C$ are joined by a chain of triangles in which consecutive triangles share a segment contained in ${\rm ext}\,\Gamma$. Such a segment is not a segment of $\Gamma$, and by the previous paragraph not both of its ends lie on $\Gamma$. The sites of one triangle are pairwise neighbours. By induction along the chain, each of its triangles has a site not on $\Gamma$ that is joined to $c$ by a path of $\mathbb T$ avoiding $\Gamma$. For the last triangle this contradicts \cref{ext:exact:dual}.
+\end{proof}
+
+\paragraph{Setting.} Let $q=m/N\in[\frac14,\frac12]$ and $\ell=L(q)$, and let $P=[a_1,a_2]\times[b_1,b_2]$, $n$, $H$, $h$, $\tau_x$, $\eta_x$, $\rho_x$, $w_x$ and $\Pi_x$ be as in the setting of \cref{app:exact:crossing}. Let $u\ne v$ be sites of $P$, $r=\norm{u-v}$ and $r_0=\min\{\lfloor r/8\rfloor,\ell\}$, and let $E=E_{uv}(P)$ be the event that $u$ and $v$ are open and $P$ contains an open path from $u$ to $v$; it is increasing and depends only on the flags of $P$. For $x\in P$ put $\delta_x=\min\{\norm{x-u},\norm{x-v}\}$.
+
+\begin{lemma}[Pivotal sites of a two-point connection]\label{lem:exact:piv2}
+Let $x\in P$ be pivotal for $E$ in a configuration $\omega$: $\omega^{x+}\in E\not\ni\omega^{x-}$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Let $c$ be a site and $0\le a<b$ integers with $S_b(c)\subseteq P$, $u,v\notin S_b(c)$, and $\norm{x-c}<a$, or $x=c$ if $a=0$. Then $\mathcal A_4(c;a,b)$ occurs in $\omega$.
+\item Let $y$ be a site of the row $b_1$ and $\Pi=\{t\ge b_1\}$, or of the row $b_2$ and $\Pi=\{t\le b_2\}$, and let $1\le a<b$ be integers with $\Pi\cap S_b(y)\subseteq P$, $u,v\notin S_b(y)$ and $\norm{x-y}<a$. Then $\Pi\cap(S_b(y)\setminus\mathring S_a(y))$ contains two open paths and one closed path from $\partial S_a(y)$ to $\partial S_b(y)$, pairwise disjoint, in $\omega$; in particular $H(y,\Pi;a,b)$ occurs in $\omega$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In case (i) write $y=c$ and $\Pi=\R^2$. Put $B'=\Pi\cap S_b(y)$; then $B'\subseteq P$ and $P\cap S_b(y)=B'$. As $u,v\notin S_b(y)$, $x\ne u,v$. Take a self-avoiding open path $\gamma=(\gamma_0=u,\dots,\gamma_m=v)$ of $P$ in $\omega^{x+}$. It contains $x=\gamma_j$ with $0<j<m$, as $\omega^{x-}\notin E$, and $\gamma^{(1)}=(\gamma_{j-1},\dots,\gamma_0)$ and $\gamma^{(2)}=(\gamma_{j+1},\dots,\gamma_m)$ are open in $\omega$, disjoint, and avoid $x$. Let $\omega^\circ$ agree with $\omega^{x-}$ on $B'$ and have all sites off $B'$ closed, and let $A_1,A_2$ be the open clusters of $\gamma_{j-1},\gamma_{j+1}$ in $\omega^\circ$; these two sites lie in $B'$. Then $A_1,A_2\subseteq B'\setminus\{x\}$, and $A_1\ne A_2$: otherwise an open path of $B'\setminus\{x\}\subseteq P$ in $\omega^{x-}$ joins $\gamma_{j-1}$ to $\gamma_{j+1}$, and with $\gamma^{(1)},\gamma^{(2)}$ it gives $\omega^{x-}\in E$. Let $p_i$ be the first site of $\gamma^{(i)}$ on $\partial S_b(y)$; it exists as $u,v\notin S_b(y)$, the part of $\gamma^{(i)}$ before it lies in $P\cap S_b(y)=B'$, and $p_i\in A_i$.
+
+\emph{Exit sites.} For $p\in\partial S_b(y)$ choose a coordinate $i$ with $\abs{(p-y)_i}=b$, let $s$ be the sign of $(p-y)_i$, $e_1=(1,0)$, $e_2=(0,1)$, and $o(p)=p+se_i$. Checking the six neighbour vectors, the neighbours of $o(p)$ in $S_b(y)$ are $p$ and at most one further site, a neighbour of $p$ ($p+e_2$, $p-e_2$, $p+e_1$, $p-e_1$ for $se_i=e_1,-e_1,e_2,-e_2$), and the sites $o(p)+kse_i$, $k\ge1$, have no neighbour in $S_b(y)$. If $o(p_2)$ had a neighbour in $A_1$, this would be $p_2$ or an open neighbour of $p_2$ in $B'$, and $A_1=A_2$; so $o(p_2)\notin\partial_{\rm ext}A_1$.
+
+\emph{The cycle.} Let $\Gamma=(v_0,\dots,v_k=v_0)$ be the cycle of \cref{ext:exact:dual} for $A_1$; its sites are closed in $\omega^\circ$, since an open site adjacent to $A_1$ lies in $A_1$. The path $\gamma_{j-1},x,\gamma_{j+1},\dots,p_2,o(p_2)$, continued by the sites $o(p_2)+kse_i$, starts in $A_1$ and leaves every parallelogram, so it meets $\Gamma$; each of its sites other than $x$ is open in $\omega^\circ$ or not in $\partial_{\rm ext}A_1$. So $x$ lies on $\Gamma$; let $v_0=x$. In the same way the path $p_1,o(p_1)$, continued by the sites $o(p_1)+ks'e_{i'}$, shows $o(p_1)=v_{s_o}$ for some $0<s_o<k$; it is at norm $b+1$ from $y$. The sites $v_1,v_{k-1}$ are neighbours of $x$, at norm at most $\max\{a,1\}\le b$ from $y$. Let $a'$ be the first index in $[1,s_o]$ and $b'$ the last index in $[s_o,k-1]$ at norm $b$ from $y$. Then $\alpha^+=(v_1,\dots,v_{a'})$ and $\alpha^-=(v_{k-1},\dots,v_{b'})$ are disjoint paths in $S_b(y)$ from neighbours of $x$ to $\partial S_b(y)$, whose sites are closed in $\omega^\circ$ and differ from $x$.
+
+(i) Here $B'=S_b(c)$, so the sites of $\alpha^\pm$ lie in $B'$, where $\omega^\circ=\omega^{x-}$, and are closed in $\omega$. Cutting $\gamma^{(1)},\gamma^{(2)},\alpha^+,\alpha^-$ at $S_a(c)$ as in the proof of \cref{lem:exact:geomU} (for $a=0$, taking their initial parts up to $\partial S_b(c)$) shows $\mathcal A_4(c;a,b)$ in $\omega$.
+
+(ii) Say $\Pi=\{t\ge b_1\}$. It suffices that $\alpha^+$ or $\alpha^-$ lies in $\Pi$: it then lies in $B'$, its sites are closed in $\omega$, and cutting it, $\gamma^{(1)}$ and $\gamma^{(2)}$ at $S_a(y)$ gives the claim. Suppose not. Let $z^\pm$ be the first site of $\alpha^\pm$ in a row $t<b_1$, and $\sigma^\pm$ the part of $\alpha^\pm$ up to $z^\pm$; $z^\pm$ lies in the row $b_1-1$, since its predecessor on $\alpha^\pm$, or $x$, lies in $\Pi$. Let $J$ be the cycle formed by $\sigma^-$ reversed, $x$, $\sigma^+$ and the sites of the row $b_1-1$ from $z^+$ to $z^-$. It is simple, it lies in $S_b(y)$, and its sites lie on $\Gamma$ or in the row $b_1-1$. By \cref{lem:exact:inside}, $\gamma_{j-1}\in A_1\subseteq{\rm int}\,\Gamma$; by (J1), $\gamma_{j+1}\in{\rm ext}\,\Gamma$, since the path from $\gamma_{j+1}$ through $p_2$ and $o(p_2)$ continued as above avoids $\Gamma$. By (J1) and (J2) the segments from $x$ to $\gamma_{j-1}$ and to $\gamma_{j+1}$ leave $x$ into the two different sectors bounded by the segments of $\Gamma$ at $x$. These are also the segments of $J$ at $x$, and $\gamma_{j\pm1}$ are not on $J$, as they are open in $\omega^\circ$ and lie in $P$. So by (J1) and (J2) for $J$, $\gamma_{j-1}$ and $\gamma_{j+1}$ lie in different regions of $\R^2\setminus\abs J$. But the path from $\gamma_{j-1}$ through $p_1$ and $o(p_1)$, continued as above, and the corresponding path from $\gamma_{j+1}$ avoid $J$: their sites are sites of $B'$ open in $\omega^\circ$, hence neither on $\Gamma$ nor in the row $b_1-1$, or sites at norm at least $b+1$ from $y$, outside $S_b(y)\supseteq J$. By (J1) both $\gamma_{j-1}$ and $\gamma_{j+1}$ lie in ${\rm ext}\,J$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Annuli for two-point connections]\label{lem:exact:annuli2}
+Let $T\subseteq P$ be finite and nonempty. A full or half annulus for $T$ in the sense of \cref{lem:exact:annuli} is \emph{admissible} if moreover $u,v\notin S_b(c)$, respectively $u,v\notin S_b(w)$. For $e\in\{u,v\}$ and integers $1\le R_1<R_2\le r_0$, the \emph{endpoint annulus} $(e;R_1,R_2)$ has the set $Q=P\cap(S_{R_2}(e)\setminus\mathring S_{R_1}(e))$, and it is admissible if $Q\cap T=\emptyset$. For every family of admissible full, half and endpoint annuli whose sets $Q$ are pairwise disjoint,
+\[
+\Pr_q(J_T(E))\le\prod_{\rm full}C_A\pi_4(a,b)\prod_{\rm half}C_H\frac ab\prod_{\rm endpoint}C_a\pi(R_1,R_2),
+\]
+with $C_a$ the constant of \cref{lem:exact:split}.
+\end{lemma}
+
+\begin{proof}
+Let $\omega\in J_T(E)$. As $E$ is increasing, every $x\in T$ is pivotal for $E$ in a configuration $\omega^{(x)}$ that agrees with $\omega$ off $T$. For a full annulus take $x\in T\cap\mathring S_a(c)$, or $x=c$ if $a=0$, and apply \cref{lem:exact:piv2}(i); $S_b(c)\subseteq P$ as $b\le\rho_c-1$. For a half annulus take $x\in T\cap\mathring S_a(w)$ and apply \cref{lem:exact:piv2}(ii); $\Pi\cap S_b(w)\subseteq P$ by the radius conditions. For an endpoint annulus take any $x\in T$; an open path of $P$ from $u$ to $v$ in $\omega^{(x)+}$ starts at $e$ and ends at norm $r>R_2$ from $e$, so it contains a path in $Q$ from $\partial S_{R_1}(e)$ to $\partial S_{R_2}(e)$, whose sites are open in $\omega^{(x)+}$ and, as $Q\cap T=\emptyset$, in $\omega$. Each of these events depends only on the flags of its set $Q$, which contains no point of $T$, so it occurs in $\omega$, and the events are independent under $\Pr_q$. \Cref{lem:exact:bern}(i) bounds the full and half annuli, all radii being at most $\ell$. An endpoint event is contained in the event that $S_{R_2}(e)\setminus\mathring S_{R_1}(e)$ is crossed by an open path, whose probability is at most $C_a\pi(R_1,R_2)$ by \cref{ext:nearcritical}(a) and the comparison of conventions in \cref{ext:arms}, as in \cref{lem:exact:split}, since $R_2\le\ell$.
+\end{proof}
+
+\begin{theorem}[Transfer for two-point connections]\label{thm:exact:two}
+For every $K_1\ge1$ there are $c_{\rm uv},C_{\rm uv}>0$, depending only on $K_1$, such that the following holds in the setting of this subsection. If $n\le K_1\min\{H,\ell\}$ and $n+h\le c_{\rm uv}N$, then
+\[
+\abs{\Pr^{\rm ex}(E_{uv}(P))-\Pr_q(E_{uv}(P))}\le C_{\rm uv}\,\pi(r_0)^2\,\frac{h+h^{5/8}\log^2(2n)}N .
+\]
+\end{theorem}
+
+\begin{proof}
+For $x\in P$ put $\delta'_x=\lfloor\delta_x/2\rfloor$, $\tilde\rho_x=\min\{\tau_x,\eta_x,\delta'_x,\ell\}$ and $m_x=\min\{\eta_x,H,\ell,\delta'_x\}$, let $\Xi_x$ be given by \eqref{eq:exact:profile} with the parameters $\tilde\rho_x,\tau_x,m_x$, put $r^*_x=\max\{m_x,1\}\le n$, and let $\bar\tau_s$ be the common value of $\tau_x$ on the row $s$; each value is taken by at most two rows. As $\tau_x\le H$, $\tilde\rho_x\le m_x$, so $\Xi_x$ is constant on $[m_x,\infty]$. We show that $W=P$, $E$, $(\Xi_x)$, $(r^*_x)$ and $(\bar\tau_s)$ satisfy (P2)--(P5) with a constant $C_P$ depending only on $K_1$, and (P1$'$) of \cref{lem:exact:transfer-K} with this $C_P$ and $\mathsf K=C_{\rm s}^2\pi(r_0)^2$, where $C_{\rm s}$ depends only on $\epsilon_0$. Since $x^{-3/8}\log^2(2x)<5$ for $x\ge1$ (proof of \cref{thm:exact:annulus}), $h^{5/8}\log^2(2n)\le5\max\{h,n\}$, so $n+h\le c_{\rm uv}N$ with $c_{\rm uv}=\min\{c_{\rm T},1/(6C_{\rm T})\}$ gives the hypotheses of \cref{lem:exact:transfer-K}, which then gives the claim with $C_{\rm uv}=C_{\rm s}^2C_{\rm T}$.
+
+(P2) is \cref{lem:exact:profile}(a). (P3) is \cref{lem:exact:profile}(b) under (b1): $\tau,\eta,\delta$ are $1$-Lipschitz, $\abs{\delta'_x-\delta'_y}\le\lceil\abs{\delta_x-\delta_y}/2\rceil\le\norm{x-y}$ for $x\ne y$, and minima preserve these bounds. (P4): if $1\le v<r^*_y$, then $v<m_y\le\eta_y,\ell,\delta'_y$, so $\min\{v,\tilde\rho_y\}=\min\{v,\bar\tau_s\}$ and $\min\{v,m_y\}=v$, and the bound follows as in the proof of \cref{thm:exact:crossing}, (P4).
+
+(P5) Let $\tau=\bar\tau_s$ and $g(\mu)=\pi_4(\min\{\tau,\mu,\ell\})(\tau+1)/\max\{\tau+1,\min\{\mu,H,\ell\}\}$, which is nonincreasing in $\mu$. Then $\Xi_y(\infty)=g(\min\{\eta_y,\delta'_y\})\le g(\eta_y)+g(\lfloor\norm{y-u}/2\rfloor)+g(\lfloor\norm{y-v}/2\rfloor)$. The sum of the first terms over the row is bounded as in the proof of \cref{thm:exact:crossing}, (P5). For the second (the third is the same) let $\delta_0=\abs{s-u_2}$ and $\mu_0=\lfloor\delta_0/2\rfloor$. By the counts in the proof of \cref{lem:exact:pack}, the sites $y$ of the row with $\lfloor\norm{y-u}/2\rfloor=k$ number at most $\min\{2\delta_0+1,n+1\}+4$ for $k=\mu_0$, at most $4$ for $k>\mu_0$, then with $k\le n/2$, and none for $k<\mu_0$. So the second sum is at most $\min\{2\delta_0+1,n+1\}\,g(\mu_0)+4\sum_{k=0}^ng(k)$, and the last sum is bounded as in the proof of \cref{thm:exact:crossing}, (P5). If $\delta_0\le1$, the first term is at most $3$. Let $\delta_0\ge2$, so $\mu_0\ge\max\{1,\delta_0/3\}$. If $\min\{\mu_0,\ell\}\le\tau$, then $g(\mu_0)=\pi_4(\min\{\mu_0,\ell\})$, and the term is at most $3\delta_0C_\beta(\mu_0+1)^{-\beta}\le C$ if $\mu_0\le\ell$, and at most $(n+1)C_\beta\ell^{-\beta}\le2K_1C_\beta$ otherwise. If $\min\{\mu_0,\ell\}>\tau$, then $g(\mu_0)\le\pi_4(\tau)(\tau+1)/\min\{\mu_0,H,\ell\}$, and $\min\{2\delta_0+1,n+1\}\le3\min\{\delta_0,n\}\le9K_1\min\{\mu_0,H,\ell\}$, as $H,\ell\ge n/K_1$; so the term is at most $9K_1C_\beta(\tau+1)^{1-\beta}$. Altogether $b_s\le C(K_1)\big(1+(\bar\tau_s+1)^{1-\beta}\log(2n)\big)$.
+
+(P1$'$) Fix $T$ and centres $c_C$, and write $c=c_C$, $d=\mathrm{diam}\,C$, $D=D_C$. Put $b_C=\min\{\lfloor D/3\rfloor,\tilde\rho_c-1\}$, and, if $6\tau_c\le D$ and $m_c\ge1$, $a^{\rm h}_C=2d+2\tau_c+1$ and $b^{\rm h}_C=\min\{\lfloor D/6\rfloor,\eta_c-1,H-1,\ell,\lfloor\delta_c/4\rfloor\}$. Take the full annuli $(c;2d,b_C)$ with $2d<b_C$ and the half annuli $(w_c,\Pi_c;a^{\rm h}_C,b^{\rm h}_C)$ with $a^{\rm h}_C<b^{\rm h}_C$. They are annuli for $T$ as in the proof of \cref{lem:exact:hier}, and admissible: $b_C<\delta'_c\le\delta_c/2$; and if a half annulus is present, then $\tau_c<a^{\rm h}_C/2<b^{\rm h}_C/2\le\delta_c/8$, so $\norm{w_c-e}\ge\delta_c-\tau_c>b^{\rm h}_C$ for $e\in\{u,v\}$. Their sets are pairwise disjoint by \cref{lem:exact:disjoint}, as $b_C\le\tilde\rho_c-1\le\tau_c$. As $b^{\rm h}_C\ge\min\{D,m_c\}/6-1$ (for the last term, $\lfloor\delta_c/4\rfloor\ge\delta'_c/2-1\ge m_c/6-1$), \cref{lem:exact:factor} applies to $\Xi_c$: $f_C:=F_4(C)F_{\rm h}(C)$ satisfies $f_C\le C_AC_H$, and $f_C\le C_F\Xi_c(D)/\Xi_c(d)$ if $d\le D$.
+
+\emph{Location.} Let $e(c)\in\{u,v\}$ with $\norm{c-e(c)}=\delta_c$. The sites of $Q_C$ are within $b_C<\delta_c/2$ of $c$, those of $Q^{\rm h}_C$ within $\tau_c+b^{\rm h}_C<\frac38\delta_c$; so all lie at norm in $(\frac12\delta_c,\frac32\delta_c)$ from $e(c)$. None lies within $r_0$ of the other endpoint $e'$: otherwise $\delta_c\le\norm{c-e'}<r_0+\frac12\delta_c$, so $\delta_c<2r_0$ and $r=\norm{e'-e(c)}<r_0+\frac32\delta_c<4r_0\le\frac r2$.
+
+\emph{Endpoint annuli.} If $r_0\le1$, take none. Otherwise let $k_1=\lfloor\log_2r_0\rfloor\ge1$, and for $e\in\{u,v\}$ and $0\le k<k_1$ call the shell $S_{2^{k+1}}(e)\setminus\mathring S_{2^k}(e)$ \emph{excluded} if it contains a point of $T$ or meets one of the sets $Q_C,Q^{\rm h}_C$. A point lies in at most two shells of one endpoint, and $S_{r_0}(u)\cap S_{r_0}(v)=\emptyset$ as $2r_0<r$; by the location bounds, each $Q_C$ or $Q^{\rm h}_C$ meets at most four shells, all of $e(c)$. So the numbers $G_u,G_v$ of excluded shells satisfy $G_u+G_v\le2\abs T+8\abs{\mathcal C(T)}\le18\abs T$ (\cref{lem:exact:elong}(b)). For each maximal run $[k',k'']$ of non-excluded $k$ take the endpoint annulus $(e;2^{k'},2^{k''+1})$; it is admissible, as $2^{k''+1}\le2^{k_1}\le r_0$, and its set is disjoint from the other chosen sets. The runs and the maximal runs of excluded shells cut $[1,2^{k_1}]$ into at most $2G_e+1$ pieces. By \cref{ext:arms}(a), the product of $\pi$ over the pieces is at most $C^{2G_e}\pi(1,2^{k_1})$. By \cref{lem:apriori}, a run of $g$ excluded shells has $\pi\ge c2^{-g/2}$. By \cref{ext:arms}(a) and \cref{lem:arm-consequences}(a), $\pi(1,2^{k_1})\le C\pi(2^{k_1})\le C\pi(r_0)$. Hence $\prod_{\rm runs}C_a\pi(R_1,R_2)\le C_{\rm s}^{G_e+1}\pi(r_0)$ for a constant $C_{\rm s}\ge1/\pi(1)$ depending only on $\epsilon_0$; for $r_0\le1$ this holds with the empty product.
+
+By \cref{lem:exact:annuli2}, $\Pr_q(J_T(E))\le C_{\rm s}^{G_u+G_v+2}\pi(r_0)^2\prod_Cf_C\le C_{\rm s}^2\pi(r_0)^2\prod_Cf'_C$, where $f'_C=C_{\rm s}^{18}f_C$ for the $\abs T$ singletons and $f'_C=f_C$ otherwise. Since $\Xi_x(0)=1$, the $f'_C$ satisfy the bounds of (P1$'$) with $C_P=C_{\rm s}^{18}\max\{C_F,C_AC_H\}$.
+\end{proof}
+
+\section{One arm, exponential decay and two-point sums for the exact law}\label{app:exact:arms}
+
+\begin{proposition}[One-arm bound]\label{prop:exact:onearm}
+For every $\theta_*\in(0,1)$ there are $C,N_0$ such that for $N\ge N_0$, $q=m/N\in[\frac38,\frac58]$, every site $z$ and every integer $1\le\rho\le\min\{L_*(q),N^{\theta_*}\}$,
+\[
+\Pr^{\rm ex}(A_z(\rho))\le C\,\pi(\rho).
+\]
+\end{proposition}
+
+\begin{proof}
+For $N$ large, $2N^{\theta_*}+1\le N/64$, so all sets below are read in planar lifts. Put $f(\rho)=\sup_z\Pr^{\rm ex}(A_z(\rho))$, $\kappa_1=(1-\theta_*)/4$ and $\delta=(1-\theta_*)/16$, and let $c_\delta,C_\delta>0$ be such that $c_\delta r^{-5/48-\delta}\le\pi(r)\le C_\delta r^{-5/48+\delta}$ for $r\ge1$ (\cref{ext:onearm}). For $j\ge0$ let $\theta_j=\min\{\theta_*,j\kappa_1\}$ and $\rho_j=\min\{L_*(q),\max\{64,\lfloor N^{\theta_j}\rfloor\}\}$. Let $J=\lceil4\theta_*/(1-\theta_*)\rceil$, so that $\theta_J=\theta_*$ and every $\rho$ as in the statement satisfies $\rho\le\rho_J$. We show by induction on $j\le J$ that there are $C^{(j)},N^{(j)}$ with $f(\rho)\le C^{(j)}\pi(\rho)$ for $1\le\rho\le\rho_j$ and $N\ge N^{(j)}$. For $j=0$, $\rho\le64$ and $f(\rho)\le1\le\pi(\rho)/\pi(64)$.
+
+Assume the claim for $j<J$, and let $\rho_j<\rho\le\rho_{j+1}$. Then $\rho_j<L_*(q)$, so $\rho_j\ge64$, $\rho\ge65$, and $r_1:=\min\{\rho_j,\lfloor\rho/4\rfloor\}$ satisfies $16\le r_1\le\rho/4$. By \cref{lem:exact:split}, $f(\rho)\le f(r_1)\sup_z\Pr^{\rm ex}(U_z(r_1,\rho))$. Since $\rho\le L_*(q)$, for $N$ large \cref{thm:exact:annulus} applies and \cref{lem:exact:split} bounds the Bernoulli probability; so
+\[
+f(\rho)\le C^{(j)}\pi(r_1)\big(C_a\pi(r_1+1,\rho)+E\big),\qquad E=C_U\rho/N\le C_UN^{\theta_*-1}.
+\]
+By \cref{lem:arm-consequences}(a), $\pi(r_1)\le C\pi(r_1+1)$ and $\pi(r_1+1)\pi(r_1+1,\rho)\le C\pi(\rho)$. If $r_1=\lfloor\rho/4\rfloor$, \cref{lem:arm-consequences}(a) gives $\pi(r_1)\le C\pi(\rho)$, and $C\,E\le1$ for $N$ large. Otherwise $r_1=\rho_j<\lfloor\rho/4\rfloor$, so $\rho>4\rho_j\ge256$; then $\rho\le\rho_{j+1}$ forces $\rho\le N^{\theta_{j+1}}$, and $\rho_j\ge N^{\theta_j}/2$ (if $\rho_j=64>\lfloor N^{\theta_j}\rfloor$, then $N^{\theta_j}<65$). Hence $\rho/r_1\le2N^{\kappa_1}$, $\rho r_1\le N^2$, and
+\[
+\frac{\pi(r_1)E}{\pi(\rho)}\le\frac{C_\delta}{c_\delta}\Big(\frac\rho{r_1}\Big)^{5/48}(\rho r_1)^{\delta}E\le CN^{\frac5{48}\kappa_1+2\delta+\theta_*-1}=CN^{-\frac{163}{192}(1-\theta_*)},
+\]
+which is at most $1$ for $N$ large. In both cases $f(\rho)\le C^{(j)}(CC_a+1)\pi(\rho)$ for $N\ge N^{(j+1)}$. All the constants, and the thresholds for $N$, depend only on $\theta_*$ and $\epsilon_0$, not on $q$.
+\end{proof}
+
+\begin{proposition}[One arm up to the scale of the circumference]\label{prop:exact:onearm-N}
+Let $c_U$ be the constant of \cref{thm:exact:annulus} and $c_A=\frac13\min\{c_U,\frac1{64}\}$. For every $\varsigma>0$ there are $C^{\rm arm}_\varsigma$ and $N_\varsigma$, depending only on $\varsigma$ and $\epsilon_0$, such that for $N\ge N_\varsigma$, $q=m/N\in[\frac38,\frac58]$, every site $z$ and every integer $1\le\rho\le\min\{c_AN,L_*(q)\}$,
+\[
+\Pr^{\rm ex}(A_z(\rho))\le C^{\rm arm}_\varsigma\,N^\varsigma\,\pi(\rho).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $C_a$ be the constant of \cref{lem:exact:split}, $C_U$ that of \cref{thm:exact:annulus} and $c$ that of \cref{lem:apriori}, and let $N\ge N_A:=\lceil3/\min\{c_U,\frac1{64}\}\rceil$, so that $2c_AN+1\le\min\{c_U,\frac1{64}\}N$. For $2\rho+1\le N/2$ put $f(\rho)=\sup_z\Pr^{\rm ex}(A_z(\rho))$.
+
+\emph{One annulus of ratio four.} Let $16\le r\le\min\{c_AN,L_*(q)\}$ and $r'=\lfloor r/4\rfloor$, so $4\le r'\le r/4$ and $r'+1<r$. Then $2r+1\le\min\{c_U,\frac1{64}\}N$, so $S_r(z)$ lies in the lift of a set of at most $N/64$ consecutive columns, and \cref{thm:exact:annulus} with $(r_1,\rho)=(r',r)$ and \cref{lem:exact:split} give
+\[
+\Pr^{\rm ex}(U_z(r',r))\le C_a\pi(r'+1,r)+C_U\frac rN\le C_a\pi(r'+1,r)+C_Uc_A .
+\]
+By \cref{lem:apriori}, $\pi(r'+1,r)\ge c((r'+1)/r)^{1/2}\ge c/2$, as $r'+1>r/4$. Hence $\Pr^{\rm ex}(U_z(r',r))\le C_3\pi(r'+1,r)$ with $C_3=C_a+2C_Uc_A/c$.
+
+\emph{The chain.} By \cref{lem:arm-consequences}(a), $\pi(a)\le\pi(\lfloor(a+1)/2\rfloor)\le C\pi(a+1)$ and $\pi(a+1)\pi(a+1,b)\le C\pi(b)$; so there is an absolute $C_5$ with $\pi(a)\pi(a+1,b)\le C_5\pi(b)$ for integers $1\le a$, $a+1<b$. Fix $\varsigma>0$, choose $\theta\in[\frac12,1)$ with $(1-\theta)\log_4\max\{C_3C_5,1\}\le\varsigma$, let $C^{(\theta)},N^{(\theta)}$ be the constants of \cref{prop:exact:onearm} for $\theta_*=\theta$, and put $\rho_0=\max\{64,\lfloor N^\theta\rfloor\}$. Let $N\ge N_\varsigma:=\max\{N^{(\theta)},N_A\}$ and $1\le\rho\le\min\{c_AN,L_*(q)\}$.
+
+If $\rho\le\rho_0$, then either $\rho\le N^\theta$ and $f(\rho)\le C^{(\theta)}\pi(\rho)$ by \cref{prop:exact:onearm}, or $\rho\le64$ and $f(\rho)\le1\le\pi(\rho)/\pi(64)$. Otherwise let $r_j=\lfloor\rho/4^j\rfloor$ and $J=\min\{j:r_j\le\rho_0\}\ge1$. Then $r_{j+1}=\lfloor r_j/4\rfloor$, and for $j<J$ we have $r_j>\rho_0\ge64$, so the bound for one annulus applies to $r=r_j$, $r'=r_{j+1}$. By \cref{lem:exact:split}, as $2r_j+1\le N/2$, $f(r_j)\le f(r_{j+1})\,C_3\,\pi(r_{j+1}+1,r_j)$, and so
+\[
+f(\rho)\le f(r_J)\,C_3^J\prod_{j<J}\pi(r_{j+1}+1,r_j).
+\]
+As $16\le r_J\le\rho_0$, the first case gives $f(r_J)\le\max\{C^{(\theta)},\pi(64)^{-1}\}\pi(r_J)$, and the inequality of $C_5$, applied $J$ times from $j=J-1$ down to $j=0$, gives $\pi(r_J)\prod_{j<J}\pi(r_{j+1}+1,r_j)\le C_5^J\pi(\rho)$. Finally $r_j\le\rho_0$ as soon as $\rho/4^j<\rho_0+1$, so $J\le1+\log_4(\rho/\rho_0)\le2+(1-\theta)\log_4N$, as $\rho\le N$ and $\rho_0\ge N^\theta/2$. Hence
+\[
+f(\rho)\le\max\{C^{(\theta)},\pi(64)^{-1}\}\max\{C_3C_5,1\}^2\,N^{(1-\theta)\log_4\max\{C_3C_5,1\}}\,\pi(\rho)\le C^{\rm arm}_\varsigma N^\varsigma\pi(\rho).
+\]
+The factor $N^\varsigma$ is the constant $C_3C_5$ paid at each of the about $(1-\theta)\log_4N$ scales between $N^\theta$ and $c_AN$, where the additive error of \cref{thm:exact:annulus} is of order one but still a bounded multiple of $\pi(\lfloor r/4\rfloor+1,r)$.
+\end{proof}
+
+\begin{lemma}[Exponential decay]\label{lem:exact:decay}
+There is $K\ge2$, depending only on $\epsilon_0$, and for every $\kappa\in(0,1)$ an $N_\kappa$, such that the following holds for $N\ge N_\kappa$ and $q=m/N\in[\frac38,\frac12)$ with $\xi:=L(q)\ge1$ and $8K\xi+8\le N^{1-\kappa}$. Put $n_b=\lceil K\xi\rceil$. For every site $z$ and every integer $\rho$ with $n_b\le\rho\le N/300$,
+\[
+\Pr^{\rm ex}(A_z(\rho))\le200\,\Pr^{\rm ex}(A_z(n_b))\,e^{-\rho/(2n_b)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $n=n_b\ge2$. All sets below lie in $S_{\rho+4n}(z)$, whose $2\rho+8n+1\le10\rho+1\le N/2$ columns we lift.
+
+\emph{One block.} For a site $w$ let $G(w)$ be the event that $S_{3n}(w)$ contains an open path from a site of $S_n(w)$ to a site of $\partial S_{3n}(w)$. Stop such a path at its first visit to $\partial S_{3n}(w)$. If its last site has first coordinate $w_1+3n$, its part after its last site with first coordinate at most $w_1+n$ (which has first coordinate exactly $w_1+n$) is an open left--right crossing of $R_E(w)=w+[n,3n]\times[-3n,3n]$. In the same way, if the last site has first coordinate $w_1-3n$, or second coordinate $w_2\pm3n$, the path contains an open left--right crossing of $R_W(w)=w+[-3n,-n]\times[-3n,3n]$, or an open top--bottom crossing of $R_N(w)=w+[-3n,3n]\times[n,3n]$ or of $R_S(w)=w+[-3n,3n]\times[-3n,-n]$. Under $\Pr_q$, $R_E$ and $R_W$ are translates of $[0,2n]\times[0,6n]$, and the automorphism $(x,t)\mapsto(t,x)$ of $\mathbb T$ maps the top--bottom crossings of $R_N$ and $R_S$ to left--right crossings of translates of the same parallelogram. By \cref{ext:nearcritical}(c) for all-open crossings (with $C^{(5)}_1,C^{(5)}_2$), each of the four crossing probabilities is at most $C^{(5)}_1e^{-2C^{(5)}_2n/\xi}\le C^{(5)}_1e^{-2C^{(5)}_2K}\le\frac1{1024}$, for $K\ge2$ chosen large depending on $\epsilon_0$. Each of the four parallelograms has $n_P+1$ sites in each of its $H_P+1$ rows, with $(n_P,H_P)=(2n,6n)$ or $(6n,2n)$; since $n\le2K\xi$ and $\xi=L_*(q)$, $n_P\le12K\min\{H_P,\xi\}$. For $N$ large, $6n+1\le N^{1-\kappa}\le N/64$ and $n_P+1\le N^{1-\kappa}\le c_XN$, with $c_X,C_X$ the constants of \cref{thm:exact:crossing} for $K_1=12K$. As $H_P+1\le6n+1$, $n_P\le6n$ and $\log^2(12n)\ge1$, that theorem bounds each transfer error by $2C_X(6n+1)\log^2(12n)/N\le2C_XN^{-\kappa}\log^2(2N)\le\frac1{1024}$ for $N\ge N_\kappa$. Hence $\Pr^{\rm ex}(G(w))\le4\cdot\frac2{1024}=\frac1{128}$ for every $w$.
+
+\emph{Block chain.} The blocks $S_n(w)$, $w\in z+(2n+1)\Z^2$, tile the lift. On $A_z(\rho)$ take a self-avoiding open path $\gamma=(\gamma_0=z,\dots,\gamma_m)$ of $S_\rho(z)$, stopped at its first visit to $\partial S_\rho(z)$. Let $e_0$ be the first index with $\norm{\gamma_{e_0}-z}=n$, and recursively, for $i\ge1$, let $s_i=e_{i-1}+1$, let $w_i$ be the block centre with $\gamma_{s_i}\in S_n(w_i)$, and let $e_i$ be the first index $\ge s_i$ with $\norm{\gamma_{e_i}-w_i}=3n$. Then $\norm{w_1-z}\le2n+1$ and $\norm{w_{i+1}-w_i}\le4n+1$, so $\norm{w_i-z}\le i(4n+2)-1$. Let $k=\max\{0,\lfloor(\rho-3n-1)/(4n+2)\rfloor\}$. For $1\le i\le k$, $\norm{w_i-z}+3n\le\rho-2$, so $\gamma$, which ends at norm $\rho$ from $z$, leaves $S_{3n}(w_i)$ after $s_i$, and $e_i<m$ exists. The segments $\gamma[0,e_0]$ and $\gamma[s_i,e_i]$, $1\le i\le k$, are pairwise disjoint open paths; the first lies in $S_n(z)$ and joins $z$ to $\partial S_n(z)$, and the $i$-th lies in $S_{3n}(w_i)$ and joins $S_n(w_i)$ to $\partial S_{3n}(w_i)$. Hence $A_z(\rho)\subseteq\bigcup A_z(n)\circ G(w_1)\circ\dots\circ G(w_k)$, the union running over the possible sequences $(w_i)$. There are at most $9$ choices of $w_1$, and, given $w_i$, at most $8$ of $w_{i+1}$: $w_{i+1}-w_i\in(2n+1)\Z^2$ has norm at most $4n+1<2(2n+1)$, and $w_{i+1}\ne w_i$ because $\norm{\gamma_{s_{i+1}}-w_i}\ge3n-1>n$. All these events are increasing events of the flags of the finitely many rows of $S_{\rho+4n}(z)$, so by \cref{lem:flag-bk} (with $L=N$), for $k\ge1$,
+\[
+\Pr^{\rm ex}(A_z(\rho))\le9\cdot8^{k-1}\,128^{-k}\,\Pr^{\rm ex}(A_z(n))=\tfrac98\,16^{-k}\,\Pr^{\rm ex}(A_z(n)).
+\]
+Since $k\ge\rho/(4n+2)-\frac74$ and $\ln16/(4n+2)\ge1/(2n)$ for $n\ge2$, $16^{-k}\le128e^{-\rho/(2n)}$, and $\frac98\cdot128\le200$. If $k=0$, then $\rho<7n+3\le8.5n$, so $200e^{-\rho/(2n)}>1$, while $A_z(\rho)\subseteq A_z(n)$.
+\end{proof}
+
+\begin{proposition}[One arm and two points for the exact law]\label{prop:exact:gamma}
+Let $\theta_*\in(0,1)$ and let $K$ be as in \cref{lem:exact:decay}. There are $C_\Gamma=C_\Gamma(\theta_*,\epsilon_0)$ and $L_0$ such that the following holds. Let $L\ge L_0$, let $1\le k\le L-1$ with $q'=k/L\in[\frac38,\frac12)$ and $\xi'=L(q')$ satisfying $2\le\xi'\le L^{\theta_*}$, let $\Pr^{\rm ex}$ be the exact law on $\Z_L\times\Z$ with $N=L$ and $m=k$, and put $f(\rho)=\sup_z\Pr^{\rm ex}(A_z(\rho))$ for $1\le\rho\le L/300$. Then $f$ is nonincreasing,
+\[
+f(\rho)\le C_\Gamma\pi(\rho)\quad(1\le\rho\le\xi'),\qquad f(\rho)\le C_\Gamma\pi(\xi')e^{-\rho/(4K\xi')}\quad(\xi'\le\rho\le L/300),
+\]
+and if the flags of $D_T=\Z_L\times\{0,\dots,T\}$, $T\ge0$, have the law $\Pr^{\rm m}$ of the exact measurement budget $k_t\equiv k$, then $\Pr^{\rm m}(u\conn v\text{ in }D_T)\le f(\rho(r))^2$ for $u,v\in D_T$ with $r=\norm{u-v}\ge3$, where $\rho(r)=\min\{\lfloor(r-1)/2\rfloor,\lfloor L/300\rfloor\}$.
+\end{proposition}
+
+\begin{proof}
+Let $\Pr^{\rm ex}$ be the exact law on $\Z_L\times\Z$ with $N=L$ and $m=k$; its restriction to the rows $0,\dots,T$ is the law of the flags of $D_T$ under $\Pr^{\rm m}$. Let $f(\rho)=\sup_z\Pr^{\rm ex}(A_z(\rho))$ for $\rho\le L/300$; $f$ is nonincreasing, since an open path to $\partial S_\rho(z)$ passes through $\partial S_{\rho'}(z)$ for $\rho'\le\rho$. By \cref{prop:exact:onearm}, $f(\rho)\le C\pi(\rho)$ for $1\le\rho\le\xi'$. Let $n_b=\lceil K\xi'\rceil\le2K\xi'$. With $\kappa=(1-\theta_*)/2$, $8K\xi'+8\le L^{1-\kappa}$ for $L$ large, so by \cref{lem:exact:decay}, for $n_b\le\rho\le L/300$, $f(\rho)\le200f(n_b)e^{-\rho/(2n_b)}\le200f(\xi')e^{-\rho/(2n_b)}$; and for $\xi'\le\rho<n_b$, $f(\rho)\le f(\xi')\le e^{1/2}f(\xi')e^{-\rho/(2n_b)}$. Hence, as $n_b\le2K\xi'$,
+\[
+f(\rho)\le C\pi(\xi')e^{-\rho/(4K\xi')}\qquad(\xi'\le\rho\le L/300).
+\]
+For $u,v\in D_T$ let $r=\norm{u-v}$, the sup norm on the cylinder. If $r\ge3$, let $\rho(r)=\min\{\lfloor(r-1)/2\rfloor,\lfloor L/300\rfloor\}\ge1$. A self-avoiding open path of $D_T$ from $u$ to $v$ has an initial part from $u$ to its first visit to $\partial S_{\rho(r)}(u)$, and a final part from its last visit to $\partial S_{\rho(r)}(v)$ to $v$; they lie in the disjoint sets $S_{\rho(r)}(u)$ and $S_{\rho(r)}(v)$. So $\{u\conn v\text{ in }D_T\}\subseteq A_u(\rho(r))\circ A_v(\rho(r))$, and \cref{lem:flag-bk} gives $\Pr^{\rm m}(u\conn v\text{ in }D_T)\le f(\rho(r))^2$. With $C_\Gamma$ the larger of the constants $C$ in the two bounds on $f$ above, this proves the proposition.
+\end{proof}
+
+\begin{lemma}[Bernoulli flags at two densities]\label{lem:exact:shift}
+Let $q,q'\in[\frac14,\frac34]$, $\epsilon=q'-q$, let $V$ be a finite set of sites and $F$ an event of the flags of $V$. If $p'\ge2$ and $4p'\abs\epsilon\le1$, then for every $\varrho\in(0,1]$
+\[
+\Pr_{q'}(F)\le e^{6p'\epsilon^2\abs V}\big(\varrho^{-1/p'}\Pr_q(F)+\varrho^{1-1/p'}\big).
+\]
+\end{lemma}
+
+\begin{proof}
+The density of $\Pr_{q'}$ with respect to $\Pr_q$ on $\{0,1\}^V$ is $\prod_{x\in V}X_x$, with $X_x=q'/q$ if $x$ is open and $X_x=(1-q')/(1-q)$ otherwise. Then $\E_qX_x=1$, $\abs{X_x-1}\le4\abs\epsilon$ and $\E_q(X_x-1)^2=\epsilon^2/(q(1-q))\le\frac{16}3\epsilon^2$. As $\log X\le X-1$, $\abs{p'(X_x-1)}\le1$ and $e^y\le1+y+y^2$ for $\abs y\le1$, $\E_qX_x^{p'}\le\E_qe^{p'(X_x-1)}\le1+\frac{16}3p'^2\epsilon^2\le e^{6p'^2\epsilon^2}$. By H\"older's inequality and independence, $\Pr_{q'}(F)=\E_q[\one_F\prod_xX_x]\le\Pr_q(F)^{1-1/p'}\prod_x(\E_qX_x^{p'})^{1/p'}\le e^{6p'\epsilon^2\abs V}\Pr_q(F)^{1-1/p'}$. Finally $\Pr_q(F)^{1-1/p'}\le\varrho^{-1/p'}\Pr_q(F)$ if $\Pr_q(F)\ge\varrho$, and $\Pr_q(F)^{1-1/p'}\le\varrho^{1-1/p'}$ otherwise.
+\end{proof}
+
+\begin{theorem}[Weighted susceptibility of the exact law]\label{thm:exact:gamma2}
+Let $\kappa_0,C_0$ be the constants of \cref{lem:weighted-chi}, $K$ that of \cref{lem:exact:decay}, $\delta_*,K_\xi,K_\chi$ those of \cref{lem:chi-compare}, $c_e$ that of \cref{ext:nearcritical}(e), and put $\kappa_{\rm m}=\min\{\kappa_0,1/(8KK_\xi)\}$. Let $\theta_*\in(0,1)$ and $\eta\in(0,1]$. There is $L_0$ such that the following holds for $L\ge L_0$. Let $q,q'\in[\frac12-\delta_*,\frac12)\cap[\frac38,\frac12)$, with $q'=k/L$ for an integer $k$, $\abs{q'-q}\le1/L\le\frac12(\frac12-q)$ and $2K_\xi\le\xi:=L(q)\le L^{\theta_*}$. Let the flags of $D=D_T=\Z_L\times\{0,\dots,T\}$ have the law $\Pr^{\rm m}$ of the exact measurement budget $k_t\equiv k$, with $\xi\log L\le T\le L/100$, and let $0<\kappa\le\kappa_{\rm m}$. Then for every $u\in D$
+\[
+\sum_{v\in D}e^{\kappa\abs{v_t-u_t}/\xi}\,\Pr^{\rm m}(u\conn v\text{ in }D)\le(1+\eta)\,C_0\,\chi(q)+L^{-1}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $\xi'=L(q')$. As $\frac12(\frac12-q)\le\frac12-q'\le\frac32(\frac12-q)$, \cref{lem:chi-compare}, applied to the pair $(q',q)$ if $q'\le q$ and to $(q,q')$ otherwise, gives $\xi/K_\xi\le\xi'\le K_\xi\xi$ and $\chi(q')\le K_\chi\chi(q)$. With $\theta'=\frac{1+\theta_*}2$ we have $2\le\xi'\le L^{\theta'}$ for $L$ large; let $f$, $\rho(r)$ and $C_\Gamma$ be as in \cref{prop:exact:gamma} for $\theta'$. Below, $C$ depends only on $\theta_*$ and $\epsilon_0$, and $C(M)$ also on $M$. For $v\in D$ write $r=\norm{u-v}$ and $\omega_v=e^{\kappa\abs{v_t-u_t}/\xi}$. As $\abs{v_t-u_t}\le r$ and $\kappa/\xi\le1/(8KK_\xi\xi)\le1/(8K\xi')$, $\omega_v\le e^{r/(8K\xi')}$. By \cref{ext:nearcritical}(e), $\xi'^2\pi(\xi')^2\le\chi(q')/c_e\le K_\chi\chi(q)/c_e$.
+
+Let $M\ge4K_\xi$, to be fixed below depending only on $\eta,\theta_*,\epsilon_0$; put $w=\lceil4M\xi\rceil$, $N_u=\{v\in D:\norm{v-u}\le M\xi\}$ and $P_u=S_w(u)\cap D$, read in a planar lift ($2w+1\le L/64$ for $L$ large). As $T\ge\xi\log L\ge2w$ for $L$ large, $P_u$ is a parallelogram with $n=2w$ and $H\ge w$, and $n\le10M\xi\le10MK_\xi\min\{H,\xi'\}$.
+
+\emph{Far sites, $v\notin N_u$.} If $\lfloor(r-1)/2\rfloor\le\lfloor L/300\rfloor$, then $\rho(r)\ge(r-2)/2\ge\xi'$, as $r>M\xi\ge4\xi'$, so $\omega_v\Pr^{\rm m}(u\conn v\text{ in }D)\le\omega_vf(\rho(r))^2\le C\pi(\xi')^2e^{-r/(8K\xi')}$. With at most $8r$ sites at distance $r$ and $M\xi\ge M\xi'/K_\xi$, these sites contribute at most $CMe^{-M/(8KK_\xi)}\xi'^2\pi(\xi')^2$. The other sites, at most $L(T+1)\le L^2$ of them, have $\rho(r)=\lfloor L/300\rfloor\ge\xi'$ and $\omega_v\le e^{\kappa T/\xi}\le e^{L/(800K\xi')}$, so they contribute at most $CL^2\pi(\xi')^2e^{-L/(2400K\xi')+1}\le\frac14L^{-1}$ for $L$ large, as $L/\xi'\ge L^{1-\theta'}$.
+
+\emph{Leakage.} Let $v\in N_u$. If $u\conn v$ in $D$ but not in $P_u$, a self-avoiding open path of $D$ from $u$ to $v$ has a site outside $S_w(u)$. Its part up to its first site on $\partial S_w(u)$, and its part after its last site at norm at least $w$ from $u$, which lies on $\partial S_w(u)$, at norm at least $w-M\xi\ge\frac34w$ from $v$, are disjoint. The first is an open path of $D\cap S_w(u)$ from $u$ to $\partial S_w(u)$, and the second contains an open path of $D\cap S_{\lfloor w/2\rfloor}(v)$ from $v$ to $\partial S_{\lfloor w/2\rfloor}(v)$. By \cref{lem:flag-bk} and \cref{prop:exact:gamma}, as $\xi'\le\lfloor w/2\rfloor\le w\le L/300$, this has probability at most $f(w)f(\lfloor w/2\rfloor)\le C\pi(\xi')^2e^{-3M/(2KK_\xi)}$. As $\abs{N_u}\le(2M\xi+1)^2\le9M^2K_\xi^2\xi'^2$ and $\omega_v\le e^{\kappa M}\le e^{M/(8KK_\xi)}$ on $N_u$, these events contribute at most $CM^2e^{-11M/(8KK_\xi)}\xi'^2\pi(\xi')^2$.
+
+\emph{Near sites.} Let $v\in N_u\setminus\{u\}$ and $E_v=E_{uv}(P_u)$. By \cref{thm:exact:two} with $q'$, $N=L$, $P=P_u$ and $K_1=10MK_\xi$ (for $L$ large, $n+h\le4w+2\le c_{\rm uv}L$), and since $h+h^{5/8}\log^2(2n)\le6(n+h)\le C(M)\xi$,
+\[
+\Pr^{\rm m}(E_v)\le\Pr_{q'}(E_v)+C(M)\,\pi(r_0(v))^2\,\frac\xi L,\qquad r_0(v)=\min\{\lfloor\norm{u-v}/8\rfloor,\xi'\}.
+\]
+By \cref{lem:exact:shift} with $V=P_u$, $\abs\epsilon\le1/L$, $p'=L^{1-\theta_*}$ and $\varrho=L^{-10}$, for $L$ large $e^{6p'\abs{P_u}/L^2}\le e^{C(M)L^{\theta_*-1}}\le1+\frac\eta8$ and $\varrho^{-1/p'}\le1+\frac\eta8$, so $\Pr_{q'}(E_v)\le(1+\frac\eta8)^2\Pr_q(E_v)+2L^{-5}$. Under $\Pr_q$, $E_v\subseteq\{u\conn v\text{ in }D\}$, so by \cref{lem:lift} with $f(y)=e^{\kappa\abs y/\xi}$ and \cref{lem:weighted-chi}, $q+\sum_{v\in N_u\setminus\{u\}}\omega_v\Pr_q(E_v)\le C_0\chi(q)$. The term $v=u$ is $\Pr^{\rm m}(u\text{ open})=q'\le q+L^{-1}$. With at most $8r$ sites at distance $r$, $\pi(0)=1$ and \cref{lem:arm-consequences}(a),(b),(d),
+\[
+\sum_{v\in N_u}\pi(r_0(v))^2\le225+\sum_{8\le r\le8\xi'}8rC\pi(r)^2+\sum_{8\xi'<r\le M\xi}8r\,\pi(\xi')^2\le CM^2\xi'^2\pi(\xi')^2 .
+\]
+
+\emph{Conclusion.} Fix $M$ so large that the far and leakage contributions, at most $C\big(Me^{-M/(8KK_\xi)}+M^2e^{-11M/(8KK_\xi)}\big)K_\chi\chi(q)/c_e$, are at most $\frac\eta4C_0\chi(q)$. For $L$ large, the transfer errors add up to at most $e^{\kappa_{\rm m}M}C(M)L^{\theta_*-1}\chi(q)\le\frac\eta8C_0\chi(q)$, the remainders $2L^{-5}$ to at most $(2M\xi+1)^2e^{\kappa_{\rm m}M}2L^{-5}\le\frac12L^{-1}$, and the excess $L^{-1}$ of the term $v=u$ is at most $\frac\eta{16}C_0\chi(q)$, since $\chi(q)\ge q\ge\frac38$. Since $\Pr^{\rm m}(u\conn v\text{ in }D)\le\Pr^{\rm m}(E_v)+\Pr^{\rm m}(u\conn v\text{ in }D\text{ but not in }P_u)$ for $v\in N_u\setminus\{u\}$, adding gives
+\[
+\sum_{v\in D}\omega_v\Pr^{\rm m}(u\conn v\text{ in }D)\le\Big(\big(1+\tfrac\eta8\big)^2+\tfrac{7\eta}{16}\Big)C_0\chi(q)+\tfrac34L^{-1}\le(1+\eta)C_0\chi(q)+L^{-1},
+\]
+as $(1+\frac\eta8)^2+\frac{7\eta}{16}=1+\frac{11\eta}{16}+\frac{\eta^2}{64}\le1+\eta$ for $\eta\le1$.
+\end{proof}
+
+\section{A winding blocking event}\label{app:exact:band}
+
+In this subsection $N$ is even, $m=\frac N2+1$ and $q=m/N=\frac12+\frac1N$. For an integer $T\ge1$ let $D_T=\Z_N\times\{0,\dots,T\}$, and let ${\rm Circ}_T$ be the event that $D_T$ contains no open path from row $0$ to row $T$; it is decreasing. We bound $\Pr^{\rm ex}({\rm Circ}_T)$ from below for some $T\le\frac N2+1$, through the event that a band of width of order $N$ that winds once around the cylinder has no open path between its two boundary curves. \Cref{prop:exact:transfer}(i) applies to this event, and its error tends to $0$. By \cref{lem:window} and \cref{lem:exact:bern}(iv), $L_*(q)=L(\frac12-\frac1N)\ge N$ for $N$ large: $r_N=(N^2\pi_4(N))^{-1}\ge N^{-13/16}/C_\beta$, which is at least $1/(c_0N)$ for $N$ large, with $c_0$ the constant of \cref{lem:window}. We assume $N$ so large throughout.
+
+\paragraph{The band.} Fix an integer $M\ge4$; it will be chosen in the proof of \cref{thm:exact:circ}. Let $w=\lfloor N/(2M+2)\rfloor$, and choose integers $0=a_0<a_1<\dots<a_{2M+2}=N$ with $a_{j+1}-a_j\in\{w,w+1\}$. Columns are read modulo $N$, and intervals $[a,b)$ of columns are cyclic. For $0\le i\le M-1$ the \emph{level} $i$ is the set of rows $I_i=\{iw+1,\dots,(i+1)w\}$. Put $t_0=Mw+1$. For a row $t\in I_i$ put
+\[
+W_t=[a_i,a_{i+2})\cup[a_{2M-i},a_{2M-i+2}),\qquad V^-_t=[a_{i+2},a_{2M-i}),\qquad V^+_t=[a_{2M-i+2},a_i+N).
+\]
+The two intervals of $W_t$ are the \emph{ascending} and the \emph{descending run} of the level; at level $0$ they are adjacent through $a_{2M+2}=N\equiv0$, and at level $M-1$ through $a_{M+1}$, and there we treat them as one run. $V^-_t$ is empty at level $M-1$, $V^+_t$ is empty at level $0$, and $W_t,V^-_t,V^+_t$ partition the row. Let
+\[
+W=\bigcup_{i<M}\bigcup_{t\in I_i}W_t\times\{t\},\qquad V^-=\{t\le0\}\cup\bigcup_{i<M}\bigcup_{t\in I_i}V^-_t\times\{t\},\qquad V^+=\{t\ge t_0\}\cup\bigcup_{i<M}\bigcup_{t\in I_i}V^+_t\times\{t\},
+\]
+and let $\partial^-W$ (resp.\ $\partial^+W$) be the set of sites of $W$ adjacent to a site of $V^-$ (resp.\ $V^+$). The neighbours of $(x,t)$ are $(x\pm1,t)$, $(x,t\pm1)$, $(x+1,t-1)$ and $(x-1,t+1)$.
+
+\begin{lemma}[Geometry of the band]\label{lem:exact:band-geom}
+\begin{enumerate}[label=(G\arabic*),nosep]
+\item The cylinder is the disjoint union of $V^-$, $W$ and $V^+$; $W$ lies in the rows $1,\dots,t_0-1$; and $2w\le\abs{W_t}\le4(w+1)$ for these rows.
+\item No site of $V^-$ is adjacent to a site of $V^+$.
+\item From every site of $V^-$ the vertical path straight down stays in $V^-$; from every site of $V^+$ the vertical path straight up stays in $V^+$.
+\item $\norm{y-y'}\ge w-1$ for all $y\in\partial^-W$ and $y'\in\partial^+W$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(G1) is immediate from the definitions. For the other claims note that at level $i-1$ the sets are $V^-_{t}=[a_{i+1},a_{2M-i+1})$ and $V^+_t=[a_{2M-i+3},a_{i-1}+N)$, and at level $i+1$ they are $V^-_t=[a_{i+3},a_{2M-i-1})$ and $V^+_t=[a_{2M-i+1},a_{i+1}+N)$.
+
+(G3) Going down one level $V^-_t$ grows, as $[a_{i+1},a_{2M-i+1})\supseteq[a_{i+2},a_{2M-i})$, and below level $0$ all rows lie in $V^-$; going up one level $V^+_t$ grows, as $[a_{2M-i+1},a_{i+1}+N)\supseteq[a_{2M-i+2},a_i+N)$, and above level $M-1$ all rows lie in $V^+$.
+
+(G2) In a row, $V^-_t$ and $V^+_t$ are separated on both sides by runs of at least $2w$ columns. Two adjacent rows of one level carry the same intervals, and neighbours in adjacent rows differ by at most one column. Let $t$ be the top row of level $i\le M-2$; the neighbours of $(x,t)$ in row $t+1$ are in the columns $x$ and $x-1$. For $x\in V^-_t$ these lie in $[a_{i+2}-1,a_{2M-i}-1]\subseteq[a_{i+1},a_{2M-i+1})$, which is disjoint from $V^+_{t+1}$; for $x\in V^+_t$ they lie in $[a_{2M-i+2}-1,a_i+N-1]$, which is disjoint from $V^-_{t+1}$. Finally, row $1$ belongs to level $0$, where $V^+_t=\emptyset$, and row $t_0-1$ to level $M-1$, where $V^-_t=\emptyset$; so the rows $t\le0$ are not adjacent to $V^+$, and the rows $t\ge t_0$ not to $V^-$.
+
+(G4) From the formulas above one reads off $\partial^\pm W$ at level $i$, for $t\in I_i$. In the ascending run, $\partial^-W$ consists of the column $a_{i+2}-1$ (if $i\le M-2$) and of the sites of the bottom row with column $\ge a_{i+1}-1$ (all of them if $i=0$); $\partial^+W$ consists of the column $a_i$ (if $i\ge1$) and of the sites of the top row with column $\le a_{i+1}$ (all of them if $i=M-1$). In the descending run, $\partial^-W$ consists of the column $a_{2M-i}$ (if $i\le M-2$) and of the sites of the bottom row with column $\le a_{2M-i+1}-1$ (all of them if $i=0$); $\partial^+W$ consists of the column $a_{2M-i+2}-1$ (if $i\ge1$) and of the sites of the top row with column $\ge a_{2M-i+1}$ (all of them if $i=M-1$). So at level $0$, $\partial^+W$ is the part of the top row in the columns $[a_{2M+1},a_1+N]$, and at level $M-1$, $\partial^-W$ is the part of the bottom row in the columns $[a_M-1,a_{M+2}-1]$. Within a run, and between runs of adjacent levels that share a block, each pair of these sets is at least $w-1$ apart in columns or in rows, as all gaps $a_{j+1}-a_j$ are at least $w$ and a level has $w$ rows. Runs of one level that are not joined are separated by $V^-_t$ and $V^+_t$, of at least $2w$ columns each, runs of adjacent levels that share no block are at least $w+1$ columns apart, and levels that differ by at least two are at least $w+1$ rows apart.
+\end{proof}
+
+\paragraph{Sides.} A \emph{side} is a maximal set of sites of $W$ that are consecutive in one row (resp.\ one column) and adjacent to sites of $W^c$ through one and the same vector $(0,1)$ or $(0,-1)$ (resp.\ $(1,0)$ or $(-1,0)$). Its \emph{line} is that row (resp.\ column), and the \emph{half-plane of $W$ at the side} is the closed half-plane bounded by its line on the side opposite to that vector: $\{t\ge r\}$ for the vector $(0,-1)$ and the line $\{t=r\}$, and so on; for a vertical side it is read in a planar lift. Sides use only the four axis vectors: a site adjacent to $W^c$ only through $(1,-1)$ or $(-1,1)$ lies on no side, and it is within distance $1$ of the end site of a side. Let $\mathcal K$ be the set of the end sites of all sides.
+
+\begin{lemma}[Sides]\label{lem:exact:band-sides}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Each level has at most four horizontal and at most four vertical sides. A horizontal side lies in the bottom or the top row of its level, a vertical side consists of the $w$ sites of one level in one column $a_j$ or $a_j-1$, and each side lies in $\partial^-W$ or in $\partial^+W$. Every site of $\mathcal K$ lies in a row $iw$ or $iw+1$ and in a column $a_j$ or $a_j-1$; $\abs{\mathcal K}\le16M$.
+\item Let $S$ be a side with line $\lambda$ and half-plane $\Pi$ of $W$ at $S$, let $o\in S$, and let $1\le b\le w/8$ with $\mathrm{dist}(o,\mathcal K)>b+1$; read $S_b(o)$ in a planar lift. Then $W\cap S_b(o)\subseteq\Pi$, and the sites of $S_b(o)$ on $\lambda$ lie in $S$. If $S\subseteq\partial^-W$ then $S_b(o)\cap\partial^+W=\emptyset$, and if $S\subseteq\partial^+W$ then $S_b(o)\cap\partial^-W=\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Within a level, a row and its vertical neighbours carry the same intervals, so a site adjacent to $W^c$ through $(0,\pm1)$ lies in the bottom or the top row of its level, and a site adjacent to $W^c$ through $(\pm1,0)$ lies in a boundary column of its run. By the formulas in the proof of \cref{lem:exact:band-geom}, the sites of the bottom row of the ascending run of level $i\ge1$ whose lower neighbour is in $W^c$ are those in the columns $[a_{i+1},a_{i+2})$, and those of its top row whose upper neighbour is in $W^c$ (for $i\le M-2$) are those in $[a_i,a_{i+1})$; in the descending run these are $[a_{2M-i},a_{2M-i+1})$ and $[a_{2M-i+1},a_{2M-i+2})$; at level $0$ the bottom side is the whole bottom row and the top side is $[a_{2M+1},a_1+N)$, and at level $M-1$ the bottom side is $[a_M,a_{M+2})$ and the top side is the whole top row. The vertical sides are the columns $a_i$ (if $i\ge1$), $a_{i+2}-1$ (if $i\le M-2$), $a_{2M-i}$ (if $i\le M-2$) and $a_{2M-i+2}-1$ (if $i\ge1$) of the rows $I_i$; one checks from the same formulas that the neighbours through the same vector in the adjacent levels are in $W$, so each of them is exactly one side. The sides at the bottom row and at the columns $a_{i+2}-1$, $a_{2M-i}$ face $V^-$, and the others face $V^+$. This gives all claims; there are at most $8M$ sides, and $\abs{\mathcal K}\le16M$.
+
+(b) The ends of $S$ are at distance more than $b+1$ from $o$, so $S$ contains every site of $\lambda$ within distance $b+1$ of $o$. This is the second claim. Let $S$ be horizontal with $W$ above, in the bottom row $r$ of its level; it faces $V^-$, so the sites $(x,r-1)$ with $\abs{x-o_1}\le b+1$ lie in $V^-$, and by (G3) so do all sites below them. Hence $S_b(o)\cap\{t<r\}\subseteq V^-$. The case of $W$ below is the same, with $V^+$ and (G3) upwards. Let $S$ be vertical, say with $W$ to its right, in the column $a$ of level $i$. As the ends of $S$ are the sites of the rows $iw+1$ and $(i+1)w$ in column $a$, all rows of $S_b(o)$ lie in $I_i$, where $W_t,V^\pm_t$ do not depend on $t$; and the interval $V^-_t$ or $V^+_t$ that ends at column $a-1$ has at least $2w>b$ columns. So the columns $a-b,\dots,a-1$ of these rows lie in $W^c$. The last claim follows from (G4), as $b<w-1$.
+\end{proof}
+
+\paragraph{The event.} Let $A$ be the event that $W$ contains an open path from a site of $\partial^-W$ to a site of $\partial^+W$. It is increasing and depends only on the flags of $W$. We write $\tilde X\subseteq\Z^2$ for the lift of a set $X$ of the cylinder, colour the lift periodically, and put $P_j=[-jN,jN]\times[0,t_0]$ for $j\ge1$.
+
+\begin{lemma}[Blocking]\label{lem:exact:band-block}
+If $A$ does not occur, then for every $j\ge1$ the set $\tilde W$ contains a left--right crossing of $P_j$ all of whose sites are closed. In particular $A^c\subseteq{\rm Circ}_{t_0}$.
+\end{lemma}
+
+\begin{proof}
+Colour $P_j$ by the flags on $\tilde W$, and open on $\tilde V^-\cup\tilde V^+$. By \cref{ext:planar}(a) there is an open top--bottom crossing of $P_j$ or a closed left--right crossing. Let $\gamma$ be an open top--bottom crossing; it runs from row $0\subseteq\tilde V^-$ to row $t_0\subseteq\tilde V^+$. Let $u$ be its first site in $\tilde V^+$ and $v$ its last site in $\tilde V^-$ before $u$. By (G2), $u$ and $v$ are not adjacent, so the part of $\gamma$ strictly between them is nonempty; it lies in $\tilde W$ and is open, and its projection is an open path of $W$ from $\partial^-W$ to $\partial^+W$. So, as $A$ does not occur, there is a closed left--right crossing, and its sites lie in $\tilde W$. Now let $\gamma'$ be an open path of $D_{t_0}$ from row $0$ to row $t_0$. A lift of $\gamma'$ is a top--bottom crossing of $P_j$ for $j$ large, and by \cref{ext:planar}(a) it shares a site with the closed crossing. That site lies in $\tilde W$, where the colouring is the periodic lift of the flags, so it is open and closed, which is impossible. Hence ${\rm Circ}_{t_0}$ occurs.
+\end{proof}
+
+\begin{lemma}[Bernoulli bound for the band]\label{lem:exact:band-bern}
+There are $c_{\rm B}(M)>0$ and $N_{\rm B}(M)$ such that $\Pr_q(A^c)\ge c_{\rm B}(M)$ for $N\ge N_{\rm B}(M)$.
+\end{lemma}
+
+\begin{proof}
+For $0\le i\le M-1$ let $B_{i,1}=[a_i,a_{i+1})\times I_i$, $B_{i,2}=[a_{i+1},a_{i+2})\times I_i$, $B_{i,3}=[a_{2M-i},a_{2M-i+1})\times I_i$ and $B_{i,4}=[a_{2M-i+1},a_{2M-i+2})\times I_i$; these $4M$ blocks partition $W$. List them in the cyclic order
+\[
+B_{0,1},B_{0,2},B_{1,1},B_{1,2},\dots,B_{M-1,1},B_{M-1,2},B_{M-1,3},B_{M-1,4},B_{M-2,3},B_{M-2,4},\dots,B_{0,3},B_{0,4} .
+\]
+Consecutive blocks share a full side: $B_{i,2}$ lies below $B_{i+1,1}$, $B_{i,4}$ above $B_{i-1,3}$, the two blocks of a level with consecutive second indices are side by side, and $B_{0,4}$ is adjacent to $B_{0,1}$ through $a_{2M+2}=N\equiv0$. The union of two consecutive blocks is, in a planar lift, a parallelogram with at most $2w+2$ columns and $w$ rows, or at most $w+1$ columns and $2w$ rows. Let $G(B,B')$ be the event that $B\cup B'$ has a crossing in its long direction all of whose sites are closed. A block is \emph{straight} if its two neighbours in the list lie on opposite sides of it, and a \emph{turn} otherwise; the straight blocks are exactly $B_{0,1},B_{0,4},B_{M-1,2},B_{M-1,3}$, each with its neighbours to its left and right. For a straight block $B$ let $G'(B)$ be the event that $B$ has a top--bottom crossing all of whose sites are closed.
+
+Exchanging the colours maps $\Pr_q$ to $\Pr_{1-q}$, with $1-q=\frac12-\frac1N$ and $L(1-q)\ge N\ge2w$, and closed crossings to open ones. So by \cref{lem:circuits}(a) with $k=3$ (the aspect ratios are at most $3$ since $w\ge5$), and by the automorphism $(x,t)\mapsto(t,x)$ of $\mathbb T$ for top--bottom crossings, each of the $4M+4\le8M$ events $G(B,B')$ and $G'(B)$ has $\Pr_q$-probability at least $\delta_{\rm b}=\min\{\delta^{\rm N}_4(\epsilon_0),\epsilon_0^4\}$. They are decreasing, so by \cref{ext:fkg} their intersection has probability at least $c_{\rm B}(M):=\delta_{\rm b}^{8M}$.
+
+On this intersection, $A$ does not occur. Indeed, let $B$ be a block with neighbours $B^-$ and $B^+$ in the list. If $B$ is a turn, the long crossing of $B^-\cup B$ contains, after its last visit to $B^-$, a crossing of $B$ in one direction, and that of $B\cup B^+$, before its first visit to $B^+$, a crossing of $B$ in the other direction; by \cref{ext:planar}(a) they share a site. If $B$ is straight, both long crossings contain left--right crossings of $B$, and each shares a site with the crossing of $G'(B)$. So the union of the lifts of these closed crossings, taken once around the list, is connected and contains a closed path in $\tilde W$ from a site $z$ to $z+(N,0)$. The union of its translates by multiples of $(N,0)$ contains, for every $j$, a closed left--right crossing of $P_j$ in $\tilde W$. An open path of $W$ from a site of $\partial^-W$ to a site of $\partial^+W$, continued at its first site through a neighbour in $V^-$ straight down to row $0$ and at its last site through a neighbour in $V^+$ straight up to row $t_0$ (by (G3)), lifts to a top--bottom crossing of $P_j$ for $j$ large; by \cref{ext:planar}(a) it would share a site of $\tilde W$ with the closed crossing, which is impossible.
+\end{proof}
+
+\paragraph{Distances to the sides.} For $x\in W$ put $\rho_x=\max\{r\ge0:S_r(x)\subseteq W\}$ and let $\tau_x$ be the least distance from $x$ to a side. Both are $1$-Lipschitz. A column meets $W$ in at most $2w$ consecutive rows, so $\rho_x\le w-1$; every set $S_r(x)$ below has $r\le w$ and is read in a planar lift. A site $y$ with $\norm{y-x}\le\rho_x-1$ has all its neighbours in $W$, so $\rho_x=0$ on $\partial^-W\cup\partial^+W$. For each $x\in W$ fix a side $S_x$ and a site $\hat x\in S_x$ with $\norm{x-\hat x}=\tau_x$, and let $\Pi_x$ be the half-plane of $W$ at $S_x$. Put
+\[
+m_x=\Big(\min\big\{\lfloor w/8\rfloor,\ \mathrm{dist}(x,\mathcal K)-3\tau_x-3\big\}\Big)_+ ,
+\]
+which is $4$-Lipschitz. Then $\tau_x-1\le\rho_x\le\tau_x$. Indeed, every site of a side has a neighbour in $W^c$, so $\rho_x\le\tau_x$. Conversely, let $z\in W^c$ with $\norm{x-z}=\rho_x+1$, and walk in a planar lift from $x$ horizontally to $(z_1,x_2)$ and then vertically to $z$; all sites of the walk are within distance $\rho_x+1$ of $x$. The walk leaves $W$, so it has consecutive sites $p\in W$ and $p'\notin W$ with $p'-p$ an axis vector; then $p$ lies on a side, and $\tau_x\le\norm{x-p}\le\rho_x+1$.
+
+\begin{lemma}[Annuli for the band]\label{lem:exact:band-annuli}
+Let $T\subseteq W$ be finite and nonempty. A \emph{full annulus} for $T$ is $(c;a,b)$ with $c\in W$ and integers $0\le a<b\le\rho_c-1$, such that $T\cap\mathring S_a(c)\ne\emptyset$ if $a\ge1$, $c\in T$ if $a=0$, and $Q=S_b(c)\setminus\mathring S_a(c)$ (for $a=0$: $S_b(c)\setminus\{c\}$) contains no point of $T$. A \emph{half annulus} for $T$ is $(o,\Pi;a,b)$ with $o$ on a side $S$, $\Pi$ the half-plane of $W$ at $S$, and integers $1\le a<b\le w/8$ with $\mathrm{dist}(o,\mathcal K)>b+1$, such that $T\cap\mathring S_a(o)\ne\emptyset$ and $Q=\Pi\cap(S_b(o)\setminus\mathring S_a(o))$ contains no point of $T$. For every family of full and half annuli for $T$ whose sets $Q$ are pairwise disjoint,
+\[
+\Pr_q(J_T(A))\le\prod_{\rm full}C_A\pi_4(a,b)\prod_{\rm half}C_H\frac ab .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\omega\in J_T(A)$ and $u\in T$, and let $\omega^{(u)}$ agree with $\omega$ off $T$ and make $u$ pivotal for $A$, with $\omega^{(u)\pm}$ as in the proof of \cref{lem:exact:annuli}. In $\omega^{(u)+}$ take a self-avoiding open path $\gamma$ of $W$ from a site of $\partial^-W$ to a site of $\partial^+W$; it contains $u$. In $\omega^{(u)-}$ the event $A$ does not occur, so by \cref{lem:exact:band-block}, for every $j$, $\tilde W$ contains a self-avoiding left--right crossing $\delta$ of $P_j$ that is closed in the lift of $\omega^{(u)-}$. Fix a lift $\tilde\gamma$ of $\gamma$, and take $j$ so large that $\tilde\gamma$ and the sets below lie in the columns of absolute value less than $jN-2w$. Continue $\tilde\gamma$ at its ends straight down in $\tilde V^-$ and straight up in $\tilde V^+$, as in the proof of \cref{lem:exact:band-bern}; this gives a top--bottom crossing of $P_j$, which shares a site with $\delta$ by \cref{ext:planar}(a). That site lies in $\tilde W$, hence on $\tilde\gamma$; it is open in $\omega^{(u)+}$ and closed in $\omega^{(u)-}$, so it is a lift $\tilde u$ of $u$. Removing $\tilde u$ leaves four pairwise disjoint paths in $\tilde W$ that start at neighbours of $\tilde u$: the parts $\gamma^{(1)},\gamma^{(2)}$ of $\tilde\gamma$ before and after $\tilde u$, open in $\omega^{(u)}$ and ending at a site of $\partial^-\tilde W$, resp.\ $\partial^+\tilde W$ (empty only if $u$ is that end of $\gamma$), and the two parts $\delta^{(1)},\delta^{(2)}$ of $\delta$, ending at the columns $\pm jN$. The latter are closed in $\omega^{(u)-}$, and their parts in a set $S_b(\tilde z)$ with $b<N/2$ that contains $\tilde u$ contain no other lift of $u$, so these parts are closed in $\omega^{(u)}$.
+
+\emph{Full annulus $(c;a,b)$.} Take $u\in T\cap\mathring S_a(c)$, or $u=c$ if $a=0$. Then $\rho_u\ge\rho_c-a\ge2$, so $u\notin\partial^-W\cup\partial^+W$ and the four paths are nonempty. They start at norm at most $\max\{a,1\}$ from $\tilde c$ and end at norm at least $\rho_c\ge b+1$ from it, as a site within $\rho_c-1$ of $c$ has all its neighbours in $W$. Cutting each path at its last visit to $S_a(\tilde c)$ before its first visit to $\partial S_b(\tilde c)$ (for $a=0$: at its first visit to $\partial S_b(\tilde c)$) gives two open and two closed disjoint paths in $\tilde Q$ from $\partial S_a(\tilde c)$ to $\partial S_b(\tilde c)$. So $\mathcal A_4(c;a,b)$ occurs in $\omega^{(u)}$, and hence in $\omega$, as it depends only on the flags of $Q$ and $Q\cap T=\emptyset$.
+
+\emph{Half annulus $(o,\Pi;a,b)$.} Say $S\subseteq\partial^-W$; the other case is the same with $\gamma^{(1)}$ and $\gamma^{(2)}$ exchanged. Take $u\in T\cap\mathring S_a(o)$. By \cref{lem:exact:band-sides}(b), $S_b(o)$ contains no site of $\partial^+W$; so $\gamma^{(2)}$ is nonempty and ends at norm at least $b+1$ from $\tilde o$, and so do $\delta^{(1)},\delta^{(2)}$. The three paths start at norm at most $\norm{u-o}+1\le a$ from $\tilde o$, and their parts in $S_b(\tilde o)$ lie in $\tilde W\cap S_b(\tilde o)\subseteq\Pi$ by \cref{lem:exact:band-sides}(b). Cutting as before gives three disjoint paths of $\Pi\cap(S_b(\tilde o)\setminus\mathring S_a(\tilde o))$ from $\partial S_a(\tilde o)$ to $\partial S_b(\tilde o)$, one open and two closed. So $H(\tilde o,\Pi;a,b)$ occurs in $\omega^{(u)}$, hence in $\omega$.
+
+The events of the annuli depend on the flags of the pairwise disjoint sets $Q$, so they are independent under $\Pr_q$, and \cref{lem:exact:bern}(i) bounds their probabilities: all radii are at most $w\le L_*(q)$, and $\Pi$ is one of the four half-planes of \cref{lem:halfplane} through $\tilde o$.
+\end{proof}
+
+\begin{lemma}[Annuli around clusters, band]\label{lem:exact:band-clusters}
+Let $T\subseteq W$ be finite and nonempty, let $c_C\in C$ for $C\in\mathcal C(T)$, and write $c=c_C$, $d=\mathrm{diam}\,C$, $D=D_C$. Put $b_C=\min\{\lfloor D/3\rfloor,\rho_c-1\}$, and $F_4(C)=C_A\pi_4(2d,b_C)$ if $2d<b_C$, $F_4(C)=1$ otherwise. If $6\tau_c\le D$ and $m_c\ge1$, put $a^{\rm h}_C=2d+2\tau_c+1$ and $b^{\rm h}_C=\min\{\lfloor D/6\rfloor,m_c-1\}$, and $F_{\rm h}(C)=C_Ha^{\rm h}_C/b^{\rm h}_C$ if $a^{\rm h}_C<b^{\rm h}_C$; in all other cases $F_{\rm h}(C)=1$. Then $\Pr_q(J_T(A))\le\prod_CF_4(C)F_{\rm h}(C)$. Moreover, if $\Xi_x$ is given by \eqref{eq:exact:profile} with the parameters $\tilde\rho_x=\rho_x$, $\tau_x$ and $m_x$, then $f_C:=F_4(C)F_{\rm h}(C)$ satisfies $f_C\le C_AC_H$, and $f_C\le C_F\,\Xi_c(D_C)/\Xi_c(\mathrm{diam}\,C)$ whenever $\mathrm{diam}\,C\le D_C$.
+\end{lemma}
+
+\begin{proof}
+Take the full annuli $(c;2d,b_C)$ with $2d<b_C$, and the half annuli $(\hat c,\Pi_c;a^{\rm h}_C,b^{\rm h}_C)$ with $6\tau_c\le D$, $m_c\ge1$ and $a^{\rm h}_C<b^{\rm h}_C$. For the full annuli, $b_C\le\rho_c-1$; points of $C$ are within $d<2d$ of $c$ if $d\ge1$, and points of $T\setminus C$ at distance at least $D>b_C$. For the half annuli, $b^{\rm h}_C\le m_c-1<w/8$, and $\mathrm{dist}(\hat c,\mathcal K)\ge\mathrm{dist}(c,\mathcal K)-\tau_c\ge m_c+2\tau_c+3>b^{\rm h}_C+1$; $c\in\mathring S_{a^{\rm h}_C}(\hat c)$ since $\tau_c<a^{\rm h}_C$; points of $C$ are within $d+\tau_c<a^{\rm h}_C$ of $\hat c$, and points of $T\setminus C$ at distance at least $D-\tau_c\ge\frac56D>b^{\rm h}_C$. The sets $Q$ are pairwise disjoint by \cref{lem:exact:disjoint}, whose proof uses only the triangle inequality: $b_C\le D/3$; $\tau_c\le D/6$ and $b^{\rm h}_C\le D/6$ when a half annulus is present; and then $b_C\le\rho_c-1\le\tau_c$. \Cref{lem:exact:band-annuli} gives the first claim. For the second, $f_C$ is the product of the factors of \cref{lem:exact:factor} for $\Xi=\Xi_c$, $d$ and $D$: indeed $b_C=\min\{\lfloor D/3\rfloor,\tilde\rho_c-1\}$, and $b^{\rm h}_C\ge\min\{D/6-1,m_c-1\}\ge\min\{D,m_c\}/6-1$ when $6\tau_c\le D$ and $m_c\ge1$.
+\end{proof}
+
+\paragraph{Parameters.} Let $n+1=4(w+1)$, let $\Xi_x$ be as in \cref{lem:exact:band-clusters}, and put $r^*_x=\max\{\rho_x,m_x,1\}\le w\le n$; then $\Xi_x$ is constant on $[r^*_x,\infty]$. Call $x\in W$ \emph{active} if $m_x\ge1$ and $\tau_x<m_x$; then $\tau_x<w/8$ and $\mathrm{dist}(\hat x,\mathcal K)\ge\mathrm{dist}(x,\mathcal K)-\tau_x\ge3\tau_x+4$. So $S_x$ contains every site of its line within distance $\tau_x$ of $\hat x$, in particular the site of the line in the row of $x$ (if $S_x$ is vertical) or in the column of $x$ (if $S_x$ is horizontal); hence $\tau_x$ is the column distance from $x$ to the line of $S_x$ if $S_x$ is vertical, and the row distance if it is horizontal, and a vertical $S_x$ meets the row of $x$.
+\begin{itemize}[nosep]
+\item \emph{Labels.} A set of $32n$ consecutive rows meets at most $150$ levels, as $n+1=4(w+1)$, and so contains the lines of at most $600$ horizontal sides (\cref{lem:exact:band-sides}(a)). Order the horizontal sides by their lines, and give each the least label in $\{1,\dots,600\}$ not used by an earlier side whose line is within $16n$ rows; at most $599$ such sides exist. Sides with equal labels then have lines more than $16n$ rows apart. Put $J=601$, $\bar\tau_{s,1}=\infty$ for every row $s$, and, for $1\le j\le600$, $\bar\tau_{s,1+j}=\abs{s-r}$ if row $s$ contains an active site $x$ whose side $S_x$ is horizontal with label $j$ and line $\{t=r\}$, and $\bar\tau_{s,1+j}=\infty$ otherwise. This is well defined, as two sides with label $j$ are more than $16n>2w$ rows apart and active sites are within $w/8$ rows of the line of their side; and $\abs{s-r}=\tau_x$.
+\item \emph{Vertical sides.} Put $\sigma_x=\tau_x$ if $x$ is active and $S_x$ is vertical, and $\sigma_x=\infty$ otherwise; and $K=8$.
+\end{itemize}
+
+\begin{lemma}[A profile system for the band]\label{lem:exact:band-profiles}
+There is an absolute constant $C_P$ such that $W$, the event $A$, the functions $\Xi_x$, the integers $r^*_x$ and the parameters $\bar\tau_{s,j}$, $\sigma_x$ form a profile system with constants $(C_P,601,8)$, for every $M\ge4$ and $N$ large enough depending on $M$.
+\end{lemma}
+
+\begin{proof}
+For $N$ large, $1\le\abs{W_s}\le n+1\le N/2$ for $1\le s\le t_0-1$, by (G1) and $M\ge4$. \emph{Window condition.} In a set of $8n$ consecutive rows, each label belongs to at most one side with an active site in these rows, since $8n+w/4<16n$; and each finite value $\abs{s-r}$ is taken by at most two rows. \emph{Multiplicity of $\sigma$.} Let $x$ in row $s$ be active with $S_x$ vertical. Then $S_x$ meets row $s$, so it is one of the at most four vertical sides of the level of $s$, and $x$ is one of the two sites of row $s$ at column distance $\sigma_x$ from its column. So in each row each finite value of $\sigma$ is taken by at most $8$ sites.
+
+(P1) is \cref{lem:exact:band-clusters}, with $C_P\ge C_F\ge C_AC_H$. (P2) is \cref{lem:exact:profile}(a), with $C_P\ge2C_Q$.
+
+(P3) Let $\norm{x-y}\le r\le R\le\infty$ with $r\ge1$. Then $\abs{\rho_x-\rho_y}\le r$, $\abs{\tau_x-\tau_y}\le r$ and $\abs{m_x-m_y}\le4r$. Write $\Xi_x(R)/\Xi_x(r)=p_x/g_x$ as in the proof of \cref{lem:exact:profile}(b); the bound $p_x\le C_Q^2p_y$ proved there uses only $\abs{\tilde\rho_x-\tilde\rho_y}\le r$. As $\kappa$ is $1$-Lipschitz in $(\tau,m)$, $\abs{\kappa_x(s)-\kappa_y(s)}\le4r$ for every $s$. If $m_x<r$, then $g_x=1$. If $r\le m_x\le4r$, then $\kappa_x(r)\ge r$ and $\kappa_x(R)\le\max\{\tau_x+1,4r\}$, so $g_x\le4$. If $m_x>4r$, then $\kappa_x(r)\ge r$ and $\kappa_y(r)\le5\kappa_x(r)$; if moreover $\kappa_x(R)\ge8r$, then $\kappa_y(R)\ge\kappa_x(R)/2$ and $g_y\ge g_x/10$, and otherwise $g_x<8$. So $g_y\ge g_x/10$ in all cases, and by symmetry $g_x\ge g_y/10$. This gives (P3) with $C_P\ge10C_Q^2$.
+
+(P4$^*$) Let $y\in W_s$ and $1\le v<r^*_y$. If $y$ is not active, then $\zeta_y\equiv1$: either $m_y=0$, or $\min\{r,m_y\}\le m_y\le\tau_y$ and $\kappa_y\equiv\tau_y+1$. Moreover $v\le\rho_y$: if $m_y=0$ then $r^*_y=\max\{\rho_y,1\}$, and if $1\le m_y\le\tau_y$ then $r^*_y\le\max\{\rho_y,\tau_y,1\}\le\rho_y+1$. So $\Xi_y(v)=\pi_4(v)\le C_\beta v^{-\beta}\le\hat h(\bar\tau_{s,1};v)$ for $C_P\ge C_\beta$. Let $y$ be active and $\tau=\tau_y$, so that $\rho_y\in\{\tau-1,\tau\}$ and $\rho_y\le\tau<m_y$. For $v\le\tau$, $\Xi_y(v)\le\pi_4(\min\{v,\rho_y\})\le C_QC_\beta v^{-\beta}$ by \cref{lem:exact:bern}(ii),(iv), as $\min\{v,\rho_y\}\ge v-1$. For $v>\tau$ we have $v<r^*_y=m_y$, so $\Xi_y(v)=\pi_4(\rho_y)(\tau+1)/v\le C_QC_\beta(\tau+1)^{1-\beta}v^{-1}$. Hence $\Xi_y(v)\le\hat h(\tau;v)$ for $C_P\ge C_QC_\beta$. If $S_y$ is horizontal with label $j$, then $\tau=\bar\tau_{s,1+j}$ and $\hat h(\tau;v)\le\hat\Xi_s(v)$. If $S_y$ is vertical, then $\sigma_y=\tau$ and $\hat h(\tau;v)=\hat h(\infty;v)\one\{v\le\sigma_y\}+\hat g_y(v)\le\hat h(\bar\tau_{s,1};v)+\hat g_y(v)\le\hat\Xi_s(v)+\hat g_y(v)$. Take $C_P=\max\{C_F,10C_Q^2,C_QC_\beta\}$.
+\end{proof}
+
+\begin{lemma}[Row sums for the band]\label{lem:exact:band-count}
+There is an absolute $C$ such that, for every $M\ge4$ and $N$ large enough depending on $M$,
+\[
+\sum_sb_s=\sum_{y\in W}\Xi_y(\infty)\le CNw^{1-\beta},\qquad\max_sb_s\le C\log N,\qquad\max_s\mathsf M_s\le C\log N .
+\]
+\end{lemma}
+
+\begin{proof}
+By $\rho_y\ge\tau_y-1$ and \cref{lem:exact:bern}(ii),(iv), $\pi_4(\rho_y)\le C_QC_\beta(\tau_y+1)^{-\beta}$, so
+\begin{equation}\label{eq:exact:band-xi}
+\Xi_y(\infty)=\frac{\pi_4(\rho_y)(\tau_y+1)}{\max\{\tau_y+1,m_y\}}\le C(\tau_y+1)^{-\beta}\min\Big\{1,\frac{\tau_y+1}{m_y}\Big\}.
+\end{equation}
+Let $w\ge100$. We split the sites $y$ of $W$ into three classes.
+
+\emph{Generic sites, $m_y=\lfloor w/8\rfloor$.} By \eqref{eq:exact:band-xi}, $\Xi_y(\infty)\le9C(\tau_y+1)^{1-\beta}/w$. A side of $\ell$ sites has at most $2\ell+8\tau+2$ sites at distance exactly $\tau$ from it. Distinct horizontal sides in one row are disjoint, they lie in the $2M$ boundary rows of the levels, and there are at most $4M$ vertical sides of $w$ sites; so the total number of sites of the sides is at most $8M(w+1)+4Mw\le7N$, and $\#\{y:\tau_y=\tau\}\le14N+8M(8\tau+2)$. As $\tau_y\le\rho_y+1\le w$ and $Mw\le N$, the generic sites contribute at most
+\[
+\sum_{\tau=0}^{w}\big(14N+8M(8\tau+2)\big)\frac{9C(\tau+1)^{1-\beta}}w\le C\big(Nw^{1-\beta}+Mw^{2-\beta}\big)\le CNw^{1-\beta}.
+\]
+\emph{Sites with $m_y<\lfloor w/8\rfloor$ and $\tau_y\ge w/32$.} Each has $\Xi_y(\infty)\le C(w/32)^{-\beta}$, and there are at most $\abs W\le4(w+1)Mw\le3Nw$ of them; they contribute at most $CNw^{1-\beta}$.
+
+\emph{Sites with $m_y<\lfloor w/8\rfloor$ and $\tau_y<w/32$.} Then $D_y:=\mathrm{dist}(y,\mathcal K)<w/8+3\tau_y+3<w/4$; choose $k_y\in\mathcal K$ with $\norm{y-k_y}=D_y$. We claim that for $k\in\mathcal K$ and integers $D\ge2$ and $0\le\tau<D/4$, at most $24$ sites $y$ have $k_y=k$, $D_y=D$ and $\tau_y=\tau$. Let $S=S_y$ be horizontal with line $\{t=r\}$. As $\mathrm{dist}(\hat y,\mathcal K)\ge D-\tau>\tau$, $S$ contains the site $(y_1,r)$, so $\tau=\abs{y_2-r}$. Also $\abs{r-k_2}\le\tau+D<w/2$, and $r$ and $k_2$ are rows of the form $iw$ or $iw+1$ (\cref{lem:exact:band-sides}(a)), so $\abs{r-k_2}\le1$; then $\abs{y_2-k_2}\le\tau+1<D$, so $\abs{y_1-k_1}_N=D$. This leaves at most $2\cdot3\cdot2$ choices for $y$; the vertical case is the same with rows and columns exchanged. For $D\ge24$ and $\tau<D/4$ we have $m_y\ge\min\{\lfloor w/8\rfloor,D-3\tau-3\}\ge D/8$, so $\Xi_y(\infty)\le8C(\tau+1)^{1-\beta}/D$ by \eqref{eq:exact:band-xi}; for $\tau\ge D/4$, $\Xi_y(\infty)\le C(D/4)^{-\beta}$; and at most $8D$ sites are at distance $D$ from $k$. So for $D\ge24$
+\[
+\sum_{y:\,k_y=k,\ D_y=D}\Xi_y(\infty)\le\sum_{\tau<D/4}\frac{192C(\tau+1)^{1-\beta}}D+8D\,C\Big(\frac D4\Big)^{-\beta}\le C'D^{1-\beta},
+\]
+and the sum is at most $\max\{8D,1\}\le192$ for $D<24$. Summing over $D<w/4$ and over the at most $16M$ sites $k\in\mathcal K$ gives at most $CMw^{2-\beta}\le CNw^{1-\beta}$.
+
+\emph{Row maxima.} In one row there are at most $4(w+1)$ sites; the generic ones contribute at most $4(w+1)\cdot9C/w\le C$, and those with $\tau_y\ge w/32$ at most $4(w+1)C(w/32)^{-\beta}\le C$. The sites $k\in\mathcal K$ within $w/4$ rows of row $s$ lie in the two rows $iw$, $iw+1$ for one $i$, which contain at most $16$ of them. For such a $k$, let $h$ be the row distance from $k$ to row $s$. The sites of row $s$ at distance $D>h$ from $k$ are at most two; those with $D\ge24$ contribute at most $8C/D$ each if $\tau_y<D/4$ and $C(D/4)^{-\beta}$ each otherwise, and those with $D<24$ at most $1$ each. The sites of row $s$ at distance $h$ from $k$ contribute, by the claim above, at most $C'h^{1-\beta}+C\le C$ if $h\ge24$, and at most $2h+1\le47$ otherwise. Summing over $D<w/4$, each $k$ contributes at most $C\log w$, so $b_s\le C\log N$. Finally \cref{lem:exact:rearr}(d) gives $\mathsf M_s\le C(1+J\log(2n))\le C\log N$, with $C$ absolute since $C_P$, $J$ and $K$ are.
+\end{proof}
+
+\begin{theorem}[A closed circuit around the cylinder]\label{thm:exact:circ}
+There are $c_*>0$ and $N_*$ such that for every even $N\ge N_*$, under the exact law with $m=\frac N2+1$ open sites in every row,
+\[
+\Pr^{\rm ex}({\rm Circ}_T)\ge c_*\qquad\text{for some integer }1\le T\le\tfrac N2+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $C_P$ be the constant of \cref{lem:exact:band-profiles}, let $c_{\rm T}$ be the constant of \cref{prop:exact:transfer}(i) for $(C_P,601,8)$, and fix $M=\max\{4,\lceil8/c_{\rm T}\rceil\}$. Then $n+1=4(w+1)\le\frac{4N}{2M+2}+4\le c_{\rm T}N$ for $N$ large. By \cref{prop:exact:transfer}(i) and \cref{lem:exact:band-profiles},
+\[
+\abs{\Pr^{\rm ex}(A)-\Pr_q(A)}\le\tfrac12\big(e^\Phi-1\big),\qquad\Phi=\frac{C_{\rm r}}N\sum_s\big(2b_s^2+\mathsf M_sb_s\big)\le\frac{C_{\rm r}}N\max_s\big(2b_s+\mathsf M_s\big)\sum_sb_s,
+\]
+with $C_{\rm r}$ absolute, and by \cref{lem:exact:band-count}, $\Phi\le Cw^{1-\beta}\log N$, which tends to $0$ as $N\to\infty$, since $w\ge N/(2M+3)$ and $1-\beta=-\frac3{16}$. With \cref{lem:exact:band-bern}, $\Pr^{\rm ex}(A^c)\ge c_{\rm B}(M)-\frac12(e^\Phi-1)\ge c_{\rm B}(M)/2$ for $N\ge N_*$. By \cref{lem:exact:band-block}, $A^c\subseteq{\rm Circ}_{t_0}$, and $t_0=Mw+1\le\frac M{2M+2}N+1\le\frac N2+1$. Take $T=t_0$ and $c_*=c_{\rm B}(M)/2$.
+\end{proof}

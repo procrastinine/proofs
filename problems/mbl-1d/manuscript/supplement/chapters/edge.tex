@@ -1,0 +1,841 @@
+\chapter{A quantum system at the end of a chain}\label{ch:edge}
+
+\section{An arbitrary finite system at one end of an exchange chain}\label{sec:grain}
+
+The separation in \eqref{impsep} did not require any level spacing inside the central system.
+In particular it gives a bound on the number of spins that can lose their conserved labels next to a finite bath.
+Here we allow a bath of any dimension $d$, with a Hermitian Hamiltonian $K$ and an arbitrary matrix $B$ on it.
+Put the first site of a spin-half chain next to the bath and take
+\begin{equation}\label{grainH}
+ H=K+\sum_{i=1}^n v_i n_i+
+       \sum_{i=1}^{n-1}t_i(S_i^+ S^-_{i+1}+S^-_i S^+_{i+1})
+                  + B S^+_1+B^\dagger S^-_1 .
+\end{equation}
+The fields are independent with bounded densities and bounded support as in Section~\ref{sec:impurity}.
+The hoppings can be any fixed real numbers with $\g\le |t_i|\le2\g$.
+We can condition on all bath data and hoppings if these are independent of the fields.
+One can include any fixed initial segment in the bath.
+In particular all the interactions on that segment can be changed arbitrarily, with an ordinary exchange bond at the new contact.
+
+\begin{theorem}\label{th:lead}
+Fix $0<b\le10^{-3}$.
+There are constants $r_0,C,c>0$ depending only on $b$ and the disorder bounds such that for sufficiently small $\g$ and every integer
+\begin{equation}\label{grainrad}
+      r\ \ge\ r_0+\frac C A\log\big(2+d+\norm K+\norm B\big),
+\end{equation}
+except with probability $C e^{-c A r}$, the following holds for every length $n$.
+
+There is a change of basis $U$ with the locality \eqref{imploc} in both directions, using distance from the bath and treating it as site zero.
+In this basis
+\begin{equation}\label{grainnormal}
+                U^* H U=\sum_{k>m}\lambda_k n_k + M(\eta),
+                     \qquad 0\le m\le C r .
+\end{equation}
+Here $\lambda_k$ are eigenvalues of the isolated arm, $\eta$ is the occupation list after $m$, and $M$ acts on the bath and the first $m$ spins with diagonal dependence on $\eta$.
+The labeling of the arm and the integer $m$ may depend on its length.
+For $l\ge Cr$ there are matrices of the same form depending only on the first $l$ sites with uniform error at most $C e^{-c A l}$.
+Different exterior lists have disjoint spectra, at distance at least $e^{-b A n}$.
+In particular there are at least $n-C r$ exact independent conserved binary observables $U n_k U^*$, and all eigenvectors have bounded entropy of orders at least $1/2$ at any fixed cut, uniformly in length.
+The constants in the locality and entropy bounds can depend on the sample, $r$ and the bath.
+
+For any specified $x\ge C r$, outside a further event of probability $C\g^c$ one has \eqref{impmem} simultaneously in all lengths containing $x$.
+\end{theorem}
+
+\begin{proof}
+Use the Jordan--Wigner order starting at site $1$, with all the arm fermions commuting with the bath matrices.
+Thus $S^-_1=c_1$.
+In mode coordinates $c_1=\sum_k u_k(1)d_k$.
+The contact adds $u_k(1)(B d_k^\dagger+B^\dagger d_k)$ at mode $k$.
+Order these modes by layer in increasing distance from the bath, as in \eqref{impQ}.
+Even if $B$ has no symmetry, the new term acts only on a prefix by this choice of order.
+Consequently the reduction through \eqref{impcompare} applies without the requirement that the rotations preserve number.
+We spell out the dependence on the bath size.
+
+Take $\delta=10^{-6}b$ and choose $C$ in \eqref{grainrad} so that
+$d+\norm K+\norm B+2\le e^{\delta A r}$.
+The isolated arm estimates from $\lfloor r/4\rfloor$ do not involve the bath.
+The number of modes through layer $j$ is at most $4(j+1)$.
+For $j>r$ the attachment increment has norm at most
+$C j\norm B e^{-.998 A j}\le e^{-.997 A j}$.
+For the comparison at layer $j$ discard the attachments past $\lfloor j/3\rfloor$ as in \eqref{impdiff}.
+Their total cost through $j-1$ is still at most $e^{-.30 A j}$.
+The derivative in the outer field of the retained matrix has the same bound $e^{-b A j/4}$ throughout its bin.
+Indeed the eigenvector derivatives at the tested point have bound $e^{-.08 A j}$ and on the bin vary by at most $Ce^{24\delta A j-b A j/3}$.
+The extra factor $Cj(1+\norm B)$ is absorbed with room to spare.
+The count in the field estimate following \eqref{impsteep} acquires at most a factor $d^2$.
+Thus the failure cost summed over $j>r$ is at most $C e^{-c A r}$.
+
+In the projection comparisons one can sum over all pairs of basis vectors and then over all groups, costing at most $(d e^{Cj})^3$ at step $j$.
+This still gives \eqref{impV}.
+The norm of the matrix on the prefix is at most $Cj+\norm K+2\norm B$, so \eqref{impnormal} follows with the same exponents.
+In comparing lengths at $n\ge 8r$ the one-particle errors in the prefix Hamiltonian have a further factor at most $C n(1+\norm B)$.
+The same counting bound on the projections and the bound on the prefix norm again suffice for \eqref{impcompare}.
+These estimates are uniform once \eqref{grainrad} holds.
+For a length less than $r$ one may simply leave every spin in the inner system.
+
+Set $U=\Gamma(Q)V$ in physical coordinates.
+The inner system contains the modes through $r$.
+All later lists are separated by the estimate after \eqref{impsep}, since their last differing layer is at most $n$.
+The approximation of $M$ follows by taking the prefix through layer $\lfloor l/8\rfloor$ in \eqref{impnormal}.
+The proof of \eqref{imploc} works for $V$ without parity conservation, since its approximants start at the end of the chain.
+For the entropy bound use the projections on the \emph{right} of a cut, omitting the nearest $L$ sites there and any sites in the inner region.
+Their normalized partial trace onto the right now has ordinary trace at most $2^{L+Cr}$.
+As the exterior list of an eigenvector is fixed even at a multiple level, the same Schmidt coefficient argument applies.
+
+Finally use the specified-site estimate on isolated modes at the end of Section~\ref{sec:impcode}, with a fixed initial radius independent of $r$.
+The mode close to the site vector has center at least $x/2$, so lies beyond layer $r$.
+Its occupation in mode coordinates is changed in norm by at most $2\norm{V-1}$, which is at most $2 e^{-.990 A r}$.
+It is exactly conserved after this change and the return to the physical sites.
+The norm error for occupations of two normalized vectors is at most twice the distance between the vectors, by the canonical anticommutation relations.
+Comparison at both times proves \eqref{impmem}.
+\end{proof}
+
+The qualification concerning the inner system is necessary in this generality.
+For example a decoupled degree of freedom with zero Hamiltonian can make every eigenvalue multiple.
+We next give conditions on the isolated bath that remove this qualification.
+
+
+\subsection{A finite bath with a lowering transition}
+
+Suppose $K$ has simple spectrum.
+Order an orthonormal eigenbasis $\phi_1,\ldots,\phi_d$, in any order, so that
+\begin{equation}\label{graintri}
+ \begin{gathered}
+        B\phi_j\in\operatorname{span}\{\phi_i:i<j\},\\
+        B\phi_j\ne0\quad(j>1),\qquad
+        B^\dagger\phi_j\ne0\quad(j<d).
+ \end{gathered}
+\end{equation}
+The condition allows transitions that skip any number of intermediate states.
+It is enough, for instance, to have a simple number-preserving bath with one-dimensional extreme number sectors, where $B$ lowers number by one and no intermediate eigenstate is killed by either direction of the transition, with the same nonvanishing in the allowed direction at the two extremes.
+Almost every pair of Hermitian $K$ and lowering $B$ within such a fixed number grading satisfies these conditions if the occupied number sectors are consecutive.
+Indeed degeneracy is a polynomial null event, and at fixed simple $K$ each prohibited vanishing is a proper linear condition on $B$.
+There is no need for any randomness in the given $K,B$ satisfying \eqref{graintri}.
+
+\begin{theorem}\label{th:grain}
+In \eqref{grainH} take fixed $K,B$ satisfying \eqref{graintri} and use the independent hopping disorder of Section~\ref{sec:impurity} on the arm.
+For any $b>0$ and sufficiently small fixed $\g>0$, almost surely the minimum spacing is at least $d_\omega e^{-b A n}$ simultaneously at every length $n$, with $d_\omega>0$.
+There is a complete diagonalization in the bath and spin labels satisfying \eqref{imploc} in both directions.
+The entropy and distant-spin estimates of Theorem~\ref{th:lead} hold.
+\end{theorem}
+
+\begin{proof}
+All finite spectra are simple almost surely.
+For this assertion fix the hoppings and choose diagonal fields that separate every pair of distinct occupation lists by arbitrarily large amounts.
+Within each list the limiting splittings are those of $K$, since the remaining terms have zero compression there.
+For example eliminate the other lists by the Schur complement, with an error vanishing as the separations tend to infinity.
+Thus the discriminant is a nonzero polynomial in the fields.
+
+It remains to exclude a multiple eigenvalue in any infinite list, as in Section~\ref{sec:impcode}.
+Use \eqref{grainnormal} at a sufficiently large successful $r$.
+The relative Hilbert space there is the bath tensored with the space of occupation lists differing only finitely from a reference, now including the inner arm modes in the list.
+The reference can be chosen arbitrarily on the finitely many inner modes.
+All the estimates below apply to every reference on a common event of probability one.
+
+First we prove a uniform assertion at the two extreme occupations, since the inner matrices need not conserve number.
+Write $L_r$ for the matrix on the bath and the modes through layer $r$, retaining their attachments.
+Write $\chi$ for $\phi_1$ times the vacuum of these modes, or $\phi_d$ times their fully occupied state.
+By \eqref{graintri} this is an exact eigenvector of $L_r$ with energy $e$ given by the corresponding bath energy plus the free energy of the indicated list.
+For all sufficiently large $r$, for every exterior list $\eta$, and for
+$\zeta=e^{-.78 A r}$, we claim
+\begin{equation}\label{grainextreme}
+ \begin{split}
+ &\text{the spectral projection of }M(\eta)\text{ on }[e-\zeta,e+\zeta]
+                  \text{ has rank one},\\
+ &\text{its complement applied to }\chi\text{ has norm at most }e^{-.20 A r}.
+ \end{split}
+\end{equation}
+Indeed $\norm{M(\eta)-L_r}\le e^{-.990 A r}$ gives the second assertion and rank at least one.
+For an upper bound on the rank, compare these matrices to the finite system of length $n=8r$.
+The same modes through $r$ are matched, and the finite matrix $L_r^{(n)}$ is within $e^{-4 A r}$ of $L_r$ by \eqref{impcompare}.
+Fix an arbitrary exterior list in this finite system.
+Its inner matrix differs from $L_r$ by at most $2e^{-.990 A r}$.
+It suffices by the min--max principle to show that its cluster within $2\zeta$ of $e$ has rank at most one.
+
+Let $Q$ be this cluster projection in the inner coordinates.
+It captures $\chi$ up to a norm error $O(e^{-.21 A r})$ by the same comparison.
+After restoring the exterior occupations and the rotation $V$, these vectors belong to an interval of width $4\zeta<e^{-.08 A n}$ for the physical Hamiltonian.
+Apply the field part of \eqref{penciltest} at length $n$ with threshold $e^{-.04 A n}$ as in Section~\ref{sec:impcode}.
+Almost surely the tests succeed for all sufficiently large $r$.
+After summing all the arm fields the compression of the total arm number differs from a scalar by at most $C n d 2^n e^{-.04 A n}=o(1)$ in norm.
+Returning to the inner coordinates costs at most $2n\norm{V-1}=o(1)$, since $\Gamma(Q_{\rm arm})$ preserves arm number, where $Q_{\rm arm}$ is the one-particle change of basis.
+The exterior number is a scalar.
+It follows that on the cluster the compression of the inner particle number in the vacuum case, or of the inner hole number in the full case, differs from a scalar by $o(1)$.
+Testing on $Q\chi/\norm{Q\chi}$ shows that this scalar is $o(1)$, since the number norm is $O(r)$ and the approximation is exponentially accurate.
+
+Thus every unit vector of the cluster has norm $o(1)$ outside the specified inner arm list.
+It is also an approximate eigenvector of $L_r$ at $e$, with residual at most $3\zeta$.
+Projecting this equation onto the specified list gives a bath eigenvector equation with residual $o(1)$, since the off-diagonal contact has norm at most $2\norm B$.
+The given fixed bath has simple spectrum.
+Consequently every unit vector in the cluster has squared overlap $1-o(1)$ with $\chi$, uniformly in the exterior choices.
+This proves the rank assertion and \eqref{grainextreme}.
+
+We next prove that a multiple level anywhere in a relative space would force the presence of one of these two extreme vectors in the span of multiple levels, up to arbitrarily small errors.
+The calculations for \eqref{impquad} apply to this arm.
+The field and hopping tests involve only the arm, and the commutator with $c_i^\dagger c_k$ for $i,k\ge2$ is unchanged since this quadratic operator commutes with the contact.
+The inner number assertion of that calculation will not be used.
+
+To recover the linear equations at the contact without imposing any parity condition on $B$, let $J$ be the arm parity relative to the reference.
+On each occupation vector this is $(-1)$ to the number of changed bits.
+It anticommutes with each arm annihilator and commutes with the free Hamiltonian and the bath.
+For the shifted modes of \eqref{impeq},
+\begin{equation}\label{graincomm}
+     [H,J d_k^{(a)}]=-\nu_k J d_k^{(a)}-q_k J(B-a c_1).
+\end{equation}
+Indeed in the contact term the commutator becomes minus $J$ times an anticommutator.
+Only the coefficient of $c_1^\dagger$ contributes.
+The operators $J d_k^{(a)}$ again obey the canonical anticommutation relations, and their pair products with one adjoint have scalar compression by \eqref{impquad}.
+The relative parity is diagonal in every exterior occupation.
+Consequently \eqref{impcontrol} and \eqref{impempty} hold for these operators and the corresponding right side of \eqref{graincomm}, using the unshifted prefix approximations before applying $J$.
+The construction of $\mathcal Z_l$, the frequency exclusions and the Cauchy transform argument through \eqref{impmeasure} are unchanged.
+In particular a maximal multiplicity $p\ge2$ in an orbit yields a nonzero reducing subspace $\mathcal S$ spanned by its multiplicity-$p$ eigenspaces.
+For one sign, fixed throughout this orbit, $\mathcal S$ is invariant under $J B$ and $J c_1$, or under their adjoints.
+The second case is the first in hole notation with $B$ replaced by $B^\dagger$ and the order of the bath basis reversed.
+Signs from commuting $J$ past a creation operator have no effect on invariance.
+
+Consider the first case.
+By the commutator equations starting at $1$, the operators $J c_i$ preserve $\mathcal S$ for every $i$.
+Hence for every $L$ there is a nonzero vector of $\mathcal S$ with its first $L$ physical spins empty, by using a maximal nonzero product of these annihilators.
+We can arrange, after losing at most $d^2$ sites of this empty interval, that the bath factor is $\phi_1$.
+To see this, decompose such a vector $\psi$ in the bath basis, and denote the largest occurring index by $j$.
+If $j>1$, some $B K^a\psi$ with $0\le a<d$ is nonzero by polynomial interpolation in the simple eigenvalues of $K$ and $B\phi_j\ne0$.
+Take the least such $a$.
+Provided $L>a$, one has
+\begin{equation}\label{grainreduce}
+             (\operatorname{ad}_H^a(J B))\psi=(-1)^a J B K^a\psi.
+\end{equation}
+Indeed each commutator is $J$ times an operator on the bath and a finite initial interval.
+The free part commutes with $J$, and the contact anticommutes with it, so one may verify the identity on an initial interval longer than $a$, cutting it off within the empty region.
+On the right of $J B$, up to $a$ applications of this restricted Hamiltonian give just powers of $K$ on $\psi$.
+No contact can act first since $B K^l\psi=0$ for $l<a$ and the first spin is empty.
+Thus only the term with all $a$ factors on the right survives.
+The same finite calculation proves boundedness of these commutators and domain invariance in the relative space, as for \eqref{impeq}.
+Since $\mathcal S$ reduces $H$, the resulting nonzero vector belongs to $\mathcal S$.
+Its largest bath index is strictly smaller, and the empty sites away from the cutoff remain empty because $J$ preserves all occupations.
+Repeating at most $d-1$ times proves the assertion.
+
+Now fix a sufficiently large successful $r$ as in \eqref{grainextreme}.
+By approximating the finitely many inner arm modes by vectors of finite physical support, the unit vectors just obtained have projections onto $\chi$ in the inner coordinates before the rotation $V$ of norm tending to one as $L$ increases.
+But in $V^*\mathcal S$ every inner component is orthogonal to the rank-one space in \eqref{grainextreme}.
+The projection onto $\chi$ has norm at most $e^{-.20 A r}$ there, and $\norm{V-1}<1/2$.
+This is a contradiction, also in the hole case by using the other extreme vector.
+
+Thus the compactness argument after \eqref{impvac} gives a common positive inner gap, and \eqref{impsep} gives the claimed full spacing bound.
+For \eqref{impR} order the inner projections by energy on the entire inner space.
+All the prefix rotations start at the left endpoint, so their locality on spins again holds regardless of parity.
+This proves Theorem~\ref{th:grain}.
+\end{proof}
+
+For example the bath can have three distinct energies, with all three entries of $B$ above the diagonal nonzero and the remaining entries zero.
+There is no additive conserved number of the form $N_{\rm bath}+\sum_i n_i$.
+Indeed the bath operator would have to commute with $K$, so each nonzero transition of $B$ would lower its diagonal value by one.
+The direct transition from $3$ to $1$ and the two transitions through $2$ give inconsistent differences.
+
+\section{Collisions with deterministic exchange}\label{sec:impconst}
+
+For the chain \eqref{impmodel} all the exchange amplitudes may in fact be deterministic.
+In particular this allows the same nonzero exchange on every bond of the chain.
+The argument involves a second derivative in the physical fields.
+The derivative has to be estimated on a \emph{group} of close levels, since a derivative of an individual eigenprojection can be arbitrarily large in that group.
+
+\begin{theorem}\label{th:impconst}
+In Theorem~\ref{th:impurity} the hopping moduli on both arms may be arbitrary fixed numbers in $[\g,2\g]$.
+All its conclusions hold, including uniformity over both lengths independently.
+\end{theorem}
+
+We prove the estimates with $0<b\le10^{-12}$, decreasing $b$ if necessary in \eqref{impgap}, and $\delta=10^{-6}b$ as before.
+All statements obtained on the successful events for a fixed $r$ can again be used for any sufficiently large successful $r$.
+
+For arbitrary fixed hopping moduli in $[\g,2\g]$ the construction through \eqref{impcompare} applies by \eqref{impsep} and \eqref{impsteep}.
+
+In the relative representation, the pencil tests in the fields prove the common inner number assertion and scalarity of $P n_i P$ exactly as before.
+Choose any infinite arm, remove hopping signs, and use its coordinates $0,1,\ldots$ as before.
+
+\subsection{A second derivative for a group of levels}
+
+Shorten all infinite arms at $n$ while retaining any fixed finite arm.
+Here and in the remaining proof the assertions hold for each such choice, including the countably many possible fixed lengths.
+Put
+\[
+        g=e^{-b A n},\qquad w=e^{-.08 A n},\qquad
+        s=e^{-.005 A n}.
+\]
+Consider any group of consecutive eigenvalues in a band of width $w$ separated by at least $g$ from all remaining levels.
+For a matrix $X$ on its subspace let
+$X^\circ=X-\operatorname{Tr}(X)\,1/\dim X$, where the denominator denotes the dimension of the subspace.
+Follow the spectral projection of the group in a neighborhood of the sample point and use the isometry
+\begin{equation}\label{impframe}
+        Y(u)=P(u)Y_0\big(Y_0^*P(u)Y_0\big)^{-1/2},
+\end{equation}
+where $Y_0$ is an isometry onto the original group.
+Write $B(u)=Y(u)^*H(u)Y(u)$.
+Almost surely for all sufficiently large $n$ and every such group,
+\begin{equation}\label{impjettest}
+ \big\|(\partial_{v_i}B)^\circ\big\|
+       +\big\|(\partial_{v_i}\partial_{v_l}B)^\circ\big\|
+                                      \le C s
+\end{equation}
+at the sample point, for all physical sites $i,l$.
+
+Here are details of this assertion.
+In a displacement of size $c g$ in any one or two fields the group projection is given by a resolvent integral on a circle of radius $g/2$ about its original midpoint.
+The projection and the factor involving the inverse square root extend holomorphically to such a polydisk with bounded norm.
+In using this extension for $B$, write the adjoint of \eqref{impframe} for real fields in terms of $P(u)$ and the fixed $Y_0^*$ before extending.
+Thus derivatives of orders $k\le3$ have norm at most $C n g^{-k}$ by Cauchy's estimate.
+First derivatives satisfy the asserted bound by \eqref{penciltest} with $z=e^{-.02 A n}$, allowing the dimension bound $e^{Cn}$ to sum matrix entries and using the width $w$ for the moving basis terms.
+The exceptional probabilities are summable.
+
+For the second derivative use directions consisting of one field or the sum of two field directions.
+Take intervals of length $e^{-.010 A n}$ on the line in this direction, specifying the group by its first and last ranks.
+At a tested point where the second derivative of $B^\circ$ in this direction has norm above $s$, choose the frame based at this point and a real scalar quadratic form on a unit vector detecting that norm with a sign.
+On the interval the scalar second derivative has constant sign and modulus at least $s/2$ by the third derivative bound.
+At any other tested point of the same ranks its scalar value has modulus at most $w$, since the spectral group has the indicated width.
+For a function with second derivative bounded below by $s/2$, the set with absolute value at most $w$ has length at most $C\sqrt{w/s}$, by splitting at a minimum and using convexity.
+This argument requires only one such base point in a nonempty interval of failures.
+For a two-field direction integrate in the sum direction at fixed difference, using the bounded product density and bounded range.
+The total cost is at most $e^{Cn+.010 A n}\sqrt{w/s}$, summably.
+Polarization gives \eqref{impjettest}.
+All these probability estimates concern finite groups and directions, independently of any choice of an infinite occupation list.
+
+We will change frames below.
+Under $B\mapsto L^* B L$ with $L$ a smooth unitary, only the derivatives of $B^\circ$ and $B^\circ$ itself occur in the transformation of the traceless derivatives.
+In particular \eqref{impjettest} costs at most a factor $C(1+K)^2$ if the first two derivatives of the change of frame have norm at most $K$.
+For a first derivative in a hopping, with no pencil test available, the difference from compression of the physical hopping derivative, up to a fixed unitary conjugation, costs at most $2w$ times the norm of the frame derivative.
+
+
+\subsection{The response in remote modes}
+
+Fix an eigenspace $P$ of the relative Hamiltonian with exterior occupation list $\eta$.
+As in the proof of \eqref{impquad}, use that list through layer $\lfloor n/8\rfloor$ in the shortened system, with an arbitrary completion.
+For all sufficiently large $n$ the finite group corresponding to $P$ has width at most $w$ and separation at least $g$.
+For the same exterior list this follows from \eqref{impnormal}, \eqref{impcompare} and the fixed positive distance to the remaining eigenvalues of the particular finite matrix $M(\eta)$, if any.
+For every other list it follows from the last changed layer separation.
+These statements permit dependence of the starting length on $P$ but no new exceptional event.
+
+Take an integer $j$ tending to infinity and put $n=2000j$, $h=\lfloor j/10\rfloor$.
+Use the unshifted modes of the chosen arm of length $n$ and write $q_k=u_k(1)$.
+In these coordinates the data from this arm in the Hamiltonian consist of
+\[
+      \sum_k \lambda_k d_k^\dagger d_k+
+            t_0\sum_k q_k(c_0^\dagger d_k+d_k^\dagger c_0).
+\]
+Temporarily allow $y=(\lambda_k,q_k)_k$ to vary as independent real coordinates.
+Call a mode remote if $\ell(k)>h$.
+As reference set $q_k=0$ for every remote mode.
+This changes the matrix by at most $e^{-.99 A h}$ by \eqref{impampl}.
+The corresponding group at the reference has one fixed occupation for each remote mode.
+Indeed if the other arm is truncated at layer $h$ as well, this follows by \eqref{impsep} and the grouping construction.
+Restoring the attachments on the other arm has norm cost at most $e^{-.99 A h}$, much smaller than $g$, and preserves the remote occupations on the chosen arm.
+The group projection varies continuously along this restoration, so its ranks at every choice of those occupations are unchanged.
+
+In the mode coordinates take \eqref{impframe} based at this reference group.
+Denote the traceless compressed energy matrix in this frame by $\mathcal B(y)$.
+It extends holomorphically to the complex polydisk of radius $\rho=e^{-3 b A n}$ about the reference, with norm at most $C n$.
+Indeed the matrix displacement is at most $C n\rho$ and one can use the same resolvent and inverse square root estimates as above.
+The actual data are in the concentric polydisk of radius $\rho/4$.
+Two properties follow from the choice of reference.
+\begin{enumerate}
+\item For each remote $k$, $\mathcal B$ is even in $q_k$.
+Changing that sign is conjugation by the corresponding mode parity, which acts as a scalar on the reference group.
+\item When $q_k=0$ for such a mode, $\mathcal B$ is independent of $\lambda_k$.
+The occupation is then fixed in the group and the change of energy is scalar, with no change of the projection.
+\end{enumerate}
+These identities for real parameters extend to the polydisk.
+Consequently in a Taylor expansion a dependence on $\lambda_k$ for remote $k$ requires a factor $q_k^2$.
+
+Varying a physical field or a physical hopping on the chosen arm varies the data by the simple eigenvalue and eigenvector equations for $T_n$.
+This gives a smooth physical frame by returning to physical coordinates with the one-particle change of basis on the exterior powers.
+Its first two derivatives in one or two entries have norm at most $e^{20b A n}$ for large $n$.
+Indeed each normalized one-particle eigenvector and eigenvalue costs at most $C e^{3\delta A n}$ through two derivatives by \eqref{impfinite}.
+Taking exterior powers and differentiating the orthogonal matrix costs only a polynomial in $n$, by realizing each power in the ordinary tensor power.
+For the group frame use the radius $\rho$ above.
+The same bound with exponent $30b A n$ applies to the change from the physical frame of \eqref{impjettest}.
+Thus at the actual sample, in the new frame,
+\begin{equation}\label{impsmalljet}
+ \norm{\partial_{v_i}\mathcal B}+
+ \norm{\partial_{v_i}\partial_{v_l}\mathcal B}\le e^{-8A j},
+\end{equation}
+while the first derivative in a hopping gives its physical traceless compression in this frame with norm error at most $e^{-8A j}$.
+Here physical derivatives of $\mathcal B$ always mean derivatives of the composite with the mode data.
+
+We claim that, through second order in the physical fields near site $j$, $\mathcal B$ can be replaced by the $11$ entry of a function of $T_n$, up to a small error.
+For a matrix-valued polynomial $f$ define
+\[
+                       L_f=(f(T_n))_{11}=\sum_k q_k^2 f(\lambda_k)
+\]
+entrywise on the group.
+Choose $f$ by ordinary polynomial interpolation of values and two derivatives at the distinct $\lambda_k$, prescribing
+\begin{equation}\label{impinterp}
+  f(\lambda_k)=\frac{\partial_{q_k}\mathcal B}{2 q_k},\qquad
+  f'(\lambda_k)=\frac{\partial_{\lambda_k}\mathcal B}{q_k^2},\qquad
+  f''(\lambda_k)=\frac{\partial_{\lambda_k}^2\mathcal B}{q_k^2}
+\end{equation}
+at the actual data.
+Such a polynomial of degree below $3n$ exists since vanishing of all prescribed entries would require divisibility by the product of the cubed linear factors.
+All $q_k$ are nonzero.
+Hold $f$ fixed when taking derivatives.
+Then the first derivatives of $L_f$ and $\mathcal B$ agree in all the data, hence also in every physical entry, including the hoppings.
+For $|i-j|,|l-j|\le 14$,
+\begin{equation}\label{impinterr}
+          \norm{\partial_{v_i}\partial_{v_l}(\mathcal B-L_f)}
+                                      \le e^{-3.4 A j}.
+\end{equation}
+
+We give the error estimate explicitly.
+Give each data coordinate $a$ a weight $m_a$ equal to $1$ for modes through $h$, and for remote $k$ put
+$m_{q_k}=|q_k|$, $m_{\lambda_k}=q_k^2$.
+At the sampled data we have
+\begin{equation}\label{impweight}
+    \norm{\partial_a\partial_d(\mathcal B-L_f)}
+         \le C n\rho^{-8} e^{.11 A j} m_a m_d .
+\end{equation}
+For coordinates of different modes, $L_f$ has no such derivative and the two properties of $\mathcal B$ give the indicated factors.
+For the same mode the two $\lambda_k$ derivatives agree.
+For remote $k$ the remaining differences are
+\[
+    \partial_{q_k}^2\mathcal B-\frac{\partial_{q_k}\mathcal B}{q_k},
+    \qquad
+    \partial_{\lambda_k}\partial_{q_k}\mathcal B
+                          -2\frac{\partial_{\lambda_k}\mathcal B}{q_k}.
+\]
+The term of degree two in $q_k$ cancels in each case, giving respectively the factors $q_k^2$ and $|q_k|^3$.
+All the asserted bounds with these factors follow by Cauchy's estimates on at most two mode pairs, summing geometric series on the smaller polydisk.
+At most two derivatives and four powers extracted from the series are needed, so $\rho^{-8}$ suffices with room for constants.
+For a mode through $h$ the same two expressions use at most one factor $1/|q_k|\le e^{.11 A j}$.
+This last lower bound follows from the site of maximum and the first-site recurrence in length $n$ as in the proof of \eqref{imptailmatch}, since $s(u_k)\le h+1$.
+
+For the data derivatives at a physical site $i$ we have
+\[
+    \partial_{v_i}\lambda_k=u_k(i)^2,\qquad
+    \partial_{v_i}q_k=u_k(i)
+      \sum_{l\ne k}\frac{q_l u_l(i)}{\lambda_k-\lambda_l}.
+\]
+By \eqref{impfinite}, for $|i-j|\le14$ and $j$ sufficiently large,
+\[
+        q_k^2 |\partial_{v_i}\lambda_k|+
+        |q_k\partial_{v_i}q_k|\le e^{-1.99 A j}.
+\]
+On the modes through $h$ remove the factors using $1/|q_k|\le e^{.11 A j}$.
+Hence $m_a|\partial_{v_i}a|\le e^{-1.77 A j}$ in all cases.
+The first derivatives in the data agree, so the terms with second derivatives of the data cancel in the chain rule.
+Using \eqref{impweight} and summing at most $4n^2$ terms proves \eqref{impinterr}.
+This argument requires no bound on the interpolating polynomial away from the specified data.
+
+\subsection{A local calculation for arbitrary exchange}\label{sec:impprofile}
+
+For a bond $i,i+1$ put $K_i=c_i^\dagger c_{i+1}+c_{i+1}^\dagger c_i$.
+The purpose of the interpolation is to prove that, on the infinite arm,
+\begin{equation}\label{impfast}
+            \norm{(P K_i P)^\circ}\le C_P e^{-3 A i}
+\end{equation}
+for the specified eigenspace, even though we have not varied any hoppings in the probability estimates.
+The bound is needed with a rate strictly greater than $2A$.
+
+Write $G=(z-T_n)^{-1}$ and $F_i=G_{1i}$.
+On 14 consecutive sites in the interior of the arm we claim
+\begin{equation}\label{imppatch}
+          t_j F_j F_{j+1}-t_{j-1} F_{j-1}F_j
+    \quad\text{belongs to the span of}\quad
+                   F_i^2,\ F_i G_{il} F_l\quad(i\le l)
+\end{equation}
+whenever $j$ is at least three sites from both ends of this patch.
+The coefficients are independent of $z$ and rational in the entries on the patch.
+For \emph{every} fixed nonzero choice of the hoppings the identity holds for generic fields, with the uniform probability estimate given below.
+
+Here is the local calculation.
+Renumber the patch from $0$ to $13$, with the internal potentials $v_1,\ldots,v_{12}$ and $u_i=t_i^2$ on the bonds.
+By the cofactor formula on the full arm write
+\[
+      F_i=f_i,\qquad G_{il}=g_i f_l\quad (i\le l),\qquad
+      t_i(f_i g_{i+1}-f_{i+1}g_i)=1 .
+\]
+Both factors solve
+$t_{i-1} f_{i-1}+t_i f_{i+1}=(z-v_i)f_i$ on the interior.
+Put
+\[
+ x_i=f_i g_i,\quad a_i=\tfrac12 t_i(f_i g_{i+1}+f_{i+1} g_i),
+      \qquad X_i=f_i^2,\quad b_i=t_i f_i f_{i+1}.
+\]
+We have
+\begin{equation}\label{imppairs}
+      (z-v_i)x_i=a_i+a_{i-1},\qquad
+      (z-v_i)(a_i-a_{i-1})=u_i x_{i+1}-u_{i-1} x_{i-1}
+\end{equation}
+by the recurrence, and likewise for $X,b$.
+
+Work modulo the span of $X_i$ and $x_i X_l$ for $i\le l$.
+Use the following arrays for the resulting classes.
+\[
+             A_{il}=a_i X_l,\qquad B_{il}=x_i b_l,\qquad
+                                  C_{il}=a_i b_l .
+\]
+By the Wronskian, $B_{ii}=A_{ii}$, $B_{i+1,i}=A_{i,i+1}$ and
+$C_{ii}=b_i/2$ in the quotient.
+For instance $a_i=t_i f_{i+1}g_i+1/2$, so $a_i b_i=u_i x_i X_{i+1}+b_i/2$.
+For an array use $\Delta_i$ and $\Sigma_i$ for the difference and sum in its first index with the preceding entry.
+The subscript $l$ means the same on the second index.
+Put $d=v_i-v_l$.
+For $1\le i<l\le12$ we obtain
+\begin{align}
+             \Sigma_i A_{il}-\Sigma_l B_{il}&=0,\notag\\
+           d\Delta_i A_{il}-\Delta_i\Sigma_l C_{il}&=0,\notag\\
+           d\Delta_l B_{il}+\Sigma_i\Delta_l C_{il}&=0.
+                                                    \label{imptri}
+\end{align}
+For $2\le i<l\le11$ there is a fourth equation
+\begin{align}
+    d\Delta_i\Delta_l C_{il}
+         &+u_i\Delta_l B_{i+1,l}-u_{i-1}\Delta_l B_{i-1,l}\notag\\
+         &-u_l\Delta_i A_{i,l+1}+u_{l-1}\Delta_i A_{i,l-1}=0 .
+                                                    \label{impfour}
+\end{align}
+Indeed compute multiplication by $z$ on each factor separately in
+$x_i X_l$, $(a_i-a_{i-1})X_l$, $x_i(b_l-b_{l-1})$ and
+$(a_i-a_{i-1})(b_l-b_{l-1})$ using \eqref{imppairs}.
+Subtract before passing to the quotient, so multiplication by $z$ in the quotient is never needed.
+
+There are 243 equations in 243 unknowns.
+Use just the entries appearing after the indicated substitutions for $B$.
+The system always has the two solutions $A=B=1,C=0$ and $A=B=0,C=1$.
+There is a third solution supported at
+\[
+                  A_{02}=A_{11}=1,\qquad C_{11}=v_2-v_1 ,
+\]
+and a fourth obtained by reflection.
+Here reflection reverses the sites and interchanges the two coordinates, sending $A_{il}$ to $B_{13-l,12-i}$ and $C_{il}$ to $C_{12-l,12-i}$, using the indicated substitutions.
+These four solutions are independent and have $C_{ii}$ constant for $2\le i\le10$.
+We show that generically they exhaust the kernel.
+
+For every minor of order 239 a factor is
+\begin{equation}\label{impfactor}
+      \prod_{k=1}^5 (u_k u_{12-k})^{d_k},
+                    \qquad(d_1,d_2,d_3,d_4,d_5)=(2,1,2,2,1).
+\end{equation}
+To see it, put $u_1=0$.
+The 36 variables
+\[
+ A_{0l},B_{1l}\ (2\le l\le12),\quad C_{0l}\ (1\le l\le12),
+                         \quad A_{11},C_{11}
+\]
+appear only in the 33 equations in \eqref{imptri} with $i=1$.
+They give at least three independent solutions instead of the single left boundary solution, in addition to the constants and the right boundary solution.
+For $2\le k\le5$ put $u_k=0$ and use the $A_{il}$ with $l\le k,\ i<k$, and the $B_{il},C_{il}$ with $l<k$, counting only the independent unknowns.
+Their number is $(k-1)(3k+4)/2$.
+They appear only in the equations with $l\le k$, numbering $(k-1)(2k-1)$.
+The difference is $1+d_k$.
+The two constants and the right boundary solution are again independent modulo these supported vectors.
+Thus the rank drops to at most $239-d_k$ at $u_k=0$.
+Multilinearity of the determinant gives the factor $u_k^{d_k}$, and reflection gives the other factors in \eqref{impfactor}.
+
+For the matching lower bound, use $v_i=i^3$ and set all $u_i=p=65521$.
+For one minor of order 239 its integer determinant divided by $p^{16}$ has residue $31389$ modulo $p$.
+The exact calculation is in \texttt{jacobi\_profile\_rank.py}.
+For reproducibility the columns in order, increasing lexicographically within each indicated group, are
+\[
+ \begin{gathered}
+ A_{0l}\ (2\le l\le12),\quad A_{il}\ (1\le i\le11,\ i\le l\le12),
+                 \quad B_{il}\ (1\le i<l\le12),\\
+ C_{0l}\ (1\le l\le12),\quad C_{il}\ (1\le i\le11,\ i\le l\le12).
+ \end{gathered}
+\]
+Use rows in lexicographic order of $(i,l)$, taking the equations in displayed order for each pair.
+With numbering from zero omit columns $153,166,241,242$ and rows $176,180,184,203$.
+The calculation uses fraction-free integer elimination.
+
+Since \eqref{impfactor} has total degree 16 in the $u_i$, this proves the coefficient of that monomial is a nonzero polynomial in the fields.
+The minor is homogeneous with weights one on $v_i$ and two on $u_i$.
+Indeed scaling $v$ by $s$, $u$ by $s^2$ and the unknowns $C$ by $s$ scales the four kinds of rows by $1,s,s,s^2$.
+It follows that at \emph{any} fixed nonzero hoppings the highest field degree part of the minor is exactly this coefficient times \eqref{impfactor}.
+Thus the rank is 239 for generic fields.
+The kernel description, applied to the quotient above, gives $b_j-b_{j-1}=0$ there, proving \eqref{imppatch}.
+This proves the claim for $3\le j\le10$.
+All coefficients needed in the identity can be taken by solving with this minor.
+More explicitly, the row giving the difference of the two $C$ entries annihilates the kernel, so it is a linear combination of the independent rows indexed by the minor, using its columns to find the coefficients.
+The original equations before passing to the quotient have only bounded polynomial coefficients in the entries for the discarded terms.
+
+Almost surely the coefficients in \eqref{imppatch} in patches about site $j$ are bounded by $e^{.05 A j}$ for all sufficiently large $j$.
+In fact the leading field form of the minor just found at direction $v_i=i^3$ is bounded away from zero uniformly in the profiles for fixed $\g$, by \eqref{impfactor}.
+Integrating on lines in this direction, the bounded product density and factorization of a univariate polynomial over its complex roots give probability at most $C_\g s^c$ for modulus below $s$.
+The summable claim follows, since the entries are bounded.
+
+Integrate \eqref{imppatch} against the polynomial $f$ from \eqref{impinterp} on a contour enclosing the spectrum, with factor $1/(2\pi i)$.
+The left side becomes $\tfrac12(t_j\partial_{t_j}-t_{j-1}\partial_{t_{j-1}})L_f$ in independent bond directions, and the two lists become first field derivatives and half second field derivatives of $L_f$ by differentiating the resolvent.
+It follows from \eqref{impsmalljet}, \eqref{impinterr} and the first derivative comparison that the traceless compression of $t_j K_j-t_{j-1} K_{j-1}$ in the finite group has norm at most $e^{-3.2 A j}$.
+
+
+We spell out the passage to $P$ since $j$ now grows with $n$.
+The inner group projections differ by at most $C_P e^{-.11 A n}$ by \eqref{impnormal} and \eqref{impcompare} at $\lfloor n/8\rfloor$, using the fixed gap within $M(\eta)$ to other inner eigenvalues, if any.
+The two group compressions can be compared in frames matched by the polar isometry between these inner projections.
+For sites $j-1,j,j+1$, truncation to modes through $\lfloor n/8\rfloor$ costs at most $C e^{-.04 A n}$ in each annihilator by the tail bound after \eqref{impcenter}.
+These truncated operators and $V_{\lfloor n/8\rfloor}$ agree up to $C e^{-.45 A n}$ by \eqref{imptailmatch} and \eqref{impcompare}.
+The remaining tails of $V$ are bounded in \eqref{impnormal}.
+Thus on $P$ the traceless compression of $t_j K_j-t_{j-1} K_{j-1}$ has norm at most $C_P e^{-3.1 A j}$.
+Moreover $(P K_j P)^\circ\to0$.
+For this, first replace $V$ by a fixed prefix approximation.
+The components of both annihilators in this prefix tend to zero, while the remaining bilinear operator compresses to a scalar with the exterior occupations fixed.
+Let the prefix grow and use \eqref{impnormal}.
+Telescoping the weighted differences and using $t_i\ge\g$ proves \eqref{impfast}.
+
+\subsection{A discrete Wronskian and a bounded band of transition energies}
+
+We return to the proof of \eqref{impmeasure}.
+Without scalarity of arbitrary quadratic compressions, the divided difference in \eqref{impdd} need no longer vanish.
+We prove instead that the boundary values of the same Cauchy transform agree with an analytic function in a large disk.
+This will give \eqref{impmeasure} for transitions in a bounded energy band, which will suffice.
+
+Use the choice of $\sigma$ and both shifts of the chosen arm as in \eqref{impeq}.
+Fix one shift for the moment and keep $P,E,P',E',z',F,\nu_k,q_k,\mathcal L,\mu,g$ as in the argument for \eqref{impmeasure}, with $g$ now denoting the Cauchy transform.
+Let $R$ be a sufficiently large constant depending only on the uniform local bounds and $I$, chosen below, and take $A$ sufficiently large afterwards.
+For the shifted arm let $U_i(z)$ be its polynomial solution starting with $U_0=0,U_1=1$ and satisfying
+\[
+         t_i U_{i+1}=(z-v_i-a\one_{\{i=1\}})U_i-t_{i-1} U_{i-1}.
+\]
+For a fixed $P'$ define $f_i=P' c_i^{[\sigma]} P$, and for real $z$ set
+\[
+       W_0=P' F P,\qquad
+       W_i=t_i(U_{i+1} f_i-U_i f_{i+1})\qquad(i\ge1).
+\]
+The free equations give
+\begin{equation}\label{impwr}
+                    W_i-W_{i-1}=(z-z')U_i f_i .
+\end{equation}
+At $z=\nu_k$, $U_i=u_k^{(a)}(i)/q_k$ is square summable.
+Thus $W_i\to0$.
+With $\operatorname{Re}X=(X+X^*)/2$, summing differences of $W_i^\dagger W_i$ gives for $z'\ne z$
+\[
+       \frac{W_0^\dagger W_0}{z'-z}
+        =\sum_{i\ge1} U_i\operatorname{Re}
+                                   ((W_{i-1}+W_i)^\dagger f_i).
+\]
+If $z'=z$, every $W_i$ vanishes by \eqref{impwr} and the limit at infinity, so take the left side zero.
+The right sides are absolutely summable over both $i$ and $P'$.
+In fact summing first the norms of products of two $f$'s at fixed sites costs at most the dimension of $P$ by Cauchy--Schwarz in Hilbert--Schmidt norms.
+The same bound with a constant applies to the $W_0$ term, and the polynomial solution at this energy is in $\ell^2$.
+
+Summing over $P'$ and applying $\mathcal L$, the terms with the same site twice vanish by scalarity of $P n_i P$.
+The result at every $\nu_k$ is
+\begin{align}
+     g(\nu_k)&=h(\nu_k),\notag\\
+     h(z)&=\mathcal L\!\left(\operatorname{Re}
+                     (P F^\dagger c_1^{[\sigma]} P)\right)
+      +\sum_{i\ge1} t_i \big(U_{i+1}(z)^2-U_i(z)^2\big)
+                          \frac{\sigma}{2}\mathcal L(P K_i P).
+                                   \label{impanalytic}
+\end{align}
+Indeed the two appearances of a given bond have opposite signs, and the creation case reverses the sign of the symmetric hopping by anticommutation.
+On $|z|\le R$ the series defining $h$ converges normally since
+$|U_i(z)|\le [C(1+R)/\g]^{i-1}$ and \eqref{impfast} holds.
+In particular there is an analytic function across the real interval containing all the isolated mode energies in its interior.
+
+The exclusions \eqref{impexclude}, the bounds \eqref{impcontrol}, \eqref{impempty}, and the absolute summability argument following them apply unchanged.
+They did not require the off-diagonal quadratic tests.
+On a set of positive Lebesgue measure in this interval the nontangential boundary values of $g$ therefore equal $h$, by \eqref{impanalytic} and continuity of $h$.
+The bounded analytic uniqueness argument used for \eqref{impmeasure} applies on the upper half-disk, replacing the constant by the bounded function $h$.
+For instance the map $z\mapsto((R+z)/(R-z))^2$ takes this half-disk to the upper half-plane and preserves positive measure on any closed interior segment of the diameter.
+Hence $g=h$ on the upper half-disk.
+Taking the boundary limit after multiplication by $iy$ at $z'+iy$ proves
+\begin{equation}\label{impband}
+                 P F^\dagger P' F P\text{ is scalar on }P
+                             \qquad\text{if } |E-E'|<R .
+\end{equation}
+This holds for all eigenspaces of the orbit and for both shifts with the same choice of $\sigma$.
+
+\subsection{Why a bounded band suffices}
+
+Suppose the maximum eigenspace dimension $p$ in the relative space is greater than one.
+As before let $\mathcal S$ be the closed span of the eigenspaces of this dimension.
+For any unit vector $\psi$ in one of them with energy $E_\psi$, the rank argument for \eqref{impmeasure} now gives
+\begin{equation}\label{implow}
+      \one_{\{|H-E_\psi|<R\}} c_i^{[\sigma]}\psi
+                          \in\mathcal S,\qquad i=0,1 .
+\end{equation}
+Indeed apply \eqref{impband} for both contact choices and take linear combinations.
+Use holes if $\sigma=-1$, and denote the resulting annihilators by $a_i$ in either case.
+
+For each $L>r$ choose a unit eigenvector $\psi_L$ from a constituent eigenspace of $\mathcal S$ with the smallest number of particles, or holes in the hole case, through layer $L$ in the coordinates of $V^*H V$.
+This count includes the inner number.
+It is a single integer on each constituent eigenspace, by the common inner number assertion and the fixed exterior list.
+For each fixed physical $i$,
+\begin{equation}\label{impminocc}
+                      \norm{P_{\mathcal S} a_i\psi_L}\longrightarrow0 .
+\end{equation}
+Indeed $V^* a_i V$ can be approximated in norm by using $V_L$ and restricting the mode expansion of $a_i$ to the prefix through $L$.
+The approximant lowers this exact count by one, so the projection on $V^*\mathcal S$ vanishes by minimality.
+The norm error tends to zero independently of the minimizing vector.
+Combining \eqref{implow} and \eqref{impminocc}, the component of $a_i\psi_L$ at frequencies below $R$ tends to zero for $i=0,1$.
+
+Pass to a subsequence on which for every site $i$ both norms
+\[
+      \norm{\one_{\{|H-E_{\psi_L}|<R\}}a_i\psi_L},
+       \qquad
+      \norm{\one_{\{|H-E_{\psi_L}|\ge R\}}a_i\psi_L}
+\]
+have limits $l_i,h_i$, respectively.
+All are bounded by one and $l_0=l_1=0$.
+For clarity we prove that all vanish when $R$ exceeds a fixed constant.
+Number the sites from the tested arm through $0$ and then to the left as in \eqref{impvac}.
+Put $T_i=|t_i|$ on the bond $i,i+1$, zero for a missing bond.
+The local commutator of $H$ with $a_i$ is the sum of the two neighboring annihilators with coefficients of moduli $T_{i-1},T_i$, an on-site scalar times $a_i$, and a bounded diagonal multiple of $a_i$ on $I$.
+This last assertion follows by taking the difference of $D$ at the two values of $n_i$.
+It holds for holes as well.
+Projecting the equations onto the two frequency ranges and taking limits gives, with a fixed $C$ bounding all the local coefficients and all $T_i$,
+\begin{align}
+      (R-C) h_i
+       &\le T_{i-1} h_{i-1}+T_i h_{i+1}
+                                  +C\one_{\{i\in I\}} l_i,\notag\\
+      T_{i-1} l_{i-1}
+       &\le (R+C)l_i+T_i l_{i+1}
+                                  +C\one_{\{i\in I\}} h_i .
+                                                   \label{imptransfer}
+\end{align}
+For the first inequality use the lower bound $R$ on the high-frequency part of $(H-E_{\psi_L})a_i\psi_L$.
+For the second use the upper bound $R$ on its low-frequency part.
+No projection commutation with the diagonal interaction was assumed.
+
+The first bound on the tested arm implies $\sup_{i\ge1}h_i\le h_0$ for $R>4C$ by taking suprema.
+Starting at $0$, proceed to the left.
+In passing through $I$ we have
+\[
+      T_{i-1}h_{i-1}\ge (R/2) h_i,\qquad
+      l_{i-1}\le B' h_{i-1}/R
+\]
+if the site to the left exists.
+Indeed at site $i$ suppose $h_{i+1}\le h_i$ and $l_i,l_{i+1}\le B h_i/R$, starting with $B=0$.
+The first inequality of \eqref{imptransfer} gives the growth bound, and the second gives $T_{i-1}l_{i-1}\le(2B+C)h_i$.
+Thus one may take $B'=4B+2C$.
+Only $|I|$ such updates are made, so choose $R$ sufficiently large compared with all these fixed constants.
+Beyond $I$ the same growth bound persists without any $l_i$ term.
+A missing left bond forces $h_i=0$ by the growth inequality with zero left side, and on an infinite arm boundedness rules out any positive $h_i$ by the geometric growth.
+Consequently all $h_i$ vanish.
+The second inequality of \eqref{imptransfer} and the free low-frequency equation in the other direction now propagate $l_0=l_1=0$ to the whole chain, since every existing hopping is nonzero.
+
+We have obtained $\norm{a_i\psi_L}\to0$ for every fixed physical site along this subsequence.
+It follows by finite truncations of the finitely many inner mode wave functions that their annihilators also tend to zero on these vectors.
+As in the proof following \eqref{impvac}, the projection onto the inner vacuum in these variables has norm tending to one on $\psi_L$.
+On the other hand $V^*\mathcal S$ excludes that vacuum since $p>1$, and $\norm{V-1}<1/2$.
+This contradiction proves simplicity for every list.
+The arguments for uniformity in the lengths, locality, entropy and memory in Theorem~\ref{th:impurity} now apply without further changes.
+
+\subsection{A finite bath with deterministic exchange on the arm}
+
+We now show how to use a bounded interval of transition energies in the absence of a particle number shared with the bath.
+Both the end amplitudes of arm modes and the error of the prefix approximation decrease very fast with distance.
+As a result, even an exponentially small lower bound on a vacuum component will suffice.
+
+\begin{theorem}\label{th:grainband}
+Theorem~\ref{th:grain} holds with any fixed arm hopping moduli in $[\g,2\g]$.
+For both random and deterministic hopping the triangular assumption \eqref{graintri} can also be replaced by the following conditions for a simple $K$.
+There are unit eigenvectors $\phi_+,\phi_-$ of $K$ with
+\begin{equation}\label{graincyc}
+ B\phi_+=B^\dagger\phi_-=0,\qquad
+ \operatorname{span}_{0\le l<d}(B^\dagger)^l\phi_+
+ =\operatorname{span}_{0\le l<d}B^l\phi_-=\C^d .
+\end{equation}
+\end{theorem}
+
+For instance, in dimension three the matrix in the example following Theorem~\ref{th:grain} may also have a nonzero middle diagonal entry.
+This obeys \eqref{graincyc} although the coupling matrix is no longer nilpotent.
+The conditions concern two lists of at most $d$ vectors of the isolated bath.
+
+\begin{proof}
+Write $\phi_+=\phi_1,\phi_-=\phi_d$ in the triangular case.
+The finite-volume simplicity and \eqref{grainextreme} used only simplicity of $K$ and the two vanishing conditions.
+The argument from \eqref{impframe} through \eqref{impband} applies with the following changes.
+
+In arm mode coordinates use $K$ and the terms $q_k(B d_k^\dagger+B^\dagger d_k)$ in place of the central system and its contacts.
+Changing one $q_k$ to its negative is still mode parity conjugation, which is scalar on the reference group for remote $k$.
+All the holomorphic bounds now have constants depending also on the fixed bath.
+The hopping derivative on the physical spin chain is still $K_i$ as in \eqref{impfast}.
+The proof of that estimate uses no particle number hypothesis on the group, and applies verbatim.
+In the Wronskian argument replace $c_i$ by $J c_i$ on the arm and use the contact $J(B-a c_1)$, with adjoints in the other sign, as in \eqref{graincomm}.
+The quadratic products at two sites are unchanged, and the estimates for passage to boundary values hold as in the proof of Theorem~\ref{th:grain}.
+Thus \eqref{impband} follows.
+For random hopping one can use \eqref{impmeasure} directly, for every $R$.
+
+Again let $\mathcal S$ be the span, with closure, of the eigenspaces of largest dimension in one orbit and suppose this dimension exceeds one.
+Take the increasing order of physical sites from the bath.
+It suffices to discuss the empty case, since the hole case exchanges $B,B^\dagger$ and $\phi_+,\phi_-$.
+Write $P_\mathcal S$ for the orthogonal projection.
+For each eigenvector $\psi\in\mathcal S$ of energy $E$, both $J B$ and $J c_1$ send $\psi$ into $\mathcal S$ after projection to $|H-E|<R$, by the two shifts and the rank argument.
+This holds also for $J c_i$ at every $i\ge1$, by the free commutator equations and the nonzero arm hoppings.
+In fact the property is preserved by commutation with $H$, since each transition is multiplied by its energy difference.
+In particular it holds for $\operatorname{ad}_H^k(JB)$ for every fixed $k$.
+
+For a bounded operator $X$ with this property and bounded commutator, put
+\[
+       e(X)=\norm{(1-P_\mathcal S)X P_\mathcal S}.
+\]
+We have
+\begin{equation}\label{grainfilter}
+                e(X)\le (C/R)e([H,X])
+\end{equation}
+with a numerical $C$.
+For clarity, take $C=33/2$.
+Work in an orthonormal eigenbasis adapted to $P_\mathcal S$.
+Write $Y=(1-P_\mathcal S)X P_\mathcal S$ and
+$Z=(1-P_\mathcal S)[H,X]P_\mathcal S$.
+On any finite subset of this basis, use $Y_0,Z_0$ for the compressions.
+There $(Z_0)_{ij}=(E_i-E_j)(Y_0)_{ij}$, and $(Y_0)_{ij}$ vanishes for $|E_i-E_j|<R$.
+Set $k_i=\lfloor 33 E_i/R\rfloor$ and $D=\operatorname{diag}(k_i)$.
+Wherever $(Y_0)_{ij}\ne0$ we have $|k_i-k_j|\ge33$.
+To recover $Y_0$ from $T=[D,Y_0]$, multiply each entry by $a(k_i-k_j)$, where
+$a(l)=1/l$ for $|l|\ge33$ and zero otherwise.
+If $L_l$ projects onto the entries with $k_j=l$, then for any vector $v$
+\[
+    |(Y_0 v)_i|^2
+      =\Big|\sum_l a(k_i-l)(T L_l v)_i\Big|^2
+      \le\frac{1}{16}\sum_l |(T L_l v)_i|^2 ,
+\]
+since $2\sum_{l\ge33}l^{-2}\le1/16$.
+Summing over $i$ gives $4\norm{Y_0}\le\norm T$.
+Rounding the diagonal costs at most $2\norm{Y_0}$ in this commutator, so
+$2\norm{Y_0}\le(33/R)\norm{Z_0}$.
+Testing against finitely supported vectors proves \eqref{grainfilter} even for unbounded energies.
+
+The commutators of $J B$ up to order $d+1$ have uniformly bounded norm, by the finite support calculation in \eqref{grainreduce}.
+Hence $e(\operatorname{ad}_H^k(J B))\le C_1/R$ for $k\le d$.
+Putting $e_i=e(J c_i)$, $e_0=e(J B)$, the free equations give
+\[
+                  e_i\le (C_1/R)(e_{i-1}+e_i+e_{i+1}),\qquad i\ge1 .
+\]
+For large $R$, taking suprema over $i\ge j$ gives
+$\sup_{i\ge j} e_i\le (2C_1/R)\sup_{i\ge j-1}e_i$.
+In particular
+\begin{equation}\label{grainerr}
+                   e_i\le C_2(C_2/R)^i,\qquad i\ge1 .
+\end{equation}
+
+Let $P_m$ now denote the projection onto the bath state $\phi_+$ and the empty first $m$ physical sites, with identity on the rest, and put $p_m=\norm{P_m P_\mathcal S}$.
+There is a constant $c_0>0$ depending on the bath and local bounds but independent of $R$, the orbit and $r$, such that $p_0\ge c_0$ for all sufficiently large $R$.
+To see this take the finite collection of words in $J c_i$ for $1\le i\le d^2+1$ and $\operatorname{ad}_H^k(JB)$ for $k\le d$, of length at most $2d^2+2$, including the identity.
+For any nonzero vector, some word $W$ has $P_0 W\psi\ne0$.
+In the triangular case this follows by first emptying the initial $d^2+1$ sites with a maximal product and then using \eqref{grainreduce} until only $\phi_+$ occurs in the bath.
+Under \eqref{graincyc} the powers of $JB$ alone suffice.
+
+For precision, each word is a power of $J$ times a matrix on the bath and a fixed finite set of sites, by commuting $J$ past local operators using arm parity.
+The power cancels in $W^\dagger P_0 W$.
+The positive finite matrix $\sum_W W^\dagger P_0 W$ thus has a strictly positive lower bound uniform on the compact set of local parameters.
+The preceding argument works even at vanishing arm hoppings for this finite matrix assertion, since the words already include all indicated $J c_i$.
+Each word has bounded norm and $e(W)\le C_3/R$ by inserting $P_\mathcal S+(1-P_\mathcal S)$ and using the individual estimates.
+Testing the sum on any unit vector of $\mathcal S$ proves the lower bound for $p_0$, since
+$\norm{P_0 W P_\mathcal S}\le p_0\norm W+e(W)$.
+
+The useful recursion now involves only the loss at the site being added. We obtain
+\begin{equation}\label{grainvac}
+                  p_{m-1}\le \sqrt{2}\, p_m+e_m .
+\end{equation}
+Indeed the squared norm of $P_{m-1}\psi$ for a unit vector of $\mathcal S$ is the sum of the squared norms of $P_m\psi$ and $P_m J c_m\psi$.
+The latter norm is at most $p_m+e_m$ since the annihilator is a contraction.
+Taking the Euclidean norm of $(p_m,p_m+e_m)$ and using the triangle inequality proves \eqref{grainvac}.
+Choose $R$ so large that $\sum_{m\ge1} 2^{(m-1)/2}e_m<c_0/2$ by \eqref{grainerr}.
+We obtain $p_m\ge(c_0/2)2^{-m/2}$.
+
+Take $m=8r$.
+Each of the $O(r)$ inner modes has norm at most $e^{-.40 A m}$ beyond this physical interval by the tail estimate after \eqref{impcenter}.
+Thus on the range of $P_m$ the component outside the inner extreme vector $\chi$ of \eqref{grainextreme} has norm at most $C\sqrt r\, e^{-.40 A m}$, by summing the occupation expectations.
+By taking adjoints one can therefore bound $p_m$ by this error plus the norm of the projection of $\mathcal S$ onto $\chi$.
+By \eqref{grainextreme} the latter is at most $e^{-.20 A r}+\norm{V-1}$.
+This contradicts the lower bound on $p_m$ for sufficiently large $A,r$.
+The choice of $R$ was made before taking $A$ sufficiently large and uses no random localization radius.
+The remaining conclusions now follow as for Theorem~\ref{th:grain}.
+\end{proof}

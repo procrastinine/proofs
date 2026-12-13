@@ -1,0 +1,706 @@
+\chapter{How spin transfer constrains memory}\label{ch:transfer}
+
+An exchange across a bond changes the number of up spins on its left. In a domain wall that number starts at its maximum. In thermal equilibrium there is no net flow on average, but fluctuations of the same number still reveal how much spin can move. We first bound the distribution for any preparation. We then show why retaining enough probability in a fixed range would force a local record of the initial state.
+
+\section{Two measurements of a conserved charge}\label{sec:counting}
+
+Take the finite-range Hamiltonian \eqref{model} under \eqref{holder}, with open ends. Let $N_i$ be a diagonal one-site observable of norm at most one. Suppose every interaction commutes with the sum of the $N_i$ over its support. In the spin-$1/2$ example we take $N_i=(\one+Z_i)/2$. Fix a cut $x$ between two sites and let $M$ be the sum of the charges to its left in the interval under study. In an initial state $\sigma$ measure $M$, evolve with $U(t)=\ee^{-itH}$, then measure $M$ again. Write $X(t)$ for the second answer minus the first. If $P_j$ are the spectral projections of $M$ at its distinct eigenvalues $j$, the joint probabilities are
+\begin{equation}\label{count:law}
+ \mathbb P_{\sigma,t}(j,k)=
+ \Tr\big(P_k U(t)P_j\sigma P_j U(t)^*P_k\big),\qquad X(t)=k-j .
+\end{equation}
+We use $\Prob$ and $\E$ without subscripts for the fields and any random couplings. The assumption on the conditional laws is made after specifying the couplings.
+
+\begin{theorem}[Charge transported through a cut]\label{th:counting}
+Let $A=\log(1/\gamma)$ be sufficiently large. There is an exponent $\alpha_0\le\exp(-cA\log A)$ such that for $\alpha_0<\alpha<1$ the following holds. There is a random $K_x\ge1$ with $\E\exp(c_\alpha K_x)\le C_\alpha$ for which
+\begin{equation}\label{count:tail}
+ \mathbb P_{\sigma,t}\big\{|X(t)|\ge K_x(1+|t|)^\alpha+u\big\}
+                  \le 2\ee^{-u}\qquad (u\ge0).
+\end{equation}
+The same $K_x$ works for every open interval containing the cut, every initial state and every real $t$. The constants are uniform in $x$ and may depend on the fixed coupling. For any state on the line, the laws of the differences in \eqref{count:law} for its finite restrictions converge in total variation on exhausting intervals, uniformly on compact time intervals. The limit obeys \eqref{count:tail}.
+
+In particular, uniformly in the cut, interval and time, for some $c'>0$,
+\begin{equation}\label{count:averaged}
+ \E\sup_\sigma\mathbb E_{\sigma,t}
+       \exp\left(\frac{c'|X(t)|}{(1+|t|)^\alpha}\right)\le C .
+\end{equation}
+\end{theorem}
+
+The first measurement may disturb the state. The estimate allows its outcome to be specified, since the state after conditioning can itself be used as the initial state. In particular the variance of the difference is at most $C(1+|t|)^{2\alpha}$ in disorder mean. This estimate concerns net charge. A spin moving back and forth can contribute to the current many times.
+
+\subsection{A bound on the motion of a domain wall}
+
+For the random-field Heisenberg chain \eqref{eq:heisenberg}, let $D(t)$ count the down spins found to the left of the cut in the domain-wall experiment. The first measurement in \eqref{count:law} has a deterministic answer, so $D(t)=-X(t)$ exactly. Fix $z>0$ and $0<\epsilon<1$. At sufficiently strong fixed disorder one can choose $\alpha$ with $z\alpha<\epsilon$. Almost surely, for every sufficiently large $L$,
+\begin{equation}\label{count:wall}
+ \sup_{|t|\le L^z}\mathbb P_{\rm wall,t}\{D(t)\ge L^\epsilon\}
+       \le 2\exp(-L^\epsilon/2).
+\end{equation}
+The bound applies to the line and to every chain containing the cut. Multiplication of a Hamiltonian by a fixed constant only rescales time and hence changes $K_x$ by a constant factor. On chains of $L$ sites in a fixed box of length $O(L)$ one can even place the wall at any cut after seeing the fields. Indeed a union bound and the exponential tail show that the largest $K_x$ in this box is $O(\log L)$ almost surely. This factor is absorbed by the strict inequality $z\alpha<\epsilon$.
+
+In the line experiment the number $D(t)$ is also the ordinary count in a simultaneous measurement of the longitudinal spins on the left. To see this, remove the interaction crossing the cut. The two saturated halves would then keep their orientations forever. For a spin at distance $r$ the difference between its mean occupation for the two evolutions is bounded on $|t|\le T$ by $C_T\ee^{-c r}$, uniformly in the ends. This follows by integrating the commutator with the removed interaction and using finite-range propagation \cite{LR}. Thus the probability of even one changed orientation outside distance $R$ is at most $C'_T\ee^{-cR}$. The law in a fixed neighborhood converges by local dynamics. Letting $R$ grow gives the claimed identification and conservation of the two counts.
+
+\section{A charge that almost commutes with the Hamiltonian}\label{sec:count-proof}
+
+A small commutator of two observables usually controls only a small change of the mean. Here we estimate the evolution after conjugation by an exponential of the measured charge. The task is to find a nearby cut where the Hamiltonian can be divided into a part which preserves a corrected charge and a small error whose support is short. A large norm of the total charge would otherwise make the conjugation expensive.
+
+\subsection{An interval that can be diagonalized}
+
+We use the following conclusions of Theorem~\ref{th:main} and the locality estimate in Section~\ref{sec:consequences}, proved in Part~\ref{part:finite}. Take $p=\lfloor c_1\log A\rfloor\ge1$ with $c_1$ sufficiently small and put $\vartheta=\exp(-2pA)$. An isolated interval $I$ of length $l\ge l_0= \lceil C B_p\rceil+4b$ passes a test depending on its own fields and the given matrices with conditional probability at least $\exp(-\vartheta l)$ given the exterior fields. On success it has a simple spectrum and a unitary $V$ for which $V^*H_I V$ is diagonal. Conjugation by $V^*$ sends a coupling across the left endpoint to within $C\exp(-c_2 A l/p)$ of an operator on the adjoining exterior sites and the first quarter of $I$. There is the same bound for the last quarter on the right. In this statement $V$ acts as the identity outside $I$. The estimate follows by truncating the expanding supports at the quarter, exactly as in the proof of Theorem~\ref{th:conduct}.
+
+Choose such an $I$ entirely to the right of $x$, with right endpoint at distance $d$ from the cut. Work in the conjugated basis. The total charge of $I$ becomes
+\[
+ D_N=V^*\Big(\sum_{i\in I}N_i\Big)V .
+\]
+It is diagonal since it commutes with the simple diagonal Hamiltonian. Write $N_L$ for the sum of charges strictly to the left of $I$. The conjugated sum $T_L$ of interactions entering $I$ on the left commutes with $N_L+D_N$. Fix any basis string $z$ on all but the first quarter. Compress $D_N$ and $T_L$ to $z$ and extend by identity on the frozen sites, obtaining $D_z$ and $T'_L$. Compression preserves the commutation relation
+\[
+                 [T'_L,N_L+D_z]=0
+\]
+because the freezing projection commutes with $N_L+D_N$. It also fixes every operator supported on the first quarter and the left exterior. Its contractivity therefore gives $\norm{T_L-T'_L}\le 2C\exp(-c_2 A l/p)$. Compress the coupling on the right onto the last quarter in the same manner.
+
+Set $Q=N_L+D_z$. The Hamiltonian in this basis is a sum $H_0+E$, where $H_0$ uses the compressed couplings. Its isolated interval term commutes with $Q$ by diagonality, the right coupling is disjoint from $Q$, and both exterior Hamiltonians commute with $Q$. It follows that
+\[
+ [Q,H_0]=0,\qquad \norm E\le C\ee^{-c_2 A l/p}.
+\]
+The support of $E$ extends at most $b$ sites outside $I$. In conjugating $E$ by $\ee^{sQ}$ we can discard all but $b$ terms of $N_L$, and $\norm{D_z}\le l$. Consequently, for $s=\pm 1/2$ and $g=c_2 A/(2p)$, increasing the lower bound on $A$ if needed,
+\begin{equation}\label{count:tilt}
+ \norm{\ee^{sQ}E\ee^{-sQ}}
+       \le C\ee^{2|s|(b+l)-c_2 A l/p}\le C\ee^{-g l}.
+\end{equation}
+
+
+\subsection{An exponential bound for the propagator}
+
+The interaction picture with respect to $H_0$ consists of unitary factors and an ordered exponential of the error. The unitary factors commute with $Q$. Bounding the series of the conjugated error by \eqref{count:tilt} gives
+\[
+ \norm{\ee^{sQ}\ee^{-it(H_0+E)}\ee^{-sQ}}
+ \le \exp(C|t|\ee^{-g l}).
+\]
+The physical $M$ was unaffected by $V$ since $I$ is to its right. It commutes with $Q$ and $\norm{M-Q}\le d$ by counting the sites between $x$ and $I$ and using $\norm{D_z}\le l$. We conclude, in the original basis, that
+\begin{equation}\label{count:prop}
+ \norm{\ee^{sM}U(t)\ee^{-sM}}\le
+       \exp\big(2|s|d+C|t|\ee^{-g l}\big).
+\end{equation}
+If a shorter volume ends before that interval is complete, replace $Q$ by its total charge and use zero error. This proves the same bound in every volume through the cut.
+
+For each initial value $j$, applying the tilted propagator to a unit vector in the range of $P_j$ and squaring its norm gives the exponential moment of $2s(k-j)$ in the final measurement. Mixtures and averaging over $j$ preserve the upper bound. Thus for either sign
+\begin{equation}\label{count:moment}
+ \mathbb E_{\sigma,t}\ee^{\pm X(t)}
+         \le \exp(2d+C|t|\ee^{-g l}).
+\end{equation}
+
+\subsection{Choosing the interval for all times}
+
+For each integer $l\ge l_0$ test successive disjoint length-$l$ intervals to the right of $x$ on the line. Denote the distance to the end of the first success by $d_l$. Given all the matrices, each conditional failure probability, even after seeing previous outcomes, is at most $1-\ee^{-\vartheta l}$. Consequently
+\[
+ \Prob\{d_l>ml\}\le\exp(-m\ee^{-\vartheta l}),\qquad
+ Y_x=\sup_{l\ge l_0}\frac{d_l}{l^2\ee^{\vartheta l}},\qquad
+ \Prob\{Y_x>u\}\le C\ee^{-c u}\quad (u\ge1).
+\]
+The last bound follows by summing $\exp(1-u l)$ over the lengths. For a single finite chain one may stop the search at its endpoint, using the total charge as above.
+
+Put
+\[
+ l=\max\left(l_0,\left\lceil\frac{\log(2+|t|)}{g+\vartheta}\right\rceil\right),
+ \qquad \alpha_0=\frac{\vartheta}{g+\vartheta}.
+\]
+The exponent in \eqref{count:moment} is bounded by
+$C(1+Y_x)(1+\log(2+|t|))^2(2+|t|)^{\alpha_0}$, with constants allowed to depend on the fixed coupling. It is at most $K_x(1+|t|)^\alpha$ for $K_x=C_\alpha(1+Y_x)$ whenever $\alpha>\alpha_0$. Markov's inequality gives \eqref{count:tail}. By concavity, raising the right side of \eqref{count:moment} to the power $c'/(1+|t|)^\alpha\le1$ bounds the moment with that coefficient in the exponent. Choose $c'$ small enough to integrate $\exp(c'K_x)$ and sum over the two signs. This proves \eqref{count:averaged}.
+
+\section{A difference of charges on the infinite line}\label{sec:count-line}
+
+There need be no finite total charge on either half of the infinite chain. The law of the difference has a limit because the interaction across the cut is local. Write $H_{\rm sep}$ for the sum of the two Hamiltonians obtained by removing every term crossing the cut. In a finite volume $\Lambda$ put
+\[
+ W_\Lambda(t)=\ee^{itH_{\rm sep}}\ee^{-itH}.
+\]
+Its generator is the removed interaction evolved by $H_{\rm sep}$. Once the volume contains the cut and its $b$-neighborhood the removed interaction is fixed. Finite-range dynamics \cite[Theorem~3.5]{LR} gives norm convergence of this generator uniformly on compact time intervals, hence the same convergence of $W_\Lambda(t)$ by integrating the difference of the two evolutions. Since $H_{\rm sep}$ commutes with $M$, using $W_\Lambda$ in place of $U$ does not change \eqref{count:law}.
+
+For a local operator $B$ let $B_d=\sum_{k-j=d}P_k B P_j$. This decomposition is unchanged by tensoring with identities on extra sites, since the charges there are the same on the two sides of each matrix element. The index $d$ runs through the countable union of the finite sets of possible differences. For a state $\sigma$ on the line,
+\[
+ \Prob_{\sigma,t}\{X(t)=d\}=\sigma\big((W_\Lambda)_d^*(W_\Lambda)_d\big),
+ \qquad
+ \sum_d\sigma(B_d^*B_d)=\sigma\Big(\sum_j P_j B^*B P_j\Big)\le\norm B^2 .
+\]
+Here the first equality concerns the law in volume $\Lambda$ with the restricted state. Distinct initial values giving the same difference also give distinct final values, which removes cross terms. Embedding any two intervals into their union and applying Cauchy--Schwarz now bounds the $\ell^1$ distance of the laws by $2\norm{W_\Lambda-W_{\Lambda'}}$. This proves total variation convergence and passes \eqref{count:tail} to the line. Truncating the exponential before taking limits also gives \eqref{count:averaged}. This completes the proof of Theorem~\ref{th:counting}.
+
+\section{How much transfer is needed to erase a spin?}\label{sec:retention}
+
+Consider again the initial state at infinite temperature. We now relate the distribution of transfers to the memory of the spin at the origin. This relation holds for any stationary ensemble of uniformly bounded finite-range Hamiltonians with the termwise conservation law above. In particular it requires neither strong disorder nor the field assumption \eqref{holder}. Take the same nonconstant on-site charge $N$ at each site. Write
+\[
+ \sigma_N^2=\tau((N-\tau(N)\one)^2),\qquad
+ A_i=(N_i-\tau(N)\one)/\sigma_N,\qquad
+ \Delta_x(t)=X_x(t)/\sigma_N .
+\]
+For an up-spin count, $A_i=Z_i$ and $\Delta_x$ is twice the net number of spins transferred. Sample the observation time in $[0,T]$ with density $w_T(t)=2(T-t)/T^2$. Define the probability
+\begin{equation}\label{mem:quantile}
+ p_T(R)=\int_0^T w_T(t)\,\E\,\mathbb P_{\tau,t}
+                      \{|\Delta_x(t)|\le R\}\,\dif t .
+\end{equation}
+Stationarity makes the answer independent of the cut. The infinite-volume law exists by the argument of Section~\ref{sec:count-line}, which uses only locality and charge conservation. For a local Hermitian observable $F$, let
+\begin{equation}\label{mem:window}
+ \mathcal M_T(F)=\E\left\|\frac1T\int_0^T F^\circ(t)\,\dif t\right\|_2^2
+       =\int_0^T w_T(t)\,\E\,\tau\big(F^\circ F^\circ(t)\big)\,\dif t ,
+ \qquad F^\circ=F-\tau(F)\one .
+\end{equation}
+The equality follows by integrating the time difference on $[0,T]^2$. For $Z_0$ in the Heisenberg chain this is exactly the spin record in \eqref{mem:target}.
+
+\begin{theorem}[From a transfer probability to local memory]\label{th:retention}
+Fix $0<\epsilon<1/2$. For any $T>0$ and $R\ge0$ the following hold, with constants depending only on $\epsilon$ and the on-site charge.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $p_T(R)\ge\tfrac12+\epsilon$, then
+\begin{equation}\label{mem:linear}
+             \mathcal M_T(A_0)\ge\frac{c_\epsilon}{(1+R)^2}.
+\end{equation}
+\item If $p_T(R)\ge\epsilon$, then for a block of $n\le C_\epsilon(1+R)^2$ consecutive sites and some $\theta\in[-1,1]$, a measurement of its total charge $Y=\sum_{i=1}^n A_i$ satisfies
+\begin{equation}\label{mem:block}
+ \max\{\mathcal M_T(\cos(\theta Y)),\mathcal M_T(\sin(\theta Y))\}
+                                      \ge \epsilon^2/16 .
+\end{equation}
+\end{enumerate}
+In (ii) one can take $C_\epsilon=C\epsilon^{-5}$. No bound on a moment of the transferred charge is needed.
+\end{theorem}
+
+The first conclusion tests a particular spin, while the second can detect a nonlinear record of the charge. Both bounds are uniform in $T$. To see why \emph{any} fixed positive fraction suffices for a single spin in the infinite-time limit, we will also use spatial translations of the full dynamics in Section~\ref{sec:dichotomy}.
+
+\begin{proof}
+In a finite chain measure every on-site charge at the start and at the end. The tracial state gives identical product marginals at the two times. Summing the joint probabilities with fixed total left charges reproduces \eqref{count:law}, since the first measurement acts on a multiple of the identity. We can therefore discuss the transfers through several cuts in a single experiment. Write $\mathbb E_*$ and $\mathbb P_*$ for averages including the disorder, the time with density $w_T$ and both measurements. For cuts at $x<y$ let $Y,Y'$ be the two sums of standardized charges on $(x,y]$, of length $n=y-x$. Then
+\begin{equation}\label{mem:cuts}
+       Y'-Y=\Delta_y-\Delta_x,\qquad
+       \mathbb E_*Y^2=\mathbb E_*(Y')^2=n .
+\end{equation}
+For any fixed finite collection of cuts these variables have a joint law on the line, obtained as a subsequential volume limit. Indeed the transfers have countably many possible values and each marginal converges in total variation. A finite set of values at each cut thus captures arbitrarily high joint probability by a union bound. Block outcomes have finite range and their joint laws converge by local dynamics. Diagonal extraction on this countable set of outcomes preserves \eqref{mem:cuts}. Any such limit suffices.
+
+The time-averaged product $\mathbb E_*YY'$ equals the memory of the block sum. Thus
+\begin{equation}\label{mem:variance}
+ 0\le\mathbb E_*YY'=\mathcal M_T(Y)\le n^2\mathcal M_T(A_0),
+ \qquad \mathbb E_*(\Delta_y-\Delta_x)^2\le 2n .
+\end{equation}
+For the upper bound use the triangle inequality in the trace Hilbert space including disorder, then stationarity.
+
+\paragraph{Recovering one spin.}
+Write $p=p_T$ and $M=\mathcal M_T(A_0)$. Consider $k$ adjacent blocks of length $n$ and the $k+1$ cuts at $0,n,\ldots,kn$. Write $Y_j,Y'_j$ for the block sums. Let $G$ be the event that all these transfers have modulus at most $K$, with $K\ge\max(1,R)$. For $B\ge1$ and $S=R+2B\sqrt n\ge K$, we have
+\[
+ p(R)\le \mathbb P_*(G)
+                  +k\big[p(S)-p(K)+k/B^2\big].
+\]
+Indeed if $|\Delta_0|\le R$ but $|\Delta_{jn}|>K$, either the latter modulus lies in $(K,S]$ or $|\Delta_{jn}-\Delta_0|>2B\sqrt n$. The last event has probability at most $k/B^2$ since \eqref{mem:cuts} gives $\mathbb E_*(\Delta_{jn}-\Delta_0)^2\le4jn$. Take a union bound and use stationarity of the single-cut laws.
+
+On $G$, \eqref{mem:cuts} gives $(Y_j+Y'_j)^2/4\ge Y_j^2-2K|Y_j|$. The initial average $\sum_jY_j^2/(kn)$ has mean one and variance at most $D^2/k$ for a constant $D$ depending only on $N$. Indeed the blocks are independent at the initial time and $\mathbb E_*Y_j^4=n\tau(A_0^4)+3n(n-1)$. Multiplying by $\one_G$, using Cauchy--Schwarz on the fluctuation of that average, and dropping the indicator on the nonnegative left side gives
+\[
+ \mathbb P_*(G)\le
+   \frac{1}{4kn}\sum_{j=1}^k\mathbb E_*(Y_j+Y'_j)^2+
+                    \frac{D}{\sqrt k}+\frac{2K}{\sqrt n}.
+\]
+Combining the inequalities yields
+\begin{equation}\label{mem:scales}
+ p(R)\le\frac{1+nM}{2}+\frac D{\sqrt k}+\frac{2K}{\sqrt n}
+           +k\big[p(R+2B\sqrt n)-p(K)+k/B^2\big].
+\end{equation}
+
+Choose $k,B$ so $D/\sqrt k$ and $k^2/B^2$ are each at most $\epsilon/8$. For $K\ge\max(1,R)$ set $n=\lceil(32K/\epsilon)^2\rceil$. Then $2K/\sqrt n\le\epsilon/8$ and $R+2B\sqrt n\le L K$ with $L=1+66B/\epsilon$. Among $J=\lceil8k/\epsilon\rceil$ successive scales $K=(1+R)L^j$, $0\le j<J$, at least one satisfies $p(LK)-p(K)\le 1/J$ by telescoping. For this scale \eqref{mem:scales} gives $nM\ge\epsilon$, while $n\le C_\epsilon(1+R)^2$. This proves (i).
+
+\paragraph{Recovering a function of the block charge.}
+Now suppose only that $p(R)\ge\epsilon$. Place $m=\lceil2/\epsilon\rceil$ cuts at spacing $d$. Let $Z$ be the number with $|\Delta_x|\le R$. The fraction of ordered pairs of distinct cuts for which both transfers lie in range has expectation
+\[
+       \frac{\mathbb E_*[Z(Z-1)]}{m(m-1)}
+       \ge\frac{(\mathbb E_*Z)^2-\mathbb E_*Z}{m(m-1)} .
+\]
+For each such pair the intervening block satisfies $|Y'-Y|\le 2R$. Replace the pair event by this larger event. Since the mean of $Z$ is $mp(R)$, some deterministic block length $d\le n\le(m-1)d$ satisfies $\mathbb P_*(|Y'-Y|\le2R)\ge\epsilon^2/2$.
+
+To turn this into a connected correlation, put $\phi(\theta)=\tau(\exp(\mathrm i\theta A_0))$. Unit variance gives $|\phi(\theta)|^2\le\exp(-\theta^2/2)$ for $|\theta|\le a_0$ with some $0<a_0\le1$. Take $a=\min(a_0,1/4)/(1+R)$ and average over $\theta$ distributed as the difference of two independent uniform variables on $[0,a]$. The average of $\cos(\theta x)$ is the nonnegative squared modulus of $a^{-1}\int_0^a\ee^{\mathrm i u x}\dif u$, at least $1/2$ when $|x|\le2R$. Thus the average of $\mathbb E_*\cos(\theta(Y'-Y))$ is at least $\epsilon^2/4$. For independent outcomes the corresponding average of $|\phi(\theta)|^{2n}$ is at most $\sqrt{2\pi}/(a\sqrt n)$ by the density bound $1/a$. Choose
+\[
+                       d=\left\lceil\frac{128\pi}{a^2\epsilon^4}\right\rceil
+\]
+to make the latter at most $\epsilon^2/8$. Subtracting the independent value gives the sum of the two connected memories in \eqref{mem:block}. At some angle one of them is at least $\epsilon^2/16$, as claimed.
+\end{proof}
+
+\paragraph{What the strong-disorder bound supplies.}
+For the Heisenberg chain \eqref{count:averaged} gives $p_T(C_W(1+T)^\alpha)\ge3/4$ by Markov's inequality. Hence $\mathcal M_T(Z_0)\ge c_W(1+T)^{-2\alpha}$. The range used here grows with $T$. We next ask what would happen if even a small part of the probability remained within a fixed range as $T$ increases.
+
+\section{Either the transfer stays tight or it escapes}\label{sec:dichotomy}
+
+There seems to be an intermediate possibility. Some fraction of the runs could send arbitrarily much charge through the bond while the others transfer only a bounded amount. We show that in a spatially ergodic chain this cannot persist in a long-time average. The key is that moving the bond by finitely many sites changes the quantity being measured by a local observable.
+
+Keep the hypotheses and normalization of Section~\ref{sec:retention}. Write $\nu_t^\omega$ for the infinite-line law of $\Delta_0(t)$ at fixed disorder $\omega$ and $\nu_t=\E\nu_t^\omega$. The state is always the product trace. We call a family of laws tight if, for every $\epsilon>0$, some finite interval contains at least $1-\epsilon$ of every law in the family.
+
+\begin{theorem}[Transfer at a fixed bond]\label{th:dichotomy}
+Suppose the ensemble is ergodic under spatial translations. Exactly one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Almost surely the family $(\nu_t^\omega)_{t\in\R}$ is tight. In this case $\mathcal M_\infty(A_0)>0$. In fact a long block retains asymptotically its entire charge fluctuation in the sense
+\begin{equation}\label{tight:block}
+ \lim_{n\to\infty}\sup_{t\in\R}\frac1n
+   \E\norm{Y_n(t)-Y_n}_2^2=0,\qquad Y_n=\sum_{i=1}^n A_i .
+\end{equation}
+\item Almost surely for every finite $R$,
+\begin{equation}\label{tight:escape}
+ \lim_{T\to\infty}\sup_{u\in\R}\frac1T
+       \int_u^{u+T}\nu_t^\omega([-R,R])\,\dif t=0.
+\end{equation}
+\end{enumerate}
+The same alternative holds for the disorder-averaged laws. For a merely stationary ensemble, $\limsup_{T\to\infty}p_T(R)>0$ for any fixed $R$ still implies $\mathcal M_\infty(A_0)>0$.
+\end{theorem}
+
+In particular a positive return probability at arbitrarily late observation scales suffices, however small. The argument below first gives a positive disorder mean. Corollary~\ref{cor:local-record} then gives memory at every site in a typical sample. The converse from spin memory to tight transfer remains open for the Heisenberg chain.
+
+\begin{proof}
+We first work with an ergodic ensemble. Let $\alpha_t$ denote the dynamics on observables. Include the disorder in the trace $\bar\tau=\E\tau$ and use the Hilbert space with inner product $\bar\tau(B^*C)$. We write $\norm{\cdot}_{2,\rm av}$ for its norm. Bounded random observables are taken in the tracial von Neumann algebra of the spin chain and the disorder. In particular a limit in this Hilbert space of contractions is still a contraction. Indeed the left multiplications converge strongly on the dense set of bounded vectors, since $\norm{XB}_{2,\rm av}\le\norm{X}_{2,\rm av}\norm B$. Their limit is a contraction in the same algebra, with the prescribed value on $\one$.
+
+\paragraph{Encoding transfer by a rotation.}
+Let $\theta_a$ rotate every spin on the left, sites $i\le0$, by $\exp(\mathrm i a A_i)$ acting by conjugation. This defines a trace-preserving automorphism by its action on local observables. In a finite interval write $H^a=\theta_a(H)$ and put
+\[
+ C_t(a)=\ee^{itH^a}\ee^{-itH}.
+\]
+These unitaries have a norm limit on the line. In the notation of Section~\ref{sec:count-line} they equal $\theta_a(W_\Lambda(t)^*)W_\Lambda(t)$ before passing to the limit. Here $H_{\rm sep}$ is unchanged by the rotation because each interaction away from the cut conserves charge. Multiplication of the unitaries and the two-measurement formula give
+\begin{align}
+  \tau(C_t(a))&=\int\ee^{-\mathrm i a x}\,\dif\nu_t^\omega(x),\label{tight:char}\\
+  C_{t+s}(a)&=C_t(a)\alpha_t(C_s(a)),&
+  C_t(a+h)&=\theta_a(C_t(h))C_t(a).\label{tight:cocycle}
+\end{align}
+Consequently $B\mapsto C_t(a)\alpha_t(B)$ is a strongly continuous unitary group on the trace Hilbert space. Strong continuity follows first for local observables and then by density.
+
+Let $V_a$ be the orthogonal projection of $\one$ onto its invariant vectors. By the mean ergodic theorem,
+\begin{equation}\label{tight:projection}
+ V_a=\lim_{T\to\infty}\frac1T\int_0^T C_t(a)\,\dif t,\qquad
+ C_t(a)\alpha_t(V_a)=V_a,\qquad
+ f(a)=\bar\tau(V_a)=\norm{V_a}_{2,\rm av}^2 .
+\end{equation}
+The limit is in the Hilbert space, so $V_a$ is a contraction and a measurable function of $a$. Indeed the finite-time averages are continuous in $a$ by local approximation. The same assertions hold within each sample, with squared projection norm $f_\omega(a)$. Bounded convergence gives $f(a)=\E f_\omega(a)$. Measurability follows also by using integer averaging times in these limits.
+
+\paragraph{Detecting any probability left at finite transfer.}
+Let $w$ be the standard Gaussian density and set $b=\int w(a) f(a)\,\dif a$. The Fourier transform of $w$ is strictly positive. By \eqref{tight:char} and \eqref{tight:projection},
+\begin{equation}\label{tight:gauss}
+ \lim_{T\to\infty}\int_0^T w_T(t)
+  \int\ee^{-x^2/2}\,\dif\nu_t(x)\,\dif t=b .
+\end{equation}
+In fact the triangular average of the real part of the coefficient at $a$ is the squared norm of the average in \eqref{tight:projection}. If $b=0$, then for almost every sample $f_\omega(a)=0$ at almost every $a$. The norm of the average of a unitary orbit over $[u,u+T]$ is independent of $u$. Thus its matrix coefficient against $\one$ tends to zero uniformly in $u$ when $f_\omega(a)=0$. Integrating against $w$ gives \eqref{tight:escape}, since $\ee^{-x^2/2}\ge\ee^{-R^2/2}$ on $[-R,R]$. Bounded convergence applies to the supremum, which can be taken over rational $u$.
+
+\paragraph{Moving the bond.}
+Suppose $b>0$. We prove
+\begin{equation}\label{tight:equi}
+                 \lim_{h\to0}\sup_{t\in\R}
+                 \norm{C_t(h)-\one}_{2,\rm av}=0 .
+\end{equation}
+Let $S$ translate the spins and the disorder together one site to the right, so $S$ commutes with $\alpha_t$. Its invariant vectors in the trace Hilbert space are the constants. To see this, take products of bounded disorder functions with centered local spin observables. Their correlations against any fixed such product vanish for sufficiently large translations by factorization of the trace. These products span a dense subspace orthogonal to functions of the disorder alone. On the latter subspace use ergodicity of the disorder.
+
+For $k\ge1$ put $u_{a,k}=\exp(\mathrm i a\sum_{i=1}^k A_i)$. Moving the cut to $k$ gives
+\[
+ S^k C_t(a)=u_{a,k} C_t(a)\alpha_t(u_{a,k}^*).
+\]
+This follows already in translated finite intervals, since the additional rotation is conjugation by $u_{a,k}$. Therefore $B_{a,k}=u_{a,k}^* S^k V_a$ satisfies the same invariance equation as $V_a$. Its left product satisfies
+\[
+ B_{a,k}B_{a,k}^*=\theta_a S^k\theta_{-a}(V_aV_a^*).
+\]
+By the spatial mean ergodic theorem,
+\begin{equation}\label{tight:fill}
+ D_{a,n}:=\frac1n\sum_{k=1}^n B_{a,k}B_{a,k}^*
+       \longrightarrow f(a)\one\quad\hbox{in the trace Hilbert space}.
+\end{equation}
+Thus if $V_a$ has any weight, its translates together test the whole space.
+
+Set $X=\theta_a(C_t(h))-\one$. The second identity in \eqref{tight:cocycle} and invariance at the two angles imply
+\[
+ \norm{X B_{a,k}}_{2,\rm av}
+   =\norm{C_t(a+h)\alpha_t(B_{a,k})-B_{a,k}}_{2,\rm av}
+   \le 2\norm{B_{a+h,k}-B_{a,k}}_{2,\rm av}.
+\]
+Squaring and averaging, using $\norm X\le2$ and $\bar\tau(X^*X)=\norm{C_t(h)-\one}_{2,\rm av}^2$, gives for every $t$
+\begin{equation}\label{tight:compare}
+ f(a)\norm{C_t(h)-\one}_{2,\rm av}^2
+ \le \frac4n\sum_{k=1}^n\norm{B_{a+h,k}-B_{a,k}}_{2,\rm av}^2
+                 +4\norm{D_{a,n}-f(a)\one}_{2,\rm av}.
+\end{equation}
+Integrate against $w(a)\,\dif a$. For each fixed $n$ the first term tends to zero as $h\to0$. Indeed the bounded measurable Hilbert-space functions $B_{a,k}$ are continuous under translation in local $L^2$, by approximation on compact intervals by continuous functions. The Gaussian tails are uniformly harmless. The second term tends to zero as $n\to\infty$ by \eqref{tight:fill} and bounded convergence. The coefficient on the left is $b>0$, proving \eqref{tight:equi}. The order of these two limits avoids any assumption on a rate of spatial mixing.
+
+\paragraph{Uniformity in time for a fixed sample.}
+By \eqref{tight:equi}, $f(a)\to1$ as $a\to0$. Decomposing $\one$ into its invariant and orthogonal parts in each sample gives at every time
+\[
+  1-\operatorname{Re}\tau(C_t(a))\le 2(1-f_\omega(a)).
+\]
+Average over $|a|\le h$. Since $1-\sin(hx)/(hx)\ge1/2$ when $|x|\ge2/h$,
+\[
+ \sup_t\nu_t^\omega\{|x|\ge2/h\}
+       \le \frac{2}{h}\int_{-h}^h (1-f_\omega(a))\,\dif a .
+\]
+The expectation of the right side tends to zero, and the left side decreases as $h$ decreases. This proves almost sure tightness and tightness in disorder mean. In particular some fixed $R$ gives $p_T(R)\ge3/4$ for every $T$, so Theorem~\ref{th:retention}(i) yields positive limiting spin memory.
+
+Finally, the change of $Y_n$ between two tracial measurements is the difference of two transfers, each having law $\nu_t$ after disorder averaging. Its fourth moment is $O(n^2)$ by the two product marginals. On the event that both transfers have modulus at most $R$, its square is at most $4R^2$. Off that event Cauchy--Schwarz bounds the contribution by $C n\sqrt{\nu_t\{|x|>R\}}$. Its mean square equals $\E\norm{Y_n(t)-Y_n}_2^2$ by the trace identity for the two measurements. Taking $n$ large and then $R$ large proves \eqref{tight:block}.
+
+For stationary disorder apply the argument on the ergodic components of the law of the interaction matrices. These form a countable array of finite-dimensional data, with the usual shift. By \eqref{tight:gauss}, a positive upper limit of $p_T(R)$ implies $b>0$, hence a set of components of positive measure with positive $b$. Their limiting spin memories are strictly positive, and all other components contribute nonnegatively. Bounded convergence passes the time limit through the decomposition.
+\end{proof}
+
+In particular a stationary chain with a conserved charge can lose all its spin memory only if the probability of a transfer in any fixed range tends to zero in time average. This proves the first assertion of Theorem~\ref{th:seed}.
+
+\subsection{A permanent record at every site}\label{sec:local-record}
+
+A spatial average could in principle be positive even if some sites forget their initial state. The control of a long block in \eqref{tight:block} gives a stronger conclusion. In a fixed sample let $P$ project onto the invariant observables in the trace Hilbert space. For a finite interval $I$ write $E_I$ for the trace-preserving conditional expectation onto its spin algebra, that is, orthogonal projection onto observables supported in $I$. Let $Y_I=\sum_{i\in I}A_i$.
+
+\begin{corollary}[Local observables in the tight case]\label{cor:local-record}
+In case \textup{(i)} of Theorem~\ref{th:dichotomy}, almost surely the following holds simultaneously for every finite interval $I$. There is a bounded invariant Hermitian observable $Q_I$ with $E_I Q_I=Y_I$. Consequently every Hermitian $F$ supported in $I$ with $\tau(FY_I)\ne0$ retains positive connected memory. In particular
+\[
+                         \norm{P A_i}_2^2>0\qquad(i\in\mathbb Z).
+\]
+\end{corollary}
+
+\begin{proof}
+On the finite-dimensional space of centered observables in $I$ put $K_I F=E_I P F$. This is a positive self-adjoint contraction with $\la F,K_I F\ra=\norm{P F}_2^2$. For $u\ge0$ let $D_I(u)$ project onto its eigenvalues at most $u$. These matrices are measurable in the sample, by time averaging and finite-dimensional spectral calculus.
+
+Partition the first $n$ sites into $m=\lfloor n/k\rfloor$ disjoint intervals $J$ of length $k=|I|$, ignoring a possible remainder. The spaces of centered observables on these intervals are mutually orthogonal in the product trace. Hence
+\[
+       \sum_J \norm{E_J(1-P)Y_n}_2^2\le\norm{(1-P)Y_n}_2^2 .
+\]
+For a unit vector $F$ in the range of $D_J(u)$, one has $|\la F,PY_n\ra|\le\sqrt{nu}$. Since $E_J Y_n=Y_J$, the triangle inequality, squaring and stationarity give
+\begin{equation}\label{tight:local-bound}
+ \E\norm{D_I(u)Y_I}_2^2
+       \le \frac{2}{m}\E\norm{(1-P)Y_n}_2^2+2nu\qquad(n\ge k).
+\end{equation}
+The first term tends to zero by \eqref{tight:block} and time averaging. At $u=0$ this proves that $Y_I$ is orthogonal to the kernel of $K_I$ almost surely.
+
+Thus $K_I G=Y_I$ for some centered local Hermitian $G$. Take $Q_I=P G$. Time averaging shows it is bounded by $\norm G$ in operator norm. Since $Q_I$ is centered and invariant, $\tau(FY_I)=\tau(FQ_I)=\la P F^\circ,Q_I\ra$. This proves the claim on a common event by countability of the intervals.
+\end{proof}
+
+The conditional expectation prescribes how the conserved observable looks inside $I$. There is no estimate here on its norm as $I$ grows, or on how far it extends outside $I$. Nor have we proved that different $Q_I$ can be chosen to commute.
+
+\section{Testing transfer using approximate eigenstates}\label{sec:static}
+
+A direct test for a spin chain would ideally use boxes of increasing length without resolving exponentially small gaps. We give such a criterion. It is useful to measure how broadly a state is spread over the possible charges on one side, allowing an arbitrary amount of entanglement within each charge sector.
+
+In a finite open interval $\Lambda$ of Hilbert space dimension $D$ let $L$ be the sum of the standardized charges $A_i$ on the left of the chosen cut. For a unit vector $\psi$ set
+\[
+ h_r(\psi)=\max_{z\in\R}\la\psi,\one_{[z,z+r]}(L)\psi\ra,\qquad r\ge0.
+\]
+The center of the charge interval can depend on the vector. Call a unit vector an $\eta$-quasimode if $\norm{(H-E)\psi}\le\eta$ for some real $E$. The best choice of $E$ is the mean energy, so the condition bounds its standard deviation. Define
+\begin{equation}\label{tight:basis}
+ B_\Lambda(\eta,r)=\max_{\mathcal B}\frac1D\sum_{\psi\in\mathcal B}h_r(\psi),
+\end{equation}
+where $\mathcal B$ ranges over orthonormal bases of $\eta$-quasimodes of definite total charge. The set of bases is compact and nonempty by charge conservation. There are only finitely many spectral projections to test for $h_r$, so the maximum exists and is measurable in the Hamiltonian. For instance its upper level sets are closed by compactness of the unitary group.
+
+\begin{theorem}[An equivalent test in energy windows]\label{th:quasimodes}
+Use the ergodic setting of Theorem~\ref{th:dichotomy}. Almost surely at a fixed bond and along any exhaustion by open intervals, the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In the escape case, for every fixed $r<\infty$ and every $\eta_\Lambda\to0$,
+\[
+                        B_\Lambda(\eta_\Lambda,r)\longrightarrow0 .
+\]
+\item In the tight case, for each $\epsilon>0$ there is a finite $r$ such that for \emph{every} $\eta>0$,
+\[
+              \liminf_{\Lambda\uparrow\mathbb Z} B_\Lambda(\eta,r)
+                              \ge 1-\epsilon .
+\]
+Here $r$ may depend on the sample. Both assertions also hold in disorder mean, with deterministic $r$ in (ii).
+\end{enumerate}
+\end{theorem}
+
+Thus a positive fraction of the states retaining even a small fixed probability in an interval of fixed width, with energy uncertainty tending to zero, selects the tight case. In the reverse direction one must allow the boxes to grow before requiring finer energy resolution. Part (ii) gives no conclusion about an exact eigenbasis.
+
+\begin{proof}
+We give two quantitative inequalities in a single sample. Use $p_{\Lambda,T}(r)$ for the probability in \eqref{mem:quantile} in that box with the same time average and no disorder average. For $\eta\ge0$, $r\ge0$ and $T>0$,
+\begin{equation}\label{tight:forward}
+ \big(B_\Lambda(\eta,r)-\eta T/4\big)_+^2\le 2p_{\Lambda,T}(r).
+\end{equation}
+At $r=0$ the factor two on the right can be omitted. For $r,\eta>0$ and $R\ge0$ we have the converse estimate
+\begin{equation}\label{tight:reverse}
+ B_\Lambda(\eta,r)\ge
+       \left(p_{\Lambda,T}(R)-\frac Rr-\frac{1}{T\eta}\right)_+^2.
+\end{equation}
+This also holds with $r=R=0$, omitting $R/r$.
+
+\paragraph{From quasimodes to transfer.}
+Partition the spectrum of $L$ into consecutive half-open bins of width $r$, with projections $P_j$. For $r=0$ take distinct eigenvalues separately. Write $\bar P_j=T^{-1}\int_{-T/2}^{T/2} P_j(t)\,\dif t$. Shifting the integration interval conjugates all the averages by a common unitary. By the tracial two-measurement formula, the probability of the same bin at the two times is
+\begin{equation}\label{tight:bins}
+ \int_0^T w_T(t)\sum_j\tau(P_jP_j(t))\,\dif t
+                =\sum_j\norm{\bar P_j}_2^2\le p_{\Lambda,T}(r).
+\end{equation}
+For each $\psi$ let $P$ be the sum of the projections onto the at most two bins meeting a maximizing interval in $h_r(\psi)$. At $r=0$ take the largest atom. The spectral theorem gives $\norm{(\ee^{-itH}-\ee^{-itE})\psi}\le |t|\eta$. Subtracting $\one/2$ from $P$ leaves the change of its expectation unchanged and reduces its norm to $1/2$. The chosen weight therefore changes by at most $|t|\eta$, so its centered time average is at least $h_r(\psi)-\eta T/4$. The sum of squares of the corresponding diagonal entries of the $\bar P_j$ is at least half the square of their sum, or the full square for one bin. Hence for every orthonormal family $\mathcal F$ of quasimodes, with no total-charge requirement,
+\begin{equation}\label{tight:family}
+        \frac1D\sum_{\psi\in\mathcal F}
+                  (h_r(\psi)-\eta T/4)_+^2\le 2p_{\Lambda,T}(r) .
+\end{equation}
+Indeed one can complete the family to a basis and keep just these diagonal entries in \eqref{tight:bins}. Jensen's inequality proves \eqref{tight:forward}.
+
+\paragraph{From transfer to energy bins.}
+Give the charge bins a uniform random offset in $[0,r]$. Two readings at distance $x$ are in the same bin with probability $(1-x/r)_+$. Thus the mean of \eqref{tight:bins} is at least $p_{\Lambda,T}(R)-R/r$. For $r=R=0$ use the exact spectral projections and the probability $p_{\Lambda,T}(0)$. In a joint energy and total-charge basis the middle expression in \eqref{tight:bins} is
+\[
+ \frac1D\sum_{j,a,b}|\la a|P_j|b\ra|^2 K_T(E_a-E_b),\qquad
+ K_T(v)=\left|\frac1T\int_0^T\ee^{itv}\,\dif t\right|^2 .
+\]
+Now split the energies into bins of width $2\eta$ with an independent uniform offset, and refine each bin by total charge. Let $Q_l$ denote the projections. A matrix element of $P_j$ can only join states of the same total charge. For such a pair the probability of sharing an energy bin is $(1-|E_a-E_b|/(2\eta))_+$. Since $K_T(v)\le\min(1,4/(Tv)^2)$,
+\[
+ K_T(v)\le (1-|v|/(2\eta))_+ + 1/(T\eta).
+\]
+Indeed the loss is bounded by $K_T(v)\min(1,|v|/(2\eta))$. The squared matrix elements with the factor $1/D$ sum to one. For some pair of offsets, therefore,
+\begin{equation}\label{tight:defect}
+ D^{-1}\sum_{l,j}\Tr\big((Q_lP_jQ_l)^2\big)\ge
+                  p_{\Lambda,T}(R)-R/r-1/(T\eta).
+\end{equation}
+
+\paragraph{Choosing an orthonormal basis in each bin.}
+On the range of one $Q_l$, of dimension $d$, write $A_j=Q_lP_jQ_l$. These positive matrices sum to the identity there. List all their eigenvectors $v_i$ with eigenvalues $\lambda_i$, using a separate orthonormal basis for each $j$. Write $j_i$ for the charge label on the list. Then
+\[
+ \sum_i\lambda_i |v_i\ra\la v_i|=\one,\qquad
+ \sum_i\lambda_i=d,\qquad 0\le\lambda_i\le1 .
+\]
+Retain the $d$ largest eigenvalues, indexed by $I$. Their sum is at least $\sum_i\lambda_i^2$. Indeed $\sum_i t_i\lambda_i$ is maximized by putting unit weight on $I$ when $0\le t_i\le1$ and $\sum_i t_i=d$, and $t_i=\lambda_i$ is an allowed choice.
+
+The matrix $V$ with retained columns $\sqrt{\lambda_i}v_i$ satisfies $VV^*\le\one$. Take a polar decomposition $V=W\sqrt{V^*V}$ with $W$ extended to a unitary. Its columns $w_i$ form an orthonormal basis in the bin. Since $W^*V=\sqrt{V^*V}\ge V^*V$, the $i$th diagonal entry is at least $\lambda_i$, whence
+\[
+ h_r(w_i)\ge\la w_i,A_{j_i}w_i\ra
+       \ge\lambda_i|\la w_i,v_i\ra|^2\ge\lambda_i^2 .
+\]
+Across all bins the sum of the retained $\lambda_i$ divided by $D$ is therefore at least the left side of \eqref{tight:defect}. The sum of their squares divided by $D$ bounds $B_\Lambda$ from below, since every $w_i$ has definite total charge and lies in an energy interval of width $2\eta$, whose midpoint can be used for $E$. Jensen's inequality gives \eqref{tight:reverse}.
+
+At each fixed $T$, $p_{\Lambda,T}(R)$ converges to the corresponding probability on the line by Section~\ref{sec:count-line}. In the escape case use \eqref{tight:forward}, taking the volume limit first and then $T\to\infty$. In the tight case first choose $R$ so the tail on the line is small uniformly in time, and then choose $r$ so $R/r$ is small. For each $\eta>0$ take $T$ large and then the box large in \eqref{tight:reverse}. For the disorder averages the same proof works, using Cauchy--Schwarz in \eqref{tight:forward}. All finite-box estimates are deterministic and the fixed-time convergence holds along every exhaustion.
+\end{proof}
+
+\paragraph{For up spins one can ask for a single count.}
+In \eqref{eq:heisenberg} a standardized charge interval of length $r$ contains at most $1+\lfloor r/2\rfloor$ values. Therefore $h_r\le (1+\lfloor r/2\rfloor)h_0$. Theorem~\ref{th:quasimodes} gives the following equivalence, almost surely and also with $B_\Lambda$ replaced by its disorder mean,
+\begin{equation}\label{tight:one}
+ \text{uniform tightness on the line}
+ \quad\Longleftrightarrow\quad
+ \inf_{\eta>0}\liminf_{\Lambda\uparrow\mathbb Z} B_\Lambda(\eta,0)>0 .
+\end{equation}
+Even a positive upper limit along one sequence of growing boxes and vanishing energy uncertainties suffices, by (i). The same argument applies to every charge whose differences lie in a fixed lattice. The weight of a single charge value permits arbitrarily many Schmidt vectors inside its sector.
+
+\subsection{A consequence for eigenstate entanglement}\label{sec:schmidt}
+
+Let $\rho_{\psi,L}$ be the reduced density matrix on the left. A vector of definite total charge decomposes into orthogonal pairs of left and right sectors. Distinct left charges require distinct right charges, so $\rho_{\psi,L}$ is block diagonal in the left charge. In particular
+\begin{equation}\label{tight:schmidt}
+ \norm{\rho_{\psi,L}}\le h_0(\psi),\qquad
+ \Tr(\rho_{\psi,L}^2)\le\sum_j\la\psi,P_j\psi\ra^2
+\end{equation}
+with the single-value projections. For a joint eigenbasis \eqref{tight:bins} even gives the exact finite-volume inequality
+\begin{equation}\label{tight:purity}
+ \frac1D\sum_\psi\Tr(\rho_{\psi,L}^2)\le p_{\Lambda,T}(0)
+                      \qquad(T>0).
+\end{equation}
+Keep all the diagonal entries in that basis. Degeneracies cause no loss.
+
+Since $\norm{\rho_{\psi,L}}$ is the largest squared Schmidt coefficient, \eqref{tight:forward} and \eqref{tight:schmidt} prove Theorem~\ref{th:seed}(ii), including the version with energy uncertainty. A bound $S$ on the von Neumann entropy implies $\norm{\rho_{\psi,L}}\ge\ee^{-S}$. Conversely, if spin memory vanishes then even the min-entropy $-\log\norm{\rho_{\psi,L}}$ diverges in probability for a uniformly chosen joint eigenstate, almost surely in the fields. This holds for every choice of basis within the joint eigenspaces.
+
+The distribution of charge after a product-state quench, in particular its number entropy, has led to different interpretations of very slow motion \cite{KUFS,LB,GZ}. Here \eqref{tight:purity} concerns the probability of zero \emph{net transfer} in the trace. Uniform tightness allows a small tail to have large entropy. It also allows entanglement to grow inside a single charge sector.
+
+\subsection{If the spin forgets, no moving interval can follow the transfer}\label{sec:two-copies}
+
+Escape from a fixed interval could still mean a sharply defined amount of charge moves through a bond, changing with time. When the spin loses all its memory we can exclude this behavior too. This yields an entanglement conclusion for the propagator, in addition to the one for eigenstates.
+
+\begin{corollary}[Transfer in two copies]\label{cor:two-copies}
+Under the stationary assumptions of Theorem~\ref{th:retention}, suppose $\mathcal M_\infty(A_0)=0$. Write $\nu_{\Lambda,t}^\omega$ for the tracial law of the standardized transfer in a finite open interval. For almost every sample and every $r<\infty$, $r\ge0$,
+\begin{equation}\label{tight:moving}
+ \lim_{\substack{\Lambda\uparrow\mathbb Z\\ T\to\infty}}
+ \sup_{u\in\R}\frac1T\int_u^{u+T}
+    \sup_{z\in\R}\nu_{\Lambda,t}^\omega([z,z+r])\,\dif t=0.
+\end{equation}
+The two limits may be taken in any joint sequence. The assertion also holds directly on the line. In particular at a uniform time in such a window the largest squared Schmidt coefficient of the normalized propagator across the bond tends to zero in probability.
+\end{corollary}
+
+\begin{proof}
+Take two noninteracting copies with the \emph{same} disorder, and the normalized on-site charge $(A_i\otimes\one-\one\otimes A_i)/\sqrt2$. Its tracial memory equals that of $A_i$, since the cross terms vanish. Thus the doubled chain is in the escape case on almost every ergodic component. Given the sample and time, the two standardized transfer readings $\Delta,\Delta'$ are independent with the same law. Indeed the tracial measurement of their difference is obtained by summing the refined probabilities. For each sample set
+\[
+ k_\Lambda(t)=\mathbb E_{\tau,t}\exp(-(\Delta-\Delta')^2/4).
+\]
+The square of the supremum in the integrand of \eqref{tight:moving} is at most $\ee^{r^2/4} k_\Lambda(t)$, by requiring both readings in the same interval.
+
+By \eqref{tight:char} and Gaussian integration for the doubled charge, $k_\Lambda$ is the Fourier transform of a probability measure on frequencies. Equivalently it is the average of unitary matrix coefficients against a positive Gaussian weight. These measures converge weakly to the one for $k_\infty$, since the coefficients converge at each fixed time and the limit is continuous at zero. Almost surely the limiting measure has no atom at zero by \eqref{tight:escape} applied to the two copies. Indeed first bound the Gaussian outside a large compact interval and then take the time average.
+
+For a frequency measure $\mu_\Lambda$ as above, the absolute value of the mean over any interval of duration $T$ is at most
+\[
+                 \mu_\Lambda([-\delta,\delta])+2/(T\delta).
+\]
+The closed-interval upper bound under weak convergence, followed by $\delta\downarrow0$, proves \eqref{tight:moving} by Cauchy--Schwarz. The same estimate works with the limiting measure itself.
+
+Finally view $U=\ee^{-itH}$ as a unit vector in normalized Hilbert--Schmidt norm, with the input and output factors of each half grouped together. Operators on the left split orthogonally according to the change in left charge. Conservation pairs each change $x$ with $-x$ on the right. The squared norm in sector $x$ is precisely $\nu_{\Lambda,t}^\omega(\{x\})$ by \eqref{count:law}. Thus the largest squared Schmidt coefficient is bounded by the largest atom, giving the claim at $r=0$. On the line use $W(t)$ of Section~\ref{sec:count-line}, since the removed separate evolutions act within the two halves. The limiting charge sectors are orthogonal by the same argument on local operators.
+\end{proof}
+
+This is a statement about entanglement of the evolution operator. It does not prescribe what happens to every initial state.
+
+\subsection{A conserved charge near one cut}\label{sec:one-cut}
+
+What would a localized description have to supply for this test? In a finite interval $\Lambda$ through the cut $x$, keep the left charge $M$ of \eqref{count:law}. Project it orthogonally in the normalized trace inner product onto the space of matrices commuting with $H_\Lambda$. Denote this projection by $P_\Lambda M$ and write
+\[
+ d_{\Lambda,x}=\norm{M-P_\Lambda M}_2
+        =\inf_{[H_\Lambda,Q]=0}\norm{M-Q}_2 .
+\]
+This is the cost of correcting the charge to make it exactly conserved. At infinite temperature it can be read from the transfer law itself,
+\begin{equation}\label{mem:correct}
+ \mathbb E_{\tau,t}X_x^2=\norm{M(t)-M}_2^2\le4d_{\Lambda,x}^2,\qquad
+ \lim_{T\to\infty}\int_0^T w_T(t)\,\mathbb E_{\tau,t}X_x^2\,\dif t
+                 =2d_{\Lambda,x}^2 .
+\end{equation}
+For the first equality expand $(k-j)^2$ in \eqref{count:law} and use cyclicity of the trace. Subtract $P_\Lambda M$ at both times and apply the triangle inequality. For the limit, the cross term retains exactly the entries within equal-energy blocks, giving $2(\norm{M}_2^2-\norm{P_\Lambda M}_2^2)$.
+
+\begin{corollary}[A sufficient test at one cut]\label{cor:one-cut}
+Under the stationarity and conservation hypotheses of Theorem~\ref{th:retention}, suppose along an exhaustion of the line that for some finite $d$,
+\[
+                \limsup_{\Lambda\uparrow\mathbb Z}
+                   \Prob\{d_{\Lambda,x}\le d\}>0 .
+\]
+Then $\lim_{T\to\infty}\mathcal M_T(A_0)>0$. In an ergodic ensemble the transfer law is then almost surely tight uniformly in time.
+\end{corollary}
+
+\begin{proof}
+On the displayed event the probability of $|\Delta_x|>R$ is at most $4d^2/(\sigma_N^2 R^2)$ at every time. Choose $R$ so large that this bound is below $1/2$. After averaging over the fields and observation time, a fixed positive fraction of the transfer probability stays in $[-R,R]$ along the given subsequence. Pass to infinite volume at each fixed $T$ using Section~\ref{sec:count-line}. Theorem~\ref{th:dichotomy} applies as $T$ increases. We have used only the uniform inequality in \eqref{mem:correct}, without exchanging its two limits.
+\end{proof}
+
+A full set of localized conserved spins would give a natural way to seek this correction. For instance if $H_\Lambda=UDU^*$ with $D$ diagonal, then $UMU^*$ is conserved. For a unitary generated over $0\le s\le1$ by a sum of local terms $G_I(s)$ that each conserve charge on $I$, integrating the commutator with $M$ gives
+\[
+ d_{\Lambda,x}\le\norm{UMU^*-M}\le
+      2\int_0^1\sum_{I\ {\rm crossing}\ x}|I|\,\norm{G_I(s)}\,\dif s .
+\]
+Only terms that cross this cut can contribute. The corollary requires no particular representation of the correction. In Chapter~\ref{ch:rotation} we construct a diagonalizing unitary with spatial estimates on a large finite interval. The probability for the entire interval supplied by that construction is insufficient for the corollary at fixed disorder.
+
+\section{What nonzero exchange forces}\label{sec:strip}
+
+Even a chain with very large fields allows a small amplitude for several spins to cross a bond. We show that this prevents a positive fraction of the approximate eigenstates from putting arbitrarily close to unit probability in any fixed charge window. Both the position of the window and the energy can be chosen separately for every vector.
+
+Take spins of size $1/2$ and write $n_i=(\one+Z_i)/2$. We count up spins on the left by $M$, so the standardized charge $L$ is $2M$ minus the number of sites on the left. On $k$ sites to each side of the cut assume the exchange on every internal bond is
+\[
+ J_i\,|\uparrow\downarrow\ra\la\downarrow\uparrow|
+ +\overline{J_i}\,|\downarrow\uparrow\ra\la\uparrow\downarrow|,
+ \qquad 0<j_*\le |J_i|\le J_* .
+\]
+Allow arbitrary diagonal terms meeting these $2k$ sites with sum of norms at most $2kJ_*$. This includes bounded fields and finite-range diagonal interactions, with $J_*$ increased if necessary. The Hamiltonians outside can be arbitrary on their respective sides, conserving the up count there. At the two outer endpoints allow contacts of total norm at most $b$ with the respective exteriors, each acting on just the endpoint and its exterior and conserving their combined charge. In particular the two bonds to the exterior in \eqref{eq:heisenberg} are allowed. All bounds below are uniform at fixed $j_*,J_*,b$.
+
+\begin{theorem}[Weight outside a fixed charge window]\label{th:strip}
+Let $r\ge0$, $w=\lfloor r/2\rfloor$ and $0<\beta<1$. Take
+\[
+ k=\big\lceil 16384(w+1)^2/\beta^2\big\rceil .
+\]
+There are $\eta_*,\delta>0$ depending only on these parameters and the interaction bounds such that any orthonormal family of $\eta_*$-quasimodes with $h_r(\psi)\ge1-\delta$ has fewer than $\beta D$ members. No total-charge condition on the vectors is needed.
+\end{theorem}
+
+In particular, along any exhaustion with these local bounds and any $\eta_\Lambda,\delta_\Lambda\to0$, the fraction of an orthonormal basis of $\eta_\Lambda$-quasimodes with $h_r\ge1-\delta_\Lambda$ goes to zero at each fixed $r$. For instance, take $\beta=1/2$. Then $B_\Lambda(\eta,r)\le 1-\delta/2$ for $\eta\le\eta_*$. Even in the tight case of Theorem~\ref{th:quasimodes} the width must therefore grow as the desired probability tends to one.
+
+\begin{proof}
+Write $U(t)=\ee^{-\mathrm i tH}$ and for $a\in(w+1)\mathbb Z$ put
+\[
+  P_a=\one_{[a,a+2w]}(M),\qquad R_a=\one_{(a+2w,a+2w+k]}(M).
+\]
+Every $w+1$ consecutive integers lie in at least one of these enlarged windows. Thus for some $a$ we have $\norm{P_a\psi}^2\ge h_r(\psi)$. Spacing the windows by $w+1$ limits how often a state can be counted. We will find one short time $s>0$ and a number $\sigma>0$ for which the map
+\begin{equation}\label{strip:map}
+             R_a U(s)P_a\colon \operatorname{ran} P_a\longrightarrow \operatorname{ran} R_a
+\end{equation}
+has at most $d_a$ singular values below $\sigma$, counting zeros on its domain, with $\sum_a d_a<\beta D/8$. Both $s$ and $\sigma$ will be independent of the volume and of the individual couplings.
+
+\paragraph{Selecting hops in one direction.}
+Let $T$ be the sum of the leftward exchange terms proportional to $J_i$ on the $2k$ sites. Give the sites weights $f_i$ decreasing from $2k-1$ to zero in steps of one from left to right, continued constantly on each exterior. Put $F=\sum_i f_i n_i$ and $D_z=z^F$ for $z>1$. Write $H_{\rm out}$ for the two exterior Hamiltonians and $V$ for the diagonal terms and contacts. These all commute with $F$, since at each outer contact the weights are constant. Thus
+\[
+ z^{-1}D_z H D_z^{-1}
+   = H_{\rm out}/z+T+z^{-1}V+z^{-2}T^* ,
+ \qquad
+ D_z U(1/z)D_z^{-1}
+    =\ee^{-\mathrm i H_{\rm out}/z}\ee^{-\mathrm i T}+O_k(z^{-1})
+\]
+in operator norm. Indeed $H_{\rm out}$ commutes with $T$, and in the interaction picture of $H_{\rm out}/z$ the last two terms of the generator have norm $O_k(z^{-1})$. Duhamel's formula on a unit time interval costs at most a further factor $\exp(C_k)$, independent of $\norm{H_{\rm out}}$.
+
+\paragraph{Counting the kernel for directed hopping.}
+We compute the nullity $d_a$ of $R_a\ee^{-\mathrm i T}P_a$ on $\operatorname{ran} P_a$. Fix an exterior spin word, which only shifts the window by its left count. Identify a word with $q$ up spins in the central interval with the exterior product of the corresponding $q$ coordinate vectors in increasing order. If $t$ is the one-particle left shift with entries $J_i$ and zero elsewhere, then $\ee^{-\mathrm i T}$ acts on these products by applying $\ee^{-\mathrm i t}$ to each factor. This follows by differentiation, since a hop to an occupied site gives zero and a nearest-neighbor hop to an empty site preserves the order.
+
+On the one-particle space the matrix has the form
+\[
+       \ee^{-\mathrm i t}=\begin{pmatrix}A&B\\0&C\end{pmatrix}
+\]
+in the left and right halves. The diagonal blocks are invertible. So is $B$. Numbering rows and columns by distance from the cut, starting at one, its entries after nonzero row and column rescalings are $1/(u+v-1)!$ for $1\le u,v\le k$, since there is a unique path of that length and its weight factors at the cut. Multiplying row $u$ by $(u+k-1)!$ gives columns of successive degrees $k-1,\ldots,0$ with leading coefficient one. Evaluation at distinct points is invertible. By invertible block diagonal changes on the input and output we can therefore make all three blocks $A,B,C$ identities. Their induced changes on exterior products preserve the left count, so this reduction preserves the nullity.
+
+Pair each left coordinate with the corresponding right one and order the exterior products by pairs. The reduced map acts trivially on an empty or doubly occupied pair. On a singly occupied pair it sends the right vector to the sum of both vectors and fixes the left one. It is therefore $\exp(E)$, where $E$ is the sum of the single-pair moves from right to left. For fixed $q$ write $Z$ for the number on the left minus $q/2$. Directly on pairs one has $[Z,E]=E$ and $[E,E^*]=2Z$.
+
+These relations split the space into orthogonal strings of weights $-j,-j+1,\ldots,j$, with $E$ raising each weight by one up to nonzero factors until the top. Indeed choose a unit vector $v$ of highest available weight $j$, so $Ev=0$. Commuting $E$ through $(E^*)^l$ gives
+\[
+ E(E^*)^l v=l(2j-l+1)(E^*)^{l-1}v .
+\]
+Taking inner products shows the successive squared norms have this ratio, so the string ends at $l=2j$. Its orthogonal complement is invariant under all three operators, and iteration proves the decomposition.
+
+In one string the source weights form the intersection with $[c-2w,c]$, where $c$ is $a+2w$ minus the exterior left count and $q/2$. All weights above $c$ are included in the target whenever the source is nonempty, since the left count in the central interval has range at most $k$. If there are at least as many such rows as source columns, the map has full column rank. Indeed rescale the string vectors so $E$ raises with coefficient one. For $m$ source columns, use the first $m$ rows above $c$ and order the columns from $c$ downward. This gives the same invertible factorial matrix as before. Thus only $j-2w\le c\le j+2w$ can give a kernel, contributing at most $2w+1$ per choice of $a$. There are at most four such choices since the spacing is $w+1$.
+
+Each string contains exactly one weight equal to zero or $1/2$. Over all $q$ their number is therefore $\binom{2k}{k}+\binom{2k}{k+1}$, by counting words with the two half counts equal or differing by one in favor of the left. Including the exterior multiplicity gives
+\[
+ \frac1D\sum_a d_a
+ \le 4(2w+1)\,4^{-k}\left[\binom{2k}{k}+\binom{2k}{k+1}\right]
+ \le \frac{16(w+1)}{\sqrt{k+1}}<\frac\beta8 .
+\]
+Here $4^{-k}\binom{2k}{k}\le1/\sqrt{k+1}$ follows by induction.
+
+\paragraph{Returning to the physical evolution.}
+The ranks just computed are constant as the $J_i$ vary in the allowed compact annulus. There are only finitely many relevant shifts of the window relative to the central left count $0,\ldots,k$. Hence the positive singular values have a common strictly positive lower bound. The exterior unitary preserves both windows. Choose $z$ so large that the norm error above is less than half this lower bound. Undoing the similarity costs only a factor depending on $k,w,z$, because
+\[
+ \norm{F-(2k-1)M}\le 2k(2k-1).
+\]
+On both windows $z^{F-(2k-1)a}$ and its inverse thus have bounded norm independent of $a$ and the volume. The singular value min--max principle proves the claim about \eqref{strip:map} with $s=1/z$.
+
+For a quasimode choose a maximizing $a$. If $h_r(\psi)\ge1-\delta$, then
+\[
+ \norm{R_aU(s)P_a\psi}\le 2\sqrt\delta+s\eta_* ,
+\]
+by replacing $P_a\psi$ by $\psi$ and then the evolution by a scalar phase. Take $\delta,\eta_*$ so small that $\delta+(2\sqrt\delta+s\eta_*)^2/\sigma^2\le1/2$. At least half of the squared norm of $\psi$ lies in the small singular subspace in $\operatorname{ran} P_a$. Bessel's inequality, first at fixed $a$ and then summed over $a$, bounds the family size by $2\sum_a d_a$, as required.
+\end{proof}
+
+\paragraph{Tails at late times.}
+At the trace write $q_w(t)=\mathbb P_{\tau,t}(|X|>w)$ for the unstandardized transfer. For each integer $w\ge0$ and all sufficiently large boxes there are $s,c_w>0$ uniform in the sample and the box such that
+\[
+                      q_w(t)+q_w(t+s)\ge c_w\qquad(t\in\R).
+\]
+Indeed apply \eqref{strip:map} with $w$ there replaced by $2w$ and $\beta=1/2$. Restrict each domain to $a\le M\le a+2w$. These subspaces partition the full space and reaching $R_a$ from one of them requires a transfer greater than $2w$. Summing squared column norms over bases of these subspaces gives $q_{2w}(s)\ge\sigma^2(1-D^{-1}\sum_a d_a)$. Now discard the transfer sectors $|d|>w$ from each factor in $U(s)=U(t+s)U(t)^*$. The retained product has transfers at most $2w$ in modulus. Each retained factor has norm at most $2w+1$, since each sector is a Fourier coefficient under conjugation by $\ee^{\mathrm i\theta M}$. The normalized Hilbert--Schmidt norm of the discarded part at time $t$ is $\sqrt{q_w(t)}$. Consequently
+\[
+ \sqrt{q_{2w}(s)}\le \sqrt{q_w(t+s)}+(2w+1)\sqrt{q_w(t)} .
+\]
+This proves the claim, which passes to the line at each fixed time for finite-range chains. Integration gives a strictly positive lower limit for the time-averaged probability outside every fixed range, also for triangular averaging. The lower bound may decrease rapidly with the range. It is consistent with tightness and gives no divergence of the entropy.
+
+For a fixed sample of a bounded finite-range chain on the line, the transfer law even has unbounded support at every time outside a countable set, which may depend on the sample. To see this, each $q_w$ is real analytic. In the interaction picture of Section~\ref{sec:count-line} the generator is the separated evolution of the local interaction across the cut. Its derivatives of order $m$ have norm bounded by $C^{m+1}m!$. Indeed each successive commutator extends the support by at most the interaction range on each side, and the sum of norms of the terms meeting this support grows at most linearly with the number of steps. The estimates persist at all real times by isometry of the evolution. Thus the generator and its propagator are analytic locally in time, the latter by the convergent iterated integral series. Each transfer sector is obtained by a bounded Fourier projection, so $1-q_w(t)$ is a finite sum of squared Hilbert--Schmidt norms $\norm{\cdot}_2^2$ of real analytic functions. Since $q_w(s)>0$, its zeros are isolated. Taking the union over $w$ proves the assertion. These arbitrarily distant outcomes can have very little probability, so the support alone does not say how far a typical spin moves.
+
+\section{How close the interval argument comes}\label{sec:width}
+
+For the up-spin count we can now compare a bound obtained directly from the Hamiltonian with the test \eqref{tight:one}. Both involve just one count, even as the volume and observation time grow. Write $p_{\Lambda,T}(0)$ as in Section~\ref{sec:static}, and $p_{\infty,T}^\omega(0)$ for the probability in that sample on the line.
+
+\begin{theorem}[Probability of one count at strong disorder]\label{th:width}
+Take the hypotheses of Theorem~\ref{th:counting} with the conserved up-spin count. Use the rates of Section~\ref{sec:count-proof},
+\[
+ \vartheta=\exp(-2pA),\qquad 2g=c_2 A/p,\qquad
+ \xi_0=\frac{\vartheta}{4g},\qquad \xi=\frac{\vartheta}{4g+\vartheta}.
+\]
+Almost surely, at any fixed bond $x$, there is a $b_x>0$ such that for all open intervals containing the bond, $0<\eta\le1$ and $T\ge1$,
+\begin{align}
+ B_\Lambda(\eta,0)&\ge b_x\frac{\eta^{\xi_0}}{1+\log(1/\eta)},\label{width:basis}\\
+ p_{\Lambda,T}(0)&\ge b_x\frac{T^{-\xi}}{1+\log T}.\label{width:return}
+\end{align}
+The second estimate also holds on the infinite line. One can take $b_x=c/\sqrt{1+Y_x}$ with $Y_x$ from Section~\ref{sec:count-proof}. In particular both exponents can be made smaller than any prescribed positive number by choosing $W$ sufficiently large in \eqref{eq:heisenberg}.
+\end{theorem}
+
+\begin{proof}
+Use the successful interval of length $l$ in Section~\ref{sec:count-proof}. In the rotated basis the measured count $M$ commutes with $Q=N_L+D_z$ and
+\[
+ \|H-H_0\|\le C\ee^{-2g l},\qquad
+ [H_0,Q]=0,\qquad
+ \|[H,Q]\|\le C l\ee^{-2g l}.
+\]
+For the last bound only the terms of $Q$ meeting the error contribute. Write $G^\circ=G-\tau(G)\one$. Then
+\begin{equation}\label{width:distance}
+ \|(Q-M)^\circ\|_2^2\le C(d_l+l^2)\le C(1+Y_x)l^2\ee^{\vartheta l}.
+\end{equation}
+Indeed $N_L-M$ is a sum of at most $d_l$ independent counts in the trace, while $D_z$ has norm at most $l$. If the box ends before the successful interval is complete, take $Q$ equal to the total count and $H_0=H$. These estimates still hold.
+
+The total count in the rotated basis commutes with $Q$, since $D_N$ and $D_z$ are diagonal. Average $H_0$ over conjugation by rotations generated by the total count. This preserves commutation with $Q$ and cannot increase the distance from $H$. Choose a joint eigenbasis of the averaged Hamiltonian, $Q$ and the total count. It consists of $\eta$-quasimodes of $H$ if $C\ee^{-2g l}\le\eta$. All vectors and observables can be rotated back to the original basis, leaving $M$ unchanged.
+
+For a vector with $Q$-eigenvalue $q$ center the count at $q-\tau(Q-M)$. The mean squared deviation, averaged over the basis, is the left side of \eqref{width:distance}. Chebyshev's inequality and the normalization $L=2M-\text{constant}$ give, for every $r>0$,
+\begin{equation}\label{width:tail}
+ 1-B_\Lambda(\eta,r)\le C(1+Y_x)l^2\ee^{\vartheta l}/r^2 .
+\end{equation}
+Taking $r=C'\sqrt{1+Y_x}\,l\ee^{\vartheta l/2}$ leaves at least half the weight in the interval on average. Divide by $1+\lfloor r/2\rfloor$ and choose the least $l\ge l_0$ with $C\ee^{-2g l}\le\eta$ to obtain \eqref{width:basis}.
+
+For the time estimate, the tracial mean square transfer at time $t$ is
+\[
+ \|M(t)-M\|_2^2\le
+       \big(2\|(Q-M)^\circ\|_2+|t|\,\|[H,Q]\|\big)^2 .
+\]
+Take $l=\max(l_0,\lceil 2\log T/(4g+\vartheta)\rceil)$. For $0\le t\le T$ the right side is at most $C(1+Y_x)(1+\log T)^2 T^{2\xi}$. At least half the probability is therefore on integers of modulus at most $C'\sqrt{1+Y_x}(1+\log T)T^\xi$.
+
+To single out zero transfer, replace the triangularly averaged law of $X$ by the average of that law and its reflection about zero. This preserves both the probability at zero and the probability in a symmetric range. The new mass at $d\in\mathbb Z$ is
+\[
+                 \sum_j\tau(\bar P_j\bar P_{j+d})
+                 \le \sum_j\|\bar P_j\|_2^2=p_{\Lambda,T}(0),
+\]
+where $\bar P_j$ now refers to the count $M$ and missing projections are zero. Indeed, integrating the two times independently on $[0,T]$ averages their difference with a symmetric triangular density, and reversing time reverses the tracial transfer. The inequality is Cauchy--Schwarz. Dividing the retained half of the probability by the number of possible integers proves \eqref{width:return}. Total variation convergence passes it to the line.
+\end{proof}
+
+This also identifies the limit that matters. For the integer count, Fourier inversion and \eqref{tight:projection} give
+\[
+ \lim_{T\to\infty}p_{\infty,T}^\omega(0)
+                 =\frac1{2\pi}\int_{-\pi}^\pi f_\omega(a/2)\,\dif a .
+\]
+It is positive in the tight case by the same maximality at zero, and vanishes in the escape case. At fixed $W$ both lower bounds in Theorem~\ref{th:width} can go to zero. Making the error smaller by using a longer interval increases the distance in \eqref{width:distance}. An argument that keeps a positive weight on a single count would have to control that loss or avoid it.

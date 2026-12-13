@@ -1,0 +1,246 @@
+\section{Bounds for collective spins}\label{motion:sec2}
+
+We first give the estimates needed to handle measurements of observables
+that do not commute. Write $\rn A^2=\av{A^*A}$, with no mean subtracted.
+Throughout the proof $O(N^{-\eta})$ denotes an error bounded by a negative
+power, where $\eta>0$ may decrease a finite number of times.
+
+\subsection{Locality}
+Write $d_i=\dot G_i=\ii[H,G_i]$. In the bounds below a fluctuation
+is a sum of bounded terms divided by $\sqrt N$, with bounded support
+size, bounded total strength incident to each site before normalization
+and total strength at most $CN$ before normalization. An added scalar
+does not affect the locality estimates. This definition includes
+the charges, the $G_i$, their derivatives and a fixed number of
+further derivatives. The host can contain more than $N$ sites.
+For any such observables at times of modulus at most $T$,
+\begin{equation}\label{motion:eq:local}
+ \op{[\ldots[[A_1(s_1),A_2(s_2)],A_3(s_3)],\ldots,A_k(s_k)]}
+ \le N^{1-k/2} L(T),\qquad 2\le k\le4 .
+\end{equation}
+We can take $L(T)=C e^{vT}$, or $C(1+T)^p$ for bounded range on
+a lattice of polynomial volume growth. The same estimates hold for
+averages with bounded total weight.
+
+Here are details for both bounds. For a site $i$ put
+$u_i(B)=\sup_{\op{D_i}\le1}\op{[D_i,B]}$ over one-site tests, and for
+$i\ne j$ define $u_{ij}$ with two nested tests. A commutator with a
+test on $Z$ costs at most twice its norm times $\sum_{i\in Z}u_i(B)$
+by averaging $B$ over the one-site unitary groups in $Z$.
+For $B=A(s)$ set $u=\max_i u_i$, $w=\max_i\sum_{j\ne i}u_{ij}$.
+Initially $u+w=O(N^{-1/2})$. In the differential equation for
+$[D_i,A(s)]$ the homogeneous commutator with $H$ preserves the norm.
+The remaining terms involve $[D_i,\Phi(Z)]$ with $i\in Z$, so
+$u(s)\le u(0)+C\int_0^s u(r)\dd r$ for positive times. With two tests
+there are three types of source terms. A term in $H$ hit by both tests
+contains both sites and contributes at most $C\op{\Phi(Z)}u$.
+A term hit at $i$ alone costs at most
+\[
+ C\op{\Phi(Z)}
+ \left(\sum_{k\in Z\setminus\{j\}}u_{kj}+{\bf1}_{j\in Z}u\right)
+\]
+by applying the same averaging to $[D_j,A(s)]$. The other term exchanges
+$i,j$. Summing over $j$ costs $C(u+w)$, since at most $k_0$ choices of
+$j$ occur in each set hit at $j$. This gives
+$u+w\le Ce^{v|s|}/\sqrt N$. After shifting time so the second observable
+is unevolved, summing its terms costs at most $C\sqrt N$ by
+the total strength bound. Thus the first commutator in \eqref{motion:eq:local} follows. Its
+one-site seminorm is $O(e^{2vT}/N)$ by the two-test estimate and the
+product rule. Propagating this seminorm to the time of the third test
+gives the estimate for three.
+
+For clarity, the same argument extends to four as follows. Sum the
+three-test seminorm at distinct sites over two sites and take a maximum
+over the first. In the differential equation expand the three tests by
+Leibniz' rule. If a nonempty subset $S$ of tests hits $\Phi(Z)$, those
+sites belong to $Z$. The other tests act on $B$ before the commutator
+with this local term. Bound the latter by averaging over $Z$ as above,
+adding one test in $Z$. A repeated test costs a factor two and can be
+dropped. If the fixed first site is in $S$, sum over $Z$ containing it
+and use the added test as the fixed site in the remaining seminorm.
+If the added test repeats a remaining site, that site is already fixed.
+If the first site is outside $S$, keep it fixed, summing over $Z$
+through the added site at cost at most $J_*$ per site. The choices in
+$S$ then cost at most $k_0^3$. This bounds the source by a constant
+times the sum of the first three seminorms. They propagate at most
+exponentially. The same expansion with a local sum divided by
+$\sqrt N$ in place of $H$ shows that taking a commutator with such a
+sum bounds the first two seminorms of the result by $C/\sqrt N$
+times the first three of the input. For the term with no test on the
+local sum, average over its support and sum through the added test as
+before. Successive time shifts and commutators now give the fourth
+bound. The Jacobi identity includes the bracket of two commutators.
+
+For finite range the polynomial estimate follows by expanding each
+evolved local summand on successive balls. To see the tail, iterate the
+one-test inequality with the site indices retained. The matrix of
+coefficients has bounded row and column sums and bounded range. Its
+exponential has entries bounded by $C e^{v|s|-c\,\mathrm{dist}(i,j)}$
+by weighting each step by the exponential of its length. Average away
+sites outside the ball, then telescope in its radius. Starting at radius
+$C_0(1+T)$, the successive differences have norms at most $Ce^{-ck}$
+times the original norm at extra radius $k$, for $C_0$ large. In a
+nonzero nested commutator every subsequent ball meets the union of
+the preceding balls. The first center costs at most $CN$ before normalization,
+and summing further centers uses the incident bounds with a polynomial
+in the radii. The exponential tails sum. This proves
+\eqref{motion:eq:local}.
+
+Choose the upper time $T_*$ to accommodate all intervals in the proof,
+small enough in exponent or logarithmic coefficient that
+$L(2T_*)\le N^{\nu}$, with $\nu\le 1/1000$. We will further reduce
+$\nu$ in one estimate. In particular a commutator of two fluctuations
+almost commutes in norm with any third fluctuation. This observation
+alone gives no useful size-independent second moment for that
+commutator.
+
+\subsection{Thermal identities}
+Use the uncentered Kubo--Mori form
+$(A,B)_\KM=\int_0^1\Tr(\rho^s A^*\rho^{1-s}B)\dd s$. In an energy
+basis its weights are the logarithmic means of the Gibbs probabilities.
+For Hermitian $A,B$,
+\begin{align}
+ \beta(B,\dot A)_\KM&=\av{\ii[B,A]},&
+ \beta(\dot A,\dot A)_\KM&=\av{[A,[H,A]]},\label{motion:eq:kms}\\
+ 0\le \rn A^2-(A,A)_\KM&\le(\beta/12)\av{[A,[H,A]]}.\nonumber
+\end{align}
+The ratio of the arithmetic to logarithmic mean at gap $\omega$ is
+$u\coth u$, $u=\beta\omega/2$, between $1$ and $1+u^2/3$.
+The double commutators for $G_i,d_i$ are bounded in norm by expanding
+over intersecting supports. Applying \eqref{motion:eq:kms} twice gives
+$\rn{d_i}\le C$. By stationarity $\rn{U_i},\rn{V_i}\le C$ as well.
+
+We will use the following fourth moment bound to multiply two velocity
+densities. For $D=d_i$,
+\begin{equation}\label{motion:eq:fourth}
+ \av{D^4}\le C,\qquad
+ \rn{d_i(s)d_j(r)}\le C(1+L(T))\quad (|s|,|r|\le T).
+\end{equation}
+Indeed, $\beta(D^3,D)_\KM=\av{\ii[D^3,G_i]}$ has modulus at most
+$C(1+\av{D^4}^{1/2})$, by putting $[D,G_i]$ in each of the three
+positions. Apply Cauchy--Schwarz to the difference of the symmetric
+and Kubo--Mori forms in \eqref{motion:eq:kms}. Its error on $(D^3,D)$ is at
+most $C\av{[D^3,[H,D^3]]}^{1/2}$. The expectation inside the square
+root is at most $C(1+\av{D^4})$. To check this, expand
+$[H,D^3]=\sum_{j=0}^2D^j[H,D]D^{2-j}$. The outer bracket replaces
+$[H,D]$ by a sum of three terms containing $[D,[H,D]]$ with two
+further powers of $D$. Commute powers past this bounded double
+commutator until there are at most two powers on each side. All
+commutators produced in this process are bounded by locality at time
+zero, and have fewer powers left. Cauchy--Schwarz proves the claim
+and hence the first estimate in \eqref{motion:eq:fourth}. The fourth moment argument applies to the derivative of any
+fluctuation. For the second estimate, put $A=d_i(s), B=d_j(r)$. In
+$\av{BA^2B}=\av{B^2A^2}+\av{B[A^2,B]}$ the first term is bounded.
+The other two terms cost at most
+$C\op{[A,B]}(1+\rn{AB})$. This proves \eqref{motion:eq:fourth}.
+
+For a Hermitian $B$ define its score for a rotation by
+\[
+ L_B=2\ii\tanh(\beta\ad_H/2)B,\qquad \ad_H A=[H,A].
+\]
+The definition acts entry by entry in an energy basis and yields a
+Hermitian matrix. We have
+\begin{equation}\label{motion:eq:score}
+ \av{\ii[A,B]}=\Re\av{L_B A}\quad(A=A^*),\qquad
+ \rn{L_{G_i(s)}}\le\beta\rn{d_i}.
+\end{equation}
+These follow from $\{\rho,L_B\}/2=\ii[B,\rho]$ and the scalar
+multiplier. Also, for Hermitian $A$,
+\begin{equation}\label{motion:eq:scorelow}
+ |\av{(L_{G_i}-\beta d_i) A}|\le C\rn{d_i}\rn{\dot A}.
+\end{equation}
+Here $|2\tanh(\beta\omega/2)-\beta\omega|\le C\omega^2$, so one
+power of the gap can be placed on each entry in Cauchy--Schwarz.
+
+\subsection{A commutator bound in the thermal state}\label{motion:sec:comm}
+The following estimate controls the disturbance of later observables by
+the preparation. It is important that the right side can be small for
+a difference of two large operators.
+
+\begin{lem}\label{motion:lem:comm}
+Let $A$ be a Hermitian combination of time-evolved fluctuations with
+uniformly bounded total absolute weight and $\rn A\le C$, at times
+$|s|\le T_*$. For $|u|\le T_*$,
+\begin{equation}\label{motion:eq:comm}
+ \rn{\ii[A,G_j(u)]}\le C\rn A+O(N^{-\eta}),\qquad
+ \rn{\ii[A,V_j]}\le (C/b)\rn A+O(N^{-\eta}).
+\end{equation}
+\end{lem}
+\begin{proof}
+We give the details for bounded interaction rows, since a direct estimate
+of the time integral defining the score by an exponentially growing
+locality bound can fail at low temperature. Let $D=\ii[A,B]$, where
+$B=G_j(u)$ or $V_j$. First we show
+\begin{equation}\label{motion:eq:weightedscore}
+ \rn{D L_{G_j(s)}}\le C\rn D+O(N^{-\eta}),\qquad |s|\le T_* .
+\end{equation}
+The scalar Fourier representation of the score is
+\begin{equation}\label{motion:eq:transform}
+ 2\ii\tanh(\beta\omega/2)
+ =\frac2\beta\,\mathrm{pv}\!\int_{\R}
+      \frac{e^{\ii\omega u}}{\sinh(\pi u/\beta)}\dd u .
+\end{equation}
+For example, integrating around a rectangle of height $\ii\beta$
+with equal half-circle indentations at the two simple poles gives the
+identity. Multiply the kernel by an even smooth cutoff which is one
+on $[-R,R]$ and zero outside $[-R-1,R+1]$, with fixed transition
+profile. Call the resulting score $L_s^0$ for $G_j(s)$. There is an
+exact representation
+\begin{equation}\label{motion:eq:tail}
+ L_s=L_s^0+\int k(u)L_{s+u}\dd u,\qquad
+ L_s=L_{G_j(s)},\qquad \int e^{\theta |u|}|k(u)|\dd u<1/2
+\end{equation}
+for some $\theta>0$ and sufficiently large fixed $R$. Indeed, divide
+the Fourier transform of the omitted kernel by the left side of
+\eqref{motion:eq:transform}. The zero at the origin is removable by oddness.
+In a closed strip $|\Im\omega|\le 2\theta<\pi/\beta_+$ the quotient
+is bounded by $C e^{-cR}(1+|\Re\omega|)^{-2}$, by integrating twice
+by parts away from the origin and using the derivative near zero.
+Fourier inversion on the shifted lines proves \eqref{motion:eq:tail}. All
+constants can be uniform in the stated temperature interval.
+
+The short integral has $\rn{L_s^0}\le C_R$ and
+$\op{[L_s^0,G_j(s)]}\le C_R$. Subtract $G_j(s)$ inside the odd
+integral and use $d_j$ and \eqref{motion:eq:local} at bounded relative
+delays. Set $M(s)=\rn{D L_s}$. By \eqref{motion:eq:score},
+\begin{align*}
+ \Re\av{L_s D^2 L_s^0}
+ &= \av{\ii[D L_s^0 D,G_j(s)]}
+     +O\big(\rn{L_s}\,\op D\,\op{[D,L_s^0]}\big)\\
+ &\le C_R \rn D^2+O(N^{-\eta}).
+\end{align*}
+The term with $[L_s^0,G_j(s)]$ has $D$ on both sides. The other
+terms are bounded by $2\op{[D,G_j(s)]}\rn{L_s^0 D}$, where
+$\rn{L_s^0 D}\le \op D\,\rn{L_s^0}+\op{[D,L_s^0]}$.
+For $[D,L_s^0]$ subtract the constant in the odd integral again and
+apply the second estimate in \eqref{motion:eq:local} with $d_j$ as third test.
+These estimates apply for
+$|s|\le T_*+a_1\log N$, where $a_1>0$ is small and fixed. In fact one
+only needs the enlarged $L$ to be bounded by $N^{1/20}$.
+
+It follows from \eqref{motion:eq:tail} and Cauchy--Schwarz that
+\[
+ M(s)\le C_R\rn D+O(N^{-\eta})+\int |k(u)|M(s+u)\dd u
+\]
+on this interval, by solving the quadratic inequality for $M(s)$.
+Globally $M(s)\le C\op D\le CN^\nu$. Iterate until the first exit.
+The mass of paths starting at $|s|\le T_*$ that exit is at most
+$2e^{-\theta a_1\log N}$ by \eqref{motion:eq:tail}. Choose $a_1$ so that
+the enlarged interval still has arbitrarily small positive polynomial
+growth in \eqref{motion:eq:local}, then take $\nu<\theta a_1/2$ by reducing
+the upper clock. This proves \eqref{motion:eq:weightedscore}.
+
+Finally expand $\av{\ii[\sprod{D}{A},B]}$. It equals $\rn D^2$
+up to $\rn A\op{[D,B]}$. By \eqref{motion:eq:score} its modulus is bounded
+by
+\[
+  \rn{D L_B}\rn A+\tfrac12\rn{L_B}\op{[D,A]}.
+\]
+Use \eqref{motion:eq:weightedscore} and \eqref{motion:eq:local}, taking the difference
+of the two scores divided by $b$ when $B=V_j$. Solving the resulting
+quadratic inequality proves the lemma. The first inequality also holds
+with any single fluctuation in place of $G_j$, since its derivative
+has bounded thermal norm by \eqref{motion:eq:kms} and the same locality
+argument. The bounds on $A$ and the locality estimates are the only
+properties of $A$ used here.
+\end{proof}

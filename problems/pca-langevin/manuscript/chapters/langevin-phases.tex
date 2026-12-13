@@ -1,0 +1,749 @@
+\begingroup
+\newcommand{\Lip}{\operatorname{Lip}}
+\renewcommand{\dist}{\operatorname{dist}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\osc}{\operatorname{osc}}
+\section{How many phases fit in one well?}\label{sec:lp}
+
+\subsection{The question and the threshold}\label{lp:sec:question}
+
+Consider the following model of~\cref{sec:autonomous} on $\Z^2$:
+\begin{align}
+ dq_x&=\left[h(q_x)+m_x(q)+g_x(t,q)\right]dt+\sqrt{2T}\,dB_x,
+                & h(s)&=s-s^3, \label{lp:eq:model}\\
+ m_x(q)&=\tfrac12\left(\chi(q_{x+e_1})+\chi(q_{x+e_2})\right),
+                & \chi(s)&=\max(-1,\min(1,10s)).\notag
+\end{align}
+All $B_x$ are independent standard Brownian motions. Write
+$B_R(x)$ for a ball in the lattice sup norm. For a fixed
+$0<a\le1/10$ allow any Borel force with
+\begin{equation}\label{lp:eq:class}
+ |g_x(t,q)|\le a,\qquad
+ |g_x(t,q)-g_x(t,q')|\le L\max_{y\in B_R(x)}|q_y-q'_y|
+\end{equation}
+with $1\le R<\infty$. In particular this is a maximum-norm
+Lipschitz bound on the whole local function. For differentiable
+forces it bounds the sum of the absolute partial derivatives.
+
+Start in the positive well, with all coordinates in $[1/2,M]$,
+$M\ge2$, or in the reflected negative well. At low temperature the
+sign is stable uniformly in time, by the bounded-force estimate
+of~\cref{sec:autonomous}. Stability has a different implication for a local
+measurement that resolves displacements within a well. There the
+rate of change of the perturbation matters.
+
+Define $r>1$ and $A$ by
+\begin{equation}\label{lp:eq:crit}
+        r^3-r=1-a,\qquad A=3r^2-1.
+\end{equation}
+When both neighbours are positive and saturated, $r$ is the
+smallest possible positive equilibrium under a constant force
+in the allowed interval. The number $A=-h'(r)$ is the smallest
+restoring slope at those equilibria.
+
+\begin{theorem}[Below the threshold]\label{lp:thm:below}
+Let $L<A$. Fix $R,M$ and $1\le p<\infty$. For sufficiently
+small $T_0>0$ there are $c,C>0$ uniform for $0\le T\le T_0$
+and all forces in \eqref{lp:eq:class} with the following properties.
+A preparation in either well may undergo an arbitrarily long
+earlier evolution in this class. Initial conditions are independent
+of future Brownian increments.
+\begin{enumerate}
+\item Two preparations from the same well, with possibly different
+past durations and forces, can be coupled by using the same noises
+from time zero. For $t\ge0$, writing
+$b_y(s)=\sup_q|g_y(s,q)-g'_y(s,q)|$ for any further changes,
+\begin{equation}\label{lp:eq:response}
+  \norm{q_x(t)-q'_x(t)}_{L^p}\le
+  C e^{-ct}+ C\int_0^t\sum_y e^{-c(t-s+|y-x|_\infty)}
+                                      b_y(s)\,ds .
+\end{equation}
+\item Starting arbitrarily far in the past therefore defines
+one limiting law per well at each time for each force history.
+For a time-independent force these two laws are distinct extremal
+stationary measures. A switch from one allowed force to another
+relaxes exponentially to the corresponding law. A permanent
+change at distance at least $l$ changes a coordinate in this
+coupling by at most $C e^{-cl}\sup b_y$ in $L^p$.
+\item At $T>0$, if the forces agree after zero, the distance in
+total variation on a finite observation set $Y$ at $t\ge1$ is
+at most $C\sqrt{|Y|/T}\, e^{-ct}$, reducing $T_0$ if needed.
+Within each stationary law bounded local observables have
+exponentially decaying correlations in time and space.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[At and above the threshold]\label{lp:thm:above}
+For every allowed $a$ the following examples can be chosen
+time independent and translation invariant.
+\begin{enumerate}
+\item At $L=A$ a force depending only on the central coordinate
+precludes any temperature-uniform exponential relaxation as in
+\eqref{lp:eq:response}. For some $c>0$ and all sufficiently small
+$T>0$, at time $cT^{-1/3}$ two homogeneous positive preparations
+have one-site laws at total variation distance at least $1/2$.
+\item For $L>A$ and any $m\ge2$ a force satisfying
+\eqref{lp:eq:class} with $R=1$ has at least $m$ distinct extremal
+stationary states concentrated in the positive well, for all
+sufficiently small $T>0$. There are disjoint intervals
+$I_1,\ldots,I_m\subset(1,2)$ and homogeneous preparations in
+them such that in the corresponding state, at every $x$,
+\begin{equation}\label{lp:eq:many}
+          \mu_j\{q_x\notin I_j\}\le C e^{-c/T}.
+\end{equation}
+Each state attracts a whole interval of initial values at every
+site. The conclusions persist under sufficiently small additional
+forces in both amplitude and Lipschitz constant. Moreover the
+initial phases can be prepared from the same all-one configuration
+by switching from nearby forces which individually obey the
+strict bound of \cref{lp:thm:below}.
+\end{enumerate}
+\end{theorem}
+
+The threshold concerns uniform relaxation over preparations and
+temperatures. We do not infer nonuniqueness at the threshold
+for a fixed positive temperature. Nor does attraction from a well
+classify all stationary laws. In particular the statement about
+many phases fixes $m$ before taking the low-temperature limit.
+
+\paragraph{Inputs.}
+We use the scalar comparison for~\eqref{lp:eq:model} from
+\cref{sec:autonomous}, with the numerical
+margins recalled below. We use its well-posedness on configurations
+of at most linear growth. The combinatorial input is the graph
+construction in~\cref{cr:sec:sync}, based on the
+explanation method of G\'acs~\cite{gacs21}. We give the modification
+for several levels. The only change of probability law used below
+is the Brownian Girsanov theorem with bounded quadratic expenditure,
+together with the relative entropy bound on total variation.
+
+\subsection{Errors at moving sites}\label{lp:sec:moving}
+
+Use a grid of spacing $\delta\le1/3$. The positive outer test at
+$(k,x)$ is $q_x(k\delta)\ge1/2$. The other sign is handled by
+reflection, including reflection of $g$. Declare a Brownian slot
+$(k,x)$ exceptional if
+\[
+ \sqrt{2T}\sup_{0\le s\le\delta}
+             |B_x(k\delta+s)-B_x(k\delta)|>\nu .
+\]
+For fixed $\nu>0$ these events are independent with probabilities
+at most $2e^{-\nu^2/(4T\delta)}$. We may mark a grid point whenever
+any exceptional slot is in a fixed bounded preceding space-time
+neighbourhood. Each mark has at most $b$ possible causes and
+each cause can mark at most $b$ points, increasing $b$ to include
+any fixed number of different tests at a point. Hence
+\begin{equation}\label{lp:eq:marks}
+ \PP\{H\text{ all marked}\}\le
+    \left[b\left(2e^{-\nu^2/(4T\delta)}\right)^{1/b}\right]^{|H|}
+\end{equation}
+for every finite set of distinct tests. At $T=0$ no marks are
+needed.
+
+\subsubsection{The outer test}\label{lp:sec:outer}
+Take $\nu$ sufficiently small at the chosen grid spacing.
+The following deterministic consequences hold off the marks,
+with $e_1,e_2$ called the inputs.
+\begin{enumerate}
+\item If a site and one input pass at the preceding grid time,
+the site passes now.
+\item If both inputs passed at each of the preceding $D$ grid
+times, the site passes now, for some fixed finite $D$.
+\end{enumerate}
+For the first statement a passing input stays above $1/10$ for
+the slot. Indeed between $1/2$ and $1/10$ the drift is bounded
+below by $-1.1$, and one can take
+$1/2-1.1\delta-2\nu>1/10$. Thus the force at the site other
+than $h$ is at least $-1/10$. Subtract its Brownian increment.
+In a small band about $1/2$ the resulting derivative is at least
+$1/5$, so a barrier starting at $1/2$ can rise by $\nu$ before
+the end of the slot. Adding the increment back proves the claim.
+For the second statement both inputs stay saturated so the
+drift is at least $h(q)+0.9$. It is strictly positive up to
+$1/2$ with cubic growth in the negative tail. Subtracting
+Brownian increments of total modulus at most $D\nu$ still gives
+a finite time to pass $1/2$ with margin. Choose $D$ large first,
+then $D\nu$ small. For example integrate the reciprocal of
+$\min_{|z-y|\le1/20}(h(z)+0.9)$ from $-\infty$ to $0.6$,
+then take $D\delta$ greater than this integral and $D\nu\le1/20$.
+Mark failures of the noise requirement in the corresponding
+windows.
+
+A useful stronger consequence is that for every $b_0<r$ with
+$b_0>1$, passing inputs over a sufficiently long window and
+small enough increments give $q_x\ge b_0$ throughout the next
+slot, including its endpoints, provided both inputs continue to
+pass at the start of that slot. Use exactly the same reciprocal
+integral with $h(z)+1-a$, up to a point strictly between
+$b_0$ and $r$, choosing the increment margin accordingly.
+These statements impose no initial bound on the coordinate which
+is being restored.
+
+Convert the first two implications to a comparison by rings and
+idles. An unmarked wrong point can be idle when it was wrong one
+step earlier and both inputs then passed. Otherwise, if wrong,
+it must have at least two wrong predecessors among the site and
+its two inputs. A run of consecutive idles has length less than
+$D$ by the second implication. Initial tests all pass.
+
+
+\subsubsection{More than one test at a site}\label{lp:sec:levels}
+Allow finitely many levels $0,\ldots,l_*$ of tests, with the
+outer test at level zero. Suppose every wrong unmarked point has
+one of the following explanations one step earlier.
+\begin{itemize}
+\item At least two of the three predecessors at its own level
+are wrong.
+\item It was wrong at its own site and level, and the step is
+declared idle. Consecutive idles at the same site and level have
+bounded length.
+\item A lower-level test within a fixed spatial distance is wrong.
+\end{itemize}
+Initial wrong points must be marked. This formulation allows a
+failure at the outer level to invalidate several finer tests.
+
+\begin{lemma}[Several levels]\label{lp:lem:levels}
+Under these conditions and \eqref{lp:eq:marks}, let $N$ queries
+be at distinct grid times, with any sites and levels. Then for any
+fixed $\theta>0$ and sufficiently small $T>0$,
+\[
+ \PP\{\text{at least }\theta N\text{ queries wrong}\}
+        \le e^{-c N/T} .
+\]
+The estimate also holds for tests of a fixed finite number of
+nearby points or slots per query, including Brownian exceptions,
+when a failed query requires one such failure. A fixed bounded
+multiplicity of queries per time is allowed.
+\end{lemma}
+\begin{proof}
+Use three colors with offset sets
+$\{0,e_2\},\{0,e_1\},\{e_1,e_2\}$ and spatial linear forms
+\[
+     L_1=-2x_1+x_2,\quad L_2=x_1-2x_2,\quad L_3=x_1+x_2 .
+\]
+For a wrong unmarked point of the first kind choose a wrong
+predecessor in each set for its corresponding arrow. For either
+other kind use the same predecessor for all arrows. Use the
+cluster construction of~\cref{cr:sec:sync}
+on vertices including their levels. We detail the change in the
+count because a lower-level arrow alone need not cost any marks
+at its own level.
+
+In the finite backward cone join vertices by arrows, disregarding
+orientation for connectivity. At a fixed layer take clusters
+connected through this layer and earlier layers only. At the
+root start with the same point for all three colors. At a
+nonleaf cluster take the three arrow endpoints from its designated
+points, one per color. In the preceding layer connect their
+clusters by a minimal tree of links witnessing two arrows out
+of a single vertex of the current cluster. Such links connect
+the terminals by decomposing paths at visits to the current
+layer. Use each cluster in the tree as a child. For a given
+color use the arrow endpoint in its own child and elsewhere
+use the endpoint of the first tree link toward that child.
+A marked cluster is a singleton and ends the recursion. No
+cluster can be used twice, as a common child would connect
+the two parents. Thus with $n$ leaves the construction uses
+$n$ distinct marks and $n-1$ horizontal tree links. The three
+arrows per internal node and these links give a connected graph
+through all the designated points, since each side of every tree
+edge contains a terminal.
+
+At a node with designated points $v_j$ sum $L_j(v_j)$ over
+colors, using spatial coordinates only. The sum of the children's
+values minus this value equals the total of the three arrow
+increments plus the contributions of the tree links. On each
+link each color uses the endpoint away from its terminal.
+Since $\sum_jL_j=0$, the link contribution is bounded by a
+constant, even across levels. Summing over all nodes gives total
+arrow increment at most $C(n-1)$, since the root and leaf sums
+vanish.
+
+There are at most $n-1$ branching nodes. The other internal
+nodes form $O(n)$ chains of single-child steps. On each chain
+the level of each designated point is nonincreasing as one goes
+backwards. Thus there are at most $3l_*$ changes of level per
+chain. Their increments are bounded below by a fixed negative
+constant, and branching nodes also have bounded increments.
+All remaining arrows have nonnegative increments, at least one
+for each spatial move. Hence only $O(n)$ nodes can have any
+spatial move. On the remaining chains of vertical arrows at
+unchanged levels, the third designated point must be idle. Their
+lengths are bounded. This proves the connected graph bound
+$C'n$ with a fixed finite set of possible edge increments.
+In particular a single coarse error need not be charged separately
+for all the finer observations it spoils.
+
+A walk around a spanning tree, pausing at marks, gives at most
+$K^n$ possible sets of $n$ marks for one root. A set of size $n$
+can intersect sets of size at most $n$ from only $O(n)$ query
+times, since all edges have bounded time increments. The same
+holds for the enlarged tests in the statement by adding a
+bounded edge to the failed constituent, or directly to an
+exceptional slot which can itself be included as a mark.
+Choose one occurring set for each failed query. Greedily retaining
+disjoint sets in decreasing order of size gives total size at
+least $c_0\theta N$ when at least $\theta N$ queries fail.
+Put $\rho$ equal to the base in \eqref{lp:eq:marks}. Apply the mark
+bound to each such disjoint family, keeping half the exponent
+for the size constraint. The remaining sum, now unrestricted,
+gives the upper bound
+\[
+   \rho^{c_0\theta N/2}
+       \left(1+\sum_{n\ge1}K^n\rho^{n/2}\right)^N ,
+\]
+which proves the assertion.
+\end{proof}
+
+We will use a slightly flexible version. A list of queries can
+refer to either of two preparations with separate starting times
+and grids, with any dependence between their noises. If many
+queries fail, at least half those failures are from one preparation.
+A union bound over those choices, or a union over the two lists
+of all possible constituent tests, gives the same conclusion.
+More precisely, if every specified failure needs one of $J$
+nearby failed tests from either preparation, choose a witness for
+each, then retain the larger sublist from one preparation. The
+factor $(2J)^N$ is absorbed at low $T$. Queries of bounded time
+width at times spaced by a fixed positive interval have bounded
+multiplicity on each grid. No condition on the spatial motion of
+the queries is required.
+
+\subsection{Contraction in the presence of rare bad regions}\label{lp:sec:contract}
+
+Couple two evolutions by the same noises during $[0,t]$.
+Put $d_x=|q_x-q'_x|$ and $b_x$ as in \cref{lp:thm:below}. The
+differences are absolutely continuous on compact time intervals.
+Almost everywhere
+\begin{equation}\label{lp:eq:global}
+       d'_x\le d_x+(10+L)\max_{y\in B_R(x)}d_y+b_x ,
+\end{equation}
+since $(h(s)-h(v))/(s-v)=1-s^2-sv-v^2\le1$.
+We first give an abstract sufficient condition for
+\eqref{lp:eq:response}. On good rows require the improved bound
+\begin{equation}\label{lp:eq:good}
+       d'_x\le -a_1d_x + a_2\max_{y\in B_R(x)}d_y+b_x,
+                \qquad a_1>a_2\ge0.
+\end{equation}
+Assume that after a fixed initial time, tests that a given
+bounded space-time box contains a bad row satisfy the conclusion
+of \cref{lp:lem:levels} at any fixed positive spacing of the times.
+The constants may depend on the size of this box and the spacing.
+
+\begin{lemma}\label{lp:lem:kernel}
+Under these hypotheses there is a nonnegative random kernel
+$U(t,s)$ such that
+\begin{align}
+ d_x(t)&\le\sum_y U(t,0)_{xy}d_y(0)
+      +\int_0^t\sum_y U(t,s)_{xy} b_y(s)\,ds ,\label{lp:eq:duh}\\
+ \norm{U(t,s)_{xy}}_{L^p}
+      &\le C e^{-c(t-s+|y-x|_\infty)}, \qquad 0\le s\le t .
+ \label{lp:eq:Uk}
+\end{align}
+Here $T$ is sufficiently small depending on $p<\infty$. At
+$T=0$ it suffices that after the fixed initial time all rows are
+good.
+\end{lemma}
+\begin{proof}
+At each site and time choose a maximizing neighbour in the
+row inequality, breaking ties in a fixed order. This gives a
+measurable matrix $M(s)$ of bounded range with nonnegative
+off-diagonal entries and uniformly bounded absolute row sums.
+Use its positive evolution $U$. For instance add a scalar
+multiple of the identity to make the whole matrix nonnegative,
+expand the ordered series and remove the exponential scalar.
+This proves comparison \eqref{lp:eq:duh}, also for sequences of
+at most linear growth by the same argument in the norm
+$\sup_x e^{-|x|_\infty}|d_x|$. For an inequality one can
+equivalently use the nonnegative slack in the differential
+equation. Cubic terms in the slack still belong to this weighted
+space on each finite interval.
+
+The series also proves that the sum of the path weights in a
+row over a duration $u$, after multiplying each path by
+$e^{\text{total distance travelled}}$, is at most $e^{K u}$
+for a fixed $K\ge1$. Indeed the off-diagonal absolute row sum
+is multiplied by at most $e^R$ per insertion in the series.
+Let $\lambda=a_1-a_2$. On an interval of length $u\ge1$, if
+all rows in $B_{Du}(x)$ are good throughout the interval, the
+sum of weights of paths staying inside is at most
+$e^{-\lambda u}$ by the row-sum bound on the restricted matrix.
+The others have weight at most $e^{(K-D)u}$ in total. Choose
+$D>K+\lambda+1$. Thus for the interval ending at time $v$,
+\begin{equation}\label{lp:eq:one}
+ U(v,v-u)_{xy}\le
+ e^{-(|x-y|_\infty-Du)_+}
+ \begin{cases}
+ 2 e^{-\lambda u}, &\text{if the indicated box is good},\\
+ e^{K u},           &\text{otherwise}.
+ \end{cases}
+\end{equation}
+For distances greater than $Du$ this follows directly from the
+weighted estimate.
+
+Partition an interval into full pieces of length $u$ and at
+most two bounded end pieces, also removing any initial time
+before the test estimates apply. Fix a path of endpoints for
+the $N$ full pieces. Choose $\theta>0$ so small that
+$(1-\theta)\lambda-\theta K>\lambda/2$. If fewer than
+$\theta N$ boxes fail the product of the second factors in
+\eqref{lp:eq:one} is at most $(2e^{-\lambda u/2})^N$. Otherwise
+its $L^p$ contribution is at most $e^{K uN-c_u N/(pT)}$ by
+hypothesis. Choose $u$ large and fixed, then $T$ small.
+For the spatial factor, with $\beta=1/(Du)$,
+\[
+    \sum_{z\in\Z^2} e^{\beta|z|_\infty}
+          e^{-(|z|_\infty-Du)_+}\le C_D(1+u)^2
+\]
+for $Du\ge2$. This polynomial times $2e^{-\lambda u/2}$ can
+be made less than $1/4$ in the choice of $u$, and the second
+contribution made as small in the choice of $T$. Sum over
+endpoints by the triangle inequality in $L^p$ with this spatial
+weight. Each full piece now gains a factor at most $1/2$.
+The bounded end pieces cost a constant by the original weighted
+series. This proves \eqref{lp:eq:Uk}.
+\end{proof}
+
+
+\subsubsection{Constructing the selected laws}\label{lp:sec:laws}
+
+\begin{proof}[Proof of \cref{lp:thm:below}, parts 1 and 2]
+Choose $1<b_0<r$ with $a_1=3b_0^2-1>L$. A row is good
+whenever the two central coordinates are at least $b_0$ and all
+their inputs are at least $1/10$. The interaction then cancels
+in the difference and the cubic gives \eqref{lp:eq:good} with
+$a_2=L$. By \cref{lp:sec:outer}, outside a fixed initial time a
+bad row somewhere in a fixed space-time box needs a failed
+grid test or exceptional slot in a fixed enlargement. Thus
+\cref{lp:lem:levels,lp:lem:kernel} apply. On the negative side reflect
+the coordinates and the force.
+
+For later use all single-site moments are bounded uniformly
+over time and the preparations. For example on the last unit
+interval subtract the local Brownian increment $w$, put
+$H=\sup|w|$ there and $Y=q_x-w$. Whenever
+$|Y|\ge 2H+6$, $|Y+w|\ge |Y|/2\ge3$ with unchanged sign,
+so $(|Y|)'\le-|Y|^3/16$. Integration from any starting value
+gives a bound by $2H+6$ after a unit of time. For shorter initial
+intervals also keep the starting bound $M$. Gaussian tails give
+the assertion. These estimates on unit intervals, with the
+starting value included, also place the paths almost surely in
+the linear growth class on compact time intervals by a union
+bound with summable spatial tails.
+
+Use \cref{lp:lem:kernel} with $2p$ in the initial term of
+\eqref{lp:eq:duh} and apply H\"older's inequality. The exponential
+spatial weights are summable and the moment bound applies
+independently of the length of the earlier histories. This proves
+\eqref{lp:eq:response}. In particular on a common family of two-sided
+Brownian motions the solutions started at times tending to
+$-\infty$ are Cauchy in each local $L^p$. The limit is measurable
+in the past increments and has at most linear growth almost surely.
+It evolves consistently. Indeed \eqref{lp:eq:global} and its weighted
+series bound pass convergence of the initial data to each fixed
+later coordinate by dominated summation. Time translation proves
+stationarity for a constant dynamics. The outer test and the
+within-slot estimate give exponentially small probability
+$C e^{-c/T}$ of a wrong sign, so the two limits are distinct.
+For example in passing to the limit one may use the open failure
+event $q_x<1/10$ in the positive phase. The spatial response
+follows by summation of \eqref{lp:eq:response}. At $T=0$ these
+stationary limits are point masses. At positive temperature
+extremality follows from mixing proved next.
+\end{proof}
+
+\subsubsection{Measurements at positive temperature}\label{lp:sec:tv}
+
+We give the smoothing argument so that the topology of the
+relaxation is explicit. Write $\sigma=\sqrt{2T}$. Suppose at the
+start of one unit interval two configurations have been coupled
+with
+\[
+          \sup_x\norm{q_x(0)-q'_x(0)}_2\le\epsilon .
+\]
+Evolve the first as usual. For the second, denoted for this
+interval by $\widetilde q$, use the same noises and add at
+$x\in Y$ only the control
+\begin{equation}\label{lp:eq:control}
+ v_x(s)= f_x(s,q)-f_x(s,\widetilde q)
+               -\frac{\widetilde q_x-q_x}{1-s},\qquad
+       f_x=m_x+g_x,\qquad 0\le s<1 .
+\end{equation}
+On $Y$ the forces are assumed identical. Then
+\[
+    |\widetilde q_x(s)-q_x(s)|
+       \le e^s(1-s)|q'_x(0)-q_x(0)|,\quad x\in Y .
+\]
+This follows by subtracting the scalar equations, which after
+cancellation involve just $h$ and the last term of
+\eqref{lp:eq:control}. It gives a direct construction of the controlled
+sites up to time one. Evolve the others with those sites as inputs,
+or solve first on each compact subinterval of $[0,1)$ and use
+the displayed bound. The same weighted integral comparison as
+for \eqref{lp:eq:global} bounds differences outside $Y$. Consequently
+\begin{equation}\label{lp:eq:cost}
+            \E\int_0^1\sum_{x\in Y}|v_x|^2\,ds
+                       \le C|Y|\epsilon^2 ;
+\end{equation}
+indeed all differences in the finite input sets have $L^2$ norm
+at most $C\epsilon$ by the global bound. More generally, if the
+forces agree on $Y$ but differ elsewhere, the same estimate holds
+using as $\epsilon$ an upper bound on the initial discrepancies
+on $Y$ and on the propagated $L^2$ discrepancies in $B_R(Y)$
+through the interval. For these latter bounds one may use
+\eqref{lp:eq:global} with the external force difference and the
+stronger central estimate above.
+
+Under the controlled coupling the two final observations coincide.
+To compare the second observation with its uncontrolled law,
+stop the control at quadratic expenditure $N$. Change Brownian
+measure using the exponential martingale with integrand
+$-v/\sigma$ up to this stop. The second process now has its
+uncontrolled law, including the same distribution for the initial
+data since the martingale has conditional mean one. The relative
+entropy of the original probability with respect to the changed
+one is at most $C|Y|\epsilon^2/(2\sigma^2)$ by \eqref{lp:eq:cost}.
+Pinsker's inequality bounds total variation, here the supremum
+over events. The probability of stopping under the original law
+is at most $C|Y|\epsilon^2/N$. Letting $N$ increase proves a
+bound $C\sqrt{|Y|/T}\,\epsilon$. Only finitely many Brownian
+motions have been shifted. The same comparison holds in the
+presence of an observed past variable by retaining it under the
+change of measure.
+
+\begin{proof}[Proof of \cref{lp:thm:below}, part 3]
+Use \eqref{lp:eq:response} up to $t-1$ with $p\ge2$, then
+\eqref{lp:eq:cost}. To see temporal mixing, use independent stationary
+pasts from the same phase and common noises from zero. Retain
+any bounded observation of the first past. Under the changed law
+the second uncontrolled observation is independent of that past
+because its initial state is independent of it and the new
+Brownian increments are independent of both. This proves
+exponential decay of correlations with bounded local future
+observations. The Markov operators are contractions in
+$L^2(\mu)$ for the selected stationary law $\mu$. By density
+of bounded cylinder functions the decay implies mixing for all
+$L^2$ tests. An invariant probability dominated by a multiple
+of $\mu$ has a bounded density, so testing mixing against this
+density forces equality with $\mu$. This proves extremality.
+
+For spatial separation $l$ start in a deterministic ordered
+configuration $t$ units in the past, using the total variation
+bound to incur error at most $C\sqrt{|Y|/T}e^{-ct}$ on a union
+$Y$ of two supports. Around each support cut out a ball neighbourhood
+of radius $l/3$. In each use the same Brownian motions with
+outside inputs replaced by constants. These evolutions are
+independent across the two regions. The forces differ only near
+the boundaries and beyond, are bounded apart by a constant,
+and have the same uniform Lipschitz bounds. By the global
+weighted series of \cref{lp:lem:kernel}, before using any good rows,
+the discrepancy at distance at most $R$ from $Y$ is at most
+$C e^{Kt-c' l}$ through time $t$. This holds also when the
+control on $Y$ is used for the last unit, since the controlled
+differences there obey the stronger central estimate. The
+comparison following \eqref{lp:eq:cost} now gives joint total
+variation error at most $C\sqrt{|Y|/T}e^{Kt-c' l}$. Choose
+$t$ a sufficiently small fixed multiple of $l$, enlarging the
+constant for small $l$. Comparison with the independent pair
+proves spatial clustering.
+\end{proof}
+
+\subsection{Loss of a uniform rate at equality}\label{lp:sec:equality}
+
+\begin{proof}[Proof of \cref{lp:thm:above}, part 1]
+For a small fixed $s_0>0$ with $A s_0\le2a$ take
+\[
+       g_x=-a+A\min((q_x-r)_+,s_0).
+\]
+Start homogeneously at $r$ or $r+s_0$, choosing $r+s_0<2$.
+At zero temperature the neighbours stay saturated. The excess
+$z=q_x-r$ satisfies $z'=-3rz^2-z^3$ on $[0,s_0]$.
+It is zero in the first preparation and in the second
+\begin{equation}\label{lp:eq:algebraic}
+       z(t)\ge [s_0^{-1}+(3r+s_0)t]^{-1}.
+\end{equation}
+This already rules out a uniform exponential estimate at $T=0$.
+
+At positive temperature put $t=c_0 T^{-1/3}$. With probability
+tending to one the two inputs of a fixed observed site stay above
+$1/10$ through time $t$, by the outer test estimate summed over
+$O(1+t)$ slots and the within-slot speed bound. We can use the
+scalar drift $h+1+g$ at the observed site on that event. It is
+nonincreasing on $[1,\infty)$, including through both joins in
+the formula for $g$. Up to first exit below $1$, a scalar path
+differs from its zero-noise path by at most
+$2\sup_{s\le t}|\sigma B_x(s)|$. To see this, subtract the
+Brownian increment. The derivative of the remaining difference
+points inward whenever its modulus exceeds the supremum of the
+increment. For fixed small $c_0$ the event
+$\sup_{s\le t}|\sigma B_x(s)|\le T^{1/3}$ has probability at
+least $9/10$ by Brownian scaling, and prevents exit for small
+$T$. Decrease $c_0$ so that \eqref{lp:eq:algebraic} at time $t$
+exceeds $6T^{1/3}$ for all sufficiently small $T$.
+The test $q_x>r+3T^{1/3}$ separates the laws by at least $1/2$.
+Even a Lipschitz test of constant one, clipped to the interval
+$[r+2T^{1/3},r+4T^{1/3}]$, then separates the expectations by
+at least $T^{1/3}$. Uniform exponential relaxation fails also
+if the estimate is required only for $T>0$.
+\end{proof}
+
+
+\subsection{Several phases of the same sign}\label{lp:sec:inside}
+
+The input force $m_x$ in \eqref{lp:eq:model} is constant on the
+saturated side. A small force can nearly cancel the restoring
+slope there on a short interval. The remaining slow motion can
+perform its own error correction. We must allow the neighbouring
+oscillators to leave that interval or even to change sign.
+
+\subsubsection{A force with several target values}\label{lp:sec:force}
+
+Take $0<\kappa<\min(A/4,(L-A)/4)$. Choose $c>r$ sufficiently
+close to $r$, then $s>0$ sufficiently small, that
+$[c-s,c+s]\subset(1,2)$ and on this interval
+\begin{equation}\label{lp:eq:choose}
+     A-\kappa/2<3z^2-1<A+\kappa/2,\qquad
+                 |-h(z)-1|+2\kappa s<a .
+\end{equation}
+This is possible since $-h(r)-1=-a$ and $-h$ is strictly
+increasing near $r$. Let $P$ clamp a real number to this interval.
+Choose $m$ equally spaced levels $w_j$ in $[c-s/2,c+s/2]$
+with spacing $d_0>0$. Let $B$ equal $w_j$ throughout
+$|z-w_j|\le d_0/4$, interpolate linearly in the gaps and extend
+constantly to the left and right. Its Lipschitz constant is two.
+Put
+\begin{align}
+  D_x(q)&=\med\big(B(q_x),B(q_{x+e_1}),B(q_{x+e_2})\big),\notag\\
+  g_x(q)&=-h(P(q_x))-1+\kappa\big(D_x(q)-P(q_x)\big).
+  \label{lp:eq:implant}
+\end{align}
+By \eqref{lp:eq:choose} the amplitude is strictly below $a$.
+The function $-h(P)-\kappa P$ has Lipschitz constant at most
+$A-\kappa/2$ and the median is one-Lipschitz in its maximum
+norm. Thus the total is at most $A+3\kappa/2<L$.
+
+If the two neighbour inputs are saturated, $q_x$ is in the
+clamping interval and any two sensor values are $w_j$, the full
+drift is exactly $-\kappa(q_x-w_j)$. If $D_x=w_j$ independently
+of $q_x$ and $m_x=1$, the drift at every $z=q_x$ is
+\begin{equation}\label{lp:eq:restore}
+       F_j(z)=h(z)-h(P(z))+\kappa(w_j-P(z)).
+\end{equation}
+It is strictly positive below $w_j$ and strictly negative above.
+For the lower tail this uses $h(z)>h(c-s)$ for $z<c-s$,
+since $h(c-s)\le-0.9$ and the other local minimum of $h$
+is $-2/(3\sqrt3)$. Thus the response from an arbitrary state
+has finite time to a fixed band, by cubic growth in the tails.
+
+We allow two further choices. First, one can replace $D_x$
+everywhere by the constant $w_j$ for the desired phase. Denote
+this preparation force by $g^{(j)}$. It has Lipschitz constant
+at most $A-\kappa/2$ and differs from $g$ by at most $\kappa s$
+in uniform norm and $2\kappa$ in Lipschitz seminorm. Both
+differences can be made arbitrarily small in the construction.
+Second, allow any additional finite-range force $\psi$ with
+sufficiently small amplitude and with Lipschitz constant less
+than $\kappa/2$, also keeping the strict amplitude and slope
+bounds of \eqref{lp:eq:class} for the combined force. It can be
+time dependent for the dynamical assertions. Use a fixed bound
+on its range.
+
+\subsubsection{Control at the finer scale}\label{lp:sec:fine}
+
+Fix $w=w_j$, take $0<\ell<d_0/16$, and use the finer test
+$|q_x-w|\le\ell$ at level one. Start with every site passing
+this test. Keep the outer test as level zero. The following
+arguments allow switching at arbitrary times between the median
+and the constant $w$ in the rule for $D_x$.
+
+Choose $\delta\le1/3$ so small that a passing fine test stays
+in $|q_x-w|\le 2\ell$ over one slot whenever its Brownian
+increment is at most $\nu\le\ell/4$. Indeed take the maximum
+of $|h|+1+a$ on $[1,2]$ and use the bound up to first exit,
+shrinking $\ell$ if needed to have $[w-2\ell,w+2\ell]\subset(1,2)$.
+At a fine update mark exceptions in the noise window specified
+below. If either of the two inputs failed its outer test at
+the preceding grid time, use that failure as a lower-level
+predecessor. Otherwise the inputs stay saturated throughout the
+slot when unmarked.
+
+If the centre and one input passed the fine test at its start,
+both give $B=w$ throughout the slot. Hence the drift is
+$-\kappa(q_x-w)+\psi_x$. Variation of constants gives at its end
+\[
+ |q_x-w|\le e^{-\kappa\delta}\ell+
+       \frac{\sup|\psi|}{\kappa}(1-e^{-\kappa\delta})+2\nu .
+\]
+The noise term follows by integration by parts of the exponential
+kernel. Choose $\sup|\psi|\le\kappa\ell/4$ and then $\nu$ small
+enough for this bound to be at most $\ell$.
+
+If both inputs pass throughout $D'$ successive grid starts, their
+sensors stay at $w$ and the centre has drift
+$F_j(q_x)+\psi_x$ throughout. Choose an integer $D'$ and then
+$\nu$ and $\sup|\psi|$ small enough to ensure the centre passes
+at the end, from every starting value. In detail, for
+$|y-w|\ge\ell/2$ the drift at $y+z$, $|z|\le\ell/4$, points
+toward $w$ with modulus bounded below by a positive function
+of $y$ growing cubically in either tail, by \eqref{lp:eq:restore}.
+This remains true with half the lower bound for a sufficiently
+small extra force. Take $D'\delta$ greater than both integrals of
+the reciprocal bound up to the band of radius $\ell/2$. Subtract
+the accumulated noise with $D'\nu\le\ell/4$. The crossing and
+inward barrier estimates for the remaining coordinate give the
+claim. Mark all exceptional slots at the site and its two inputs
+in the last $\max(D,D')$ steps, truncated at the start of the
+preparation. This is still a fixed window.
+
+We can now use \cref{lp:lem:levels}. An unmarked wrong fine point
+uses a lower-level predecessor if indicated above. Otherwise
+it has two wrong fine predecessors or it idles with two passing
+inputs. The latter cannot occur $D'$ times consecutively. The
+outer level obeys its own bounds. In particular wrong fine tests,
+including along a sequence of moving cells, have the asserted
+exponential estimates. For $I_j$ take $(w_j-3\ell,w_j+3\ell)$,
+using the same $\ell$ for every $j$. At arbitrary times the
+within-slot estimate proves \eqref{lp:eq:many} for the preparations.
+
+\begin{proof}[Proof of \cref{lp:thm:above}, part 2]
+In two coupled preparations of the same fine level, whenever
+the site and both inputs have passed at the grid start and the
+slots are quiet, the central drift in each process is
+$-\kappa(q_x-w)+\psi_x$. This applies also with separate grid
+origins by requiring the corresponding passing tests for each
+preparation. For the same force after time zero we get
+\eqref{lp:eq:good} with $a_1=\kappa$ and $a_2\le\kappa/2$.
+Failures over a bounded box are controlled by
+\cref{lp:lem:levels}. Globally \eqref{lp:eq:global} still holds.
+Thus \cref{lp:lem:kernel} and the arguments in
+\cref{lp:sec:laws,lp:sec:tv} give attraction, extremality and clustering
+separately for each level. The within-slot estimate passes to the
+limit, for instance by using the smaller closed band of radius
+$2\ell$ for success. For sufficiently small $T$ the states are
+distinct. For homogeneous coefficients the limits are translation
+invariant by their construction.
+
+For the switching assertion first use the force $g^{(j)}$ alone.
+By \cref{lp:thm:below} the stationary law selected from the all-one
+configuration is the same as that selected from $q_x=w_j$.
+Switch it to \eqref{lp:eq:implant}. The estimates just proved for
+the $j$th level apply to every length of the earlier preparation
+from $w_j$ under $g^{(j)}$, with uniform constants. Taking its
+length to infinity gives attraction to the $j$th stationary
+state after switching. This proves the claim without assuming
+that the limiting earlier preparation passes all tests almost
+surely.
+\end{proof}
+
+Thus the same force bound which suffices for keeping a sign
+allows an additional memory inside that sign. Saturation of the
+two neighbour inputs is important to both conclusions. It
+removes the interaction from the difference equation in the
+ordered region and allows a small force to prescribe the
+remaining local dynamics there. The outer error estimate alone
+does not justify arbitrary uses of this freedom. The change of
+level in \cref{lp:lem:levels} is what controls those times when the
+outer region itself fails.
+\endgroup

@@ -1,0 +1,225 @@
+\chapter{Spin memory in the Heisenberg chain}\label{ch:question}
+
+\section{What remains of one polarized spin?}\label{gap:sec:intro}
+
+Prepare a single spin up in an otherwise unpolarized chain. If the chain reaches local thermal equilibrium, the excess magnetization can spread over an ever larger region and the spin at the origin can lose all memory of its preparation. Many-body localization (MBL) allows a different outcome. A part of the local polarization may remain forever, even though the spin interacts with its neighbors and the initial state samples the whole spectrum.
+
+We study this question for an open chain of spins of size $1/2$ with unit Heisenberg exchange,
+\begin{equation}\label{eq:heisenberg}
+ H_W=\sum_{i,i+1\in\Lambda}\mathbf S_i\cdot\mathbf S_{i+1}
+      +W\sum_{i\in\Lambda} h_i S_i^z,
+ \qquad h_i\ \text{independent and uniform on }[-1,1].
+\end{equation}
+Here $2\mathbf S_i=(X_i,Y_i,Z_i)$ are Pauli matrices and $\Lambda$ is an interval of integers. We fix $W$ before taking the volume and time limits. The initial spin profile evolves into
+\[
+ C(r,t)=\E\,\tau\big(Z_0 Z_r(t)\big),\qquad
+ Z_r(t)=\ee^{\mathrm i tH_W}Z_r\ee^{-\mathrm i tH_W}.
+\]
+Indeed the initial state has density $\one+Z_0$ relative to the normalized trace $\tau$. In infinite volume $\tau$ is the product trace and we first take the limit of the dynamics on local observables. Expectation $\E$ averages over the disorder.
+
+The two questions we will ask of this profile are how much stays at the origin and how far the rest spreads. For the first, average over a time window of duration $T$,
+\begin{equation}\label{mem:target}
+ M(T)=\frac{2}{T^2}\int_0^T(T-t)C(0,t)\,\dif t
+     =\E\left\|\frac1T\int_0^T Z_0(t)\,\dif t\right\|_2^2,
+ \qquad M_\infty=\lim_{T\to\infty}M(T).
+\end{equation}
+The second expression uses the norm from the trace inner product. By the spectral theorem $M_\infty$ is the mean weight of the spin at exactly zero frequency. A positive value would establish permanent memory in this experiment. A full description by localized conserved spins would say more about the other observables and the eigenstates.
+
+We prove a lower bound on memory at every time scale and an upper bound on spreading that excludes ordinary diffusion at strong disorder. Both allow $M_\infty=0$. To see exactly what is missing, we will also prove a quantitative relation between $M(T)$ and a measurement of the charge transferred across a single bond.
+
+\begin{theorem}[Random-field Heisenberg chain]\label{th:heisenberg}
+For all sufficiently large fixed $W$ one can take
+\[
+        \zeta=\zeta(W)=\exp[-c\log W\log\log W]
+\]
+with an absolute $c>0$ in the following conclusions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item On the infinite line, for every $t$,
+\begin{equation}\label{main:msd}
+     0\le m_2(t):=\sum_{r\in\mathbb Z} r^2 C(r,t)
+                    \le C_W(1+|t|)^\zeta .
+\end{equation}
+The spatial sum is absolutely convergent at every fixed time.
+\item Prepare all spins up to the left of a fixed cut and down to its right. Let $D(t)$ be the number of down spins found on the left at time $t$. For almost every sample there is a finite $K$ such that, in every open interval through the cut and on the line,
+\begin{equation}\label{main:wall}
+       \mathbb P_{\rm wall,t}\{D(t)\ge K(1+|t|)^\zeta+u\}
+                       \le 2\ee^{-u},\qquad u\ge0 .
+\end{equation}
+This probability is over the spin measurement. The random $K$ has a finite exponential moment over the disorder.
+\item In the infinite chain at any fixed finite inverse temperature, put $Z_0^\circ=Z_0-\rho(Z_0)\one$ in the Gibbs state $\rho$ of the sample. Almost surely for every $T\ge1$,
+\begin{equation}\label{main:memory}
+ \frac{2}{T^2}\int_0^T (T-t)
+       \operatorname{Re}\rho\big(Z_0^\circ Z_0^\circ(t)\big)\,\dif t
+                    \ge B\,T^{-\zeta}
+\end{equation}
+for a strictly positive sample-dependent $B$.
+\end{enumerate}
+\end{theorem}
+
+The profile has sum one by spin conservation. Diffusion with coefficient $D>0$ would give $m_2(t)\sim 2Dt$, which \eqref{main:msd} rules out. For the domain wall, choose $W$ once so that $4\zeta<1/2$. Up to time $L^4$ the chance of observing $\sqrt L$ or more overturned spins on the left is at most $2\exp(-\sqrt L/2)$, almost surely for all sufficiently large $L$. This is a bound at each observation time. The experiment does not involve a sequence of intervening measurements.
+
+In the third experiment, integrating the absolute value of the real connected autocorrelation up to $T$ gives at least $B T^{1-\zeta}/2$. In particular the correlation cannot have an integrable tail or decay as $O(t^{-a})$ for any $a>\zeta$. A decay to zero slower than these powers is possible under the bound. Permanent memory would require nonzero spectral weight \emph{at} frequency zero.
+
+\subsection{When would slow transport imply permanent memory?}
+
+The initial state matters. A domain wall counts transfers without cancellation, while a local perturbation gives a signed response. To relate transfer to the memory in \eqref{mem:target}, leave \emph{all} spins at infinite temperature. Measure the up-spin count on the left of a cut twice, with a time separation drawn from the same triangular distribution as in \eqref{mem:target}. Let $p_T(R)$ be the probability, including the disorder, that the two counts differ by at most $R/2$. Only their difference is needed on the infinite line.
+
+Theorem~\ref{th:retention} gives, for any fixed $0<\epsilon<1/2$,
+\[
+       p_T(R)\ge\tfrac12+\epsilon
+      \quad\Longrightarrow\quad M(T)\ge\frac{c_\epsilon}{(1+R)^2}.
+\]
+This is a bound at a single observation scale. In the limit of long times even the threshold of one half disappears. There is also a way to test for permanent memory without computing the time evolution.
+
+\begin{theorem}[A test for permanent spin memory]\label{th:seed}
+Consider \eqref{eq:heisenberg} at any fixed disorder strength. Either of the following suffices for $M_\infty>0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For some fixed $R<\infty$, $\limsup_{T\to\infty}p_T(R)>0$.
+\item Along some exhaustion by open intervals, choose a joint eigenbasis of energy and total magnetization. Sample the fields and a uniformly random basis vector. With probability bounded below by a positive constant, its largest squared Schmidt coefficient across the bond $(0,1)$ is bounded below by a positive constant.
+\end{enumerate}
+In either case, almost surely the transfer distributions at this bond on the line are tight uniformly over \emph{all} times and every site has positive spin memory in that sample. Condition (ii) still suffices if the basis vectors have definite total magnetization and their energy standard deviations tend uniformly to zero.
+\end{theorem}
+
+Corollary~\ref{cor:local-record} gives the assertion for individual sites. Thus loss of all spin memory would force even the largest Schmidt weight to vanish in probability. In particular, an area law on just a positive fraction of the spectrum at this one cut would suffice to prove memory. Here the fraction is relative to the entire spin space.
+
+Even the restriction on total magnetization in (ii) can be dropped for spin memory at $W>0$. Theorem~\ref{th:schmidt-energy} uses the transfer of \emph{energy} to prove this, in a form that applies also to chains with a transverse field. The reason is that a state with a large Schmidt coefficient and small energy uncertainty must have a substantial probability in a bounded interval of left energies. The interaction connecting the two halves has bounded norm.
+
+How small a family of states would suffice at $W>0$? We prove two ways to reduce its size.
+\begin{itemize}
+\item At a single prescribed bond one can restrict to half filling and a central energy window of sufficiently large \emph{fixed} width. This tests only a fraction of order $1/N$ of the full space in a box of $N$ sites. See Theorem~\ref{th:shell}.
+\item If each vector has a fixed upper bound on its min-entropy at a positive fraction of the bonds, even $2^N\exp(-o(N))$ orthogonal approximate eigenstates with vanishing uncertainty suffice. Under loss of memory, Theorem~\ref{th:entropy-rate} makes their proportion exponentially small. The choice of bonds can vary from state to state.
+\end{itemize}
+As in Theorem~\ref{th:seed}, a positive probability over the disorder along arbitrarily large volumes is enough.
+
+For this chain there is a simpler question about approximate eigenstates. Does any one value of the up-spin count on the left have a probability bounded away from zero for a positive fraction of the vectors? The value can vary with the vector. As the energy uncertainty goes to zero, a positive answer along even one sequence of growing boxes is equivalent to tight transfer by \eqref{tight:one}. Theorem~\ref{th:strip} rules out requiring probability approaching one. Theorem~\ref{th:width} gives lower bounds on the weight of one count and on $p_T(0)$ at strong disorder. Neither is uniform as the energy uncertainty goes to zero or $T$ goes to infinity. Whether $M_\infty>0$ at nonzero exchange remains open here.
+
+\subsection{Can an area law hold at every cut?}\label{sec:question-rare}
+
+The test above concerns one fixed bond. Requiring an entropy bound at \emph{every} bond would give a different answer. Rare regions with large entanglement were identified as a reason to distinguish these questions by Bauer and Nayak \cite{BN}. We can make the distinction quantitative both for \eqref{eq:heisenberg} and when the couplings in the three spin directions differ.
+
+\begin{theorem}[Rare cuts in the random-field XXZ chain]\label{th:rare}
+Fix any bounded i.i.d.\ law for the longitudinal fields in \eqref{eq:heisenberg}. More generally the transverse exchange can be any nonzero constant $p$, and the longitudinal exchange any fixed $q$, as in \eqref{shell:XXZ}. Fix $0<\epsilon<1$. Almost surely every sufficiently large open box of length $N$ containing the origin has a set of at least $N^{1-\epsilon}$ cuts in its middle half, determined by the fields, with the following property. At each such cut $x$, for \emph{every} orthonormal energy eigenbasis,
+\begin{equation}\label{main:rare}
+ \frac1{2^N}\sum_\psi\|\rho_{\psi,\le x}\|
+          \le C(\log N)^{-c} .
+\end{equation}
+Here $\rho_{\psi,\le x}$ is the reduced state on the left. With $2^N$ replaced by the dimension of the chosen space, the bound holds simultaneously in every sector with up-spin fraction in $[\zeta,1-\zeta]$, $0<\zeta<1/2$, and, for fixed $B<\infty$, in all the central windows of \eqref{shell:volume}, with or without this sector restriction. The constants may depend on the couplings, field bound, $\epsilon,\zeta$ and window parameter $B$.
+\end{theorem}
+
+At each selected cut the min-entropy $-\log\|\rho_{\psi,\le x}\|$, and hence the von Neumann entropy, exceeds $c'\log\log N$ for a fraction of the spectrum tending to one. More precisely, if $0<c'<c$, the exceptional fraction is at most $C(\log N)^{-(c-c')}$. The cuts are common to all the bases. In the other direction, Theorem~\ref{th:multiple} shows that outside a fraction $\exp(-N^{1-\epsilon})$ of \emph{any} eigenbasis, an individual vector has min-entropy at least $c''\log\log N$ at almost all the selected cuts. Thus even at arbitrarily strong fixed disorder, a matrix product approximation with nonzero limiting global fidelity requires growing bond dimension. Theorem~\ref{th:edge-entropy} gives a different lower bound of order $\log\log N$ for individual vectors near the top of the spectrum under the uniform law in \eqref{eq:heisenberg}.
+
+The proof in Chapter~\ref{ch:boundary} finds stretches of almost equal fields and uses the energy current of the clean chain to force a broad distribution of energy transfer there. Theorem~\ref{th:schmidt-energy} and its finite-size estimates turn that information into a bound on entanglement. The selected cuts may have vanishing density. In particular, the theorem allows an area law in disorder mean at a prescribed cut and permanent spin memory in the infinite chain.
+
+\subsection{Spin and energy currents}
+
+The same chain admits a direct transport test in equilibrium. Take $q_i=Z_i$ or take $q_i$ to be the energy terms in \eqref{eq:heisenberg} whose leftmost site is $i$. The current at bond $i$ and its normalized sum are
+\[
+ j_i=\mathrm i\Big[H_W,\sum_{r\le i}q_r\Big],\qquad
+ \mathcal J_\Lambda=|\Lambda|^{-1/2}\sum_{i,i+1\in\Lambda} j_i .
+\]
+At any fixed finite inverse temperature, almost surely, for $0<\eta\le1$,
+\begin{equation}\label{main:kubo}
+ 0\le\lim_{\Lambda\uparrow\mathbb Z}
+  \int_0^\infty\ee^{-\eta t}
+   \operatorname{Re}\rho_\Lambda\big(\mathcal J_\Lambda\mathcal J_\Lambda(t)\big)
+       \,\dif t \le C_{W,\rho}\,\eta^{1-\zeta}.
+\end{equation}
+Here $\rho_\Lambda$ is the Gibbs state. The limit exists, is deterministic, and vanishes as $\eta\downarrow0$. The bound holds also for the Kubo--Mori inner product used in linear response. This is an exponentially regularized limit. It entails no pointwise assertion about a density of the current spectrum.
+
+One can also test a density wave of wave number $k$. Write $S_{q,k}$ for the bulk connected spectral measure of $|\Lambda|^{-1/2}\sum_i\ee^{iki}q_i$ as defined in Theorem~\ref{th:bulk}. For both densities, at most a fraction
+\begin{equation}\label{main:wave}
+                 C_{W,\rho}|k|^{2-z\zeta}
+\end{equation}
+of the weight lies outside $|\omega|\le |k|^z$ for $0<|k|\le1$ and $z>0$. Thus given any $z>2$ we can choose the disorder sufficiently strong that this fraction tends to zero. A diffusive component of nonvanishing weight with width proportional to $k^2$ would violate this conclusion. The order of the choices matters. We choose the power first, then hold $W$ fixed through the long-wavelength and long-time limits.
+
+\subsection{Proof of the assertions for the Heisenberg chain}
+
+With $\gamma=W^{-1}$, multiplication of $H_W$ by $2/W$ gives
+\[
+ \sum_i h_i Z_i+\sum_{i,i+1\in\Lambda}
+  \left(\frac{Z_i Z_{i+1}}{2W}
+           +\gamma\frac{X_i X_{i+1}+Y_iY_{i+1}}2\right).
+\]
+The exchange matrix multiplying $\gamma$ has norm one. This is an instance of \eqref{model} below with interaction range two, and it conserves the up-spin count. The uniform law satisfies \eqref{holder}. A fixed change of energy units rescales time, frequency and inverse temperature by fixed factors. The constants above absorb these factors.
+
+Apply Theorem~\ref{th:counting} to the up-spin count to obtain \eqref{main:wall}. Theorem~\ref{th:bulk} gives \eqref{main:msd}, \eqref{main:kubo} and \eqref{main:wave} by \eqref{eq:msd}, \eqref{bulk:current} and \eqref{bulk:wave}. Theorem~\ref{slow:thm:local} gives \eqref{main:memory} because the left side equals the squared thermal norm of the time average of $Z_0^\circ$. In those theorems take $p=\lfloor c_1\log\log W\rfloor$ with $c_1$ small enough. Their lower thresholds for the time exponents are at most $C\exp(-2p\log W)$ for large $W$. Taking $c$ smaller gives room to choose $2\delta<\zeta$ in the bulk estimate, and to absorb the logarithms in \eqref{slow:spinwindow} into the strict exponent margin. This proves Theorem~\ref{th:heisenberg} and the two equilibrium assertions. The proofs give no practical numerical threshold for $W$.
+
+\section{Finite-range interactions and the disorder law}\label{sec:question3}
+
+Consider a chain of $q$-state spins, $q\ge2$, with a fixed product basis.
+The random field at site $i$ couples to a diagonal matrix $Z_i$ of norm at most one whose $q$ eigenvalues are separated by at least $\kappa>0$.
+In a finite interval $\Lambda$ take
+\begin{equation}\label{model}
+ H_\Lambda=\sum_{i\in\Lambda}h_i Z_i+
+ \sum_{\substack{I\subseteq\Lambda\\ |I|\le b}}(D_I+\g V_I).
+\end{equation}
+The sum is over intervals, $b$ is a fixed interaction range, and $D_I,V_I$ are Hermitian with norms at most one, with $D_I$ diagonal.
+One can also fix exterior spins at either end to product basis values, including the terms across that end by taking their matrix elements on the fixed exterior spins.
+A term meeting two boundaries is included only if both are pinned.
+Absent pins give open ends.
+Only terms meeting $\Lambda$ are used.
+
+Fix the matrices, which may themselves be sampled first.
+Each field $h_i$ lies in $[-1,1]$.
+With $\mathcal F_i$ generated by the matrices and every other field, assume for intervals $J\subset\R$ that
+\begin{equation}\label{holder}
+ \Prob(h_i\in J\mid\mathcal F_i)\le\rho |J|^\beta
+ \quad\text{almost surely},\qquad 0<\beta\le1.
+\end{equation}
+It suffices to check rational endpoints, so we may take the bounds simultaneously for all intervals.
+They hold also on conditioning on just some of the other fields, by the tower property.
+In particular, when several fields are restricted to specified intervals, one can multiply the bounds by successive conditioning.
+The fields need not be independent or identically distributed.
+Bounded conditional densities give $\beta=1$, and some singular laws also satisfy \eqref{holder}.
+For example, for independent uniform Cantor variables on the middle-thirds set one can take $\beta=\log 2/\log 3$, since an interval of length at most $3^{-j}$ meets at most two basic intervals of mass $2^{-j}$ at that depth.
+Let $0<\g<1$ and $A=\log(1/\g)$.
+Constants $C,c>0$ may depend on $b,q,\kappa,\rho,\beta$ but are uniform in the chain, the matrices, $A$ and the length parameter $p$ of Chapter~\ref{ch:rotation}.
+Their values can change between occurrences.
+
+\subsection{Which conclusions use magnetization conservation?}
+
+For a chain with a transverse field, one can take
+\begin{equation}\label{eq:ising}
+ H_\Lambda=\sum_{i\in\Lambda}(h_i Z_i+\gamma\Gamma_i X_i)
+                     +\sum_{i,i+1\in\Lambda}J_i Z_i Z_{i+1},
+ \qquad |J_i|,|\Gamma_i|\le1.
+\end{equation}
+We use open ends unless stated otherwise. Even when every $J_i$ and $\Gamma_i$ is one, the energy current still satisfies the transport bounds, and the single-site longitudinal spin still satisfies the slow relaxation bound. Indeed the proof of \eqref{main:memory} uses the overlap with the energy of a long segment. The randomness of the fields makes this overlap nonzero at a specified site. Each end of the segment is placed where the exchange of energy is exceptionally slow. To control a measurement of net magnetization as in \eqref{main:wall}, in contrast, we use its conservation.
+
+In \eqref{model} localized behavior on a long interval is compatible with resonances inside it. A resonance occurs when the energy cost of a change of configuration is comparable with the amplitude for that change. Theorem~\ref{th:main} treats groups of resonant configurations together. Its probability of success on an interval of $m$ sites is at least
+\[
+                 \exp\big(-m\exp(-2pA)\big),\qquad
+                 p=\lfloor c_1\log A\rfloor .
+\]
+On such an interval a diagonalizing change of basis has exponentially decaying influence beyond a short distance. Thus increasing the interval length makes its center more effective at suppressing transmission, even as finding a successful interval becomes harder. Chapter~\ref{ch:transfer} uses one such interval to control the distribution of transported charge. Chapter~\ref{ch:insulators} uses a collection of them to estimate the current carried by a long density wave and the part of a single spin fluctuation that survives for time $T$. Chapters~\ref{ch:rotation} and~\ref{ch:joint} prove the probability and locality estimates these arguments require.
+
+\subsection{Local memory on shorter time scales}
+
+There is also a time range on which a single spin barely changes in \emph{any} state. By Corollary~\ref{cor:memory}, with probability at least $1-C\gamma^c$ at a prescribed site $i$, every diagonal one-site contraction $F_i$ satisfies
+\begin{equation}\label{scales-guide}
+   \sup_{|t|\le \exp(\exp(c A\log A))}\norm{F_i(t)-F_i}\le C\gamma^c
+\end{equation}
+in all finite intervals containing $i$ and on the line. In intervals of length at most $\exp(c A\log A)$ the same estimate holds at all times. Both cutoffs grow faster than every fixed power of $1/\gamma$. At fixed $\gamma$ they are finite. By comparison, \eqref{main:memory} has no time cutoff, but its lower bound decreases with $T$.
+
+We write $\norm{\cdot}$ for operator norm, $\norm{\cdot}_2$ for normalized Hilbert--Schmidt norm on matrices or Euclidean norm on vectors, and $\tr$ for unnormalized trace. Logarithms are natural. The constants in equilibrium statements may depend on the fixed thermal parameters and the disorder strength.
+
+\section{What distinguishes memory from slow transport?}\label{sec:literature}
+
+In the localized-spin description of an interacting insulator, the original polarization overlaps a conserved spin near the preparation site. Interactions between such conserved spins can dephase a superposition and increase entanglement while the populations of the spins stay fixed \cite{HNO,SPA,BPM}. A long-lived polarization in a finite experiment could also result from eventual thermalization on a very long time scale. The distinction is central to interpreting the numerical evidence for localization in one dimension \cite{Sierant}.
+
+\paragraph{How far can a spin fluctuation spread?}
+Rare insulating intervals can impede transport even in a thermalizing system \cite{Agarwal}. De Roeck, Huveneers and Olla \cite{DHO} proved a subdiffusive bound in chains with sparse interactions, where a long interval can be completely free of interactions. For chains with interactions throughout, De Roeck, Giacomin, Huveneers and Pro\'sniak \cite{DGHP} obtained a lower bound on the probability of a local diagonalization. They used it to bound the long-time heat flux between two baths. Scardicchio and Sondhi \cite{Sondhi} have studied the probability of nonresonant regions numerically.
+
+The competition between the probability of finding an insulating interval and its effectiveness is also central to Theorem~\ref{th:heisenberg}. In a closed chain we can track a signed spin profile, a domain wall and an equilibrium spin fluctuation separately. For numerical work on spin and energy diffusion in random fields see \cite{HP}. Earlier results on approximate integrals of motion \cite{DHMPS} bound the change of local observables over a time scale growing rapidly with disorder. Here \eqref{scales-guide} is a bound of this type. The lower bound in \eqref{main:memory} holds at every observation time, with a cost that increases with time. Neither kind of bound implies permanent memory.
+
+\paragraph{Which states and which bonds?}
+Abdul-Rahman and Stolz \cite{ARS} obtained an area law in expectation from one-particle localization in disordered XY chains. Elgart and Klein \cite{EK} obtained a logarithmic light cone for the random XXZ chain in fixed energy intervals at the bottom of the spectrum. Our central windows in Theorem~\ref{th:shell} are near the infinite-temperature mean energy, even when their width is independent of the volume. The role of such a window is to test for memory. Theorem~\ref{th:shell} leaves open whether the test succeeds.
+
+Friesdorf and coauthors \cite{FWBSE} derived eigenstate entanglement bounds from strong dynamical localization and assumptions on the spectrum. Here we ask how little control of the eigenstates would suffice to infer a dynamical consequence. A single large Schmidt coefficient can be detected by an observable concentrated near the cut, by Lemma~\ref{lem:witness}. To restrict to a narrow energy window we need a one-sided bound on local positive operators. For the more general problems of comparing ensembles and approximating energy distributions by Gaussians see \cite{BC,CBGAS}. Product structure and finite range allow us to prove the needed bound also with one exactly specified spin count.
+
+Bauer and Nayak \cite{BN} found numerically that the maximum entanglement over cuts could grow while the median remained bounded. Theorems~\ref{th:rare} and~\ref{th:multiple} give a lower bound on many cuts simultaneously in random-field XXZ chains. It grows as $\log\log N$ and does not determine the leading growth of the maximum. The starting point is a conserved current on the homogeneous chain \cite{ZNP}. We use it to bound the probability of \emph{small} energy transfers, since even a large variance of the transfer could coexist with a high probability of no change.
+
+\paragraph{Can a rare region erase a distant record?}
+A locally entangled region and a thermal avalanche are different physical claims. An avalanche requires the region to bring its neighbors into equilibrium and continue growing \cite{DRHu,Thiery,SLZ}. The lower bound on entanglement inside an interval uses no such assumption. Part~\ref{part:avalanche} compares a boundary reservoir and the finite bath in Quantum Sun. In the latter, the decay of the contacts with distance from the seed is specified in the Hamiltonian. Its analogue in a nearest-neighbor chain would have to be derived.
+
+One way to examine whether a typical bond transmits information about a conserved charge is to follow the distribution of particle number on one side. Numerical work on the entropy of that distribution after a quench has led to different interpretations \cite{KUFS,LB,ACE}. We study two different experiments, a two-time change in the product trace and the distribution in approximate eigenstates. Theorem~\ref{th:simultaneous} connects them. No assumption about the entropy growth of a particular initial vector is involved.

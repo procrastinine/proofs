@@ -1,0 +1,2171 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Metadata for this Lean project, in the Mathlib Initiative format (v0.4). Paths are relative to this directory.
+version: "v0.4"
+
+project:
+  name: "Memory from local correction"
+  description: |
+    This Lean project studies when noisy local updates can preserve classical information.
+    It connects collective readout on a square, clocks built from stable trajectories on a line,
+    and correlations required to store a random message. For open quantum systems it includes
+    estimates on recorded histories, switching, separability and the onset of entanglement breaking.
+  authors: ["The authors"]
+
+sources:
+  - title: "Reliable cellular automata with self-organization (version 1)"
+    id: arXiv:math/0003117v1
+    type: article
+    location: "Section 2.4 and Theorem 2.5."
+    relationship: formalizes
+    note: "Preprint by P. Gács (2000); the journal version is J. Stat. Phys. 103 (2001), 45-267. Cited below as arXiv v1."
+  - title: "Reliable cellular automata with self-organization (version 2)"
+    id: arXiv:math/0003117v2
+    type: article
+    location: "Definitions 2.14 and 2.19, Definition 6.4, Theorems 3.1 to 3.3."
+    relationship: formalizes
+    note: "Revised arXiv version of the same paper by P. Gács. Cited below as arXiv v2."
+  - title: "Reliable computation with cellular automata"
+    id: "J. Comput. System Sci. 32 (1986), 15-78"
+    type: article
+    location: "Section 2 (perturbations, stable trajectories), Theorem 1, Section 4 (Lemma 4.1, the sparsity lemma)."
+    relationship: formalizes
+    note: "Journal paper by P. Gács. Cited below as Gács 1986."
+  - title: "A new version of Toom's proof"
+    id: arXiv:2105.05968v1
+    type: article
+    location: "Section 3 (two-dimensional case) and its lemmas on explanation trees."
+    relationship: formalizes
+    note: "Preprint by P. Gács. The proof of Toom's theorem formalized here. Cited below as Gács-Toom."
+  - title: "Memory from local correction"
+    id: ../manuscript/majority-vote-memory.tex
+    type: article
+    location: "Parts I to VI and VIII. The alignment below uses LaTeX labels in the chapter sources."
+    relationship: formalizes
+    note: "Selected mathematical steps. The statement guide specifies the assumptions and the remaining analytic arguments."
+  - title: "Peierls bounds from Toom contours"
+    id: arXiv:2202.10999v3
+    type: article
+    location: "The bound for NEC majority (constants at line 1543 of the source file SST_revision2.tex)."
+    relationship: formalizes
+    note: "The estimate with their constants follows by a different count under product-bounded noise."
+
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+    note: "Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842."
+
+status:
+  scope: |
+    Lean proves the one-site and collective estimates for Toom's north-east-centre majority,
+    including the stated series bound, the two-dimensional torus estimate, gauge transformations
+    and domination. In one dimension it proves the sparsity estimates and their minimum witness
+    size, the equivalence of the two conditional noise definitions for finite measures, and the
+    passage from deterministic correction to stability. It constructs probability laws of
+    trajectories, the continuous map on configuration laws and invariant measures.
+    GacsTheoremV1, GacsTheorem and Gacs1986Theorem are propositions. Their implications for the
+    positive rates conjecture, and the clock and invariant-law consequences of the 1986 statement,
+    are proved as implications. There is no proof in this project that the required hierarchical
+    rule exists. No unproved proposition has been added as an axiom. The self-organization and
+    long-string results of arXiv v2 and Langevin dynamics are outside scope.
+    The finite quantum results start at matrix entries and operator norms, and include both the
+    recorded history and direct bounds on the final Born mass. The classical power threshold is
+    an equivalence for finite lists of disturbances. The corresponding critical exponent for
+    coherent gates is one, also with a converse. For measured spins in continuous time the
+    formalization starts at the generator on matrix entries. It proves a quantitative comparison
+    between the full readout and a symmetric two-state chain for the static square example.
+    A separate Poisson approximation is uniform even for overlapping domains. The single-time
+    result includes positivity of the evolution and a bound on the time for a majority error.
+    The finite information bound allows all regions at once and a product measurement with a
+    positive lower bound. The qubit results prove a separable expansion in Pauli coordinates and
+    noncancellation of an integrated coefficient. Passing to continuous drives and the approximation
+    bounds for tensor networks is analytic.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Gacs.toom_nec_productBounded
+      file: Gacs/Toom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Toom's theorem for NEC majority on Z^2: there are C and eps0 > 0 such that for 0 <= eps < eps0, every probability law on histories that starts all-true and has product-bounded violations (probability at most eps^|A| that every update of a finite set A is violated) gives probability at most C eps that a site is false, at every site and time."
+    - declaration: Gacs.toom_nec_productBounded_explicit
+      file: Gacs/Toom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The same with C = 4 and eps0 = 1/(2*26^8)."
+    - declaration: Gacs.toom_nec_flip_productBounded_explicit
+      file: Gacs/Toom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "NEC majority followed by negation at selected steps: probability at most 4 eps that the site differs from the fault-free value."
+    - declaration: Gacs.toom_nec_periodTwo_explicit
+      file: Gacs/Toom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The case of negation at every step (fault-free history of period two)."
+    - declaration: Gacs.Toom.nec_exists_violated_set
+      file: Gacs/Toom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Deterministic core: a false site at time t + 1 from an all-true start yields a set of n >= 1 violated updates in the candidate family Cand n (t, i), of at most 2*26^(8(n-1)) elements."
+    - declaration: Gacs.toom_nec_defects_dominated
+      file: Gacs/ToomDomination.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For eps < 1/(2*26^8): a random good/defect field that starts all-good and is written good off a product-bounded random set wherever two NEC inputs are good has defect probability at most 4 eps at every site and time; no measurability assumed."
+    - declaration: Gacs.toom_nec_torus_defects_dominated
+      file: Gacs/ToomTorus.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The same on the torus (Z/m)^2, m >= 2, with defect probability at most 4 eps + 2(t + m - 1) m^2 26^(m-1) eps^ceil(m/12)."
+    - declaration: Gacs.toom_nec_torus_defects_dominated_rpow
+      file: Gacs/ToomTorus.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The torus bound in the form 4 eps + 2(t + m - 1) m^2 (26 eps^(1/12))^(m-1)."
+    - declaration: Gacs.toom_nec_torus_manuscript_form
+      file: Gacs/ToomTorus.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For m >= 4, t >= 0 and eps < 1/(2*104^4), the bound is 50 eps + 48*288^3 t m^2 (288 eps^(1/12))^(m-4)."
+    - declaration: Gacs.violSet_gauge
+      file: Gacs/Gauge.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "pi-gauge lemma: for a step commuting with global negation, the violation set of the gauge-transformed history is the violation set of the flipped step."
+    - declaration: Gacs.necStep_monotone
+      file: Gacs/Monotone.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Monotonicity of NEC majority (used for the domination of a noisy history by the history that writes false on the error set)."
+    - declaration: Gacs.GacsPerturbation.productBounded
+      file: Gacs/ProductBound.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A history law satisfying Gács's perturbation condition (arXiv v2 elementary form) is product-bounded, for a finite alphabet and a probability measure."
+    - declaration: Gacs.Converse.productBounded_not_imp_gacsPerturbation
+      file: Gacs/Converse.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For 0 < eps < 1 there is a law from a deterministic start that is product-bounded and not a perturbation in Gács's sense."
+    - declaration: Gacs.StableTrajectory.gacsPerturbation
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A trajectory stable against product-bounded noise is stable against Gács-perturbation noise."
+    - declaration: Gacs.exists_disjoint_bad_tiles
+      file: Gacs/Sparse.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "If a set is not (k+1)-sparse, two disjoint k-tiles contain non-k-sparse parts of it."
+    - declaration: Gacs.measure_not_sparse_le_closed
+      file: Gacs/SparseProb.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Under the product bound with parameter rho, the probability that the error set restricted to a set inside a k-tile is not k-sparse is at most (2/m^2)(2 w^2 m^2 rho)^(2^k), m = (2T+1)(2P+1)."
+    - declaration: Gacs.measure_not_sparse_le_windows
+      file: Gacs/SparseProb.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The same for a set covered by N k-windows, with the factor 9N."
+    - declaration: Gacs.GacsTheoremV1
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Stated as a proposition, not proved: arXiv v1 Theorem 2.5, literal v1 wording (a rule on Fin n and a one-bit field remembered under perturbations with the v1 conditioning)."
+    - declaration: Gacs.GacsTheorem
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The remembering statement with the v2 elementary condition is equivalent to GacsTheoremV1. Neither existence statement is proved."
+    - declaration: Gacs.Gacs1986Theorem
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Stated as a proposition, not proved: Gács 1986 Theorem 1 (two stable trajectories of a radius-1 rule on Fin n that differ everywhere, with product-bounded noise)."
+    - declaration: Gacs.PositiveRatesConjecture
+      file: Gacs/Statements.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Stated as a proposition, not proved: every noisy nearest-neighbour probabilistic cellular automaton on Z with a finite alphabet is ergodic."
+    - declaration: Gacs.GacsPerturbation.fullPast
+      file: Gacs/Conditional.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Simultaneous faults at finitely many sites obey the product inequality on every event through the input row, for finite measures on a finite alphabet."
+    - declaration: Gacs.gacsPerturbation_iff_v1
+      file: Gacs/Conditional.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The two printed perturbation conditions are equivalent for finite measures on a finite alphabet."
+    - declaration: Gacs.GacsTheoremV1.toV2
+      file: Gacs/Conditional.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The two formulations of the remembering statement imply each other, using also GacsTheorem.toV1."
+    - declaration: Gacs.PCA.trajectory
+      file: Gacs/PCALaw.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Independent random tables generate a trajectory law of a finite alphabet probabilistic cellular automaton from any initial distribution."
+    - declaration: Gacs.PCA.perturbation
+      file: Gacs/PCALaw.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A bound on the one-site probability of disagreeing with a deterministic rule gives the conditional perturbation bound for the constructed law."
+    - declaration: Gacs.RemembersV1.noisy_not_ergodic
+      file: Gacs/PositiveRates.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A rule remembering a Boolean field gives a positive-rates transition matrix that is not ergodic."
+    - declaration: Gacs.gacs_refutes_positive_rates
+      file: Gacs/PositiveRates.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Proves GacsRefutesPositiveRates, the implication from GacsTheorem to the negation of PositiveRatesConjecture."
+    - declaration: Gacs.Registers.follow_productBounded
+      file: Gacs/Registers.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Following a register through a permutation preserves the product bound with the same parameter."
+    - declaration: Gacs.Registers.cyclic_word
+      file: Gacs/Registers.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Two stable trajectories differing everywhere give any cyclic word w, read as w(-n) after 2n updates."
+    - declaration: Gacs.Registers.clocks_of_gacs1986
+      file: Gacs/Registers.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Assuming Gacs1986Theorem, for every positive period there is a finite-alphabet rule for all words of that period."
+    - declaration: Gacs.Gacs1986Theorem.remembers
+      file: Gacs/Registers.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The 1986 statement implies GacsTheorem by comparing two registers."
+    - declaration: Gacs.Gacs1986Theorem.refutes
+      file: Gacs/PositiveRates.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The 1986 statement implies the negation of the positive rates conjecture."
+    - declaration: Gacs.PCA.invariant_exists
+      file: Gacs/Stationary.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Given a starting law, one-step evolution on configuration laws has a fixed point."
+    - declaration: Gacs.PCA.periodic_limit
+      file: Gacs/Stationary.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Cesàro averaging gives a law fixed by the kth iterate that preserves uniform bounds on clopen events at each residue."
+    - declaration: Gacs.RemembersV1.two_invariant
+      file: Gacs/Stationary.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Given a rule remembering a bit, there is a probabilistic cellular automaton with positive rates and two distinct invariant laws."
+    - declaration: Gacs.Gacs1986Theorem.two_invariant
+      file: Gacs/Stationary.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Derives the same two-law conclusion from Gacs1986Theorem."
+    - declaration: Gacs.Gacs1986Theorem.periodic_laws
+      file: Gacs/Stationary.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Assuming Gacs1986Theorem, one positive-rates rule for each p admits every p-letter Boolean word with site error at most 1/4 under the two-step map. One orbit has least period p."
+    - declaration: Gacs.measure_not_sparse_lt_exponent
+      file: Gacs/SparseProb.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The strict printed exponent at positive levels, for positive rho with (2 w^2 m^2)^4 rho <= 1."
+    - declaration: Gacs.exists_minimal_obstruction
+      file: Gacs/SparseSharp.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For P >= 5 a single time slice in each k-window can hold exactly 2^k faults that violate k-sparsity."
+    - declaration: Gacs.card_ge_of_not_sparse
+      file: Gacs/SparseSharp.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Every finite set failing k-sparsity in a k-window has at least 2^k points."
+    - declaration: Gacs.exists_product_sparsity_lower
+      file: Gacs/SparseSharp.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A law satisfying the product bound achieves failure probability rho^(2^k) in a window, including equality with rho at level zero."
+    - declaration: Gacs.measure_bad_scale_le
+      file: Gacs/Descent.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At most 72 N w^2 rho for the union over all levels with N fixed windows per level and 2 w^2 m^2 rho <= 1/2."
+    - declaration: Gacs.SparseDescent.stable
+      file: Gacs/Descent.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A deterministic descent implication with fixed window covers gives uniform stability of a trajectory."
+    - declaration: Gacs.StableTrajectory.advance
+      file: Gacs/Descent.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Advancing a stable trajectory one step preserves its stability."
+    - declaration: Gacs.HierarchicalRule.gacs
+      file: Gacs/Descent.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The deterministic hypothesis HierarchicalRule implies Gacs1986Theorem. The construction of such a rule is open in Lean."
+    - declaration: Gacs.HierarchicalRule.refutes
+      file: Gacs/Descent.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The deterministic hypothesis implies the negation of the positive rates conjecture."
+    - declaration: Gacs.Toom.card_treeCand_le
+      file: Gacs/ToomCount.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For n+1 marks there are at most 2*104^(4n) candidate sets in the count using rooted trees."
+    - declaration: Gacs.toom_nec_quadratic
+      file: Gacs/ToomCount.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Under domination, the defect probability is at most eps (1 + 4*104^4 eps) for 0 <= eps <= 1/(2*104^4)."
+    - declaration: Gacs.toom_nec_quadratic_explicit
+      file: Gacs/ToomCount.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The same bound under product-bounded violations of NEC majority."
+    - declaration: Gacs.toom_nec_series
+      file: Gacs/ToomCount.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Proves ToomNECProductBounded on the full range eps < 3^-21 by bounding the quadratic correction by the first term of the series."
+    - declaration: Gacs.toom_nec_torus_gacs_form
+      file: Gacs/ToomTorus.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For m >= 2, t >= 0 and eps < 1/(2*104^4), the probability of a defect is at most 48 eps + 24 t m^2 (288 eps^(1/12))^m."
+    - declaration: Gacs.toom_nec_torus_probe_majority
+      file: Gacs/Collective.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For m >= 2, eps <= 52^-12 and any probe selecting one site per column, the probability of at least half defects at t+1 is at most (199/200)^m + (t+m) m^2 2^-m."
+    - declaration: Gacs.toom_nec_torus_majority
+      file: Gacs/Collective.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "On the full torus the bound at t+1 is m (199/200)^m + (t+m) m^2 2^-m."
+    - declaration: Gacs.toom_nec_torus_majority_until
+      file: Gacs/Collective.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "All rows and the entire torus through time H have a common failure bound H m (199/200)^m + (H+m) m^2 2^-m. Ties count as failures."
+    - declaration: Gacs.Hybrid.Expansion.weighted
+      file: Gacs/Hybrid.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Stopping at the first difference incident to one required test gives a product of inverse test weights for the amplitude."
+    - declaration: Gacs.Hybrid.born_apply
+      file: Gacs/Born.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Mass of a label event is the squared norm after selecting its coefficients."
+    - declaration: Gacs.Hybrid.Wiring.correct
+      file: Gacs/Wiring.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A path whose entries near an update are ideal has the prescribed comparison in the recorded history."
+    - declaration: Gacs.Hybrid.Experiment.productBounded
+      file: Gacs/Quantum.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The Born law has a product bound of parameter z to the power -2 when the test budget holds."
+    - declaration: Gacs.Hybrid.Experiment.local_budget
+      file: Gacs/QuantumLocal.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A per-site and per-stage weighted cost bound implies the test budget, with explicit input and reader counts."
+    - declaration: Gacs.Hybrid.Experiment.majority
+      file: Gacs/QuantumReadout.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Full-array majority error for a two-bank circuit at a specified step."
+    - declaration: Gacs.Hybrid.Experiment.majority_until
+      file: Gacs/QuantumReadout.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Joint Born bound for all rows and full arrays through a prescribed horizon."
+    - declaration: Gacs.Hybrid.clock_output
+      file: Gacs/QuantumReadout.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Given Gacs1986Theorem, for each period a rule, starts and a decoder achieve a prescribed error in the output of all sufficiently weakly perturbed circuits."
+    - declaration: Gacs.Hybrid.RecordBound.multiscale
+      file: Gacs/Resolution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For each possible set of tests, change resolution with the incidence cap and sum the costs of operations in the current size class."
+    - declaration: Gacs.Hybrid.Experiment.multiscale_output
+      file: Gacs/QuantumResolution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The expansion bound for an event on the output of a two-bank circuit."
+    - declaration: Gacs.Toom.walkCover_covers
+      file: Gacs/WalkCover.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Each walk of L steps is contained in a region determined by retaining one point every R steps."
+    - declaration: Gacs.Hybrid.Power.record_estimate
+      file: Gacs/PowerOutput.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Sum over size groups of Toom explanations using a power tail."
+    - declaration: Gacs.Hybrid.Power.site_threshold
+      file: Gacs/PowerThreshold.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An amplitude expansion alone suffices for uniform stability at powers above two."
+    - declaration: Gacs.Bursts.stable
+      file: Gacs/BurstLaw.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The upper bound applies to arbitrary finite lists of bursts satisfying a product bound on their activations."
+    - declaration: Gacs.Bursts.Cross.unstable
+      file: Gacs/BurstCross.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At any power at most two, independent resets on crossing segments have arbitrarily small intensity and can force a prescribed error probability below one."
+    - declaration: Gacs.Bursts.stable_iff
+      file: Gacs/BurstCross.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Uniform single-site stability under the burst tail holds exactly at powers above two."
+    - declaration: Gacs.Hybrid.Circuit.compare
+      file: Gacs/Diagonal.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Two separate charges on a diagonal observable for a change of a single contraction."
+    - declaration: Gacs.Smooth.Form.combine_pays
+      file: Gacs/SoftMaximum.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A bound on each child at one slope passes through a logarithmic sum of exponentials at any smaller positive slope."
+    - declaration: Gacs.Smooth.Cover.tree
+      file: Gacs/ScoreTree.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Smoothing with a sequence of covers and accumulating the entropy costs."
+    - declaration: Gacs.Smooth.Scores.witness
+      file: Gacs/ScoreCircuit.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The squared output norm on a union of high-score events is bounded by the entropy and maximum accumulated payment on one witness."
+    - declaration: Gacs.Hybrid.Wiring.flags_next
+      file: Gacs/CutBits.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The update discrepancy of a changing basis label can change only at gates incident to that update."
+    - declaration: Gacs.Hybrid.Experiment.score_bound
+      file: Gacs/CutScores.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The diagonal score bound specialized to actual counts of violated updates."
+    - declaration: Gacs.Hybrid.Coherent.total
+      file: Gacs/CoherentCost.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The total charge to one walk, including its regions at all resolutions."
+    - declaration: Gacs.Hybrid.Coherent.dense
+      file: Gacs/CoherentWalk.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A summable estimate on the output amplitude for the presence of a walk with many violations."
+    - declaration: Gacs.Hybrid.Coherent.site_threshold
+      file: Gacs/CoherentThreshold.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At every power greater than one, a small enough per-site and per-stage gate cost gives uniformly small single-site error in NEC circuits."
+    - declaration: Gacs.Hybrid.Pulses.failure
+      file: Gacs/FirstPulse.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An exact sequence of coherent rotations gives a lower bound in terms of the sum of squared sines."
+    - declaration: Gacs.Hybrid.PulsePlan.tail
+      file: Gacs/PulsePlan.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A simultaneous reset in a coherent branch of a schedule obeys the site bound from its actual gate costs."
+    - declaration: Gacs.Hybrid.Coherent.Crosses.failure
+      file: Gacs/PulseCross.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At J scales a diagonal family of crosses gives error at least 1-exp(-J(θ/32)²)."
+    - declaration: Gacs.Hybrid.Coherent.unstable
+      file: Gacs/PulseCross.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A finite schedule with arbitrarily small strength can make a specified readout wrong with probability arbitrarily close to one when the power is at most one."
+    - declaration: Gacs.Hybrid.Coherent.stable_iff
+      file: Gacs/PulseCross.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Uniform single-site reliability in the two-bank circuit class holds exactly for powers above one."
+    - declaration: Gacs.Readout.residual_bound
+      file: Gacs/WeightedFlow.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A shifted column bound controls the error of an approximate solution in a weighted sum of absolute values."
+    - declaration: Gacs.Readout.flips_le
+      file: Gacs/FlipRates.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The loss of a coherence at a read compensates for toggling a difference with a Hamiltonian flip."
+    - declaration: Gacs.Readout.Model.column_bound
+      file: Gacs/FlipDynamics.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The growth constant for the shifted generator is at most four times the effective switching rate."
+    - declaration: Gacs.Readout.Model.passage
+      file: Gacs/Passage.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Induction on a decreasing rank solves a classical Poisson equation from a function with negative drift."
+    - declaration: Gacs.Readout.Model.log_passage
+      file: Gacs/LogPassage.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Multiplicative drift gives a logarithmic bound on the occupation before correction."
+    - declaration: Gacs.Readout.Model.slow_state
+      file: Gacs/SwitchCorrection.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A diagonal correction and one layer of coherences approximate an ordered phase with a residual quadratic in the switching rate."
+    - declaration: Gacs.Readout.Model.switching
+      file: Gacs/Switching.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A finite-time bound on switching for two phases, with either a return or an absorbing phase after the second flip."
+    - declaration: Gacs.Readout.Spins.loss_ge
+      file: Gacs/MeasuredSpins.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Private cells guarantee a read rate at least the number of terms specifying the difference."
+    - declaration: Gacs.Readout.Spins.lift_generator
+      file: Gacs/SpinEntries.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The generator on parity sectors intertwines with the full generator on matrix entries."
+    - declaration: Gacs.Readout.Spins.switching
+      file: Gacs/SpinEntries.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The switching estimate for the exact exponential of the density-matrix generator under one-flip classical hypotheses."
+    - declaration: Gacs.Readout.Square.reads
+      file: Gacs/CrossTorus.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The read rate of each single cross on the square torus is exactly 4m-4."
+    - declaration: Gacs.Readout.Square.recover
+      file: Gacs/CrossDrift.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Starting with one cross, the classical corrector has norm at most twice 36m."
+    - declaration: Gacs.Readout.Square.switching
+      file: Gacs/CrossSwitch.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Quantitative comparison of the complete diagonal for the measured square torus with a two-state chain."
+    - declaration: Gacs.Readout.Square.scaled
+      file: Gacs/CrossSwitch.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Error at time s divided by the switching rate is at most 228 m h² exp(4s)."
+    - declaration: Gacs.Readout.Square.switched
+      file: Gacs/CrossSwitch.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The comparison in particular bounds the probability of complete conversion."
+    - declaration: Gacs.Readout.Square.switching_limit
+      file: Gacs/CrossSwitch.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Convergence of the joint spin readout on the switching scale whenever m h² tends to zero."
+    - declaration: Gacs.Readout.Square.power_limit
+      file: Gacs/CrossSwitch.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For h=c m^(-p), p>1/2, the entire diagonal converges on the inverse-rate time scale."
+    - declaration: Gacs.Readout.positive_evolution
+      file: Gacs/PositiveFlow.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A shifted positive perturbation implies preservation of the cone under the exponential."
+    - declaration: Gacs.Readout.positive_master
+      file: Gacs/KrausFlow.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A master equation on pairs preserves every real functional nonnegative on rank one projectors."
+    - declaration: Gacs.Readout.master_nonneg
+      file: Gacs/OutputLaw.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Every diagonal entry from a basis input is real and nonnegative."
+    - declaration: Gacs.Readout.Spins.master_eq
+      file: Gacs/SpinLaw.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The equation on pairs is the sum over outcomes of a measured update and a commutator."
+    - declaration: Gacs.Readout.Spins.law
+      file: Gacs/SpinLaw.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The full diagonal from a basis input is a probability law."
+    - declaration: Gacs.Readout.pullback_bound
+      file: Gacs/BackwardBound.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A maximum principle at the input to a semigroup bounds the future norm of an observation."
+    - declaration: Gacs.Readout.depth_bound
+      file: Gacs/ReturnWeight.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Until a return to the diagonal two or more flips have weight of order h squared divided by the read rate squared."
+    - declaration: Gacs.Readout.Spins.future
+      file: Gacs/ReturnWeight.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Bounds the whole diagonal uniformly in the observation time from any superposition of differences."
+    - declaration: Gacs.Readout.compare
+      file: Gacs/Interpolate.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A time interpolation of two evolutions with an affine bound on the instantaneous error."
+    - declaration: Gacs.Readout.Model.classical_law
+      file: Gacs/ClassicalFlow.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Probability law of two families of classical updates at rates one and a."
+    - declaration: Gacs.Readout.Model.error_atom
+      file: Gacs/AgeCorrection.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Exact error of the Poisson comparison on an arbitrary initial string."
+    - declaration: Gacs.Readout.Model.price_error
+      file: Gacs/ActiveCost.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The error is bounded by a constant plus a multiple of the number of sensitive active clocks."
+    - declaration: Gacs.Readout.Model.Activity.growth
+      file: Gacs/PoissonFlow.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "With a suitable potential the expected activity grows at most linearly."
+    - declaration: Gacs.Readout.Spins.poisson
+      file: Gacs/PoissonFlow.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Comparison for a spin system with bounded activity, allowing overlapping domains."
+    - declaration: Gacs.Readout.Square.arms_bound
+      file: Gacs/CrossIncidence.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A cross affects at most twice the side of the torus."
+    - declaration: Gacs.Readout.Square.all_loss
+      file: Gacs/CrossIncidence.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Every nonempty difference is detected at rate at least the side of the torus."
+    - declaration: Gacs.Readout.Square.perimeter_write
+      file: Gacs/InterfaceLength.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A majority write never increases the number of disagreeing directed bonds."
+    - declaration: Gacs.Readout.Square.activity
+      file: Gacs/InterfaceLength.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The perimeter controls the activity in the square example."
+    - declaration: Gacs.Readout.Square.poisson
+      file: Gacs/PoissonTorus.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A finite comparison of the full quantum readout to independent Poisson flips and classical correction."
+    - declaration: Gacs.Readout.Square.scaled_poisson
+      file: Gacs/PoissonTorus.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At time s divided by the switching rate the error is at most (1+5s+96s squared) divided by m."
+    - declaration: Gacs.Readout.Square.poisson_limit
+      file: Gacs/PoissonTorus.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Convergence to the classical array process on the inverse rate scale for any strengths in (0,1/4]."
+    - declaration: Gacs.Readout.Square.fails_iff
+      file: Gacs/EarlyMajority.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Failure is exactly the majority event on the correctness string, including ties."
+    - declaration: Gacs.Readout.Square.early
+      file: Gacs/EarlyMajority.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Finite bound on the probability of a wrong majority."
+    - declaration: Gacs.Readout.Square.early_simple
+      file: Gacs/EarlyMajority.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At time t the probability is at most (1+15 times the switching rate times t squared) divided by m."
+    - declaration: Gacs.Readout.Square.early_limit
+      file: Gacs/EarlyMajority.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The majority error goes to zero when the rate times t squared divided by the side goes to zero."
+    - declaration: Gacs.LocalWeights.Control.deletion
+      file: Gacs/LocalWeights.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Deleting any one term changes the signed sum by at most its local relative cost."
+    - declaration: Gacs.LocalWeights.Footprints.compare
+      file: Gacs/Footprints.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Two expansions agreeing off one spin differ by a factor at most exp(4δ) under a per-spin budget."
+    - declaration: Gacs.LocalWeights.Response.admissible
+      file: Gacs/SiteResponse.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Normalized spin responses produce factorizable weights with a support bound."
+    - declaration: Gacs.LocalWeights.ArrayCircuit.expansion
+      file: Gacs/SiteCircuit.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Exact signed expansion of a real linear circuit on product inputs."
+    - declaration: Gacs.LocalWeights.ArrayCircuit.Read.positive
+      file: Gacs/SiteCircuit.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A product read of the whole circuit is positive under single-spin margins and norm bounds."
+    - declaration: Gacs.LocalWeights.ArrayCircuit.Read.change_one
+      file: Gacs/SiteCircuit.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Cross-multiplied distortion estimate for two terminal effects at one spin."
+    - declaration: Gacs.LocalWeights.ArrayCircuit.Read.compare
+      file: Gacs/ConditionalRead.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A normalized read conditioned on the preceding branch has a two-sided comparison to the unperturbed local law."
+    - declaration: Gacs.LocalWeights.Frame.joint
+      file: Gacs/MeasurePrepare.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Reconstruction of the channel on a joint input with any real reference space."
+    - declaration: Gacs.LocalWeights.Frame.Branches.stochastic
+      file: Gacs/MeasurePrepare.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Trace preservation and the branch circuits give a stochastic coordinate matrix."
+    - declaration: Gacs.LocalWeights.Frame.Branches.separable
+      file: Gacs/MeasurePrepare.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The output with a reference belongs to the cone generated by prepared products and positive reference states under the measurement hypotheses."
+    - declaration: Gacs.LocalWeights.Control.cone_deletion
+      file: Gacs/ConeWeights.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Two-sided deletion bound in a pointed cone for locally replaceable contributions."
+    - declaration: Gacs.LocalWeights.Interaction.sum_mem
+      file: Gacs/ExponentialOrder.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A per-spin exponential cost with slack implies membership of the full sum in the cone."
+    - declaration: Gacs.Depolarization.remove_set
+      file: Gacs/SpinProjection.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Loss under removal of a set of sites is bounded by the sum of the separate losses."
+    - declaration: Gacs.Depolarization.Turn.crossing
+      file: Gacs/SpinBoundary.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A skew interaction couples two orthogonal projection differences."
+    - declaration: Gacs.Depolarization.derivative
+      file: Gacs/SpinBoundary.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Exact derivative of each partial energy under the coefficient equation."
+    - declaration: Gacs.Depolarization.Peak.rate_scaled
+      file: Gacs/SpinEnvelope.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At a maximizing set the interaction is absorbed by depolarization under the pointwise weighted budget."
+    - declaration: Gacs.Depolarization.smoothing
+      file: Gacs/PartialTraces.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Simultaneous time-dependent bound on all partial Hilbert-Schmidt norms of the string coefficients."
+    - declaration: Gacs.Depolarization.after_log
+      file: Gacs/PartialTraces.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A size-independent bound at logarithmic time when the initial prefactor is uniform."
+    - declaration: Gacs.Feedback.Coupling.norm_le
+      file: Gacs/MatchedRead.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Equality of sector masses makes the sum of conditional rank-one maps a contraction."
+    - declaration: Gacs.Feedback.Coupling.local_read
+      file: Gacs/LocalRead.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The map extended by the identity on exterior variables transports every restricted amplitude in both directions."
+    - declaration: Gacs.Feedback.turn_cost
+      file: Gacs/LabelDrive.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A single coupling to the blank label has real Euclidean operator norm at most one."
+    - declaration: Gacs.Feedback.skew
+      file: Gacs/LabelDrive.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Skew symmetry of each real generator term."
+    - declaration: Gacs.Feedback.solves
+      file: Gacs/PartialRotation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Exact differential equation with angular speed equal to the coupling times the square root of the number of alternatives."
+    - declaration: Gacs.Feedback.continuation
+      file: Gacs/PartialRotation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Uniqueness of the solution between measurements."
+    - declaration: Gacs.Feedback.branch
+      file: Gacs/ReadSequence.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A sequence of refining reads leaves each branch equal to the restriction of the evolving labelled state."
+    - declaration: Gacs.Feedback.total_probability
+      file: Gacs/ReadSequence.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Total probability of a nonzero label after summing the final orthogonal sectors."
+    - declaration: Gacs.Feedback.tested
+      file: Gacs/ReadSequence.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Exact joint law of the nonzero label and the original values, summed over the final sectors."
+    - declaration: Gacs.Feedback.Mask.repeated
+      file: Gacs/MaskUniform.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Independent pieces with k-wise uniform colours and a family of masks with shared randomness give order 2k plus 1."
+    - declaration: Gacs.Feedback.Mask.small_source
+      file: Gacs/MaskSource.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A uniform law on small coordinate sets with a specified atom of inverse polynomial probability."
+    - declaration: Gacs.Feedback.Paths.crossing
+      file: Gacs/DirectedPaths.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A reversal of transverse order forces two directed paths to meet."
+    - declaration: Gacs.Feedback.Paths.wedge
+      file: Gacs/DirectedPaths.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A path starting between two converging paths meets one of them."
+    - declaration: Gacs.Feedback.Paths.Barrier.forced
+      file: Gacs/DirectedPaths.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Two families of paths of opposite transverse slope in the cover bound the length of an avoiding path."
+    - declaration: Gacs.Detection.recorded
+      file: Gacs/FirstDetection.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Continuous amplitude integral up to the first detections with the final counts as weights."
+    - declaration: Gacs.Detection.drift
+      file: Gacs/DetectionHazard.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The drift of a discounted mass under the forward equation with multiple simultaneous completions."
+    - declaration: Gacs.Detection.Run.waiting
+      file: Gacs/DetectionWindows.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Exponential moment for a finite sequence of continuous windows, reads and contractions."
+    - declaration: Gacs.Detection.first_reads
+      file: Gacs/DetectionIntegral.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Joint count estimate from the support of the amplitudes and the sector equations at fixed insertion times."
+    - declaration: Gacs.Detection.expansion
+      file: Gacs/DetectionSeries.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Summation of a convergent expansion over the insertion multiplicities, including the multiple-insertion remainder."
+    - declaration: Gacs.Growth.clean_blocks
+      file: Gacs/ProtectedGrowth.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Chance of at least one success among a random number of clean blocks."
+    - declaration: Gacs.Growth.persistent
+      file: Gacs/ProtectedGrowth.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A conditional lower probability to advance bounds the chance of failing to finish a prescribed path."
+    - declaration: Gacs.Growth.Pulse.protect
+      file: Gacs/ProtectedLine.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Arbitrary sequences of north-east-centre updates and changes restricted to initial zeros preserve a line and its occupied segments."
+    - declaration: Gacs.Growth.PulseStep.fills
+      file: Gacs/LineReadout.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Probability of even one remaining zero on a square torus from a protected column."
+    - declaration: Gacs.Detection.Generator.weighted_norm
+      file: Gacs/MarkedCost.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A norm bound for a skew generator with weights constant on its blocks."
+    - declaration: Gacs.Detection.Cut.joint
+      file: Gacs/MarkedProduct.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Multiplicative drift bound for disjoint groups of arbitrary size."
+    - declaration: Gacs.Detection.moments
+      file: Gacs/MarkedFlow.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Counting all failures simultaneously given the absolutely continuous evolution equation integrated over records."
+    - declaration: Gacs.Detection.Generator.interaction
+      file: Gacs/MarkedOverlap.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Contribution of an interaction from the excess upon clearing and a bound for the ratio of excess to count."
+    - declaration: Gacs.Detection.clearing
+      file: Gacs/MarkedOverlap.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Loss at a shared mark from a monotone supporting functional."
+    - declaration: Gacs.Feedback.Coupling.gram
+      file: Gacs/CommonRotation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A single orthogonal coupling on all columns with equal pairwise inner products."
+    - declaration: Gacs.Feedback.Snapshot.overlap
+      file: Gacs/FixedRead.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Inner product on a pair of snapshots with the original letters retained in duplicates."
+    - declaration: Gacs.Feedback.Snapshot.common
+      file: Gacs/FixedRead.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "One coupling for all possible snapshots if the laws agree on pairwise unions of read sets."
+    - declaration: Gacs.Feedback.Snapshot.fixed
+      file: Gacs/FixedDrive.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The vector at the last read for the same generator on every schedule in a family, with overwrites."
+    - declaration: Gacs.Erasure.log_sum
+      file: Gacs/RelativeEntropy.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Log-sum inequality on finite weights with absolute continuity."
+    - declaration: Gacs.Erasure.exchangeable
+      file: Gacs/Erasure.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "One-site loss implies contraction of the mean information retained by exchangeable thinning."
+    - declaration: Gacs.Erasure.independent
+      file: Gacs/Erasure.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Independent input erasures and their exact finite weights."
+    - declaration: Gacs.Erasure.contract
+      file: Gacs/ErasedChannel.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Contraction by a random map ignoring the erased inputs."
+    - declaration: Gacs.Erasure.Tensorizes.factors
+      file: Gacs/MarginalEntropy.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A full one-site inequality implies the inequalities for all marginals, by a lift."
+    - declaration: Gacs.Erasure.kernel_bound
+      file: Gacs/ErasedKernel.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Conditional stochastic updates after erasures."
+    - declaration: Gacs.Erasure.Incidence.retained
+      file: Gacs/IncidenceCoins.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The exact retained-set law for overlapping neighbourhoods."
+    - declaration: Gacs.Erasure.Incidence.reconstruct
+      file: Gacs/PositiveUpdate.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Averaging over the incidence coins recovers the original transition."
+    - declaration: Gacs.Erasure.Incidence.contract
+      file: Gacs/PositiveUpdate.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Relative entropy contraction for a parallel update with a local minorization."
+    - declaration: Gacs.Erasure.Incidence.Positive.decay
+      file: Gacs/FiniteMixing.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Uniform exponential entropy decay to a stationary law satisfying the full one-site inequality."
+    - declaration: Gacs.Erasure.chain
+      file: Gacs/EntropyChain.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Entropy of a statistic plus divergence to the lift with that statistic."
+    - declaration: Gacs.Erasure.product_tensorizes
+      file: Gacs/ProductEntropy.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The full one-site inequality with constant one for every product reference."
+    - declaration: Gacs.Erasure.variation_sq
+      file: Gacs/Variation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Squared total variation is at most the relative entropy."
+    - declaration: Gacs.Erasure.Incidence.Positive.tv
+      file: Gacs/PositiveMixing.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Uniform total variation bound from arbitrary starts under a stationary entropy inequality."
+    - declaration: Gacs.Erasure.Incidence.Positive.product_tv
+      file: Gacs/PositiveMixing.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Finite mixing bound for a positive PCA with stationary product law."
+    - declaration: Gacs.Erasure.information_after
+      file: Gacs/Information.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An input label can only lose information under a stochastic map."
+    - declaration: Gacs.Erasure.spatial_bound
+      file: Gacs/SpatialInformation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Sum of two observation informations compared to the full message information and the spatial mutual information."
+    - declaration: Gacs.Erasure.spent
+      file: Gacs/ErasureBudget.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Conditional information lost on a group of branches that can read only the exterior."
+    - declaration: Gacs.Erasure.budget
+      file: Gacs/ErasureBudget.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Summation of the information cost for changing observation regions."
+    - declaration: Gacs.Erasure.Incidence.erased_mass
+      file: Gacs/SpatialPCA.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Exact weight of an erasure event for a prescribed set."
+    - declaration: Gacs.Erasure.Incidence.Positive.storage
+      file: Gacs/SpatialPCA.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Total cost for a positive parallel update on a finite lattice."
+    - declaration: Gacs.Erasure.Bits.readable
+      file: Gacs/BinaryRate.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Information from a decoder of fair bits with arbitrary correlated errors."
+    - declaration: Gacs.Erasure.Incidence.Positive.rare
+      file: Gacs/SpatialCost.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Number of observations with small spatial mutual information."
+    - declaration: Gacs.Erasure.Incidence.Positive.lifetime
+      file: Gacs/SpatialCost.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Lifetime bound given a local decoder and a bound on information across a cut."
+    - declaration: Gacs.Correlation.hs_le_rank
+      file: Gacs/RankNorm.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A contraction has squared Hilbert-Schmidt norm at most the ordinary matrix rank."
+    - declaration: Gacs.Correlation.link_rank
+      file: Gacs/CorrelationGram.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The normalized correlation matrix bound from two normalized families."
+    - declaration: Gacs.Correlation.overlap_log
+      file: Gacs/CorrelationEntropy.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Two scalar entropy inequalities for a weighted spectral diagonal."
+    - declaration: Gacs.Correlation.gram_bound
+      file: Gacs/CorrelationTrace.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Weighted diagonal square bounded by the weighted square of the full matrix."
+    - declaration: Gacs.Correlation.diagonal_le_rank
+      file: Gacs/CorrelationBound.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Comparison to the ordinary rank after rearranging indices."
+    - declaration: Gacs.Correlation.FullSpectra.information
+      file: Gacs/CorrelationSupport.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Information estimate on the supports of singular and nonsingular spectral data."
+    - declaration: Gacs.Correlation.rank_change
+      file: Gacs/MarginalMatrix.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Rank after a change of product bases."
+    - declaration: Gacs.Correlation.purify
+      file: Gacs/DensitySpectrum.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Spectral purification with specified Gram matrices."
+    - declaration: Gacs.Correlation.mutual_le_log_rank
+      file: Gacs/QuantumRank.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Von Neumann mutual information is at most log operator Schmidt rank for any finite density matrix."
+    - declaration: Gacs.Correlation.mutual_le_bond
+      file: Gacs/QuantumRank.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Bound from an explicit sum of products with arbitrary complex factors."
+    - declaration: Gacs.Fault.Tests.weighted_map
+      file: Gacs/FaultBudget.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A bound for subprobability laws, extended by the ideal state."
+    - declaration: Gacs.Fault.value_product
+      file: Gacs/FaultProduct.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The largest expected product of nonnegative tests on a finite space."
+    - declaration: Gacs.Fault.conditional_product
+      file: Gacs/FaultGame.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An exact product for the optimal joint conditional policy, simultaneous for all starts."
+    - declaration: Gacs.Fault.conditional_bound
+      file: Gacs/FaultGame.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Joint costs from individual guarantees against all admissible transition kernels."
+    - declaration: Gacs.Predictable.Plan.normalized
+      file: Gacs/PredictableTests.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Conditional expectation of the product with predictable stakes."
+    - declaration: Gacs.Predictable.Plan.anytime
+      file: Gacs/PredictableMaximum.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Maximal inequality at arbitrary, possibly unbounded times."
+    - declaration: Gacs.GacsPerturbation.adaptive
+      file: Gacs/AdaptiveSites.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At least k faults before any correct selected update, under adaptive site selection on the infinite line."
+    - declaration: Gacs.Predictable.Example.random_price
+      file: Gacs/StoppingExample.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A conditional price cannot in general be moved outside the expectation."
+    - declaration: Gacs.Predictable.Example.selection
+      file: Gacs/StoppingExample.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A terminal sum of products can undercharge a union chosen on the basis of earlier successes."
+    - declaration: Gacs.Fault.Allocation.bound
+      file: Gacs/PredictableAllocation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Charging for every alternative before revealing each outcome."
+    - declaration: Gacs.Retry.exponential
+      file: Gacs/Retries.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Lower tail of the number of successful attempts of unequal lengths."
+    - declaration: Gacs.Retry.Protocol.bound
+      file: Gacs/RetryProtocol.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Simultaneous shortfalls of interleaved attempts compared to independent lower tails."
+    - declaration: Gacs.LocalWeights.Control.inCone_of_separated
+      file: Gacs/Deletion.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Common induction on optional disturbances for scalar and ordered vector estimates."
+    - declaration: Gacs.LocalWeights.Control.Operator.controlled
+      file: Gacs/OperatorWeights.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Control of a self-adjoint expansion including forced insertions."
+    - declaration: Gacs.LocalWeights.Control.Operator.lower
+      file: Gacs/OperatorWeights.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Strict lower comparison with the identity."
+    - declaration: Gacs.LocalWeights.Footprints.compare_region
+      file: Gacs/OperatorRatio.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Order comparison after changing the readout on a finite region."
+    - declaration: Gacs.LocalWeights.Tilt.posterior
+      file: Gacs/PosteriorOrder.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An order bound for specified errors after a tilted measurement."
+    - declaration: Gacs.LocalWeights.Tilt.conditioned
+      file: Gacs/PosteriorOrder.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Comparison on any finite purification."
+    - declaration: Gacs.LocalWeights.SpinFactors.operator
+      file: Gacs/SpinOperators.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A sufficient condition for an operator expansion using commuting factors at different sites."
+    - declaration: Gacs.LocalWeights.ArrayCircuit.OperatorRead.lower
+      file: Gacs/OperatorCircuit.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A direct lower bound for a reading of a finite array of linear maps."
+    - declaration: Gacs.Hybrid.Input.part_le
+      file: Gacs/UncertainInput.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Bound on a component with specified input disagreements."
+    - declaration: Gacs.Hybrid.Circuit.from_record
+      file: Gacs/ConditionalGate.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Fault estimate on a gate array with an uncertain input state."
+    - declaration: Gacs.LocalWeights.Tilt.input_bound
+      file: Gacs/RecordInput.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The posterior estimate supplies the input bounds on a coherent branch."
+    - declaration: Gacs.Bath.Profiles.posterior
+      file: Gacs/BathBudget.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An unbounded sum of probe strengths can make a conditional flag probability arbitrarily close to one."
+    - declaration: Gacs.Bath.lp_unbounded
+      file: Gacs/BathBudget.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Profiles bounded in any finite power greater than one allow unbounded sums."
+    - declaration: Gacs.Critical.first_valid
+      file: Gacs/QubitFrame.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The first vector of each pair belongs to the Bloch ball."
+    - declaration: Gacs.Critical.second_valid
+      file: Gacs/QubitFrame.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The tilted second vector belongs to the Bloch ball."
+    - declaration: Gacs.Critical.reference
+      file: Gacs/QubitFrame.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Uniform coefficients at the reference depolarizing channel."
+    - declaration: Gacs.Critical.reconstruct
+      file: Gacs/QubitReconstruction.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Exact reconstruction of an arbitrary local Pauli table."
+    - declaration: Gacs.Critical.one_cost
+      file: Gacs/QubitBounds.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A table with zero normal component costs at most one inverse power of the tilt."
+    - declaration: Gacs.Critical.two_cost
+      file: Gacs/QubitBounds.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An arbitrary bounded table costs at most two inverse powers of the tilt."
+    - declaration: Gacs.Critical.Drive.singleton
+      file: Gacs/QubitLines.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "One insertion changing a Pauli coordinate has zero diagonal at each affected spin."
+    - declaration: Gacs.Critical.Drive.Small.cost_one
+      file: Gacs/QubitCost.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The local coefficients satisfy the hypotheses of the deletion estimate."
+    - declaration: Gacs.Critical.Drive.Small.entries
+      file: Gacs/QubitSeparation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A single positive expansion recovers the entire array."
+    - declaration: Gacs.Critical.Drive.Small.separable
+      file: Gacs/QubitSeparation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The output table is a probability mixture of products of physical Bloch vectors."
+    - declaration: Gacs.Erasure.Bits.readable_on
+      file: Gacs/BinaryRate.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A specified subset of independent fair bits can be used to lower bound the information about the entire string."
+    - declaration: Gacs.Erasure.Incidence.Local.loss
+      file: Gacs/SpatialPCA.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An information bound for a spatial cut when each local update has a fresh component."
+    - declaration: Gacs.Erasure.debit
+      file: Gacs/AllRegions.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A bound on the number of times at which a common resource pays at least a fixed amount."
+    - declaration: Gacs.Erasure.Incidence.Decodes.info
+      file: Gacs/AllRegions.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Information needed to read selected letters with a stochastic decoder."
+    - declaration: Gacs.Erasure.Incidence.all_regions
+      file: Gacs/AllRegions.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "One exceptional set of times for all regions of a given size, under local refreshment followed by arbitrary processing."
+    - declaration: Gacs.Erasure.Probe.Margin.positive
+      file: Gacs/LocalProbe.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Taking a fresh component out of a local measurement leaves positive effects."
+    - declaration: Gacs.Erasure.Probe.Margin.total_effect
+      file: Gacs/LocalProbe.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The new effects sum to the identity."
+    - declaration: Gacs.Erasure.Probe.Margin.read
+      file: Gacs/LocalProbe.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A product of the original measurements equals the new probe followed by independent replacements, evaluated on a positive multilinear state."
+    - declaration: Gacs.Erasure.Probe.Margin.all_regions
+      file: Gacs/LocalProbe.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A simultaneous bound on weak correlations in the measured rows of a measure-and-prepare dynamics."
+    - declaration: Gacs.Critical.Witness.sign
+      file: Gacs/QubitWitness.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The reflected double integral is nonzero with alternating sign."
+    - declaration: Gacs.Critical.Witness.determinant
+      file: Gacs/QubitWitness.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The negative determinant persists under a continuous shift of rescaled time."
+    - declaration: Gacs.Critical.Witness.pair_integral
+      file: Gacs/QubitPairs.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Reflection of the two insertion times reduces the four commutator terms to one signed integral."
+    - declaration: Gacs.Critical.Witness.pair_sign
+      file: Gacs/QubitPairs.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Strict sign of the integrated second-order coefficient starting with the singlet entries."
+    - declaration: Gacs.Critical.Witness.shared_edge
+      file: Gacs/QubitPairs.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Second moment for two interactions with one common spin."
+    - declaration: Gacs.Critical.Witness.repeated_edge
+      file: Gacs/QubitPairs.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Second moment for two identical interactions."
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: |
+        The Lean code was written by AI coding agents.
+
+fidelity:
+  divergences: |
+    The per-statement notes are under `alignment`. The differences that affect how a statement reads:
+
+    1. Perturbation conditions. The v1 and v2 conditions are formalized as printed, with the index
+       range 0 < i_1 < ... < i_k < n for the window x_0, ..., x_{n+1}, the natural filtration, and
+       multiplicative form instead of conditional probabilities. past 0 is the trivial sigma-algebra,
+       where A_{<0} is empty as printed. See the discrepancies in STATEMENT.md.
+    2. Indexing. An update (t, x) carries its input time and computes the state at time t + 1. Time is
+       indexed by N, with the configuration pinned at time 0.
+    3. Random histories. A random history is represented by its law on histories; the domination and
+       torus theorems are stated on an arbitrary measure space, with no measurability assumed.
+    4. The first count uses closed walks. A second count encodes a rooted tree inside the same
+       connected explanation and retains the singleton contribution exactly. Its error bound
+       eps (1 + 4*104^4 eps) holds up to 1/(2*104^4), including the two-dimensional range in Gács-Toom.
+    5. On a torus the separator is a block of a closed walk. Both the two-dimensional formula
+       with r = 12 and the manuscript formula follow by numerical comparison.
+    6. The strict sparsity estimate holds for positive levels with an explicit smallness condition.
+       An example attains equality with rho at level zero.
+    7. The bound with the constants of Swart, Szabó and Toninelli follows under product-bounded
+       noise. The proof compares a quadratic error bound with the series without constructing
+       their contours.
+
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: |
+    `./verify.sh` rebuilds everything and checks every declaration for axioms outside the three
+    standard ones. The axiom check of a stated proposition shows only that the statement is built
+    without extra axioms; it says nothing about its truth.
+
+# One entry per statement of the sources that is stated or used in the Lean files: the theorems of
+# Gács, the conjecture, the Peierls bound, Toom's theorem and the lemmas of its proof, and the steps of the
+# sparsity lemma. Proofs of Gács's theorems are not formalized; a theorem stated as a proposition
+# has status not-formalized. The own lemmas of the formalization (the gauge lemma, monotonicity, domination
+# of a random field, the torus separator) are listed under main_results and described in STATEMENT.md.
+# status: proved = the statement as written (the note records any restatement);
+# partial = part of it, or a restricted form; other-route = Lean reaches the same use by different
+# objects, listed under lean; not-formalized. `lean` lists declarations separated by "; ".
+alignment:
+  namespace: Gacs
+  statements:
+    - source: "Gács arXiv v1, Theorem 2.5"
+      kind: theorem
+      title: "Remembering a bit"
+      lean: "Gacs.GacsTheoremV1; Gacs.GacsTheorem; Gacs.GacsTheorem.toV1; Gacs.GacsTheoremV1.toV2"
+      module: "Gacs/Statements.lean; Gacs/Conditional.lean"
+      status: not-formalized
+      note: "The two remembering statements are defined and proved equivalent. Existence of a rule with this property remains unproved."
+    - source: "Gács arXiv v2, Theorem 3.1"
+      kind: theorem
+      title: "Self-organizing remembering"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Not stated. The v2 form of remembering (error f(t) + O(eps), self-organizing, error t^{-c1} + O(eps)) is not defined; GacsTheorem uses the v1 wording."
+    - source: "Gács arXiv v2, Theorem 3.2"
+      kind: theorem
+      title: "Continuous time"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Not stated."
+    - source: "Gács arXiv v2, Theorem 3.3"
+      kind: theorem
+      title: "Remembering a long string"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Not stated."
+    - source: "Gács arXiv v1 Section 2.4 and arXiv v2 Definition 2.19"
+      kind: definition
+      title: "The eps-perturbation conditions"
+      lean: "Gacs.GacsPerturbationV1.toV2; Gacs.GacsPerturbation.toV1; Gacs.gacsPerturbation_iff_v1; Gacs.GacsPerturbation.fullPast; Gacs.GacsPerturbation.productBounded"
+      module: "Gacs/ProductBound.lean; Gacs/Conditional.lean"
+      status: proved
+      note: "The definitions use the natural filtration. For finite measures on histories over a finite alphabet the v2 elementary condition yields the full-past bound, and the v1 and v2 conditions are equivalent."
+    - source: "Gács 1986 Section 2 (condition (b)) and Gács arXiv v2 Definition 2.19"
+      kind: remark
+      title: "Product bound versus perturbation"
+      lean: "Gacs.Converse.productBounded_not_imp_gacsPerturbation; Gacs.StableTrajectory.gacsPerturbation"
+      module: "Gacs/Converse.lean; Gacs/Statements.lean"
+      status: proved
+      note: "Product-bounded noise (Gács 1986 condition (b), finite sets of updates) does not imply the arXiv perturbation condition: counterexample on the alphabet Bool with the identity rule. A trajectory stable against product-bounded noise is stable against perturbation noise, so Gács 1986 Theorem 1 yields the 1986 conclusion for perturbation trajectories."
+    - source: "Gács 1986, Theorem 1"
+      kind: theorem
+      title: "Two stable trajectories"
+      lean: "Gacs.Gacs1986Theorem; Gacs.SparseDescent.stable; Gacs.HierarchicalRule.gacs"
+      module: "Gacs/Statements.lean; Gacs/Descent.lean"
+      status: not-formalized
+      note: "The theorem is stated for nonnegative time. Its probabilistic conclusion and the time shift follow from HierarchicalRule, whose deterministic correction and construction remain open in Lean."
+    - source: "Gács 1986, Lemma 4.1"
+      kind: lemma
+      title: "The sparsity lemma"
+      lean: "Gacs.measure_not_sparse_le_closed; Gacs.measure_not_sparse_le_windows; Gacs.measure_not_sparse_lt_exponent; Gacs.exists_product_sparsity_lower"
+      module: "Gacs/SparseProb.lean; Gacs/SparseSharp.lean"
+      status: partial
+      note: "The strict estimate N rho^(2^(k-1)+1/2) holds for k >= 1, N >= 1 and sufficiently small positive rho. At k = 0 the strict bound by rho for a single window fails. The non-strict witness estimate applies to every level."
+    - source: "Memory from local correction, la:lem:twotiles"
+      kind: lemma
+      title: "Two disjoint bad tiles"
+      lean: "Gacs.exists_disjoint_bad_tiles"
+      module: "Gacs/Sparse.lean"
+      status: proved
+      note: "Replaces step 4 of the printed proof, which takes one bad tile and loses the second."
+    - source: "Memory from local correction, la:sec:sparsity, facts (S1) to (S3)"
+      kind: lemma
+      title: "Sparse sets and tiles"
+      lean: "Gacs.Sparse.mono; Gacs.sparse_empty; Gacs.Sparse.succ; Gacs.exists_tile_of_window; Gacs.tile_disjoint_of_fst; Gacs.tile_disjoint_of_snd; Gacs.tile_index_mem; Gacs.tile_index_of_window; Gacs.sparse_of_tiles"
+      module: "Gacs/Sparse.lean; Gacs/SparseProb.lean"
+      status: partial
+      note: "(S1) monotonicity, (S2)(a) every k-window lies in a k-tile, (S2)(b) tiles whose indices differ by at least 2 are disjoint (one direction only), (S2)(c), (S2)(d) as index-range statements, (S3) local sparseness gives global sparseness. The translation invariance (S2)(e) is not stated; the witness bound does not use it."
+    - source: "Memory from local correction, la:sec:sparsity, witness families"
+      kind: lemma
+      title: "Witness families and the recursion for the witness sums"
+      lean: "Gacs.exists_witness; Gacs.sparseBound_eq; Gacs.witnessCount_mul_le; Gacs.measure_not_sparse_le"
+      module: "Gacs/SparseProb.lean"
+      status: proved
+      note: "exists_witness bounds the size of a witness family for any set inside any k-tile by witnessCount k (pair count C(m,2)); sparseBound is the majorant defined by the recursion with equality."
+    - source: "Memory from local correction, la:thm:sparsity"
+      kind: theorem
+      title: "Sparsity under the product bound"
+      lean: "Gacs.measure_not_sparse_le_windows"
+      module: "Gacs/SparseProb.lean"
+      status: proved
+      note: "Proved for B covered by N k-windows, which includes unions. No measurability is assumed (outer measure)."
+    - source: "Toom 1980, and Gács-Toom (arXiv:2105.05968v1), main theorem for NEC majority in two dimensions"
+      kind: theorem
+      title: "Stability of NEC majority"
+      lean: "Gacs.toom_nec_productBounded; Gacs.toom_nec_quadratic; Gacs.toom_nec_quadratic_explicit; Gacs.toom_nec_flip_productBounded_explicit; Gacs.toom_nec_periodTwo_explicit"
+      module: "Gacs/Toom.lean; Gacs/ToomCount.lean"
+      status: other-route
+      note: "For two-dimensional majority the rooted count gives a stronger estimate over a range containing eps < 1/(32*12^8). The three-dimensional rule is outside this proof."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Lemma l.connSlice"
+      kind: lemma
+      title: "Connectedness of the cause graph"
+      lean: "Gacs.Toom.cause"
+      module: "Gacs/ToomDet.lean"
+      status: proved
+      note: "Clusters are defined in the whole arrow graph, not in the part reachable from the root, and an excuse is any wrong input maximizing the functional."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Spanning Lemma"
+      kind: lemma
+      title: "Spanning Lemma"
+      lean: "Gacs.Toom.exists_Y; Gacs.Toom.leg_expl; Gacs.Toom.expl_of_cluster"
+      module: "Gacs/ToomTree.lean; Gacs/ToomDet.lean"
+      status: other-route
+      note: "Lean uses three connected points span a centre cluster and three legs through distinct clusters (exists_Y), with legs alternating fork, cluster, fork, so that every fork endpoint is a pole of a spanned cluster. The invariant proved for the span is the inequality sum_j L_j(v_j) + R <= f, since a refinement raises the span by at most 1."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Explanation Tree Lemma"
+      kind: lemma
+      title: "Explanation Tree Lemma"
+      lean: "Gacs.Toom.exists_noise_set; Gacs.Toom.nec_exists_violated_set"
+      module: "Gacs/ToomDet.lean; Gacs/Toom.lean"
+      status: other-route
+      note: "Counted form: every wrong point has, for some n >= 1, a set of n noise points in Cand n. The explanation is a connected multiset of edges (Web), not a tree, and the number of noise points f + 1 is proved from the disjointness of the point sets below distinct clusters."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Tree Counting Lemma"
+      kind: lemma
+      title: "Tree Counting Lemma"
+      lean: "Gacs.Toom.card_Cand_le; Gacs.Toom.Web.rooted; Gacs.Toom.card_treeCand_le"
+      module: "Gacs/ToomWalk.lean; Gacs/ToomCount.lean"
+      status: other-route
+      note: "One encoding uses 8(n-1) walk steps. A second uses plane rooted trees with 4(n-1) edges and at most 2*104^(4(n-1)) choices of marked set."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Tree Separator Theorem"
+      kind: theorem
+      title: "Tree Separator Theorem"
+      lean: "Gacs.Toom.exists_block; Gacs.Toom.block_size_arith; Gacs.Toom.card_blockFamily_le"
+      module: "Gacs/ToomTorus.lean"
+      status: other-route
+      note: "Blocks of m - 1 steps of the closed walk that tours the explanation replace subtrees; a block has coordinate spread at most m - 1, which is all that the injectivity of the projection to the torus needs."
+    - source: "Gács-Toom (arXiv:2105.05968v1), Theorem t.toomOrig (finite torus)"
+      kind: theorem
+      title: "Toom's theorem on the finite torus"
+      lean: "Gacs.toom_nec_torus_defects_dominated; Gacs.toom_nec_torus_defects_dominated_rpow; Gacs.toom_nec_torus_gacs_form"
+      module: "Gacs/ToomTorus.lean"
+      status: other-route
+      note: "The two-dimensional specialization with r = 12 follows from the walk separator with m >= 2, t >= 0 and eps < 1/(2*104^4)."
+    - source: "Memory from local correction, la:prop:torus-reduction"
+      kind: proposition
+      title: "Toom's rule on the torus with product-bounded errors"
+      lean: "Gacs.toom_nec_torus_manuscript_form"
+      module: "Gacs/ToomTorus.lean"
+      status: proved
+      note: "The displayed bound 50 eps + 48*288^3 t m^2 (288 eps^(1/12))^(m-4) holds for every m >= 4, t >= 0 and eps < 1/(2*104^4), including the manuscript range."
+    - source: "Swart, Szabó, Toninelli, arXiv:2202.10999v3, Peierls bound for NEC majority"
+      kind: theorem
+      title: "NEC bound with Toom contours"
+      lean: "Gacs.ToomNECProductBounded; Gacs.toom_nec_series"
+      module: "Gacs/Statements.lean; Gacs/ToomCount.lean"
+      status: other-route
+      note: "The numerical series for eps < 3^-21 follows from the rooted count. This proves the product-bounded form of the inequality. The contour theorem itself is outside scope."
+    - source: "Gács arXiv v2, line 615 (Liggett 1985), positive rates conjecture"
+      kind: conjecture
+      title: "Positive rates"
+      lean: "Gacs.PositiveRatesConjecture"
+      module: "Gacs/Statements.lean"
+      status: not-formalized
+      note: "Stated as a proposition, not proved: every noisy nearest-neighbour probabilistic cellular automaton on Z with a finite alphabet is ergodic (ergodicity in trajectory form)."
+    - source: "Consequence of remembering a bit for the positive rates conjecture"
+      kind: corollary
+      title: "Gács's remembering theorem refutes positive rates"
+      lean: "Gacs.gacs_refutes_positive_rates; Gacs.GacsTheoremV1.refutes; Gacs.Gacs1986Theorem.refutes"
+      module: "Gacs/PositiveRates.lean"
+      status: proved
+      note: "These are implications with the named existence statements as hypotheses. The argument uses the trajectory law constructed in PCALaw."
+    - source: "Memory from local correction, rc:sec:registers"
+      kind: theorem
+      title: "A local readout for cyclic words"
+      lean: "Gacs.Registers.cyclic_word; Gacs.Registers.clocks_of_gacs1986; Gacs.Gacs1986Theorem.periodic_laws"
+      module: "Gacs/Registers.lean; Gacs/Stationary.lean"
+      status: proved
+      note: "The input is a pair of stable trajectories differing everywhere. The law of a periodic orbit has least period p under the two-step map for a suitable word."
+    - source: "Memory from local correction, cr:sec:packing, cr:sec:sync"
+      kind: theorem
+      title: "Collective readout for NEC majority on a torus"
+      lean: "Gacs.toom_nec_torus_probe_majority; Gacs.toom_nec_torus_majority; Gacs.toom_nec_torus_majority_until"
+      module: "Gacs/Collective.lean"
+      status: other-route
+      note: "The finite proof uses a direct count of disjoint witnesses for one point per column. It does not require the general exponential moment bound."
+    - source: "Memory from local correction, st:sec:split"
+      kind: lemma
+      title: "Minimum size in one space and one time coordinate"
+      lean: "Gacs.exists_minimal_obstruction; Gacs.card_ge_of_not_sparse; Gacs.exists_product_sparsity_lower"
+      module: "Gacs/SparseSharp.lean"
+      status: proved
+      note: "The construction uses a single time slice and requires P >= 5."
+    - source: "Memory from local correction, rc:sec:q"
+      kind: proposition
+      title: "Stopping at the first relevant difference"
+      lean: "Gacs.Hybrid.Expansion.weighted; Gacs.Hybrid.born_apply; Gacs.Hybrid.Wiring.correct; Gacs.Hybrid.Experiment.productBounded; Gacs.Hybrid.Experiment.local_budget"
+      module: "Gacs/Hybrid.lean; Gacs/Born.lean; Gacs/Wiring.lean; Gacs/Quantum.lean; Gacs/QuantumLocal.lean"
+      status: proved
+      note: "The result starts with entry constraints on additive contractions and a normalized output. The history uses central captures or final basis labels."
+    - source: "Memory from local correction, rc:sec:q"
+      kind: corollary
+      title: "One-dimensional circuit output"
+      lean: "Gacs.Hybrid.clock_output"
+      module: "Gacs/QuantumReadout.lean"
+      status: partial
+      note: "Given the 1986 theorem, the clock comparison is verified on an arbitrary finite circuit with the specified wiring. The drive, channel dilation and infinite-volume limit are outside the Lean statement."
+    - source: "Memory from local correction, cr:sec:sync"
+      kind: theorem
+      title: "Squared output norm for the NEC circuit"
+      lean: "Gacs.Hybrid.Experiment.majority; Gacs.Hybrid.Experiment.majority_until"
+      module: "Gacs/QuantumReadout.lean"
+      status: proved
+      note: "These are the explicit estimates for a full array, and all rows or the full array simultaneously."
+    - source: "Memory from local correction, ms:sec:cover"
+      kind: theorem
+      title: "Resolution bound"
+      lean: "Gacs.Hybrid.RecordBound.multiscale; Gacs.Hybrid.Experiment.multiscale_output; Gacs.Toom.walkCover_covers"
+      module: "Gacs/Resolution.lean; Gacs/QuantumResolution.lean; Gacs/WalkCover.lean"
+      status: partial
+      note: "The formal statement gives a finite recursion with chosen scales. The power-law application is in dimension two."
+    - source: "Memory from local correction, ms:sec:setup, ms:sec:geometry"
+      kind: theorem
+      title: "Uniform single-site stability at powers above two"
+      lean: "Gacs.Hybrid.Power.record_estimate; Gacs.Hybrid.Power.site_threshold"
+      module: "Gacs/PowerOutput.lean; Gacs/PowerThreshold.lean"
+      status: partial
+      note: "In Lean the circuit is a finite dilation and the strength is the isometry norm. The lifetime estimates, continuous time and diamond distance transfer are outside this result."
+    - source: "Memory from local correction, ms:sec:setup, ms:sec:lower"
+      kind: theorem
+      title: "Critical power for classical bursts"
+      lean: "Gacs.Bursts.stable; Gacs.Bursts.Cross.unstable; Gacs.Bursts.stable_iff"
+      module: "Gacs/BurstLaw.lean; Gacs/BurstCross.lean"
+      status: proved
+      note: "The finite-list version uses independent crosses at selected times in the converse. The infinite translation invariant process is a separate analytic statement."
+    - source: "Memory from local correction, ct:sec:comparison"
+      kind: lemma
+      title: "Local comparison for a coherent gate"
+      lean: "Gacs.Hybrid.Circuit.compare"
+      module: "Gacs/Diagonal.lean"
+      status: proved
+      note: "The hypothesis on each entry describes conservation of the cleared value and a bound on the remaining change."
+    - source: "Memory from local correction, ct:sec:family"
+      kind: theorem
+      title: "Changing resolution in a diagonal probability estimate"
+      lean: "Gacs.Smooth.Form.combine_pays; Gacs.Smooth.Cover.tree; Gacs.Smooth.Scores.witness"
+      module: "Gacs/SoftMaximum.lean; Gacs/ScoreTree.lean; Gacs/ScoreCircuit.lean"
+      status: other-route
+      note: "Lean takes an ordinary exponential of a smoothed maximum and gives a finite bound for any given list of covers and slopes."
+    - source: "Memory from local correction, ct:sec:physical"
+      kind: theorem
+      title: "Uniform coherence threshold for a square-lattice circuit"
+      lean: "Gacs.Hybrid.Wiring.flags_next; Gacs.Hybrid.Experiment.score_bound; Gacs.Hybrid.Coherent.total; Gacs.Hybrid.Coherent.dense; Gacs.Hybrid.Coherent.site_threshold"
+      module: "Gacs/CutBits.lean; Gacs/CutScores.lean; Gacs/CoherentCost.lean; Gacs/CoherentWalk.lean; Gacs/CoherentThreshold.lean"
+      status: partial
+      note: "Lean proves the sufficient single-site implication above one, with constants independent of the volume and duration. The converse for this wiring class is also proved below. The optimal finite-size exponent is analytic."
+    - source: "Memory from local correction, ct:sec:physical, ct:sec:examples"
+      kind: theorem
+      title: "Necessity of power above one for single-site reliability of NEC circuits"
+      lean: "Gacs.Hybrid.Pulses.failure; Gacs.Hybrid.PulsePlan.tail; Gacs.Hybrid.Coherent.Crosses.failure; Gacs.Hybrid.Coherent.unstable; Gacs.Hybrid.Coherent.stable_iff"
+      module: "Gacs/FirstPulse.lean; Gacs/PulsePlan.lean; Gacs/PulseCross.lean"
+      status: proved
+      note: "A common ancilla and rotations on the blank state give the converse in the finite wiring model. The spin-only Hamiltonian realization is separate."
+    - source: "Memory from local correction, cu:sec:quantitative"
+      kind: theorem
+      title: "Error estimate for static Pauli flips in a measured spin system"
+      lean: "Gacs.Readout.residual_bound; Gacs.Readout.flips_le; Gacs.Readout.Model.column_bound; Gacs.Readout.Model.passage; Gacs.Readout.Model.log_passage; Gacs.Readout.Model.slow_state; Gacs.Readout.Model.switching; Gacs.Readout.Spins.loss_ge; Gacs.Readout.Spins.lift_generator; Gacs.Readout.Spins.switching"
+      module: "Gacs/WeightedFlow.lean; Gacs/FlipRates.lean; Gacs/FlipDynamics.lean; Gacs/Passage.lean; Gacs/LogPassage.lean; Gacs/SwitchCorrection.lean; Gacs/Switching.lean; Gacs/MeasuredSpins.lean; Gacs/SpinEntries.lean"
+      status: proved
+      note: "A direct comparison with approximate slow states handles the finite generator."
+    - source: "Memory from local correction, cu:thm:switch"
+      kind: theorem
+      title: "Static sum of cross flips for the measured square torus"
+      lean: "Gacs.Readout.Square.reads; Gacs.Readout.Square.recover; Gacs.Readout.Square.switching; Gacs.Readout.Square.scaled; Gacs.Readout.Square.switched; Gacs.Readout.Square.switching_limit; Gacs.Readout.Square.power_limit"
+      module: "Gacs/CrossTorus.lean; Gacs/CrossDrift.lean; Gacs/CrossSwitch.lean"
+      status: partial
+      note: "Lean proves the entire one-time diagonal law with a quantitative error. The trace norm result, observations at multiple times, higher dimensions and the drive have analytic proofs."
+    - source: "Memory from local correction, ws:sec:future"
+      kind: lemma
+      title: "Return to the diagonal at any observation time"
+      lean: "Gacs.Readout.positive_evolution; Gacs.Readout.positive_master; Gacs.Readout.master_nonneg; Gacs.Readout.Spins.master_eq; Gacs.Readout.Spins.law; Gacs.Readout.pullback_bound; Gacs.Readout.depth_bound; Gacs.Readout.Spins.future"
+      module: "Gacs/PositiveFlow.lean; Gacs/KrausFlow.lean; Gacs/OutputLaw.lean; Gacs/SpinLaw.lean; Gacs/BackwardBound.lean; Gacs/ReturnWeight.lean"
+      status: partial
+      note: "Lean proves the future bound for a final computational basis observation from a measured spin generator. The full record of probes and correction clocks is treated in the article."
+    - source: "Memory from local correction, ws:sec:ages"
+      kind: theorem
+      title: "Poisson approximation with concurrent growth"
+      lean: "Gacs.Readout.compare; Gacs.Readout.Model.classical_law; Gacs.Readout.Model.error_atom; Gacs.Readout.Model.price_error; Gacs.Readout.Model.Activity.growth; Gacs.Readout.Spins.poisson; Gacs.Readout.Square.arms_bound; Gacs.Readout.Square.all_loss; Gacs.Readout.Square.perimeter_write; Gacs.Readout.Square.activity; Gacs.Readout.Square.poisson; Gacs.Readout.Square.scaled_poisson; Gacs.Readout.Square.poisson_limit"
+      module: "Gacs/Interpolate.lean; Gacs/ClassicalFlow.lean; Gacs/AgeCorrection.lean; Gacs/ActiveCost.lean; Gacs/PoissonFlow.lean; Gacs/CrossIncidence.lean; Gacs/InterfaceLength.lean; Gacs/PoissonTorus.lean"
+      status: proved
+      note: "The statement for one final observation uses constant rates from time zero and an explicit initial error. The article separately treats earlier probes and rates depending on time."
+    - source: "Memory from local correction, ws:eq:early"
+      kind: corollary
+      title: "Time needed for an incorrect majority"
+      lean: "Gacs.Readout.Square.fails_iff; Gacs.Readout.Square.early; Gacs.Readout.Square.early_simple; Gacs.Readout.Square.early_limit"
+      module: "Gacs/EarlyMajority.lean"
+      status: proved
+      note: "The time bound on the majority error follows without a hypothesis about the time to complete a change. The asymptotic probability of an unchanged microscopic string is separate."
+    - source: "Memory from local correction, eb:lem:delete"
+      kind: lemma
+      title: "Local comparison of signed sums"
+      lean: "Gacs.LocalWeights.Control.deletion; Gacs.LocalWeights.Footprints.compare"
+      module: "Gacs/LocalWeights.lean; Gacs/Footprints.lean"
+      status: proved
+      note: "The factor multiplying the insertion cost per spin can be any number at least exp(4δ)."
+    - source: "Memory from local correction, eb:thm:channel"
+      kind: theorem
+      title: "Normalized reads and separability with a reference"
+      lean: "Gacs.LocalWeights.Response.admissible; Gacs.LocalWeights.ArrayCircuit.expansion; Gacs.LocalWeights.ArrayCircuit.Read.positive; Gacs.LocalWeights.ArrayCircuit.Read.change_one; Gacs.LocalWeights.ArrayCircuit.Read.compare; Gacs.LocalWeights.Frame.joint; Gacs.LocalWeights.Frame.Branches.stochastic; Gacs.LocalWeights.Frame.Branches.separable"
+      module: "Gacs/SiteResponse.lean; Gacs/SiteCircuit.lean; Gacs/ConditionalRead.lean; Gacs/MeasurePrepare.lean"
+      status: partial
+      note: "The formalization starts with real product circuits, local endpoint bounds and reconstruction identities. The concrete spin bases, Poisson schedules, generator expansion and continuous limit are analytic."
+    - source: "Memory from local correction, et:sec:small"
+      kind: lemma
+      title: "Order bounds for overlapping supports"
+      lean: "Gacs.LocalWeights.Control.cone_deletion; Gacs.LocalWeights.Interaction.sum_mem"
+      module: "Gacs/ConeWeights.lean; Gacs/ExponentialOrder.lean"
+      status: proved
+      note: "A pointed cone and a pair of linear replacement maps for each support union are used. The quantum local ball estimates are separate."
+    - source: "Memory from local correction, et:sec:smooth"
+      kind: lemma
+      title: "Smoothing in real string coordinates"
+      lean: "Gacs.Depolarization.remove_set; Gacs.Depolarization.Turn.crossing; Gacs.Depolarization.derivative; Gacs.Depolarization.Peak.rate_scaled; Gacs.Depolarization.smoothing; Gacs.Depolarization.after_log"
+      module: "Gacs/SpinProjection.lean; Gacs/SpinBoundary.lean; Gacs/SpinEnvelope.lean; Gacs/PartialTraces.lean"
+      status: proved
+      note: "The initial energy bound, skewness, support and interaction norms in the Pauli basis and the differentiable coefficient ODE are inputs. The conversions to and from entanglement witnesses are analytic."
+    - source: "Memory from local correction, cf:sec:rotate"
+      kind: lemma
+      title: "Local generators and the law of multiple partial reads"
+      lean: "Gacs.Feedback.Coupling.norm_le; Gacs.Feedback.Coupling.local_read; Gacs.Feedback.turn_cost; Gacs.Feedback.skew; Gacs.Feedback.solves; Gacs.Feedback.continuation; Gacs.Feedback.branch; Gacs.Feedback.total_probability; Gacs.Feedback.tested"
+      module: "Gacs/MatchedRead.lean; Gacs/LocalRead.lean; Gacs/LabelDrive.lean; Gacs/PartialRotation.lean; Gacs/ReadSequence.lean"
+      status: partial
+      note: "The real amplitude calculation treats refining partitions of finite string space with the old values retained. The physical implementation with duplicates and controlled overwrites is in the article."
+    - source: "Memory from local correction, cf:sec:targets"
+      kind: lemma
+      title: "An increase in the order of independence and a polynomial probability at zero"
+      lean: "Gacs.Feedback.Mask.repeated; Gacs.Feedback.Mask.small_source"
+      module: "Gacs/MaskUniform.lean; Gacs/MaskSource.lean"
+      status: proved
+      note: "The finite sum formula allows arbitrary joint dependence of the masks and uses the same ambient types with padding for each piece."
+    - source: "Memory from local correction, cf:sec:paths"
+      kind: lemma
+      title: "Directed paths and enclosure by translated copies"
+      lean: "Gacs.Feedback.Paths.crossing; Gacs.Feedback.Paths.wedge; Gacs.Feedback.Paths.Barrier.forced"
+      module: "Gacs/DirectedPaths.lean"
+      status: partial
+      note: "The path confinement argument assumes the lifted paths and the strip bounds. Crossing probabilities and the Poisson deadlines are proved in the article."
+    - source: "Memory from local correction, fd:sec:det"
+      kind: theorem
+      title: "Integration over records, waiting bound and summation of insertion orders"
+      lean: "Gacs.Detection.recorded; Gacs.Detection.drift; Gacs.Detection.Run.waiting; Gacs.Detection.first_reads; Gacs.Detection.expansion"
+      module: "Gacs/FirstDetection.lean; Gacs/DetectionHazard.lean; Gacs/DetectionWindows.lean; Gacs/DetectionIntegral.lean; Gacs/DetectionSeries.lean"
+      status: partial
+      note: "The quantum reduction to amplitudes with the stated support and sector equations, the time simplex volumes and the identification with the limiting vector are analytic steps."
+    - source: "Memory from local correction, fd:sec:lower"
+      kind: theorem
+      title: "Protected growth from a line on a square torus"
+      lean: "Gacs.Growth.clean_blocks; Gacs.Growth.persistent; Gacs.Growth.Pulse.protect; Gacs.Growth.PulseStep.fills"
+      module: "Gacs/ProtectedGrowth.lean; Gacs/ProtectedLine.lean; Gacs/LineReadout.lean"
+      status: partial
+      note: "The law of each pulse has a uniform lower bound on the marginal probability of a one. Its implementation with a Hamiltonian and independent clocks and the higher-dimensional argument are in the article."
+    - source: "Memory from local correction, fd:sec:age"
+      kind: theorem
+      title: "Joint bound independent of the sizes of disjoint groups"
+      lean: "Gacs.Detection.Generator.weighted_norm; Gacs.Detection.Cut.joint; Gacs.Detection.moments"
+      module: "Gacs/MarkedCost.lean; Gacs/MarkedProduct.lean; Gacs/MarkedFlow.lean"
+      status: partial
+      note: "The estimate in the generator representation and its integration are proved. Derivation of the record equation from the Poisson experiment is analytic."
+    - source: "Memory from local correction, fd:sec:overlap"
+      kind: theorem
+      title: "Operator bound and simultaneous decrease of the smooth score"
+      lean: "Gacs.Detection.Generator.interaction; Gacs.Detection.clearing"
+      module: "Gacs/MarkedOverlap.lean"
+      status: partial
+      note: "These inequalities use the supporting functional and excess ratio bounds as hypotheses. Their realization by a multiscale family is in the article."
+    - source: "Memory from local correction, cf:prop:fixed"
+      kind: proposition
+      title: "A fixed generator in the presence of readout and overwrites"
+      lean: "Gacs.Feedback.Coupling.gram; Gacs.Feedback.Snapshot.overlap; Gacs.Feedback.Snapshot.common; Gacs.Feedback.Snapshot.fixed"
+      module: "Gacs/CommonRotation.lean; Gacs/FixedRead.lean; Gacs/FixedDrive.lean"
+      status: partial
+      note: "The vector formula uses the full string space for each alternative. The further restriction of each summand to its own region and the low information rate in the application are analytic."
+    - source: "Memory from local correction, ei:sec:erasure"
+      kind: lemma
+      title: "Entropy contraction for erasures"
+      lean: "Gacs.Erasure.log_sum; Gacs.Erasure.exchangeable; Gacs.Erasure.independent; Gacs.Erasure.contract; Gacs.Erasure.Tensorizes.factors; Gacs.Erasure.kernel_bound; Gacs.Erasure.chain"
+      module: "Gacs/RelativeEntropy.lean; Gacs/Erasure.lean; Gacs/ErasedChannel.lean; Gacs/MarginalEntropy.lean; Gacs/ErasedKernel.lean; Gacs/EntropyChain.lean"
+      status: proved
+      note: "Finite weights with thinning hypotheses as stated. The conditional lift supplies all marginal inequalities from the full reference."
+    - source: "Memory from local correction, ei:thm:main"
+      kind: theorem
+      title: "Positive parallel updates and arbitrary initial laws"
+      lean: "Gacs.Erasure.Incidence.retained; Gacs.Erasure.Incidence.reconstruct; Gacs.Erasure.Incidence.contract; Gacs.Erasure.Incidence.Positive.decay; Gacs.Erasure.product_tensorizes; Gacs.Erasure.variation_sq; Gacs.Erasure.Incidence.Positive.tv; Gacs.Erasure.Incidence.Positive.product_tv"
+      module: "Gacs/IncidenceCoins.lean; Gacs/PositiveUpdate.lean; Gacs/FiniteMixing.lean; Gacs/ProductEntropy.lean; Gacs/Variation.lean; Gacs/PositiveMixing.lean"
+      status: proved
+      note: "A displacement acts by a permutation on a finite site set. The total variation square is bounded by the divergence with constant one. The infinite lattice, Gibbs, Poisson and quantum results are outside this statement."
+    - source: "Memory from local correction, sc:thm:budget"
+      kind: theorem
+      title: "Classical finite storage with an input-erasing branch"
+      lean: "Gacs.Erasure.information_after; Gacs.Erasure.spatial_bound; Gacs.Erasure.spent; Gacs.Erasure.budget; Gacs.Erasure.Incidence.erased_mass; Gacs.Erasure.Incidence.Positive.storage; Gacs.Erasure.Bits.readable; Gacs.Erasure.Incidence.Positive.rare; Gacs.Erasure.Incidence.Positive.lifetime"
+      module: "Gacs/Information.lean; Gacs/SpatialInformation.lean; Gacs/ErasureBudget.lean; Gacs/SpatialPCA.lean; Gacs/BinaryRate.lean; Gacs/SpatialCost.lean"
+      status: proved
+      note: "The finite classical results include the sum, arbitrary moving readouts and the lifetime inequality. The applications in the limit and the quantum storage argument are analytic."
+    - source: "Memory from local correction, sc:eq:rank"
+      kind: lemma
+      title: "Mutual information is at most log operator Schmidt rank"
+      lean: "Gacs.Correlation.hs_le_rank; Gacs.Correlation.link_rank; Gacs.Correlation.overlap_log; Gacs.Correlation.gram_bound; Gacs.Correlation.diagonal_le_rank; Gacs.Correlation.FullSpectra.information; Gacs.Correlation.rank_change; Gacs.Correlation.purify; Gacs.Correlation.mutual_le_log_rank; Gacs.Correlation.mutual_le_bond"
+      module: "Gacs/RankNorm.lean; Gacs/CorrelationGram.lean; Gacs/CorrelationEntropy.lean; Gacs/CorrelationTrace.lean; Gacs/CorrelationBound.lean; Gacs/CorrelationSupport.lean; Gacs/MarginalMatrix.lean; Gacs/DensitySpectrum.lean; Gacs/QuantumRank.lean"
+      status: proved
+      note: "Starts from a positive matrix of trace one on any finite product of complex spaces. The test bound, stability in trace norm and many-body consequences are in the paper."
+    - source: "Memory from local correction, rc:thm:tensor"
+      kind: theorem
+      title: "Products for finite histories under joint and conditional tests"
+      lean: "Gacs.Fault.Tests.weighted_map; Gacs.Fault.value_product; Gacs.Fault.conditional_product; Gacs.Fault.conditional_bound"
+      module: "Gacs/FaultBudget.lean; Gacs/FaultProduct.lean; Gacs/FaultGame.lean"
+      status: proved
+      note: "The laws may be arbitrarily correlated. Includes existence of maximizing laws, arbitrary rates, and finite policies depending on the history."
+    - source: "G-v2, Strong trajectories and canonical simulation"
+      kind: lemma
+      title: "Predictable choices and two finite counterexamples"
+      lean: "Gacs.Predictable.Plan.normalized; Gacs.Predictable.Plan.anytime; Gacs.GacsPerturbation.adaptive; Gacs.Predictable.Example.random_price; Gacs.Predictable.Example.selection; Gacs.Fault.Allocation.bound"
+      module: "Gacs/PredictableTests.lean; Gacs/PredictableMaximum.lean; Gacs/AdaptiveSites.lean; Gacs/StoppingExample.lean; Gacs/PredictableAllocation.lean"
+      status: proved
+      note: "A valid replacement estimate and obstructions to the printed random-price inequality. No assertion about the existence of a self-organizing medium."
+    - source: "G-v2, probability calculation for colony birth"
+      kind: lemma
+      title: "Adaptive repetitions of a prescribed pattern of choices"
+      lean: "Gacs.Retry.exponential; Gacs.Retry.Protocol.bound"
+      module: "Gacs/Retries.lean; Gacs/RetryProtocol.lean"
+      status: proved
+      note: "For finite protocols under conditional product bounds on the misses. The deterministic evolution of the cells and its realization by such a protocol are separate."
+    - source: "Memory from local correction, br:lem:order"
+      kind: lemma
+      title: "Deletion and conditional projections in a finite expansion"
+      lean: "Gacs.LocalWeights.Control.inCone_of_separated; Gacs.LocalWeights.Control.Operator.controlled; Gacs.LocalWeights.Control.Operator.lower; Gacs.LocalWeights.Footprints.compare_region; Gacs.LocalWeights.Tilt.posterior; Gacs.LocalWeights.Tilt.conditioned; Gacs.LocalWeights.SpinFactors.operator; Gacs.LocalWeights.ArrayCircuit.OperatorRead.lower"
+      module: "Gacs/Deletion.lean; Gacs/OperatorWeights.lean; Gacs/OperatorRatio.lean; Gacs/PosteriorOrder.lean; Gacs/SpinOperators.lean; Gacs/OperatorCircuit.lean"
+      status: proved
+      note: "A self-adjoint operator expansion with local norm bounds. The construction for continuous generators is analytic."
+    - source: "Memory from local correction, br:thm:drive"
+      kind: theorem
+      title: "Conditional fault estimate for a circuit"
+      lean: "Gacs.Hybrid.Input.part_le; Gacs.Hybrid.Circuit.from_record; Gacs.LocalWeights.Tilt.input_bound"
+      module: "Gacs/UncertainInput.lean; Gacs/ConditionalGate.lean; Gacs/RecordInput.lean"
+      status: proved
+      note: "Combines the prior projection cost and the cost of changed gates in the criterion on paths through basis entries."
+    - source: "Memory from local correction, br:thm:sharp"
+      kind: lemma
+      title: "Likelihood amplification under a general bound on the couplings"
+      lean: "Gacs.Bath.Profiles.posterior; Gacs.Bath.lp_unbounded"
+      module: "Gacs/BathBudget.lean"
+      status: proved
+      note: "The lower bound on the one-probe response and the Hamiltonian realization are in the article."
+    - source: "Memory from local correction, sc:thm:all"
+      kind: theorem
+      title: "One exceptional set of times for all cuts"
+      lean: "Gacs.Erasure.Bits.readable_on; Gacs.Erasure.Incidence.Local.loss; Gacs.Erasure.debit; Gacs.Erasure.Incidence.Decodes.info; Gacs.Erasure.Incidence.all_regions"
+      module: "Gacs/BinaryRate.lean; Gacs/SpatialPCA.lean; Gacs/AllRegions.lean"
+      status: proved
+      note: "For finite rows with parallel local refreshment followed by a stochastic map. The bound concerns the measured regions. General state spaces and the approximation argument are analytic."
+    - source: "Memory from local correction, sc:lem:povm"
+      kind: lemma
+      title: "Extracting independent replacements from product measurements"
+      lean: "Gacs.Erasure.Probe.Margin.positive; Gacs.Erasure.Probe.Margin.total_effect; Gacs.Erasure.Probe.Margin.read; Gacs.Erasure.Probe.Margin.all_regions"
+      module: "Gacs/LocalProbe.lean"
+      status: proved
+      note: "For positive multilinear states, with a prescribed transition on the measured laws in the last implication. Construction from the generator is analytic."
+    - source: "Memory from local correction, cd:thm:upper"
+      kind: theorem
+      title: "A finite expansion into products of Bloch vectors"
+      lean: "Gacs.Critical.first_valid; Gacs.Critical.second_valid; Gacs.Critical.reference; Gacs.Critical.reconstruct; Gacs.Critical.one_cost; Gacs.Critical.two_cost; Gacs.Critical.Drive.singleton; Gacs.Critical.Drive.Small.cost_one; Gacs.Critical.Drive.Small.entries; Gacs.Critical.Drive.Small.separable"
+      module: "Gacs/QubitFrame.lean; Gacs/QubitReconstruction.lean; Gacs/QubitBounds.lean; Gacs/QubitLines.lean; Gacs/QubitCost.lean; Gacs/QubitSeparation.lean"
+      status: proved
+      note: "Finite Pauli tables satisfying the local insertion and deletion hypotheses. The limit for a continuous drive and its physical channel interpretation are analytic."
+    - source: "Memory from local correction, cd:lem:nonzero, cd:lem:match"
+      kind: lemma
+      title: "Noncancellation of the reflected coefficient and local pair identities"
+      lean: "Gacs.Critical.Witness.sign; Gacs.Critical.Witness.determinant; Gacs.Critical.Witness.pair_integral; Gacs.Critical.Witness.pair_sign; Gacs.Critical.Witness.shared_edge; Gacs.Critical.Witness.repeated_edge"
+      module: "Gacs/QubitWitness.lean; Gacs/QubitPairs.lean"
+      status: proved
+      note: "Starting with the specified singlet entries. The full channel expansion, the limit and the matching of contributions on a chain are analytic."
+
+acknowledgements: "Mathlib."

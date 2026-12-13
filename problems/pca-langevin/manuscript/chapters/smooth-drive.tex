@@ -1,0 +1,1383 @@
+\begingroup
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calA}{\mathcal A}
+\renewcommand{\dist}{\operatorname{dist}}
+\section{One smooth drive for all sufficiently low temperatures}\label{sec:sd}
+
+\subsection{The result}\label{sd:sec:result}
+
+Take finitely many bits per site of $\Z^d$ or a periodic box.
+Use $x,y$ to index the bits, including their positions within
+the site. At step $s$ each bit $x$ is to receive
+$f_{s,x}((\xi_y)_{y\in N_s(x)})\in\{-1,1\}$, a deterministic
+function of the previous bits. The range and the numbers of
+inputs and readers are bounded. Repeated uses of the same input
+by one function count once. Two banks of real coordinates alternate
+as memory and target. Denote by $\xi_{s,x}$ the sign of the memory
+coordinate just before step $s$, starting with $s=0$. The convention
+at zero is immaterial. An error at $(s,x)$ means
+\[
+ \xi_{s+1,x}\ne f_{s,x}((\xi_{s,y})_{y\in N_s(x)}) .
+\]
+For a rule with several output bits, a wrong symbol requires at
+least one wrong bit.
+
+\begin{theorem}[Fixed smooth drive]\label{sd:thm:fixed}
+Fix the preceding bounds and any $0<\rho<1$. There are smooth
+finite-range potentials and constants $\epsilon,T_0>0$ such that
+the following holds for the overdamped equations
+\begin{equation}\label{sd:eq:physical}
+ dQ_i=(-\partial_i V(t,Q)+b_i(t,Q))\,dt+\sqrt{2T}\,dB_i
+\end{equation}
+with independent standard Brownian motions at all coordinates.
+One step takes four time units. The potential is a sum of smooth
+single-site and bounded interaction terms and is confining in
+every coordinate. For a fixed translation invariant rule it is
+translation invariant and periodic with period eight. For a sequence
+of rules the same construction uses the prescribed table at each
+step, with uniform constants.
+
+Allow arbitrary additional forces $b_i$ of fixed bounded range,
+Borel in time, with amplitude and Lipschitz constant in the local
+maximum norm at most $\epsilon$. Start with bounded positions,
+independent of future noises, with memory magnitudes at least
+$10^{-3}$. At every $0<T\le T_0$ and for every finite set $H$ of
+distinct updates,
+\begin{equation}\label{sd:eq:prod}
+        \PP\{\text{errors at every point of }H\}\le \rho^{|H|}.
+\end{equation}
+The constants are independent of volume, time, initial bounds
+and the local truth tables. The conclusion also holds at $T=0$
+with no errors.
+\end{theorem}
+
+The order of choices matters. Decreasing $\rho$ changes the drive.
+For a fixed drive the result is a small uniform upper bound as $T$
+decreases. It neither asserts convergence of the best such bound to
+zero nor estimates the error conditional on a specified past of
+signs. The latter condition is stronger. It is useful, for instance,
+in the long-string theorem discussed in~\cref{sec:rc}.
+
+The main physical difficulty is that the input that almost fails
+to decide may seed more inputs of this kind. A large gain by itself
+need not solve the problem. One uncertain variable can be read by
+many targets, and an estimate on the volume of an interval in that
+variable only pays once. We separate the intervals in which its
+different readers make their decisions. The resulting rule still
+gives every reader the correct bit on settled inputs. When an output
+is ambiguous there are now three possibilities. There was a large
+noise, several ambiguous inputs were consumed, or one ambiguous
+input was read with large gain. Only the last possibility can recur
+often without many large noises.
+
+\paragraph{Inputs to the proofs.}
+The construction and the probability estimate are independent of
+any cellular automaton stability theorem. We use standard existence
+and uniqueness for locally Lipschitz equations up to explosion,
+the Brownian bridge decomposition and reflection principle, the
+bounded-drift Girsanov theorem, and the finite-dimensional inverse
+function and change of variables theorems. We detail the infinite
+volume limit. The application to an infinite chain uses G\'acs's
+Theorem~1~\cite{gacs86} in the product-noise form and the elementary
+register comparison proved in~\cref{sec:rc}. The collective estimates
+in \cref{sd:sec:cooling} use the deterministic correction property
+of that same rule from~\cite[Section 11]{gacs86} and the concentration
+estimates proved in~\cref{sec:cr}.
+
+\subsection{A pulse that separates the readers}\label{sd:sec:pulse}
+
+\subsubsection{Scales and potential}
+
+Put $b_*=10^{-3}$. Call $|m_y|\le b_*$ unsettled, where $m$ is
+the memory bank at an integer step. We write $a$ for the target
+bank. A small number $\delta>0$ will tend to zero in the design
+of the drive. For each fixed input $y$, assign its readers $x$
+centres $\theta_{xy}$ in $(-b_*/2,b_*/2)$ so that
+$[\theta_{xy}-2\delta,\theta_{xy}+2\delta]$ are disjoint and
+contained in that interval. This is possible for all sufficiently
+small $\delta$. For a translation invariant rule use the relative
+offset and bit labels to make the assignment.
+
+Choose a smooth nondecreasing odd $\chi$ equal to its argument on
+$[-1/2,1/2]$ and to the sign outside $(-1,1)$. In each step
+suppress $s$ and put
+\begin{equation}\label{sd:eq:target}
+ F_x(m)=\widetilde f_x\left(
+     \left(\chi((m_y-\theta_{xy})/\delta)\right)_{y\in N(x)}\right),
+\end{equation}
+where $\widetilde f_x$ is multilinear interpolation on the cube.
+We have $|F_x|\le1$, with first and second derivatives bounded
+by $C/\delta$ and $C/\delta^2$. With all but one argument of
+$\widetilde f_x$ at vertices, the remaining function is constant
+$\pm1$ or is the argument times $\pm1$. The letter $C$ denotes
+fixed finite constants independent of $\delta$ unless otherwise
+specified.
+
+To give the potential it is convenient to use coordinates $q=(m,a)$
+with positive time-dependent scalar mobilities $\mu_i(t)$ equal
+to one at step boundaries. They obey
+\begin{equation}\label{sd:eq:mobile}
+ dq_i=\big(-\mu_i(t)\partial_i U(t,q)+b'_i(t,q)\big)\,dt
+                     +\sqrt{2T\mu_i(t)}\,dB_i .
+\end{equation}
+On $[0,4]$ take two nonnegative smooth pulses $u,v$ of integral
+$K$ each, supported respectively in $(1,3/2)$ and $(3/2,5/2)$.
+We take $K=100\log(1/\delta)$ with $\delta$ small.
+The targets have mobility one. The memory mobility $\mu$ is one
+near zero and throughout $[3,4]$, is a constant $\mu_*>0$ on
+$[1,5/2]$ and interpolates smoothly in $[\mu_*,1]$.
+Choose a nonnegative smooth $\gamma$ supported in $(0,3)$ with
+$\gamma\ge|\dot\mu|/\mu$, choosing the interpolations constant in
+a neighbourhood of $3$ as well.
+
+Let $S$ be smooth and bounded, $0\le S'\le1$, $S'=1$ on $[-2,2]$
+and $S'=0$ outside $[-3,3]$. Let $W$ be smooth and convex,
+$W=0$ on $[-1,1]$, $W'(q)=q$ outside $[-2,2]$, with bounded
+second derivative. For a small $\sigma>0$ take
+\begin{align}
+ U(t,q)={}&\sum_x\left[(u+v)(a_x^2/2+a_x^4/4)+\sigma W(a_x)
+                                  -vS(a_x)F_x(m)\right]\notag\\
+          &+\frac{\gamma+\sigma}{\mu}\sum_y W(m_y).
+ \label{sd:eq:U}
+\end{align}
+The first pulse resets the target, the second writes it. The
+small mobility suppresses the reciprocal force during writing.
+The last time unit is reserved for a fresh Brownian displacement.
+Only weak forces act in this unit.
+
+The change $q_i=\sqrt{\mu_i}\,Q_i$ gives exactly
+\eqref{sd:eq:physical}, with
+\[
+ V(t,Q)=U(t,\sqrt{\mu}\,Q)
+                   +\sum_i\frac{\dot\mu_i}{4\mu_i}Q_i^2,\qquad
+ b'_i(t,q)=\sqrt{\mu_i}\,b_i(t,q/\sqrt{\mu}).
+\]
+Here vector scaling uses the individual mobilities. The memory
+quadratic coefficient in the tails is at least $\sigma/2$ by
+the choice of $\gamma$. All operations match smoothly at step
+boundaries, where $V$ reduces to $\sigma\sum_i W(Q_i)$ in a
+neighbourhood of the boundary. The signs and positions read there
+are unchanged. After fixing $\delta$ we will choose $\mu_*$,
+$\sigma$ and the amplitude and Lipschitz bound $\epsilon'$ of
+$b'$ sufficiently small. Since $\mu_*>0$ this is obtained with
+a strictly positive $\epsilon$ in \eqref{sd:eq:physical}. No
+derivative in time of the perturbation is required.
+
+\subsubsection{Rare noises and ambiguity}
+
+For a coordinate in one step call its noise large if
+\begin{equation}\label{sd:eq:bad}
+    \sup_{0\le t\le4}\left|\int_0^t\sqrt{2T\mu_i(s)}\,dB_i(s)\right|
+                     >\delta^2 .
+\end{equation}
+Otherwise call it quiet. All these tests are independent.
+The probability of a large noise is at most
+$4\exp[-\delta^4/(16T)]$ by time change and reflection.
+A large noise has a location, specifying the step, bit and bank.
+Call the output at $x$ quiet if its target noise and all memory
+noises of its inputs are quiet for that step.
+
+For the moment work in finite volume with smooth spatial
+perturbations. For fixed additive paths we subtract their
+displacements and solve ordinary differential equations. The
+bounds below apply also when the force is only measurable in
+time. At a quiet memory coordinate the interaction gives at most
+$C\mu_*K/\delta$ in total displacement, since $S$ is bounded.
+The remaining force $-(\gamma+\sigma)W'$ only pulls inward and
+vanishes on $[-1,1]$. Consequently an initial value in
+$[-1/2,1/2]$ moves by at most
+$\delta^2+C\mu_*K/\delta+4\epsilon'\le 2\delta^2$ during the
+step. An initial value outside that interval cannot enter
+$[-1/4,1/4]$, by the same estimate after the last crossing of
+$\pm1/2$ with the noise bound doubled. This holds regardless of
+other coordinates.
+
+\begin{lemma}[One output]\label{sd:lem:output}
+At a quiet output the new memory value $a_x(4)$ differs by at most
+$b_*/4$ from $H(F_x(m(0)))$, where $H$ is the inverse of $z+z^3$.
+In particular,
+\begin{enumerate}
+\item if all inputs have magnitude at least $b_*$, the sign is
+correct and the output is settled,
+\item if the output is unsettled, at least one input is in the
+band $|m_y(0)-\theta_{xy}|\le2\delta$,
+\item if exactly one input $y$ is in such a band for this
+unsettled output, it satisfies
+$|m_y(0)-\theta_{xy}|\le 3b_*\delta$. During the full writing
+pulse $F_x(m(t))=\pm(m_y(t)-\theta_{xy})/\delta$, with the sign
+determined by the other inputs.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The reset works uniformly from the entire real line. On the
+reset pulse subtract the target noise and integrated perturbation,
+both measured from the start of that interval, of combined
+modulus $\le3\delta^2$ by the choices above. For the absolute
+value $Y$ of the remaining position whenever $Y\ge6\delta^2$
+we have $Y'\le-u(Y/2+Y^3/8)$. The convex term has favourable
+sign. One unit of integrated $u$ brings $Y$ to at most two
+or to the smaller barrier, and the remaining mass gives
+exponential decay. The reset ends within $1/10$ of zero.
+
+During the write, the same subtraction bounds the position by
+$1.2$ by the inward drift there, hence $S'=1$.
+The change of the target function from its initial value is at
+most $C\delta$ by the quiet memory estimate and the derivative
+bound. Subtracting the displacements again, distance $D$ to
+$H(F_x(m(0)))$ obeys
+$D'\le-vD+C\delta v+C\sigma$ almost everywhere, since
+$(z+z^3)'\ge1$. Thus after the pulse the distance is
+$\le C(e^{-K}+\delta+\sigma)$. The final weak drift and quiet
+noise preserve the stated bound for small $\delta,\sigma$.
+A constant vertex output has $|H(\pm1)|>1/2$. An unsettled
+output requires $|F_x(m(0))|\le 3b_*$. With just one possible
+nonvertex argument the rule must be pivotal in that argument,
+and the central linear part of $\chi$ applies for the entire
+pulse. This proves the lemma.
+\end{proof}
+
+We will also need an unconditional bound on the new position,
+even after a large noise. Write $W_{s,x}^{a}$ for the supremum on
+the left of~\eqref{sd:eq:bad} for that step's target. Then
+\begin{equation}\label{sd:eq:tail}
+              |a_x(4)|\le C(1+W_{s,x}^{a}).
+\end{equation}
+Indeed the reset estimate with a barrier
+$4W_{s,x}^{a}+8\epsilon'+2$ gives the corresponding bound
+after the reset. During writing the interaction in the target
+force is bounded by $v$, so an enlarged barrier works through
+the end. In particular there is no growth in this estimate with
+the initial target value.
+
+\subsection{Sensitivity estimates for one step}\label{sd:sec:step}
+
+The large derivatives of the pulse occur only on the reader bands.
+We need a precise statement because positions outside a proposed
+explanation of an error can also be sensitive. Fix an integer range
+$R\ge1$ including the rules, the perturbations and all interactions
+in the drift. Distances below are lattice $\ell^1$ distances, with
+the additional bit labels counted by a fixed multiplicity.
+All bounds are uniform on periodic boxes using the quotient
+distance. Write
+\[
+       K_\delta(x,y)=\delta^{8\dist(x,y)},\quad
+       \lambda=\delta^8,\quad M=\delta^{-2},\quad
+       \beta=\delta^{30}.
+\]
+At a step boundary measure absolute differences in the memory
+and target by $d_{m,y}=|\Delta m_y|$ and
+$d_{a,y}=\beta|\Delta a_y|$. At the end the roles interchange.
+The small weight for an old value is possible because the next
+reset is strongly contracting.
+
+At any chosen subset of new memories we allow the final positions
+to be specified, regarding them as variables $u_x^{\rm out}$.
+To do this, decompose the noise of each such target in the last
+unit into an independent Brownian bridge and a linear path of
+endpoint $z_x$, a Gaussian of variance $2T$. Solve for $z_x$ to
+give the specified final position, holding all other noises fixed.
+For a comparison between two such evolutions use the same selection
+and fixed noises. For unselected targets set $\Delta z_x=0$.
+Before imposing output values one can equally compare evolutions
+at arbitrary given $z$. Define
+\[
+  E_{xy}=1\quad\text{if }y\in N(x)\text{ and either }
+  |m_y-\theta_{xy}|\le2\delta
+  \text{ or the memory noise at }y\text{ is large}.
+\]
+Here $m$ is the starting memory in the first evolution. Put
+$E_{xy}=0$ otherwise. We only compare starting memories with
+$\max_y d_{m,y}\le\delta/4$. The estimates also apply to
+differentials at a single history, without a bound on their size.
+
+\begin{lemma}[Transmission and feedback]\label{sd:lem:step}
+For sufficiently small $\delta$ and appropriate positive parameters
+as above, specifying any subset of new memories is well defined
+and gives a smooth change from their noise endpoints, with absolute
+inverse determinant at most $2^j$ if $j$ are specified.
+Except for their prescribed new memory values, the outgoing
+differences satisfy
+\begin{align}
+  |\Delta a_x(4)|&\le M\sum_y E_{xy}d_{m,y}+r_x ,
+                                    \label{sd:eq:fast}\\
+  \beta|\Delta m_x(4)|&\le r_x,       \label{sd:eq:slow}\\
+  r_x&=\lambda\sum_y K_\delta(x,y)
+       \left(d_{m,y}+d_{a,y}+\ind_{\{y\ {\rm specified}\}}
+                     |\Delta u_y^{\rm out}|\right).
+                                    \label{sd:eq:remainder}
+\end{align}
+If $x$ is an unspecified output of the third kind in
+\cref{sd:lem:output} in both histories with the same sole band input
+$y$, then more precisely
+\begin{equation}\label{sd:eq:expand}
+ \left|\Delta a_x(4)-g_{xy}\Delta m_y\right|\le r_x,\qquad
+                          |g_{xy}|\ge1/(20\delta).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We include the estimates giving arbitrary smallness of the
+remainder. For matrices of absolute influence use the row norm
+\[
+       \|A\|_*=\sup_x\sum_y\delta^{-8\dist(x,y)}|A_{xy}|.
+\]
+It is submultiplicative by the triangle inequality. For fixed
+$\delta$ all bounded-range matrices of bounded entries have
+a finite bound independent of the box. A matrix of norm $\zeta$
+has entries bounded by $\zeta K_\delta(x,y)$.
+
+During the reset and the writing pulse, a difference of target
+positions has scalar integrating factor of modulus at most
+\[
+        C_0\exp\left[-\int_s^t(u+v)\right].
+\]
+Indeed, for the part of the force at fixed $F$, its derivative
+is at most $-(u+v)$ when $|a|\le2$ or $|a|\ge3$. In the
+transition of $S'$ it is
+$-(u+v)(1+3a^2)+v S''F$ plus a nonpositive term.
+Choose $S$ with $|S''|\le 3$, possible by smoothing a ramp
+from one to zero on an interval of length one. Thus we can
+take $C_0=1$ everywhere. This bound on divided differences
+needs no bound on the starting positions. The scalar factor
+for the memory is at most one by convexity, leaving its
+interaction as an inhomogeneous term.
+
+For clarity let $A_x,B_y$ denote the suprema of the unweighted
+target and memory differences over the step. A matrix $J$ below
+has ones within range $R$ and zero elsewhere, including the
+diagonal among the ones. All vector inequalities are coordinatewise.
+The integrating factors and the mean value bound give
+\begin{align}
+ B&\le d_m+\zeta J(A+B),\notag\\
+ A&\le \beta^{-1}d_a+|\Delta z|+(C/\delta)J B
+                              +\zeta J(A+B),  \label{sd:eq:inter}\\
+ \zeta&=C\left(\mu_* K\delta^{-2}+\epsilon'\right).\notag
+\end{align}
+The coefficient $C/\delta$ uses
+$\int_0^t v(s)\exp[-\int_s^t (u+v)]ds\le1$.
+For input positions $y$ with $E_{xy}=0$ in the neighbourhood,
+both sensor values are identical on the pulse. This follows from
+the quiet memory estimate, the initial separation from that band
+and $\max d_m\le\delta/4$. Hence for the \emph{final} target
+difference after subtracting $\Delta z_x$, we can use
+\begin{equation}\label{sd:eq:raw}
+ |\Delta a(4)-\Delta z|
+ \le e^{-2K}\beta^{-1}d_a+(C/\delta)E B
+                 +C(\epsilon'+\sigma)J(A+B).
+\end{equation}
+Here on the last unit we integrate directly, keeping the small
+force $-\sigma W'$ in the last term.
+
+The following bookkeeping makes the order of choices explicit.
+Call an error term adjustable if it is bounded by a nonnegative
+matrix times $d_m+d_a+|\Delta z|$ whose norm $\|\cdot\|_*$
+can be made arbitrarily small for the fixed $\delta$. Substitute
+the first inequality of \eqref{sd:eq:inter} into the second. The
+remaining coefficient of $A+B$ in their sum has norm at most
+$\zeta(2\|J\|_*+(C/\delta)\|J\|_*^2)$, less than $1/2$ by
+choice of $\mu_*,\epsilon'$. The geometric series thus bounds
+$A+B$ by a matrix of bounded norm for fixed $\delta$. It follows
+that $B\le d_m$ plus an adjustable term. Consequently
+\eqref{sd:eq:raw} has just the first term and $(C/\delta)E d_m$
+in addition to adjustable terms. The outgoing weighted old
+memory has bound $\beta d_m$ plus adjustable terms.
+
+For \eqref{sd:eq:expand} the other inputs have identical vertex values.
+On the write pulse the two target positions stay in $[-1.2,1.2]$,
+and the distinguished memory in $[-1,1]$. Its difference throughout
+the pulse equals its initial difference plus an adjustable error
+since $W'$ vanishes there, also before the pulse. The forcing
+difference from $F$ is exactly $\pm v\Delta m_y(t)/\delta$,
+of fixed coefficient sign. The divided difference of $a+a^3$
+is between one and six. Thus the main coefficient has modulus
+at least $(1-e^{-6K})/(6\delta)$, by the lower integrating
+factor with exponent $-6\int_s^t v$. The remainder is bounded
+by $e^{-2K}\beta^{-1}d_a$ plus adjustable terms, using the
+same final integration. These statements hold for derivatives
+as well, since the linear and constant sensor regions used here
+have slack.
+
+Finally in the last unit the map from the selected $z$ to the
+selected outputs, at fixed incoming positions, is a translation
+of the identity plus a function with derivative norm at most
+$C_\delta(\sigma+\epsilon')$ in $\|\cdot\|_*$. This follows
+directly from the integral equation during that unit. Take this
+bound below $1/2$. Solving for $z$ is a contraction iteration.
+All eigenvalues of the Jacobian have modulus at least $1/2$,
+giving the determinant assertion. For varying inputs use
+\eqref{sd:eq:raw} on the selected coordinates and move the adjustable
+coefficient of $|\Delta z|$ to the left by a geometric series.
+Then $|\Delta z|$ is bounded by a matrix of bounded norm for fixed
+$\delta$ times $d_m+d_a+|\Delta u^{\rm out}|$, with the last
+vector extended by zero. Substitution preserves adjustability.
+Since $e^{-2K}\beta^{-1}=\delta^{170}$, $\beta=\delta^{30}$ and
+$C/\delta<M$ for small $\delta$, making all adjustable norms
+sufficiently small proves the lemma.
+\end{proof}
+
+\subsection{Which variables need to be followed?}\label{sd:sec:sets}
+
+Fix a finite experiment ending at a step boundary and suppose the
+errors in $H$ have occurred. We construct a finite set $\calA$ of
+memory coordinates at step boundaries after time zero. Some of
+these will serve as sources in a change of variables. We also
+record a set $\calH$ of distinct large noises. Put
+$n=|\calA|$, $h=|\calH|$ and $m=|H|$. Step times in the rest
+of the argument are integer indices, rather than elapsed physical
+time. We only use an unsettled initial value as a possible
+predecessor if its magnitude is strictly below $b_*$, which is
+excluded by preparation.
+
+\subsubsection{Predecessors and sources}
+
+For each requested error record a large noise of its target or
+one of its inputs if possible. Otherwise select a memory input
+of magnitude strictly below $b_*$ for $\calA$ by
+\cref{sd:lem:output}. Process each selected vertex once by the
+following instructions.
+\begin{enumerate}
+\item If its own memory noise in the outgoing step is large,
+record it and stop this branch. If the vertex is at the final
+boundary this test is omitted.
+\item Otherwise the vertex will always be unsettled. If the
+update that produced it was not quiet, record one large noise
+there and stop this branch.
+\item In the remaining case select \emph{all} its band inputs in
+the preceding step for $\calA$, drawing an edge from each of
+these predecessors to this vertex. By \cref{sd:lem:output} there is
+at least one. With one predecessor call the vertex regular, with
+more call it a merger.
+\end{enumerate}
+Vertices in the first two cases and mergers are called sources.
+The first instruction allows selection also of a settled vertex
+with large outgoing memory noise. We will use this possibility
+below. The band edges have outdegree at most one, since the bands
+for readers of one memory are disjoint. A predecessor of a
+regular vertex will be called internal. All other vertices of
+$\calA$ are called ends, including the predecessors of mergers.
+If $s_0$ is the number of sources, there are $n-s_0$ regular
+vertices, $n-s_0$ distinct internal vertices and $s_0$ ends.
+Counting edges shows that the number of mergers is at most the
+number of vertices in the first two cases. Each recorded large
+noise can serve only a bounded number of these vertices or
+requested errors. Thus
+\begin{equation}\label{sd:eq:counts}
+       s_0\le C h,\qquad m\le C(n+h).
+\end{equation}
+The assertions hold after arbitrary additional selections of
+unsettled vertices or vertices with a large outgoing memory noise,
+provided their predecessors are processed in the same fashion.
+
+\subsubsection{Closing paths of possible amplification}\label{sd:sec:closure}
+
+A position outside $\calA$ may change the response at some later
+time. To control this effect we enlarge $\calA$. The construction
+uses the actual experiment, and at the end we count the possible
+enlargements. Treat the old bank at each boundary as a separate
+kind of vertex with its weighted difference. The exterior consists
+of all old-bank vertices and all memory vertices outside $\calA$.
+Call a memory active if it is unsettled or has a large outgoing
+memory noise. Every nonzero $E_{xy}$ comes from an active memory.
+
+Consider paths starting at a vertex in $\calA$, with all subsequent
+vertices in the exterior, using the following steps.
+\begin{itemize}
+\item The first step is slow. It may advance one time step or
+stay at the same time. The latter option accounts for solving
+for source displacements in the last unit. All subsequent steps
+advance one time step.
+\item A slow step of spatial distance $r$ costs length $1+r$
+and has weight $\delta^{8(1+r)}$. It can end at either kind
+of exterior vertex.
+\item After the first step one may instead use a fast step
+from an active exterior memory to an exterior memory at distance
+at most $R$. It costs length one and has weight $\delta^{-2}$.
+\end{itemize}
+The first step can be taken slow because in the comparison to be
+made below all ends are held equal. An internal vertex has quiet
+memory noise and $E_{xy}$ can be nonzero only for its own
+regular successor, which is already in $\calA$. Transmission
+to any exterior vertex thus uses only \eqref{sd:eq:remainder}.
+
+If a path has total slow length $l$ and number of fast steps
+$j>l$, add to $\calA$ all $j$ starting points of the fast steps.
+These are new, at distinct times, and satisfy the selection rule.
+Process all predecessors and repeat until no such path remains.
+This terminates in a finite experiment. The path used for each
+enlargement has total length $l+j<2j$. In particular the total
+length used to connect all these additions is at most $2n$.
+After termination every remaining path has weight at most
+\begin{equation}\label{sd:eq:path}
+              \delta^{8l-2j}\le\delta^{3(l+j)} .
+\end{equation}
+
+Only the selected vertices, their classification, the band edges
+and the recorded large noises are needed as data. For some $C$
+independent of the design parameter $\delta$, at fixed $n,h,m$
+there are at most
+\begin{equation}\label{sd:eq:enumerate}
+                       C^{n+h+m}
+\end{equation}
+possibilities for these data. To verify this, connect the requested
+errors to their first selections, add all predecessor and recorded
+noise edges, and keep the paths used for enlargement. Replace every
+long spatial step by a shortest lattice path and use unit edges
+for time. The union has at most $C'(n+h+m)$ edges in a graph of
+bounded degree. Every component contains a request. Starting in a
+fixed order at the first request of each component, a tour of a
+spanning tree encodes its vertices in twice the edge count.
+One can use an empty list at the other requests and a separator
+per request. At each vertex only finitely many labels are needed,
+including the presence or absence of each possible incident
+bounded-range band edge. Their number depends on connectivity
+alone. Long paths used to find the vertex set need not be
+recovered. This proves \eqref{sd:eq:enumerate}, including on a torus.
+
+\begin{lemma}[Effect of the exterior]\label{sd:lem:exterior}
+Fix the data obtained by the preceding construction, with the
+termination condition imposed. Hold fixed all the noises except
+the independent terminal endpoints of the sources. Consider
+two histories with these data and equal positions at all ends.
+Let $D$ be the largest memory difference at the internal vertices,
+zero if there are none. At every exterior vertex the weighted
+difference is at most $C\delta^3 D$. For every regular successor
+$x$ of an internal vertex $y$, the difference of the output at $x$
+equals $g_{xy}\Delta m_y$ up to $C\delta D$, with
+$|g_{xy}|\ge 1/(20\delta)$.
+
+The same estimates hold for differentials when all selected
+positions are treated as variables, the ends held fixed and the
+source noise endpoints solved for in each step. In taking these
+differentials the produced regular outputs are recorded before
+replacing them by the prescribed positions.
+\end{lemma}
+
+\begin{proof}
+In comparing two actual histories we have $D\le6b_*\delta$
+by \cref{sd:lem:output} at each regular successor. We check
+chronologically that the hypotheses for the secant estimates
+remain satisfied. Exterior differences start at zero.
+Given the comparison up to a step, solve for the source endpoints
+at its output, as in \cref{sd:lem:step}. The only effect of the
+prescribed source values at that same boundary on exterior values
+uses the last term of \eqref{sd:eq:remainder}. From all other
+selected positions, the first step into the exterior uses a slow
+edge as just explained. Within the exterior the absolute
+difference is bounded by iteration of \eqref{sd:eq:fast} and~\eqref{sd:eq:slow}
+with exactly the slow and possible fast contributions above.
+For a given destination the number of paths of length $k$
+counted backwards is at most $C_1^k$. Indeed a slow edge of
+length $1+r$ has at most $C_2^{1+r}$ possibilities including
+its bit labels and the time choice, a fast edge has bounded
+multiplicity and the number of compositions of $k$ is at most
+$2^k$. Summing \eqref{sd:eq:path} for $k\ge1$ gives the asserted
+$C\delta^3D$. Thus all required input differences at the next
+step are less than $\delta/4$. This closes the chronological
+argument without any assumption that arbitrary exterior bits
+stay on the same side of a threshold.
+
+At a regular output use \eqref{sd:eq:expand}. The weighted row sum
+in \eqref{sd:eq:remainder} is bounded by $C\delta^8$ times $D$
+and the maximum exterior difference in the indicated inputs.
+In particular the stated weaker error $C\delta D$ holds.
+The linearized calculation follows the same paths from the
+given history. There is no size restriction for differentials,
+since all coefficients there are evaluated at that history.
+\end{proof}
+
+\subsection{The volume estimate}\label{sd:sec:volume}
+
+Fix the data and condition on the initial configuration, all
+noises outside the selected sources and the bridges and earlier
+noises at the sources. Equivalently the only remaining random
+variables are $s_0$ real endpoints $z$ with independent
+$N(0,2T)$ laws. This conditioning is on the noises at the
+fixed indices, \emph{without} conditioning on the data being
+realized. We bound the measure of the set where the data apply.
+
+\begin{lemma}[Jacobian]\label{sd:lem:jac}
+On this set the map from $z$ to positions at the ends is
+one-to-one. Its absolute determinant is at least
+\[
+                     2^{-s_0}(40\delta)^{-(n-s_0)} .
+\]
+\end{lemma}
+\begin{proof}
+If two choices have the same ends and $D>0$, take an internal
+vertex attaining $D$. Its regular successor has absolute difference
+at least $(1/(20\delta)-C\delta)D>D$ by \cref{sd:lem:exterior},
+a contradiction. Thus the selected positions coincide.
+The source endpoints are determined successively, which proves
+injectivity on the whole set, including different connected
+components of it.
+
+For the derivative, give all $n$ selected positions arbitrary
+values $u$ near the realized ones. Propagate forward from the
+fixed start. In each step solve for the source endpoints $Z$ at
+its output and record, at each regular output, the residual
+$G$ equal to its prescribed position minus the position produced
+by the step. Use the prescribed positions in the next step.
+The map $u\mapsto(Z,G)$ is triangular by boundary time. At
+a given time the source solve does not involve the prescribed
+regular positions, so the diagonal block has the inverse
+source Jacobian and an identity on the diagonal. Its total
+absolute determinant is positive and at most $2^{s_0}$ by
+\cref{sd:lem:step}.
+
+Write $u=(u_{\rm int},u_{\rm end})$. The square matrix
+$\partial G/\partial u_{\rm int}$ has one row for each internal
+vertex by the pairing with its regular successor.
+For an input vector of maximum norm $D$ the output has maximum
+norm at least $(1/(20\delta)-1-C\delta)D\ge D/(40\delta)$ by
+\cref{sd:lem:exterior}. The subtracted one allows for the prescribed
+position at the successor itself. Thus its inverse has maximum
+absolute row sum at most $40\delta$. Hadamard's inequality
+gives absolute determinant at least $(40\delta)^{-(n-s_0)}$
+for the original matrix. Taking the ratio of the two Jacobians
+for $u\mapsto(G,u_{\rm end})$ and $u\mapsto(G,Z)$ gives the
+claim on $G=0$. Empty blocks have determinant one.
+\end{proof}
+
+To handle unbounded ends, put each in an interval $[k_i,k_i+1)$,
+$k_i\in\Z$. The conditional probability of the data with these
+end intervals is bounded by
+\begin{equation}\label{sd:eq:volume}
+    \left(\frac{C}{\sqrt T}\right)^{s_0}(40\delta)^{n-s_0}.
+\end{equation}
+Indeed the image has volume at most one, so use \cref{sd:lem:jac}
+and the maximum Gaussian density. The usual change of variables
+applies by covering the nonsingular set by countably many inverse
+charts and partitioning into disjoint pieces. The data specify
+measurable sets by a finite choice among paths and by comparisons
+of continuous coordinates. Injectivity keeps the image volumes
+from being counted more than once.
+
+Unconditionally the probability also has two other upper bounds.
+First it is at most $(4e^{-\delta^4/(16T)})^h$. Second, by
+\eqref{sd:eq:tail}, it is at most
+\[
+           C^{s_0}\exp\!\left[-\frac{c_0}T
+                          \sum_i (|k_i|-C)_+^2\right] .
+\]
+The target displacements giving this last estimate are independent
+at distinct ends. No independence between the three estimates is
+used. Take the geometric mean of these two bounds and
+\eqref{sd:eq:volume}, and sum over the integer intervals.
+Their Gaussian tails are summable uniformly for $T\le1$. By
+\eqref{sd:eq:counts}, for sufficiently small $T$ depending on
+$\delta$, the resulting probability per choice of data is at most
+\begin{equation}\label{sd:eq:small}
+                   \delta^{(n+h)/4}.
+\end{equation}
+For example, first take $\delta$ small enough that
+$(40\delta)^{1/3}\le\delta^{1/4}$. The remaining factors
+$C^{s_0+h}T^{-s_0/6}$ and $\delta^{(h+s_0)/4}$ on the desired
+side are paid by $e^{-\delta^4 h/(48T)}$, since $s_0\le Ch$.
+If $h=0$ there are no sources, and no nonempty finite graph
+of this kind can begin.
+
+Finally $n+h\ge m/C$ by \eqref{sd:eq:counts}. Summing
+\eqref{sd:eq:small} with \eqref{sd:eq:enumerate} costs at most
+\[
+       \sum_{k\ge m/C}(k+1)C_3^k\delta^{k/4}
+                   \le \rho^m
+\]
+for $m\ge1$ by taking $\delta$ sufficiently small depending on
+$\rho$ and the connectivity bounds, then choosing $T_0$.
+This proves \eqref{sd:eq:prod} in finite volume for the smooth
+spatial perturbations.
+
+\subsection{Limits and applications}\label{sd:sec:limits}
+
+\begin{proof}[Completion of the proof of \cref{sd:thm:fixed}]
+All solutions used above exist on each finite time interval. In
+\eqref{sd:eq:mobile} the unbounded scalar forces are nonincreasing
+and point inward. The other forces are bounded with finite
+Lipschitz constants at the chosen parameters. Subtracting the
+additive path gives a bound on each position over a finite interval
+by its starting magnitude plus twice the supremum of that path
+and the integrated bound on the remaining forces. This gives
+nonexplosion and uniform local moments for fixed bounded starts.
+A smooth spatial approximation of the additional forces by
+convolution in their local arguments preserves the amplitude and
+maximum-norm Lipschitz bounds and converges uniformly. The
+positive-part inequalities for differences with common noises
+give convergence on finite intervals by Gronwall. At positive
+temperature the final unit has nondegenerate additive noise
+and locally bounded drift, so no coordinate has an atom at zero
+at a boundary after the start. This follows also by stopping
+the drift at a large absolute position, applying bounded-drift
+Girsanov to that coordinate and then taking the stopping level
+to infinity. Thus the sign probabilities pass to the limit.
+
+On the infinite lattice take increasing periodic boxes agreeing
+with the prescribed rules and initial conditions on increasing
+interior balls. Finite range allows completion of the boundary
+by bounded local tables. The bound on the number of readers
+can always be taken to be the number of bits in a range ball,
+also for these completions. In comparing two boxes on a common
+interior, with the same noises there, the absolute differences
+have upper derivative bounded by a constant times the sum of
+neighbouring differences, since all unbounded scalar drifts are
+nonincreasing. At fixed horizon $t$ the discrepancy at distance
+$r$ from the changed rows is bounded in $L^2$ supremum by
+$C_t\sum_{j\ge r/R}(C t)^j/j!$, by iterating the integral
+inequality and using the moment bound at the boundary.
+This proves local convergence. The limit satisfies the equations
+and is unique among solutions with at most linear spatial growth
+on compact time intervals by the same series, allowing an extra
+linear factor at the boundary. The growth bound follows from
+the single-coordinate estimate and Gaussian tails. The atom
+argument still applies, so every finite sign test passes to the
+limit. Random bounded initial conditions follow by conditioning.
+At zero temperature all steps are quiet, so \cref{sd:lem:output}
+proves exact computation by induction.
+\end{proof}
+
+\begin{corollary}[Clocks on a chain]\label{sd:cor:clock}
+Fix $p\ge1$ and $\alpha>0$. One translation invariant drive of
+the form \eqref{sd:eq:physical} on a chain, with a fixed finite
+number of coordinates per cell, has a local binary observable
+$D_x$ such that for every cyclic binary word $w$ of length $p$
+there is a bounded preparation satisfying
+\[
+          \PP\{D_x(Q(8n))\ne w(-n\bmod p)\}\le\alpha
+\]
+at every site $x$ and every $n\ge0$. This holds for all sufficiently
+low temperatures at that same drive and throughout the indicated
+neighbourhood of forces. At each positive temperature, for
+time-periodic perturbations of period eight and a word with a
+single marker, if $\alpha<1/2$ the period map has a cycle of
+probability laws of least period $p$.
+\end{corollary}
+
+\begin{proof}
+Use the finite alphabet rule of~\cref{rc:sec:registers}. Each cell
+contains $p$ pairs of symbols of G\'acs's rule~\cite{gacs86}.
+The reference members follow the first stable trajectory, the
+others the first or second according to $w$. Advancing the
+registers by one place after each step moves the pairs forward
+one place per two steps. Inequality of the two symbols of the
+first pair reads the word because the trajectories differ
+everywhere. A symbol in an alphabet coded by $b$ bits has
+a violation only if some bit update is wrong, after defining
+a decoder on unused bit strings and using its output in the
+rule. Thus the product bound costs at most $b\rho$ per symbol
+by summing over the bit choices. Following a single register
+through its permutation preserves this bound. Take $\rho$ small
+enough for the deviations of the two registers being compared
+to cost at most $\alpha/2$ each. Choose initial coordinates
+$\pm1$ for their encoded symbols and bounded unused targets.
+The structured preparation in G\'acs's theorem is required.
+
+For existence of a cycle, average the laws at multiples of $p$
+periods. The reset bound \eqref{sd:eq:tail} applies to each bank
+every other step. Between resets the inward memory force and
+bounded feedback give uniform Gaussian tails beyond a constant.
+Thus the laws are tight on the countable product, with limit
+points supported on configurations of at most linear growth.
+The period map passes to weak limits of these averages on bounded
+continuous cylinder tests. Indeed the finite-box approximation
+above is uniform in the averages and their limits by the uniform
+moments, and each finite-box expectation is continuous in the
+initial data. For bounded continuous tests on finitely many
+coordinates use tightness to restrict the test to a compact set
+before taking the approximation. The telescoping identity therefore
+gives an invariant law for the $p$th power. The same passage works
+at each of the intermediate periods. The limit laws have no
+atoms on the sign boundaries, by the final-unit argument and
+invariance under a positive number of steps. Hence they retain
+the reading bounds. A shift by any $j$ with $0<j<p$ moves
+the marker and must change a reading, proving minimality.
+\end{proof}
+
+For $p=1$ the two possible words give two different invariant
+laws. These results concern classical information stored from
+specified preparations. The same physical design can also use
+a rule of several spatial dimensions. For example, when the
+rule is Toom's north-east-centre majority on a square torus,
+\eqref{sd:eq:prod} and the collective estimate in~\cref{sec:cr} give
+exponentially reliable majority readout on a row for exponentially
+many periods at one fixed drive.
+
+\subsection{A drive with strictly positive mass}\label{sd:sec:mass}
+
+The use of small mobility in the construction is a change of
+coordinates. Another question is whether an actual velocity can
+be kept at every site. Convergence to an overdamped equation at
+each fixed time would not suffice for \eqref{sd:eq:prod}.
+We give a direct extension with a harmonic reset.
+
+\begin{theorem}\label{sd:thm:mass}
+The conclusion of \cref{sd:thm:fixed} holds also for
+\begin{equation}\label{sd:eq:mass}
+   dQ_i=P_i\,dt,\qquad
+   \tau\,dP_i=(-P_i-\partial_i V(t,Q)+b_i(t,Q,P))\,dt
+                                      +\sqrt{2T}\,dB_i
+\end{equation}
+with a fixed sufficiently small $\tau>0$, initial positions and
+velocities bounded by two and the same minimum memory magnitude.
+In \eqref{sd:eq:U} omit $a_x^4/4$ and make no other change to the
+form of the potential. The parameters may be chosen independently
+of temperature, including a positive allowance for bounded
+Lipschitz perturbations of the forces depending on both positions
+and velocities. The clock conclusion of \cref{sd:cor:clock} holds
+with this dynamics as well.
+\end{theorem}
+
+\begin{proof}
+Choose the spatial and pulse parameters as before, then $\tau$
+small enough, and finally a sufficiently small positive
+perturbation bound. We verify the estimates used above, including
+the effect of unusually large velocities. Constants denoted by
+$C_*$ in this proof may depend on all pulse parameters, but are
+uniform for $0<\tau\le1$ and perturbation bounds at most one
+in the physical variables. In particular, the physical force
+$F^{\rm ph}=-\nabla V+b$ has linear growth in the position at
+the site, uniformly in all other variables, and is globally
+Lipschitz with bounded range. This is why the reset is changed.
+
+\paragraph{Exact slow equation.}
+Use $q_i(t)=\sqrt{\mu_i(t)}Q_i(t)$ as before. The integrated
+equation is exactly \eqref{sd:eq:mobile}, with $b'_i=\sqrt{\mu_i} b_i$
+evaluated on the actual variables, and with an additional path
+\begin{equation}\label{sd:eq:inertia}
+  R_i(t)=-\sqrt{\mu_i(t)}\,\tau P_i(t)+\tau P_i(0)
+                 +\int_0^t(\sqrt{\mu_i})'(s)\tau P_i(s)\,ds .
+\end{equation}
+Time here starts at the step boundary. Let $W_i$ denote
+$\sup_{0\le t\le4}|\sqrt{2T}(B_i(t)-B_i(0))|$.
+The variation-of-constants formula for $\tau P_i$ has initial
+term $\tau P_i(0)e^{-t/\tau}$, force convolution with kernel
+$e^{-(t-s)/\tau}$ and Brownian convolution with the same kernel.
+The latter is bounded by $2W_i$ by integration by parts.
+Integrating once for $Q_i$ and using Gronwall gives
+\begin{align}
+ \sup_{[0,4]}|Q_i|&\le C_*(1+|Q_i(0)|+\tau|P_i(0)|+W_i),\notag\\
+ \sup_{[0,4]}|R_i|&\le C_*\big(\tau(1+|Q_i(0)|)+\tau|P_i(0)|+W_i\big),\notag\\
+ \tau |P_i(4)|&\le C_*\big(\tau(1+|Q_i(0)|+\tau|P_i(0)|)+W_i\big).
+ \label{sd:eq:massbd}
+\end{align}
+The noise displacement in the slow equation is bounded by
+$C_* W_i$ by integration by parts too.
+
+\paragraph{Large noises with a past.}
+Set $D_i=|Q_i|+A_0\tau|P_i|$ at step boundaries for a large
+constant $A_0$ to be chosen. The scalar position estimates give,
+at the end of a step, for a target and a memory respectively,
+\begin{equation}\label{sd:eq:rec}
+   D_i'\le .01D_i+2+C_*'W_i,\qquad
+   D_i'\le 1.05D_i+.25+C_*'W_i .
+\end{equation}
+Here and below primes on $D_i$ denote the next step. To verify
+this, first omit noise and \eqref{sd:eq:inertia} in the scalar
+equation, treating the actual interaction contributions as given
+time functions. The target is bounded by
+$e^{-2K}|Q_i(0)|+1+4\epsilon'$, since the added interaction
+has modulus at most $v$ and the extra convex force points inwards.
+The memory is bounded by $|Q_i(0)|+C\mu_*K/\delta+4\epsilon'$.
+Reintroducing the additive paths costs at most twice their
+supremum, by subtracting the paths and using monotonicity of
+the scalar drift. Use \eqref{sd:eq:massbd}, take $A_0$ sufficiently
+large to absorb the term $C_*\tau|P_i(0)|$ in the position
+bound, then $\tau$ sufficiently small for the remaining terms.
+Here $C_*'$ may depend on $A_0$.
+
+Writing $W_{j,i}$ for step $j$, use
+\[
+      Y_{s,i}=\sum_{0\le j\le s} 2^{j-s} W_{j,i}.
+\]
+Alternation in \eqref{sd:eq:rec} gives
+$D_i(s)\le5+C_*''Y_{s,i}$, since $D_i(0)\le3$ for small $\tau$,
+the product of the two multipliers is below $1/4$ and the added
+constants over a pair are at most $2.35$. The same estimate at
+$s+1$ holds with $Y_{s,i}$ and a larger constant.
+Call a coordinate quiet at step $s$ if $Y_{s,i}\le\eta$, for
+a small fixed $\eta>0$. It then starts with magnitude at most
+six and $\tau|P_i|\le6/A_0$. In \eqref{sd:eq:massbd} first choose
+$A_0$ so large that $6C_*/A_0$ is much smaller than $\delta^2$,
+then $\tau$ small and finally $\eta$ small. The slow equation
+thus has additive displacement of supremum at most $\delta^2$.
+This proves the same quiet-memory estimate as before. The quiet
+target reset from a magnitude at most six now ends within
+$6e^{-K}+C\delta^2+4\epsilon'$ of zero. The write comparison
+has $H(z)=z$ and all conclusions of \cref{sd:lem:output} hold.
+
+For any finite list $J$ of distinct step-coordinate pairs and
+nonnegative $u_j$, with $j$ denoting the pair, we have
+\begin{equation}\label{sd:eq:Y}
+   \PP\{Y_j\ge u_j\text{ for all }j\in J\}
+          \le C^{|J|}\exp[-c_1\sum_{j\in J}u_j^2/T].
+\end{equation}
+Indeed $\sum_J Y_j^2\le\sum_l b_l W_l^2$ by Cauchy--Schwarz,
+with $0\le b_l\le4$, $\sum_l b_l\le4|J|$, by summing the two
+geometric series. For small fixed $c_1$,
+$\E\exp(c_1 b_lW_l^2/T)\le e^{C b_l}$ by Brownian reflection
+and convexity of the exponential between $0$ and $4$ in the
+weight. Independence and Markov's inequality prove \eqref{sd:eq:Y}.
+It gives the required exponential bound both for a set of large
+noises and for the intervals of end positions by \eqref{sd:eq:rec}.
+Only the constants in these two bounds change.
+
+\paragraph{Transmission with velocities.}
+Add the weighted differences $\sqrt{\tau}|\Delta P_i|$ as
+exterior variables at each step boundary, including on both
+banks. Include their sum at a bit in the parentheses in
+\eqref{sd:eq:remainder}. We check that all the newly introduced
+coefficients there can be as small as desired at fixed pulse
+parameters. In this paragraph adjustable smallness in $\tau$
+is taken after the small parameters of \cref{sd:lem:step}.
+The perturbation bound may be required to be $o(\sqrt{\tau})$
+when choosing $\tau$.
+
+Use the same fixed paths except for the selected last-unit
+endpoints. Let $Q^\Delta,P^\Delta$ denote the vectors of suprema
+of the unweighted differences over a step. The convolution formula
+and its time integral give
+\begin{align*}
+ P^\Delta &\le |\Delta P(0)|+|\Delta z|
+                 + C_* J Q^\Delta+C_*\epsilon J P^\Delta,\\
+ |\Delta Q(t)| &\le |\Delta Q(0)|+\tau|\Delta P(0)|+|\Delta z|
+     +C_*\int_0^t J(|\Delta Q(s)|+\epsilon|\Delta P(s)|)\,ds .
+\end{align*}
+The linear displacement on the last unit has velocity at most
+$|\Delta z|$ in the first formula, since the velocity kernel
+there has mass at most one. In the row norm of \cref{sd:lem:step},
+iterate the second inequality, whose series is bounded by
+$e^{4C_*\|J\|_*}$, and substitute in the first, absorbing the
+term proportional to $\epsilon P^\Delta$ for small $\epsilon$.
+It follows that $Q^\Delta$ has a bounded matrix estimate in
+terms of the weighted incoming differences and $|\Delta z|$.
+The same is true of $\sqrt{\tau}P^\Delta$. Moreover
+$\sqrt{\tau}|\Delta P(4)|$ has an arbitrarily small such bound,
+using the decayed initial velocity $e^{-4/\tau}\sqrt{\tau}
+|\Delta P(0)|$ in the first formula at the endpoint.
+
+By \eqref{sd:eq:inertia} the supremum of $|\Delta R|$ is therefore
+bounded by a matrix of norm $O_*(\sqrt{\tau})$ in these same
+variables. The integrated perturbation difference costs
+$O_*(\epsilon/\sqrt{\tau})$. Adding either as a path to a
+scalar integrating factor with nonpositive exponent costs at
+most twice its supremum, by integration by parts. Thus these
+are adjustable terms in \eqref{sd:eq:inter} and \eqref{sd:eq:raw}.
+This argument concerns differences and makes no assumption of
+quiet noises elsewhere. For the assertion about identical sensor
+values outside $E$, assume also that incoming weighted velocity
+differences are at most $\delta/4$. A memory quiet in the
+first history then has the same current noise in the second
+and the change in its initial $\tau P_i$ is at most
+$\sqrt{\tau}\delta/4$. Its position and displacement estimates
+still hold with the same slack (take the quiet bounds initially
+with a factor four to spare). The secant argument in
+\cref{sd:lem:output,sd:lem:step} therefore applies. During the write,
+the main coefficient in \eqref{sd:eq:expand} now uses the divided
+difference one instead of the cubic. The additional path gives
+only an adjustable term. In the last unit the resulting difference
+from the identity in the selected endpoint solve is again less
+than $1/2$ in derivative norm. This proves \cref{sd:lem:step}
+with the extra slow rows for velocities.
+
+These rows need only slow steps in \cref{sd:sec:closure}. The
+chronological comparison of \cref{sd:lem:exterior} gives in particular
+the required small weighted velocity differences. The added
+bounded multiplicity changes only the fixed counting constants.
+Thus \cref{sd:lem:jac} and the volume proof hold, using
+\eqref{sd:eq:Y} in the geometric mean. This proves the assertion
+in finite volume. At the final unit the joint law is absolutely
+continuous in each position. For example condition on the other
+noises and on the bridge, and use the one-coordinate endpoint
+solve, which is bi-Lipschitz even for Lipschitz perturbations
+by the secant estimates. The infinite-volume and approximation
+arguments in \cref{sd:sec:limits} use only bounded-range Lipschitz
+propagation on finite time intervals here. The position has no
+atom in infinite volume either, by the same one-coordinate
+endpoint solve, since the difference estimates are uniform and
+pass to the limit for changes of that one noise. Finally
+\eqref{sd:eq:rec} and \eqref{sd:eq:Y} give time-uniform local tails
+for positions and velocities at fixed $\tau$. They justify
+the cycle construction of \cref{sd:cor:clock} on phase space.
+\end{proof}
+
+\subsection{What cooling alone cannot do}\label{sd:sec:lower}
+
+A fixed smooth drive can give a very small uniform bound. For
+a broad class of rules a strictly positive floor for the best
+bound is unavoidable, even if the thresholds are redesigned.
+The obstruction is a spatially homogeneous periodic solution of
+the noiseless equations. It need not attract any open set.
+
+Consider a translation invariant system on $\Z^d$ or a torus,
+with finitely many real coordinates per cell, of either form
+\begin{equation}\label{sd:eq:classlower}
+ dQ=F(t,Q)\,dt+\sqrt{2T}\,dB,\qquad
+ dQ=P\,dt,\quad \tau\,dP=F(t,Q,P)\,dt+\sqrt{2T}\,dB .
+\end{equation}
+In the second equation $\tau>0$ is fixed and damping is included
+in $F$. Assume independent noises, a well-defined nonexplosive
+dynamics, a fixed finite interaction range and a fixed period
+$\mathcal T$. Take the forces uniformly locally Lipschitz in
+the state and bounded when the cell's own state is bounded,
+regardless of exterior states. These bounds can be restricted to
+bounded time intervals by periodicity. Suppose the deterministic
+period map on spatially constant configurations takes a nonempty
+compact convex set into itself. This last condition holds, for
+example, for the periodic potentials above with translation
+invariant periodic perturbations. In \cref{sd:thm:mass} use
+\eqref{sd:eq:rec} over two steps to get an invariant ball in the
+maximum of the weighted coordinate norms, and in the overdamped
+case use the reset and the bounded displacement during memory
+with zero noise. Repeating the common period is harmless if
+the symbolic test is made for that same period.
+
+Read finitely many coordinate signs per cell at a fixed finite
+list of phases in each period. Allow any fixed local function
+of those signs, the same at all cells, to give the symbol.
+Use the last phase of one period as the first of the next.
+The intended local rules at these phases are translation
+invariant, repeat each period and have bounded range. Suppose
+their composition on spatially constant symbols has \emph{no
+fixed symbol}. For instance, majority followed by a flip over
+one drive period has this property.
+
+\begin{theorem}[A periodic-orbit obstruction]\label{sd:thm:floor}
+From any uniformly bounded preparation, for every large integer
+$L$ and every $H_0\ge1$, on $\Z^d$ there is a specified list
+$\mathcal B$ of $H_0 L^d$ updates within $H_0$ successive periods
+after preparation such that
+\begin{equation}\label{sd:eq:floor}
+ \PP\{\mathcal B\text{ all wrong}\}\ \ge\
+ \exp\left[-C\left(H_0 L^d+
+                      \frac{L^d+H_0 L^{d-1}}{T}\right)\right]
+\end{equation}
+for small positive $T$. On the torus of side $L$ the term
+$H_0 L^{d-1}$ may be dropped. Constants are independent of $L,H_0,T$.
+In particular the smallest rate in \eqref{sd:eq:prod} stays bounded
+away from zero. In infinite volume lists of order $T^{-(d+1)}$
+suffice. On a fixed sufficiently large torus lists of order
+$T^{-1}$ suffice.
+\end{theorem}
+
+\begin{proof}
+By Brouwer's theorem the uniform map has a fixed point. Follow
+its periodic path. Add $\sqrt T$ to every position throughout,
+leaving the velocities unchanged in the second case. For
+sufficiently small $T$ every sign on the finite list of phases
+is stable within a tube of radius $c_0\sqrt T$ about the shifted
+path, for a fixed $c_0>0$. This includes positions that were
+exactly zero. The resulting sequence of spatially constant symbols
+repeats after one period, so it violates at least one of the
+prescribed steps. Choose one such step for every period.
+That gives the claimed list in a cube of side $L$ provided the
+paths stay in the tube there and on a collar covering all symbolic
+inputs and readings.
+
+Here is a direct bound on the probability of this event.
+Control the cells of the enlarged cube, using no collar on
+a torus. In one preparation period interpolate from the actual
+bounded initial data at each cell to the shifted initial point
+of the periodic path. A straight line in the first system or
+a cubic with matched endpoint velocities in the second gives
+uniformly bounded required forces. In each subsequent period
+add to the shifted reference path an interpolation from the
+actual small initial discrepancy to zero at the end. For
+discrepancies at most $c_1\sqrt T$ these corrections, including
+the necessary derivatives, are bounded by $C c_1\sqrt T$.
+Choose $c_1$ small compared with $c_0$.
+
+Replace the drift in the noisy equations at these cells by the
+required deterministic velocities or mass times accelerations
+over each such period. Choose the corrections at the start
+of that period. Stop the controls on exiting a fixed large
+bounded set in the preparation period, on exceeding the
+$c_0\sqrt T$ tube later, or on failing to return within
+$c_1\sqrt T$ at a boundary. Under the changed measure it
+suffices that every controlled Brownian component have
+oscillation below a small fixed number on each period. Indeed
+the deviation from the prescribed interpolation is the scaled
+Brownian displacement, with one further integration for
+positions in the second system. The return condition then holds
+because the interpolating correction vanishes at the end. This
+proves a probability at least $e^{-C(H_0+1)L^d}$ under the
+changed measure by independent increments.
+
+In the preparation period the force change is bounded. Later
+it is $O(\sqrt T)$ except at a boundary of $O(L^{d-1})$ cells,
+by local Lipschitz continuity and the periodic orbit equation.
+On the boundary it is still bounded by the assumption on exterior
+inputs. Consequently the integrated squared change divided by
+$2T$ is bounded deterministically by the expression in parentheses
+in \eqref{sd:eq:floor} times a constant. This bounds the log second
+moment of the Girsanov density by the exponential martingale
+formula, with no boundary term on the torus. Cauchy--Schwarz
+transfers the probability lower bound. Only finitely many noise
+coordinates change, also on $\Z^d$.
+Take $H_0=L=\lceil1/T\rceil$ in infinite volume, or
+$H_0=\lceil1/T\rceil$ at fixed $L$ on the torus.
+\end{proof}
+
+For the constructions in \cref{sd:thm:fixed,sd:thm:mass} the same
+volume estimate proving \eqref{sd:eq:small} can reserve a factor
+$e^{-c_\delta h/T}$ by using just half the large-noise exponent.
+At least one large noise must be present for any nonempty
+error list, since every backward tree ends. Therefore for
+the chosen design, reducing $T_0$ if necessary,
+\[
+            \PP\{H\text{ all wrong}\}\le
+                   e^{-c_\delta/T}\rho^{|H|}
+                   \qquad(H\ne\varnothing).
+\]
+Thus the best rate for lists of size $o(T^{-1})$ tends to zero.
+On a fixed torus the order of the crossover in list size is
+sharp for a rule satisfying the obstruction. For example one can
+use identity on the first step and complemented majority on
+the second. In infinite volume the general bound in
+\cref{sd:thm:floor} need not be sharp.
+
+\subsubsection{Random rules require a source of randomness}
+
+There is a separate restriction when the desired rule has an
+intrinsically random output. Suppose a finite system starts from a prescribed
+deterministic initial value, the time to the first output is fixed
+and positive, and an input requires a distribution with largest
+atom $p_*<1$. If small arbitrary time-dependent force changes of
+the kind above are allowed, no uniform approximation in which
+this output disagrees with a draw from that distribution with
+probability less than $1-p_*-\epsilon_1$ for some $\epsilon_1>0$
+can hold down to $T=0$.
+
+Indeed, by an arbitrarily small force supported in a short final
+interval one can arrange that none of the finitely many positions
+read at this output is zero in the noiseless experiment.
+For the first equation of \eqref{sd:eq:classlower}, applying a
+constant force vector $u$ to those coordinates for the last
+$l$ time units changes the position vector by $lu+O(l^2|u|)$.
+For the second the change is $l^2u/(2\tau)+O(l^3|u|)$.
+Both estimates follow by integrating the Lipschitz difference
+bound, with $\tau$ fixed. Choose every component of $u$ equal
+to a common arbitrarily small positive number and $l$ small,
+so zeros become positive and nonzero readings retain their
+signs. Now solutions converge in probability to the noiseless
+one over this finite time by localization and Gronwall. The
+readout approaches one symbol, and any coupling to the desired
+draw has mismatch probability at least $1-p_*-o(1)$.
+
+This argument allows a new perturbation for the stated input.
+It does not apply to random initial seeds, additional external
+randomness, temperature-dependent controls or a diverging
+time before the reading. These distinctions matter when using
+thermal fluctuations as random bits.
+
+\subsection{What cooling does for the decoded memory}\label{sd:sec:cooling}
+
+The obstruction in \cref{sd:thm:floor} concerns the joint probability
+of microscopic logic errors. For the memories, a different question
+is whether a wrong macroscopic reading has an activation cost that
+grows with the size of the sample. We give two answers. One uses
+a property of majority itself. The other uses the hierarchy in
+G\'acs's construction. Both hold for the fixed smooth drives,
+including \eqref{sd:eq:mass}.
+
+\subsubsection{Two correct inputs suffice}
+
+\begin{theorem}\label{sd:thm:toom}
+Use north-east-centre majority, optionally followed by a prescribed
+uniform flip, on an $m$ by $m$ torus, $m\ge2$. Start on the ordered
+trajectory with the preparations of \cref{sd:thm:fixed,sd:thm:mass}.
+Fix $0<\theta<1$. At sufficiently small $T$ and for
+$1\le t\le \exp(c_1 m/T)$ the probabilities of a fraction at least
+$\theta$ of incorrect readings at any step up to $t$ satisfy
+\begin{align*}
+  \text{whole torus:}\quad&
+                 \PP(\text{failure})\le e^{-c_2\max(m,m^2/t)/T},\\
+  \text{any row:}\quad&
+                 \PP(\text{failure})\le e^{-c_2 m/T}.
+\end{align*}
+Here even an unsettled bit can be counted as incorrect.
+\end{theorem}
+\begin{proof}
+Call a bit correct if settled and of the intended sign,
+including equality at the minimum initial magnitude.
+With two correct inputs, their sensor values during a quiet
+update are the two correct vertices. The multilinear majority
+is then constant in the third argument. Thus a quiet update
+is correct by \cref{sd:lem:output}, even if the third input is
+wrong or ambiguous. The nonquiet updates obey the product
+bound with rate $e^{-c/T}$. Indeed each requires one of a
+bounded list of large noises, one such noise occurs in a
+bounded number of lists, and distinct specified large noises
+have the joint bound by reflection or \eqref{sd:eq:Y}.
+Now apply the ordered-trajectory estimate in~\cref{cr:thm:main}.
+\end{proof}
+
+The same reasoning works with any of the sufficient input sets
+of~\cref{cr:sec:sync}. If fixing the inputs in such a set to
+their correct vertices forces the Boolean output for every
+choice of the other bits, it also forces the interpolated output
+on their full cube. This observation bypasses the need to
+compute the signs of ambiguous inputs correctly.
+
+\subsubsection{A block estimate for arbitrary rules}
+
+It is possible to get a joint activation bound on a coarser
+scale even for rules without sufficient input sets of this kind.
+All blocks in the following argument are in step time and lattice
+space. A block is occupied if it contains at least one logic error,
+of any of the finitely many types.
+
+\begin{lemma}\label{sd:lem:blocks}
+Let $B=\lceil1/T\rceil$. Partition space-time into a regular
+rectangular grid with side lengths between $c_0B$ and $C_0 B^a$
+in every direction, for fixed $0<c_0\le C_0$ and $a\ge1$.
+For the drives of \cref{sd:thm:fixed,sd:thm:mass} on $\Z^d$, there is
+$c>0$ such that for all sufficiently small $T$ and every list
+of $k$ distinct blocks,
+\[
+         \PP\{\text{all }k\text{ occupied}\}\le e^{-ck/T}.
+\]
+\end{lemma}
+\begin{proof}
+Specify one erroneous update per block. In the graph used
+for \eqref{sd:eq:enumerate}, every component contains a large
+noise. Indeed, a request either gives a large noise itself or
+selects an unsettled vertex whose predecessors must terminate
+at large noises. All extra paths are attached to such
+components. The graph has at most $h$ components and at most
+$C(n+h+k)$ edges of bounded length. A walk of length at most
+$B$ visits a bounded number of grid blocks, since its spatial
+and temporal diameters are $O(B)$, regardless of how often
+it crosses a particular boundary. Tour spanning trees of the
+components and cut the tours into such lengths. It follows that
+\[
+                 k\le C'\big(h+(n+h+k)/B\big).
+\]
+For large $B$ this implies $Bk\le C''(Bh+n)$.
+As in the estimate following \cref{sd:thm:floor}, we may reserve
+$e^{-c_\delta h/T}$ in \eqref{sd:eq:small}. Reserving also
+$\delta^{n/8}$ gives a factor $\exp(-c'Bk)$. We choose $\delta$
+small enough initially that the remaining powers still sum with
+\eqref{sd:eq:enumerate}, using $k\le C(n+h)$. Finally the number
+of choices of the specified errors is at most
+$(C B^{a(d+1)})^k$, absorbed for small $T$. The proof in finite
+space uses boxes large enough to contain the entire specified
+list in their interior, with margin greater than $B$. A short
+walk meeting the list obeys the same count there. Passing to
+the limits of \cref{sd:sec:limits} proves the assertion.
+\end{proof}
+
+\subsubsection{A chain with a hierarchy}
+
+Write $P>2$ and $S>2$ for the spatial and temporal scale factors
+of~\cite{gacs86}. Here $S$ is a number, unrelated to the function
+used in \eqref{sd:eq:U}. Write
+\[
+    J=\lceil\log_{\min(P,S)} B\rceil,\qquad
+    \alpha_D=\log_D 2,\qquad \beta=\log_{\min(P,S)}2<1 .
+\]
+We will use the deterministic statement from the proof
+of~\cite[Theorem 1, p.~54]{gacs86}, also specified in~\cref{cr:sec:hierarchy}.
+Use the two prescribed trajectories there. We state the conclusion
+for the comparison that reads their equality or inequality in
+\cref{sd:cor:clock}.
+
+\begin{theorem}[Accuracy at fixed drive]\label{sd:thm:activate}
+Fix $p$ and $0<\theta<1$. At sufficiently small $T>0$ the
+probability of at least $\theta N$ wrong readings among $N$
+distinct specified probes, at arbitrary observation periods, is
+at most
+\begin{equation}\label{sd:eq:activate}
+ C\exp\left[-\frac cT\max\left\{1,\left(\frac{N}{D^J}\right)^{\alpha_D}
+                   \right\}\right]
+ \le C\exp\left[-c'\max\{T^{-1},T^{\beta-1}N^{\alpha_D}\}\right].
+\end{equation}
+Use $D=P$ for cells at a fixed time, $D=S$ for times at a fixed
+cell, and $D=PS$ for arbitrary space-time points. In particular
+even a single comparison is wrong with probability at most
+$Ce^{-c/T}$, uniformly in time. One can choose $N$ cells in an
+interval of length $O(P^J N^{\log_2 P})$ at one time to obtain
+$C e^{-cN/T}$ instead. The bounds hold also on the corresponding
+cycles of laws constructed by averaging.
+\end{theorem}
+\begin{proof}
+Follow one register through the permutation. Its symbol errors
+require logic errors in physical bits at those points. Write
+$V_i=[0,S^i)\times[0,P^i)$ in integer coordinates. A set is
+$0$-sparse if empty, and is $(i+1)$-sparse if within every
+translate of $wV_{i+1}$ it is $i$-sparse after the removal of
+some translate of $3wV_i$. The integer $w$ is fixed.
+By the deterministic input, a wrong symbol relative to its
+trajectory requires some $j\ge0$ for which the error set in
+a rectangle containing the probe of sides at most
+$C S^{j+1}, C P^{j+1}$ fails to be $j$-sparse. For a shifted
+start one prepends the ideal step. Times before the start contain
+no errors. The counting argument below stops at scale $J$.
+
+Use the grid with time and space sides
+$\lfloor wS^J/8\rfloor,\lfloor wP^J/8\rfloor$, which satisfies
+\cref{sd:lem:blocks}. For $j\le J$ a wrong probe of this kind
+requires one of a bounded number of nearby occupied blocks,
+uniformly over the union of these $j$. For $j>J$ we claim that
+it requires $n=2^{j-J}$ distinct occupied blocks from at most
+$A^n$ lists, all within distances $C'S^j,C'P^j$ of the probe.
+
+To see this, use overlapping tiles at every level $i\ge J$.
+In each coordinate, if $l$ is the side length of $wV_i$,
+use grid spacing $\lfloor l/8\rfloor$ and tile length
+$l+\lfloor l/8\rfloor$. Every translate of $wV_i$ is contained
+in a tile. If a restricted set fails to be $(i+1)$-sparse,
+there are two tiles on each of which it fails to be $i$-sparse
+and which are separated by at least $l/4$ in some coordinate,
+using that coordinate's $l$. Indeed, otherwise the union of
+all bad tiles has span at most $2(9l/8)+l/4<3l$ in each
+coordinate. It could be removed in one translate of $3wV_i$,
+leaving an $i$-sparse set on every tile, hence globally by
+the window definition and heredity. Heredity follows immediately
+by induction. The case of no bad tiles is included.
+
+Split recursively by these pairs, intersecting with the
+previous set each time. Stop with nonempty restrictions to
+level-$J$ tiles. Descendants of distinct children of a split
+cannot use the same grid block, by the separation at the split.
+Every parent has boundedly many possible child pairs since
+successive side ratios are fixed, including for the first
+rectangle. Each terminal tile meets boundedly many blocks.
+This proves the count, also allowing a containing rectangle
+centred on the probe at the cost of a fixed size factor.
+
+Use these lists as explanations with support the listed blocks.
+For disjoint lists the joint bound of \cref{sd:lem:blocks} is the
+product of the weights $e^{-cn/T}$. If an explanation of cost
+at most $n$ intersects one of cost $n$, the probes are within
+$C S^J n^{\log_2 S}$ in time and $C P^J n^{\log_2 P}$ in
+space. Thus the number of possible displaced probes is bounded
+by $C D^J n^{1/\alpha_D}$. Apply the packing lemma
+of~\cref{cr:sec:packing} with $q=A e^{-c/T}$, and parameter
+$a'=c/(2T)$ in place of its $a$. The smallness condition
+holds since $D^J$ grows only polynomially in $1/T$.
+In the notation of that lemma
+$\kappa\le\min\{N,(C D^J)^{\alpha_D}N^{1-\alpha_D}\}$,
+giving the first estimate. For the second use $2^J\le 2 B^\beta$.
+For the spaced probes take the integers with $\lceil\log_2 N\rceil$
+base-$P$ digits in $\{0,1\}$, multiply by $P^J$ and retain $N$.
+The same intersection test counts at most $C n$ such probes
+by grouping digits above level $\log_2 n$.
+
+Any incorrect comparison requires one of two wrong symbols.
+Among the $2p$ moving registers, one must therefore have at
+least $\theta N/(2p)$ wrong symbols at the specified points.
+Apply the estimate to each path, testing all $N$ points even
+when that path is not read, and sum. Finally the bounds are
+uniform under time shifts by multiples of $p$ periods. They
+pass to the averages and limits by the same finite-time
+continuity and absence of atoms as in \cref{sd:cor:clock}.
+\end{proof}
+
+For any fixed spatial reading protocol the reciprocal of the
+bound in \eqref{sd:eq:activate} also gives a time scale for
+reliable repeated use, by a union bound over the periods.
+The thermal gain here comes from the cost to start an ambiguous
+region, together with the cost for it to reach a distant block.
+It does not require the best microscopic product rate to vanish.
+\endgroup

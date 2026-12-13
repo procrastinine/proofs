@@ -1,12 +1,71 @@
-# The three main statements
+# Transport theorems in terms of finite matrices
 
-This file states the three main theorems of the project in words. Each of them is also written as a Lean proposition that uses only finite matrices, their exponentials and traces, in a file that imports nothing but Mathlib, so that it can be read without the rest of the library. Their proof files first show that these definitions agree with the ones the library uses, and then prove the propositions. In addition, `./verify.sh` compares the three statements, as copied into `ComparatorChallenges/`, with the theorems that the library proves. For every other statement of the manuscript, the status is recorded in [`formalization.yaml`](formalization.yaml).
+The statements below use ordinary finite-chain correlations and limits. The open-chain definitions are in [Headline/Defs.lean](Kpz/Headline/Defs.lean). For the exponent theorem and the two diffusion theorems, `./verify.sh` also compares their statements with independent copies in [ComparatorChallenges](ComparatorChallenges/). For the precise scope of each numbered result see [formalization.yaml](formalization.yaml).
+
+## The scaling function and moment coefficients
+
+For $d\ge2$, form an open chain on the sites $-L,\ldots,L$ with Hamiltonian $H_L$ equal to the sum of the swaps of adjacent sites. For a nonzero traceless Hermitian one-site charge $q$, set $\chi=\operatorname{Tr}(q^2)/d$ and form
+
+$$
+ c_t^{L,q}(x)=\frac{\operatorname{Tr}(q_x e^{itH_L}q_0e^{-itH_L})}{d^{2L+1}\chi},
+$$
+
+taking the value zero outside the chain. The [statement](Kpz/Headline/Scaling.lean) `Kpz.Headline.CommonScaling` and [proof](Kpz/Headline/Profile.lean) `Kpz.Headline.swap_chain_profile` give a function $c_t(x)$ common to all these charges as $L\to\infty$. There is an even continuous function $G$ with $G(0)>0$ such that $F(p)=1-p^2G(p)$ satisfies $|F|\le1$ and, for some $a,C>0$ and all sufficiently large real $N$,
+
+$$
+ \left|\sum_{x\in\mathbb Z}\cos(px/N^2)c_{N^3}(x)-F(p)\right|\le C p^2 N^{-a}\qquad(p\in\mathbb R).
+$$
+
+For each $0<\ell\le2$ the quotient $t^{-2\ell/3}\sum_x|x|^\ell c_t(x)$ tends to a positive constant $A_\ell$ with a power error. At order two, $A_2=2G(0)$. For smaller orders the coefficient is
+
+$$
+ A_\ell=\frac{\int_0^\infty(1-F(p))p^{-1-\ell}\,dp}
+ {\int_0^\infty(1-\cos p)p^{-1-\ell}\,dp}.
+$$
+
+The [physical profile theorem](Kpz/Profile/SharpPhysical.lean) also gives a construction by finite scattering of random subspaces and a uniform power error for the normalized wave in the Brillouin zone. The theorem `Kpz.Profile.exchange_transfer` connects the same $A_1$ with the actual two-measurement variance, asymptotic to $\chi A_1 t^{2/3}$. The corresponding current theorem `Kpz.Profile.exchange_current` gives a uniform upper bound $Cv^{2/3}$ for the mass of $[-v,v]$ and a lower bound $cv^{2/3}$ when $0<v\le1$ and $|1-e^{ik}|\le\delta v^{2/3}$.
+
+## Distinguishing the stationary KPZ curve
+
+Fix $d\ge10^{250}$. Use the finite trace above at time $N^3$ and measure the first absolute spatial moment about a point $x$ in scaled coordinates,
+
+$$
+ H_{N,L}^q(x)=\sum_{j=-L}^L |x-j/N^2|\,c_{N^3}^{L,q}(j).
+$$
+
+There is a common limiting function $V_d(x)$ for every nonzero traceless Hermitian charge $q$ and every choice of radii $L=L(N)$ with $L\ge128N^3$ eventually. The limit is the same if one first takes the thermodynamic limit at each time. The [stationary reference height](Kpz/Profile/WavePainleveStationary.lean) $B$ is the unique value of the normalized Painlevé II integral at weight one. In the manuscript's convention it is half the stationary height variance. A fit of width $b>0$ predicts the height $bB(x/b)$.
+
+Set $p=0.805276134781629$. The [finite-chain theorem](Kpz/Headline/TraceStationary.lean) proves that for all sufficiently large real $N$, **every** integer $L\ge128N^3$ and **every** $b>0$,
+
+$$
+ |H_{N,L}^q(0)-bB(0)|+|H_{N,L}^q(bp)-bB(p)|>0.0001465.
+$$
+
+The statement allows a fresh fit at each time and size. The same bound holds at late times on the infinite chain, and for $V_d$ itself the lower bound is $0.0001467$. In particular, convergence at all points to any fixed dilation of $B$ is impossible. The [direct check](CheckStationary.lean) restates this conclusion using finite sums. The only hypotheses on the spin chain are the bound on $d$, the three conditions on $q$ and the indicated size condition.
+
+The comparison needs no regularity or positivity hypothesis on a stationary density. The [boundary value problem](Kpz/Profile/WavePainleveStationary.lean) defines $B$, and [bounds at rational points](Kpz/Profile/WavePainleveSamples.lean) together with [secant inequalities](Kpz/Profile/WaveStationarySeparation.lean) give a discrepancy for every width. Identification of this analytic formula with stationary stochastic growth uses the results cited in the manuscript. For $d=2,3,4$ the comparison remains open.
+
+### A frequency band
+
+For a second formulation let $w$ be any continuous even nonnegative probability density satisfying
+
+$$
+ \int_{\mathbb R}|x-y|\,w(y)\,dy=B(x)\qquad (0\le x\le2.31).
+$$
+
+Then [`exchange_timed_separation`](Kpz/Headline/TraceSeparation.lean) gives, for the limiting spin transform $F$ and each $b>0$,
+
+$$
+ \exists k\in[10^{-12},10^5],\qquad |F(k)-\widehat w(bk)|>10^{-7}.
+$$
+
+This remains true for the thermodynamic spin transform at all sufficiently late times and for the finite cosine sum at all the radii above. The frequency can depend on the width. The [definitions](Kpz/Headline/Distinct.lean) also rule out almost-everywhere convergence to a fixed dilation. The proof constructs the [time estimates](Kpz/Headline/TraceFirstStep.lean) and the [square kernels](Kpz/Headline/TraceRectangle.lean) for the physical cuts.
 
 ## Three-halves transport in the permutation chain
 
-`Kpz.Headline.ThreeHalvesTransport` ([statement](Kpz/Headline/Defs.lean), [proof](Kpz/Headline/Main.lean): `Kpz.Headline.swap_chain_three_halves`; manuscript `thm:bond`, `thm:spatial`, `kz:thm:two-sided`).
+The [exponent statement](Kpz/Headline/Defs.lean) `Kpz.Headline.ThreeHalvesTransport` has a [separate proof](Kpz/Headline/Main.lean) as `Kpz.Headline.swap_chain_three_halves`.
 
-Let $d\ge2$ and let $q$ be a nonzero traceless Hermitian $d\times d$ matrix. On the open chain of $2N+1$ sites with Hamiltonian the sum of the adjacent permutation matrices, consider the normalized trace correlation of the copies of $q$ at sites $x$ and $0$, the second evolved for time $t$. As $N\to\infty$ it converges, for every real $t$ and every integer $x$, to a real number $c_t(x)$. For every $0<p\le2$ the moment $\sum_x|x|^pc_t(x)$ has logarithmic growth exponent $2p/3$: its logarithm divided by $\log t$ tends to $2p/3$ as $t\to\infty$. For $p=2$, the moment divided by $t$ tends to infinity, so the diffusion constant is infinite.
+For the same normalized traces, the logarithm of each spatial moment divided by $\log t$ tends to $2\ell/3$ for $0<\ell\le2$. In particular the second moment divided by time tends to infinity, so the diffusion constant is infinite.
 
 ## Diffusive transfer in the singlet-projector chain
 

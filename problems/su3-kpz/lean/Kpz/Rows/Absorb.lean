@@ -1,3 +1,4 @@
+import Kpz.Rows.NormProjection
 import Kpz.Rows.SymGate
 import Kpz.Rows.Finite.RowK
 
@@ -422,10 +423,6 @@ end Generic
 
 /-! ### `ℋ`-level localization -/
 
-lemma norm_EL_le (Λ : Set ℤ) (v : Hs d) : ‖EL Λ v‖ ≤ ‖v‖ := by
-  have h := norm_sq_EL Λ v
-  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1
-    (by nlinarith [sq_nonneg ‖v - EL Λ v‖])
 /-- `toMat a n x` acts trivially on site `j` when `x ∈ ℋ_Λ` and `a + j ∉ Λ`. -/
 lemma comm_toMat_of_mem {Λ : Set ℤ} {x : Hs d} (hx : x ∈ HL Λ) {a : ℤ} {n : ℕ} {j : Fin n}
     (hj : a + j ∉ Λ) : (siteMU j).Comm (toMat a n x) := by

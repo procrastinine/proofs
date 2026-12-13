@@ -1,0 +1,538 @@
+\chapter{Retuning a Haar circuit as the cutoff grows}\label{sec:cutoff-experiment}
+
+The triangular graph permits a second realization. Use unitary
+gates, with a measurement deciding whether a site transmits.
+We can then compare a system at its original measurement rate with
+one at the shifted bulk rate, taking account of both finite budgets.
+
+\section{A Haar circuit on triangular site percolation}\label{sec:tri-haar}
+
+\begin{definition}[Triangular Haar circuit]\label{def:tri-haar}
+Fix a finite domain with rows $0,\dots,T$ (as in \cref{def:enhanced}, or the cylinder $\Z_L\times\{0,\dots,T\}$ with the triangular adjacency taken modulo $L$, $L\ge3$), site flags and links, all revealed in advance. Use one qudit of dimension $d$ for each site of row $0$ and one fresh qudit for each open site of rows $1,\dots,T$. Encode the logical qubit (maximally entangled with $R$) into the row-$0$ qudits by a Haar unitary $W$, and measure the closed sites of row $0$. At step $s=1,\dots,T$, apply an independent Haar two-qudit gate on each edge of the enhanced graph $G$ that joins row $s$ to row $s-1$ or lies in row $s$ (lattice edges and active links), in any fixed order, and then measure every qudit of row $s-1$ in the computational basis. The lifetime $\tau$ is the exact purification time of $R$.
+\end{definition}
+
+\begin{proposition}[Reduction to crossing]\label{prop:tri-haar}
+For the triangular Haar circuit with fixed flags and links, every $d\ge2$ and every $s\le T$: almost surely in the gates and encoder, the reference is mixed after step $s$ (its conditional state has rank $2$) if and only if the event $E_s$ of \cref{def:enhanced} (on the corresponding domain) occurs. Hence $\Pr(\tau>s)=\Pr(E_s)$, and the reference entropy after step $s$ converges to $\Pr(E_s)$ as $d\to\infty$. In particular the reference of this Haar circuit is mixed exactly on the crossing events of \cref{lem:fusion-crossing} (with rank $2$, not necessarily in the state $I/2$), and \cref{thm:crossover,thm:band-lifetime} apply verbatim to its lifetime and, in the limit $d\to\infty$, to its reference entropy. \Cref{thm:bulk-shift} is a statement about the percolation model; it enters this Haar circuit through the density $q_c(R)$ of \cref{sec:cutoff}. Since the first statement holds for fixed flags, the same is true of \cref{thm:retuning,cor:retuning-6724}: for this Haar circuit on $Q_L$ with flags of density $q$ and the links of \cref{sec:retuning}, $\Pr(\tau>L)=F_L(q,\lambda)$ for every $q\in[0,1]$ and $d\ge2$, and the reference entropy at time $L$ converges to $F_L(q,\lambda)$ as $d\to\infty$. So $\hat q_L(\lambda)$ is the density at which $\Pr(\tau>L)$, and the large-$d$ reference entropy at time $L$, take their values at $q=\frac12$ without links.
+\end{proposition}
+
+\begin{proof}
+Consider the circuit stopped after step $s$. Each open site $v$ carries one qudit; its history passes through the gates of the edges of $G$ at $v$ (all applied before the qudit is measured), so the segments between consecutive gates of $v$ are unsplit. The first segment of a fresh qudit is split by its preparation, the last segment of a qudit of rows $<s$ is split by its measurement, and closed sites of row $0$ are split at once. In $W_\Gamma$, therefore, the gates at $v$ lie in one connected set, gates of an edge $\{u,v\}$ join those of $u$ and $v$, $\mathrm{in}$ is joined to the first gate of each open row-$0$ site, and $o$ to the last gate of each open row-$s$ site (and directly to $\mathrm{in}$ only if $s=0$). Hence $\mathrm{in}$ and $o$ are connected in $W_\Gamma$ iff $G$, restricted to rows $\le s$, has a path from an open site of row $0$ to an open site of row $s$, which is $E_s$. Edges inside row $0$ carry no gate and do not affect $E_s$: a path from row $0$ may be started at its last site in row $0$. Apply \cref{thm:generic-rank} and \cref{thm:large-d-entropy} (the geometry has finitely many values for a finite domain).
+\end{proof}
+
+\section{A lifetime exponent when the range cutoff grows with the system}\label{sec:cutoff}
+
+Fix $\alpha>1$, $\lambda>0$ and $\eps>0$. For $R\ge2$ let $q_c(R)$ be the threshold of \cref{thm:bulk-shift} (half-plane, links at all separations $r\ge R$), let $L_R=2\lfloor(1+\eps)R\rfloor$, and consider the triangular Haar circuit on the cylinder $\Z_{L_R}\times\Z_{\ge0}$ at density $q=q_c(R)$, with independent links on every same-row pair at cylinder distance $r\in[R,L_R/2]$, active with probability $1-\exp(-\lambda r^{-\alpha})$. Let $\tau_R$ be its lifetime; the event $\{\tau_R>t\}$ depends only on the circuit stopped after step $t$, which is the circuit of \cref{def:tri-haar} on $\Z_{L_R}\times\{0,\dots,t\}$, so by \cref{prop:tri-haar}, $\Pr(\tau_R>t)=\Pr(E_t)$ for the cylinder domain, for every $d$. Write $\xi_R=L(q_c(R))$ for the characteristic length of \cref{sec:perc} at the shifted density.
+
+\begin{lemma}[Cylinder versus plane]\label{lem:lift}
+Let $L\ge3$, $D\subset\Z_L\times\Z$, $u\in D$, $q\in[0,1]$ and $f\colon\Z\to[0,\infty)$. For ordinary connections in $D$,
+\[
+\sum_{v\in D}f(v_t-u_t)\Pr_q^D(u\conn v)\le\sum_{y\in\Z^2}f(y_t)\Pr_q(0\conn y).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\varpi\colon\Z^2\to\Z_L\times\Z$ be reduction modulo $L$ in the first coordinate; it maps planar neighbours to cylinder neighbours and is a bijection between the neighbours of $y$ and of $\varpi(y)$. Explore the ordinary cluster of $u$ in $D$ breadth-first, testing each site of $D$ at most once. Fix a lift $\hat u$ of $u$. When a site $w$ is first tested, as a neighbour of an already reached site $w'$ with chosen lift $\hat w'$, let $\hat w$ be the neighbour of $\hat w'$ with $\varpi(\hat w)=w$, and set the flag of $w$ equal to the planar flag of $\hat w$. Set the flag of $u$ equal to the planar flag of $\hat u$. Distinct tested sites have distinct lifts, so distinct planar flags are read, each at most once, and the resulting cylinder flags are independent with density $q$ (the choice of which planar site to read depends only on flags already read). Untested cylinder sites receive independent flags. Under this coupling, $w\mapsto\hat w$ is injective on the cluster of $u$, preserves the time coordinate, and maps it into the planar open cluster of $\hat u$. Take expectations.
+\end{proof}
+
+\begin{lemma}[Weighted susceptibility]\label{lem:weighted-chi}
+There are absolute constants $c_0,\kappa_0,C_0>0$ such that for every $q<1/2$ with $\xi=L(q)\ge2$: $\Pr_q(0\conn x)\le C_0\pi(\xi)^2e^{-c_0\norm x_\infty/\xi}$ for $\norm x_\infty\ge4\xi$, and for $0\le\kappa\le\kappa_0$,
+\[
+\sum_{x\in\Z^2}e^{\kappa\norm x_\infty/\xi}\Pr_q(0\conn x)\le C_0\,\chi(q).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\norm x_\infty=r\ge4\xi$ and $m=\lfloor r/4\rfloor\ge\xi$. A path from $0$ to $x$ contains disjoint pieces: from $0$ to $\partial S_{\lfloor\xi/2\rfloor}(0)$ inside $S_{\lfloor\xi/2\rfloor}(0)$; from $\partial S_m(0)$ to $\partial S_{2m}(0)$ inside $S_{2m}\setminus\mathring S_m$; and from $\partial S_{\lfloor\xi/2\rfloor}(x)$ to $x$ inside $S_{\lfloor\xi/2\rfloor}(x)$. These three regions are disjoint ($\xi/2<m$ and $r-\xi/2>2m$), so the events are independent. The first and third have probability at most $\pi(\lfloor\xi/2\rfloor)\le C\pi(\xi)$, by monotonicity in $q$ and \cref{lem:arm-consequences}(a). For the middle one: stop a path in the annulus from $\partial S_m$ to $\partial S_{2m}$ at its first visit to $\partial S_{2m}$, so that all its earlier sites satisfy $\norm\cdot_\infty<2m$. If this last site lies on the side $\{x_1=2m\}$, the part of the path after its last site with first coordinate $\le m$ (which has first coordinate exactly $m$) has all its sites other than the two end sites in $\left]m,2m\right[\times\left]-2m,2m\right[$, and its end sites in the columns $m$ and $2m$; so it is a left--right crossing of $[m,2m]\times[-2m,2m]$ in Nolin's convention. The other three sides are handled by the lattice symmetries $(x_1,x_2)\mapsto(-x_1,-x_2)$ and $(x_1,x_2)\mapsto(x_2,x_1)$. By \cref{ext:nearcritical}(c) with $k=4$, in Nolin's convention, the probability is at most $4C^{(4)}_1e^{-C^{(4)}_2m/\xi}$. This proves the pointwise bound with $c_0=C_2^{(4)}/8$ (using $m\ge r/8$).
+
+For the sum, the sites with $\norm x_\infty<4\xi$ contribute at most $e^{4\kappa}\sum_{x\in S_{4\xi}}\Pr_{1/2}(0\conn x)\le C\xi^2\pi(\xi)^2$ by \cref{ext:arms}(c) and \cref{lem:arm-consequences}(a). There are $8r$ sites with $\norm x_\infty=r$, so for $\kappa\le c_0/2$ the rest contributes at most $\sum_{r\ge4\xi}8rC_0\pi(\xi)^2e^{-c_0r/(2\xi)}\le C\xi^2\pi(\xi)^2$. Finally $\xi^2\pi(\xi)^2\le C\chi(q)$ by \cref{ext:nearcritical}(e).
+\end{proof}
+
+\begin{theorem}[Lifetime with a growing cutoff]\label{thm:cutoff}
+Fix $\alpha>1$, $\alpha\ne67/24$, and $\lambda>0$.
+\begin{enumerate}[label=(\alph*)]
+\item If $1<\alpha<67/24$, there is $\bar\eps(\alpha,\lambda)>0$ such that for every fixed $0<\eps<\bar\eps$ there are $0<c<C$ with
+\[
+c\,\xi_R\log R\le\tau_R^{(1/2)}\le C\,\xi_R\log R,\qquad c\,\xi_R\log R\le\E\tau_R\le C\,\xi_R\log R
+\]
+for all large $R$, and $\xi_R=R^{24(\alpha-1)/43+o(1)}$. Hence $\log\tau_R^{(1/2)}/\log L_R\to24(\alpha-1)/43=(\alpha-1)/(2-\eta)$; this is $30/43$ at $\alpha=9/4$.
+\item If $\alpha>67/24$, then for every $\eps>0$ there are $0<c<C$ with $cL_R\le\tau_R^{(1/2)}\le\E\tau_R\le CL_R$ for all large $R$; the exponent is $1$ (for instance at $\alpha=7/2$).
+\end{enumerate}
+The constants depend on $\alpha,\lambda,\eps$. The same bounds hold for the time at which the large-$d$ reference entropy falls below $1/2$, since that entropy equals $\Pr(\tau_R>t)$ in the limit.
+\end{theorem}
+
+\begin{proof}
+Write $q=q_c(R)$, $L=L_R$, and let $D_t=\Z_L\times\{0,\dots,t\}$. For a site $u$ of the cylinder let $H=\sup_u\sum_v\Pr(\ell_{\{u,v\}}=1)$; at most two partners lie at each distance $r\in[R,L/2]$, so $H\le2\lambda R^{-\alpha}(L/2-R+1)\le2\lambda(\eps+1/R)R^{1-\alpha}$. Also, once $\lambda R^{-\alpha}\le1$, $s_R=2\sum_{r\ge R}(1-e^{-\lambda r^{-\alpha}})\ge\lambda\sum_{r\ge R}r^{-\alpha}\ge\lambda R^{1-\alpha}/(\alpha-1)$, because $1-e^{-y}\ge y/2$ for $0\le y\le1$; so $H\le2(\alpha-1)(\eps+1/R)s_R$. The path expansion \cref{lem:path-expansion} holds on $D_t$ with the same statement and proof, since it uses only BK for independent site and link variables.
+
+(a) \emph{Scales.} By \cref{thm:bulk-shift}(b), for large $R$, $q<1/2$ and $1/2\le s_R\chi(q)\le K$ with $K=K(\alpha,\lambda)$. By \cref{ext:nearcritical}(e) and \cref{ext:onearm}, $\chi(q)\asymp\xi^2\pi(\xi)^2=\xi^{43/24+o(1)}$, while $\chi(q)\asymp1/s_R\asymp R^{\alpha-1}$. Hence $\xi=R^{24(\alpha-1)/43+o(1)}$, and since $24(\alpha-1)/43<1$ there is $\delta'=\delta'(\alpha)>0$ with $\xi\le R^{1-\delta'}$ for large $R$.
+
+\emph{Upper bound.} Let $\kappa=\kappa_0$ and $\chi_\kappa=C_0\chi(q)$. By \cref{lem:lift} with $f(y)=e^{\kappa\abs y/\xi}$ and \cref{lem:weighted-chi}, $\sum_{v\in D_t}e^{\kappa\abs{v_t-u_t}/\xi}\Pr^{D_t}(u\conn v)\le\chi_\kappa$ for every $u$. Let $\bar\eps=1/(8(\alpha-1)C_0K)$; for $\eps<\bar\eps$ and $R>1/\bar\eps$, $H\chi_\kappa\le2(\alpha-1)(\eps+1/R)C_0K\le1/2$. In each term of \cref{lem:path-expansion} with $\mathcal A$ = row $0$ and $\mathcal B$ = row $t$, the time increments of the $k+1$ ordinary connections add up to at least $t$ (links do not change rows), so we may insert the factor $e^{-\kappa t/\xi}\prod e^{\kappa\abs{\Delta_t}/\xi}\ge1$. Summing successively over the endpoints, starting from row $t$, each ordinary connection contributes at most $\chi_\kappa$, each link at most $H$, and the $L$ starting sites in row $0$ a factor $L$. Including the ordinary crossings (the term $k=0$),
+\[
+\Pr(\tau_R>t)=\Pr(E_t)\le e^{-\kappa t/\xi}L\chi_\kappa\sum_{k\ge0}(H\chi_\kappa)^k\le2L\chi_\kappa e^{-\kappa t/\xi}\le C_1R^{\alpha}e^{-\kappa t/\xi}.
+\]
+For $t\ge t_1:=(\alpha+1)\kappa^{-1}\xi\log R$ this is at most $C_1/R<1/2$, so $\tau_R^{(1/2)}\le t_1$, and $\E\tau_R\le\lceil t_1\rceil+\sum_{t\ge\lceil t_1\rceil}C_1R^\alpha e^{-\kappa t/\xi}\le t_1+1+C_1(1+\xi/\kappa)/R\le2t_1$.
+
+\emph{Lower bound.} Let $n=\lfloor\xi/2\rfloor$ and consider the $\lfloor L/(n+2)\rfloor\ge R/\xi$ disjoint corridors $[a,a+n]\times[0,t]$ of the cylinder, separated by single columns. In a corridor, consider the parallelograms $[a,a+n]\times[jn,(j+2)n]$ and their overlaps $[a,a+n]\times[(j+1)n,(j+2)n]$ for $0\le j\le\lceil t/n\rceil$ (sites above row $t$ may be used; only the part of the resulting path below its first visit to row $t$ matters). If each parallelogram has an open top--bottom crossing and each overlap an open left--right crossing, then by \cref{ext:planar}(a) these crossings form a connected open set containing a path from row $0$ to row $t$ inside rows $\le t$ (stop at the first visit to row $t$), so $E_t$ occurs. By \cref{ext:rsw} at scale $n\le L(q)$ (and the symmetry $(x_1,x_2)\mapsto(x_2,x_1)$) and FKG, a corridor succeeds with probability at least $\delta^{2t/n+4}$, $\delta=\min\{\delta_1,\delta_2\}$ (the constants of \cref{ext:rsw} for the fixed $\epsilon_0$ there), independently of the other corridors. Take $t=\lfloor c\xi\log R\rfloor$ with $c$ so small that $8c\log(1/\delta)<\delta'/2$; since $n\ge\xi/4$, each corridor succeeds with probability at least $\delta^4R^{-\delta'/2}$, and
+\[
+\Pr(E_t^c)\le\bigl(1-\delta^4R^{-\delta'/2}\bigr)^{R/\xi}\le\exp\bigl(-\delta^4R^{\delta'/2}\bigr)\to0 .
+\]
+Hence $\tau_R^{(1/2)}\ge t$ and $\E\tau_R\ge t/2$ for large $R$. With $L\asymp R$ and $\xi=R^{24(\alpha-1)/43+o(1)}$ the exponent follows.
+
+(b) \emph{Scales.} By \cref{thm:bulk-shift}(c), $(\frac12-q)/w_R\to0$ with $w_R=1/(R^2\pi_4(R))$. We claim $L(q)\ge AR$ for every fixed $A\ge1$ and large $R$ (trivial if $q=1/2$). If $\ell=L(q)\le AR$, then, since $q\in[\frac12-\delta_*,\frac12)$ for large $R$ (as $w_R\to0$), by \cref{ext:nearcritical}(b), quasi-multiplicativity for four arms (\cref{ext:arms-further}(a)) and \cref{ext:arms}(d), $\frac12-q\ge c/(\ell^2\pi_4(\ell))\ge c'/((AR)^2\pi_4(AR))\ge c'A^{-2}w_R$, a contradiction for large $R$.
+
+\emph{Lower bound.} Let $k_0$ satisfy $(1-\delta_1)^{k_0}\le1/4$, $\delta_1=\delta_1(\epsilon_0)$, and $t=\lfloor L/(k_0+1)\rfloor-2$. Place $k_0$ disjoint parallelograms $[a_j,a_j+t]\times[0,t]$ in the cylinder. Since $t\le L(q)$, each has an open top--bottom crossing with probability at least $\delta_1$ (\cref{ext:rsw}), independently, so $\Pr(E_t)\ge3/4$. Hence $\tau_R^{(1/2)}\ge t\ge cL$ and $\E\tau_R\ge\frac34t$.
+
+\emph{Upper bound.} Consider the slab $D=\Z_L\times\{0,\dots,L\}$ and let $X$ be the event that $D$ has no path of the enhanced graph from row $0$ to row $L$. First, ordinary crossings are blocked with probability bounded below. Let $h=\lfloor L/8\rfloor$ (so $8h\le L\le8h+7\le9h$ for large $R$) and $I=\{h,\dots,2h\}$. Consider closed left--right crossings $\gamma_1$ of $B_1=[0,6h]\times I$ and $\gamma_2$ of $B_2=[4h,10h]\times I$ (the latter wrapping around the cylinder; both bands have fewer than $L-1$ columns, so they embed), and closed top--bottom crossings $\delta_1$ of $O_1=[4h,5h]\times I$ and $\delta_2$ of $O_2=[9h,10h]\times I$. Since closed sites have density $1-q\ge1/2$, \cref{ext:rsw} and FKG for decreasing events give probability at least $c_1=\delta_6^2\delta_1^2$ for all four. Lift to $\Z^2$, with $B_2$ and $O_2$ lifted into $[4h,10h]$. Then $O_1\subset B_1\cap B_2$ and $O_2\subset B_2\cap(B_1+(L,0))$ have the full height of the bands, so by \cref{ext:planar}(a) $\gamma_1$ meets $\delta_1$, $\delta_1$ meets $\gamma_2$, $\gamma_2$ meets $\delta_2$, and $\delta_2$ meets $\gamma_1+(L,0)$. The union therefore contains a closed path from some site $z$ to $z+(L,0)$, and its translates by multiples of $(L,0)$ contain closed left--right crossings of $[-M,M]\times I$ for every $M$. An open planar path from row $0$ to row $L$ lies in some $[-M+1,M-1]\times[0,L]$ and is a top--bottom crossing of $[-M,M]\times[0,L]$, so by \cref{ext:planar}(a) it would meet such a closed crossing, which is impossible. Since paths on the cylinder lift to planar paths, there is no ordinary crossing of $D$ with probability at least $c_1$.
+
+Second, by \cref{lem:path-expansion} and monotonicity in $q\le1/2$, the probability of an enhanced crossing without an ordinary one is at most $\sum_{k\ge1}\langle b,J(\mathcal GJ)^{k-1}b'\rangle$, where, at $q=1/2$ on $D$: $b(u)$ and $b'(u)$ bound the probabilities that $u$ is joined to row $0$, respectively row $L$; $\mathcal G(u,v)=\Pr^D(u\conn v)$; and $J(u,v)=\Pr(\ell_{\{u,v\}}=1)$. A site at height $s$ joined to row $0$ has an arm to distance $\min(s,\lfloor L/10\rfloor)-1$, and rhombi of radius $<L/10$ embed in the cylinder, so $b(u)\le C\pi(\min(s,L))$ (with $\pi(0)=1$) by \cref{lem:arm-consequences}(a). Hence $\norm b_2^2,\norm{b'}_2^2\le CL\sum_{s\le L}\pi(s)^2\le CL^2\pi(L)^2\log(2L)$ by \cref{lem:arm-consequences}(e). Two sites at cylinder distance $\rho$ need disjoint arms to distance $\min(\lceil\rho/2\rceil-1,\lfloor L/10\rfloor)$, so $\mathcal G(u,v)\le C\pi(\min(\rho,L))^2$ and, counting $\le8\rho$ sites at distance $\rho<L/2$ and $\le L(L+1)$ sites in total, the row sums of $\mathcal G$ are at most $C\sum_{\rho\le L}\rho\pi(\rho)^2+CL^2\pi(L)^2\le CL^2\pi(L)^2$ by \cref{lem:arm-consequences}(d). The row sums of $J$ are at most $H$. Both matrices are symmetric and nonnegative, so their $\ell^2$ operator norms are at most their maximal row sums, and the $k$-th term is at most $\norm b_2\norm{b'}_2H^k(CL^2\pi(L)^2)^{k-1}\le C\log(2L)\,(CHL^2\pi(L)^2)^{k}$. Now $HL^2\pi(L)^2\le C R^{3-\alpha}\pi(R)^2=R^{67/24-\alpha+o(1)}$ by \cref{ext:onearm}, which tends to $0$ as a power of $R$, so the whole sum is $o(1)$. Therefore $\Pr(X)\ge c_1/2$ for large $R$.
+
+Slabs $\Z_L\times\{j(L+1),\dots,j(L+1)+L\}$, $j\ge0$, are disjoint and independent, and $E_t$ with $t\ge J(L+1)$ requires a crossing of each of the first $J$ slabs (between its last visit to the bottom row of a slab before its first visit to the top row, a path stays in the slab, since links do not change rows). So $\Pr(\tau_R>J(L+1))\le(1-c_1/2)^J$, giving $\tau_R^{(1/2)}\le CL$ and $\E\tau_R\le CL$.
+\end{proof}
+
+\begin{remark}[Scope of \cref{thm:cutoff}]\label{rem:cutoff-scope}
+(a) The cutoff $R$ and the circumference $L_R\asymp R$ grow together, and the density is the infinite-volume threshold $q_c(R)$ of the half-plane model. (b) The links are independent with Poisson-type probabilities; the theorem holds unchanged when every row carries an exact budget of $L_R$ proposed gates (\cref{cor:cutoff-exact}), and more generally for independent proposals with the same mean numbers of proposals per pair (\cref{thm:cutoff-general}). The theorem also holds, part (a) with the same range of $\eps$ and part (b) for every $\eps>0$, when every row has an exact number of open sites (\cref{prop:cutoff-measure}). (c) Below $67/24$ the logarithm comes from the $\asymp R/\xi_R$ independent corridors through which the globally encoded qubit can survive; above it, the lifetime is linear because the long links change crossing probabilities of a slab of height $L$ by $o(1)$, as in \cref{thm:crossover}.
+\end{remark}
+
+\subsection{Exact gate budgets}\label{sec:cutoff-exact}
+
+In \cref{thm:cutoff} the links are independent. In the circuits of Block et al.\ a layer carries instead an exact budget of gates (\cref{def:block-circuit}). We show that \cref{thm:cutoff} holds, with the same range $0<\eps<\bar\eps$ and the same exponents, when every row carries an exact budget of $L_R$ proposed gates (\cref{cor:cutoff-exact}). The independence of the links enters the proof of \cref{thm:cutoff} only through the path expansion (\cref{lem:path-expansion}), where the probability that distinct links are all active is bounded by the product of their probabilities, and through the independence of disjoint slabs. For independent draws the first bound holds with the probability of each link replaced by its mean number of draws (\cref{lem:proposal-moments}). We state the result for a general class of link laws and densities (\cref{thm:cutoff-general}); \cref{thm:cutoff} is the case of independent links.
+
+\begin{definition}[Proposal families]\label{def:proposals}
+Let $L\ge3$ and $2\le R\le L/2$, and let $d(x,y)$ be the ring distance of $x,y\in\Z_L$. For a row $t\ge0$ of the cylinder $\Z_L\times\Z_{\ge0}$ let $\mathcal P_t$ be the set of pairs $\{(x,t),(y,t)\}$ with $R\le d(x,y)\le L/2$, and for $e\in\mathcal P_t$ let $r(e)=d(x,y)$. A \emph{proposal family} is a family $(P_j)_{j\in\mathcal J}$ of random variables such that each $P_j$ belongs to a row $t_j$ and takes values in $\mathcal P_{t_j}\cup\{\emptyset\}$, each row has finitely many proposals, and the proposals are independent of one another and of the site flags. For a pair $e$ let $N(e)=\abs{\{j:P_j=e\}}$ be its \emph{count} and $m(e)=\E N(e)=\sum_j\Pr(P_j=e)$ its \emph{intensity}. The pair $e$ is \emph{active} if $N(e)\ge1$. The enhanced graph $G$ and the events $E_s$ are those of \cref{def:enhanced} with $\ell_e=\one\{N(e)\ge1\}$ in place of the link indicators. The \emph{row mass} of the family is
+\[
+H_m=\sup_u\sum_vm(\{u,v\}),
+\]
+where the sum runs over the sites $v$ that form with $u$ a pair of $\mathcal P_t$, $t$ being the row of $u$.
+\end{definition}
+
+The independent links of \cref{sec:cutoff} form a proposal family with one proposal for each pair $e\in\mathcal P_t$, equal to $e$ with probability $1-\exp(-\lambda r(e)^{-\alpha})$ and to $\emptyset$ otherwise. Its intensity is $m(e)=1-e^{-\lambda r(e)^{-\alpha}}\le\lambda r(e)^{-\alpha}$.
+
+\begin{definition}[Exact-budget cutoff circuit]\label{def:cutoff-exact}
+Fix $\alpha>1$, $\lambda>0$, $\eps>0$ and $R\ge2$, let $L=L_R=2\lfloor(1+\eps)R\rfloor$, and put
+\[
+Z_R=\sum_{y\in\Z_L:\ R\le d(0,y)\le L/2}d(0,y)^{-\alpha}.
+\]
+Assume $\lambda Z_R\le2$; since $Z_R\le2\sum_{r\ge R}r^{-\alpha}\le2R^{-\alpha}+2R^{1-\alpha}/(\alpha-1)$, this holds for $R\ge R_*(\alpha,\lambda)$. A \emph{draw} in row $t$ is the random element of $\mathcal P_t\cup\{\emptyset\}$ obtained as follows: choose $x$ uniformly in $\Z_L$; then choose as partner each $y$ with $R\le d(x,y)\le L/2$ with probability $\frac\lambda2d(x,y)^{-\alpha}$, and no partner with the remaining probability $1-\lambda Z_R/2$. The draw is $\{(x,t),(y,t)\}$, or $\emptyset$ if there is no partner. Every row $t\ge0$ carries an ordered list of exactly $L$ draws. All draws of all rows are independent, and independent of the site flags, which have density $q$. The \emph{exact-budget cutoff circuit} is the triangular Haar circuit of \cref{def:tri-haar} on the cylinder $\Z_L\times\Z_{\ge0}$ in which the gates on links at step $s$ are replaced by one independent Haar two-qudit gate for each draw of row $s$ whose pair has both sites open; the gates of each step are applied in a fixed order. We write $\tau^{\rm eb}_R$ for its lifetime.
+\end{definition}
+
+Let $e=\{(x,t),(y,t)\}\in\mathcal P_t$ have distance $r$. A draw of row $t$ equals $e$ exactly when it chooses $x$ and the partner $y$, or $y$ and the partner $x$. These two events are disjoint, and each has probability $\frac1L\cdot\frac\lambda2r^{-\alpha}$; this holds also at the antipode $r=L/2$, where every site has a single partner at distance $r$. Hence
+\begin{equation}\label{eq:cutoff-draw}
+\Pr(\text{a draw of row }t\text{ equals }e)=\frac{\lambda r^{-\alpha}}L,\qquad m(e)=\lambda r^{-\alpha},
+\end{equation}
+and the draws form a proposal family in the sense of \cref{def:proposals}.
+
+\begin{remark}[The normalization]\label{rem:cutoff-normalization}
+(a) By \eqref{eq:cutoff-draw} the mean number of draws of a row on a pair $e$ at distance $r$ is $\lambda r^{-\alpha}$, the hazard of $e$ in \cref{sec:cutoff}. The pair is active with probability $1-(1-y/L)^L$, $y=\lambda r^{-\alpha}$. For $y\le1$, since $(1-y/L)^L\le e^{-y}$ and $L\log(1-y/L)\ge-y-y^2/L$, this lies between $1-e^{-y}$ and $1-e^{-y}+y^2/L\le(1-e^{-y})(1+2y/L)$. So it equals the activation probability of the independent link up to a factor $1+O(R^{-\alpha}/L)$.
+
+(b) As in \cref{def:block-circuit} at full budget, every row carries exactly $L$ proposals. A proposal is a long gate with probability $\lambda Z_R/2$ and otherwise has no partner. Equivalently, each of the $L$ proposals is a long gate on $\{x,y\}$, with $x$ uniform and $y$ chosen with probability $d(x,y)^{-\alpha}/Z_R$, and it is kept with probability $\lambda Z_R/2$, independently of everything else. In \cref{def:block-circuit} a draw has span $r$ with probability $q_L(r)=r^{-\alpha}/H_L(\alpha)$, so a pair of span $r<L/2$ is drawn $q_L(r)$ times per layer on average, and the antipodal pair $2q_L(L/2)$ times (standing notation of \cref{sec:ac}). Keeping the draws of span at least $R$ therefore gives the law of \cref{def:cutoff-exact} with $\lambda$ replaced by $\lambda_L=1/H_L(\alpha)$, which decreases to $1/\zeta(\alpha)$, and with a doubled intensity at the antipode. Draws of span below $R$ have no counterpart, because the cutoff model has no links shorter than $R$ and its short-range connectivity is that of the lattice. \Cref{cor:cutoff-block} treats this normalization itself.
+
+(c) If every one of the $L$ proposals were kept, the intensity would be $2r^{-\alpha}/Z_R$; that is, $\lambda$ would be replaced by $2/Z_R$, which grows like $R^{\alpha-1}$, and the row mass $\sum_vm(\{u,v\})$ would be $2$ instead of order $R^{1-\alpha}$. That law is not a cutoff model at fixed $\lambda$.
+\end{remark}
+
+\begin{lemma}[Factorial moments of proposal counts]\label{lem:proposal-moments}
+For a proposal family and distinct pairs $e_1,\dots,e_k$,
+\[
+\Pr\big(N(e_1)\ge1,\dots,N(e_k)\ge1\big)\le\E\prod_{i=1}^kN(e_i)\le\prod_{i=1}^km(e_i).
+\]
+If $e_1,\dots,e_k$ lie in one row, which carries $L$ independent draws with a common law $\nu$, the middle term equals $(L)_k\prod_i\nu(e_i)$, and the second inequality is $(L)_k\le L^k$, the comparison of ordered draws used in \cref{lem:ac:compare}.
+\end{lemma}
+
+\begin{proof}
+The first inequality holds because $\prod_iN(e_i)\ge1$ when all the counts are positive. Only the finitely many proposals of the rows of $e_1,\dots,e_k$ can equal one of these pairs, and expanding the product gives
+\[
+\prod_{i=1}^kN(e_i)=\sum_{j_1,\dots,j_k}\ \prod_{i=1}^k\one\{P_{j_i}=e_i\},
+\]
+the sum running over $k$-tuples of these proposals. If $j_i=j_{i'}$ for some $i\ne i'$ the term vanishes, since one proposal cannot equal two distinct pairs. For a tuple of distinct indices the proposals $P_{j_1},\dots,P_{j_k}$ are independent, and the term has expectation $\prod_i\Pr(P_{j_i}=e_i)$. Hence
+\[
+\E\prod_{i=1}^kN(e_i)=\sum_{j_1,\dots,j_k\ \text{distinct}}\ \prod_{i=1}^k\Pr(P_{j_i}=e_i)\le\sum_{j_1,\dots,j_k}\ \prod_{i=1}^k\Pr(P_{j_i}=e_i)=\prod_{i=1}^km(e_i).
+\]
+For $L$ draws of one row with law $\nu$ there are $(L)_k$ tuples of distinct indices, each contributing $\prod_i\nu(e_i)$.
+\end{proof}
+
+\begin{lemma}[Path expansion for proposal families]\label{lem:proposal-expansion}
+Let $D$ be a finite set of sites of the cylinder $\Z_L\times\Z_{\ge0}$, let the flags have density $q$, and let the links of the enhanced graph of $D$ be the active pairs of a proposal family that lie in $D$. Then the conclusion of \cref{lem:path-expansion} holds with $\Pr(\ell_{\{u_i,v_i\}}=1)$ replaced by $m(\{u_i,v_i\})$:
+\begin{multline*}
+\Pr(\mathcal A\conn\mathcal B\text{ in }G,\ \text{not in the ordinary graph})\\
+\le\sum_{k\ge1}\sum_{u_1,v_1,\dots,u_k,v_k}P^D(\mathcal A\conn u_1)\prod_{i=1}^km(\{u_i,v_i\})\prod_{i=1}^{k-1}P^D(v_i\conn u_{i+1})\,P^D(v_k\conn\mathcal B),
+\end{multline*}
+the sum running over sequences of pairs of the family that lie in $D$.
+\end{lemma}
+
+\begin{proof}
+The first assertion of \cref{lem:path-expansion}, the existence of distinct active links $\{u_1,v_1\},\dots,\{u_k,v_k\}$ for which the ordinary connections $\{\mathcal A\conn u_1\},\{v_1\conn u_2\},\dots,\{v_k\conn\mathcal B\}$ occur disjointly, concerns a fixed graph, and its proof applies to any set of active pairs on any finite set of sites. Fix $k$ and a sequence of distinct pairs $e_i=\{u_i,v_i\}$. The event that $e_1,\dots,e_k$ are all active is a function of the proposals, and the event that the $k+1$ ordinary connections occur disjointly is a function of the flags of $D$; the two are independent. The first has probability at most $\prod_im(e_i)$ by \cref{lem:proposal-moments}. The second has probability at most the product of the $k+1$ connection probabilities, by the BK inequality for the independent flags of the finite set $D$ (\cref{ext:fkg}), applied inductively to the increasing connection events as in the proof of \cref{lem:path-expansion}. Summing over $k$ and over the sequences, and dropping distinctness, which only adds nonnegative terms, gives the bound.
+\end{proof}
+
+\begin{lemma}[Repeated gates]\label{lem:repeated-gates}
+Fix a finite domain with rows $0,\dots,T$ as in \cref{def:tri-haar}, the flags, and for each row $s\ge1$ a finite list of same-row pairs, repetitions allowed. Consider the triangular Haar circuit of \cref{def:tri-haar} in which the gates on links at step $s$ are one independent Haar gate for each listed pair of row $s$ whose two sites are open, the gates of each step being applied in a fixed order. Let $G$ be the enhanced graph whose links are the listed pairs. Then the conclusions of \cref{prop:tri-haar} hold: for every $d\ge2$ and $s\le T$, almost surely in the gates and the encoder the reference is mixed after step $s$ if and only if $E_s$ occurs; $\Pr(\tau>s)=\Pr(E_s)$; and the reference entropy after step $s$ converges to $\Pr(E_s)$ as $d\to\infty$. In particular, if the lists are the proposals of a proposal family on the cylinder, the lifetime $\tau$ satisfies $\Pr(\tau>t)=\Pr(E_t)$ for every $t\ge0$ and $d\ge2$, with $E_t$ as in \cref{def:proposals}.
+\end{lemma}
+
+\begin{proof}
+In the proof of \cref{prop:tri-haar} the gates enter only through two facts. The history of the qudit of an open site $v$ passes through every gate at $v$, all of them applied after its preparation (or input) and before its measurement, so the segments between consecutive gates of $v$ are unsplit. Every gate on a pair $\{u,v\}$ lies on the histories of $u$ and of $v$. Both facts hold when a pair carries several gates. Hence, as there, in $W_\Gamma$ the gates at $v$ lie in one connected set, a gate on $\{u,v\}$ joins the sets of $u$ and $v$, and $\mathrm{in}$ and $o$ are connected if and only if $G$ restricted to rows $\le s$ contains a path from an open site of row $0$ to an open site of row $s$, that is, if and only if $E_s$ occurs. (Links of row $0$ carry no gate and do not affect $E_s$: a path from row $0$ may be started at its last site in row $0$.) The rest of the proof of \cref{prop:tri-haar}, which applies \cref{thm:generic-rank,thm:large-d-entropy}, is unchanged. For a proposal family, the flags and the proposals of rows $\le t$ take finitely many values and are independent of the gates and the encoder; condition on them and average.
+\end{proof}
+
+For $\lambda>0$ we write $q_c(R;\lambda)$, $\theta_R(q;\lambda)$ and $s_R(\lambda)=2\sum_{r\ge R}(1-e^{-\lambda r^{-\alpha}})$ for the quantities of \cref{thm:bulk-shift} with links of parameter $\lambda$, and $K(\alpha,\lambda)$ for the constant of \cref{thm:bulk-shift}(b). By \cref{thm:bulk-shift}(b) there is $R_1(\alpha,\lambda)$ such that $q_c(R;\lambda)<1/2$ and $\frac12\le s_R(\lambda)\chi(q_c(R;\lambda))\le K(\alpha,\lambda)$ for $R\ge R_1(\alpha,\lambda)$, when $1<\alpha<67/24$. The next lemma shows that the threshold, its shift and the characteristic length depend on $\lambda$ only through constant factors.
+
+\begin{lemma}[Dependence on $\lambda$]\label{lem:cutoff-lambda}
+Fix $\alpha>1$ and $0<\lambda_1\le\lambda_2$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $R\ge2$, $q_c(R;\lambda_2)\le q_c(R;\lambda_1)$ and $s_R(\lambda_1)\le s_R(\lambda_2)\le(\lambda_2/\lambda_1)\,s_R(\lambda_1)$.
+\item Let $1<\alpha<67/24$ and $R\ge\max\{R_1(\alpha,\lambda_1),R_1(\alpha,\lambda_2)\}$. Every $q$ with $q_c(R;\lambda_2)\le q\le q_c(R;\lambda_1)$ satisfies $q<1/2$ and
+\[
+\frac{\lambda_1}{2\lambda_2}\le s_R(\lambda_1)\,\chi(q)\le K(\alpha,\lambda_1).
+\]
+Moreover there are $C<\infty$ and $R_2$, depending on $\alpha,\lambda_1,\lambda_2$, such that for $R\ge R_2$ and all such $q$
+\begin{gather*}
+L(q_c(R;\lambda_2))\le L(q)\le L(q_c(R;\lambda_1))\le C\,L(q_c(R;\lambda_2)),\\
+\tfrac12-q_c(R;\lambda_1)\le\tfrac12-q\le\tfrac12-q_c(R;\lambda_2)\le C\big(\tfrac12-q_c(R;\lambda_1)\big).
+\end{gather*}
+\item Let $\alpha>67/24$. For large $R$ every $q$ with $q_c(R;\lambda_2)\le q\le q_c(R;\lambda_1)$ satisfies $q\le1/2$, and the supremum of $(\frac12-q)/w_R$ over these $q$ tends to $0$ as $R\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $(U_e)$ be independent uniform variables on $[0,1]$, independent of the flags, and put $\ell^{(i)}_e=\one\{U_e\le1-\exp(-\lambda_ir(e)^{-\alpha})\}$ for $i=1,2$. These indicators have the link laws with parameters $\lambda_1$ and $\lambda_2$, and $\ell^{(1)}_e\le\ell^{(2)}_e$. With the same flags, the enhanced graph for $\lambda_1$ is therefore a subgraph of that for $\lambda_2$, and $\theta_R(q;\lambda_1)\le\theta_R(q;\lambda_2)$ for every $q$. So $\theta_R(q;\lambda_1)>0$ implies $\theta_R(q;\lambda_2)>0$, and $q_c(R;\lambda_2)\le q_c(R;\lambda_1)$. The function $f(y)=1-e^{-y}$ is concave with $f(0)=0$, so $f(y)/y$ is nonincreasing on $(0,\infty)$ and $f(y)\le f(\gamma y)\le\gamma f(y)$ for $\gamma\ge1$ and $y>0$. Apply this with $y=\lambda_1r^{-\alpha}$ and $\gamma=\lambda_2/\lambda_1$, and sum over $r\ge R$.
+
+(b) By the choice of $R_1$, for $i=1,2$, $q_c(R;\lambda_i)<1/2$ and $\frac12\le s_R(\lambda_i)\chi(q_c(R;\lambda_i))\le K(\alpha,\lambda_i)$. The susceptibility $\chi$ is nondecreasing on $[0,1/2)$ (step ``Location'' of the proof of \cref{thm:bulk-shift}(b)). Hence $q\le q_c(R;\lambda_1)<1/2$, $\chi(q)\le\chi(q_c(R;\lambda_1))\le K(\alpha,\lambda_1)/s_R(\lambda_1)$, and, by (a),
+\[
+\chi(q)\ge\chi(q_c(R;\lambda_2))\ge\frac1{2s_R(\lambda_2)}\ge\frac{\lambda_1}{2\lambda_2\,s_R(\lambda_1)}.
+\]
+
+\emph{Characteristic lengths.} The probability of an open left--right crossing of a fixed parallelogram is nondecreasing in $q$ (standard coupling of the flags), so by its definition $L$ is nondecreasing on $[0,1/2)$; this gives the first two inequalities. Write $\ell_i=L(q_c(R;\lambda_i))$, so $\ell_2\le\ell_1$. Since $s_R(\lambda_i)\to0$, $\chi(q_c(R;\lambda_i))\to\infty$. As $\chi$ is finite and nondecreasing on $[0,\frac12)$, this forces $q_c(R;\lambda_i)\to\frac12$; in particular $q_c(R;\lambda_i)>\epsilon_0$, so $\ell_i\ge1$, for large $R$, and $\ell_i\to\infty$ by \cref{ext:nearcritical}(e). By \cref{ext:nearcritical}(e), the bounds above and (a),
+\[
+c\,\ell_1^2\pi(\ell_1)^2\le\chi(q_c(R;\lambda_1))\le\frac{K(\alpha,\lambda_1)}{s_R(\lambda_1)}\le\frac{\lambda_2K(\alpha,\lambda_1)}{\lambda_1s_R(\lambda_2)}\le\frac{2\lambda_2K(\alpha,\lambda_1)}{\lambda_1}\,\chi(q_c(R;\lambda_2))\le C'\ell_2^2\pi(\ell_2)^2 .
+\]
+By \cref{lem:arm-consequences}(d) with $m=\ell_2\le n=\ell_1$, $\pi(\ell_2)^2\le C(\ell_1/\ell_2)\pi(\ell_1)^2$. Hence $c\,\ell_1^2\pi(\ell_1)^2\le C'C\,\ell_1\ell_2\pi(\ell_1)^2$, that is, $\ell_1\le(C'C/c)\,\ell_2$.
+
+\emph{Shifts.} The first two inequalities follow from $q_c(R;\lambda_2)\le q\le q_c(R;\lambda_1)$. By \cref{ext:nearcritical}(b) there are $\delta_*>0$ and absolute $0<c_4\le C_4$ with $c_4\le(\frac12-q')L(q')^2\pi_4(L(q'))\le C_4$ for $q'\in[\frac12-\delta_*,\frac12)$. We use this at $q'=q_c(R;\lambda_i)$, $i=1,2$, which lie in that interval for large $R$, since $q_c(R;\lambda_i)\to\frac12$. The four-arm probability $\pi_4(n)$ is nonincreasing in $n$, since the initial pieces, up to their first visits to $\partial S_n$, of four alternating arms to $\partial S_{n'}$, $n'\ge n$, are four alternating arms to $\partial S_n$. With $A_0=C'C/c$ we have $\ell_1\le A_0\ell_2$ and $\ell_2\le\ell_1$, so $\ell_2^2\pi_4(\ell_2)\ge A_0^{-2}\ell_1^2\pi_4(\ell_1)$, and
+\[
+\tfrac12-q_c(R;\lambda_2)\le\frac{C_4}{\ell_2^2\pi_4(\ell_2)}\le\frac{C_4A_0^2}{\ell_1^2\pi_4(\ell_1)}\le\frac{C_4A_0^2}{c_4}\Big(\tfrac12-q_c(R;\lambda_1)\Big).
+\]
+
+(c) By \cref{thm:bulk-shift}(c) at $\lambda_1$ and at $\lambda_2$, for large $R$ we have $q\le q_c(R;\lambda_1)\le1/2$ and $0\le\frac12-q\le\frac12-q_c(R;\lambda_2)$, and $(\frac12-q_c(R;\lambda_2))/w_R\to0$.
+\end{proof}
+
+\begin{theorem}[Growing cutoff for proposal families]\label{thm:cutoff-general}
+Fix $\alpha>1$ with $\alpha\ne67/24$, and $\lambda,\Lambda,\eps>0$. For each $R\ge2$ let $L=L_R$, let the flags of the cylinder $\Z_L\times\Z_{\ge0}$ have density $q_R\le1/2$, and let a proposal family be given on it whose row mass satisfies, for all large $R$,
+\begin{equation}\label{eq:cutoff-mass}
+H_m\le2\Lambda\Big(\eps+\frac1R\Big)R^{1-\alpha}.
+\end{equation}
+Let $\tau_R$ be the lifetime of the triangular Haar circuit with one gate for each proposal whose pair has both sites open (\cref{lem:repeated-gates}), and write $s_R=s_R(\lambda)$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $1<\alpha<67/24$, and suppose that there are $0<a\le A$ such that $q_R<1/2$ and $a\le s_R\chi(q_R)\le A$ for all large $R$. Put $\eps_*=\lambda/(8(\alpha-1)C_0A\Lambda)$, with $C_0$ the constant of \cref{lem:weighted-chi}. If $0<\eps<\eps_*$, there are $0<c<C$ such that, with $\xi_R=L(q_R)$,
+\[
+c\,\xi_R\log R\le\tau_R^{(1/2)}\le C\,\xi_R\log R,\qquad c\,\xi_R\log R\le\E\tau_R\le C\,\xi_R\log R
+\]
+for all large $R$, and $\xi_R=R^{24(\alpha-1)/43+o(1)}$.
+\item Let $\alpha>67/24$, and suppose that $(\frac12-q_R)/w_R\to0$. Then there are $0<c<C$ with $cL_R\le\tau_R^{(1/2)}\le\E\tau_R\le CL_R$ for all large $R$.
+\end{enumerate}
+The constants depend on $\alpha,\lambda,\Lambda,\eps$ and, in (a), on $a,A$. The same bounds hold for the time at which the large-$d$ reference entropy falls below $1/2$.
+\end{theorem}
+
+\begin{proof}
+Write $q=q_R$, $L=L_R$, $H=H_m$ and $D_t=\Z_L\times\{0,\dots,t\}$. By \cref{lem:repeated-gates}, $\Pr(\tau_R>t)=\Pr(E_t)$ for every $d\ge2$, and the reference entropy after step $t$ tends to $\Pr(E_t)$ as $d\to\infty$; this gives the last sentence once the bounds on $\Pr(E_t)$ below are proved. We follow the proof of \cref{thm:cutoff}. The links enter it only through \cref{lem:path-expansion}, which we replace by \cref{lem:proposal-expansion}, and through the independence of disjoint slabs. The other steps concern the site flags only, and in them the density $q_c(R)$ enters only through the scale bounds that we derive below from the hypotheses on $q$.
+
+(a) \emph{Scales.} For large $R$, $\lambda R^{-\alpha}\le1$; then $1-e^{-y}\ge y/2$ for $0\le y\le1$ gives $s_R\ge\lambda\sum_{r\ge R}r^{-\alpha}\ge\lambda R^{1-\alpha}/(\alpha-1)$, and $1-e^{-y}\le y$ gives $s_R\le2\lambda\sum_{r\ge R}r^{-\alpha}\le2\lambda R^{-\alpha}+2\lambda R^{1-\alpha}/(\alpha-1)$. So the hypothesis gives $\chi(q)\asymp R^{\alpha-1}$, and in particular $\chi(q)\to\infty$. By \cref{ext:nearcritical}(e) and \cref{ext:onearm}, $\chi(q)\asymp\xi^2\pi(\xi)^2=\xi^{43/24+o(1)}$ with $\xi=\xi_R$. Hence $\xi\to\infty$ and $\xi=R^{24(\alpha-1)/43+o(1)}$, and since $24(\alpha-1)/43<1$ there is $\delta'=\delta'(\alpha)>0$ with $\xi\le R^{1-\delta'}$ for large $R$.
+
+\emph{Upper bound.} Let $\kappa=\kappa_0$ and $\chi_\kappa=C_0\chi(q)$. By \cref{lem:lift} with $f(y)=e^{\kappa\abs y/\xi}$ and \cref{lem:weighted-chi}, $\sum_{v\in D_t}e^{\kappa\abs{v_t-u_t}/\xi}\Pr^{D_t}(u\conn v)\le\chi_\kappa$ for every $u\in D_t$. By the hypothesis and the lower bound on $s_R$, $\chi_\kappa\le C_0A(\alpha-1)R^{\alpha-1}/\lambda$, so by \eqref{eq:cutoff-mass}
+\[
+H\chi_\kappa\le2(\alpha-1)C_0A\,\frac\Lambda\lambda\Big(\eps+\frac1R\Big)=\frac{\eps+1/R}{4\eps_*}\le\frac12
+\]
+for $\eps<\eps_*$ and $R>1/\eps_*$. Apply \cref{lem:proposal-expansion} with $D=D_t$, $\mathcal A$ = row $0$ and $\mathcal B$ = row $t$. Links do not change rows, so in each term the time increments of the $k+1$ ordinary connections add up to at least $t$, and we may insert the factor $e^{-\kappa t/\xi}\prod e^{\kappa\abs{\Delta_t}/\xi}\ge1$. Summing successively over the endpoints, starting from row $t$, each ordinary connection contributes at most $\chi_\kappa$, each link at most $H$ (the sum of $m(\{u,v\})$ over $v$ for fixed $u$), and the $L$ starting sites in row $0$ a factor $L$. Including the ordinary crossings (the term $k=0$) and using $L\le2(1+\eps)R$, we get, with $C_1=4(1+\eps)(\alpha-1)C_0A/\lambda$,
+\[
+\Pr(\tau_R>t)=\Pr(E_t)\le e^{-\kappa t/\xi}L\chi_\kappa\sum_{k\ge0}(H\chi_\kappa)^k\le2L\chi_\kappa e^{-\kappa t/\xi}\le C_1R^{\alpha}e^{-\kappa t/\xi}.
+\]
+For $t\ge t_1:=(\alpha+1)\kappa^{-1}\xi\log R$ this is at most $C_1/R<1/2$, so $\tau_R^{(1/2)}\le t_1$. Since $\sum_{t\ge t_1}e^{-\kappa t/\xi}\le e^{-\kappa t_1/\xi}(1+\xi/\kappa)$ and $e^{-\kappa t_1/\xi}=R^{-\alpha-1}$,
+\[
+\E\tau_R=\sum_{t\ge0}\Pr(\tau_R>t)\le t_1+1+\frac{C_1(1+\xi/\kappa)}R\le2t_1
+\]
+for large $R$, because $\xi\le R^{1-\delta'}$ and $t_1\to\infty$.
+
+\emph{Lower bound.} Ordinary paths are paths of the enhanced graph for every set of active pairs, so it suffices to produce ordinary crossings; we repeat the argument of the proof of \cref{thm:cutoff}(a). Let $n=\lfloor\xi/2\rfloor$ and consider $\lfloor L/(n+2)\rfloor\ge R/\xi$ disjoint corridors $[a,a+n]\times[0,t]$ of the cylinder, separated by single columns (for large $R$, since $L\ge2R$, $\xi\to\infty$ and $\xi\le R^{1-\delta'}$). In a corridor, consider the parallelograms $[a,a+n]\times[jn,(j+2)n]$ and their overlaps $[a,a+n]\times[(j+1)n,(j+2)n]$ for $0\le j\le\lceil t/n\rceil$; sites above row $t$ may be used, since only the part of the resulting path before its first visit to row $t$ matters. If each parallelogram has an open top--bottom crossing and each overlap an open left--right crossing, then by \cref{ext:planar}(a) these crossings form a connected open set containing a path from row $0$ to row $t$; stopped at its first visit to row $t$, it lies in rows $\le t$, so $E_t$ occurs. By \cref{ext:rsw} at the scale $n\le L(q)$ (and the symmetry $(x_1,x_2)\mapsto(x_2,x_1)$) and \cref{ext:fkg}, a corridor succeeds with probability at least $\delta^{2t/n+4}$, $\delta=\min\{\delta_1,\delta_2\}$ (the constants of \cref{ext:rsw} for its fixed $\epsilon_0$), independently of the other corridors, which use disjoint sites. Take $t=\lfloor c\xi\log R\rfloor$ with $c>0$ so small that $8c\log(1/\delta)<\delta'/2$. Since $n\ge\xi/4$, each corridor succeeds with probability at least $\delta^4R^{-\delta'/2}$, and
+\[
+\Pr(E_t^c)\le\big(1-\delta^4R^{-\delta'/2}\big)^{R/\xi}\le\exp\big(-\delta^4R^{\delta'/2}\big)\to0 .
+\]
+Hence $\tau_R^{(1/2)}\ge t$ and $\E\tau_R\ge t/2$ for large $R$.
+
+(b) \emph{Scales.} We claim that $L(q)\ge A'R$ for every fixed $A'\ge1$ and large $R$; this is trivial if $q=1/2$. If $\ell=L(q)\le A'R$, then, since $q\in[\frac12-\delta_*,\frac12)$ for large $R$ (as $w_R\to0$), by \cref{ext:nearcritical}(b), quasi-multiplicativity for four arms (\cref{ext:arms-further}(a)) and \cref{ext:arms}(d), $\frac12-q\ge c/(\ell^2\pi_4(\ell))\ge c'/((A'R)^2\pi_4(A'R))\ge c'A'^{-2}w_R$, which contradicts the hypothesis for large $R$.
+
+\emph{Lower bound.} Let $k_0$ satisfy $(1-\delta_1)^{k_0}\le1/4$ and $t=\lfloor L/(k_0+1)\rfloor-2$. Place $k_0$ disjoint parallelograms $[a_j,a_j+t]\times[0,t]$ in the cylinder, separated by at least one column. Since $t\le L\le L(q)$ for large $R$ (the claim with $A'=2(1+\eps)$), each of them has an open top--bottom crossing with probability at least $\delta_1$ (\cref{ext:rsw}), independently. Such a crossing is a path of the enhanced graph from row $0$ to row $t$ in rows $\le t$, so $\Pr(E_t)\ge3/4$. Hence $\tau_R^{(1/2)}\ge t\ge cL$ and $\E\tau_R\ge\frac34t$.
+
+\emph{Upper bound.} Let $D=\Z_L\times\{0,\dots,L\}$ and let $X$ be the event that $D$ contains no path of the enhanced graph from row $0$ to row $L$. The first step of the upper bound in the proof of \cref{thm:cutoff}(b) uses only the flags, through the closed density $1-q\ge1/2$, and shows that with probability at least $c_1=\delta_6^2\delta_1^2$ the slab $D$ contains no ordinary path from row $0$ to row $L$; it applies verbatim, as $q\le1/2$. Second, by \cref{lem:proposal-expansion} and the monotonicity in $q\le1/2$ of ordinary connection probabilities, the probability of a path of the enhanced graph of $D$ from row $0$ to row $L$ without an ordinary one is at most $\sum_{k\ge1}\langle b,J(\mathcal GJ)^{k-1}b'\rangle$. Here $b,b',\mathcal G$ are the vectors and the matrix of the proof of \cref{thm:cutoff}(b), defined by ordinary connections in $D$ at $q=1/2$, and $J(u,v)=m(\{u,v\})$ if $\{u,v\}$ is a pair of the family and $J(u,v)=0$ otherwise. The bounds $\norm b_2^2,\norm{b'}_2^2\le CL^2\pi(L)^2\log(2L)$ and the bound $CL^2\pi(L)^2$ on the row sums of $\mathcal G$ obtained there concern ordinary connections only. The row sums of $J$ are at most $H$. Both matrices are symmetric and nonnegative, so their $\ell^2$ operator norms are at most their maximal row sums, and the $k$-th term is at most $\norm b_2\norm{b'}_2H^k(CL^2\pi(L)^2)^{k-1}\le C\log(2L)\,(CHL^2\pi(L)^2)^k$. By \eqref{eq:cutoff-mass}, $L\le2(1+\eps)R$, $\pi(L)\le\pi(R)$ and \cref{ext:onearm},
+\[
+HL^2\pi(L)^2\le8\Lambda(1+\eps)^3R^{3-\alpha}\pi(R)^2=R^{67/24-\alpha+o(1)},
+\]
+which tends to $0$ as a power of $R$. So the sum over $k$ is $o(1)$, and $\Pr(X)\ge c_1/2$ for large $R$.
+
+\emph{Slabs.} For $j\ge0$ let $S_j=\Z_L\times\{j(L+1),\dots,j(L+1)+L\}$ and let $X_j$ be the event that $S_j$ contains no path of the enhanced graph from its bottom row to its top row. The event $X_j$ depends only on the flags of $S_j$ and the proposals of the rows of $S_j$. For different $j$ these sets of rows are disjoint, and flags and proposals of disjoint sets of rows are independent (\cref{def:proposals}); so the events $X_j$ are independent. The argument above applies to every $S_j$, because the law of the flags is invariant under translation in time and \eqref{eq:cutoff-mass} holds in every row; so $\Pr(X_j)\ge c_1/2$. If $E_t$ occurs with $t\ge J(L+1)$, then a path of the enhanced graph from row $0$ to row $t$ crosses each of $S_0,\dots,S_{J-1}$: between its last visit to the bottom row of $S_j$ before its first visit to the top row of $S_j$, it stays in $S_j$, because links do not change rows and lattice steps change the row by at most one. Hence $\Pr(\tau_R>J(L+1))\le(1-c_1/2)^J$, which gives $\tau_R^{(1/2)}\le CL$ and $\E\tau_R\le CL$.
+\end{proof}
+
+\begin{corollary}[Exact gate budgets]\label{cor:cutoff-exact}
+Fix $\alpha>1$ with $\alpha\ne67/24$, and $\lambda>0$. Let $\bar\eps=\bar\eps(\alpha,\lambda)=1/(8(\alpha-1)C_0K)$ be the constant defined in the proof of \cref{thm:cutoff}(a), with $K=K(\alpha,\lambda)$ the constant of \cref{thm:bulk-shift}(b). The lifetime $\tau^{\rm eb}_R$ of the exact-budget cutoff circuit (\cref{def:cutoff-exact}) at density $q=q_c(R)$ satisfies the conclusions of \cref{thm:cutoff}:
+\begin{enumerate}[label=(\alph*)]
+\item if $1<\alpha<67/24$, then for every fixed $0<\eps<\bar\eps$ there are $0<c<C$ with
+\[
+c\,\xi_R\log R\le\tau^{{\rm eb},(1/2)}_R\le C\,\xi_R\log R,\qquad c\,\xi_R\log R\le\E\tau^{\rm eb}_R\le C\,\xi_R\log R
+\]
+for all large $R$, where $\xi_R=L(q_c(R))=R^{24(\alpha-1)/43+o(1)}$ is the characteristic length of \cref{sec:cutoff};
+\item if $\alpha>67/24$, then for every $\eps>0$ there are $0<c<C$ with $cL_R\le\tau^{{\rm eb},(1/2)}_R\le\E\tau^{\rm eb}_R\le CL_R$ for all large $R$.
+\end{enumerate}
+The constants depend on $\alpha,\lambda,\eps$. The same bounds hold for the time at which the large-$d$ reference entropy falls below $1/2$.
+\end{corollary}
+
+\begin{proof}
+For $R\ge R_*(\alpha,\lambda)$ the draws form a proposal family with intensity $m(e)=\lambda r(e)^{-\alpha}$, by \eqref{eq:cutoff-draw}. A site $u$ has at most two partners at each distance $r\in[R,L/2]$, and there are $L/2-R+1\le\eps R+1$ such distances, since $L/2=\lfloor(1+\eps)R\rfloor$. Hence $H_m\le2\lambda R^{-\alpha}(\eps R+1)=2\lambda(\eps+1/R)R^{1-\alpha}$, which is \eqref{eq:cutoff-mass} with $\Lambda=\lambda$. Let $1<\alpha<67/24$. For $R\ge R_1(\alpha,\lambda)$ (\cref{lem:cutoff-lambda}), \cref{thm:bulk-shift}(b) gives $q_c(R)<1/2$ and $\frac12\le s_R\chi(q_c(R))\le K$, so \cref{thm:cutoff-general}(a) applies with $a=1/2$ and $A=K$, and then $\eps_*=\bar\eps$. Let $\alpha>67/24$. By \cref{thm:bulk-shift}(c), $q_c(R)\le1/2$ and $(\frac12-q_c(R))/w_R\to0$, so \cref{thm:cutoff-general}(b) applies.
+\end{proof}
+
+The independent links of \cref{sec:cutoff} have intensity $m(e)=1-e^{-\lambda r(e)^{-\alpha}}\le\lambda r(e)^{-\alpha}$, so the same row-mass bound holds and the proof of \cref{cor:cutoff-exact} gives \cref{thm:cutoff} itself. The same holds, with the same $\bar\eps$, if the $L$ draws of a row have span $r\in\{1,\dots,L/2\}$ with probability proportional to $\one\{r=1\}+\lambda\one\{r\ge R\}r^{-\alpha}$, with $x$ uniform and pair $\{x,x+r\}$: a draw of span $1$ acts on a lattice edge, which already carries a gate, so by the argument of \cref{lem:repeated-gates} it does not change the lifetime, and the draws of span at least $R$ have $m(e)\le\lambda r(e)^{-\alpha}$ for $r(e)<L/2$ and $m(e)\le2\lambda(L/2)^{-\alpha}$ at the antipode, because the normalizing sum is at least $1$; so \eqref{eq:cutoff-mass} holds with $\Lambda=\lambda$, as in the proof of \cref{cor:cutoff-block}. More generally \cref{thm:cutoff-general} applies to any fixed number $M_R\le\Lambda LZ_R/2$ of long draws per row, each with $x$ uniform and partner $y$ chosen with probability $d(x,y)^{-\alpha}/Z_R$, since then $m(e)=2M_Rr(e)^{-\alpha}/(LZ_R)\le\Lambda r(e)^{-\alpha}$.
+
+\begin{corollary}[Block et al.'s normalization]\label{cor:cutoff-block}
+Fix $\alpha>1$ with $\alpha\ne67/24$, $\eps>0$ and $0<\lambda_1\le\lambda_2$. In each row of the cylinder $\Z_{L}\times\Z_{\ge0}$, $L=L_R$, take $L$ draws with the pair law of \cref{def:block-circuit} ($x$ uniform, span $r\in\{1,\dots,L/2\}$ with probability $q_L(r)$, pair $\{x,x+r\}$), independent over draws and rows and of the flags, and keep those of span at least $R$. Let the flags have a density $q_R$ with $q_c(R;\lambda_2)\le q_R\le q_c(R;\lambda_1)$; for instance $q_R=q_c(R;1/\zeta(\alpha))$, or $q_R=q_c(R;1/H_L(\alpha))$ with $\lambda_1=1/\zeta(\alpha)$ and $\lambda_2=1$. Let $\tau_R$ be the lifetime of the circuit of \cref{lem:repeated-gates} for the kept draws.
+\begin{enumerate}[label=(\alph*)]
+\item If $1<\alpha<67/24$ and $0<\eps<\zeta(\alpha)\lambda_1\bar\eps(\alpha,\lambda_1)$, then $c\,\xi_R\log R\le\tau_R^{(1/2)}\le C\,\xi_R\log R$ and $c\,\xi_R\log R\le\E\tau_R\le C\,\xi_R\log R$ for all large $R$, where $\xi_R=L(q_R)$ satisfies $c'\,L(q_c(R;\lambda))\le\xi_R\le C'L(q_c(R;\lambda))$ for every $\lambda\in[\lambda_1,\lambda_2]$, and $\xi_R=R^{24(\alpha-1)/43+o(1)}$.
+\item If $\alpha>67/24$, then $cL\le\tau_R^{(1/2)}\le\E\tau_R\le CL$ for all large $R$.
+\end{enumerate}
+The constants depend on $\alpha,\eps,\lambda_1,\lambda_2$. For $\lambda_1=\lambda_2=1/\zeta(\alpha)$ the condition in (a) is $\eps<\bar\eps(\alpha,1/\zeta(\alpha))$.
+\end{corollary}
+
+\begin{proof}
+The kept draws form a proposal family. Write $\lambda_L=1/H_L(\alpha)$. A pair at distance $r$ with $R\le r<L/2$ is $\{x,x+r\}$ for exactly one choice of $(x,r)$, and the antipodal pair $\{x,x+L/2\}$ for two; so $m(e)=Lq_L(r)/L=\lambda_Lr^{-\alpha}$ for $r<L/2$ and $m(e)=2\lambda_L(L/2)^{-\alpha}$ at the antipode. A site has two partners at each distance $r<L/2$ and one at $L/2$, so $H_m\le2\lambda_LR^{-\alpha}(L/2-R+1)\le2\lambda_L(\eps+1/R)R^{1-\alpha}$. Since $H_L(\alpha)$ increases to $\zeta(\alpha)$, $\lambda_L$ decreases to $1/\zeta(\alpha)$, and for every $\Lambda>1/\zeta(\alpha)$, \eqref{eq:cutoff-mass} holds for all large $R$. Also $1\le H_L(\alpha)\le\zeta(\alpha)$, so $1/\zeta(\alpha)\le\lambda_L\le1$, and by \cref{lem:cutoff-lambda}(a) $q_c(R;1)\le q_c(R;\lambda_L)\le q_c(R;1/\zeta(\alpha))$; this justifies the second example.
+
+(a) Apply \cref{thm:cutoff-general}(a) with $\lambda=\lambda_1$. By \cref{lem:cutoff-lambda}(b) its hypothesis holds with $a=\lambda_1/(2\lambda_2)$ and $A=K(\alpha,\lambda_1)$, so $\eps_*=\lambda_1/(8(\alpha-1)C_0K(\alpha,\lambda_1)\Lambda)=\bar\eps(\alpha,\lambda_1)\lambda_1/\Lambda$. Given $\eps<\zeta(\alpha)\lambda_1\bar\eps(\alpha,\lambda_1)$, choose $\Lambda>1/\zeta(\alpha)$ with $\eps<\bar\eps(\alpha,\lambda_1)\lambda_1/\Lambda$. The comparison of $\xi_R$ with $L(q_c(R;\lambda))$, $\lambda\in[\lambda_1,\lambda_2]$, is \cref{lem:cutoff-lambda}(b), applied to $q_R$ and to $q_c(R;\lambda)$, which both lie between $q_c(R;\lambda_2)$ and $q_c(R;\lambda_1)$ by \cref{lem:cutoff-lambda}(a). (b) By \cref{lem:cutoff-lambda}(c), $q_R\le1/2$ and $(\frac12-q_R)/w_R\to0$; apply \cref{thm:cutoff-general}(b) with any $\Lambda>1/\zeta(\alpha)$.
+\end{proof}
+
+\subsection{Exact measurement budgets}\label{sec:cutoff-measure}
+
+In \cref{def:block-circuit} every layer measures an exact number of sites. On the cylinder $\Z_L\times\Z_{\ge0}$ of \cref{sec:cutoff}, $L=L_R=2\lfloor(1+\eps)R\rfloor$, the corresponding law of the flags is an \emph{exact measurement budget} with counts $(k_t)_{t\ge0}$: the set $O_t$ of open sites of row $t$ is a uniform $k_t$-subset of the $L$ sites of the row, the sets $O_t$ for different rows are independent, and they are independent of the links, or of the proposal family of \cref{def:proposals}. We write $\Pr^{\rm m}$ for the resulting law. We show that the van den Berg--Kesten inequality holds for these flags (\cref{lem:flag-bk,lem:exact:bk-dec}). With it and with a comparison of the exact law with Bernoulli flags (\cref{app:exact}) we show that \cref{thm:cutoff-general} holds under exact measurement budgets (\cref{prop:cutoff-measure}). For $1<\alpha<67/24$ the lifetime keeps its order, for the same range of $\eps$. For $\alpha>67/24$ the median and the mean of the lifetime are of order $L$, for every $\eps>0$: the lower bound comes from a comparison at scales comparable to the circumference (\cref{cor:exact:part-b}); for the upper bound we show that the long links rarely create a crossing of a slab of height of order $L$ that has no ordinary crossing (\cref{lem:exact:enhanced}), which reduces it to a lower bound on the probability that such a slab has no ordinary crossing (\cref{lem:exact:reduction}), and this lower bound holds by \cref{thm:exact:circ}. The triangular Haar circuit with exactly $N/2$ or $N/2+1$ open sites in every row of $\Z_N\times\Z_{\ge0}$ and no links has median and mean lifetime of order $N$ (\cref{prop:exact:lifetime,prop:exact:lifetime-N}).
+
+\begin{lemma}[BK for the flags under exact counts]\label{lem:flag-bk}
+Let $I$ be the set of sites of finitely many rows of the cylinder, and let the flags on $I$ have the law of an exact measurement budget. For increasing events $A_1,\dots,A_j\subset\{0,1\}^I$,
+\[
+ \Pr^{\rm m}(A_1\circ\dots\circ A_j)\le\prod_{i=1}^j\Pr^{\rm m}(A_i).
+\]
+Consequently \cref{lem:path-expansion} and \cref{lem:proposal-expansion} hold for these flags, with independent links, respectively with a proposal family independent of the flags.
+\end{lemma}
+
+\begin{proof}
+Partition $I$ into its rows, give every site weight $1$, and take as count of row $t$ the number $k_t$. The product of conditional Poisson measures of \cref{def:ac:cp} with these data is the law of the flags on $I$. \Cref{thm:ac:product} gives the case $j=2$. The case of $j$ events follows by the induction given after \cref{ext:fl:bk}, as at the end of the proof of \cref{cor:ac:layer}; that induction uses only properties of events. In the proofs of \cref{lem:path-expansion,lem:proposal-expansion}, the flags enter only through the BK inequality for the increasing ordinary-connection events of the flags of $D$. These are events of the flags of the finitely many rows meeting $D$, so the first part applies. The links, respectively the proposals, are handled there by independence from the flags, respectively by \cref{lem:proposal-moments}.
+\end{proof}
+
+\begin{lemma}[BK for decreasing events under exact counts]\label{lem:exact:bk-dec}
+Let $L\ge2$, let $I$ be the set of sites of finitely many rows of $\Z_L\times\Z_{\ge0}$, and let the flags on $I$ have the law of an exact measurement budget. Let $V_1,\dots,V_j\subseteq I$ be pairwise disjoint, and for each $i$ let $B_i$ be a decreasing event that depends only on the flags of $V_i$. Then
+\[
+ \Pr^{\rm m}(B_1\cap\dots\cap B_j)\le\prod_{i=1}^j\Pr^{\rm m}(B_i).
+\]
+\end{lemma}
+
+\begin{proof}
+\Cref{lem:flag-bk} and its proof hold for every $L\ge2$. Let $\bar\omega=1-\omega$ be the indicators of the closed sites. In row $t$ the set of closed sites is a uniform $(L-k_t)$-subset of the row, independently over rows, so $\bar\omega$ has the law of an exact measurement budget with counts $L-k_t$. As events of $\bar\omega$ the $B_i$ are increasing. An increasing event that depends only on the configuration in $V_i$ is witnessed by $V_i$ whenever it occurs; as the $V_i$ are pairwise disjoint, $B_1\cap\dots\cap B_j=B_1\circ\dots\circ B_j$ as events of $\bar\omega$. Apply \cref{lem:flag-bk} to $\bar\omega$.
+\end{proof}
+
+Harris--FKG, by contrast, fails for these flags: if $0<k<L$, two given sites of a row with $k$ open sites are both open with probability $k(k-1)/(L(L-1))<(k/L)^2$. For the exact flags our proofs use the van den Berg--Kesten inequality (\cref{lem:flag-bk}), applied to increasing events or, for decreasing events, to the closed sites, whose sets are again uniform subsets of fixed sizes (\cref{lem:exact:bk-dec}); they never use Harris--FKG. Every crossing, arm and RSW input is a statement about Bernoulli flags, and it is transferred to the exact flags by the comparison of \cref{app:exact}. That comparison is made at the density $k_R/L$, which differs from $q_R$ by at most $1/L$; by the next lemma this changes the characteristic length and the susceptibility by at most bounded factors.
+
+\begin{lemma}[Densities at comparable distances from $\frac12$]\label{lem:chi-compare}
+There are $\delta_*\in(0,\frac14]$ and absolute constants $K_\xi,K_\chi\ge1$ such that for site percolation on the triangular lattice and all $q,q'$ with $\frac12-\delta_*\le q\le q'<\frac12$ and $\frac12-q\le2(\frac12-q')$,
+\[
+ L(q)\le L(q')\le K_\xi L(q),\qquad \chi(q)\le\chi(q')\le K_\chi\chi(q).
+\]
+\end{lemma}
+
+\begin{proof}
+As in the proof of \cref{lem:window}, \cref{ext:nearcritical}(b) gives $\delta_*\in(0,\frac14]$ and $0<c_*\le C_*$ with $c_*\le(\frac12-p)L(p)^2\pi_4(L(p))\le C_*$ for $p\in[\frac12-\delta_*,\frac12)$; in particular $L(p)\ge1$ there. Let $a\in(0,\frac12]$ and $C$ be the constants of \cref{lem:retune-arms}. Write $\ell=L(q)$ and $\ell'=L(q')$. Since $L$ is nondecreasing on $[0,\frac12)$ (proof of \cref{lem:cutoff-lambda}(b)), $\ell\le\ell'$. By \cref{lem:retune-arms}(iv) with $m=\ell\le n=\ell'$, $\pi_4(\ell)\le C\pi_4(\ell')(\ell'/\ell)^{2-a}$, and $\ell^2(\ell'/\ell)^{2-a}=\ell'^2(\ell/\ell')^a$. Hence
+\[
+ c_*\le(\tfrac12-q)\,\ell^2\pi_4(\ell)\le2C(\tfrac12-q')\,\ell'^2\pi_4(\ell')\,(\ell/\ell')^a\le2CC_*(\ell/\ell')^a ,
+\]
+so $\ell'\le K_\xi\ell$ with $K_\xi=(2CC_*/c_*)^{1/a}$, and $K_\xi\ge1$ by the same display. The susceptibility $\chi$ is nondecreasing on $[0,\frac12)$ (step ``Location'' of the proof of \cref{thm:bulk-shift}(b)), so $\chi(q)\le\chi(q')$. The one-arm probability $\pi(n)$ is nonincreasing in $n$, since an open path from $0$ to $\partial S_{n'}$, $n'\ge n$, passes through $\partial S_n$. With the absolute constants $0<c_e\le C_e$ of \cref{ext:nearcritical}(e), for which $c_eL(p)^2\pi(L(p))^2\le\chi(p)\le C_eL(p)^2\pi(L(p))^2$ for $p<\frac12$ with $L(p)\ge1$,
+\[
+ \chi(q')\le C_e\ell'^2\pi(\ell')^2\le C_eK_\xi^2\ell^2\pi(\ell)^2\le\frac{C_eK_\xi^2}{c_e}\,\chi(q).
+\]
+Take $K_\chi=C_eK_\xi^2/c_e$, which is at least $1$ because $\chi(q)\le\chi(q')$.
+\end{proof}
+
+\begin{theorem}[Growing cutoff under exact measurement budgets]\label{prop:cutoff-measure}
+Fix $\alpha>1$ with $\alpha\ne67/24$, and $\lambda,\Lambda,\eps>0$. For each $R\ge2$ let $L=L_R$, let a proposal family on $\Z_L\times\Z_{\ge0}$ satisfy \eqref{eq:cutoff-mass} for all large $R$, let $q_R\le\frac12$, and let $k_R$ be an integer with $\abs{k_R-q_RL}\le1$. Let $\tau^{\rm m}_R$ be the lifetime of the triangular Haar circuit with one gate for each proposal whose pair has both sites open (\cref{lem:repeated-gates}), under an exact measurement budget with $k_t=k_R$ in every row.
+\begin{enumerate}[label=(\alph*)]
+\item Let $1<\alpha<67/24$, let $q_R$ and the constants $0<a\le A$ be as in \cref{thm:cutoff-general}(a): $q_R<\frac12$ and $a\le s_R\chi(q_R)\le A$ for all large $R$; and assume that the law of the proposal family is invariant under translations in time. Let $\eps_*$ be as in \cref{thm:cutoff-general}(a), and $\xi_R=L(q_R)=R^{24(\alpha-1)/43+o(1)}$.
+\begin{enumerate}[label=(\roman*)]
+\item There is $c>0$ such that $\tau^{{\rm m},(1/2)}_R\ge c\,\xi_R\log R$ and $\E\tau^{\rm m}_R\ge c\,\xi_R\log R$ for all large $R$.
+\item If $0<\eps<\eps_*$, there is $C$ with $\tau^{{\rm m},(1/2)}_R\le C\,\xi_R\log R$ and $\E\tau^{\rm m}_R\le C\,\xi_R\log R$ for all large $R$.
+\end{enumerate}
+\item Let $\alpha>67/24$ and $(\frac12-q_R)/w_R\to0$, as in \cref{thm:cutoff-general}(b). Then there are $0<c<C$ with
+\[
+cL_R\le\tau^{{\rm m},(1/2)}_R\le CL_R,\qquad cL_R\le\E\tau^{\rm m}_R\le CL_R
+\]
+for all large $R$.
+\end{enumerate}
+The bounds on $\tau^{{\rm m},(1/2)}_R$ hold also for the time at which the large-$d$ reference entropy falls below $\frac12$, and (a)(i) holds without the invariance in time. In particular the conclusions (a) and (b) of \cref{thm:cutoff} (independent links at $q_c(R)$), of \cref{cor:cutoff-exact} and of \cref{cor:cutoff-block} hold when every row has exactly $k_R$ open sites: in (a) the lower bounds for every $\eps>0$, and the upper bounds for the same ranges of $\eps$ as for Bernoulli flags, $0<\eps<\bar\eps$ in \cref{thm:cutoff,cor:cutoff-exact} and $0<\eps<\zeta(\alpha)\lambda_1\bar\eps(\alpha,\lambda_1)$ in \cref{cor:cutoff-block}; and (b) for every $\eps>0$.
+\end{theorem}
+
+\begin{proof}[Proof of (a)]
+Write $q=q_R$, $L=L_R$, $H=H_m$, $\xi=\xi_R$, $\theta=24(\alpha-1)/43$ and $D_t=\Z_L\times\{0,\dots,t\}$; the condition $\alpha<67/24$ is $\theta<1$. Part (b) is proved after \cref{lem:exact:reduction}. Under $\Pr^{\rm m}$ the flags have the law $\Pr^{\rm ex}$ of \cref{app:exact:setting} with $N=L$ and $m=k_R$, and they are independent of the proposals. By \cref{lem:repeated-gates}, applied for fixed flags and proposals, $\Pr^{\rm m}(\tau^{\rm m}_R>t)=\Pr^{\rm m}(E_t)$ for every $t$ and $d\ge2$. Since the flags and the proposals of rows $\le t$ take finitely many values, the same lemma shows that the reference entropy after step $t$ converges to $\Pr^{\rm m}(E_t)$ as $d\to\infty$; so the bounds on $\tau^{{\rm m},(1/2)}_R$ below hold also for the time at which the large-$d$ reference entropy falls below $\frac12$.
+
+\emph{Scales.} Since $s_R\to0$, the hypothesis gives $\chi(q)\to\infty$. As $\chi$ is finite and nondecreasing on $[0,\frac12)$, this forces $q\to\frac12$. The lower bound on $s_R$ in the proof of \cref{thm:cutoff-general}(a) gives
+\begin{equation}\label{eq:measure-chi}
+ \chi(q)\le A/s_R\le A(\alpha-1)R^{\alpha-1}/\lambda ,
+\end{equation}
+and the step ``Scales'' of that proof gives $\xi=R^{\theta+o(1)}$. Since $18(\alpha-1)/43=\frac34\theta<1$, we can fix $\vartheta$ with $18(\alpha-1)/43<\vartheta<1$. Then $(\alpha-1)/\vartheta<43/18$. Since $\chi(p)=\abs{p-\frac12}^{-43/18+o(1)}$ as $p\uparrow\frac12$ (\cref{ext:nearcritical}(e)), we have $\chi(p)\ge(\frac12-p)^{-(\alpha-1)/\vartheta}$ for $p<\frac12$ close to $\frac12$. With \eqref{eq:measure-chi} this gives, for large $R$,
+\[
+ \tfrac12-q\ge\Big(\frac{\lambda}{A(\alpha-1)}\Big)^{\vartheta/(\alpha-1)}R^{-\vartheta}\ge\frac2L ,
+\]
+because $\vartheta<1$ and $L\ge2R$.
+
+\emph{Step 1: the density $q'=k_R/L$.} Put $q'=k_R/L$ and $\xi'=L(q')$. Then $\abs{q'-q}\le1/L\le\frac12(\frac12-q)$, so $q'<\frac12$ and $\frac12(\frac12-q)\le\frac12-q'\le\frac32(\frac12-q)$. For large $R$, both $q$ and $q'$ lie in $[\frac12-\delta_*,\frac12)\cap[\frac38,\frac12)$, with $\delta_*$ as in \cref{lem:chi-compare}. That lemma, applied to the pair $(q',q)$ if $q'\le q$ and to the pair $(q,q')$ otherwise, gives
+\begin{equation}\label{eq:measure-step1}
+ \xi/K_\xi\le\xi'\le K_\xi\,\xi,\qquad\chi(q')\le K_\chi\,\chi(q).
+\end{equation}
+In particular $\xi'=R^{\theta+o(1)}$, and $L_*(q')=\xi'$ in the notation of \cref{app:exact:setting}, as $q'<\frac12$.
+
+\emph{Lower bound.} Let $n=\lfloor\xi'/2\rfloor$. For a column $a$ and $t\ge1$ let $P_a=[a,a+n]\times[0,t]$, and let $A_{P_a}$ be the event that $P_a$ has an open top--bottom crossing. Such a crossing is an open path of $D_t$ from row $0$ to row $t$, so $A_{P_a}\subseteq E_t$. The argument for the lower bound in the proof of \cref{thm:cutoff-general}(a), with $q'$ and $\xi'$ in place of $q$ and $\xi$, shows that under Bernoulli flags of density $q'$
+\[
+ \Pr_{q'}(A_{P_a})\ge\delta^{2t/n+4},\qquad\delta=\min\{\delta_1,\delta_2\};
+\]
+it uses \cref{ext:rsw} at the scale $n\le L(q')$ and Harris--FKG for the Bernoulli flags, and the part, up to its first visit to row $t$, of the path built there is a top--bottom crossing of $P_a$. Put $c_*=\frac{1-\theta}2$ and $c_1=\frac{1-\theta}4$, fix $c>0$ with $8cK_\xi\log(1/\delta)\le c_1$, and let $t=t_R=\lfloor c\,\xi\log R\rfloor$. For large $R$, $n\ge\xi'/4\ge\xi/(4K_\xi)$ by \eqref{eq:measure-step1}, so $2t/n\le8cK_\xi\log R$ and
+\[
+ \Pr_{q'}(A_{P_a})\ge\delta^4R^{-8cK_\xi\log(1/\delta)}\ge\delta^4R^{-c_1}.
+\]
+We transfer this bound with \cref{thm:exact:crossing} for $K_1=1$, $N=L$, $m=k_R$ and $P=P_a$, which has $H=t$ and $h=t+1$ rows of $n+1$ sites; $A_{P_a}$ depends only on the flags of $P_a$. The hypotheses hold for large $R$: $q'\in[\frac14,\frac34]$; $n+1\le L/64$, because $\xi'=R^{\theta+o(1)}$ and $L\ge2R$; $1\le n\le\min\{t,\xi'\}$, because $\xi'\ge2$ and $t\ge c\,\xi\log R-1\ge K_\xi\xi/2\ge n$; and $n+1\le c_XL$. Hence
+\[
+ \abs{\Pr^{\rm m}(A_{P_a})-\Pr_{q'}(A_{P_a})}\le C_X\,\frac{(t+1)+(t+1)^{5/8}\log^2(2n)}L\le R^{\theta-1+o(1)}\le R^{-c_*},
+\]
+and $\Pr^{\rm m}(A_{P_a})\ge\delta^4R^{-c_1}-R^{-c_*}\ge\frac12\delta^4R^{-c_1}$ for large $R$ and every $a$, since $c_1<c_*$.
+
+Let $J=\lfloor L/(n+2)\rfloor$ and $a_j=j(n+2)$ for $0\le j<J$. The corridors $P_{a_j}$ are pairwise disjoint and do not wrap around the cylinder, and $J\ge L/(n+2)-1\ge R^{1-\theta-o(1)}$. The events $A_{P_{a_j}}^c$ are decreasing and depend on the flags of the disjoint sets $P_{a_j}$, so by \cref{lem:exact:bk-dec}
+\[
+ \Pr^{\rm m}(E_t^c)\le\Pr^{\rm m}\Big(\bigcap_{j<J}A_{P_{a_j}}^c\Big)\le\big(1-\tfrac12\delta^4R^{-c_1}\big)^J\le\exp\big(-\tfrac12\delta^4R^{1-\theta-c_1-o(1)}\big)\to0,
+\]
+since $c_1<1-\theta$. So $\Pr^{\rm m}(\tau^{\rm m}_R>t_R)\to1$. For large $R$ this gives $\tau^{{\rm m},(1/2)}_R\ge t_R\ge\frac c2\xi\log R$ and $\E\tau^{\rm m}_R\ge t_R\Pr^{\rm m}(\tau^{\rm m}_R>t_R)\ge\frac c4\xi\log R$, which is (a)(i) with $c/4$ in place of $c$. Time invariance was not used.
+
+\emph{Upper bound: the weighted two-point sums.} Let $C_0$ be the constant of \cref{lem:weighted-chi}, let $\kappa_{\rm m}$, $\delta_*$ and $K_\xi$ be as in \cref{thm:exact:gamma2}, and put $\theta_*=\frac{1+\theta}2\in(\theta,1)$, $\kappa=\kappa_{\rm m}$, $T=\lceil(\alpha+2)\kappa_{\rm m}^{-1}\xi\log R\rceil$ and $\Gamma=\frac32C_0\chi(q)+L^{-1}$. We show that for large $R$
+\begin{equation}\label{eq:measure-gamma}
+ \sum_{v\in D_T}e^{\kappa\abs{v_t-u_t}/\xi}\,\Pr^{\rm m}(u\conn v\text{ in }D_T)\le\Gamma\quad(u\in D_T),\qquad H\Gamma\le\tfrac12,\qquad e^{-\kappa T/\xi}\le R^{-\alpha-2},
+\end{equation}
+where $u\conn v$ in $D_T$ refers to the ordinary graph. The last bound holds by the choice of $T$. For large $R$: $L\ge L_0$, with $L_0$ as in \cref{thm:exact:gamma2} for $\theta_*$ and $\eta=\frac12$; $q,q'\in[\frac12-\delta_*,\frac12)\cap[\frac38,\frac12)$ and $\abs{q'-q}\le1/L\le\frac12(\frac12-q)$ (Step 1); $2K_\xi\le\xi=R^{\theta+o(1)}\le L^{\theta_*}$; and $\xi\log L\le T\le L/100$, as $\kappa_{\rm m}\le\frac1{16}$, $\log L\le2\log R$ and $\theta<1$. So \cref{thm:exact:gamma2} with $\eta=\frac12$ gives the first bound. Recall from the proof of \cref{thm:cutoff-general}(a) that $HC_0\chi(q)\le(\eps+1/R)/(4\eps_*)$, and from \eqref{eq:cutoff-mass} that $H\to0$. For $\eps<\eps_*$,
+\[
+ H\Gamma\le\frac32\cdot\frac{\eps+1/R}{4\eps_*}+\frac HL\le\frac12
+\]
+for large $R$, since the right side tends to $\frac38\eps/\eps_*<\frac38$.
+
+\emph{Upper bound: conclusion.} Here $T\le C'\xi\log R$ for a constant $C'$, and $\Gamma\le C''R^{\alpha-1}$ by \eqref{eq:measure-chi}. By \cref{lem:flag-bk}, \cref{lem:proposal-expansion} holds for the exact flags. Apply it with $D=D_T$, $\mathcal A$ = row $0$ and $\mathcal B$ = row $T$, and proceed as in the upper bound of the proof of \cref{thm:cutoff-general}(a): links do not change rows, so in each term the time increments of the ordinary connections add up to at least $T$, and we may insert the factor $e^{-\kappa T/\xi}\prod e^{\kappa\abs{\Delta_t}/\xi}\ge1$; summing successively over the endpoints, each ordinary connection contributes at most $\Gamma$, each link at most $H$, and the starting sites a factor $L$. With \eqref{eq:measure-gamma} and $L\le2(1+\eps)R$ this gives
+\[
+ \Pr^{\rm m}(E_T)\le e^{-\kappa T/\xi}L\Gamma\sum_{j\ge0}(H\Gamma)^j\le2L\Gamma R^{-\alpha-2}\le4(1+\eps)C''R^{-2},
+\]
+so $\Pr^{\rm m}(E_T)\le\frac35$ for large $R$. For $j\ge1$ let $B_i$, $0\le i<j$, be the rows $i(T+1),\dots,i(T+1)+T$. These blocks are disjoint. A path of the enhanced graph from row $0$ to row $j(T+1)$ crosses every block: between its last visit to the bottom row of $B_i$ before its first visit to the top row of $B_i$, it stays in $B_i$, because links do not change rows and lattice steps change the row by at most one. The crossing events of the blocks depend on the flags and proposals of disjoint sets of rows, so they are independent. By time invariance, and since every row has $k_R$ open sites, each has probability $\Pr^{\rm m}(E_T)$. So $\Pr^{\rm m}(E_{j(T+1)})\le(3/5)^j$. Hence $\Pr^{\rm m}(\tau^{\rm m}_R>2(T+1))\le9/25<\frac12$, and the median is at most $2(T+1)$. Since $E_{t+1}\subset E_t$,
+\[
+ \E\tau^{\rm m}_R=\sum_{t\ge0}\Pr^{\rm m}(E_t)\le(T+1)\sum_{j\ge0}\Pr^{\rm m}(E_{j(T+1)})\le\tfrac52(T+1).
+\]
+Both bounds are at most $C\xi\log R$, since $T\le C'\xi\log R$. This proves (a)(ii).
+
+For the last sentence, as far as it concerns (a): independent links have the time-invariant law of \cref{sec:cutoff}, and the draws of \cref{def:cutoff-exact} and of \cref{cor:cutoff-block} are i.i.d.\ over rows. The densities and constants are those used in the proofs of \cref{cor:cutoff-exact,cor:cutoff-block}, where the hypotheses of \cref{thm:cutoff-general}(a) hold for every $\eps>0$. In \cref{cor:cutoff-exact}, and for \cref{thm:cutoff} itself (paragraph after \cref{cor:cutoff-exact}), $\eps_*=\bar\eps$. In \cref{cor:cutoff-block}, $\eps_*=\bar\eps(\alpha,\lambda_1)\lambda_1/\Lambda$ for any $\Lambda>1/\zeta(\alpha)$; so if $\eps<\zeta(\alpha)\lambda_1\bar\eps(\alpha,\lambda_1)$, some $\Lambda>1/\zeta(\alpha)$ has $\eps<\eps_*$.
+\end{proof}
+
+The comparison of \cref{app:exact} also gives lower bounds at scales comparable to the circumference.
+
+\begin{proposition}[Exact budgets near $\frac12$]\label{prop:exact:lifetime}
+There are $c_L>0$ and $N_0$, depending only on $\epsilon_0$, with the following property. Let $N\ge N_0$, let the flags of the cylinder $\Z_N\times\Z_{\ge0}$ have the law of an exact measurement budget with $k_t=k$ in every row, where $q=k/N\in[\frac38,\frac58]$, and let independent links, or a proposal family, be given independently of the flags. If $1\le t\le\min\{c_LN,\,L_*(q)\}$, then with probability at least $\frac34$ the cylinder $\Z_N\times\{0,\dots,t\}$ contains an open path from row $0$ to row $t$, and the lifetime of the triangular Haar circuit (\cref{def:tri-haar}, or \cref{lem:repeated-gates} for a proposal family) satisfies $\Pr(\tau>t)\ge\frac34$ for every $d\ge2$. In particular, for the triangular Haar circuit on $\Z_N\times\Z_{\ge0}$, $N$ even, with exactly $N/2$ open sites in every row and no links, and for $t=\lfloor c_LN\rfloor$: $\Pr(\tau>t)\ge\frac34$, the median lifetime is at least $t$, $\E\tau\ge\frac34(t+1)\ge\frac34c_LN$, and the reference entropy after step $t$ is at least $\frac34$ in the limit $d\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Let $\delta=\min\{\delta_1,\delta_1(\epsilon_0)\}$ with the constants of \cref{ext:rsw}. By \cref{ext:rsw} (at $q=\frac12$ its first part; otherwise its second part for the product measure of density $q$, which lies between $\min\{q,1-q\}$ and $\max\{q,1-q\}$) and the symmetry $(x_1,x_2)\mapsto(x_2,x_1)$, every square $[a,a+s]\times[0,s]$ with $1\le s\le L_*(q)$ has an open top--bottom crossing with probability at least $\delta$ under $\Pr_q$. Let $k_0$ be the least integer with $(1-\delta/2)^{k_0}\le\frac14$, let $c_X,C_X$ be the constants of \cref{thm:exact:crossing} for $K_1=1$, and put $c_L=\min\{c_X/2,\ \delta/(6C_X),\ 1/(128k_0)\}$. Take $N_0\ge\max\{256k_0,1/c_L\}$ so large that $(2N)^{5/8}\log^2(2N)\le c_LN$ for $N\ge N_0$.
+
+Let $Q_j=[j(t+2),j(t+2)+t]\times[0,t]$ for $0\le j<k_0$, and let $A_j$ be the event that $Q_j$ has an open top--bottom crossing. The $Q_j$ are pairwise disjoint, and they lie in the first $k_0(t+2)\le k_0c_LN+2k_0\le N/128+N/128$ columns, so they do not wrap around the cylinder and lie in a set of at most $N/64$ consecutive columns. Each $Q_j$ has $H=t$ and $h=t+1$ rows of $n+1=t+1$ sites, and $\Pr_q(A_j)\ge\delta$ since $t\le L_*(q)$. Apply \cref{thm:exact:crossing} with $K_1=1$, $m=k$ and $P=Q_j$: $q\in[\frac14,\frac34]$, $n=t\le\min\{H,L_*(q)\}$, and $n+1=t+1\le c_LN+1\le2c_LN\le c_XN$, as $c_LN\ge1$. Since $t+1\le2c_LN\le2N$, also $(t+1)^{5/8}\log^2(2t)\le(2N)^{5/8}\log^2(2N)\le c_LN$, and the theorem gives
+\[
+ \abs{\Pr^{\rm m}(A_j)-\Pr_q(A_j)}\le C_X\,\frac{(t+1)+(t+1)^{5/8}\log^2(2t)}N\le3C_Xc_L\le\frac\delta2,
+\]
+so $\Pr^{\rm m}(A_j)\ge\delta/2$. The events $A_j^c$ are decreasing and depend on the flags of the disjoint sets $Q_j$, so by \cref{lem:exact:bk-dec}
+\[
+ \Pr^{\rm m}\Big(\bigcap_{j<k_0}A_j^c\Big)\le\prod_{j<k_0}\big(1-\Pr^{\rm m}(A_j)\big)\le(1-\delta/2)^{k_0}\le\tfrac14 .
+\]
+An open top--bottom crossing of $Q_j$ is an open path of $\Z_N\times\{0,\dots,t\}$ from row $0$ to row $t$, hence a path of the enhanced graph for any links or active pairs; so $\Pr(E_t)\ge\frac34$. The event $\{\tau>t\}$ depends only on the circuit stopped after step $t$, which is the circuit of \cref{def:tri-haar} on $\Z_N\times\{0,\dots,t\}$; by \cref{prop:tri-haar} for fixed flags and links (by \cref{lem:repeated-gates} for fixed flags and proposals), averaged over them, $\Pr(\tau>t)=\Pr(E_t)\ge\frac34$, and the reference entropy after step $t$ tends to $\Pr(E_t)$ as $d\to\infty$. In the special case $q=\frac12$ we have $L_*(\frac12)=\infty$, so $t=\lfloor c_LN\rfloor\ge1$ is admissible. Then $\Pr(\tau\le t)\le\frac14$, so the median is larger than $t$, and $\E\tau\ge\sum_{s=0}^t\Pr(\tau>s)\ge\frac34(t+1)$.
+\end{proof}
+
+\paragraph{Slabs without ordinary crossings.} For $N\ge2$ and $1\le k\le N-1$ we write $\Pr^{\rm ex}_{N,k}$ for the law $\Pr^{\rm ex}$ of \cref{app:exact:setting} with $m=k$; under an exact measurement budget $k_t\equiv k$ the flags of $\Z_N\times\Z_{\ge0}$ have its law restricted to the rows $t\ge0$. For an integer $T\ge1$ let $D_T=\Z_N\times\{0,\dots,T\}$, and let ${\rm Circ}_T$ be the event that $D_T$ contains no open path of the triangular lattice from row $0$ to row $T$, as in \cref{app:exact:band}. It is decreasing and depends only on the flags of $D_T$.
+
+\begin{lemma}[Monotonicity in the budget]\label{lem:exact:mono}
+Let $N\ge3$, and let $B$ be a decreasing event that depends only on the flags of finitely many rows. Then $\Pr^{\rm ex}_{N,k}(B)$ is nonincreasing in $k\in\{1,\dots,N-1\}$.
+\end{lemma}
+
+\begin{proof}
+Let $1\le k\le N-2$, let the open sets $O_t$ of the rows have the law $\Pr^{\rm ex}_{N,k}$, and, given them, let $y_t$ be a uniform site of the complement of $O_t$ in row $t$, independently over the rows. For a set $S$ of $k+1$ sites of row $t$, $\Pr(O_t\cup\{y_t\}=S)=\sum_{y\in S}\Pr(O_t=S\setminus\{y\})/(N-k)=(k+1)/\big(\binom Nk(N-k)\big)=\binom N{k+1}^{-1}$, so the sets $O_t\cup\{y_t\}$ have the law $\Pr^{\rm ex}_{N,k+1}$. They contain the sets $O_t$, so $B$ occurs for $(O_t)$ whenever it occurs for $(O_t\cup\{y_t\})$, and $\Pr^{\rm ex}_{N,k+1}(B)\le\Pr^{\rm ex}_{N,k}(B)$.
+\end{proof}
+
+\begin{proposition}[Link-free exact budgets at one half]\label{prop:exact:lifetime-N}
+There are $0<c<C$ and $N_1$ such that for every even $N\ge N_1$ and $k\in\{\frac N2,\frac N2+1\}$, the lifetime $\tau$ of the triangular Haar circuit (\cref{def:tri-haar}) on $\Z_N\times\Z_{\ge0}$ with no links and exactly $k$ open sites in every row satisfies, for every $d\ge2$,
+\[
+cN\le\tau^{(1/2)}\le CN,\qquad cN\le\E\tau\le CN .
+\]
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:tri-haar}, averaged over the flags, $\Pr(\tau>t)=1-\Pr^{\rm ex}_{N,k}({\rm Circ}_t)$ for every $t\ge1$, and $\Pr(\tau>0)=1$. For $k=\frac N2$ the lower bounds are the last statement of \cref{prop:exact:lifetime}. For $k=\frac N2+1$ we have $q=k/N=\frac12+\frac1N\in[\frac38,\frac58]$ and $L_*(q)=L(\frac12-\frac1N)\ge N$ for $N$ large (\cref{app:exact:band}); so \cref{prop:exact:lifetime} with $t=\lfloor c_LN\rfloor$ gives $\Pr(\tau>t)\ge\frac34$, hence $\tau^{(1/2)}\ge t$ and $\E\tau\ge\sum_{s\le t}\Pr(\tau>s)\ge\frac34(t+1)\ge\frac34c_LN$.
+
+For the upper bounds, \cref{thm:exact:circ} and \cref{lem:exact:mono} give $\Pr^{\rm ex}_{N,k}({\rm Circ}_T)\ge\Pr^{\rm ex}_{N,N/2+1}({\rm Circ}_T)\ge c_*$ for some $1\le T\le\frac N2+1$. For $j\ge0$ let $S_j=\Z_N\times\{j(T+1),\dots,j(T+1)+T\}$. The flags of different $S_j$ are independent, and as the rows are identically distributed, $S_j$ has no open path from its bottom row to its top row with probability $\Pr^{\rm ex}_{N,k}({\rm Circ}_T)\ge c_*$. An open path from row $0$ to row $t\ge J(T+1)$ crosses each $S_j$ with $j<J$: between its last visit to the bottom row of $S_j$ before its first visit to the top row of $S_j$, it stays in $S_j$. Hence $\Pr(\tau>J(T+1))\le(1-c_*)^J$ for $J\ge0$. So $\tau^{(1/2)}\le(T+1)\lceil\log2/(-\log(1-c_*))\rceil$, and, as $\Pr(\tau>t)$ is nonincreasing in $t$, $\E\tau=\sum_{t\ge0}\Pr(\tau>t)\le(T+1)\sum_{J\ge0}(1-c_*)^J=(T+1)/c_*$. Both are at most $CN$.
+\end{proof}
+
+\begin{corollary}[Lower bound in the setting of \cref{thm:cutoff-general}(b)]\label{cor:exact:part-b}
+Let $\alpha>67/24$ and $\lambda,\Lambda,\eps>0$, let the proposal family and the densities $q_R\le\frac12$ be as in \cref{thm:cutoff-general}(b), so that $(\frac12-q_R)/w_R\to0$, and let $k_R$ be integers with $\abs{k_R-q_RL}\le1$, $L=L_R$. Let $\tau^{\rm m}_R$ be the lifetime of the triangular Haar circuit of \cref{lem:repeated-gates} under the exact measurement budget with $k_t=k_R$ in every row, and let $c_L$ be the constant of \cref{prop:exact:lifetime}. Then for large $R$, with $t_R=\lfloor c_LL\rfloor$,
+\[
+ \Pr^{\rm m}(\tau^{\rm m}_R>t_R)\ge\tfrac34 ;
+\]
+so $\tau^{{\rm m},(1/2)}_R\ge t_R$, $\E\tau^{\rm m}_R\ge\frac34(t_R+1)\ge\frac34c_LL$, and the large-$d$ reference entropy after step $t_R$ is at least $\frac34$. In particular, in the settings (b) of \cref{thm:cutoff,cor:cutoff-exact,cor:cutoff-block}, with exactly $k_R$ open sites in every row, the median and the mean of the lifetime are at least $cL_R$; this is the lower bound of \cref{thm:cutoff}(b), and \cref{prop:cutoff-measure}(b) adds the matching upper bound.
+\end{corollary}
+
+\begin{proof}
+Put $q'=k_R/L$ and $q''=\min\{q',1-q'\}\le\frac12$, so that $L_*(q')=L(q'')$. Since $q_R\le\frac12$ and $\abs{q'-q_R}\le1/L$, we have $\frac12-q''=\abs{\frac12-q'}\le\frac12-q_R+1/L$. As $w_R=R^{-3/4+o(1)}$ (\cref{ext:onearm}) and $L\ge2R$, $Lw_R\to\infty$, so $(\frac12-q'')/w_R\to0$. The step ``Scales'' of the proof of \cref{thm:cutoff-general}(b), which uses only $q\le\frac12$ and $(\frac12-q)/w_R\to0$, applied to $q''$ with $A'=2(1+\eps)$, gives $L_*(q')=L(q'')\ge2(1+\eps)R\ge L\ge t_R$ for large $R$. Also $q'\in[\frac38,\frac58]$, $L\ge N_0$ and $t_R\ge1$ for large $R$, since $q_R\to\frac12$ and $L\to\infty$. So $1\le t_R\le\min\{c_LL,L_*(q')\}$, and \cref{prop:exact:lifetime} with $N=L$ and $k=k_R$ gives $\Pr^{\rm m}(\tau^{\rm m}_R>t_R)\ge\frac34$, hence $\E\tau^{\rm m}_R\ge\sum_{s\le t_R}\Pr^{\rm m}(\tau^{\rm m}_R>s)\ge\frac34(t_R+1)$, together with the statements on the median and the entropy. The settings (b) of \cref{thm:cutoff,cor:cutoff-exact,cor:cutoff-block} satisfy the hypotheses, by the proofs of \cref{cor:cutoff-exact,cor:cutoff-block} and the paragraph after \cref{cor:cutoff-exact}.
+\end{proof}
+
+In the rest of this subsection $\alpha>67/24$, and $\lambda,\Lambda,\eps$, the proposal family, $q_R$, $k_R$, $L=L_R$ and $\tau^{\rm m}_R$ are as in \cref{cor:exact:part-b}; we write $H=H_m$ and $q'=k_R/L$. By the proof of \cref{cor:exact:part-b}, $q'\in[\frac38,\frac58]$ and $L_*(q')\ge L$ for large $R$. For integers $t_1\ge0$ and $T\ge1$ let $D_{t_1,T}=\Z_L\times\{t_1,\dots,t_1+T\}$.
+
+\begin{lemma}[Enhanced crossings without ordinary ones]\label{lem:exact:enhanced}
+For every $C_T\ge1$ there are $\eps_R\to0$, depending only on $\alpha,\Lambda,\eps$ and $C_T$, such that for all large $R$, all $t_1\ge0$ and all $1\le T\le C_TL$, the $\Pr^{\rm m}$-probability that $D_{t_1,T}$ has a path of the enhanced graph from its bottom row to its top row, but no ordinary one, is at most $\eps_R$.
+\end{lemma}
+
+\begin{proof}
+Put $\varsigma=(\alpha-\frac{67}{24})/4$ and $\rho_{\max}=\lfloor c_AL\rfloor$, with $c_A$ as in \cref{prop:exact:onearm-N}, and let $f(\rho)=\sup_z\Pr^{\rm ex}(A_z(\rho))$ for $2\rho+1\le L/2$, where $\Pr^{\rm ex}$ is the exact law on $\Z_L\times\Z$ with $N=L$ and $m=k_R$. For large $R$, \cref{prop:exact:onearm-N} with $q=q'$ applies, since $\rho_{\max}\le L\le L_*(q')$, and gives $f(\rho)\le C^{\rm arm}_\varsigma L^\varsigma\pi(\rho)$ for $1\le\rho\le\rho_{\max}$. By \cref{lem:arm-consequences}(a),(b), $\pi(\rho_{\max})\le C\pi(L)$ and $1\le CL\pi(L)^2$. Write $D=D_{t_1,T}$; under $\Pr^{\rm m}$ its flags have the law $\Pr^{\rm ex}$ restricted to its rows.
+
+\emph{Expansion.} By \cref{lem:flag-bk}, \cref{lem:proposal-expansion} holds for the exact flags. As in the proof of \cref{thm:cutoff-general}(b), but with the exact-law quantities themselves and without any monotonicity in $q$, the probability in question is at most $\sum_{k\ge1}\langle b,J(\mathcal GJ)^{k-1}b'\rangle$. Here $b(u)$ and $b'(u)$ are the $\Pr^{\rm m}$-probabilities that $u$ is joined to the bottom row, resp.\ the top row, of $D$ by an open path of $D$; $\mathcal G(u,v)=\Pr^{\rm m}(u\conn v\text{ in }D)$; and $J(u,v)=m(\{u,v\})$ for the pairs $\{u,v\}$ of the family in $D$, $J(u,v)=0$ otherwise.
+
+\emph{One-point bounds.} Let $u$ be at row distance $s\ge1$ from the bottom row of $D$. An open path of $D$ from $u$ to the bottom row ends at norm at least $s$ from $u$, so it visits $\partial S_\rho(u)$, $\rho=\min\{s,\rho_{\max}\}$, and its part up to that visit lies in $S_\rho(u)$, which is read in a planar lift. Hence $b(u)\le f(\min\{s,\rho_{\max}\})$, and likewise $b'(u)\le f(\min\{T-s,\rho_{\max}\})$. With $L$ sites per row, $T\le C_TL$ and \cref{lem:arm-consequences}(e),
+\[
+\norm b_2^2\le L\Big(1+(C^{\rm arm}_\varsigma)^2L^{2\varsigma}\sum_{s=1}^{\rho_{\max}}\pi(s)^2+(C_TL+1)(C^{\rm arm}_\varsigma)^2L^{2\varsigma}\pi(\rho_{\max})^2\Big)\le CL^{2\varsigma}L^2\pi(L)^2\log(2L),
+\]
+and the same holds for $b'$.
+
+\emph{Two-point bounds.} Let $r=\norm{u-v}\ge3$ and $\rho(r)=\min\{\lfloor(r-1)/2\rfloor,\rho_{\max}\}$. As in the proof of \cref{prop:exact:gamma}, $\{u\conn v\text{ in }D\}\subseteq A_u(\rho(r))\circ A_v(\rho(r))$, and \cref{lem:flag-bk} gives $\mathcal G(u,v)\le f(\rho(r))^2$. For $3\le r\le2\rho_{\max}$ we have $\rho(r)\ge\lfloor r/3\rfloor$, so $\mathcal G(u,v)\le CL^{2\varsigma}\pi(r)^2$ by \cref{lem:arm-consequences}(a); there are at most $8r$ sites at distance $r$ from $u$, and $\sum_{r\le2\rho_{\max}}8r\pi(r)^2\le C\rho_{\max}^2\pi(\rho_{\max})^2$ by \cref{lem:arm-consequences}(d). The at most $2C_TL^2$ sites with $r\ge2\rho_{\max}+1$ have $\rho(r)=\rho_{\max}$, and the at most $25$ sites with $r\le2$ contribute at most $25$. So every row sum of $\mathcal G$ is at most $C_GL^{2\varsigma}L^2\pi(L)^2$. The row sums of $J$ are at most $H$.
+
+\emph{Sum.} $\mathcal G$ and $J$ are symmetric and nonnegative, so their $\ell^2$ operator norms are at most their maximal row sums. With $Y=C_YL^{2\varsigma}HL^2\pi(L)^2$, for a suitable constant $C_Y$, the $k$-th term is at most $\norm b_2\norm{b'}_2H^k(C_GL^{2\varsigma}L^2\pi(L)^2)^{k-1}\le\log(2L)\,Y^k$. By \eqref{eq:cutoff-mass}, $L\le2(1+\eps)R$, $\pi(L)\le\pi(R)$ and \cref{ext:onearm},
+\[
+Y\le CR^{3-\alpha+2\varsigma}\pi(R)^2=R^{\frac{67}{24}-\alpha+2\varsigma+o(1)}=R^{-\frac12(\alpha-\frac{67}{24})+o(1)} .
+\]
+So $Y\le\frac12$ for large $R$, and the sum over $k$ is at most $\eps_R:=2\log(2L)\,Y\to0$. The bounds use only the exact flags of the rows of $D$ and \eqref{eq:cutoff-mass}, which holds in every row; so they do not depend on $t_1$.
+\end{proof}
+
+\begin{lemma}[Reduction to slabs without ordinary crossings]\label{lem:exact:reduction}
+The following are equivalent:
+\begin{enumerate}[label=(\roman*),nosep]
+\item there is $C$ with $\tau^{{\rm m},(1/2)}_R\le CL$ and $\E\tau^{\rm m}_R\le CL$ for all large $R$;
+\item there is $C$ with $\tau^{{\rm m},(1/2)}_R\le CL$ for all large $R$;
+\item there is $C$ with $\E\tau^{\rm m}_R\le CL$ for all large $R$;
+\item there are $c_*>0$ and $C_*$ such that for all large $R$ some integer $1\le T_R\le C_*L$ has $\Pr^{\rm ex}_{L,k_R}({\rm Circ}_{T_R})\ge c_*$;
+\item there is $C$ such that for all large $R$ the triangular Haar circuit on $\Z_L\times\Z_{\ge0}$ with no links and exactly $k_R$ open sites in every row has median lifetime at most $CL$.
+\end{enumerate}
+Moreover, (iv) holds if there are $c_*>0$ and $C_*$ such that for all large $R$ some integer $1\le T_R\le C_*L$ has $\Pr^{\rm ex}_{L,L/2+1}({\rm Circ}_{T_R})\ge c_*$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:repeated-gates}, $\Pr^{\rm m}(\tau^{\rm m}_R>t)=\Pr^{\rm m}(E_t)$ for every $t$. An ordinary path is a path of the enhanced graph, so $\Pr^{\rm m}(E_t)\ge1-\Pr^{\rm ex}_{L,k_R}({\rm Circ}_t)$ for $t\ge1$; and $\Pr^{\rm m}(E_0)=1$, as $k_R\ge1$ for large $R$. (i) implies (ii) and (iii).
+
+(ii)$\Rightarrow$(iv). Let $t=\tau^{{\rm m},(1/2)}_R\le CL$. By \cref{def:ref-entropy}, $\Pr^{\rm m}(E_t)=\Pr^{\rm m}(\tau^{\rm m}_R>t)\le\frac12$, so $t\ge1$ and $\Pr^{\rm ex}_{L,k_R}({\rm Circ}_t)\ge\frac12$.
+
+(iii)$\Rightarrow$(iv). With $T=\lceil2CL\rceil$, Markov's inequality gives $\Pr^{\rm m}(E_T)\le CL/T\le\frac12$, so $\Pr^{\rm ex}_{L,k_R}({\rm Circ}_T)\ge\frac12$, and $T\le3CL$.
+
+(iv)$\Rightarrow$(i). Write $T=T_R$, and for $j\ge0$ let $X_j$ be the event that $D_{j(T+1),T}$ has no path of the enhanced graph from its bottom row to its top row. The rows are independent and identically distributed under $\Pr^{\rm m}$, so $D_{j(T+1),T}$ has no ordinary such path with probability $\Pr^{\rm ex}_{L,k_R}({\rm Circ}_T)\ge c_*$, and by \cref{lem:exact:enhanced} with $C_T=\max\{C_*,1\}$, $\Pr^{\rm m}(X_j)\ge c_*-\eps_R\ge c_*/2$ for large $R$. The event $X_j$ depends only on the flags and the proposals of the rows of $D_{j(T+1),T}$, so the $X_j$ are independent (\cref{def:proposals}). As in the step ``Slabs'' of the proof of \cref{thm:cutoff-general}(b), $E_t$ with $t\ge J(T+1)$ requires that $X_0,\dots,X_{J-1}$ all fail. Hence $\Pr^{\rm m}(\tau^{\rm m}_R>J(T+1))\le(1-c_*/2)^J$, so $\tau^{{\rm m},(1/2)}_R\le(T+1)\lceil\log2/(-\log(1-c_*/2))\rceil$ and $\E\tau^{\rm m}_R\le(T+1)\sum_{J\ge0}(1-c_*/2)^J=2(T+1)/c_*$; both are at most $CL$.
+
+(iv)$\Leftrightarrow$(v). For the circuit of (v), $\Pr(\tau>t)=1-\Pr^{\rm ex}_{L,k_R}({\rm Circ}_t)$ for $t\ge1$ (\cref{prop:tri-haar}). If its median $t$ is at most $CL$, then $t\ge1$ and $\Pr^{\rm ex}_{L,k_R}({\rm Circ}_t)\ge\frac12$. Conversely, (iv) gives the median bound by the argument of the proof of \cref{prop:exact:lifetime-N}, with $N=L$ and $k=k_R$.
+
+For the last claim, $k_R\le q_RL+1\le\frac L2+1$, and $L$ is even; as ${\rm Circ}_T$ is decreasing, \cref{lem:exact:mono} gives $\Pr^{\rm ex}_{L,k_R}({\rm Circ}_T)\ge\Pr^{\rm ex}_{L,L/2+1}({\rm Circ}_T)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:cutoff-measure}(b)]
+The lower bounds are \cref{cor:exact:part-b}. For the upper bounds, $L=L_R$ is even and tends to infinity, so for large $R$ \cref{thm:exact:circ} with $N=L$ gives $\Pr^{\rm ex}_{L,L/2+1}({\rm Circ}_T)\ge c_*$ for some $1\le T\le\frac L2+1\le L$. By the last claim of \cref{lem:exact:reduction}, (iv) holds with $C_*=1$, and so does (i). The bounds hold also for the time at which the large-$d$ reference entropy falls below $\frac12$, since by \cref{lem:repeated-gates} that entropy after step $t$ tends to $\Pr^{\rm m}(\tau^{\rm m}_R>t)$ as $d\to\infty$. The settings (b) of \cref{thm:cutoff,cor:cutoff-exact,cor:cutoff-block} satisfy the hypotheses for every $\eps>0$, as in the proof of \cref{cor:exact:part-b}.
+\end{proof}

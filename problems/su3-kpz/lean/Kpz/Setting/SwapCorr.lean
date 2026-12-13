@@ -1,4 +1,3 @@
-import Kpz.Inputs.Fourier
 import Kpz.Setting.SwapCharge
 
 /-!

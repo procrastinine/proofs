@@ -1,0 +1,326 @@
+\chapter{How well could any motion conserving the charge do?}\label{ch:limit}\hypertarget{charge-limit}{}
+
+How well can a magnet perform if the only information we
+have about its dynamics is that it conserves $Q$? We allow
+any unitary $U$ commuting with $Q$, including a final rotation
+to align the output spin with $x$. For finite-range interactions
+we will also bound the gain as a function of time.
+
+There is a constraint even with this freedom. A very accurate
+prediction from the charge would make the transverse spin nearly
+linear in the charge out to the tails of its binomial distribution.
+A spin cannot keep increasing at a constant slope indefinitely.
+For a hot product its useful range is smaller than its operator norm
+would suggest. We derive this range from the eigenvalues of the
+initial density matrix, without assuming conservation of total spin.
+
+\section{How much initial polarization is needed?}\label{limit:necessary}
+
+Use $\sigma_p$ from \eqref{question:product} and write
+\[
+ L=Np^2,\qquad W(L)=2\log L-3\log\log L+2-\log(4\pi).
+\]
+Here the letter $L$ denotes a scalar, distinct from the noise
+operator in Theorem~\ref{question:score}.
+
+\begin{thm}[A limit imposed by charge conservation]\label{limit:bound}
+For any sequence of charge-preserving unitaries and polarizations
+$0<p\le1$, if $L\to\infty$ then
+\begin{equation}\label{limit:universal}
+                Np^4\sqcost\ge W(L)-o(1).
+\end{equation}
+For bounded $L$ the cost is at least a constant times $p^{-2}$.
+Thus scalable squeezing requires $Np^4/\log N\to\infty$.
+\end{thm}
+
+For a fully polarized input even an arbitrarily long wait cannot
+bring the cost below $(2-o(1))\log N/N$. If $p$ decreases with
+size, the loss can be much larger. For example, a polarization
+of order $N^{-1/4}$ rules out scalable squeezing altogether.
+To see the last implication in the theorem, a vanishing cost
+first forces $L\to\infty$, then $Np^4\to\infty$, and hence
+$L\ge\sqrt N$ eventually.
+
+\section{A bound on the spin in a charge tail}\label{limit:test}
+
+Write $x=2X/\sqrt N$, $y=2Y/\sqrt N$, $Z=2Q/\sqrt N$.
+The law of $Z$ in the input and at the output is that of a sum
+of $N$ fair signs divided by $\sqrt N$. Write $\E$ for expectation
+in this law. With $U$ the unitary including the alignment, put
+$y'=U^*yU$, $\alpha=M/p$, $b=|B|$ and
+\[
+   R=y'-BZ-\alpha y .
+\]
+In the real inner product of Chapter~\ref{ch:question},
+$\|R\|_{\sigma_p}^2=D-\alpha^2$. The score identity used here
+only requires $UQ=QU$. We may assume a positive signal. In fact
+$0<\alpha\le1$. To see the upper bound, the eigenvalues of
+$\sigma_p$ are increasing in the eigenvalues of $X$ on a common
+basis. Mixing by the squared entries of a unitary cannot increase
+their pairing. Equivalently the weight on each upper spectral
+projection of $X$ was already maximal, and $X$ is a constant
+plus a positive combination of those projections.
+
+For $u\ge0$ let $g(z)=\min(1,(z-u)_+)$ and $d=2/\sqrt N$.
+We claim that for either choice of sign in front of $Z$,
+and any $a\ge0$,
+\begin{equation}\label{limit:tail}
+ |(g(\pm Z),y')_p|\le
+ \sqrt L\,\E g(Z)+
+ \frac{a\,\E g(Z)+e^{-a}}{\sqrt L}
+       +C\Pr(Z\ge u-d) .
+\end{equation}
+In particular the leading bound on $y'$ in a sufficiently populated
+tail is $\sqrt L$, even if the total spin length changes under $U$.
+
+We need a finite-matrix inequality. For a faithful density
+$\eta$ let $L_\eta=\log\eta$. For a Hermitian $H'$, if $\log\Tr e^{H'}\le C$ and $A=A^*$, then for any real $b$,
+\begin{equation}\label{torque:likelihood}
+ \av{AH'A-A^2(L_\eta+b)}_\eta\le e^{C-b}\|A\|^2 .
+\end{equation}
+In eigenbases of $\eta,H'$ with respective eigenvalues $p_i,h_j$,
+the summands on the left are
+$p_i(h_j-\log p_i-b)|A_{ji}|^2$. Use
+$p_i(h_j-\log p_i-b)\le e^{h_j-b}$ and sum over $i$ first.
+
+To prove \eqref{limit:tail}, put $F^2=g(\pm Z)$ with $F\ge0$ and
+$\eta=U\sigma_pU^*$. For $p<1$ write
+$\sigma_p=e^{h X-c}$ with $h=2\operatorname{arctanh}p\ge2p$
+and $c=N\log(2\cosh(h/2))$. The pressure of $\pm hY$ is also $c$.
+Apply \eqref{torque:likelihood} with test $F$, source $\pm hY$
+and shift $c+a$. Its logarithmic term is particularly simple,
+\[
+ \Tr\eta F^2(\log\eta+c)=h\Tr\sigma_p F^2 X
+                  =h\,Np\,\E g(Z)/2 .
+\]
+Indeed the diagonal of $X\sigma_p$ in the charge word basis
+is constant, by direct multiplication of the one-site matrices.
+Dividing the resulting inequality by $h\sqrt N/2$ gives the first
+two terms in \eqref{limit:tail} for $|\Tr\eta F y F|$.
+For $p=1$ the norm of $y$ suffices for that estimate.
+
+The correction to the symmetric product is
+$[F,[F,y]]/2$. In the charge word basis a term of $y$ flips
+one sign and has modulus $1/\sqrt N$. The correction multiplies
+it by half the squared change of $F$, at most $d/2$ by the
+Lipschitz bound on $g$. The absolute row sums are therefore at
+most one, and both indices belong to the enlarged tail
+$\{\pm Z\ge u-d\}$. Taking expectation proves \eqref{limit:tail}.
+Finally $(g(\pm Z),y)_p=0$ since $\sigma_p$ and $g(\pm Z)$ are
+real in the charge word basis and $y$ is imaginary.
+
+\section{Minimizing the price of the tails}\label{limit:lower}
+
+For a standard normal $G$ with density $\varphi$ let
+$e(u)=\E_G(|G|-u)_+^2$. We use the following elementary estimates.
+Uniformly when $u\to\infty$, $u\le 2\sqrt{\log L}$ and $L\le N$,
+\begin{align}
+ \E\min(1,(|Z|-u)_+)^2
+   &\sim\E(|Z|-u)_+^2\sim e(u)\sim4\varphi(u)/u^3,\label{limit:normal}\\
+ \Pr(Z\ge u-d)&=O(\varphi(u)/u).\label{limit:normal2}
+\end{align}
+Indeed, Stirling's formula with remainder gives each lattice mass
+$d\varphi(z)(1+O((1+z^4)/N))$ for $|z|\le 4\sqrt{\log N}$.
+In the sum above $u$, set $z=u+s/u$. The new mesh $du$ tends to
+zero, the density ratio is $e^{-s-s^2/(2u^2)}$, and the limiting
+integrals for a tail and a squared excess are respectively
+$\int_0^\infty e^{-s}\dd s=1$ and
+$\int_0^\infty s^2e^{-s}\dd s=2$. The same bounds on the sums
+follow by comparison on intervals of unit length in $s$.
+The contribution beyond the stated lattice range is negligible
+by $\Pr(|Z|\ge z)\le2e^{-z^2/2}$, obtained from
+$\cosh t\le e^{t^2/2}$, and integration of the tail.
+For bounded $u$ the clipped squared expectation is bounded below
+away from zero, by the same mass estimate on a fixed interval.
+
+Suppose the cost of a unitary is at most
+$3\log L/(p^2 L)$. Larger costs already obey the desired lower
+bound. By Proposition~\ref{question:axis} and the score identity
+we have
+\begin{equation}\label{limit:denom}
+ \frac{1}{\sqcost}\le p^2\left(1+\frac{1+b^2}
+                                     {1+\|R\|_{\sigma_p}^2}\right).
+\end{equation}
+It follows that $b^2\ge L/(4\log L)$ eventually. Take
+$u=\sqrt L/b$, $a=4\log L$ and $G_0=g(Z)-g(-Z)$.
+Since $G_0 Z\ge u|G_0|+G_0^2$, \eqref{limit:tail} gives
+\[
+ \|G_0\|_{\sigma_p}\|R\|_{\sigma_p}
+ \ge b\,\E G_0^2-
+    C\left((1+a/\sqrt L)\Pr(Z\ge u-d)+L^{-4}/\sqrt L\right).
+\]
+The subtracted term is $o(b\,\E G_0^2)$, by
+\eqref{limit:normal}--\eqref{limit:normal2}, including the
+bounded-$u$ case. Thus $\|R\|_{\sigma_p}^2\ge
+(1-o(1))b^2\E G_0^2$. Inserting this into \eqref{limit:denom}
+forces $\E G_0^2=O(\log L/L)$ and hence $u\to\infty$.
+In particular
+\begin{equation}\label{limit:lowerbound}
+ p^2 L\sqcost\ \ge\
+ \frac{u^2+(1-o(1))L e(u)}{1+2/b^2+(1-o(1))e(u)}
+ \ \ge\ u^2+(1-o(1))L e(u)-o(1).
+\end{equation}
+Here the numerator is $O(\log L)$, so expanding the denominator
+costs only $O((\log L)^2/L)$.
+
+The minimum of $u^2+\ell e(u)$ over $u\ge0$ is $W(\ell)+o(1)$
+as $\ell\to\infty$. Indeed this strictly convex function has its
+minimum at the positive solution
+\[
+ u=2\ell\int_u^\infty(z-u)\varphi(z)\dd z
+    =2\ell\varphi(u)u^{-2}(1+O(u^{-2})).
+\]
+The solution tends to infinity. Taking logarithms first gives
+$u^2\sim2\log\ell$ and then
+\begin{equation}\label{limit:opt}
+ u^2=2\log\ell-3\log\log\ell-\log(4\pi)+o(1),
+ \qquad \ell e(u)=2+o(1).
+\end{equation}
+Replacing $\ell=L$ by $(1-o(1))L$ changes the answer by $o(1)$.
+This proves the lower bound in \eqref{limit:universal}.
+
+When $L$ stays bounded, $\Tr\eta^2=2^{-N}(1+p^2)^N$ and
+$2^{-N}\Tr y^4\le3$. Trace Cauchy--Schwarz gives
+$b^2\le\Tr\eta y^2=O(1)$. Now \eqref{limit:denom} gives the
+lower bound of order $p^{-2}$ and the input gives the upper bound.
+
+\section{How fast can finite-range exchange use this resource?}\label{limit:speed}
+
+The charge bound allows every spin to be influenced by the entire
+sample. With local interactions, a spin can have learned little
+about charges outside a growing neighborhood. We can test this
+restriction directly in the original product. It gives a bound on
+the time to squeeze that depends on the initial polarization.
+
+\begin{thm}[Time and input polarization]\label{limit:light}
+Take one spin half per site of a periodic $d$-dimensional cube.
+Assume the interaction terms have uniformly bounded range and sum
+of norms per site, and $[H,Q]=0$. Use the ordinary uniform detector
+on the product \eqref{question:product}. Put
+\[
+ V=\min(N,(1+|t|)^d),\qquad
+ K=1+p^2 V,\qquad w^2=\min(1+\log K,p^{-2}).
+\]
+At every real time the inverse cost, set to zero at zero signal,
+satisfies
+\begin{equation}\label{limit:local}
+ \frac1{\sqcost(t)}\le C\left(p^2+\frac{p^4 V}{w^2}\right),
+\end{equation}
+where $C$ depends only on the interaction bounds and dimension.
+In particular, scalable squeezing requires
+\begin{equation}\label{limit:time}
+             \frac{p^4 V}{1+\log V}\longrightarrow\infty .
+\end{equation}
+The same assertion holds with $|t|$ replaced by the depth of a
+charge-preserving circuit of gates of bounded range.
+\end{thm}
+
+Thus if $p=N^{-\gamma}$ with $0<\gamma<1/4$, a time even of order
+$(N^{4\gamma}\log N)^{1/d}$ cannot give vanishing cost. When the
+polarization stays positive \eqref{limit:local} just gives the
+usual volume bound up to constants. We make no claim that the
+time bound is attained by a particular finite-range magnet.
+
+\begin{proof}
+Partition the torus into boxes $I$ of volumes $m$ comparable with
+$V$ and diameters $O(V^{1/d})$. Such a partition follows by dividing
+each side into nearly equal integer intervals of length comparable
+to $\min(N^{1/d},1+|t|)$. On a box use
+\[
+ F_I=\prod_{i\in I}(1+\lambda\,2s_i^z),\qquad
+ \lambda=c_d w/\sqrt m ,
+\]
+with fixed $c_d>0$ small enough that $\lambda\le1/2$ and $c_d\le1$.
+The centered tests $F_I-1$ are mutually orthogonal for the input
+product. Their squared norms are $(1+\lambda^2)^m-1\le eK$ and
+$(F_I-1,Q)_p=m\lambda/2$. We claim
+\begin{equation}\label{limit:box}
+       |(F_I-1,Y(t))_p|\le C\sqrt{VK}.
+\end{equation}
+Here the planar axes are aligned at the observation time. The
+argument below applies to any planar axis.
+
+For a region $D$ containing $I$ with $|D|\le C V$, let
+$P=\sigma_p^{D} F_I$ on that region. A one-site multiplication
+gives
+\[
+ \|P\|_1=(1+p^2\lambda^2)^{m/2}\le e^{1/2},\qquad
+ 2^{|D|}\Tr \nu^2\le e^{C K},
+ \qquad \nu=|P|/\|P\|_1 .
+\]
+Indeed, on a tilted site the squared trace norm is the sum
+of squared singular values plus twice the absolute determinant,
+which gives $1+p^2\lambda^2$. After normalization its purity
+times two is $1+(p^2+\lambda^2)/(1+p^2\lambda^2)$.
+Use $p^2w^2\le1$ and $w^2\le K$.
+The same bounds hold without $F_I$.
+
+Let $A$ be the evolved sum of one planar spin component over
+at most $CV$ sites. Average over the complement of $D$ with
+normalized trace and call the resulting observable $A_D$.
+In normalized trace, $A_D$ has tails bounded by
+$2\exp(-z^2/(C V))$ at level $z\ge0$. Indeed the exponential
+moments of $A$ are bounded by the independent-sign calculation,
+by unitary invariance. Averaging cannot increase them, by applying
+scalar Jensen in eigenvectors of the average. For a spectral tail
+projection $E$, Cauchy--Schwarz gives
+$\Tr\nu E\le (2^{|D|}\Tr\nu^2)^{1/2}
+ (2^{-|D|}\Tr E)^{1/2}$. Consequently
+$\Tr\nu A_D^2\le C VK$, by integrating the tail above a sufficiently
+large multiple of $\sqrt{VK}$. Polar decomposition and another
+Cauchy--Schwarz give
+\[
+           |\Tr P A_D|\le\|P\|_1(\Tr\nu A_D^2)^{1/2}
+                         \le C\sqrt{VK}.
+\]
+This argument uses $F_I$ on one side of the product. It avoids
+assuming that the charge of a box is conserved.
+
+We detail the locality estimate that permits this truncation.
+For each site $j$ let $u_j(B)$ be the supremum of
+$\|[D_j,B]\|$ over one-site unitaries. Averaging away one site
+changes $B$ by at most $u_j(B)$. Thus a term $\Phi(S)$ supported
+on $S$ satisfies
+$\|[\Phi(S),B]\|\le2\|\Phi(S)\|\sum_{j\in S}u_j(B)$.
+Differentiate $[D_i,B(t)]$ and integrate the homogeneous part
+generated by $H$. The remaining terms involve
+$[[D_i,\Phi(S)],B(t)]$ with $i\in S$. Iteration gives
+\[
+ u_i(B(t))\le\sum_j(e^{|t|A_0})_{ij}u_j(B),\qquad
+ (A_0)_{ij}=4\sum_{S\ni i,j}\|\Phi(S)\|.
+\]
+Uniform boundedness of the column sums weighted by
+$e^{\dist(i,j)}$ and the triangle inequality bound the same
+sums for the exponential by $e^{v|t|}$ for a fixed $v$.
+A spin initially at $j$ can therefore be truncated to its ball of
+radius $R$ with norm error at most $C e^{v|t|-R}$.
+
+Take $R=C_0(1+|t|)$ for sufficiently large fixed $C_0$.
+Use as $A$ the evolved sum within distance $2R$ of $I$, and as
+$D$ the $3R$ enlargement. Both sizes are $O(V)$, including when
+the enlargement fills the sample. The total truncation error on
+these terms is $O(V e^{v|t|-R})=O(1)$. For each remaining spin
+truncate to a ball of radius half its distance from $I$. Its
+truncation has zero pairing with $F_I-1$ by independence. The
+sum of norm errors is $O(1)$ by polynomial volume growth and the
+choice of $C_0$. All errors can be paired with $F_I-1$ at constant
+cost because $\|\sigma_p F_I\|_1\le e^{1/2}$.
+For a circuit the truncations are exact at a sufficiently large
+radius proportional to one plus the depth.
+This proves \eqref{limit:box}.
+
+Finally pair $Y(t)-BQ$ with the sum of the centered tests.
+Its norm is $\sqrt{ND}/2$ in the notation of \eqref{question:mbd},
+where $D$ now denotes the residual variance. There are
+$\asymp N/V$ boxes, so orthogonality and \eqref{limit:box} give
+\[
+                 |B|w\le C\sqrt K(1+\sqrt D).
+\]
+Since $M^2\le p^2\min(1,D)$ by passivity and the score identity,
+Proposition~\ref{question:axis} proves \eqref{limit:local}.
+If the inverse cost diverges then $p^4 V\to\infty$ and
+$K\ge\sqrt V$ eventually. When $w^2=1+\log K$ this gives
+\eqref{limit:time} immediately. In the other case
+$p^{-2}\le1+\log K\le1+\log(1+V)$, which implies
+\eqref{limit:time} as well.
+\end{proof}

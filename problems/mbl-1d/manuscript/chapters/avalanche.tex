@@ -1,0 +1,137 @@
+\chapter{Quantum Sun and the avalanche argument}\label{ch:avalanche}
+
+\section{Can one finite inclusion grow without limit?}\label{sec:sun-question}
+
+Consider a thermal region of dimension $D$ surrounded by spins. If the region can mix the two orientations of one spin, its effective dimension doubles. Repeating this argument seems to make each further step easier. But a spin farther away may also be much more weakly coupled to the original region. The competition between the two effects is central to the avalanche argument \cite{DRHu,Thiery}.
+
+Suppose the coupling to a spin at distance $r$ is of order $g\alpha^r$, with $0<\alpha<1$. If all the nearer spins have joined the bath, its dimension $d_r$ grows as $D2^{sr}$ up to a fixed factor, with $s=1$ for growth on one side and $s=2$ on both sides. In a fixed energy band the usual estimate from the eigenstate thermalization hypothesis assigns a typical matrix element of order $g\alpha^r/\sqrt{d_r}$ to a transition and a spacing of order $1/d_r$ between possible final levels. Ignoring subexponential factors, the predicted ratio is
+\begin{equation}\label{av:ratio}
+ \frac{\text{matrix element}}{\text{spacing}}
+       \ \sim\ g\sqrt D\, q^r,\qquad q=2^{s/2}\alpha .
+\end{equation}
+This estimates hybridization of eigenstates. It gives no time for a spin to relax. The counting also explains why the two geometries lead to different predictions \cite{LHDR,Huv}.
+
+One way to test the argument is to make the assumed decay of the couplings part of the Hamiltonian. In the Quantum Sun model \cite{LHDR,SV} a finite quantum system couples directly to successive spins with strengths that decrease exponentially with their distance labels. We will recover the factor $\sqrt D\,q^r$ as an upper bound on the probability of changing a measured spin configuration. This direction of the argument needs no hypothesis on the statistics of the levels or of the matrix elements.
+
+\section{A test using two spin measurements}\label{sec:sun-measurement}
+
+Let $H_0$ be any Hermitian matrix on a bath of dimension $D$. Add spin-$1/2$ degrees of freedom in order of distance, $s$ at each distance, and write
+\begin{equation}\label{av:model}
+ H_j=H_{j-1}\otimes\one+h_j Z_j+W_j,\qquad
+ r_j=\lceil j/s\rceil,\qquad Z_jW_j Z_j=-W_j .
+\end{equation}
+Here $s$ is a positive integer. The Hermitian coupling $W_j$ can act on the entire enlarged system. For example $W_j=g\alpha^{r_j}X_{b(j)}X_j$ flips a spin of the original bath and the new spin. We require only
+\[
+                    \E\norm{W_j}_2^2\le g^2\alpha^{2r_j}
+\]
+in normalized Hilbert--Schmidt norm, with $g>0$. At step $j$, the bath, the earlier data and $W_j$ are specified before drawing $h_j$, whose conditional density is at most $\rho$. Later couplings may depend on the outcome. Write $\tau_n$ for normalized trace on the bath and the first $n$ spins.
+
+Starting at infinite temperature, measure the $Z$ orientations of \emph{all} spins with $sR<j\le n$, let the closed system evolve for time $t$, and measure the same spins again. Let $E_{R,n}(t)$ be the probability that at least one answer differs, with $E_{R,n}=0$ for $n\le sR$. We call the list of answers the spin word.
+
+\begin{theorem}[Memory beyond a finite bath]\label{th:avalanche}
+If $q=2^{s/2}\alpha<1$, then for every integer $R\ge0$,
+\begin{equation}\label{av:word}
+ \E\sup_{n\ge1,\ t\in\mathbb R} E_{R,n}(t)
+ \ \le\ C_q\,g\sqrt D\, q^{R+1},\qquad
+ C_q=\frac{16\sqrt\pi\,\rho s^2}{(1-\sqrt q)^2}.
+\end{equation}
+The same bound includes the infinite system, where one first takes the volume limit for a finite set of measured spins and then increases that set. For almost every sample the supremum tends to zero as $R\to\infty$.
+
+If in addition the fields are uniformly bounded, almost surely
+\begin{equation}\label{av:atom}
+ \inf_{i\ge1,\ i\le n\le\infty}\,
+ \lim_{T\to\infty}\frac1T\int_0^T \tau_n\big(Z_iZ_i(t)\big)\,\dif t>0 .
+\end{equation}
+Here $i$ ranges over the added spins. The positive lower bound depends on the sample.
+\end{theorem}
+
+For one spin the mismatch probability is $(1-\tau_n(Z_iZ_i(t)))/2$. Thus \eqref{av:word} controls the entire exterior with a single error probability, and \eqref{av:atom} includes even the spins closest to the bath. Neither estimate specifies the outcome in every eigenstate. For the one-sided Quantum Sun model, De Roeck and Hannani \cite[Theorem~1]{DH} prove a labeling with control of every eigenvector for $\alpha<1/8$ under their hypotheses. The trace estimate here goes up to $\alpha<1/\sqrt2$ on one side and $\alpha<1/2$ on two sides.
+
+\section{How the square root of the dimension arises}\label{sec:sun-proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:avalanche}]
+We approximate the spin word by functions of the total energy. Since these functions are conserved, the approximation error bounds the mismatch at every time. The central estimate concerns a single step of this construction.
+
+\paragraph{Averaging a spin flip.}
+In the two sectors of $Z_j$ the diagonal blocks of $H_j$ are $A\pm h_j$, with $A=H_{j-1}$. Write $B$ for the upper right block of $W_j$. Fix a unit eigenvector $u$ of $A$ of eigenvalue $d$, put $v=(u,0)$ and $a=d+h_j$. For $w>0$ let $k_w(x)=x^2/(x^2+w^2)$. We claim
+\begin{equation}\label{av:average}
+ \E_{h_j}\la v,k_w(H_j-a)v\ra\le
+                   \frac{\pi\rho}{2w}\norm{W_jv}^2 .
+\end{equation}
+Indeed, with $G=(A-d-\mathrm i w)^{-1}$, $L=A-d-\mathrm i w-B^*GB$ and $z=B^*u$, the Schur complement gives
+\begin{align*}
+ \la v,k_w(H_j-a)v\ra
+ &=1-w\operatorname{Im}\la v,(H_j-a-\mathrm i w)^{-1}v\ra\\
+ &=w^{-1}\operatorname{Im}\la z,(L-2h_j)^{-1}z\ra .
+\end{align*}
+Here $G$ contributes the factor $\mathrm i/w$ on both sides of the resolvent correction. Since $\operatorname{Im} L\le-w\one$, the last imaginary part is nonnegative. The scalar resolvent as a function of $2h_j$ is analytic in the upper half-plane with leading term $-\norm z^2/(2h_j)$ at infinity. Integrating over an upper semicircle and its diameter gives integral $\pi\norm z^2$ for the imaginary part on the real line in the variable $2h_j$. This proves \eqref{av:average}, including the factor $1/2$. Interchanging the blocks and reversing the field gives the same estimate in the other sector.
+
+\paragraph{Controlling all answers together.}
+Put $D_j=D2^j$ and $w_j=\sqrt\pi\,g\alpha^{r_j}/\sqrt{D_j}$. Start at $m=sR$ with the function $F_m=1$ for the empty word. At each step $j>m$ we construct a real vector $F_j(E)$ indexed by the possible words through spin $j$, of Euclidean norm at most one and Lipschitz constant at most $2/w_j$.
+
+Use an orthonormal basis $v_l$ of unperturbed eigenvectors with spin signs $\sigma_l$, old energies $d_l$ and new unperturbed energies $a_l=d_l+\sigma_l h_j$. The desired value at $a_l$ is
+\[
+                   b_l=F_{j-1}(d_l)\otimes\delta_{\sigma_l},
+\]
+where $\delta_{\sigma}$ selects the new sign. Discard a point if an energy with the opposite sign lies within $w_j$ of it. The conditional probability of discarding any specified point is at most $\rho D_j w_j$, by a union bound on intervals of length $w_j$ in $h_j$. On retained points the desired values satisfy the Lipschitz bound. For equal signs this uses $w_j\le w_{j-1}$ when there is a preceding step, and for opposite signs it uses the separation. Interpolate linearly, continue constantly at the ends and take zero if all points were discarded. Coincident retained points have identical assigned values. Ordering the levels makes this construction measurable.
+
+Let $A_j$ be the vector of matrices diagonal in the unperturbed basis with entries $b_l$. With the squared norm of a vector of matrices defined by summing the squared normalized Hilbert--Schmidt norms of its components, put $e_j=\norm{F_j(H_j)-A_j}_2^2$. At a retained point,
+\[
+ \norm{F_j(E)-b_l}_2^2
+    \le4\min(1,(E-a_l)^2/w_j^2)\le8 k_{w_j}(E-a_l).
+\]
+At a discarded point use four. Apply the spectral theorem column by column and use \eqref{av:average} without conditioning on retention. Since the average of $\norm{W_jv_l}^2$ over the basis is $\norm{W_j}_2^2$, we get
+\begin{align}
+ \E e_j
+ &\le 4\rho\left(\frac{\pi g^2\alpha^{2r_j}}{w_j}+D_j w_j\right)
+   =8\sqrt\pi\,\rho g\alpha^{r_j}\sqrt{D_j}
+   \le 8\sqrt\pi\,\rho g\sqrt D\,q^{r_j} .\label{av:price}
+\end{align}
+The two costs are the change in a spectral function under the coupling and the loss of points close to the opposite sector. Balancing them gives the square root of the dimension.
+
+\paragraph{Uniformity in time and in volume.}
+Write $p^{(j)}$ for the vector of spin-word projections. The distance from $A_j$ to $p^{(j)}$ equals the preceding distance $\norm{F_{j-1}(H_{j-1})-p^{(j-1)}}_2$, by taking the normalized trace in the two sectors. Hence for each sample
+\[
+ \norm{F_n(H_n)-p^{(n)}}_2\le\sum_{j=m+1}^n\sqrt{e_j},\qquad
+ E_{R,n}(t)=\tfrac12\norm{p^{(n)}(t)-p^{(n)}}_2^2
+                \le2\left(\sum_{j>m}\sqrt{e_j}\right)^2.
+\]
+The equality follows by expanding the squares and summing the probabilities of equal outcomes. The last inequality uses conservation of $F_n(H_n)$. The functions were constructed on successive prefixes of one sample, so the right side applies to every $n$ and $t$. Taking the $L^2$ triangle inequality over the disorder and summing the geometric series in \eqref{av:price} proves \eqref{av:word}. Summability in $R$ gives the almost sure conclusion.
+
+For a fixed finite set of spins the volume limit of its correlations exists locally uniformly in time. In fact
+\[
+ \E\sum_{j\ge1}\norm{W_j}\le\sum_{j\ge1}\sqrt{D_j}\,\E\norm{W_j}_2
+                  \le \frac{s g\sqrt D\,q}{1-q}.
+\]
+By Duhamel's formula, adding a spin changes the evolved image of an earlier contraction by at most $2|t|\norm{W_j}$ in operator norm. The new free field alone has no effect. The two-measurement laws are consistent on subsets, since summing over unobserved signs sums their orthogonal projections in the trace formula. Thus the probability of any mismatch increases with the measured set in the infinite system and obeys the same bound. Continuity for finite sets allows all finite-time suprema to be taken over rational times.
+
+\paragraph{The spins nearest the bath.}
+Put $d_j^*=\sup_{n\ge j,t}(1-\tau_n(Z_j Z_j(t)))$. A change of spin $j$ changes the word beyond radius $r_j-1$, so \eqref{av:word} gives $\E d_j^*\le 2 C_q g\sqrt D\,q^{r_j}$. In particular $\sum_j\sqrt{d_j^*}<\infty$ almost surely. In finite volume let $P_n$ be orthogonal projection in the trace inner product onto the matrices commuting with $H_n$. Time averaging keeps the matrix elements within equal-energy blocks. Thus the mean in \eqref{av:atom} is $p_{i,n}=\norm{P_n Z_i}_2^2$, and $\norm{Z_j-P_n Z_j}_2^2\le d_j^*$.
+
+Since $W_j$ is odd under $Z_j$, its trace against every $Z_i$ vanishes. Hence
+\[
+              \tau_n((P_n Z_i)H_n)=\tau_n(Z_iH_n)=h_i .
+\]
+This already proves $p_{i,n}>0$ almost surely at each finite $n$. To keep a uniform lower bound at a fixed $i$, split off $H_m$ with $i\le m\le n$. For $j>m$, orthogonality of $Z_i$ and $Z_j$ gives
+$|\tau_n((P_n Z_i)Z_j)|\le\norm{P_n Z_j-Z_j}_2$. Consequently
+\[
+ |h_i|\le \sqrt{p_{i,n}}\left(\norm{H_m}_2+
+           \sum_{j>m}\norm{W_j}_2\right)
+                  +\sum_{j>m}|h_j|\sqrt{d_j^*}.
+\]
+Choose $m$ to make the last sum smaller than $|h_i|/2$. This proves a positive lower bound uniform in $n$ for this spin. Since $p_{i,n}\ge1-d_i^*$ it suffices to do this for finitely many spins in each sample.
+
+Finally the spin spectral measures converge weakly by the continuity theorem applied to their time correlations. The mass at the closed set $\{0\}$ in the limit is at least the upper limit of the finite-volume masses. Averaging the phases under the limiting measure shows that this mass is the mean in \eqref{av:atom}. This completes the proof.
+\end{proof}
+
+\section{What the avalanche estimate actually tests}\label{sec:av-reading}
+
+Take a seed of $b_0$ spins, so $D=2^{b_0}$, and put $\alpha=\ee^{-1/\xi}$. When $\xi^{-1}>(s/2)\log 2$, the expected worst-time probability of any change beyond radius $R$ is at most $\delta$ as soon as
+\begin{equation}\label{av:radius}
+ R+1\ \ge\
+ \frac{(b_0/2)\log 2+\log(C_q g/\delta)}
+      {\xi^{-1}-(s/2)\log 2}.
+\end{equation}
+The excluded radius grows at most linearly with the seed size. The bound leaves open how much of the interior thermalizes. For $q\ge1$ summability fails. Proving growth would require lower bounds on mixing in successive baths, since even a dense spectrum allows vanishing transition matrix elements. We obtain no transition theorem at $q=1$.
+
+In a finite-range chain each new spin couples directly to its neighbor. As the bath grows, the size of that contact in the enlarged system must be derived. In \eqref{av:model} its decay from the original seed was assumed. Theorem~\ref{th:main} attenuates the influence of an edge within a successful interval, but its probability bound decreases with length at fixed disorder. It gives no infinite sequence of contacts satisfying Theorem~\ref{th:avalanche}.

@@ -1,0 +1,203 @@
+\section{Counting the lowest levels with two rectangles}\label{sec:twoshapes}
+
+Return to $q=3$, and put $c=2\pi/15$. We first prove a bound that
+includes the multiplicities of all levels. We will then see that one
+can count the lowest states without calculating the full partition
+function in \cref{sec:partition}.
+
+\begin{theorem}\label{thm:threeheat}\leanmark{Lean}{thm:threeheat}
+For every $a>0$,
+\begin{equation}\label{eq:threeheat}
+       \sup_{N\ge1,\ v\beta\ge aN}
+            \tr e^{-\beta(H_N-E_{0,N})}<\infty .
+\end{equation}
+The exchange \eqref{eq:plusexchange} holds. On all sufficiently
+large rings, the only excited states with $r_\chi<4.6$ form an
+exact doublet of momentum zero, and $r_\chi\to c$ there.
+\end{theorem}
+
+\subsection{A positive trace in either direction}
+
+The first gap is realized on a charged line by \cref{thm:colour-gap}.
+Equations \eqref{eq:casimir} and \eqref{eq:twofamilies} give
+$r_\Omega\to-c$ and $\liminf_N\min_{\chi\ne\Omega}r_\chi\ge c$.
+Indeed the least possible charged value of $h_*$ is $2/15$.
+Consequently every excited line with $r_\chi<4.6$ has
+$r_\chi=c+o(1)$ uniformly. The next possible value is at least
+$2\pi(4/5)-c>4.6$, since the two chiral offsets must agree
+modulo one.
+
+To see the effect on the trace, put $z=1/2+iw$ and form the positive
+matrix $B_N(w)$ with eigenvalues $|b_\chi(z)|^2$, using the notation
+of \eqref{eq:first}. By \eqref{eq:ends} this is the paired row
+$S^{-1}\widehat T_N(z)^2$ divided by $\exp(2N\Re\Phi(z))$.
+For any positive integer lengths,
+\begin{equation}\label{eq:positiverotate}
+ D_N(M,w):=\tr B_N(w)^M=D_M(N,w)=D_M(N,-w).
+\end{equation}
+In the array with periods $(2N,0),(0,2M)$ take vertices $(k,m)$
+of even coordinate sum. Row index $j$ at height $m$ corresponds to
+$k=2j+m$. An edge in direction $(1,1)$ has weight
+$a(z)(\delta+r(z))$, one in direction $(-1,1)$ has weight
+$a(z)(1+3r(z)\delta)$. After $2M$ steps the shift $S^{-M}$
+identifies the same $k$ at both ends. Interchanging $k,m$
+preserves the first direction and reverses the second, with both
+weights symmetric in the two colours. The normalization depends only
+on the area. This proves the first exchange, also in the presence
+of spin multiplications at the corresponding vertices. Complex
+conjugation of the unmarked array gives the last equality.
+
+There exist $Y,\gamma,g>0$ such that on all large rings and
+$|w|\le Y$,
+\begin{equation}\label{eq:baredecay}
+  |b_\Omega(z)|^2\le e^{g/N},\qquad
+      \sup_{\chi\ne\Omega}|b_\chi(z)|^2\le e^{-\gamma/N}.
+\end{equation}
+For the first inequality use the contraction $f_\chi$ and
+$2NR_N(z)\le e^{\pi|w|}$, valid here for all lines. At $w=0$
+we have $2NR_N(1/2)\to1$. For each $\delta\in(0,c)$ we therefore have
+\[
+ N(1-|f_\chi(1/2)|^2)\ge1+\delta\qquad(\chi\ne\Omega)
+\]
+eventually. Otherwise the loss of modulus would be $O(1/N)$.
+This gives $1-A_\chi(1/2)=O(1/N)$ by Perron dominance and
+$|f_\Omega|\le1$. Then \eqref{eq:first} gives
+$-N\log|b_\chi(1/2)|^2=r_\chi+O(N^{-2})$, contradicting the
+separation just proved. Along the central line Schwarz--Pick gives
+\[
+  1-|f_\chi(1/2+iw)|^2
+      \ge e^{-\pi|w|}(1-|f_\chi(1/2)|^2).
+\]
+Indeed in the half-plane variable $\exp(i\pi(z-1/2))$ the absolute
+derivative of $\log(1-|f_\chi|^2)$ with respect to log radius
+on the positive ray is at most one. A constant of modulus one
+satisfies the inequality too. Choosing $Y$ with
+$(1+\delta)e^{-\pi Y}>e^{\pi Y}$ proves \eqref{eq:baredecay}.
+
+Let $m(N)=2\lfloor N/4\rfloor$. For large $N$ and $M=m(N)$,
+rotation followed by \eqref{eq:baredecay} gives
+\[
+ D_N(M,w)\le e^{gN/M}
+        +e^{-\gamma(N-m(M))/M} D_M(m(M),w).
+\]
+Here $N/M\le4$ and $N-m(M)\ge M$. Thus induction starting at
+bounded lengths gives a uniform bound on $D_N(m(N),w)$.
+Larger powers cost at most $e^{gM/N}$ by the contraction bound.
+For smaller positive powers rotate again. In particular $D_N(M,w)$
+is uniformly bounded for $M/N$ in compact subsets of $(0,\infty)$.
+
+\subsection{From a rectangle to the heat operator}
+
+We record the interpolation step since even an accurate additive
+estimate per level need not survive summation. Take finitely many
+holomorphic contractions $f_j$ on the closed rectangle
+$0\le\Re s\le1/2$, $|\Im s|\le Y$, with $f_j(0)=1$ and real
+$f'_j(0)=-d_j$. For weights $w_j\ge0$, assume
+$\sum_j w_j |f_j(1/2+iy)|^{2M}\le C$ for $|y|\le Y$. Then
+\begin{equation}\label{eq:heatinterp}
+ Z:=\sum_j w_j e^{-\lambda d_j}\le C,\qquad
+ \lambda=2M/\phi'(0),\qquad
+ \phi(s)=\frac{\sinh(\pi s/(2Y))}{\sinh(\pi/(4Y))}.
+\end{equation}
+For $Z,C>0$ apply the maximum principle to
+\[
+     Z^{\phi(s)-1} C^{-\phi(s)}
+          \sum_j w_j e^{-\lambda(1-\phi(s))d_j} f_j(s)^{2M}.
+\]
+On the right edge use H\"older with weights $1-\Re\phi,\Re\phi$,
+bounding $|f_j|^{2M}$ there by $|f_j|^{2M\Re\phi}$.
+On the other edges $\Re\phi=0$. Thus the function has modulus
+at most one and equals one at zero. Its inward derivative is
+$\phi'(0)\log(Z/C)$, which proves \eqref{eq:heatinterp}.
+The zero cases follow by continuity.
+
+Apply this with $f_\chi$ and unit weights. Since $R_N$ is
+nonnegative on the central line, the right-edge sum is bounded
+by $D_N(M,y)$. By \eqref{eq:boundaryenergy},
+$d_\chi=(\pi/2)e+\epsilon_N$, $0\le\epsilon_N\le C'/N$.
+Choose $M$ proportional to $aN$, rounding down to make
+$\lambda\pi/2\le aN$. Finitely many small rings cost at most
+their dimensions. This proves \eqref{eq:threeheat}.
+
+For $M/N\to a>0$ and $|w|\le Y$, reduce $Y$ further so that
+$|\sinh(\pi w)|\le1/4$. Write $r'=r_\chi\cosh(\pi w)+P_\chi\sinh(\pi w)$.
+We claim that
+\[
+ \sup_\chi\left|\,|b_\chi(z)|^{2M}-e^{-ar'}\right|\to0 .
+\]
+If $r'\le R$, use $|P_\chi|\le(\pi/2)(r_\chi+2)$ from
+\eqref{eq:speed}, \eqref{eq:insert} and
+$|p|\le (\pi/2)|1-e^{ip}|$. This gives $r_\chi=O_R(1)$. If instead $|b_\chi(z)|^2\ge e^{-R/N}$,
+Schwarz--Pick as above gives $1-|f_\chi(1/2)|^2=O_R(1/N)$.
+In either case \eqref{eq:first} gives
+$N\log|b_\chi(z)|^2=-r'+O_R(N^{-2})$ with $r'$ bounded.
+Outside these two sets both powers are at most $e^{-aR/2}$
+eventually. Let $R$ increase. To sum the comparison, split $M$
+into its two nearest halves. Use the uniform estimate on one
+factor at a time and sum the other, bounded by the rectangle
+estimate or by \eqref{eq:threeheat} at a smaller aspect.
+This gives $D_N(M,w)-Z_N^+(a,w)\to0$, proving
+\eqref{eq:plusexchange} by \eqref{eq:positiverotate}.
+
+\subsection{How two shapes determine a multiplicity}
+
+Put $W_N(t)=Z_N^+(t,0)$ and let $m_N$ count the excited levels
+with $r_\chi<4.6$. The heat bound gives a uniform bound on $m_N$.
+For each $\epsilon>0$, at all sufficiently large fixed $t$ and
+then for all sufficiently large $N$,
+\[
+  \left|e^{ct}(W_N(t)-e^{ct})-m_N\right|<\epsilon .
+\]
+Indeed the part with $r_\chi\ge4.6$ costs at most
+$e^{ct-4.6(t-1)} W_N(1)$, and the other exponents were isolated
+at the beginning of the section.
+
+There is also a one-sided estimate
+$W_{N+1}(t)-W_N(t)\le C_t/N$. To see it first keep the
+inverse temperature $tN/v$ fixed. The partition function, including
+the bulk subtraction, is a limit of power sums of a single
+positive semidefinite matrix in the spatial direction. The explicit
+mesh is given in \cref{sec:spatial-test}. Since the $N$th root
+of the power sum decreases with $N$, the logarithm increases by
+at most $N^{-1}\log W_N(t)$. Next raise the inverse temperature
+by $t/v$ on the longer ring. This increases the logarithm by
+at most $t/(N+1)$ by \eqref{eq:insert}. The uniform bound on $W_N(t)$
+proves the estimate. Taking $\epsilon=1/4$ rules out any further
+increase of the integer $m_N$ once $N$ is large. Write $m$ for
+its eventual value.
+
+Take $y=7/5$ and put
+\[
+    f_y(r)=e^{-r/y}-e^{-yr},\qquad
+    h(r)=f_{y^2}(r)-2.54 f_y(r).
+\]
+Neither $\sum_\chi f_y(r_\chi)$ nor $\sum_\chi h(r_\chi)$ can
+be bounded below by a strictly positive constant on all large rings.
+Indeed at $N=100k$ the sums are $B(5k)-B(7k)+o(1)$ by
+\eqref{eq:plusexchange}, with the respective bounded functions
+\[
+ B_1(k)=W_{20k}(1/y),\qquad
+ B_2(k)=W_{20k}(1/y^2)+W_{28k}(1/y^2)-2.54B_1(k).
+\]
+A positive lower bound would add along successive terms of
+$5^i7^{l-i}k$ for $i=0,\ldots,l$, contradicting boundedness as
+$l$ grows.
+
+For $r\ge4.6$ both functions are nonnegative, since
+$f_{y^2}(r)\ge e^{10r/49}f_y(r)$ and $e^{46/49}>2.54$.
+At the other two points we have the lower bounds
+\[
+\begin{array}{c|rr}
+       & -c & c\\ \hline
+ f_y   &-0.45& 0.184\\
+ h     & 0.1045&-0.104
+\end{array}
+\]
+obtained, for example, by taking $3.141592<\pi<3.141593$,
+summing the exponential through degree seven with remainder at most
+$3/8!$ on $[-1,1]$. If $m\ge3$ the first sum would be bounded
+below by a positive constant. If $m\le1$ the second would be.
+Thus $m=2$. By \cref{thm:colour-gap} both states are at the
+same energy and have zero momentum, proving \cref{thm:threeheat}.
+The argument only needs the offsets, the finite colour comparison
+and the estimates on positive traces.

@@ -1,0 +1,201 @@
+\chapter{What happens just after the polarized release?}
+\label{ch:experiment}\hypertarget{experiments}{}
+
+In a spin array with dipolar exchange, an experiment can
+start with the spins polarized along $x$, let them evolve
+freely and measure the total spin along different directions
+\cite{bornet}. Even when every spin is identical the spins
+near the boundary feel less exchange than those in the
+interior. How does that affect the noise on a common axis?
+Here we give uniform bounds for this quench, without
+periodizing the sample. They establish a finite gain.
+A gain that grows without bound with the size would require
+control on a longer interval.
+
+\section{A size-independent interval of squeezing}\label{experiment:finite}
+
+Let $x_i,y_i,z_i$ be spin halves and write
+\begin{equation}\label{experiment:H}
+ H=-\sum_{i<j}J_{ij}(x_i x_j+y_i y_j),\qquad
+  J_{ij}=J_{ji}\ge0,\quad J_{ii}=0,\quad
+  \mathcal J=\max_i\sum_j J_{ij}>0 .
+\end{equation}
+Time in this section is $u=\mathcal J t$. Put $W=J/\mathcal J$,
+$r_i=\sum_j W_{ij}$, $q_i=\sum_j W_{ij}^2$ and
+\[
+        b=\frac1N\sum_i r_i,\quad
+        v^2=\frac1N\sum_i(r_i-b)^2,\qquad
+        f=\frac1N\sum_i q_i .
+\]
+All spins start along $+x$. A reversal of the sign of the
+exchange gives the same cost with the reflected readout axis,
+by complex conjugation in the $z$ basis.
+
+\begin{thm}[A tilt at a fixed time]\label{experiment:finite-gain}
+At $u=1/2$ the normalized signal $M$, slope $B$ and prediction
+error $D$ of \eqref{question:mbd} obey
+\begin{align}
+   M&\ge 1-0.032 f,\qquad |B-b/4|\le 0.032,\notag\\
+   \sqrt{D-M^2}&\le v/4+
+          \frac{\sqrt{(2v+\sqrt f)^2+6 f}}{32}+0.090 .
+                                                   \label{experiment:numbers}
+\end{align}
+For all sufficiently large open squares with
+$J_{ij}=J_0|i-j|^{-3}$, $J_0>0$, measuring $(Y-Q)/\sqrt2$
+gives $\sqcost<0.82$. The same bound holds on all periodic
+nearest-neighbor cubes of degree six. The gain for the
+open square is uniform in the side length beyond a fixed
+threshold.
+\end{thm}
+
+For the open dipolar square, let
+$Z=\sum_{\ell\in\Z^2\setminus\{0\}}|\ell|^{-3}$.
+Then $\mathcal J/J_0\to Z$ and $b\to1$, $v\to0$. Indeed,
+the fraction of sites within any fixed distance of the boundary
+tends to zero, and the tail of the sum defining $Z$ can be made
+arbitrarily small. Also $f\le J_0/\mathcal J$, since
+$q_i\le(\max_j W_{ij})r_i$. We have $Z>6$ already by including
+the displacements of lengths $1,\sqrt2,2,\sqrt5$. For the
+nearest-neighbor cube $b=1$, $v=0$, $f=1/6$. In both
+cases substitution into
+\begin{equation}\label{experiment:axis}
+  \frac{1}{2}+\frac{D-M^2+(1-B)^2}{2M^2},
+\end{equation}
+the exact cost on the stated axis, gives the claim.
+The proof below works for arbitrary nonnegative couplings.
+
+\subsection{How many flips can the exchange produce?}
+
+We prove a bound valid on every graph in \eqref{experiment:H}.
+Let $\Omega$ be the input, $n_i=1/2-x_i$, $b_i=y_i+\ii z_i$ and
+$n=\sum_i b_i^*b_i=\sum_i n_i$. Use $H/\mathcal J$ for the
+generator in $u$. Only the pair terms
+$-\sum_{ij}W_{ij}(b_i b_j+b_i^* b_j^*)/8$ change $n$.
+For $l=\av n_u$ this gives
+\[
+ |l'|\le \tfrac12\Big|\sum_{ij} W_{ij}\av{b_i^*b_j^*}_u\Big|
+                      \le\tfrac12\sqrt{l(l+N f)} .
+\]
+Indeed $\sum_i\op{(W b)_i\psi}^2\le\av n_\psi$ by the
+matrix norm of $W$, and replacing removals by additions
+costs at most $\sum_i q_i$ by $[b_i,b_i^*]=1-2n_i$.
+Cauchy--Schwarz proves the last inequality. Integrating from
+zero, or regularizing $l$ at zero first, gives
+\begin{equation}\label{experiment:depletion}
+         1-M=2l/N\le 2f\sinh^2(u/4).
+\end{equation}
+
+\subsection{A convergent bound on all local commutators}
+
+For the Taylor coefficients of the normalized spin
+$2Y(u)/\sqrt N$ we will use a majorant with nonnegative
+coefficients
+\[
+    F(u)=\frac1{\cos(u/2)-\sin(u/2)}
+                =\sum_{k\ge0}f_k u^k,\qquad 0\le u<\pi/2 .
+\]
+Let $Y_k$ be the coefficient of $u^k$ in $2Y(u)/\sqrt N$.
+Then
+\begin{equation}\label{experiment:series}
+   \op{Y_k\Omega}\le\sqrt{k+1}\, f_k,\qquad
+   \big|\langle (2Q/\sqrt N)\Omega,Y_k\Omega\rangle\big|\le f_k .
+\end{equation}
+
+Start with one Pauli matrix at a specified site. Apply the
+Leibniz rule for $\ii[H/\mathcal J,\,\cdot\,]$ to the resulting
+ordered words, always keeping the order of letters. At any step
+a chosen $x$ or $y$ letter is replaced by one $z$ and one planar
+letter from the corresponding site equation. A $z$ is replaced
+by two planar letters, $x,y$ in either order. The absolute
+coefficient is $W_{ij}/2$ per choice. If a site already occurs
+we still keep all the letters. The Leibniz rule is valid
+without any independence or commutation of the factors.
+
+The absolute series for one initial letter is thus bounded
+by following each replacement with arbitrary independent
+replacements in its two descendants. The two planar
+majorants are equal, say $F$, and the axial majorant $G$
+obeys
+\[
+               F'=FG/2,\qquad G'=F^2,\qquad F(0)=G(0)=1.
+\]
+Indeed the ordering of the two lists of later steps gives the
+binomial coefficient canceled by the Taylor factorial, and the
+edge weights sum to at most one. Solving gives the stated
+$F$ and $G=\tan(\pi/4+u/2)$.
+
+For one assignment of the root, each path of replacements
+has the product of bond weights on a tree with $k+1$ vertices.
+The sum over all sites except a prescribed vertex is bounded
+by one, even if that vertex is not the root, by symmetry and
+the row sums. Acting on $\Omega$, each string gives a unit
+word of flipped spins up to phase. At least one spin is flipped
+by parity under the half turn about $x$. Thus the sum of all
+absolute output amplitudes is at most $\sqrt N f_k$. For a
+specified output, fix one flipped spin. It must be the image
+of one of the $k+1$ vertices, so its amplitude is at most
+$(k+1)f_k/\sqrt N$. Taking the geometric mean proves the
+first estimate in \eqref{experiment:series}. The input
+$(2Q/\sqrt N)\Omega$ has equal amplitude modulus $1/\sqrt N$
+on single flips and vanishes elsewhere, proving the second.
+
+\begin{proof}[Completion of Theorem~\ref{experiment:finite-gain}]
+The derivative of the measured spin at zero is
+$\dot Y=\sum_{ij} W_{ij}z_i x_j$. Thus $B'(0)=b/2$ and
+the coefficient of first order in the normalized spin left
+after projection off the two initial readings has norm $v/2$.
+The real slope $B$ is odd by complex conjugation. Hence
+\[
+     |B-bu/2|\le (F(u)-F(-u))/2-u/2 .
+\]
+For the second order differentiate once more using
+$\dot z_i=\sum_k W_{ik}(x_i y_k-y_i x_k)$ and
+$\dot x_j=-\sum_k W_{jk}z_j y_k$. Since
+$z_i\Omega=\ii y_i\Omega$ and $z_i y_i=-\ii x_i/2$, this gives
+\[
+ \ddot Y\Omega=
+    \tfrac14\sum_i\big((Wr)_i-r_i^2-q_i\big)y_i\Omega
+     +\sum_{\substack{i,j,k\\\text{distinct}}}
+                  W_{ij} W_{jk} y_i y_j y_k\Omega .
+\]
+The first array of coefficients before the factor $1/4$ has
+Euclidean norm at most $\sqrt N(2v+\sqrt f)$.
+Use $Wr-r^2=(W-\diag r)(r-b\one)$ and $q_i\le1$.
+For the triple sum there are at most six orderings of each
+orthogonal output, and $\sum_{ijk}W_{ij}^2W_{jk}^2=
+\sum_j q_j^2\le N f$. The one-flip and three-flip outputs
+are orthogonal. Consequently
+\[
+ \op{Y_2\Omega}\le\tfrac18\sqrt{(2v+\sqrt f)^2+6 f}.
+\]
+The normalized residual in Theorem~\ref{question:score} at
+$p=1$ is exactly $\sqrt{D-M^2}$. Orthogonal projection can
+only decrease the remaining coefficient norms. At $u=1/2$
+the tail of \eqref{experiment:series} for these norms is at most
+\[
+   \sum_{k\ge3}\frac{k+5}4 f_k u^k
+       =\tfrac14(u\partial_u+5)
+                    (F(u)-1-u/2-3u^2/8)<0.090 .
+\]
+Here $\sqrt{k+1}\le(k+5)/4$. At the same point
+$(F(u)-F(-u))/2-u/2<0.032$ and $2\sinh^2(u/4)<0.032$,
+for example by Taylor expansion through degree eight with
+the next-term bounds at arguments at most $1/4$. Together
+with \eqref{experiment:depletion} these prove
+\eqref{experiment:numbers}.
+\end{proof}
+
+The calculation also determines how spatial structure first
+affects the optimum. For $u\downarrow0$ with $b$ bounded away
+from zero, uniformly in the size,
+\begin{equation}\label{experiment:initial}
+       \sqcost=1-\tfrac12 b u+\tfrac18(b^2+v^2+f)u^2+O(u^3).
+\end{equation}
+Indeed $M=1-f u^2/8+O(u^4)$ from the probability of a
+two-spin flip at first order in the state. This expansion is
+uniform by the same single-root series for $X$ and its even
+parity in time. Also $D=M^2+v^2 u^2/4+O(u^3)$ by the first
+projection above. Insert these and $B=b u/2+O(u^3)$ in the
+smaller covariance eigenvalue. In particular the second-order
+cost includes separate contributions from variation between
+the rows and concentration within the rows.

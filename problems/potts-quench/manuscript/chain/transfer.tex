@@ -1,0 +1,81 @@
+Use the critical Hamiltonian on a periodic ring of $N$ sites,
+\[
+ H_N=-\sum_{j\in\Z/N}\big(q\one_{\{c_j=c_{j+1}\}}+
+                   q|+\rangle_j\langle+|-2\big),
+ \qquad |+\rangle=q^{-1/2}\sum_c|c\rangle,\qquad q=2,3,4 .
+\]
+Let $E_{0,N}$ denote its least eigenvalue and $S|a\rangle=|(a_{i+1})_i\rangle$ the shift. Put
+\[
+ 2\cos\lambda=\sqrt q,\qquad
+ h=\frac{\lambda}{\sqrt q\sin\lambda},\qquad v=\frac{\pi}{2h},
+ \qquad
+ a(s)=\frac{\sin(\lambda(1-s))}{\sin\lambda},\qquad
+ r(s)=\frac{a(1-s)}{\sqrt q\,a(s)} .
+\]
+Use continuous values at $\lambda=0$. For the Potts transfer define
+\begin{equation}\label{eq:T}
+ T_N(s)_{b,a}=\prod_{i\in\Z/N}
+  \big(\delta_{a_i b_i}+r(s)\big)
+  \big(1+q r(s)\delta_{a_{i+1}b_i}\big),\qquad
+ \widehat T_N(s)=a(s)^{2N}T_N(s).
+\end{equation}
+The hatted matrix is entire. We first check commutation, since we will differentiate and change the angle on a single eigenvector. Take $0<s\le s+t<1$. Put $u=r(s)$, $u'=r(s+t)$ and $d=r(t)$. The addition formula gives $u'=u+d(1+qu+quu')$, including at $q=4$ by continuity. With $J$ the matrix of ones on colours and $e_a$ a basis vector put
+\[
+ X_{ab}(u,u')=e_a+u\one+qu'(u+\delta_{ab})e_b ,
+\]
+where $\one$ here is the vector of ones. Then
+\[
+ (I+dJ)X_{ab}(u,u')=(1+qd\delta_{ab})X_{ab}(u',u)
+\]
+by considering $a=b$ and $a\ne b$. In the $(c,a)$ entry of $T_N(s+t)T_N(s)$ the independent summation over the intermediate colour at site $i$ contributes
+$X_{a_i c_{i-1}}(u,u')^{\mathsf T} X_{c_i a_{i+1}}(u',u)$.
+Moving the symmetric matrix $I+dJ$ from one side to the other exchanges the primes. The factors $1+qd\delta_{a_i c_{i-1}}$ cancel around the ring. This proves commutation.
+
+Transposition exchanges the two bonds up to the shift $S$ because $q r(s)r(1-s)=1$. Differentiation at zero gives $T_N'(0)=h(2N-H_N)$, so the rows commute with $H_N$ as well. In full normalization the identities read
+\begin{align}
+ \widehat T_N(0)&=I,\qquad
+ \widehat T_N(1-\bar s)=S\widehat T_N(s)^*,\notag\\
+ \widehat T_N'(0)&=-2N\lambda\cot\lambda+h(2N-H_N).
+ \label{eq:ends}
+\end{align}
+Translation invariance now gives commuting normal matrices for real angles. They have a common orthonormal eigenbasis, which still diagonalizes the hatted rows for complex angles by analyticity of the off-diagonal entries. For $0<s<1$ the row has strictly positive entries. Its unit positive Perron vector is the ground vector $\Omega_N$ because it is an eigenvector of $H_N$ and the transverse field connects all colour configurations. In particular the ground state is simple.
+
+Write $\Lambda_\chi(s)$ for the eigenvalue of $T_N(s)$ on a simultaneous eigenvector $\chi$, and use $\Omega$ as subscript for the vacuum. For the two-row transfer use
+\[
+ A_N(s)=S^{-1}\big(T_N(s)/\Lambda_\Omega(s)\big)^2 .
+\]
+At $s=1/2$ this is positive semidefinite and propagates by a pair of diagonal steps of the square lattice. Let $A_\chi$ denote its eigenvalue and put
+\[
+ S\chi=e^{ip}\chi,\quad -\pi<p\le\pi,\qquad
+ e=(E_\chi-E_{0,N})/v,\qquad d=-\log A_\chi(1/2),
+\]
+allowing $d=+\infty$.
+
+\begin{theorem}[Finite rings]\label{thm:ring}\leanmark{Lean}{thm:ring}
+For every $N\ge1$ the energy at each momentum obeys
+\begin{equation}\label{eq:speed}
+ H_N-E_{0,N}\ \ge\ v|I-S|-\frac{v(q-1)}{2N} .
+\end{equation}
+Write $e_\infty$ for the bulk ground energy per site. Then
+\begin{equation}\label{eq:insert}
+ 0\le Ne_\infty-E_{0,N}\le\frac{v(q-1)}{2N},
+ \qquad
+ 0\le E_{0,N+1}-E_{0,N}-e_\infty\le\frac{9v(q-1)}{2N^2}
+ \quad(N\ge2).
+\end{equation}
+Fix a height $B\ge0$. For
+\[
+   a_*=\min\{e,1-A_\chi(1/2)\},\qquad m=\max\{1/N,a_*\}
+\]
+sufficiently small (depending on $B$), $A_\chi(1/2)>0$ and
+\begin{equation}\label{eq:cubic}
+ |d-e|\le C m^3,\qquad
+ \log A_\chi(s)=-e\sin(\pi s)-ip\cos(\pi s)+O_B(m^3).
+\end{equation}
+The logarithm is real at the centre. The bound holds for $0\le\Re s\le1$, $|\Im s|\le B$, also after any fixed number of derivatives, with a constant that may depend on the order. For all $N,l\ge1$ we have
+\begin{equation}\label{eq:square}
+ \big\|A_N(1/2)^l-e^{-l(H_N-E_{0,N})/v}\big\|
+       \le C\big(l^{-2}+l/N^3\big).
+\end{equation}
+In particular the comparison costs $O(N^{-2})$ for $l$ comparable to $N$.
+\end{theorem}

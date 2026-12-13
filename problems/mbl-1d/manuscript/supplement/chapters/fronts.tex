@@ -1,0 +1,720 @@
+\chapter{How far does a spin influence its neighbors?}\label{ch:fronts}
+
+We can now follow the evolution of a chain which has both a complete set of localized conserved spins and dephasing over unbounded distances. The Hamiltonian has fixed nonzero couplings between neighbors. The special assumption will be on the probability of a very large field. It supplies a scale for the time it takes a signal to propagate.
+
+In Chapter~\ref{ch:heavy} we obtained an upper bound on this scale of propagation by finding sites at which the field was large enough to interrupt transmission. A lower bound presents a different problem. We must find a way for the spins \emph{between} two such sites to affect each other. We will use quantitative separation of their transition frequencies. The argument has to retain this separation even when an arbitrarily large exterior is attached, since a time average in a fixed interval alone would tell us little about an infinite system.
+
+\section{A growth law at fixed interaction strength}\label{sec:frontlaw}
+
+Consider the spin-half systems
+\begin{align}
+ H_\Lambda&=\sum_{i\in\Lambda}(h_i Z_i+g_i X_i)
+                    +\sum_{i,i+1\in\Lambda} J_i Z_i Z_{i+1},
+                                                     \label{frontising}\\
+ H_\Lambda&=\sum_{i\in\Lambda}h_i Z_i+
+     \sum_{i,i+1\in\Lambda}\left(
+       J_i Z_i Z_{i+1}+\tfrac{g_i}2(X_i X_{i+1}+Y_i Y_{i+1})\right).
+                                                     \label{frontexchange}
+\end{align}
+We use open ends. Take any fixed real coefficients satisfying $0<\kappa_0\le |g_i|,|J_i|\le K$. In particular their magnitudes and signs may vary throughout the chain. The model \eqref{frontexchange} includes equal nonzero coefficients of the three Pauli products. The independent longitudinal fields satisfy the interval bound \eqref{heavylaw} and, for some $0<p<1$ and all sufficiently large $u$,
+\begin{equation}\label{frontlaw}
+    c u^{-p}\le \Prob\{\log\log(3+|h_i|)>u\}\le C u^{-p}.
+\end{equation}
+The constants are uniform in $i$. No translation symmetry of the laws is required. For example add an independent bounded variable with bounded density to $\exp(\exp(W_i))$ with $\Prob(W_i>u)=u^{-p}$ for $u\ge1$.
+
+Set $u(T)=\log\log T$ for $T>e^e$. For a unitary $U_\Lambda(t)=e^{-itH_\Lambda}$ consider entropies at a fixed cut, say after site zero. We use either of two initial states.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item At each site take an independent Haar unit vector, independently of the disorder. Use their tensor product restricted to the interval.
+\item At each site take a maximally entangled state of the spin and a passive copy. Evolve only the original system and group each copy with its spin. This measures the entanglement of the propagator as in \eqref{choispread}.
+\end{enumerate}
+Write $S_s^\Lambda(t)$ for the entropy of order $s$ at the cut, including the conventions for $s=1,\infty$.
+
+\begin{theorem}[Localization and spreading in the same chain]\label{th:front}
+For \eqref{frontising} or \eqref{frontexchange} with \eqref{frontlaw} the following hold almost surely, at every fixed cut and its translates.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is a complete localized diagonalization in both directions and a uniform area law over all eigenstates as in Theorem~\ref{th:heavyfull}. Every longitudinal spin has strictly positive time-averaged memory, and the net energy transferred across the cut is bounded for all times as in Corollary~\ref{cor:heavyenergy}. For weak nondiagonal terms the near-unit estimate \eqref{heavyweak} holds.
+\item On the line, for every $0<\epsilon<p$,
+\begin{equation}\label{frontcomm}
+ \lim_{T\to\infty}
+ \sup_{\substack{|i|,|j|\le u(T)^{p-\epsilon}\\i\ne j}}
+   \left\|\frac1T\int_0^T [\tau_t(Y_i),Y_j]^*[\tau_t(Y_i),Y_j]\,dt
+                        -2\one\right\|=0 .
+\end{equation}
+The convergence is uniform in all finite intervals containing $[-u(T)^p,u(T)^p]\cap\Z$. Conversely, for $X,Y$ contractions on opposite sides at distances at least $u(T)^{p+\epsilon}$ from the cut,
+\begin{equation}\label{frontupper}
+                   \sup_{|t|\le T}\norm{[\tau_t(X),Y]}=o(1)
+\end{equation}
+uniformly in these contractions and volumes. For exchange \eqref{frontcomm} holds also with Pauli $X$ in place of Pauli $Y$.
+\item For both choices of input, for every $0<\epsilon<p$, with $u=u(T)$, almost surely for all sufficiently large $T$,
+\begin{align}
+  &\sup_{\Lambda,\ |t|\le T} S_{1/2}^\Lambda(t)
+                              \le u^{p+\epsilon}, \label{frontentup}\\
+  &\sup_{\Lambda\supset[-u^p,u^p]\cap\Z}
+       \frac1T\left|\left\{t\in[0,T]:
+                       S_\infty^\Lambda(t)<u^{p-\epsilon}\right\}\right|
+                       \le \exp(-u^{p-\epsilon}). \label{frontentlow}
+\end{align}
+Both estimates include the infinite line, with entropy defined by the limit at each fixed time. In particular, on the line or in intervals as in \eqref{frontentlow}, for a time sampled uniformly in $[0,T]$ the logarithm of the entropy divided by $\log\log\log T$ converges in probability to $p$, for all orders from $1/2$ to $\infty$. The order can be chosen after sampling the time.
+\end{enumerate}
+\end{theorem}
+
+Here the volume for the lower estimate can be fixed as a function of $T$ before sampling the time. The estimate is uniform in that choice. It does not require a common exceptional set of times for all possible volumes. The tail \eqref{frontlaw} has infinite mean even for $\log(2+|h_i|)$. Thus the growth scale in the theorem is specific to very broad fields. It differs from the logarithmic scale suggested by exponentially decaying interactions between conserved spins.
+
+Part \textup{(i)} follows immediately from Chapter~\ref{ch:heavy}, since \eqref{frontlaw} implies the second block bound of \eqref{heavytails} for $d=1$. The upper estimates follow from Theorem~\ref{th:heavycone} with $1/a$ strictly between $p$ and $p+\epsilon$. We turn to the lower estimates.
+
+\section{Transition frequencies in a finite interval}\label{sec:frontpoly}
+
+For $N$ energy levels define the separation of distinct pair sums by
+\begin{equation}\label{frontgap}
+   \delta_2=\min_{\{a,b\}\ne\{c,d\}}
+                    |E_a+E_b-E_c-E_d|
+\end{equation}
+using unordered pairs with repetition. In a chain of $n$ spins, $N=2^n$. The minimum here does not ignore accidental equalities. For an interval $I$ let $H_I^{z,w}$ have fixed exterior spins $z,w\in\{1,-1\}$ at the adjacent sites, with the same convention as in Chapter~\ref{ch:heavy}. These boundary conditions add only longitudinal shifts.
+
+\begin{lemma}[A quantitative test in a large field window]\label{lem:frontpoly}
+Let $v\ge C_1 n$ with $C_1$ sufficiently large. For an interval $I$ of $n$ sites one may relax the lower bound on the couplings to $|g_i|,|J_i|\ge\exp(-e^v)$ inside $I$. The exterior bonds need only satisfy the upper bound, and the tail \eqref{frontlaw} is unnecessary. Under \eqref{heavylaw}, which can be conditional on all other fields with the couplings fixed, the probability of
+\begin{equation}\label{frontsmall}
+  \max_{i\in I}|h_i|\le \exp(e^v),\qquad
+  \min_{z,w}\delta_2(H_I^{z,w})<\exp(-e^{2v})
+\end{equation}
+is at most $C\exp(-e^{c v})$.
+\end{lemma}
+
+\begin{proof}
+Fix the boundary values. Form the product $P$ of the signed differences in \eqref{frontgap} over all \emph{ordered} choices of two different unordered pairs. This is a symmetric polynomial with integer coefficients in the levels, of degree $m\le N^4$. It is therefore a polynomial of total degree at most $m$ in the matrix entries, by the fundamental theorem of symmetric polynomials with the usual weights of the elementary symmetric functions. In particular it is a polynomial in the fields. To show that this polynomial is nontrivial and bound its size, let $a_0$ be the maximum of zero and $-\log|b|$ over the coefficients $b=g_i,J_i$ inside $I$, so $a_0\le e^v$. We will prove in Proposition~\ref{prop:frontwitness} that there is a field vector $y$ with
+\begin{equation}\label{frontwitness}
+        \max_i |y_i|\le\exp(C_2(n+a_0)),\qquad
+        |P(y)|\ge\exp\!\big(-(1+a_0)e^{C_2 n}\big).
+\end{equation}
+This is where the interaction between every pair of neighbors matters.
+
+On \eqref{frontsmall} for these boundary values,
+\[
+      |P(h)|\le \exp(-e^{2v})\big(C n\exp(e^v)\big)^m
+                         \le\exp(-e^{2v}/2).
+\]
+If at $h$ all inequalities
+\[
+       |\partial^{\alpha+e_i}P(h)|\le L|\partial^\alpha P(h)|,
+       \qquad |\alpha|<m,\qquad L=\exp(e^{3v/2})
+\]
+hold, Taylor expansion at $h$ bounds $|P(y)|$ by
+$|P(h)|(1+n L(\max_i|y_i|+\exp(e^v)))^m$. This contradicts \eqref{frontwitness} for $C_1$ sufficiently large. For fixed other fields a failed inequality places $h_i$ within $m/L$ of a root of the one-variable polynomial $\partial^\alpha P$, exactly as in Lemma~\ref{lem:heavygap}. There are at most $n(m+1)^n$ inequalities. The interval bound and the four boundary choices give the result. The upper cutoff on the fields was used to estimate the polynomial, without conditioning the law on that cutoff.
+\end{proof}
+
+For fixed $\kappa_0>0$ this argument uses only $v\ge C_1 n$. It also gives the theorem for random couplings independent of the fields with a common upper bound and $\Prob(|b|<r)\le C r^\eta$ for some $\eta>0$ and all small $r$. Indeed on the candidate intervals below we sum the additional failure probability $C n\exp(-\eta e^v)$. There is no independence requirement among these couplings. This extension includes random transverse fields and random bonds with bounded densities.
+
+\section{A large-field test for arbitrary fixed couplings}\label{sec:frontwitness}
+
+It remains to exhibit a set of fields at which all the pair sums are well separated. A qualitative way to distinguish them was given in Chapter~\ref{ch:resonances}. Here we will need the size of a nonzero term in their expansion, even if some bonds are very weak.
+
+\begin{proposition}\label{prop:frontwitness}
+Suppose all the coefficients $g_i,J_i$ in \eqref{frontising} or \eqref{frontexchange} in the interval have moduli in $[e^{-a_0},K]$, with $a_0\ge0$. The constants below depend only on $K$ and an upper bound for any longitudinal shifts.
+In an interval of $n$ sites there are fields $h_i=R y_i$, with $1\le y_i\le2$ and
+\[
+              1\le R\le\exp(C(n+a_0)),
+\]
+for which, simultaneously for all the boundary choices,
+\[
+                  \delta_2\ge\exp(-C n(n+a_0)).
+\]
+Here we allow each of the four boundary conditions to add any fixed bounded longitudinal shifts. This proves \eqref{frontwitness}.
+\end{proposition}
+
+We scale the matrix by $t=1/R$, obtaining a diagonal field $\sum_i y_i Z_i$ and $t$ times the fixed terms.
+In the exchange case write $n_i=(1+Z_i)/2$ and omit a scalar, so the matrix has the form
+\begin{equation}\label{fwnum}
+     \sum_i z_i n_i+
+      t\left(\sum_i b_i n_i+\sum_{i=1}^{n-1}
+                      (U_i n_i n_{i+1}+g_i T_i)\right),
+    \qquad z_i=2y_i,\quad U_i=4J_i .
+\end{equation}
+Here $T_i$ swaps $10,01$ on the bond and vanishes on $00,11$, and the bounded $b_i$ include the shifts caused by the change of variables.
+Use distinct field energies at $t=0$ and label the analytic eigenvalues there by the product configurations.
+For a difference of two distinct pair sums of these scaled levels write $c_k(y)$ for its Taylor coefficient of order $k$.
+
+If the linear field parts do not cancel, $c_0$ already has a first derivative of modulus at least one.
+If they cancel, then, up to overall sign, the difference has the form
+\begin{equation}\label{fwrect}
+           E_\sigma-E_{\sigma^A}-E_{\sigma^B}
+                                     +E_{\sigma^{A\cup B}}
+\end{equation}
+for two nonempty disjoint sets $A,B$, with superscripts denoting spin flips.
+Indeed every spin on which the first two configurations summed with positive sign agree must be unchanged in the negative pair.
+Elsewhere exactly one of the negative pair differs from the chosen $\sigma$.
+An empty set would give identical unordered pairs.
+
+We choose $y_i$ in the respective intervals
+\begin{equation}\label{fwwindows}
+              [1+(i-1)/n,\ 1+(i-1)/n+1/(3n)] .
+\end{equation}
+For each difference we will find $k\le3n$ and a product of at most $n$ first derivatives, each in a coordinate direction or a sum of distinct coordinate directions, for which
+\begin{equation}\label{fwderiv}
+            |\partial_{v_1}\cdots\partial_{v_m}c_k(y)|
+                               \ge \exp(-C n(\log(2n)+a_0))
+\end{equation}
+at every point of these intervals with distinct field energies.
+A product of zero derivatives is allowed.
+The derivatives and the order may depend on the particular difference and the couplings.
+
+\subsection{Transverse Ising interactions}
+
+Use the spin values $\sigma_i=\pm1$.
+Temporarily regard the transverse coefficients and all bond coefficients as independent expansion variables.
+A positive-order Taylor monomial in the eigenvalue labeled by $\sigma$ depends only on spins on its support.
+If a bond between two parts of this support is missing from the monomial, the coefficient vanishes.
+Indeed one may set all absent variables to zero, after which the two systems are independent and the energy is additive.
+If two consecutive bonds occur in a nonzero monomial, the transverse coefficient at their common spin must occur as well.
+Otherwise that spin is fixed in the diagonal basis, and the two sides are again additive for the given label.
+Each transverse coefficient occurs to an even power by conjugating at that site by $Z_i$.
+These arguments also allow independent longitudinal shifts.
+
+Let $d$ be the distance between $A$ and $B$.
+First take $d\ge2$.
+For a monomial to contribute to \eqref{fwrect}, its support must meet both sets.
+Thus it must use at least $d$ bonds and two transverse factors at each of at least $d-1$ intervening sites.
+At order $3d-2$ the only possibilities are intervals $[a,b]$ with $b-a=d$, one end in each of $A,B$.
+Each bond occurs once and each interior transverse factor twice.
+No interior spin belongs to $A\cup B$ by minimality of $d$.
+
+To compute this coefficient leave the transverse fields $\lambda_i$ in place while differentiating in the bonds, once in each bond at zero.
+At an isolated site the expectation of $Z_i$ is
+\[
+                 m_i=\frac{\sigma_i y_i}{(y_i^2+\lambda_i^2)^{1/2}} .
+\]
+Differentiating in the first bond at zero gives $m_a$ times the derivative of the remaining energy in $y_{a+1}$, by factorization across the missing bond and the eigenvalue derivative formula.
+Successive differentiation to the right gives
+\[
+                      m_a m_b\prod_{a<i<b}\partial_{y_i} m_i .
+\]
+Since $\partial_{y_i}m_i=\sigma_i\lambda_i^2/(y_i^2+\lambda_i^2)^{3/2}$, the coefficient of \eqref{fwrect} at this order is
+\[
+             4\sum_{[a,b]}
+                 \left(\prod_{i=a}^b\sigma_i\right)
+                 \left(\prod_{i=a}^{b-1} J_i\right)
+                 \left(\prod_{a<i<b}\frac{g_i^2}{y_i^3}\right).
+\]
+The derivative in $y_{a+1}$ for the leftmost such interval detects its summand alone and proves \eqref{fwderiv}.
+
+For $d=1$ the bare bond contributions could cancel.
+At order three the only terms that involve both sets come from two transverse factors at one site and one bond incident on that site.
+Their coefficients follow from expanding the single-spin energy with the fields of the diagonal neighbors included.
+Explicitly, with the sum over bonds joining $A$ to $B$,
+\[
+                c_3=-2\sum_{i,i+1} J_i\sigma_i\sigma_{i+1}
+                      \left(\frac{g_i^2}{y_i^2}
+                              +\frac{g_{i+1}^2}{y_{i+1}^2}\right).
+\]
+The leftmost site of these bonds belongs to just one of them, proving \eqref{fwderiv} also here.
+
+
+\subsection{Selecting hopping terms by a field change}
+
+We prove \eqref{fwderiv} for \eqref{fwnum}.
+Take the rectangular difference \eqref{fwrect} of the classical values of $n_a n_b$, $a\ne b$, and denote the resulting symmetric array by $L_{ab}$.
+Its entries are zero except between $A$ and $B$, where they are signs.
+For $n=2$ the coefficient $c_1=U_1 L_{12}$ suffices.
+There is no rectangle for $n=1$.
+
+Take a nonempty set $S$ of bonds and let
+\[
+       D_j=\sum_{i\le j}\partial_{z_i},\qquad D_S=\prod_{j\in S}D_j .
+\]
+In the Taylor expansion in the separate interaction parameters, any positive-order term missing the hopping across bond $j$ is annihilated by $D_j$.
+Indeed with that hopping zero the particle number on $[1,j]$ is conserved, and adding a common field to that interval just translates each energy by the corresponding integer times the shift.
+Each hopping occurs to an even power, by conjugation by the parity of that same number.
+At order $2|S|+1$, after applying $D_S$, the surviving terms therefore have exactly two hoppings at each $j\in S$ and one diagonal term.
+
+We give a formula for them using a one-particle matrix with diagonal $z_i$ and independent hopping variables $r_j$ on $S$, zero elsewhere.
+Use normalized real eigenvectors $u_a$ labeled by their sites at zero hopping.
+In each particle sector with no diagonal interaction, a many-body eigenvector is the wedge of the occupied modes.
+In fact in the increasingly ordered exterior basis every hop to a vacant neighbor has positive sign since it crosses no occupied site.
+The expectation of $n_i$ is the sum of $u_a(i)^2$ over the occupied modes.
+The expectation of $n_i n_{i+1}$ is the sum over occupied pairs $a<b$ of
+\[
+                  \left(u_a(i)u_b(i+1)-u_a(i+1)u_b(i)\right)^2 .
+\]
+This follows by contracting the wedge successively with the two site vectors and summing the squares on the remaining orthonormal wedges.
+Consequently the one-site shifts give zero in the rectangular difference, and first-order differentiation in the diagonal terms gives
+\[
+        F(r,z)=\sum_{i=1}^{n-1} U_i\sum_{a<b} L_{ab}
+                    \left(u_a(i)u_b(i+1)-u_a(i+1)u_b(i)\right)^2 .
+\]
+With $[r_S^2]$ denoting the coefficient of $\prod_{j\in S}r_j^2$, the preceding selection gives
+\begin{equation}\label{fwselect}
+       D_S c_{2|S|+1}=\left(\prod_{j\in S}g_j^2\right)
+                                         D_S [r_S^2] F .
+\end{equation}
+The corresponding derivatives in $y$ multiply the left side by $2^{|S|}$.
+
+For a connected hopping interval $[l,b]$ with $l<b$, set $S=[l,b-1]$, $d_j=z_b-z_j$ and $\Pi=\prod_{j=l}^{b-1}d_j^{-2}$.
+The eigenvalue $\lambda_b$ of the one-particle matrix satisfies
+\begin{equation}\label{fwpath}
+       [r_S^2]\lambda_b=d_l \Pi,\qquad
+       [r_S^2]u_b(k)^2=
+       \begin{cases}
+          \Pi & (k=l),\\
+          2d_l\Pi/d_k &(l<k<b).
+       \end{cases}
+\end{equation}
+Indeed eliminating $[l,b-1]$ gives $\lambda_b=z_b+r_{b-1}^2 G_{b-1,b-1}(\lambda_b)$, with $G$ the resolvent of that subinterval in the convention $(z-H)^{-1}$.
+We can set the argument equal to $z_b$ at the indicated order since its correction brings a second factor $r_{b-1}^2$.
+The inverse series now uses the unique walk to $l$ and back crossing every internal bond twice.
+This gives $d_l\Pi$, and differentiation in $z_k$ proves the remaining formulas.
+Applying $D_S$ to $\Pi$ gives a positive number at least $4^{-(b-l)}$.
+Every nonzero term in the product rule is positive, and one can apply $D_j$ to the factor indexed by $j$ for all $j$, using $0<z_b-z_j\le2$.
+
+\subsection{Two separated hopping intervals}
+
+Suppose first that for some $i$ the numbers
+\[
+                       L_{iv}-L_{i+1,v}=:a_v,\qquad v\ge i+2
+\]
+are not all equal.
+Take $b$ minimal with $a_b\ne a_{i+2}$ and take $S=\{i\}\cup[i+2,b-1]$.
+The two hopping intervals $[i,i+1]$ and $[i+2,b]$ are disjoint.
+For a term to use hopping variables in both, it must come from their joining interaction $U_{i+1}$.
+Since the modes are on separate intervals, the contribution of this interaction to $F$ is
+\[
+                  U_{i+1}\sum_{a=i}^{i+1}\sum_{v=i+2}^b
+                           L_{av} u_a(i+1)^2 u_v(i+2)^2 .
+\]
+Taking the $r_i^2$ coefficient replaces the first two rows by their difference divided by $(z_{i+1}-z_i)^2$, by \eqref{fwpath} and orthogonality.
+The remaining sum of squares with coefficients $a_v$ is
+$a_{i+2}+(a_b-a_{i+2})u_b(i+2)^2$.
+Therefore
+\[
+          [r_S^2] F
+             =\frac{U_{i+1}(a_b-a_{i+2})}{(z_{i+1}-z_i)^2}
+                         \prod_{j=i+2}^{b-1}(z_b-z_j)^{-2}.
+\]
+Since $D_j$ for $j\ge i+2$ leaves the first denominator unchanged, the bound after \eqref{fwpath} gives \eqref{fwderiv} by \eqref{fwselect}.
+
+
+\subsection{One hopping interval}
+
+In the remaining case each adjacent row difference is constant to the right of the two rows.
+It follows that for $i<j$
+\[
+       L_{ij}=p_i+q_j,\qquad
+               p_i=L_{in},\qquad q_j=L_{1j}-L_{1n}.
+\]
+Indeed telescope the row differences to row one using the last column.
+Extend the lists by $p_n=p_{n-1}$ and $q_1=q_2$.
+Since $n\ge3$, the array is not constant, as a nonempty set of pairs between two disjoint sets cannot be all pairs.
+Let $b$ be the first site where $p_b$ or $q_b$ differs from its initial value, and write
+\[
+                       P=p_b-p_1,\qquad Q=q_b-q_1 .
+\]
+These are integers not both zero.
+
+For any $l<b$ take $S=[l,b-1]$.
+Up to terms independent of $r$, the same function $F$ is
+\begin{equation}\label{fwweights}
+         \sum_{k=l}^b w_k u_b(k)^2,\qquad
+      w_k=Q(U_{k-1}+U_k)\ (k<b),\quad
+      w_b=Q U_{b-1}+P U_b,
+      \qquad U_0=U_n=0 .
+\end{equation}
+To see this, every pair of modes in $[l,b]$ has the same coefficient except for pairs involving $b$, for which the excess is $Q$.
+On an internal bond the sum of the squared two-site determinants over pairs involving $b$ is $u_b(k)^2+u_b(k+1)^2$ by orthogonality.
+The bond to the left, when present, contributes $Q U_{l-1}u_b(l)^2$ beyond a constant.
+The one to the right contributes $P U_b u_b(b)^2$ because now $b$ is the smaller mode index.
+This proves \eqref{fwweights}.
+
+Some $k<b$ has $|w_k-w_b|\ge c e^{-a_0}$ uniformly in $n$.
+For $Q\ne0$ we have $b\ge3$ and $w_2-w_1=Q U_2$.
+For $Q=0$ we have $b<n$ and $w_b=P U_b\ne0$, with the previous weights zero.
+We allow the other differences to be arbitrarily small.
+For $l<k<b$, applying $D_S$ to the last coefficient in \eqref{fwpath} gives at most $C n^2 D_S\Pi$.
+Indeed for any term in the expanded derivative with $\nu_j$ derivatives in $z_j$, its ratio to the corresponding positive term for $\Pi$ is
+\[
+                   \frac{d_l}{d_k}\frac{\nu_k+2}{\nu_l+1}
+                              \le Cn^2
+\]
+by \eqref{fwwindows}.
+Take $H=C' n^3$ with $C'$ large and choose $l<b$ maximizing $H^l|w_l-w_b|$.
+Then $|w_l-w_b|\ge c e^{-a_0}H^{-n}$, and the later differences are at most $H^{-1}|w_l-w_b|$.
+Subtract the common weight $w_b$ in \eqref{fwweights}, which changes only a constant.
+The later terms now cost less than half of the $l$ term in $D_S[r_S^2]F$.
+Since $D_S\Pi\ge4^{-n}$, this proves \eqref{fwderiv} using \eqref{fwselect}.
+
+\subsection{Choosing a common field vector}
+
+We record the elementary estimate used to convert the derivative bounds into a single choice of parameters.
+If a real function on an interval has $m$th derivative of modulus at least $\lambda>0$ there, $m\ge1$, the length of the set of points where its modulus is at most $\delta$ is bounded by
+\[
+                             C m(\delta/\lambda)^{1/m}.
+\]
+Indeed if the set has length $p>0$, one can choose $m+1$ points of it at pairwise distances at least $p/(3m)$, by removing intervals around previously chosen points.
+Their divided difference of order $m$ is bounded above by
+$\delta(3m/p)^m 2^m/m!$ and below by $\lambda/m!$ by the mean value theorem.
+The same interpolation shows that a polynomial of degree at most $m$ on $[1,2]$ with some coefficient of modulus at least $\lambda$ satisfies the same sublevel bound.
+For that assertion bound each coefficient of a Lagrange numerator by $3^m$ and use the same separated points.
+
+Each $c_k$ for $k\le3n$ is rational in $y$, with numerator and denominator degrees at most $e^{C n}$.
+For example, expand the resolvent on a contour around the indicated unperturbed field energy, multiply by the spectral variable and integrate the trace.
+At order $k$ the terms have $k+1$ diagonal resolvents.
+In taking residues one can use as a common denominator the product of the nonzero field differences from the indicated energy, each raised to $2k+2$.
+There are at most $2^n$ such factors per label.
+After restriction to a line the derivatives through order $n$ have the same type of degree bound.
+All coefficients are real at real fields.
+
+Sample the $y_i$ independently and uniformly from \eqref{fwwindows}.
+In \eqref{fwderiv} with $m>0$, polarization gives at every allowed point one direction $v$ among the at most $2^m$ sums of sublists of the $v_j$ for which
+\[
+                 |\partial_v^m c_k|
+                         \ge 2^{-m}\exp(-C n(\log(2n)+a_0)).
+\]
+Indeed the alternating sum of powers of the directional derivatives of these sums is $m!$ times the mixed derivative.
+The nonzero directions have integer components bounded by $n$ in absolute value.
+Fix one and parametrize its lines by $y_a$ with $|v_a|$ maximal, keeping the $y_i-(v_i/v_a)y_a$, $i\ne a$, fixed.
+The derivative in this parameter has an extra factor $v_a^{-m}$ at order $m$.
+Apart from a null set of lines, there are at most $e^{C n}$ intervals on which this last derivative has the required lower bound in modulus.
+Indeed split at poles, field ties, and roots for equality to either threshold, ignoring identically zero polynomials.
+The transformation has unit absolute Jacobian and the other parameters each range over an interval of length at most $2/(3n)$.
+
+Apply the sublevel estimate on these intervals and sum over directions.
+The sampling density $(3n)^n$ times the volume bound $(2/(3n))^{n-1}$ is at most $e^{Cn}$. Thus the probability of $|c_k|<\exp(-C_3 n(n+a_0))$ is smaller than $100^{-n}/10$ by taking $C_3$ sufficiently large.
+When $m=0$ the claim follows directly from \eqref{fwderiv}.
+There are at most $16^n$ comparisons for each boundary condition.
+By a further union bound we can simultaneously arrange that all distinct field energies are separated by at least $e^{-C_4 n}$.
+Indeed each difference has a coefficient of modulus at least one, and each coordinate density is at most $3n$.
+This fixes one $y$ for which all the indicated Taylor coefficients have the stated lower bounds.
+
+
+It remains to choose one value of $t$.
+At the fields just fixed all scaled eigenvalues are analytic on $|t|\le\rho=e^{-C_5 n}$ and bounded by $C n$ there, by the initial separation and the bound $Cn$ on the norm of the perturbing matrix before multiplication by $t$.
+Take
+\[
+               s=\exp(-C_6(n+a_0)),\qquad t=s w,\qquad 1\le w\le2 .
+\]
+The Taylor polynomial of degree $6n$ of each difference in $w$ has some coefficient of modulus at least
+\[
+                  L_0=s^{3n}\exp(-C_3 n(n+a_0)).
+\]
+Write $\eta=\exp(-C_7 n^2)$.
+By the polynomial sublevel estimate, taking $C_7$ large enough makes the fraction of $w$ where a specified polynomial has modulus less than $\eta L_0$ smaller than $100^{-n}/10$.
+Take $C_6$ sufficiently large after $C_7$.
+The Taylor error is at most $C n(2s/\rho)^{6n+1}\le\eta L_0/2$ uniformly.
+After the union bound there is a common $w$ for which every difference is at least $\eta L_0/2$ in absolute value.
+Undoing the scaling only increases these separations.
+This proves Proposition~\ref{prop:frontwitness}, since the product in \eqref{frontwitness} has at most $16^n$ factors.
+
+\section{An interval which remains resolved inside any exterior}\label{sec:frontcore}
+
+We need a sequence of pairs of very large fields, with each pair dominating \emph{all} the fields between them. The intervals must be sufficiently close on a logarithmic scale that the previous pair still separates the dynamics when the next pair is used.
+
+\begin{lemma}[Nested intervals]\label{lem:frontsequence}
+Almost surely there are sequences $R_j\to\infty$, $v_j=R_j^{1/p}$, and sites $l_j<0<r_j$ with $I_j=(l_j,r_j)\cap\Z$, $n_j=|I_j|$, such that eventually
+\begin{align}
+ &R_j\le -l_j,r_j\le 1.1R_j,\quad R_{j+1}\ge 4 R_j,\quad
+             \frac{\log R_{j+1}}{\log R_j}\longrightarrow1,\label{frontsizes}\\
+ &\min(y_{l_j},y_{r_j})>8v_j,\qquad
+       \max_{\substack{|i|\le 2R_j\\i\ne l_j,r_j}}y_i\le v_j,
+                  \qquad y_i=\log\log(3+|h_i|),\label{frontrecords}\\
+ &\min_{z,w}\delta_2(H_{I_j}^{z,w})\ge \exp(-e^{2v_j}).\label{frontresolved}
+\end{align}
+In particular $R_{j+1}=o(v_j)$.
+\end{lemma}
+
+\begin{proof}
+Try the deterministic lengths $s_m=\lceil e^{m^2}\rceil$ with $v=s_m^{1/p}$. In the annulus $2s_{m-1}<|i|\le2s_m$ require a pair as in \eqref{frontrecords}, one on each side at the prescribed distances, and all the other heights at most $v$. This costs a probability bounded below uniformly. Indeed there are at least $c s_m^2$ mutually exclusive choices. For each choice, independence and \eqref{frontlaw} give a lower bound
+\[
+                  (c/s_m)^2(1-C/s_m)^{4s_m}.
+\]
+Different annuli are independent. For a sufficiently large $K$, the probability of no success from $m$ through $m+\lceil K\log m\rceil$ is summable in $m$. Also the probability of a height larger than $v$ in the inner region is at most $C s_{m-1}/s_m$, again summable. Thus eventually every successful trial gives \eqref{frontrecords} on the full region. By Lemma~\ref{lem:frontpoly} and a union bound over all candidate intervals, \eqref{frontresolved} holds at all sufficiently large successes. Take the successful lengths in order. The bound on gaps in $m$ gives \eqref{frontsizes}, proving the lemma.
+\end{proof}
+
+Write $\widehat I_j=[l_j-2,r_j+2]\cap\Z$. We give a description of a full eigenbasis valid uniformly for intervals containing $\widehat I_j$. A bound on the evolution up to a time depending on $v_j$ would be weaker here, since a later step must use all times \emph{above} a given scale.
+
+\begin{lemma}[An eigenbasis with a resolved interior]\label{lem:frontframe}
+Almost surely for all sufficiently large $j$, in every finite interval $\Lambda\supset\widehat I_j$ there are orthonormal bases $(L_b),(R_c)$ of the two exteriors of $I_j$, including $l_j$ in the left and $r_j$ in the right, and a unitary $V$ with
+\[
+                   \norm{V-\one}\le\epsilon_j,\qquad
+                             \epsilon_j=\exp(-e^{5v_j}).
+\]
+The bases have definite boundary labels $z_b,w_c$ at $l_j,r_j$. If $(\psi_a^{z,w})$ is an eigenbasis of the pinned interior with energies $E_a^{z,w}$, an eigenbasis in $\Lambda$ and its energies can be written
+\begin{align}
+       & V\big(L_b\otimes\psi_a^{z_b,w_c}\otimes R_c\big),
+                                                        \label{frontvec}\\
+       & E_b^{\rm left}+ E_a^{z_b,w_c}+ E_c^{\rm right}
+                    +e_{bac},\qquad |e_{bac}|\le\epsilon_j . \label{frontenergy}
+\end{align}
+In particular for fixed $b,c$ the corrected interior energies have separation of pair sums at least $\frac12\exp(-e^{2v_j})$.
+\end{lemma}
+
+\begin{proof}
+We first impose the following common event. For every sufficiently long interval containing zero, allow open or pinned ends, and delete the transitions at any one or two specified nonadjacent interior sites. Each resulting matrix has minimum gap at least $\exp(-e^{C_0 n})$ for $n$ the length of the interval. This follows almost surely from Lemma~\ref{lem:heavygap}, since there are only polynomially many choices at each length. All deleted matrices keep the original fields and uniformly bounded interaction norms per site. The tests are performed before choosing any of the sites by their fields.
+
+For a given $\Lambda$ list all eligible sites $l_k,r_k$, $k\ge j$, for which the two-site enlargement on that side fits in $\Lambda$. Both sites at level $j$ are eligible. Start with the largest eligible $k$, deleting the transitions at its one or two eligible sites. Recurse only in the interval containing zero. The detached pieces will need no further division. Proceed in decreasing order down to level $j$. At each step an end of the central interval is either an original end or is adjacent to a previously selected site with a fixed spin. All candidate enlargements fit whenever the corresponding step is to be used, by the spacing in \eqref{frontsizes}. In particular, when a larger site on one side does not fit, the procedure still allows all the larger sites that fit on the opposite side.
+
+At the step for $k$ the interval has length at most $C R_{k+1}$. In fact on either side the site of index $k+1$ has either already cut off the exterior there, or it did not fit with its enlargement. The estimate uses the size of the next interval even if the original volume is much larger.
+
+By \eqref{frontrecords} the one-site conditions \eqref{heavyblock} hold with $T=e^{7v_k}$ for the selected sites. In particular all required neighbors have modulus at most $\exp(e^{v_k})$. The rotation of \eqref{heavysplit} costs $Ce^{-T}$ and its residual error is at most $Ce^{-7T/8}$. The gap of the split matrix is at least
+$\exp(-e^{C C_0 R_{k+1}})$. Match the eigenvalues in increasing order and choose phases by positive overlap as in \eqref{heavyrot}. The energy errors and the norm distance from the identity of the unitary matching the split basis to the true basis are both bounded by
+\[
+ C\,
+          \exp(-7e^{7v_k}/8+e^{C C_0 R_{k+1}})
+                      \le\exp(-e^{6v_k})
+\]
+for all sufficiently large $k$. We used $R_{k+1}=o(v_k)$. The operator norm estimate uses \eqref{fullmatch} in the full interval at this step. These bounds hold for every choice of earlier boundary labels. Thus the changes of basis, controlled by the earlier labels, have the same norm bound. The operator norm errors add by telescoping, and the energy errors add along each branch. Summing over $k\ge j$ gives the bounds by $\epsilon_j$.
+
+To verify the form of the basis before these small rotations, condition at each step on the spins at the deleted sites. A detached piece on the left depends only on the successive left boundary spins and the original left end, by nearest-neighbor range. Choose the same basis for it for all right boundary data. Do the analogous thing on the right. Thus all left pieces and left boundary spins together give a single left basis, with orthogonality from either the labels themselves or a basis at fixed labels. Their energy contributions, including the fields of the deleted left spins, are functions of $b$ alone. The right contributions depend on $c$ alone. What remains is exactly $H_{I_j}^{z_b,w_c}$. This proves \eqref{frontvec} and \eqref{frontenergy}. The last assertion follows by subtracting at most $4\epsilon_j$ in \eqref{frontresolved}.
+\end{proof}
+
+
+\section{From interior dephasing to the infinite chain}\label{sec:frontproof}
+
+For fixed $b,c$ let $U_{bc}(t)$ be the unitary on the interior in the basis $\psi_a^{z_b,w_c}$ with phases given by \eqref{frontenergy}. Include the scalar part in these phases. In the basis of the two exteriors, the direct sum $\widetilde U(t)$ of the $U_{bc}(t)$ satisfies
+\begin{equation}\label{frontapprox}
+                          \norm{U_\Lambda(t)-\widetilde U(t)}
+                                    \le2\epsilon_j
+                                    \quad\text{for every }t.
+\end{equation}
+Indeed $U_\Lambda(t)=V\widetilde U(t)V^*$. It is essential to retain the energy corrections $e_{bac}$, however small.
+
+\subsection{A bound uniform in the number of frequencies}
+
+We first give a finite-time estimate that is useful independently of the chain. It controls the error in the average without counting all the frequencies.
+
+\begin{lemma}\label{lem:timeseparation}
+For a finite sum $x(t)=\sum_\lambda e^{it\lambda}v_\lambda$ in a Hilbert space, suppose distinct real frequencies have distance at least $\delta>0$. Then for a Hermitian contraction $B$ and every $T>0$,
+\begin{equation}\label{timeseparation}
+ \left|\frac1T\int_0^T \langle x(t),B x(t)\rangle\,dt
+       -\sum_\lambda\langle v_\lambda,Bv_\lambda\rangle\right|
+          \le \frac{17}{T\delta}\sum_\lambda\norm{v_\lambda}^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take $B=\one$ and put $r=1/\delta$. Average the integral in $t$ of $\norm{x(t+s)}^2$ for $s$ uniform in $[0,r]$. The interval $[-r,T]$ in $t$ gives an upper bound on the original integral, while $[0,T-r]$ gives a lower bound if $T\ge r$. The change of the constant term costs $r\sum\norm{v_\lambda}^2$ in either direction. A cross term is multiplied by a factor of modulus at most $4/(r|\lambda-\mu|^2)$, by integration in both variables. For each fixed frequency the sum of the inverse squared distances to the others is at most $2\sum_{k\ge1}(k\delta)^{-2}\le4/\delta^2$. Thus the cross terms cost at most $16r\sum\norm{v_\lambda}^2$, by $2ab\le a^2+b^2$. For $T<r$ the lower bound is automatic. Apply this estimate to the two sums with vectors $B_\pm^{1/2}v_\lambda$, where $B=B_+-B_-$ is the decomposition into positive and negative parts. The two masses add to at most $\sum\norm{v_\lambda}^2$.
+\end{proof}
+
+\subsection{A signal in operator norm}
+
+For the interior signs $A=Y_i,B=Y_{i'}$ every diagonal entry of $A,B$ in the indicated interior basis is zero. This follows by reality and simplicity, or by particle-number conservation for exchange, which works also for the Pauli $X$ signs. For each $b,c$ the proof of Theorem~\ref{th:otoc} gives the average $2\one$. A finite-time version is
+\begin{equation}\label{fronttime}
+ \left\|\frac1T\int_0^T K_{A,B}^{bc}(t)\,dt-2\one\right\|
+                   \le C \exp(e^{2v_j})/T .
+\end{equation}
+Indeed apply Lemma~\ref{lem:timeseparation} to $x(t)=A(t)x$ for any unit vector $x$ on the interior. The frequencies are distinct off-diagonal gaps, separated by the pair-sum bound of Lemma~\ref{lem:frontframe}. The coefficient for the gap indexed by $a,d$ is $A_{ad}x_d e_a$ in energy coordinates, and their squared norms sum to one. Their individual expectations of $B$ are zero. Taking the supremum of quadratic forms gives the norm bound for the average of $A(t)BA(t)$ and hence for $K_{A,B}^{bc}(t)-2\one$. The same estimate holds for the direct sum because $A,B$ act only on the interior. Passing to the actual dynamics costs at most $C\epsilon_j$ by \eqref{frontapprox}.
+
+Given $0<\epsilon<p$, take the last $j$ for which
+\[
+                         R_j\le u^{p-\epsilon/3},\qquad u=\log\log T .
+\]
+For all sufficiently large $T$, \eqref{frontsizes} implies
+\begin{equation}\label{frontchoose}
+      R_j\ge u^{p-2\epsilon/3},\qquad v_j=o(u),\qquad
+              \widehat I_j\subset [-u^p,u^p].
+\end{equation}
+Thus the measured spins in \eqref{frontcomm} belong to the interior. The right side of \eqref{fronttime} tends to zero since $T=\exp(e^u)$. This proves \eqref{frontcomm} in all the specified finite volumes and then on the line by fixed-time convergence.
+
+\subsection{The reduced purity in one pair of exterior states}
+
+We now need a finite-time estimate for entanglement. In any bipartite space let $\Phi(t)=\sum_a e^{-itE_a} v_a$ be as in Chapter~\ref{ch:entropy}. Let $\mathcal P(t)$ denote its reduced purity. If $\delta_2>0$, then
+\begin{equation}\label{frontpurity}
+ \frac1T\int_0^T\mathcal P(t)\,dt
+     \le \left(1+\frac{17}{T\delta_2}\right)
+                         (\tr\Omega_1^2+\tr\Omega_2^2).
+\end{equation}
+Indeed the reduced state on the first subsystem is itself a vector in the space of matrices with the unnormalized Hilbert--Schmidt norm, and the purity is its squared norm. Writing $M_a$ for the coefficient matrix of $v_a$, we have the constant coefficient $\Omega_1$ and the remaining coefficients $M_a M_b^*$, $a\ne b$, with frequencies $E_b-E_a$. All these frequencies including zero are separated by $\delta_2$. The sum of squared norms of the remaining coefficients is bounded above by
+\[
+          \sum_{a,b}\tr(M_a^* M_a M_b^* M_b)=\tr\Omega_2^2 .
+\]
+Lemma~\ref{lem:timeseparation} gives \eqref{frontpurity}.
+
+Use this on the interior for $U_{bc}(t)$. In case (b), the propagator vector has $\norm{\Omega_1}\le 1/d_1$, $\norm{\Omega_2}\le 1/d_2$ by the calculation for Theorem~\ref{th:choispread}, where $d_1,d_2$ now denote the original spin dimensions of the two parts of the interior. In case (a) let $p_a$ be the squared overlap of the initial interior product with $\psi_a^{z,w}$. Partial trace in the Hilbert--Schmidt norm gives
+\[
+                   \tr\Omega_1^2+\tr\Omega_2^2
+                             \le(d_1+d_2)\sum_a p_a^2 .
+\]
+This inequality follows by Cauchy--Schwarz in the summed diagonal index. Conditional on the Hamiltonian, the input moment \eqref{inputmoment} with exponent two gives $\E\sum_a p_a^2\le (2/3)^{n_j}$. The larger half has at most $0.53 n_j$ spins eventually by \eqref{frontsizes}. Since $0.53\log 2<\log(3/2)$, Markov's inequality and summability give, almost surely, an upper bound $e^{-c n_j}$ for the two purities together for every sufficiently large $j$ and all four choices of $z,w$. The choice of intervals used the disorder alone. No union over exterior eigenvectors is necessary because the energy corrections leave the interior eigenvectors unchanged.
+
+Write $M_{bc}(t)$ for the coefficient matrix across the cut of the interior vector in either case, including the copies in case (b). Its operator norm to the fourth power is bounded by the purity. By \eqref{frontpurity}, uniformly in $b,c$ and all volumes containing $\widehat I_j$,
+\begin{equation}\label{frontfour}
+       \frac1T\int_0^T\norm{M_{bc}(t)}^4\,dt
+                   \le e^{-c n_j}+ C \exp(e^{2v_j})/T .
+\end{equation}
+
+\subsection{Reassembling the exteriors}
+
+The initial state factors over the two exteriors and the interior, including the copies in case (b). Expand the exterior states in the bases of Lemma~\ref{lem:frontframe}. If there are copies, the expansion at each index leaves a vector in the copy space. Absorb its norm in the scalar coefficient. The resulting left vectors, now including copies, are orthonormal because their original spin factors are orthogonal. The same holds on the right. In these bases the evolved vector under $\widetilde U$ has coefficient matrix with blocks $a_b d_c M_{bc}(t)$ for numbers satisfying $\sum_b |a_b|^2=\sum_c |d_c|^2=1$. Its operator norm is at most
+\[
+              \left(\sum_{b,c}|a_b d_c|^2\norm{M_{bc}(t)}^2\right)^{1/2}
+\]
+by applying Cauchy--Schwarz to the block rows. The fourth power is therefore bounded by $\sum_{b,c}|a_b d_c|^2\norm{M_{bc}(t)}^4$. The possible change of the largest Schmidt coefficient in passing to the true evolution is at most $2\epsilon_j$, by \eqref{frontapprox} and the Frobenius norm of the change of coefficient matrix.
+
+Use \eqref{frontfour} with the same choice \eqref{frontchoose}. After changing $c$, the resulting estimate is
+\begin{equation}\label{frontfinal}
+            \frac1T\int_0^T\exp(-2 S_\infty^\Lambda(t))\,dt
+                         \le C e^{-c n_j} .
+\end{equation}
+There is no dependence on either exterior dimension. Since $n_j/u^{p-\epsilon}\to\infty$, Markov's inequality proves \eqref{frontentlow}.
+
+\subsection{Entropy on the line}
+
+For completeness fix a realization of the initial product, allowing the passive copies. On each half-line take the Hilbert space obtained by completing vectors with finitely many changes to that product. The full space is their tensor product. Write $H_\Lambda=H_L+H_R+K$ at the cut. In the interaction picture for $H_L+H_R$, the evolution of the crossing term $K$ converges uniformly on compact time intervals in the projective norm across the cut. Indeed expand $K$ in a fixed finite sum of products and use the separate dynamics on the two sides, which converge in norm on each factor. The ordered exponentials therefore converge in projective norm by their absolutely convergent series, after extension by identity. Multiplying by the two separate evolutions does not change any Schmidt coefficients.
+
+On the initial product a term $A\otimes B$ gives a vector whose coefficient matrix has trace norm at most $\norm A\norm B$. Thus the coefficient matrices of the interaction-picture vectors converge in trace norm, and hence in every Schatten norm of order at least one. This proves convergence of all the stated entropies except possibly order one. For that order the ordered Schmidt coefficients $s_k$ satisfy $s_k\le C_t/k$ by the bounded trace norm. The terms $-s_k^2\log s_k^2$ have a uniformly summable tail, giving convergence also at order one. Passing to the limit in \eqref{frontfinal} by dominated convergence proves the lower estimate, and \eqref{frontentup} passes directly. Taking a countable intersection over cuts and rational $\epsilon$ proves Theorem~\ref{th:front}.
+
+In this example the energy passing through a cut stays bounded, even though no uniform bound on the entropy after a product quench is possible. At the same time each longitudinal spin keeps a strictly positive component for arbitrarily long times in the sense of \eqref{heavypositive}. The measurements are compatible because the splittings between transition frequencies can be very small without being zero.
+
+\section{When the fields are bounded}\label{sec:weakfront}
+
+The time scale just obtained reflects the probability of having very little communication across a site. We can test this interpretation by allowing the interaction strength, or a transverse field, to be very small while all longitudinal fields stay in a compact interval. The growth exponent will be the same. We give the result in a form that also allows the cause of slow propagation to vary from site to site.
+
+Keep \eqref{frontising} or \eqref{frontexchange} with $0<|g_i|,|J_i|\le K$. Write $(h_i,g_i,J_i)$ for the data at site $i$. Assume \eqref{heavylaw} conditionally on the other fields and all couplings. The couplings can include deterministic entries. For $v$ large write
+\[
+  y_i=\log\log(3+|h_i|),\qquad
+  G_i=\log\log(3+1/|g_i|),\qquad
+  B_i=\log\log(3+1/|J_i|).
+\]
+An ordinary site at level $v$ has $y_i,G_i,B_i\le v$. We will distinguish sites at which one can separate the two sides to higher accuracy. Call a site separating at level $v$ if any of the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $y_i>8v$.
+\item For \eqref{frontising}, $G_i>8v$.
+\item $B_i>8v$ and $y_i\le v$, with $G_i\le v$ in \eqref{frontising} or $G_i>8v$ in \eqref{frontexchange}.
+\end{enumerate}
+The last condition removes a whole bond, so the spin on its left may still be part of the interval in which we need a lower bound on all the couplings.
+
+\begin{theorem}[A common exponent for three sources of slow motion]\label{th:weakfront}
+Every conclusion of Theorem~\ref{th:front} holds if \eqref{frontlaw} and the fixed lower bounds on the couplings are replaced by
+\begin{equation}\label{weakfront}
+     \Prob(i\text{ is not ordinary at }v)\le C v^{-p},\qquad
+     \Prob(i\text{ is separating at }v)\ge c v^{-p}
+\end{equation}
+uniformly for large $v$, with $0<p<1$, conditionally on all site data except the triple at $i$. No further independence or stationarity is required. As before, the small-perturbation estimate requires uniform constants in the tail lower bound used in Chapter~\ref{ch:heavy} for the family at small perturbation.
+\end{theorem}
+
+For example let the longitudinal fields be independent uniform variables on $[-1,1]$ and let $W_i$ be independent of them and each other with $\Prob(W_i>v)=v^{-p}$ for $v\ge1$. Set $a_i=\exp(-\exp(W_i))$. In the Ising chain one can take $g_i=\gamma a_i$, $J_i=1$, or $g_i=\gamma$, $J_i=a_i$ with any fixed $\gamma>0$. In the exchange chain one can take $J_i=a_i$, $g_i=2a_i$, so the spin interaction is isotropic on every bond. Each of these Hamiltonians is bounded per site and connected through all bonds. In the first example even the interactions are uniform. The distribution of $a_i$ is singular near zero in the sense that no bound $\Prob(a_i<r)\le C r^\eta$ with $\eta>0$ is possible.
+
+The hypotheses also hold when the triples have conditional distributions comparable to these product laws, with both density ratios bounded uniformly. Conditioning within a triple on its two couplings changes the constants in the field interval bound by at most the product of the two comparison constants. Such dependence can extend over arbitrary distances. For instance, let a single random sign choose between two bounded positive tilts of every one of the single-site laws, each tilt normalized and bounded away from zero. Draw the triples independently given the sign. Conditional on the other triples, the law is still a mixture of these two choices, while the covariance of two distant readings with different conditional means need not decay.
+
+\begin{proof}
+Require a separating site with its two nearest sites on each side ordinary. This has probability at least $c'v^{-p}$ by taking successive conditional expectations, leaving the same lower bound given all data outside these five sites. Use $T=e^{7v}$ in \eqref{weakcuts}. In case \textup{(a)} the field gap and the bounds on the four neighbors give \eqref{heavyblock}. In case \textup{(b)} delete the transverse term on the site. In case \textup{(c)} delete the bond to its right. The terms deleted in the last two cases have total norm at most $e^{-T}$. Thus Theorem~\ref{th:weakcuts} proves the localization assertions and both upper bounds.
+
+For the lower bounds run the trials of Lemma~\ref{lem:frontsequence} with separating sites $l_j,r_j$ and all others in the tested region ordinary. For each prescribed pair the events on the sites of the annulus have joint probability at least the product of the conditional lower bounds in \eqref{weakfront}, by successive conditioning. The choices are mutually exclusive. Thus the probability of success remains bounded below given the exterior of the annulus. A run of unsuccessful trials has probability exponentially small in its length, by the same conditioning argument on whole annuli. The union bound for the inner region is unchanged. At each separating site use the first applicable case. In \textup{(a)} and \textup{(b)} keep a fixed spin at that site in the split system. In \textup{(c)} the two systems have open ends at the deleted bond. Thus the interior $I_j$ still starts at $l_j+1$, and ends at $r_j-1$ except that it includes $r_j$ in case \textup{(c)} on the right. Every interior field is at most $\exp(e^{v_j})$ in magnitude, and every required interior coefficient has modulus at least $\exp(-e^{v_j})$. In particular if $r_j$ is included, the only one of its two coefficients needed there is the Ising transverse term, precisely when required by \textup{(c)}.
+
+Apply Lemma~\ref{lem:frontpoly} conditionally on all $g_i,J_i$ to each prospective interior whose coefficients satisfy these lower bounds. Include both the open and the two pinned choices at each end. The proof allows this fixed increase in the number of choices, since the open end imposes a zero shift. Take the union bound before selecting the interval by the fields. This gives \eqref{frontresolved}. The total number of sites and the sizes of its halves change by at most one.
+
+In Lemma~\ref{lem:frontframe} include among the gap tests deletion of any one or two such bonds or transverse terms, or a mixture with the original removal of transitions at large fields. Conditioning on the interactions and applying Lemma~\ref{lem:heavygap} again costs a summable probability. With the same recursion, \eqref{heavysplit} holds at $T=e^{7v_k}$ at each selected site. No rotation is required for a weak term. At a deleted bond the exterior label specifies an open end regardless of its value. Thus \eqref{frontvec}--\eqref{frontenergy} hold with these choices, and there are at most nine interior bases to check for the random input. All the estimates in Section~\ref{sec:frontproof} now apply.
+\end{proof}
+
+The two growth laws use the same calculation inside the selected interval. To retain information at a site, it was enough to make communication across some neighboring cuts weak. To prove that influence still reaches the indicated distance, we also needed all the interactions \emph{within} an interval to be large enough, relative to the two small couplings to its exterior. This explains the two sides of \eqref{weakfront}.
+
+\section{A length determined by the distribution}\label{sec:frontscale}
+
+An exponent does not say how often the signal travels much farther or much less far than the suggested distance. We now obtain bounds up to constant factors in probability. They will also distinguish field distributions with the same growth exponent. A useful length is the reciprocal of the frequency of sites which separate the chain on the time scale of interest.
+
+Use the two Hamiltonians, conditional field bound and definitions of ordinary and separating sites in Section~\ref{sec:weakfront}. Let $\ell(v)$ be a continuous strictly increasing function for large $v$ with
+\begin{equation}\label{frontlength}
+   \ell(v)\longrightarrow\infty,\qquad
+   \ell(v)=o(v),\qquad
+   \ell(2v)\le C_\ell\ell(v).
+\end{equation}
+In place of \eqref{weakfront}, require
+\begin{equation}\label{frontfrequency}
+   \Prob(i\text{ is not ordinary at }v)\le C/\ell(v),\qquad
+   \Prob(i\text{ is separating at }v)\ge c/\ell(v)
+\end{equation}
+given all the data at other sites. Thus we count all possible causes of a small interaction, including a very large longitudinal field. Constants are uniform in the sites. At time $T$ write $u=\log\log T$ and $s=\ell(u)$.
+
+\begin{theorem}[The scale at a prescribed time horizon]\label{th:fronttight}
+Given $\eta>0$, there are constants $0<b<1<B$ such that for every sufficiently large $T$ the following conclusions at the cut after zero hold jointly with probability at least $1-\eta$. This includes the randomness of the product input in case \textup{(a)} of Section~\ref{sec:frontlaw}. All statements include the line.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $i\ne j$ with $|i|,|j|\le b s$ and any finite interval containing $[-s,s]\cap\Z$,
+\begin{equation}\label{tightcomm}
+ \left\|\frac1T\int_0^T [\tau_t(Y_i),Y_j]^*[\tau_t(Y_i),Y_j]\,dt
+                         -2\one\right\|\le e^{-b s}.
+\end{equation}
+For exchange, $X$ is also allowed in place of $Y$. For contractions on opposite sides of the cut, each at distance at least $B s$, the commutator in \eqref{frontupper} has norm at most $e^{-s}$ throughout $[-T,T]$ in every volume.
+\item For each of the two inputs, in every volume containing $[-s,s]\cap\Z$,
+\begin{equation}\label{tightentropy}
+   \frac1T\left|\left\{t\in[0,T]: S^\Lambda_\infty(t)<b s\right\}\right|
+                                       \le e^{-b s}.
+\end{equation}
+For all volumes and all $|t|\le T$ we have $S^\Lambda_{1/2}(t)\le B s$.
+\end{enumerate}
+\end{theorem}
+
+The time is still sampled over an interval for the lower entropy estimate. The new quantifier concerns the disorder. We specify the duration of the experiment first, and bound the chance that the length fails to describe it. We will also give conditions for estimates at all sufficiently large durations on the same sample.
+
+\subsection{An interval with resolved frequencies}
+
+First, a separating site at level $u$, with its four neighbors ordinary, permits \eqref{heavysplit} with threshold $e^{7u}$. At least one such site occurs between distances $D s/2$ and $3 D s/4$ to the right of the cut except at cost $C e^{-cD}$, by testing disjoint windows of five sites. The proof of Theorem~\ref{th:heavycone} with radius $\lceil D s\rceil$ now gives both upper estimates with $B=C'(1+D)$, since $(1+T)\exp(-7e^{7u}/8)\le e^{-2s}$ for large $T$. When one side is short we again expand the unitary on that side. Take $D$ sufficiently large depending on $\eta$.
+
+We seek two separating sites at a lower threshold $v\le u/8$, with distances from the cut between $R$ and $1.1R$ where $R=\ell(v)$. Fix a positive integer $m$ and a number $Q\ge10$, both independent of $T$. Use the $m$ lengths
+\[
+          R_k=Q^{-k}\ell(u/8),\qquad
+          \ell(v_k)=R_k,\qquad 1\le k\le m .
+\]
+All the $R_k$ are between $c_{Q,m}s$ and $s/10$ by \eqref{frontlength}. In particular $v_k/s\to\infty$ uniformly in this finite list. On the annulus $2R_k/Q<|i|\le2R_k$ ask for the indicated pair, with every other site ordinary at level $v_k$. Each trial has probability at least $c_1>0$ given the exterior of its annulus. There are at least $cR_k^2$ choices, with conditional probability at least $(c/R_k)^2(1-C/R_k)^{5 R_k}$ for each by \eqref{frontfrequency}, and the choices are disjoint. The probability of no success is at most $(1-c_1)^m$. A nonordinary site in one of the omitted centers $|i|\le2R_k/Q$ at its respective level costs at most $C m/Q$ in all. Choose $m$ first, then $Q$, to reduce these costs below any prescribed positive bound.
+
+As in Section~\ref{sec:weakfront}, test all possible interiors in advance. We have $|I|\le 3R_k=o(v_k)$. A union bound in Lemma~\ref{lem:frontpoly} over $O(m s^2)$ choices gives failure probability $o(1)$. On success take any of the qualifying intervals by a rule using the disorder alone. Suppress its subscript, writing $R,v$ for the selected length and threshold. The separation of pair sums is at least $\exp(-e^{2v})$ under each choice of boundary data. For random product inputs, the argument preceding \eqref{frontfour} bounds the sum of reduced diagonal purities by $e^{-c R}$ except at conditional probability $C e^{-c R}$, including all boundary choices. For the input with copies the bound is deterministic.
+
+\subsection{Why a single interval suffices}
+
+We need this interior to describe evolution for times much longer than the inverse of its own coupling to its neighbors. At those times the argument by comparison of Hamiltonians alone would lose control of the phases. The distinction between two different pairs of separating sites will be useful.
+
+Take $a_*>0$ so small that $4C_0 a_*<1$ with $C_0$ as in Lemma~\ref{lem:heavygap}. Require a separating site at the higher level $u$, with its four neighbors ordinary at that level, on each side at distances between $a_* v_k/2$ and $3a_* v_k/4$ for every $k$. The failure probability is at most
+\[
+                    C\sum_{k=1}^m e^{-c v_k/s}=o(1).
+\]
+These sites are outside the proposed interiors since $s=o(v_k)$. Also impose the gap tests of Lemma~\ref{lem:frontframe}, including the deletions of Section~\ref{sec:weakfront}, in all intervals containing the origin of length at least $c_{Q,m}s$. Their total failure probability tends to zero by summing Lemma~\ref{lem:heavygap}. We can decrease $c_{Q,m}$ if necessary. No comparison conditional on a successful trial is used.
+
+In a given volume, split at each of the two higher sites for the selected $v$ if its enlargement fits, and keep the original end on any shorter side. By \eqref{heavysplit}, replacing the actual propagator by the split propagator on $[-T,T]$ costs in operator norm at most
+\[
+                 C(1+T)e^{-7e^{7u}/8}\le\exp(-e^{5v}).
+\]
+The central interval now has length at most $3a_*v$ and contains the lower pair and their enlargements. The outer evolutions, including the energies of any fixed spins, act separately on the two sides. They are controlled only by the corresponding outer label. They thus commute with the conditional central evolution, and with the probes. We may drop them both in the commutator and in the calculation of entropy. For the latter this is just multiplication by a unitary on each side of the cut.
+
+In each remaining outer sector split the central interval at the lower pair. The gap after this split is at least $\exp(-e^{3C_0 a_* v})$. The residual in \eqref{heavysplit} has norm at most $C\exp(-7e^{7v}/8)$. Lemma~\ref{lem:eigenmatch} therefore gives \eqref{frontvec}--\eqref{frontenergy} with errors at most $\exp(-e^{5v})$. Here the exterior bases include the outer labels and can include any bases on the parts on which the evolution was dropped. Each detached piece between the two pairs uses only the boundary data on its side. As in \eqref{frontapprox}, we must use the \emph{corrected} energies for each pair of exterior states. The cost in the evolution from this second step has no factor of $T$.
+
+Together these estimates imply the bound in \eqref{tightcomm} with right side $C(\exp(-e^{5v})+\exp(e^{2v})/T)$ for probes in the interior. The fourth moment in \eqref{frontfinal} is at most $C(e^{-cR}+\exp(e^{2v})/T+\exp(-e^{5v}))$. Since $v\le u/8$ and $R\ge c_{Q,m}s$, these imply \eqref{tightcomm} and \eqref{tightentropy} for sufficiently small $b$, by the same norm comparison and Markov inequality as before. All choices and all excluded events were common to the indicated volumes. The fixed-time limits and bounded convergence from Section~\ref{sec:frontproof} complete the proof of Theorem~\ref{th:fronttight}.
+
+Examples include
+\[
+       \ell(u)=u^p(\log u)^q\quad(0<p<1,\ q\in\R),\qquad
+       \ell(u)=u/(\log u)^q\quad(q>0),\qquad
+       \ell(u)=\log u .
+\]
+They are realized, for example, by taking $\Prob(W_i>v)=1/\ell(v)$ for large $v$ in the bounded examples of Section~\ref{sec:weakfront}. The last choice gives the length $\log\log\log T$ in probability. For all these laws the first tail bound of Chapter~\ref{ch:heavy} holds, since at threshold $T'=e^{7v}$ the probability is bounded below by $c/\ell(v)\ge c'/v$ for large $v$. Thus every longitudinal spin has positive memory at infinite time.
+
+\subsection{Growth for almost every sample}
+
+To recover an assertion at every sufficiently large time on the same chain we impose a summability condition. This gives an extension of the exponent to $p=1$.
+
+\begin{theorem}[The limiting power of the double logarithm]\label{th:frontborder}
+Suppose \eqref{frontlength} and \eqref{frontfrequency} hold and $\ell(v)=v^{p+o(1)}$, $0<p\le1$. There is a constant $\xi>0$ depending on the uniform bounds such that if
+\begin{equation}\label{frontborder}
+             \sum_{k\ge1}\exp\big(-\xi\, 2^k/\ell(2^k)\big)<\infty ,
+\end{equation}
+then all conclusions of Theorem~\ref{th:front} hold with this $p$, including the almost sure estimates \eqref{frontcomm}--\eqref{frontentlow}. The smallness assertion for a family of perturbations retains the uniformity requirement of Theorem~\ref{th:weakfront}.
+\end{theorem}
+
+This includes every $p<1$ in the stated class, as well as $\ell(v)=v/(\log v)^q$ for any $q>0$. For $\ell(v)=v/(A_0\log\log v)$ it suffices to take a large enough constant $A_0$. For this example the doubling bound for large $v$ can be taken independently of $A_0$.
+
+\begin{proof}
+At threshold $T'=e^{B L}$ the local split event of Theorem~\ref{th:weakcuts} has conditional probability at least $c_B/\ell(L)$ by \eqref{frontfrequency} at $v=B L/7$ and doubling. Thus part \textup{(ii)} of Theorem~\ref{th:heavytail} gives the localized basis, the eigenstate estimates and bounded transfer of energy. The first tail argument gives the remaining memory conclusions.
+
+For the upper estimates at radius $r$ take $v=r^\alpha$ where $p<1/\alpha<p+\epsilon$. At each cut the cost of missing the required sites in the two strips of length proportional to $r$ is at most $C\exp(-c r/\ell(r^\alpha))$, summable since $\alpha p<1$. Use \eqref{heavysplit} with $T'=e^{7r^\alpha}$. The argument for \eqref{heavysignal} and \eqref{heavyentropy} applies for every $\alpha>0$ in this comparison. At $r=\lceil u^{1/\alpha}\rceil$ it gives the desired upper estimates.
+
+For the lower bounds take the lengths of Lemma~\ref{lem:frontsequence} with $\ell(v)=s_m$ in the trial at $s_m$. The probability bounds there are unchanged since the probability for either prescribed site is bounded below by $c/s_m$, and the inner region costs $C s_{m-1}/s_m$. Use the ordinary and separating trials and the conditional calculation of Section~\ref{sec:weakfront}. We obtain successful lengths $R_j$, $\ell(v_j)=R_j$, satisfying \eqref{frontsizes}, \eqref{frontresolved} and
+\[
+                   R_j=o(v_j),\qquad v_j=R_j^{1/p+o(1)} .
+\]
+The next length $R_{j+1}$ need not be small compared with $v_j$. This is why we use additional sites to separate off the exterior.
+
+Retain $a_*$ from the proof of Theorem~\ref{th:fronttight}. For each dyadic $L$ require, for all integers $m\in[L,2L)$, an additional separating site at level $D L$ with its four neighbors ordinary at that level in the strip of distances $[m/2,3m/4]$ on either side. Here $D$ is a fixed large constant. The common grid argument in Section~\ref{sec:heavytail} costs $C\exp(-c_D L/\ell(L))$. By taking $\xi$ small enough in \eqref{frontborder}, all these tests pass eventually. Impose also the gap tests in the proof of Theorem~\ref{th:fronttight} for all sufficiently long intervals containing zero.
+
+Fix a large $j$ and an interval containing both sites of that trial and their enlargements. As long as the larger of the two distances $m$ to its ends exceeds $a_* v_j$, split on that side at the additional site just described for $L\le m<2L$. Recurse on the interval containing zero. The extra splits lie outside the selected pair and their enlargements, since $R_j=o(v_j)$. The current interval has at most $5L$ sites, so the cost in both energy and basis rotation at each step, by \eqref{heavysplit} and \eqref{fullmatch}, is at most
+\[
+                   C\exp(-7 e^{7D L}/8+e^{5C_0 L})
+                                  \le \exp(-e^{6D L})
+\]
+for sufficiently large $D$. There are at most a fixed number of steps per dyadic $L$, since a split decreases the chosen distance by a factor of at least $4/3$. All these $L$ are larger than $a_* v_j/2$. Choose $D$ with $3D a_*>7$. The total cost is then at most $\exp(-e^{6v_j})$. Once both distances are at most $a_*v_j$, split at the selected pair as before. The exterior bases factor by sides for the same reason as in Lemma~\ref{lem:frontframe}, because the split rule ignores the values of all outer labels. Thus the representation in that lemma holds, with the same $\epsilon_j$, for every such volume.
+
+Finally use the last $j$ with $R_j\le u^{p-\epsilon/3}$. We still have \eqref{frontchoose}, so the entire proof in Section~\ref{sec:frontproof} applies. This proves the almost sure claims, including at $p=1$.
+\end{proof}

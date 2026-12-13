@@ -1,0 +1,308 @@
+\section{An inversion estimate on a strip}
+
+\begin{lemma}\label{lem:invert}\leanmark{Lean}{lem:invert}
+With transposition in the colour basis define
+\[
+ \Theta_N(s)=T_N(-s)^{\mathsf T}T_N(s)-I .
+\]
+Then for $|\Re s|\le1/2$,
+\begin{equation}\label{eq:inverse}
+ \|\Theta_N(s)\|\le (q-1)|\tan(\pi s/2)|^{2N}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $r=r(s)$ and $u=r(-s)$, so $r+u=-qru$ by the addition formula. Use an auxiliary copy of $\C^q$ with its orthonormal colour basis, let $P$ be the projection onto the mean-zero space, and write $g_a=P e_a$. For a pair of physical colours $a,b$ define the auxiliary matrix
+\[
+ (R_{ab})_{jt}=(1+q u\delta_{ja})(1+q r\delta_{jb})
+                     (\delta_{ta}+u)(\delta_{tb}+r).
+\]
+The $(a,b)$ entry of $T_N(-s)^{\mathsf T}T_N(s)$ for two colour configurations is
+$\tr(R_{a_1 b_1}\cdots R_{a_N b_N})$, by summing the intermediate colours in \eqref{eq:T}. Every $R_{ab}$ preserves the constant line and acts there by $\delta_{ab}$. Indeed summing the last two factors over $t$ gives $\delta_{ab}$, and for $a=b$ the first two multiply to one. The contribution of that line is the identity. The other contribution is given by the product of the projected blocks on the mean-zero space,
+\begin{equation}\label{eq:unit}
+ M_{ab}=P R_{ab} P
+ =\begin{cases}
+ q(u g_a+r g_b)(r g_a+u g_b)^{\mathsf T},&a\ne b,\\
+ 0,&a=b.
+ \end{cases}
+\end{equation}
+Thus $\Theta_N$ is the partial trace of a product of $N$ matrices $M$, each acting on the common auxiliary space and one physical site, with $M_{ab}$ the blocks indexed by that site.
+
+On $\Re s=1/2$ we have $|r|^2=1/q$ and $|r+u|^2=q|u|^2$. These identities make $M$ unitary. In fact for distinct $a,b,c$ the inner product of $u g_a+r g_b$ and $u g_a+r g_c$ equals $|u|^2-|u+r|^2/q=0$, and each squared norm for $b\ne a$ equals $|r|^2$. Consequently the off-diagonal blocks of $M^*M$ vanish. In the diagonal block at $b$, use
+\[
+ \sum_{a\ne b}(\bar r g_a+\bar u g_b)(r g_a+u g_b)^{\mathsf T}
+   =|r|^2 P + \big(q|u|^2-|r+u|^2\big) g_b g_b^{\mathsf T}=P/q .
+\]
+With the factor $q^2|r|^2$ this gives the identity. Taking the partial trace therefore costs at most $q-1$. The same bound on the other boundary follows from $\Theta_N(-s)=\Theta_N(s)^{\mathsf T}$.
+
+The entries are analytic and bounded on this closed strip for each fixed $N$, by the explicit $r,u$. The maximum principle gives the boundary bound on the whole strip. Every entry vanishes to order at least $2N$ at zero by \eqref{eq:unit}. Since $\tan(\pi s/2)$ maps the open strip conformally onto the unit disc with zero at zero, the Schwarz lemma applied to matrix elements between unit vectors proves \eqref{eq:inverse}.
+\end{proof}
+
+\section{The scalar normalization}
+
+\subsection{The two boundary functions}
+
+To normalize an eigenvalue of the entire transfer in \eqref{eq:T} we separate its extensive part from an error at the two edges of $0\le\Re s\le1$. At $s=iy$ the two logarithmic contributions to the bound are $Nb(y)$ and $b_N(y)$, with
+\begin{equation}\label{eq:boundary}
+ b(y)=\log |a(iy)|^2,\qquad
+ b_N(y)=\tfrac12\log\left(1+(q-1)\tanh(\pi y/2)^{2N}\right).
+\end{equation}
+They are the same at $s=1+iy$ by reflection. For $b$ we need a holomorphic function $\Phi$ with this real part on the two edges. For the error it suffices to majorize $b_N$.
+
+Use the positive numbers
+\[
+ \mathcal A=\{1\}\cup\{j\pi/\lambda-1,j\pi/\lambda+1:j\ge1\},
+\]
+retaining just $1$ at $\lambda=0$. For $w=s(1-s)$ put $L_d(w)=\log(1+w/(d(d+1)))$, with the principal logarithm. Then
+\begin{equation}\label{eq:bulkseries}
+ \Phi(s)=2\sum_{\alpha\in\mathcal A}\sum_{k\ge0}
+ \big(L_{\alpha+2k}(w)-L_{\alpha+2k+1}(w)\big).
+\end{equation}
+Indeed for $\Re w>-1$ the arguments of the logarithms have real part greater than $1/2$. With $b_d=1/(d(d+1))$ each difference costs at most $2|w|(b_d-b_{d+1})$, so the series converges normally on compact subsets. For $\Re w\ge0$ the real parts decrease to zero with $d$. On $s=iy$ we have
+\[
+ 2\Re L_d(w)=\log(1+y^2/d^2)+\log(1+y^2/(d+1)^2).
+\]
+The inner sum telescopes in real part, and Euler's product for the sine gives exactly $b(y)$ after the outer sum. Reflection gives the other boundary. In the strip, $|w|\le (1+|\Im s|)^2$, so the alternating series bound places the real part between zero and $2b(1+|\Im s|)$. This linear growth gives uniqueness by the strip maximum principle. The value at zero fixes the imaginary constant.
+
+For the finite-size term put
+\begin{equation}\label{eq:deriv}
+ R_N(s)=\frac{q-1}{2}\frac{\sin(\pi s)}{2N+\sin(\pi s)},\qquad
+ R_N'(0)=\frac{(q-1)\pi}{4N}.
+\end{equation}
+It has nonnegative real part on the strip and majorizes the boundary error in real part. Indeed for $t=\tanh(\pi |y|/2)$ and $u=|\sinh(\pi y)|$ the arithmetic--geometric mean inequality on $1,t^2,\ldots,t^{2N-2}$ gives
+\[
+ 2Nt^N\le u(1-t^{2N}),\qquad
+ t^{2N}\le\frac{u^2}{4N^2+u^2}.
+\]
+Thus $b_N(y)\le \Re R_N(iy)$ and likewise on the other side. Both $\Phi$ and $R_N$ are real on the real axis, vanish at $0,1$ and satisfy $f(1-\bar s)=\overline{f(s)}$.
+
+On each eigenline put
+\begin{equation}\label{eq:contraction}
+ f_\chi(s)=a(s)^{2N}\Lambda_\chi(s)\exp[-N\Phi(s)-R_N(s)].
+\end{equation}
+This is analytic and $|f_\chi|\le1$ on the strip. Indeed at $s=iy$ the squared modulus before applying the exponential is bounded by
+$|a(iy)|^{4N}(1+\|\Theta_N(iy)\|)$ by \cref{lem:invert}, and the other side follows by \eqref{eq:ends}. In the strip the hatted matrix grows at most exponentially in $|\Im s|$ for fixed $N$, while the real parts of both normalizing functions are nonnegative. One can therefore apply the maximum principle after multiplication by $\exp(\epsilon(s^2-1))$ and then let $\epsilon\downarrow0$. We have
+\[
+ f_\chi(0)=1,\qquad f_\chi(1)=e^{ip},\qquad
+ f_\chi(1-\bar s)=e^{ip}\overline{f_\chi(s)} .
+\]
+The next step identifies the bulk part of its endpoint derivative.
+
+\subsection{Matching the bulk value at the centre}
+
+\begin{lemma}\label{lem:bulk}\leanmark{Lean}{lem:bulk}
+The Perron value at the square lattice obeys
+\begin{equation}\label{eq:bulk}
+ \lim_{N\to\infty}\frac1N\log\big(a(1/2)^{2N}\Lambda_\Omega(1/2)\big)
+          =\Phi(1/2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $V_N(s)=a(s)^{2N}\Lambda_\Omega(s)$, with its entire continuation. The upper bound follows from \eqref{eq:contraction}. For the converse the difficulty is that \eqref{eq:inverse} ceases to give a small error on the line through $1/2$. We use positivity precisely on that line.
+
+Fix a colour $c$. In the row of $\widehat T_N$ with output $(c,\ldots,c)$, the factors containing the shifted input can be permuted independently of the others. The vacuum eigenvector equation becomes
+\begin{equation}\label{eq:vacpolynomial}
+ V_N(s)\Omega(c,\ldots,c)=\sum_d \Omega(d)
+  \prod_j\big(\delta_{d_jc}+u(s)\big),\qquad
+ u(s)=\frac{a(s)a(1-s)}{\sqrt q}.
+\end{equation}
+Here we used $a(s)^2+a(1-s)^2+\sqrt q\,a(s)a(1-s)=1$.
+When $\Re w=1/2$, $u(w)=|a(w)|^2/\sqrt q>0$. Thus a bound on the two individual factors relative to their values at $w$ gives the corresponding product bound for $V_N$ with no extra constant.
+
+Fix $\eta>0$. Use the functions
+\[
+ H(s)=1+s-s^2/2,\qquad
+ G_N(s)=V_N(s)\exp\{N(\eta H(s)-\Phi(s))\},
+\]
+\[
+ g_j(s)=|j+u(s)|\exp\{\eta\Re H(s)-\Re\Phi(s)\},\quad j=0,1.
+\]
+On any compact subset of $0\le\Re s<1/2$ we have $|V_N(s)|\ge e^{-320N}$ for all sufficiently large $N$. Indeed the error in \eqref{eq:inverse} is at most $1/2$ there. Each factor of the product $T_N(-s)^{\mathsf T}T_N(s)$ has entries bounded by $10^N$, since $|r(\pm s)|\le1$. Its eigenvalues are therefore bounded by $40^N$ in modulus. The product on any common eigenline has modulus at least $1/2$, and $|a(s)|\ge1/2$ by the identity following \eqref{eq:vacpolynomial} and $|a(1-s)|\le|a(s)|$. On the left boundary we have the sharper $|\Lambda_\Omega(iy)|^2\ge1/2$ because the product is $T_N(iy)^*T_N(iy)$.
+
+Choose $T>0$ so large that $\eta\Re H-\Re\Phi\ge320$ on the horizontal segments $|\Im s|=T$, $0\le\Re s\le1/2$. This is possible by the linear growth of $\Re\Phi$. For each fixed $0<\delta<1/4$ and all sufficiently large $N$, $G_N$ has no zeros on
+\[
+ 0\le\Re s\le1/2-\delta/2,\qquad |\Im s|\le T+1 .
+\]
+Also $|G_N|\ge1$ there at heights $\pm T$ and on the left edge, where $\Re\Phi(iy)=2\log|a(iy)|$ and $\Re H(iy)\ge1$.
+
+We give a disc estimate to control the remaining edge. There is an absolute $K>0$ such that, if $F$ is analytic on $|z|\le2$, $F(0)\ne0$, $|F|\le e^A|F(0)|$ there with $A>0$, and $F$ has no zeros on $|z+1|<1/2$, then
+\[
+                    |F(-1)|>e^{-K A}|F(0)|.
+\]
+To see this, put $J=e^{-2A}F/F(0)$. Take $k$ rotations of the arc $|z|=1$, $|z+1|<1/8$ that cover the unit circle. If the asserted bound failed with $K=3(2k+1)$, the positive harmonic function $-\log|J|$ on $|z+1|<1/2$ would be at least $(2k+1)A$ on the arc by Harnack's inequality. The product of the $k$ rotated functions $J$ is then bounded by $e^{-(2k+1)A}$ on the circle, whereas its modulus at zero is $e^{-2kA}$.
+
+For $\Re w=1/2$, $|\Im w|\le T$, both $\partial_x\log g_j(w)$ equal $\eta/2$. Indeed the other terms are symmetric under reflection in that line. We can therefore fix $\delta\in(0,1/4)$ so that at each such $w$ there are $r\in(\delta,1/2)$ and $t>0$ with
+\[
+ g_j(w-r)\le e^{-Kt}g_j(w),\qquad
+ g_j(s)\le e^t g_j(w)\quad(|s-w|\le2\delta),\qquad j=0,1.
+\]
+First choose $r$ and then $t$ with strict first inequalities. The bounds persist for nearby $w$ and sufficiently small $\delta$ by continuity, so a finite cover suffices.
+
+Apply the disc estimate with $F(z)=G_N(w+\delta z)$ and $A=Nt$. Its upper bound follows from \eqref{eq:vacpolynomial}, and the disc about $-1$ maps into the zero-free rectangle. Consequently
+\[
+       |G_N(w-r)|\le e^{-KNt}|G_N(w)|
+       <\min\{|G_N(w)|,|G_N(w-\delta)|\}.
+\]
+By the minimum modulus principle on $[0,1/2-\delta]+i[-T,T]$, a minimum occurs on the boundary. The last strict inequality rules out the right edge. Hence $|G_N|\ge1$ on that rectangle and by the same comparison at $1/2$ itself. Dividing its logarithm by $N$ gives the lower bound $\Phi(1/2)-\eta H(1/2)$. Let $\eta$ decrease to zero.
+\end{proof}
+
+\subsection{The endpoint derivative and the speed}
+
+Let $e_\infty=\lim_N E_{0,N}/N$. To see existence, remove one bond to make an open chain. The norm of the removed term is bounded independently of $N$, and joining any two open chains has the same cost. Adding this bound to the open-chain ground energy gives a subadditive sequence bounded below by $-C N$. Its limit per site is also the limit for rings. We claim
+\begin{equation}\label{eq:phiprime}
+          \Phi'(0)=-2\lambda\cot\lambda+h(2-e_\infty).
+\end{equation}
+We prove a finite-size version by comparing positive rows. First the ground energies obey
+\[
+ E_{0,mN}\ge m E_{0,N},\qquad
+ E_{0,N}+ E_{0,N+2}\le 2 E_{0,N+1}\qquad (m,N\ge1).
+\]
+Indeed at fixed inverse temperature use a rectangular Trotter mesh as in \cref{sec:spatial-test}. Before the mesh limit, the partition functions are power sums of a single positive semidefinite transfer in the spatial direction. For nonnegative eigenvalues the trace of the $m$th power is at most the $m$th power of the trace, while consecutive moments are log convex by Cauchy--Schwarz. Taking minus the logarithm, dividing by the inverse temperature and sending it to infinity gives the displayed inequalities. In particular $E_{0,N}\le N e_\infty$ and the increments decrease to $e_\infty$.
+
+Here is the comparison within a single row. Use $r>0$ as independent variable and let $J_i=q|+\rangle_i\langle+|$. Entrywise,
+\begin{equation}\label{eq:rowslope}
+ \frac{\dd T}{\dd r}\le(1+qr)(2N-H_N)T.
+\end{equation}
+To check this, remove the two factors indexed by $i$ in \eqref{eq:T}. The sum over the output colour $b_i$ reinstates their product with the factor $1+qr+qr(r+\delta_{a_i a_{i+1}})$ multiplying the remaining terms. This bounds the contribution from differentiating the first factor by $J_iT$. It also gives
+$(1-\delta_{a_i b_i})T_{b,a}\le r(J_iT)_{b,a}$. The derivative of the second factor contributes at most $q\delta_{a_{i+1} b_i}T_{b,a}$, bounded in turn by $q\delta_{b_i b_{i+1}}T_{b,a}+qr(J_{i+1}T)_{b,a}$. Summation proves \eqref{eq:rowslope}. The same calculation works with any permutation in place of the cyclic successor. Pairing with the positive unit vacuum and integrating from zero bounds the logarithm of its eigenvalue. Since the entries have nonnegative coefficients in $r$, at complex $r$ this gives
+\begin{equation}\label{eq:rowmajorant}
+ |\Lambda_\Omega|\le
+ \exp\big\{(|r|+q|r|^2/2)(2N-E_{0,N})\big\}.
+\end{equation}
+
+Fix $N$ and apply \eqref{eq:rowmajorant} to the rings of length $mN$. Throughout $0<\Re s<1/2$ their vacuum contractions satisfy $|f_{\Omega,mN}(s)|\le\exp(mN B_N(s))$, where
+\[
+ B_N(s)=2\log|a(s)|-\Re\Phi(s)
+       +\big(|r(s)|+q|r(s)|^2/2\big)(2-E_{0,N}/N).
+\]
+Here we used $E_{0,mN}\ge mE_{0,N}$. In fact $B_N(x)\ge0$ for every $0<x<1/2$. Otherwise on a small arc of the circle centred at $1/2$ through $x$, we have $B_N\le-\delta$ for some $\delta>0$. Finitely many rotations of the arc cover the circle. Multiply the corresponding rotated contractions. At every boundary point one factor is bounded by $e^{-\delta mN}$, and all the others by one. The same bound holds at the centre by the maximum principle, contradicting \cref{lem:bulk}, since $R_{mN}(1/2)$ is bounded.
+
+Now $B_N(0)=0$. Taking its right derivative and using the vacuum contraction for the opposite bound gives
+\[
+ 0\le N\big(-2\lambda\cot\lambda+h(2-E_{0,N}/N)-\Phi'(0)\big)
+      \le R_N'(0).
+\]
+Dividing by $N$ and taking the limit proves \eqref{eq:phiprime}. With \eqref{eq:ends} we obtain
+\begin{equation}\label{eq:boundaryenergy}
+ -f_\chi'(0)=h(E_\chi-E_{0,N})+\epsilon_N,\qquad
+ \epsilon_N=h(E_{0,N}-N e_\infty)+R_N'(0),\qquad
+      0\le\epsilon_N\le\frac{(q-1)\pi}{4N}.
+\end{equation}
+It follows also that $D_N=Ne_\infty-E_{0,N}$ lies in $[0,v(q-1)/(2N)]$. To prove the insertion bound in \eqref{eq:insert}, let $m=\lfloor N/2\rfloor$. Since the increments decrease to $e_\infty$,
+\[
+  m(E_{0,N+1}-E_{0,N}-e_\infty)\le D_m-D_{2m}\le D_m .
+\]
+Use $N\le 3m$ for $N\ge2$.
+
+Finally apply Schwarz--Pick to $f_\chi$ in the right half-plane variable $w=\exp(i\pi(s-1/2))$. The two-point kernel
+\[
+ \frac{1-f_\chi(w)\overline{f_\chi(w')}}{w+\overline{w'}}
+\]
+is positive semidefinite on any pair of points by that inequality, with the argument here written in the $w$ coordinate. Approach $-i$ and $i$ along the inward normal. The two diagonal limits are both $(h(E_\chi-E_{0,N})+\epsilon_N)/\pi$ by \eqref{eq:boundaryenergy} and reflection. The off-diagonal modulus tends to $|1-e^{ip}|/2$. The determinant inequality proves \eqref{eq:speed}.
+
+\section{A cubic estimate on every low level}
+
+The cancellation responsible for the cubic error can be seen by continuing a logarithm slightly beyond both edges. With the bulk contribution removed, the logarithm almost changes sign under $s\mapsto s+1$. A first harmonic survives, but there is no contribution of second order.
+
+Use the one-row and two-row functions
+\[
+ b_\chi(s)=a(s)^{2N}\Lambda_\chi(s)e^{-N\Phi(s)},\qquad
+ G_\chi(s)=e^{-ip}b_\chi(s)^2,\qquad
+ F_\chi(s)=e^{-ip} f_\chi(s)^2=G_\chi(s)e^{-2R_N(s)}.
+\]
+The correction $R_N$ is useful for applying Schwarz--Pick. We remove it before using inversion. Write $\kappa_N=h(Ne_\infty-E_{0,N})/\pi$.
+We will show that for $m$ as in \cref{thm:ring},
+\begin{equation}\label{eq:first}
+ g_\chi(s):=\log G_\chi(s)
+ =-(e-2\kappa_N)\sin(\pi s)-ip\cos(\pi s)+O_B(m^3),
+\end{equation}
+with the same domain, branch convention and derivative bounds as in \eqref{eq:cubic}.
+
+\subsection{A rectangle without zeros}
+
+For $s=x+iy$ put $E(y)=e^{\pi |y|}$ and
+\[
+ \Delta_\chi=-f_\chi'(0),\qquad
+ \mu_\chi=\frac1N+\min\left\{\frac{2\Delta_\chi}{\pi},\,1-|f_\chi(1/2)|^2\right\}.
+\]
+The two-point inequality at the end of the preceding section gives
+\begin{equation}\label{eq:julias}
+ |1-f_\chi(s)|\le\frac{4\Delta_\chi}{\pi}\frac{E(y)}{\sin(\pi x)},\qquad
+ |1-\overline{f_\chi(1/2)} f_\chi(s)|\le
+ 2(1-|f_\chi(1/2)|^2)\frac{E(y)}{\sin(\pi x)} .
+\end{equation}
+Indeed take the second point at $-i$ by a limit, or at $1$, respectively, in the $w$ coordinate. In each case use $1-|b|^2\le 2|1-\bar a b|$ for $|a|,|b|\le1$ to cancel one factor in the determinant bound. Here $\Re w=|w|\sin(\pi x)$ and both $|w+i|^2$ and $|w+1|^2$ are at most $4|w|E(y)$.
+
+By reflection $F_\chi(s)=f_\chi(s)\overline{f_\chi(1-\bar s)}$. For $a,b,c$ in the unit disc we have $|1-b\bar c|\le|1-\bar a b|+|1-\bar a c|$ since $|c-a|\le|1-\bar a c|$. Applying \eqref{eq:julias} at the two reflected points gives
+\[
+ |1-F_\chi(s)|\le4\min\{2\Delta_\chi/\pi,1-|f_\chi(1/2)|^2\}
+                              E(y)/\sin(\pi x).
+\]
+In particular $1-F_\Omega(1/2)\le6/N$ by \eqref{eq:boundaryenergy}. Since $F_\chi(1/2)=A_\chi(1/2)F_\Omega(1/2)$ with $0\le A_\chi(1/2)\le1$ by Perron dominance, we have $\mu_\chi\le8m$ whether the energy or the attenuation is small.
+
+Set $e^{-\pi Y}=512m$, $T=Y-1$, taking $m$ sufficiently small that $T\ge B+20$. On $1/4\le x\le3/4$, $|y|<Y$, $\mu_\chi E(y)\le1/64$. As $|R_N(s)|\le E(y)/N$, removing the correction gives $|G_\chi(s)-1|\le12\mu_\chi E(y)$. In the two regions near the edges we instead use
+\begin{equation}\label{eq:smallbdry}
+ P_\chi(s)=e^{-ip}b_\chi(s)b_\chi(s+1),\qquad
+ |P_\chi(s)-1|\le(q-1)|\tan(\pi s/2)|^{2N}\le3(8E(y)/N)^4
+ \quad(|x|\le1/4).
+\end{equation}
+Indeed $P_\chi$ is the eigenvalue of $I+\Theta_N$ by transposition and
+\[
+ e^{\Phi(s)+\Phi(1+s)}=a(s)^2 a(-s)^2 .
+\]
+This identity holds on the imaginary axis by \eqref{eq:boundary} and hence for $|x|<1/2$ by \eqref{eq:bulkseries}. For the last bound in \eqref{eq:smallbdry} use
+\[
+ |\tan(\pi s/2)|^2=\frac{\cosh(\pi y)-\cos(\pi x)}
+                            {\cosh(\pi y)+\cos(\pi x)}
+               \le \exp\{-1/(2E(y))\}
+\]
+and maximize $u^4 e^{-u}$ for $u\ge0$.
+
+Thus $G_\chi(s)G_\chi(s+1)=P_\chi(s)^2$ is nonzero on the portion of \eqref{eq:smallbdry} with $|y|<Y$. Together these estimates give an analytic logarithm $g=g_\chi$ throughout $-1/4<x<5/4$, $|y|<Y$. Take it principal in the middle half, where $|g|\le18\mu_\chi E(y)$. Reflection gives $g(1-\bar s)=\overline{g(s)}$ and $g(0)+g(1)=0$ because $|G_\chi(0)|=1$. By continuation from zero we have
+\begin{equation}\label{eq:logsum}
+ g(s)+g(s+1)=2\log P_\chi(s)=O((E(y)/N)^4)
+               \qquad(|x|<1/4,\ |y|<Y)
+\end{equation}
+with the principal logarithm on the right.
+
+\subsection{Recovering the first harmonic}
+
+To control the horizontal sides at $y=\pm T$, observe that $\Re g\le 2\Re R_N\le1$ for $0\le x\le1$, $|y|\le T+1/2$. In each disc of radius $1/2$ centred at $1/2\pm iT$, apply Schwarz--Pick to $2-g$ in the right half-plane. As $|g|$ is bounded by one at each centre, this gives $|g(x\pm iT)|\min(x,1-x)\le C$ for $0<x<1$. Put
+\[
+ W(s)=(1-e^{2\pi i s-2\pi T})(1-e^{-2\pi i s-2\pi T}),
+ \qquad f(s)=W(s)g(s).
+\]
+This periodic weight has modulus at most four for $|y|\le T$, and at most $4|\sin(\pi x)|$ on the horizontal sides. Consequently $f$ is bounded there, also for $-1/8\le x\le9/8$ by \eqref{eq:logsum}. At $u=1/4$, $v_0=3/4$, it is $O(e^{-\pi T})$.
+
+Use the two rectangles $[a,a+1]+i[-T,T]$ with $a=\pm1/8$. Interpolate at $u,v_0$ by
+\[
+ L(s)=f(u)\cos(\pi(s-u))+f(v_0)\sin(\pi(s-u)),\qquad
+ D(s)=\frac{f(s)-L(s)}{\sin(\pi(s-u))\sin(\pi(s-v_0))}.
+\]
+The two singularities are removable. Write $M=e^{\pi T}$. On the horizontal sides $D=O(M^{-2})$. On the left vertical side
+\[
+ |D(s)+D(s+1)|\le C M^{-4}E(y)^2
+\]
+by \eqref{eq:logsum}, since $M\le N$, the denominator is comparable in modulus to $E(y)^2$, and $L(s+1)=-L(s)$.
+
+Fix $a+1/16\le\Re z\le a+1-1/16$ and $|\Im z|\le B+1$. Integrate the holomorphic function
+\[
+            J(s)=\frac{D(s)-D(z)\cos(\pi(s-z))}{\sin(\pi(s-z))}
+\]
+around the rectangle. The singularity at $z$ is removable and no other zero of this denominator is present. Pairing the two vertical integrals costs at most
+$C_B M^{-4}\int_{-T}^T E(y)\dd y=O_B(M^{-3})$ by the preceding bound and the lower bound $c_B E(y)$ on the denominator. On the top and bottom respectively,
+\[
+ J(s)=\pm iD(z)+O_B(M^{-3}+M^{-2}|D(z)|).
+\]
+The two leading terms add with the contour orientation, so $D(z)=O_B(M^{-3})$. Since $L(z)=O_B(M^{-1})$ and $W(z)=1+O_B(M^{-2})$, we obtain $g(z)=L(z)+O_B(M^{-3})$. The two rectangles together give this estimate for $-1/16\le\Re z\le17/16$. Cauchy's formula gives the same order for every fixed derivative on the desired closed strip segment.
+
+We may therefore replace $L(s)$ by $g(0)\cos(\pi s)+g'(0)\sin(\pi s)/\pi$ at the same cost. We have $g(0)=-ip$ exactly, since $g(0)=O(M^{-1})$ and its exponential is $e^{-ip}$. By \eqref{eq:ends} and \eqref{eq:phiprime}, $g'(0)=-\pi(e-2\kappa_N)$. This proves \eqref{eq:first}.
+
+\begin{proof}[Conclusion of \cref{thm:ring}]
+Subtract the vacuum expansion in \eqref{eq:first} to obtain \eqref{eq:cubic}, using $A_\chi=G_\chi/G_\Omega$. At $s=1/2$ both $e$ and $d$ are bounded below by $a_*$. The mean value theorem gives
+\[
+ |A_\chi(1/2)^l-e^{-le}|\le C l m^3 e^{-la_*}.
+\]
+For $m$ outside the small range the same inequality holds with a larger absolute constant simply by bounding both terms by $e^{-la_*}$. The right side is $O(l^{-2}+l/N^3)$ since $u^3e^{-u}$ is bounded on the nonnegative axis. Simultaneous unitary diagonalization gives \eqref{eq:square}.
+\end{proof}

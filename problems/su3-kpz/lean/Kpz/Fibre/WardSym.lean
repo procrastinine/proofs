@@ -1,4 +1,5 @@
 import Kpz.Setting.Reflect
+import Kpz.Setting.Swap
 
 /-!
 # Symmetry of `S_k` (lem:ward)

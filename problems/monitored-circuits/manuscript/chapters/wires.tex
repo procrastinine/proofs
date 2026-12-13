@@ -1,0 +1,768 @@
+\chapter{From a measurement record to a cut}\label{sec:haar}
+
+Fix the positions of the gates and measurements, leaving the outcome
+of every measurement unspecified. We will draw an ordinary graph and
+read a rank from it. The rule works simultaneously for every possible
+record, even when the probabilities of the records are very different.
+Its proof also shows which features of Haar randomness matter. Once
+the rank is known we turn to the harder question of how evenly the
+nonzero eigenvalues share their weight.
+
+\section{A ring with two fixed counts}\label{sec:setting}
+
+\begin{definition}[Long-range monitored circuit]\label{def:block-circuit}
+Fix integers $L\ge4$ and $d\ge2$, a real $\alpha\ge0$, a measurement rate $p\in[0,1]$ and a gate density $g\in\{1,\frac12\}$. The system is a ring $\Z_L$ of $L$ qudits of dimension $d$ (qubits if $d=2$). Time proceeds in \emph{layers} $t=1,2,\dots$, independent and identically distributed. Layer $t$ consists of:
+\begin{enumerate}[label=(\roman*),nosep]
+\item an ordered list of $G=\lfloor gL\rfloor$ two-site gates; each gate acts on the pair $\{x,x+r\}$, with $x$ uniform on $\Z_L$ and $r\in\{1,\dots,\lfloor L/2\rfloor\}$ drawn with probability $r^{-\alpha}/\sum_{j=1}^{\lfloor L/2\rfloor}j^{-\alpha}$, all independently;
+\item a projective measurement in the computational basis of each site of a uniformly random set of exactly $\lfloor pL\rfloor$ distinct sites.
+\end{enumerate}
+The gate labels are independent given the pairs: Haar-distributed on $U(d^2)$ (the \emph{Haar circuit}), or, for $d=2$, uniform on the two-qubit Clifford group (the \emph{Clifford circuit}). Outcomes are recorded and occur with Born probabilities. We call $g=1$ the \emph{full budget} and $g=1/2$ the \emph{half budget}. The \emph{geometry} $\Gamma$ of the first $t$ layers is the list of gate pairs (in order) and measured sets.
+\end{definition}
+
+Block et al.\ \cite{block-et-al-2022} describe a time step as ``$L$ random two-qubit Clifford gates acting on qubits separated by $r$ sites, with a probability distribution $P(r)\sim1/r^\alpha$'', followed by ``$pL$ projective measurements (randomly distributed)'' (main text), while their simulation table measures depth in units of $L/2$ gates (supplement, Table~I). Both budgets therefore appear in the literature; the results below state which one they use.
+
+\begin{definition}[Reference qubit, entropies, lifetimes]\label{def:ref-entropy}
+Let $R$ be a qubit maximally entangled with a logical qubit $A$. Before the first layer, $A$ is placed in the ring by the fixed isometry $\iota_0\colon\C^2\to(\C^d)^{\otimes L}$ that embeds $A$ into one qudit as the span of $\ket0,\ket1$ and puts the other $L-1$ qudits (the \emph{ancillas}) in $\ket0$, and is then encoded by a global unitary $W$ (the \emph{encoder}), so that the encoding isometry is $V=W\iota_0$. The encoder is independent of everything else, Haar distributed on $U(d^L)$ (for Haar circuits) or uniform on the $L$-qubit Clifford group (for Clifford circuits). Given the record $m_t$ of the first $t$ layers (geometry, labels and outcomes) and the encoder $W$, let $\rho_{R|m_t}$ be the conditional state of $R$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item The \emph{reference entropy} at time $t$ is $\E\,S(\rho_{R|m_t})$, the Born average of the von Neumann entropy in bits, averaged also over the circuit and $W$.
+\item The \emph{exact purification time} is $\tau=\inf\{t:\rho_{R|m_t}\text{ is pure}\}$. Its $\theta$-quantile is $\tau^{(\theta)}=\inf\{t:\Pr(\tau\le t)\ge\theta\}$; the median $\tau^{(1/2)}$ is the \emph{lifetime}.
+\item Starting instead from the maximally mixed state of the ring, the \emph{mixed-input Hartley entropy} is $S_0=\log\rk\rho_{m_t}$ of the conditional state $\rho_{m_t}$ of the ring.
+\end{enumerate}
+Items (i) and (ii) are used with the same definition for other unitary gate labels and for an encoder $W$ with any joint law with the geometry and the labels, the outcomes being drawn with Born probabilities given the geometry, the labels and $W$ (\cref{lem:abs-cont-rank} and \cref{sec:ac:perturbed}).
+\end{definition}
+
+The pair list and the sets of measured sites form the \emph{schedule}.
+In the nearest-neighbour model we keep the two counts and take
+$r=1$ on every draw. We will also allow an arbitrary fixed $g>0$
+where indicated. For the power law write
+\[
+  q_L(r)=r^{-\alpha}/H_L(\alpha),\qquad
+  H_L(\alpha)=\sum_{j=1}^{\lfloor L/2\rfloor}j^{-\alpha}.
+\]
+The probability $\mu_L(e)$ of a specific pair of length $r$ is
+$q_L(r)/L$, doubled at an antipode. Each site has inclusion
+probability $2/L$. When $\alpha>1$ we have
+$q_L(r)\ge w_r=r^{-\alpha}/\zeta(\alpha)$ on this range.
+Put $m=\lfloor pL\rfloor$ and $v=1-p$.
+
+For a record $\mathbf m$ up to time $t$, the corresponding product
+of gates and projections will be denoted by $K_{\mathbf m}$.
+Once pure, the reference stays pure because it is in a product
+state with the register. Thus $\{\tau\le t\}$ can be tested on
+the current state alone. We use $\tau^{(q)}$ for a quantile of the time, reserving
+$\tau_k$ with $k$ an integer for the loss of rank in a register
+of $k$ logical qudits. We count the sites by $L$, also written
+$N$ when we want to distinguish the circumference of a cylinder
+from a length scale inside it. Entropies are in bits unless we specify
+natural logarithms or normalize by the entropy of one qudit.
+
+\section{Circuits, wire graphs and the cut bound}
+
+\begin{definition}[Circuit geometry]\label{def:geometry}
+A \emph{geometry} $\Gamma$ on qudits of dimension $d$ consists of a finite set of qudits, each of which is either an \emph{input qudit} or a \emph{fresh qudit} prepared in $\ket0$, and a finite sequence of operations, each of which is either a two-qudit gate on an ordered pair of distinct qudits or a computational-basis measurement of one qudit. A measured qudit stays in the observed basis state and may be acted on later. At the end every qudit is an \emph{output}. A \emph{labelling} assigns a matrix $T_g\in M_{d^2}(\C)$ to each gate $g$ (a unitary for a physical circuit), and a \emph{record} $r$ assigns an outcome in $\{0,\dots,d-1\}$ to each measurement. The \emph{trajectory operator} $K_r=K_r(T)$, from the input qudits to all qudits, is the product of the gate matrices and the projectors $\ket a\bra a$ in the order of the sequence, applied after tensoring the fresh qudits in $\ket0$. The circuits of \cref{def:block-circuit} (first $t$ layers) are geometries with $L$ input qudits and no fresh qudits.
+\end{definition}
+
+\begin{definition}[Wire graph and minimum cut]\label{def:wire-graph}
+Let $\Gamma$ be a geometry. The gates on a qudit cut its history into \emph{segments}: from its start (input or preparation) to its first gate, between consecutive gates, and from its last gate to the end. A segment is \emph{split} if it contains a measurement or begins with a preparation. The \emph{wire graph} $W_\Gamma$ is the multigraph with one vertex for each gate, an input terminal $\mathrm{in}$ and an output terminal $o$; each unsplit segment is an edge joining its two end events, where the start of an input qudit is $\mathrm{in}$ and the end of every qudit is $o$. The \emph{minimum cut} $C_\Gamma$ is the least number of edges whose removal disconnects $\mathrm{in}$ from $o$. By Menger's theorem for edges, $C_\Gamma$ is the largest number of pairwise edge-disjoint $\mathrm{in}$--$o$ paths. A record is \emph{consistent} if all measurements in a segment have the same outcome, and this outcome is $0$ when the segment begins with a preparation.
+\end{definition}
+
+Merging the per-qudit input terminals into $\mathrm{in}$ and output terminals into $o$ does not change the cut, so $C_\Gamma$ is also the input--output edge min-cut between the sets of terminals. The value of $C_\Gamma$ depends on the order of gates; whether $C_\Gamma\ge1$ does not (\cref{lem:row-graph}).
+
+\begin{lemma}[Cut bound]\label{lem:cut-bound}\leanmark{step}{lem:cut-bound}
+For every labelling and every record, $\rk K_r\le d^{C_\Gamma}$, and $K_r=0$ if $r$ is inconsistent. If $C_\Gamma=0$ then $K_r=c\ket a\bra b$ for some vectors $\ket a,\bra b$. In that case, for every encoding isometry $V$ of a logical qubit maximally entangled with a reference $R$ (\cref{def:ref-entropy}), the conditional state of $R$ is pure on every record with $K_rV\ne0$.
+\end{lemma}
+
+\begin{proof}
+Two measurements of one segment with outcomes $a\ne a'$ contribute $\ket a\langle a|a'\rangle\bra{a'}=0$, and a preparation followed by a measurement with outcome $a\ne0$ in the same segment contributes $\langle a|0\rangle=0$. For consistent $r$, $K_r$ is the contraction of the following tensor network: a four-leg tensor $T_g$ for each gate; on each split segment the vector $\ket a$ at its end and $\bra a$ at its start (or $\ket0$ at its start if it begins with a preparation and is unmeasured); open legs at the inputs and outputs. The unsplit segments are exactly the edges of $W_\Gamma$, with the open legs at $\mathrm{in}$ and $o$. Let $F$ be a minimum cut and $S$ the set of vertices joined to $\mathrm{in}$ in $W_\Gamma\setminus F$; then $o\notin S$ and every edge between $S$ and its complement lies in $F$. Contract separately the tensors at vertices of $S$, with the input legs and the dangling vectors attached to them, and the remaining tensors. This writes $K_r=B\circ A$ with $A$ from the input space to $(\C^d)^{\otimes F}$, so $\rk K_r\le d^{\abs F}=d^{C_\Gamma}$. If $C_\Gamma=0$ the intermediate space is one-dimensional and $K_r=c\ket a\bra b$. Then $(I_R\otimes K_rV)\ket\Phi_{RA}=c\,(I_R\otimes\bra bV)\ket\Phi\otimes\ket a$ is a product vector, so the reference is pure when it is nonzero.
+\end{proof}
+
+For the circuits of \cref{def:block-circuit}, connectivity in $W_\Gamma$ reduces to a percolation-type graph.
+
+\begin{definition}[Row graph]\label{def:row-graph}
+At site $x$ in layer $s$ put a vertex $(x,s)$. Each gate gives
+a horizontal edge between its two sites. Each site that escapes
+measurement gives a vertical edge to the next row. Include a row
+$t+1$ after the last measurements, so the vertex set is
+$\Z_L\times\{1,\ldots,t+1\}$. We denote the resulting multigraph
+by $\Gamma^{\rm row}_t$. For a sublist $\mathcal G'$ of the
+gates, keep only its horizontal edges to form
+$\Gamma^{\rm row}_t[\mathcal G']$.
+
+A \emph{crossing} is a path from row $1$ to row $t+1$. It is
+often convenient to display the inputs explicitly. In that
+convention the graph also includes row $0$, with the edge
+$\{(x,0),(x,1)\}$ at every site. A crossing then starts at
+row $0$. The two events coincide since every input edge is present.
+\end{definition}
+
+\begin{lemma}[Row-graph reduction]\label{lem:row-graph}\leanmark{step}{lem:row-graph}
+$C_\Gamma\ge1$ if and only if the row graph contains a path from row $0$ to row $t+1$.
+\end{lemma}
+
+\begin{proof}
+Subdivide each qudit history at the end of every layer. For $1\le s\le t$ let $P(x,s)$ be the part of the history of $x$ from the end of layer $s-1$ (the input if $s=1$) to the end of the gates of layer $s$; it is a path through the gates of layer $s$ acting on $x$. Two parts $P(x,s),P(y,s)$ share exactly the gates of layer $s$ on $\{x,y\}$. Measurements of layer $s$ occur after its gates, so the segment from the end of $P(x,s)$ to the start of $P(x,s+1)$ (to $o$ if $s=t$) is unsplit exactly when $x$ is unmeasured in layer $s$, and every $P(x,1)$ starts at $\mathrm{in}$. Map each vertex of $W_\Gamma$ other than $\mathrm{in},o$, lying on $P(x,s)$, to $(x,s)$ (a gate of layer $s$ on $\{x,y\}$ maps to either of $(x,s),(y,s)$, which are adjacent), $\mathrm{in}$ to row $0$ and $o$ to row $t+1$. A path of $W_\Gamma$ from $\mathrm{in}$ to $o$ then maps to a walk in the row graph from row $0$ to row $t+1$, after inserting $(x,s)$ between the images of consecutive gates of layer $s$ on the history of $x$ (gates on $\{x,y\}$ and $\{x,z\}$ may map to $(y,s)$ and $(z,s)$, which are both adjacent to $(x,s)$). Conversely, a horizontal edge at a gate lifts to a path in $W_\Gamma$ through that gate, a vertical edge at an unmeasured site lifts to the unsplit segment, and the edges at rows $0$ and $t+1$ lift to the segments at $\mathrm{in}$ and $o$; along a path of the row graph, the lifts of the two edges at a vertex $(x,s)$ meet along $P(x,s)$, which contains no split segment because the measurements of layer $s$ occur after its gates. So $\mathrm{in}$ and $o$ are connected iff rows $0$ and $t+1$ are.
+\end{proof}
+
+\section{Generic rank of Haar circuits}
+
+A cut bounds rank for every gate choice. To show that a random
+choice attains the bound it will be enough to find one labelling
+with a nonzero minor. This search is much easier if we can first
+drop the unitary constraint.
+
+\begin{lemma}[A test for Haar gates]\label{lem:unitary-poly}\leanmark{full}{lem:unitary-poly}
+Let $f$ be entire in the complex entries of a finite list of square
+matrices, possibly of different sizes. If $f$ is nonzero at one
+list of matrices, it is nonzero almost surely on independent Haar
+unitaries. In particular a polynomial vanishing on all unitary
+lists is identically zero.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the zero set on the product group. For a skew-Hermitian
+direction $B$ in the product algebra, almost every $U\in E$ has
+$\exp(B/j)U\in E$ for infinitely many positive integers $j$.
+In fact translation preserves the measure of $E$, and the indicators
+of the translated events have limsup bounded by $\one_E$ since
+$E$ is closed. Reverse Fatou gives the assertion. Differentiating
+along this sequence gives $Df(U)[BU]=0$ there. It suffices to use
+a finite real basis of skew-Hermitian directions. Their complex
+span is the whole algebra, and $U$ is invertible, so the entire
+derivative vanishes almost everywhere on $E$. Apply the same
+argument to its components and iterate. If $E$ had positive measure
+there would be a point where all derivatives, including order
+zero, vanish. Analyticity would then give $f\equiv0$.
+\end{proof}
+
+For comparison, when one already has a \emph{unitary} witness
+the usual real-analytic argument suffices.
+
+\begin{lemma}[Zero sets of real-analytic functions]\label{lem:analytic-null}
+Let $\mathcal M$ be a connected real-analytic manifold with a measure that has a continuous density in every chart, and let $f\colon\mathcal M\to\R$ be real-analytic and not identically zero. Then $\{f=0\}$ is a null set.
+\end{lemma}
+
+\begin{proof}
+The set of points at which all derivatives of $f$ vanish (in a chart) is closed, and it is open because $f$ equals its Taylor series near each point; since $f\not\equiv0$ and $\mathcal M$ is connected, it is empty. Work in a chart $\Omega\subset\R^m$. For $x\in\Omega$ with $f(x)=0$ let $k\ge1$ be the least order of a nonvanishing derivative at $x$, and pick a multi-index $\beta$ with $\abs\beta=k-1$ such that $g=\partial^\beta f$ has $g(x)=0$ and $\nabla g(x)\ne0$. Hence $\{f=0\}\cap\Omega\subset\bigcup_\beta Z_\beta$, where $Z_\beta=\{y:\partial^\beta f(y)=0,\ \nabla\partial^\beta f(y)\ne0\}$. By the implicit function theorem each $Z_\beta$ is locally the graph of a $C^1$ function of $m-1$ variables, so it is a countable union of Lebesgue-null sets (Fubini). Countably many charts cover $\mathcal M$.
+\end{proof}
+
+\begin{theorem}[Generic rank]\label{thm:generic-rank}\leanmark{full}{thm:generic-rank}
+Fix a geometry of \cref{def:geometry} with $d\ge2$ and minimum
+cut $C_\Gamma$. Sample independent Haar gates. For an encoded
+input let $V=W\iota_0$, where $\iota_0$ is any fixed isometry of
+an $s$-dimensional logical space into the inputs and $W$ is an
+independent Haar unitary on that input space. The following
+identities hold simultaneously for every consistent record $r$,
+almost surely.
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\rk K_r=\rk(K_rK_r^\dagger)=d^{C_\Gamma}$.
+\item $\rk(K_rV)=\rk((K_rV)^\dagger K_rV)=\min(s,d^{C_\Gamma})$.
+\end{enumerate}
+The same identities hold under any joint law absolutely
+continuous with respect to the indicated product Haar law.
+\end{theorem}
+
+\begin{proof}
+For a fixed consistent record the split legs of each gate are
+pinned to basis vectors. Each assignment of indices to its free
+legs selects a distinct entry of the gate matrix. Likewise the
+free indices at the input and output terminals select distinct
+basis vectors in the original spaces. Thus we may prescribe
+arbitrary tensors on the remaining legs in the search for a
+witness. Pins on segments with no gate agree by consistency.
+
+Take $C_\Gamma$ edge-disjoint simple paths from input to output.
+Every direct input--output edge is used, since otherwise we
+could add it. At each gate equate the two indices used by each
+path and set every unused free index to zero. The local tensor
+is the indicator of these constraints. Even a pair of outgoing
+legs can be joined in this way, because the witness need not
+be unitary. The contraction transmits one index independently
+along each path. In particular, on the rows and columns specified
+by the paths with all remaining free indices zero, it contains
+an identity matrix of order $d^{C_\Gamma}$.
+
+The corresponding minor is a polynomial in the original gate
+entries. By \cref{lem:unitary-poly} it is nonzero almost surely.
+Together with \cref{lem:cut-bound} and the rank identity for
+$K_r K_r^\dagger$, this gives (i).
+
+For (ii), take $k=\min(s,d^{C_\Gamma})$ matching rows and columns
+of the same identity matrix. Choose an ambient matrix $W$ sending
+$k$ columns of $\iota_0$ to the selected input basis vectors.
+This is possible because the columns are orthonormal. The
+resulting minor of $K_rW\iota_0$ is nonzero at the joint witness,
+so \cref{lem:unitary-poly} gives rank at least $k$ almost surely.
+The opposite inequality follows from (i) and the input dimension.
+There are only finitely many consistent records. The exceptional
+set for their union is Haar-null, and absolute continuity preserves
+this null set.
+\end{proof}
+
+For a maximally mixed input the unnormalized output is proportional
+to $K_rK_r^\dagger$. It follows that every consistent record has
+positive probability and the Hartley entropy is $C_\Gamma\log_2 d$
+bits. For a maximally entangled logical input the reference state
+is proportional to the transpose of $(K_rV)^\dagger K_rV$.
+Thus one surviving path is enough to keep a qubit mixed. Crucially
+this reasoning permits the record itself to be sampled after
+the gates, according to Born's rule.
+
+\begin{lemma}[Exact time under an absolutely continuous law]\label{lem:abs-cont-rank}\leanmark{step}{lem:abs-cont-rank}
+Consider a layered circuit as in \cref{def:block-circuit}, allowing
+any pair law. Given each finite schedule, suppose the joint law of
+the gate matrices and the encoder is absolutely continuous with
+respect to product Haar measure. Then almost surely
+\[
+       \tau=\min\{t:C_{\Gamma_t}=0\},\qquad
+       \{\tau>t\}=\{\Gamma^{\rm row}_t\text{ has a crossing}\}.
+\]
+Here $\Gamma_t$ denotes the geometry through layer $t$, and the
+minimum of the empty set is infinity. Thus the distribution of
+the exact time is the same for all such laws on a given schedule
+distribution, even across local dimensions $d\ge2$.
+\end{lemma}
+
+\begin{proof}
+Apply \cref{thm:generic-rank}(ii) with $s=2$ at each of the
+countably many times, conditional on the finite schedule. The
+reference stays pure once pure, and the row crossing events are
+decreasing in time by taking initial subpaths.
+Use \cref{lem:row-graph} to finish.
+\end{proof}
+
+Absolutely continuous perturbations of any fixed unitaries exist in every neighbourhood. If $\varepsilon>0$ and $B_\varepsilon=\{X\in U(D):\norm{X-I}_{\rm op}\le\varepsilon\}$, then $B_\varepsilon$ contains a nonempty open set, so its Haar measure is positive. If $X$ has the normalized restriction of Haar measure to $B_\varepsilon$, then for every unitary $Y$ the law of $YX$ has a density with respect to Haar measure (left invariance), and $\norm{YX-Y}_{\rm op}=\norm{X-I}_{\rm op}\le\varepsilon$. Products of such laws over independent coordinates are absolutely continuous with respect to product Haar measure, and so are mixtures of such products over a discrete $Y$.
+
+\section{The two-copy bound and the large-dimension limit}
+
+Fix a geometry $\Gamma$ with $n$ gates and $N_{\rm in}$ input qudits and put $D_{\rm in}=d^{N_{\rm in}}$. Starting from the maximally mixed input, record $r$ has probability $w_r=\tr(K_r^\dagger K_r)/D_{\rm in}$ and conditional state $\rho_r=K_rK_r^\dagger/\tr(K_rK_r^\dagger)$. For $\beta\ge0$ let $S_\beta(r)$ be the R\'enyi entropy of $\rho_r$ in units of $\log d$ ($S_1$ is the von Neumann entropy, $S_0$ the Hartley entropy), and write $\E[S_\beta\mid\Gamma]=\E_U\sum_rw_rS_\beta(r)$ for the Born average together with the Haar average over the gates. Let $M$ be the number of segments that contain a measurement and do not begin with a preparation, and put
+\[
+A_d=\frac{4}{1-d^{-4}}\le\frac{64}{15}.
+\]
+
+\begin{lemma}[Two-copy Haar average]\label{lem:twirl}
+Let $D\ge2$, $F$ the swap on $\C^D\otimes\C^D$, and $P_{\rm e}=I$, $P_{\rm s}=F$. For every operator $Y$ on $\C^D\otimes\C^D$,
+\[
+\int_{U(D)}(U\otimes U)Y(U\otimes U)^\dagger\,\dd U=\sum_{\sigma,\varsigma\in\{{\rm e},{\rm s}\}}\mathrm{Wg}(\sigma,\varsigma)\tr(P_\sigma Y)P_\varsigma,\qquad
+\mathrm{Wg}(\sigma,\varsigma)=\begin{cases}\frac1{D^2-1},&\sigma=\varsigma,\\[2pt]-\frac1{D(D^2-1)},&\sigma\ne\varsigma.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $X$ commute with every $U\otimes U$. Diagonal unitaries $\mathrm{diag}(e^{i\theta_1},\dots,e^{i\theta_D})$ multiply $\ket{ij}$ by $e^{i(\theta_i+\theta_j)}$, so $X\ket{ii}=x_i\ket{ii}$ and $X\ket{ij}=a_{ij}\ket{ij}+b_{ij}\ket{ji}$ for $i\ne j$. Permutation matrices act transitively on ordered pairs of distinct indices, so $x_i=x$, $a_{ij}=a$, $b_{ij}=b$. Applying $X$ to $(H\otimes H)\ket{11}$, with $H$ the Hadamard matrix on $\mathrm{span}\{\ket1,\ket2\}$ extended by the identity, and comparing the coefficients of $\ket{12}$ gives $x=a+b$. So $X=aI+bF$. The left side of the claim commutes with all $U\otimes U$ (invariance of Haar measure), hence equals $aI+bF$, and $a,b$ are fixed by $\tr(\cdot)=\tr Y$ and $\tr(\cdot\,F)=\tr(YF)$, since $F$ commutes with $U\otimes U$. Inverting the Gram matrix $\begin{psmallmatrix}D^2&D\\D&D^2\end{psmallmatrix}$ of $(I,F)$ gives the stated weights.
+\end{proof}
+
+\begin{theorem}[Two-copy bound]\label{thm:two-copy}
+For Haar gates, every geometry and every $d\ge2$,
+\[
+\E_U\sum_rw_r\,d^{-S_2(r)/2}\le A_d^{n/2}\,d^{-C_\Gamma/2},
+\qquad
+C_\Gamma-n\log_dA_d\le\E[S_2\mid\Gamma]\le\E[S_1\mid\Gamma]\le\E[S_0\mid\Gamma]=C_\Gamma .
+\]
+In bits, $\abs{\E[S_1\mid\Gamma]\log_2d-C_\Gamma\log_2d}\le n\log_2A_d$; for the first $t$ layers of a circuit of \cref{def:block-circuit}, $n\le Lt$, so the normalized entropy $\E[S_1\mid\Gamma]$ differs from $C_\Gamma$ by at most $Lt\ln(64/15)/\ln d$.
+\end{theorem}
+
+\begin{proof}
+Put $Z_r=\tr[(K_rK_r^\dagger)^2]/D_{\rm in}^2$. Then $Z_r=w_r^2\tr\rho_r^2=w_r^2d^{-S_2(r)}$ when $w_r>0$, and $Z_r=0$ when $w_r=0$, so $\sum_rw_rd^{-S_2(r)/2}=\sum_r\sqrt{Z_r}$. By concavity, $\E_U\sum_r\sqrt{Z_r}\le\sum_r(\E_UZ_r)^{1/2}$. Inconsistent records have $Z_r=0$ (\cref{lem:cut-bound}), and there are at most $d^M$ consistent records. It therefore suffices to show $\E_UZ_r\le A_d^nd^{-2M-C_\Gamma}$ for each consistent $r$.
+
+Write $\tr[(KK^\dagger)^2]=\tr[\Phi(I\otimes I)\,F_{\rm out}]$, where $\Phi(Y)=(K\otimes K)Y(K\otimes K)^\dagger$ acts on two copies of the input register and $F_{\rm out}$ swaps the two copies of the output register. $\Phi$ is the composition, in the order of $\Gamma$, of $Y\mapsto(T_g\otimes T_g)Y(T_g\otimes T_g)^\dagger$ for gates and $Y\mapsto(\Pi\otimes\Pi)Y(\Pi\otimes\Pi)$ for measurements ($\Pi=\ket a\bra a$), together with tensoring $\ket{00}\bra{00}$ for fresh qudits. The gates are independent and $\Phi$ is linear in each gate superoperator, so $\E_U$ replaces each gate superoperator by its average, given by \cref{lem:twirl} with $D=d^2$ (acting on the two qudits of the gate, as a partial trace against $P_\sigma$ followed by $P_\varsigma$). Since the swap on two copies of $\C^d\otimes\C^d$ is the product of the swaps on each qudit, expanding gives a sum over assignments of an input spin $\sigma_g$ and an output spin $\varsigma_g$ in $\{{\rm e},{\rm s}\}$ to every gate. In each term every segment is evaluated separately:
+\begin{itemize}[nosep]
+\item an unsplit segment whose two ends carry spins $\varsigma,\sigma$ (the end at $\mathrm{in}$ carries ${\rm e}$, from $I\otimes I$; the end at $o$ carries ${\rm s}$, from $F_{\rm out}$) contributes $\tr_{\C^d\otimes\C^d}(P_\sigma P_\varsigma)$, which is $d^2$ if the spins agree and $d$ otherwise;
+\item a split segment contributes $1$, because $\langle aa|P|aa\rangle=1$ for $P\in\{I,F\}$ and $\Pi\otimes\Pi$ maps every operator into the multiples of $\ket{aa}\bra{aa}$ (at a preparation, $\ket{00}\bra{00}$ appears directly).
+\end{itemize}
+Let $j$ be the number of gates with $\sigma_g\ne\varsigma_g$ and $E_w$ the number of unsplit segments with unequal end spins. There are $2n+N$ segments ($N$ qudits, two new segments per gate), of which $M+N-N_{\rm in}$ are split, since each fresh qudit has exactly one segment beginning with a preparation. Using $\mathrm{Wg}=d^{-4}(1-d^{-4})^{-1}$ or $-d^{-6}(1-d^{-4})^{-1}$, a term equals
+\[
+D_{\rm in}^{-2}\,(-1)^j(1-d^{-4})^{-n}d^{-4n-2j}\,d^{2(2n+N-M-N+N_{\rm in})-E_w}=(-1)^j(1-d^{-4})^{-n}d^{-2M-E},\qquad E=E_w+2j .
+\]
+We claim $E\ge C_\Gamma$. Split each gate vertex $g$ of $W_\Gamma$ into $g_{\rm in}$ (incident to its two input legs) and $g_{\rm out}$ (its two output legs) joined by two parallel edges, and give $g_{\rm in},g_{\rm out},\mathrm{in},o$ the spins $\sigma_g,\varsigma_g,{\rm e},{\rm s}$. Then $E$ is the number of edges of the split graph joining vertices of different spins, which is the size of an edge cut separating $\mathrm{in}$ from $o$. If some $g$ has $\sigma_g\ne\varsigma_g$, changing $\sigma_g$ to $\varsigma_g$ removes the two internal edges from the cut and adds at most the two input legs of $g$, so the cut does not grow. After doing this at every gate we obtain a cut of $W_\Gamma$ itself, of size at least $C_\Gamma$. Summing absolute values over the $4^n$ spin assignments gives $\E_UZ_r\le4^n(1-d^{-4})^{-n}d^{-2M-C_\Gamma}$, as required.
+
+For the chain of inequalities: $x\mapsto d^{-x/2}$ is convex, so Jensen gives $d^{-\E[S_2\mid\Gamma]/2}\le\E_U\sum_rw_rd^{-S_2(r)/2}\le A_d^{n/2}d^{-C_\Gamma/2}$, that is $\E[S_2\mid\Gamma]\ge C_\Gamma-n\log_dA_d$. R\'enyi entropies decrease in the order, and $S_0(r)=C_\Gamma$ for every record of positive probability, almost surely, by \cref{thm:generic-rank}(i).
+\end{proof}
+
+\begin{theorem}[Reference entropy at large local dimension]\label{thm:large-d-entropy}
+In the setting of \cref{thm:generic-rank}, let $S(R)$ be the entropy in bits of the conditional state of the reference qubit, averaged over records with their Born probabilities (for the encoded input), over the gates and over $W$. For every geometry $\Gamma$ with $n$ gates and every $d\ge2$:
+\[
+\E[S(R)\mid\Gamma]=0\ \text{ if }C_\Gamma=0,\qquad 1-\sqrt2\,A_d^{n/2}d^{-C_\Gamma/2}\le\E[S(R)\mid\Gamma]\le1\ \text{ if }C_\Gamma\ge1 .
+\]
+In particular $\lim_{d\to\infty}\E[S(R)\mid\Gamma]=\one\{C_\Gamma>0\}$ for each fixed geometry, and if the law of the geometry does not depend on $d$ (as for \cref{def:block-circuit}) and has finitely many values, the reference entropy converges to $\Pr(C_\Gamma>0)$.
+\end{theorem}
+
+\begin{proof}
+The case $C_\Gamma=0$ is \cref{lem:cut-bound}. Let $C_\Gamma\ge1$ and $D=D_{\rm in}$. For a record $r$ let $E_r=K_r^\dagger K_r$, so $\tr E_r=Dw_r$, and (when $w_r>0$) $\sigma_r=E_r/\tr E_r$. The reference and the logical qubit start in $\ket\Phi=(\ket{00}+\ket{11})/\sqrt2$. With $B_r=V^\dagger E_rV$, a $2\times2$ positive matrix, the encoded record has probability $\tr B_r/2$ and the reference state is $B_r^{\mathsf T}/\tr B_r$. Hence the Born-averaged trace distance satisfies
+\[
+\sum_r\frac{\tr B_r}{2}\Bigl\|\frac{B_r^{\mathsf T}}{\tr B_r}-\frac I2\Bigr\|_1=\frac12\sum_r\Bigl\|B_r-\frac{\tr B_r}2I\Bigr\|_1=\frac D2\sum_rw_r\bigl\|Y_r\bigr\|_1,\qquad Y_r=X_r-\tfrac{\tr X_r}{2}I,\ X_r=V^\dagger\sigma_rV.
+\]
+$V$ is the first two columns of a Haar unitary, independent of the gates. By \cref{lem:twirl} (with $D$ in place of $D$ and $W^\dagger$ in place of $U$), $\E_W[(W^\dagger\sigma W)^{\otimes2}]=aI+bF$ with $a=(D-s)/(D(D^2-1))$, $b=(Ds-1)/(D(D^2-1))$, $s=\tr\sigma^2$. Taking matrix elements in the two encoded basis vectors, $\E\tr X^2=2a+4b$ and $\E(\tr X)^2=4a+2b$, so $\E\norm{Y}_2^2=\E\tr X^2-\tfrac12\E(\tr X)^2=3b\le3s/(D^2-1)$. A traceless Hermitian $2\times2$ matrix has $\norm Y_1=\sqrt2\norm Y_2$, so $\E_W\norm{Y_r}_1\le\sqrt{6/(D^2-1)}\,(\tr\sigma_r^2)^{1/2}$. Now $\tr\sigma_r^2=\tr\rho_r^2=d^{-S_2(r)}$ for the mixed-input state $\rho_r$ of \cref{thm:two-copy}, because $K^\dagger K$ and $KK^\dagger$ have the same nonzero spectrum. Therefore, by \cref{thm:two-copy} and $D/\sqrt{D^2-1}\le2/\sqrt3$,
+\[
+\E\sum_r\frac{\tr B_r}{2}\Bigl\|\rho_{R|r}-\frac I2\Bigr\|_1\le\frac D2\sqrt{\frac6{D^2-1}}\;A_d^{n/2}d^{-C_\Gamma/2}\le\sqrt2\,A_d^{n/2}d^{-C_\Gamma/2}.
+\]
+For a qubit state with eigenvalues $\frac12\pm z$, $\norm{\rho-I/2}_1=2z$ and, by concavity of the binary entropy $h_2$ on $[\frac12,1]$, $1-h_2(\frac12+z)\le2z$. Averaging gives the lower bound. The last assertion follows by averaging over the finitely many geometries, using $0\le S(R)\le1$.
+\end{proof}
+
+\section{Min-entropy from the lengths of disjoint paths}\label{sec:path-entropy}
+
+A cut counts how many independent directions can be transmitted.
+There is also a useful lower bound on how evenly their weights
+are distributed. It works even when most of the circuit is fixed.
+Only gates on a chosen collection of paths need to be random.
+
+Purify each maximally mixed input by a separate reference qudit.
+For spatial entanglement one can also start with fresh qudits
+only. Partition all external legs, including any references, into
+two sets and use them as the two terminals in \cref{def:wire-graph}.
+A reference is attached at the initial end of its input wire.
+For each record let $\rho$ be the normalized reduced state on one
+side of the partition. In particular, separating all inputs from
+all outputs gives the spectrum used in \cref{thm:two-copy}.
+We continue to use entropy in qudit units, so
+$S_\infty=-\log_d\lambda_{\max}(\rho)$.
+
+\begin{theorem}[Entropy along paths]\label{thm:paths}
+Choose $k\ge1$ edge-disjoint simple paths between the terminals,
+in either direction through the gates. For path $i$ let $t_i$ be
+the number of gates it visits and put
+\[
+       L_i=1+2t_i,\qquad \overline L=k^{-1}\sum_i L_i.
+\]
+With independent Haar gates on the paths, for all $d\ge2$,
+\begin{equation}\label{eq:paths:infty}
+             \E\lambda_{\max}(\rho)
+                           \le (256\,\overline L/d)^k .
+\end{equation}
+If the gates on the paths are independent unitary two-designs,
+\begin{equation}\label{eq:paths:two}
+             \E\sqrt{\tr\rho^2}
+                 \le \prod_i \min\{1,\sqrt{2L_i/d}\}.
+\end{equation}
+Here the two-design assumption means matching the Haar moments
+through degree two in entries and two in conjugates.
+Other gates can be arbitrary fixed unitaries. The bounds hold
+with Born sampling and also conditional on any specified record
+of positive probability, using the resulting conditional law
+of the gates.
+\end{theorem}
+
+For example, take $k$ equal to the minimum cut and $n$ equal
+to the total number of gates. Each gate is visited at most twice.
+By the cut bound and Jensen's inequality, with Haar gates and
+every $0\le\beta\le\infty$,
+\begin{equation}\label{eq:paths:loss}
+ 0\le k-\E S_\beta\le k\log_d\big(256(1+4n/k)\big).
+\end{equation}
+Indeed the probability of losing more than this upper bound
+plus $u\ge0$ is at most $d^{-u}$ simultaneously for all orders,
+by Markov's inequality applied at infinity. A smaller choice of
+$k$ can give a better lower bound on entropy. For instance, it
+suffices to exhibit many short paths in the last few layers,
+independently of the previous depth. For $k=0$ the cut bound
+alone gives zero. The same tensor factorization as in
+\cref{lem:cut-bound} applies to the new partition.
+
+Flows have been used to compute moments of random graph states
+and limiting laws of Gaussian tensor networks
+\cite{cnz-flow,fln-flow}. Here we will estimate moments of order
+up to $\ln d$ uniformly in the graph, while retaining the
+measurement probabilities. We give the permutation calculations
+in detail.
+
+\subsection{Two permutation estimates}
+
+For $\pi\in S_m$ write $|\pi|=m-\#\mathrm{cycles}(\pi)$,
+including fixed points as cycles. This is its transposition
+distance from the identity since a transposition joins two cycles
+or splits one. Use the group algebra element
+\[
+                   R_q=\sum_{\pi\in S_m} q^{-|\pi|}\pi .
+\]
+Denote a coefficient by $[\pi]$. We specify the size as $R_{q,s}$
+when several symmetric groups occur together.
+
+\begin{lemma}[Inverse Gram matrix]\label{lem:path:gram}
+For $D\ge m$ and $r=1+100m^5/D^2\le2$,
+\[
+          \big|[\pi]R_D^{-1}\big|
+                    \le r^m (4r/D)^{|\pi|}.
+\]
+In the moment of $m$ copies of a Haar gate on dimension $D$
+and $m$ conjugates, the term pairing input indices by
+$\sigma$ and output indices by $\sigma'$ has coefficient
+$D^{-m}[\sigma^{-1}\sigma']R_D^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Averaging conjugation by $U^{\otimes m}$ is orthogonal projection
+onto its commutant, by Haar invariance. That commutant is spanned
+by permutations of the factors. Indeed by \cref{lem:unitary-poly}
+one can use all matrices in place of $U$. Commuting with diagonal
+matrices shows that the image of $e_1\otimes\cdots\otimes e_m$
+is a linear combination of its permutations. Sending the $e_i$
+to arbitrary vectors gives the same formula on every simple
+tensor. The permutations are independent by that same test vector.
+Their Gram matrix has entries $D^{m-|\sigma^{-1}\sigma'|}$ by
+counting index identifications. Inverting it gives the stated
+coefficient. Reversing both pairing conventions has the same
+effect since these coefficients are central and invariant under
+inversion.
+
+For $s\le m$ let
+\[
+ W_s(\pi)=D^{|\pi|}|[\pi]R_{D,s}^{-1}|,\qquad
+ B(\pi)=\prod_{\text{cycles }a}
+    {\rm Cat}_{|a|-1},\quad {\rm Cat}_j=\frac1{j+1}\binom{2j}{j},
+\]
+where $|a|$ here denotes cycle size. Insert the last letter to
+obtain
+\[
+ R_{D,s}=R_{D,s-1}
+   \left(1+D^{-1}\sum_{i<s}(i\,s)\right).
+\]
+Multiplying the inverse by the last factor on the left gives
+$R_{D,s-1}^{-1}$. Thus $W_s(\pi)$ is bounded by a sum with three kinds
+of contributions.
+\begin{itemize}
+\item $W_{s-1}(\pi)$ if $\pi$ fixes $s$,
+\item $W_s((i\,s)\pi)$ for each split of the cycle of $s$,
+\item $D^{-2}W_s((i\,s)\pi)$ for each join.
+\end{itemize}
+With $B$ in place of $W$, the first two contributions sum to
+$B(\pi)$ by the Catalan convolution. This identity follows by
+expanding $(1-\sqrt{1-4z})/(2z)=1+z((1-\sqrt{1-4z})/(2z))^2$.
+A join increases $B$ by a factor at most $16m^4$, using
+$4^j/((2j+1)(j+1))\le {\rm Cat}_j\le4^j$.
+Take the maximum of $W_s(\pi)/(B(\pi)r^{s+|\pi|})$ over all
+$s\le m$, including value one at $s=0$. At any positive size
+the ratio is bounded by this maximum times
+$r^{-1}+16m^5r/D^2<1$. Hence the maximum is one. Finally
+$B(\pi)\le4^{|\pi|}$.
+\end{proof}
+
+\begin{lemma}[A chain of permutations]\label{lem:path:chain}
+For $\tau$ an $m$-cycle, $q\ge m$ and integer $l\ge1$,
+\[
+           [\tau]R_q^l\le
+           \frac1m\binom{ml}{m-1} q^{1-m}\exp(m^2 l/q).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $W$ be the sum-zero subspace of $\C^m$. On the $j$th
+exterior power of $W$ the central element $R_q$ acts by a
+scalar. To see this, on the $j$th exterior power of $\C^m$,
+$1\le j<m$, the commutant of all permutations has dimension
+at most two. In the subset basis an entry is zero if the
+two subsets differ in more than one exchange, by transposing
+two elements of one set outside the other. In the remaining
+cases there are just two orbits of pairs, determining entries
+up to signs. The splitting into exterior powers $j$ and $j-1$
+of $W$ already provides two independent projections. The case
+$j=0$ is immediate.
+
+The scalar is $q^{-m}\prod_{i=0}^{m-1}(q+i-j)$. For completeness,
+count permutations by cycle sizes to get
+\[
+ \sum_{s\ge0}\frac{z^s}{s!}\sum_{\pi\in S_s}
+      q^{\#\mathrm{cycles}(\pi)}
+      \det(I+t\pi\mid\C^s)
+ =\exp\left(\sum_{a\ge1}\frac{q z^a}a(1-(-t)^a)\right)
+ =\left(\frac{1+tz}{1-z}\right)^q.
+\]
+A cycle of size $a$ contributes $1-(-t)^a$ to the determinant.
+The coefficient of $t^j$ is a trace on exterior power $j$.
+In degree $m$ in $z$, division by $1+t$ removes the constant
+direction. The resulting coefficient of $t^j$ is
+$\binom{m-1}j\prod_{i=0}^{m-1}(q+i-j)/m!$, as one checks by
+adding it to the coefficient at $j-1$ to recover
+$\binom qj\binom{q+m-j-1}{m-j}$, with the endpoints interpreted
+by zero extension. This proves the scalar formula.
+
+Finally $\det(I-\pi\mid W)$ is $m$ on full cycles and zero
+elsewhere. Summing the traces with alternating signs, using the
+$(m-1)!$ full cycles, gives
+\[
+ [\tau]R_q^l=\frac{q^{-ml}}{m!}
+ \sum_{j=0}^{m-1}(-1)^j\binom{m-1}j
+                \left(\prod_{i=0}^{m-1}(q+i-j)\right)^l.
+\]
+This finite difference is the integral of the $(m-1)$st
+derivative of $\prod_{i=0}^{m-1}(x+i)^l$ at
+$x=q-u_1-\cdots-u_{m-1}$ over the unit cube in the $u_i$,
+times $q^{-ml}/m!$. All factors are nonnegative. The derivative
+is bounded by $(m-1)!\binom{ml}{m-1}(q+m)^{ml-m+1}$ by the
+product rule. This proves the lemma.
+\end{proof}
+
+\subsection{Averaging only the gates along the paths}
+
+\begin{proof}[Proof of \cref{thm:paths}]
+Fix a record and put the external legs on the two sides of a
+matrix $K$, including $D_{\rm in}^{-1/2}$ in its normalization
+for the initial maximally entangled pairs. Thus the record
+weight is $w=\|K\|_2^2$ in Hilbert--Schmidt norm and the
+normalized squared singular values are the eigenvalues of
+$\rho$, up to zeros. Condition on all gates off the paths.
+Let $v$ be the number of distinct gates visited, $e_0$ the
+number of edges used by the paths and $D=d^2$. Contract
+everything except those gates and path edges into a tensor $X$.
+Its open indices include all unused legs at those gates and all
+unused external legs. In particular an unused edge between
+visited gates becomes a two-index delta tensor in $X$.
+By the first Haar moment
+\begin{equation}\label{eq:path:norm}
+                  F:=\E w=D^{-v}d^{e_0}\|X\|_2^2 .
+\end{equation}
+In fact the conjugate copy is then paired identically at
+every leg and each path edge has one free index. It suffices
+to bound
+\[
+                  \E\tr[(K K^\dagger)^m]/F^m
+\]
+when $F>0$. Every bound we obtain on its $m$th root also
+bounds the mean of $(\tr\rho^m)^{1/m}$ under the conditional
+law of the gates given this record, by Jensen's inequality
+applied before the change of measure.
+
+Apply \cref{lem:path:gram} with $m\ge2$. Assign a permutation
+to each side of each visited gate, one for its two input legs
+and one for its two output legs. Each permutation pairs the
+copies on that side with their conjugates. The corresponding
+terminal permutations are the identity and an $m$-cycle $\tau$.
+For fixed permutations the contraction on $X$ is an inner
+product of $X^{\otimes m}$ with a permutation of its indices,
+of absolute value at most $\|X\|_2^{2m}$. Each path edge with
+end permutations $\sigma,\sigma'$ contributes
+$d^{m-|\sigma^{-1}\sigma'|}$. After division by
+\eqref{eq:path:norm} to power $m$, the remaining weights are
+$d^{-|\sigma^{-1}\sigma'|}$ per path edge and
+$|[\sigma^{-1}\sigma']R_D^{-1}|$ between the two sides of
+each visited gate. We bound the sum of products of these
+nonnegative weights.
+
+Suppose first that $u=d/\overline L\ge e^4$, and take
+$m=\lfloor\ln u\rfloor$.
+Put $q=d/4$. Then $q\ge m$ and the $r$ of \cref{lem:path:gram}
+is at most two. When a path passes from one side of a gate to
+the other, charge a factor $q^{-|\sigma^{-1}\sigma'|}$ to this
+transition. There are at most two such passages per gate, so
+their product is at least $(4r/D)^{|\sigma^{-1}\sigma'|}$.
+When a path turns on one side of a gate, it just sees the same
+permutation on both legs. If a side has no path leg, sum its
+permutation out at cost at most
+\[
+ \sum_{\pi}(4r/D)^{|\pi|}
+ =\prod_{i=0}^{m-1}(1+4ri/D)\le\exp(4m^2/D)
+\]
+by successive insertion. Including $r^m$, the factor allowed
+at every visited gate is at most $\exp(16 m^2/d^2)$ since
+$100m^4/d^2\le 100\cdot4^4 e^{-8}<9$.
+
+We may increase all edge weights by using $q$ instead of $d$.
+List the permutations along the paths, including the transitions
+through gates. A side permutation can occur more than once.
+Keep just one occurrence of each variable over the whole
+collection of lists. Deleting the other occurrences increases
+the weight by the triangle inequality for transposition distance.
+The remaining chains can be summed independently. Each starts
+at the identity and ends at $\tau$, in at most $L_i$ transitions.
+The sum on chain $i$ is thus bounded by $[\tau]R_q^{L_i}$,
+since one may insert zero-length transitions. This argument
+also works for a direct wire without a gate.
+
+By \cref{lem:path:chain} and $\binom{mL}{m-1}\le(2eL)^{m-1}$,
+the $m$th root in question is bounded by
+\[
+ \exp(16mv/d^2)\prod_i
+       (8eL_i/d)^{1-1/m}\exp(4m L_i/d)
+ \le\left[(8e/u)^{1-1/m}\exp(5m/u)\right]^k ,
+\]
+using $v\le\sum L_i/2$ and the arithmetic-geometric mean inequality.
+Since $u^{1/m}\le e^{5/4}$ and $5m/u\le20 e^{-4}$, this is
+at most $(256/u)^k$. Use
+$\lambda_{\max}(\rho)\le(\tr\rho^m)^{1/m}$. If $u<e^4$
+the claimed bound follows from $\lambda_{\max}\le1$.
+
+For $m=2$ use the exact inverse
+$R_D^{-1}=(1-D^{-2})^{-1}(\mathrm{id}-D^{-1}\tau)$.
+We can take $q=d$ even with two passages through a gate and
+allow a factor $(1-D^{-1})^{-1}$ per gate, including a possible
+sum over the unused side. The chain sum is at most
+\[
+ \tfrac12\big((1+1/d)^{L_i}-(1-1/d)^{L_i}\big)
+                 \le (L_i/d)e^{L_i/d}.
+\]
+Since $-\ln(1-d^{-2})\le4/(3d^2)$, the resulting second
+moment ratio is at most $\prod_i (L_i/d)e^{4 L_i/(3d)}$.
+Use only the paths with $L_i/d\le1/2$, conditioning on the
+other gates, and take square roots. The second moment calculation
+requires only two-designs. This proves the conditional bounds.
+Multiply by $F$ and sum over records to obtain the unconditional
+ones, since their weights sum to one.
+\end{proof}
+
+\begin{corollary}[A register encoded into the inputs]\label{cor:paths:code}
+Use the input and output terminals and independently encode an
+$M$-dimensional register maximally entangled with a reference
+by the first $M$ columns of a Haar unitary on the input.
+A unitary two-design also suffices. Under the gate assumptions
+of \eqref{eq:paths:two}, with the encoded Born probabilities,
+\[
+      \E\|\rho_R-I/M\|_1\le
+      2\sqrt M\prod_i\min\{1,\sqrt{2L_i/d}\}.
+\]
+\end{corollary}
+
+\begin{proof}
+With the notation of the proof of \cref{thm:large-d-entropy}
+and $D=D_{\rm in}\ge2$, the factor $D/2$ becomes $D/M$ and
+$\E_W\|X-(\tr X)I/M\|_2^2=(M^2-1)b$ by the same two-copy
+formula. Bound the trace norm by $\sqrt M$ times the
+Hilbert--Schmidt norm and use $b\le\tr\rho^2/(D^2-1)$ and
+\eqref{eq:paths:two}. The case $D=1$ is immediate.
+\end{proof}
+
+\begin{proposition}[Sharp dependence on length]\label{prop:path:filters}
+Start with a single maximally mixed qudit. At each of $t$ steps
+apply an independent Haar gate to it and a fresh qudit, then
+measure the fresh qudit and set it aside. The minimum cut is one.
+In this model and for a tensor product of $k$ independent such
+circuits,
+\[
+ \left(\E\lambda_{\max}\right)^{1/k}
+          \asymp\min\{1,(1+t)/d\},\qquad
+ \frac1k\E S_\beta=
+          \max\{0,\log_d(d/(1+t))\}+O_\beta(1/\ln d)
+              \quad(0<\beta\le\infty).
+\]
+Here $\lambda_{\max}$ and $S_\beta$ are for the output with a
+mixed input. Constants are uniform in $k,t,d$.
+\end{proposition}
+
+\begin{proof}
+It suffices to treat one path. The upper estimate for the largest
+weight is \cref{thm:paths} with $L_1=2t+1$. To obtain the other
+direction, propose each measurement outcome uniformly and use as
+step matrix $\sqrt d$ times the corresponding $d$ by $d$ block
+of the Haar gate. Write $H=K^\dagger K/d$ for their product $K$
+through time $t$, $Z=\tr H$. The density of the physical law
+is $Z$, and the spectrum in question is that of $H/Z$.
+
+Let $e_j$ be the elementary symmetric polynomial in the eigenvalues.
+For $1\le j\le d$,
+\[
+ \E_{\rm prop}\,j!e_j(H)
+  = \frac{(d)_j}{d^j}
+     \left(d^j\frac{\binom d j}{\binom{d^2}j}\right)^t
+  \le \exp\left(-\frac{tj(j-1)}{4d}\right)
+\]
+with $(d)_j$ the falling factorial. Indeed $e_j$ is the sum
+of squared minors in the Gram formula. On appending a gate,
+distinct column sets of the new minors have zero correlation
+by diagonal phases, and the mean square of each minor of the
+full unitary is $1/\binom{d^2}j$ by symmetry and Cauchy--Binet.
+This gives the multiplier. Its factors
+$(1-i/d)/(1-i/d^2)$ are at most $\exp(-i/(2d))$.
+For any probability list $\lambda$, the probability $j!e_j$
+of $j$ distinct draws is at least $(\sum_{i\ge j}\lambda_i)^j$
+for decreasing order. At each draw the previously seen labels
+have mass at most the first $j-1$ entries. Thus by homogeneity
+and Jensen
+\[
+             \E\sum_{i\ge j}\lambda_i
+                \le \E_{\rm prop}(j!e_j(H))^{1/j}
+                \le e^{-t(j-1)/(4d)}.
+\]
+For $i\ge2$ use $j=\lfloor i/2\rfloor+1$ to get
+$\E\lambda_i\le(C/i)e^{-c i t/d}$. For any fixed
+$0<a<\min(1,\beta)$, concavity and summation up to $d$ give
+$\E\sum_i\lambda_i^a\le C_a\max(1,d/(1+t))^{1-a}$.
+Jensen and monotonicity bound the mean entropy from above.
+At infinity this also bounds the mean largest weight from
+below by Jensen. The reverse entropy bound is
+\eqref{eq:paths:infty}.
+\end{proof}
+
+\section{Crossings, untouched wires and complete loss of memory}\label{sec:ac:setting}
+
+We use the ordered wire graph of \cref{def:wire-graph} in the following form. For each site $x$ list its \emph{world line}: the input terminal $\mathrm{in}_x$, then for each layer $s=1,\dots,t$ the gates of layer $s$ acting on $x$ in their order, followed by a \emph{boundary vertex} $\beta_{x,s}$. Set $\beta_{x,0}=\mathrm{in}_x$ and let $o_x=\beta_{x,t}$ be the output terminal. Consecutive entries are joined by an edge. The edge ending at $\beta_{x,s}$ is deleted when $x$ is measured in layer $s$, because the rank-one projector splits the wire there. The resulting graph is $W_t$; a gate is a vertex of the two world lines it acts on. The vertices $\beta_{x,s}$ with $0<s<t$ subdivide wire segments, and deleting one piece of a subdivided segment disconnects it exactly as deleting the segment does. Hence the input--output edge min-cut of $W_t$ equals the min-cut $C_\Gamma(t)$ of \cref{def:wire-graph}. The edges of the world line of $x$ from $\beta_{x,s-1}$ to $\beta_{x,s}$ form the \emph{layer-$s$ portion} of $x$.
+
+For the next comparison use the graph of \cref{def:row-graph}
+starting at row $1$. Deleting the horizontal edges of product
+gates can give a better upper bound on survival.
+
+\begin{lemma}[Row crossings and rank]\label{lem:ac:lift}
+Fix a schedule.
+\begin{enumerate}[label=(\roman*)]
+\item If $\Gamma^{\rm row}_t$ contains $k$ vertex-disjoint crossings, then $C_\Gamma(t)\ge k$.
+\item Let $\mathcal G'$ contain every gate whose label is not a tensor product $A\otimes B$ of single-site unitaries. If $\Gamma^{\rm row}_t[\mathcal G']$ has no crossing, then $\rk K_{\mathbf m}\le1$ for every record $\mathbf m$. In particular, for every encoder the reference is pure after layer $t$ on every record of positive Born probability.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $(z_0,\dots,z_n)$ be a crossing, with $z_0=(x_0,1)$. We construct a walk in $W_t$ that starts at $\mathrm{in}_{x_0}$, and at each moment it lies on the portion of the current row vertex. A horizontal step $(x,s)\to(y,s)$ along a gate $\gamma$ is realized by walking along the layer-$s$ portion of $x$ from the current vertex to $\gamma$, forward or backward, and continuing on the world line of $y$. A vertical step $(x,s)\to(x,s+1)$ is realized by walking forward along the layer-$s$ portion of $x$ to $\beta_{x,s}$. Its last edge exists because $x$ is not measured in layer $s$. A step $(x,s)\to(x,s-1)$ is realized by walking backward to $\beta_{x,s-1}$. The walk ends at $o_{y}=\beta_{y,t}$, where $z_n=(y,t+1)$. All edges used while at a row vertex $(x,s)$ belong to the layer-$s$ portion of $x$. They form a sub-path of that path graph, because the crossing visits $(x,s)$ only once. Hence the walk repeats no edge and contains an input--output path. Vertex-disjoint crossings use disjoint sets of row vertices, so their walks are edge-disjoint. Any input--output edge cut must contain an edge of each walk, so it has at least $k$ edges.
+
+(ii) Replace each gate $A\otimes B$ outside $\mathcal G'$ by two one-site tensors, $A$ on the world line of one site and $B$ on the world line of the other. This changes neither $K_{\mathbf m}$ nor the deleted measured edges. In the resulting graph $W'_t$, map each edge of the layer-$s$ portion of $x$ to the row vertex $(x,s)$. Consecutive edges of a path in $W'_t$ lie in the same portion, or meet at a two-site gate of $\mathcal G'$ (a horizontal row edge), or meet at $\beta_{x,s}$. In the last case the edge ending at $\beta_{x,s}$ is present, so $x$ is unmeasured in layer $s$ and the row edge $\{(x,s),(x,s+1)\}$ exists. Hence an input--output path of $W'_t$ projects onto a row walk from row $1$ to row $t+1$, which contains a crossing. So $W'_t$ has no component containing both an input and an output terminal. $K_{\mathbf m}$ is the contraction of a tensor network on $W'_t$: gate tensors, single-site tensors, and the bra and ket of each projector at its split edge, with open legs at the terminals. The contraction factorizes over connected components. Components without terminals give scalars, so $K_{\mathbf m}=c\,\ket{a}\bra{b}$ with $\ket a$ assembled from output-only components and $\bra b$ from input-only components. If $K_{\mathbf m}=c\ket a\bra b\neq0$ then, for any purification $\ket\Psi$ of the reference with the ring, $(I\otimes K_{\mathbf m})\ket\Psi=c\,\ket{\phi}_R\otimes\ket a$. This is a product, so the reference is pure.
+\end{proof}
+
+\begin{lemma}[Untouched wires]\label{lem:ac:untouched}
+Let $N_t$ be the number of sites that belong to no gate and are never measured in layers $1,\dots,t$. Let $\sigma=(L-m)/L\ge1-p$ and $\mu=\E N_t$. Then $\mu=L\sigma^t(1-2/L)^{Gt}$ and $\Var N_t\le2\mu$. If $0<a<a_0:=1/(2g-\ln(1-p))$ and $t=\lfloor a\ln L\rfloor$, then $\mu\ge L^{c}$ for large $L$, with $c=(1-a/a_0)/2$. Consequently $\Pr(N_t<\mu/2)\le8L^{-c}$. Moreover $C_\Gamma(t)\ge N_t$ for every schedule. For Clifford gates, $\log_2\rk K_{\mathbf m}\ge N_t$ for every feasible record.
+\end{lemma}
+
+\begin{proof}
+Per layer a fixed site avoids all $G$ draws with probability $(1-2/L)^G$ and is unmeasured with probability $\sigma$. Layers are independent, which gives $\mu$. For $x\ne y$ the probability that one draw meets $\{x,y\}$ is $4/L-\mu_L(\{x,y\})$. The function $f(z)=(1-4/L+z)^{Gt}$ is convex on $[0,2/L]$, so $f(z)\le f(0)+\tfrac{zL}{2}f(2/L)$. Here $f(0)\le(1-2/L)^{2Gt}=:A^2$ and $f(2/L)=A$. For measurements, $\Pr(x,y\text{ both unmeasured in a layer})=\frac{(L-m)(L-m-1)}{L(L-1)}\le\sigma^2$. Also $\sum_{y\neq x}\mu_L(\{x,y\})=2/L$. Hence
+\[
+ \sum_{x\neq y}\Pr(x,y\text{ untouched})\le L(L-1)\sigma^{2t}A^2+L\sigma^tA\le\mu^2+\mu ,
+\]
+and $\E N_t^2\le\mu^2+2\mu$. For the growth of $\mu$, note that $\ln(1-2/L)\ge-2/L-4/L^2$ for $L\ge4$ and $G\le gL$. Hence
+\[
+ \mu\ge L\exp\{t\ln(1-p)-2gt-8gt/L\}\ge L^{1-a/a_0-o(1)}.
+\]
+Chebyshev gives $\Pr(N_t<\mu/2)\le8/\mu$. An untouched, unmeasured wire is an unbroken input--output path of $W_t$, and distinct such wires are edge-disjoint. For Clifford gates, $K_{\mathbf m}=K'\otimes I_{2^{N_t}}$ up to an ordering of the qubits, with $K'\neq0$ on feasible records.
+\end{proof}
+
+For Clifford gates, a \emph{signed stabilizer group} on $L$ qubits is an abelian group of Pauli operators with signs $\pm1$ that does not contain $-I$. We write $\bar E\subset\F_2^{2L}$ for its unsigned image (an isotropic subspace) and $\Pi_E=2^{-\dim\bar E}\sum_{e\in E}e$ for the projector onto its code space.
+
+\begin{lemma}[Clifford Kraus operators]\label{lem:ac:stab-effect}
+Fix a schedule and Clifford gate labels. For every feasible record $\mathbf m$ of the first $t$ layers, $K_{\mathbf m}=c\,B\Pi_E$. Here $c>0$, $B$ is a Clifford unitary, and $E$ is a signed stabilizer group on the input qubits. The unsigned group $\bar E$ and the symplectic action of $B$ on unsigned Paulis do not depend on the feasible record. Consequently $K_{\mathbf m}^\dagger K_{\mathbf m}=c^2\Pi_E$, and the mixed-input Hartley entropy $H_t:=\log_2\rk K_{\mathbf m}=L-\dim\bar E$ is the same for all feasible records.
+\end{lemma}
+
+\begin{proof}
+Induction on the number of elementary operations, starting from $K=I=1\cdot I\cdot\Pi_{\{I\}}$. A Clifford gate $C$ replaces $B$ by $CB$. A measurement of $Z_x$ with outcome $\sigma=\pm1$ multiplies by $\tfrac12(I+\sigma Z_x)$, and
+\[
+ \tfrac12(I+\sigma Z_x)\,cB\Pi_E=cB\,\tfrac12(I+\sigma Q)\Pi_E,\qquad Q=B^\dagger Z_xB.
+\]
+Three cases occur. If $\pm Q\in E$, the product is $cB\Pi_E$ for the unique feasible $\sigma$ and $0$ otherwise. If $Q$ commutes with $E$ and $\pm Q\notin E$, the product is $cB\Pi_{E'}$ with $E'=\langle E,\sigma Q\rangle$, and $\bar E'=\bar E+\langle\bar Q\rangle$ does not depend on $\sigma$. Otherwise choose generators of $E$ so that exactly one generator $S$ anticommutes with $Q$, and let $E_0$ be the group generated by the others. Then $V=(\sigma Q+S)/\sqrt2$ is a Hermitian Clifford unitary commuting with $E_0$. The identity
+\[
+ \tfrac12(I+\sigma Q)\tfrac12(I+S)=\tfrac1{\sqrt2}V\tfrac12(I+S)
+\]
+gives $\tfrac12(I+\sigma Q)\Pi_E=2^{-1/2}V\Pi_E$. So the operator becomes $(c/\sqrt2)(BV)\Pi_E$ with $E$ unchanged. Conjugation by $V$ maps a Pauli $P$ to $\pm P$ if $P$ commutes with both or with neither of $Q$ and $S$, and to $\pm PQS$ if it commutes with exactly one of them. The unsigned map therefore does not depend on $\sigma$. Which case occurs depends only on $\bar E$ and $\bar Q$, which by induction do not depend on the record. Finally $B^\dagger B=I$, and $\rk\Pi_E=2^{L-\dim\bar E}$.
+\end{proof}
+
+\begin{lemma}[Uniform Clifford encoder]\label{lem:ac:clifford-encoder}
+Consider the Clifford circuit with the independent uniform global Clifford encoder of \cref{def:ref-entropy}. That is, $\ket\Psi=(I_R\otimes W)(\ket{\Phi}_{R1}\otimes\ket0^{\otimes(L-1)})$ with $W$ uniform on the $L$-qubit Clifford group and $\ket\Phi$ a Bell pair; here $\iota_0$ embeds the logical qubit into qubit $1$. Let $\bar A$ be the unsigned image of $W\langle Z_2,\dots,Z_L\rangle W^\dagger$, and let $\bar A^\perp\supset\bar A$ be its symplectic complement. Fix a schedule, gate labels, the encoder $W$ and a record of positive Born probability. Then the conditional reference state is pure if $\bar E\cap\bar A^\perp\neq\bar E\cap\bar A$, and maximally mixed otherwise. Moreover
+\[
+ \Pr(\text{reference pure after layer }t\mid\text{schedule, labels})\le2^{1-H_t}.
+\]
+\end{lemma}
+
+\begin{proof}
+$\ket\Psi$ is the stabilizer state of $S_\Psi=\langle A,\;X_R\bar X,\;Z_R\bar Z\rangle$, where $\bar X=WX_1W^\dagger$ and $\bar Z=WZ_1W^\dagger$. For a Pauli $P$ on $R$ and the ring, $\bra\Psi P\ket\Psi\neq0$ iff $\pm P\in S_\Psi$. The elements of $\bar A^\perp\setminus\bar A$ are the unsigned products of elements of $\bar A$ with one of $\bar X,\bar Y,\bar Z$. By \cref{lem:ac:stab-effect}, for $P_R\in\{X,Y,Z\}$,
+\[
+ \langle P_R\rangle_{\mathbf m}=\frac{\bra\Psi P_R\otimes K_{\mathbf m}^\dagger K_{\mathbf m}\ket\Psi}{\bra\Psi I\otimes K_{\mathbf m}^\dagger K_{\mathbf m}\ket\Psi}
+ =\frac{\sum_{e\in E}\bra\Psi P_R\otimes e\ket\Psi}{\sum_{e\in E}\bra\Psi I\otimes e\ket\Psi}.
+\]
+The denominator is a positive multiple of the Born probability of the record, since $\Pi_E$ is the average of the elements of $E$; so it is positive. If $\bar E\cap\bar A^\perp=\bar E\cap\bar A$, then $P_R\otimes e\notin\pm S_\Psi$ for every $e\in E$, so every $\langle P_R\rangle=0$ and the reference is maximally mixed. If some $e\in E$ has $\bar e\in\bar A^\perp\setminus\bar A$, then for the matching $P_R$ we have $(P_R\otimes e)\ket\Psi=\varepsilon\ket\Psi$ with $\varepsilon=\pm1$. Since $e\Pi_E=\Pi_E$ and $P_R\otimes e$ commutes with $I\otimes\Pi_E$,
+\[
+ \bra\Psi P_R\otimes\Pi_E\ket\Psi=\bra\Psi(P_R\otimes e)(I\otimes\Pi_E)\ket\Psi=\varepsilon\bra\Psi I\otimes\Pi_E\ket\Psi .
+\]
+So $\langle P_R\rangle=\pm1$ and the reference is pure. For the bound, the symplectic part of a uniform Clifford is uniform on $Sp(2L,\F_2)$. Hence the law of $\bar A$ is invariant under $Sp(2L,\F_2)$, which acts transitively on nonzero vectors. For fixed $e\ne0$,
+\[
+ \Pr(e\in\bar A^\perp\setminus\bar A)=\frac{\abs{\bar A^\perp}-\abs{\bar A}}{4^L-1}=\frac{3\cdot2^{L-1}}{4^L-1}.
+\]
+The encoder is independent of $\bar E$, which has $2^{L-H_t}-1$ nonzero elements. A union bound gives $\Pr(\text{pure})\le2^{L-H_t}\cdot3\cdot2^{L-1}/(4^L-1)\le2^{1-H_t}$.
+\end{proof}
+
+\begin{lemma}[Fatal blocks]\label{lem:ac:fatal}
+Fix $g>0$ and $0<p<1$. The gate labels and the encoder may be arbitrary. There are $r\in\N$ and $C_1<\infty$, depending only on $p$ and $g$, such that for large $L$ the following holds. For every $s\ge0$, with probability $s_L\ge e^{-C_1L}$ the layers $s+1,\dots,s+r$ form a block after which $\Gamma^{\rm row}_t$ has no crossing for every $t\ge s+r$. Consequently $\Pr(\tau>jr)\le(1-s_L)^j$ for all $j\in\N$, so $\E\tau\le r e^{C_1L}$ and $\tau^{(q)}\le r\lceil e^{C_1L}\ln\frac1{1-q}\rceil$.
+\end{lemma}
+
+\begin{proof}
+For a uniform random $m$-set $I$ and any pair $e$, $\Pr(e\subset I)=\frac{m(m-1)}{L(L-1)}$. Hence some deterministic $m$-set $I$ has $\pi_I:=\sum_{e\subset I}\mu_L(e)\ge\frac{m(m-1)}{L(L-1)}\ge p^2/4$ for $L\ge4/p$. Let $r=\lfloor2/p\rfloor+1$. Since $rm\ge(2/p)(pL-1)\ge L$ for $L\ge2/p$, there are $m$-sets $M_1=I,M_2,\dots,M_r$, repetitions allowed, that cover $\Z_L$. The block event requires that layer $s+j$ measures exactly $M_j$ and that all its draws lie inside $I$. Its probability is at least $\big(\binom Lm^{-1}\pi_I^{G}\big)^r\ge[2^{-1}(p^2/4)^g]^{rL}=e^{-C_1L}$ with $C_1=r(\ln 2+g\ln(4/p^2))$. On this event, in rows $s+1,\dots,s+r$ every horizontal edge lies inside $I$, and every site of $I$ is measured in layer $s+1$. A crossing must pass from row $s+1$ to row $s+2$ at a site $x\notin I$. After that it can move neither horizontally (no gate meets $x$ in the block) nor upward past the layer $s+j$ with $x\in M_j$. Before that, on row $s+1$, it cannot reach $x$ horizontally from $I$. So there is no crossing. Disjoint blocks are independent. Each block event yields a pure reference by \cref{lem:ac:lift}(ii) with $\mathcal G'$ the set of all gates.
+\end{proof}

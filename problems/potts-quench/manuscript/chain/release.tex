@@ -1,0 +1,341 @@
+\subsection{What equilibrium data suffice for an entire curve?}
+
+For a finite positive measure $\mu$ on real frequencies, define
+\[
+ Q_\mu(T)=\int\cos(ET)\dd\mu(E),\qquad
+ H_0(\mu)=\mu(\R),\qquad
+ H_m(\mu)=\int\frac{E^2}{E^2+m^2}\dd\mu(E)\quad(m=1,2,\ldots).
+\]
+For a bounded continuous even function $Q$ write
+\[
+ h_0(Q)=Q(0),\qquad
+ h_m(Q)=Q(0)-m\int_0^\infty e^{-mT}Q(T)\dd T\quad(m\ge1).
+\]
+Integrating the cosine gives $H_m(\mu)=h_m(Q_\mu)$ for all $m$,
+including when the measure has an atom at zero.
+
+\begin{proposition}[Equilibrium criterion]\label{prop:scaled-criterion}\leanmark{Lean}{prop:scaled-criterion}
+For finite positive measures $\mu_i$ and positive numbers $a_i$,
+$Q_{\mu_i}/a_i$ tends to $Q$ locally uniformly if and only if
+$H_m(\mu_i)/a_i\to h_m(Q)$ for each nonnegative integer $m$.
+\end{proposition}
+\begin{proof}
+Divide the measures by $a_i$. For necessity, convergence at zero
+bounds the masses, so dominated convergence applies to each
+integral. Conversely the masses are again bounded. Continuity at
+zero gives $h_m(Q)\to0$ by the substitution $u=mT$, and
+$\mu_i\{|E|\ge m\}\le 2H_m(\mu_i)$ in the new units. Thus the
+sequence is tight, since finitely many exceptional indices can
+be treated separately. On any weakly convergent subsequence the
+cosine transforms converge even at moving times, by truncation
+to a compact frequency interval. The limit $Q_*$ satisfies all
+the same identities as $Q$. Setting $y=e^{-T}$ shows that
+$Q_*(-\log y)-Q(-\log y)$ integrates to zero against every
+polynomial on $(0,1)$. Density of polynomials and continuity give
+$Q_*=Q$, hence the full assertion.
+\end{proof}
+
+Let $C_L(j,\tau)$ now denote the normalized Euclidean pair on
+the quantum ring at time $\beta\tau$, $0\le\tau\le1$. It is the
+pair of \cref{thm:spatial-test} with both functions $F$.
+Write
+\[
+ c_{L,m}(j)=\int_0^1 e^{-2\pi i m\tau} C_L(j,\tau)\dd\tau,\qquad
+ R_{L,m}(p)=\sum_{-L\le2j<L}\cos(pj)\Re c_{L,m}(|j|).
+\]
+Reflection allows the use of $|j|$. At an allowed momentum there
+is a finite positive measure $\mu_{\beta,L,p}$ with
+\begin{equation}\label{eq:physical-kubo}
+ K_{\beta,L}(p,\beta T/(2\pi))=\beta Q_{\mu_{\beta,L,p}}(T),
+          \qquad R_{L,m}(p)=H_m(\mu_{\beta,L,p}) .
+\end{equation}
+In fact take joint eigenvectors of translation and $H_L$, with
+phases $p_i$ and energies $E_i$. Each ordered pair $i,b$ contributes
+an atom at $\beta(E_i-E_b)/(2\pi)$ of mass
+\[
+ \frac{L\,|\langle i,F_0 b\rangle|^2}{2\tr e^{-\beta H_L}}
+ \Big(\one_{p_i-p_b=p}+\one_{p_i-p_b=-p}\Big)
+ \int_0^1 e^{-\beta[(1-s)E_i+sE_b]}\dd s ,
+\]
+where phase equalities are modulo $2\pi$. The two indicators add
+also when the two modes coincide. To see the first formula,
+differentiate the preparing exponential by inserting $\beta D_p$
+once and integrating its position. The equilibrium mean of $F$
+vanishes by colour symmetry. The sum over translations supplies
+the two indicators and taking the real part gives the cosine.
+For the second formula integrate the same exponential against
+$\cos(2\pi ms)$. Relative to its ordinary integral the factor
+is $E^2/(E^2+m^2)$ at the displayed frequency $E$ when $m>0$,
+and one when $m=0$.
+
+At fixed $\beta$, \cref{thm:spatial-test} and its exponential
+bounds give convergence of the $R_{L,m}$ to the corresponding
+infinite sums $R_{\infty,m}$, also at moving momenta converging
+to any real number. Here the bounds give summable tails uniformly
+in the ring size by using $L-|j|\ge |j|$ on the central interval.
+Each limiting sequence of coefficients tends to zero as
+$m\to\infty$, by the Fourier decay of an integrable function.
+Thus tightness and uniqueness in the preceding proof give a
+limiting cosine transform and hence the thermodynamic derivative
+$K_\beta(p,\beta T/(2\pi))$. This argument at fixed temperature
+works for any finite number of colours with the spatial estimate.
+
+\subsection{Replacing the imaginary-time circle by rows}
+
+For the rest of the proof take three colours. Until the last
+step the ring size $M$ need only satisfy $|v\beta-M|\le1$.
+Use the bulk normalization and the torus notation of
+\eqref{eq:spin-pair}. Define
+\[
+ Y_{L,m}(j)=\frac1{M Z_{L,M}}\sum_{r=0}^{M-1}
+            e^{-2\pi i m r/M} C_{L,M}(j,r).
+\]
+We first show that for every fixed $K,m$ and $\delta>0$,
+uniformly for all sites and all sufficiently large $M$,
+\begin{equation}\label{eq:row-harmonic}
+ |c_{L,m}(j)-Y_{L,m}(j)|\le M^{-1+\delta}
+             \quad (M\le L\le K M\log M).
+\end{equation}
+The upper limit here will allow a subsequent cut to the infinite
+line. A fixed aspect ratio would be insufficient for that purpose.
+
+In a common eigenbasis on $L$ sites put $x_i=b_{L,i}/b_L$ and
+$y_i=e^{-(E_i-E_{0,L})/v}$. Write
+\[
+ S_L(h)=\sum_i x_i^h,\qquad Q_L(u)=\sum_i y_i^u,\qquad u=v\beta .
+\]
+For every $\epsilon>0$, choose $\theta<1$ sufficiently close to
+one. Then for $h=\lfloor\theta M\rfloor$,
+\begin{equation}\label{eq:row-short-thermal}
+                S_L(h)+Q_L(h)\le M^\epsilon Q_L(u)
+\end{equation}
+throughout the indicated range. Indeed for any $p>d_*=2\pi/15$,
+rotation of the square torus and shortening its longer period give
+\[
+ S_L(h)\le Z_{L,h}=Z_{h,L}\le b_h^{L-h} Z_{h,h}\le C e^{pL/h}
+\]
+for large $M$, using $b_L\ge1$. The same bound holds for $Q_L(h)$.
+To see this, use the bulk-subtracted quantum partition function
+at inverse temperature $h/v$. Its logarithm is
+$L\,L(h/v)+\Delta_L$ in the notation of \eqref{eq:pressuredefect},
+where the first $L$ is the length. The defect is at most its
+value at length $h$, which is bounded by the fixed-aspect trace
+bound. The pressure satisfies $h L(h/v)\to d_*$. Removing the
+ground energy only decreases this trace. Conversely for any
+$q'<d_*$, $Q_L(u)\ge c e^{q'L/M}$ by monotonicity in $u$,
+nonnegativity of the defect at $(M+1)/v$, and \eqref{eq:insert}.
+The ground energy correction in the exponent is bounded since
+$M+1\le 2L$. Choosing $p,q'$ close enough to $d_*$ and then
+$\theta$ close enough to one gives \eqref{eq:row-short-thermal}.
+Only the leading pressure limit and the boundedness at fixed
+aspects are used here.
+
+For a site $\tau$ of the cell $[r/M,(r+1)/M]$, set $a=u\tau$.
+Then $|a-r|\le3$ and $|u-a-(M-r)|\le3$. For each integer
+$D\ge2$ put $s(r)=\max(0,r-\lfloor r/D\rfloor-6)$. If
+$x_i,y_i\le B\le1$, the two arc weights obey
+\begin{equation}\label{eq:retain-arc}
+ |x_i^r-y_i^a|\le \frac{C_D}{1+r}\, B^{s(r)},
+                   \qquad x_i^r,y_i^a\le B^{s(r)} .
+\end{equation}
+For $r<6$ this follows from the unit bound. Otherwise put
+$k=r-s(r)\ge6$. The identity for a difference of powers, or
+comparison of the two geometric sums after factoring out the
+larger base, gives
+\[
+ |x_i^r-y_i^r|\le(r/k)B^{r-k}|x_i^k-y_i^k|.
+\]
+Indeed for $0\le z\le1$ the average of $1,z,\ldots,z^{r-1}$
+does not exceed the corresponding average of length $k$.
+Now use \eqref{eq:square}, $k\le L$ and $r/k\le D$. Finally,
+$|y_i^r-y_i^a|\le (6/k) B^{r-k}$ by the mean value theorem
+after removing $r-k$ powers, since the remaining lengths
+are at least $k/2$. These arguments also give the individual bounds.
+
+In the trace with two insertions on levels $i,b$, take
+$B=\max(x_i,x_b,y_i,y_b)$. Choose $D$ so large that
+$s(r)+s(M-r)\ge h$ for all large $M$. Applying
+\eqref{eq:retain-arc} on both arcs bounds the change of their
+product by
+\[
+ C_D\left(\frac1{1+r}+\frac1{1+M-r}\right)
+                (x_i^h+x_b^h+y_i^h+y_b^h).
+\]
+The spatial phases have modulus one. Summing with the squared
+spin matrix elements costs at most a constant times
+$S_L(h)+Q_L(h)$, because each row and column has squared norm
+bounded by $\|F_0\|^2$. The change of the denominator satisfies
+the same estimate with $C_D/(1+M)$ by the single arc of length
+$M$. In the term from changing the denominator use the unit
+bound times $\|F_0\|^2$ for the normalized discrete pair,
+which follows from colour symmetry or the cluster representation.
+After division by $Q_L(u)$ apply \eqref{eq:row-short-thermal}.
+Integrating over the cells costs $O(M^{\epsilon-1}(1+\log M))$.
+Replacing the angular phase by its value at the left endpoint
+costs $O(|m|/M)$. Taking $\epsilon<\delta$ proves
+\eqref{eq:row-harmonic}.
+
+\subsection{A relative error for a long torus}
+
+Now rotate the discrete pair. In the following calculation the
+eigenvectors are on $M$ sites, $x_i=b_{M,i}/b_M$, and index $0$
+denotes the vacuum. By \eqref{eq:spin-allowed} and the vacuum
+limit, $0\le x_i\le e^{-1/(4M)}$ on the other lines for large
+$M$. Let $\lambda_i$ denote their translation eigenvalues.
+For $a=|j|$ put
+\[
+ O_i(a)=\sum_{b:\ \lambda_i/\lambda_b=e^{-2\pi i m/M}}
+                   x_b^a\,|\langle i,F_0 b\rangle|^2,\qquad
+ V_m(a)=O_0(a).
+\]
+The sign of $m$ can be reversed throughout by reflection.
+These nonnegative functions decrease with $a$ in the weak sense.
+Equation \eqref{eq:spin-rotation} and the finite Fourier sum give
+\[
+ Y_{L,m}(a)=\frac{\sum_i x_i^{L-a}O_i(a)}{\sum_i x_i^L}.
+\]
+In particular this coefficient is real. Denote by $Y^c_{L,m}(j)$
+this value on $-L\le2j<L$ and zero elsewhere. For $L\ge2M$,
+\begin{equation}\label{eq:long-relative}
+ \frac1M\sum_{j\in\Z}|Y^c_{L,m}(j)-V_m(|j|)|
+            \le 20(1+U)e^{1/4-L/(16M)}A_M ,
+ \qquad U\ge\sum_i x_i^M .
+\end{equation}
+Here $U$ can be chosen independent of $M$. An error controlled
+only by the bare spin norm would require a lower bound on the
+growth of $L/M$ relative to $\log M$.
+
+To prove \eqref{eq:long-relative}, for $0\le d<M$ write
+\[
+ B(d)=M^{-1}\sum_{r=0}^{M-1} C_{M,M}(d,r),\qquad
+ D_m(d)=\sum_i x_i^{M-d}O_i(d).
+\]
+Then $V_m(d)\le D_m(d)\le B(d)$ because the pairs are nonnegative
+and $b_M^M\ge1$. Extend $B$ by zero for $d\ge M$. Since
+$\sum_{d=0}^{M-1}B(d)=M A_M$, for each $a$ we can take
+$d\le a$, $d<M$, with $D_m(d)\le B(a)+A_M$. Use $d=a$ for
+$a<M$ and a minimizer of $B$ in the first period otherwise.
+
+Inside the cut, subtract $V_m(a)$ in the numerator, including
+its denominator factor. The vacuum cancels. For $i\ne0$,
+\[
+ x_i^{L-a}\le E(a)x_i^{M-d},\qquad
+ x_i^L\le E(a)x_i^M,\qquad
+ E(a)=e^{1/4-L/(16M)-a/(8M)} ,
+\]
+by $2a\le L$ and the gap. The denominator is at least one, so
+the difference is at most $(1+U)E(a)(B(a)+A_M)$ in absolute value.
+Outside the cut, $2a\ge L$, and $F$ is centred, so only excited
+lines propagate in $V_m(a)$. Thus $V_m(a)\le E(a)V_m(d)$,
+which gives the same bound. Sum over positive and negative
+representatives using $\sum_{a\ge1}e^{-a/(8M)}\le8M$. This proves
+\eqref{eq:long-relative}.
+
+\subsection{All diverging aspect ratios}
+
+For $2M\le L\le65 M\log M$, sum \eqref{eq:row-harmonic} with
+$\delta=1/120$ and use \eqref{eq:long-relative}. The result is
+\begin{equation}\label{eq:long-total}
+ \left|\frac{R_{L,m}(p)}{M}-
+     \frac1M\sum_{j\in\Z}\cos(pj)V_m(|j|)\right|
+         \le C e^{-L/(16M)} A_M+C_m M^{-79/80}.
+\end{equation}
+Indeed $M^{-119/120}\log M=O(M^{-79/80})$.
+This comparison is of cosine sums, so it holds for arbitrary real
+$p$ regardless of whether it is a mode of the ring.
+
+For $L\ge L_*=\lceil64 M\log M\rceil$, use
+\cref{thm:spatial-test} and \eqref{eq:spatialdecay} with $d=1/4$.
+On the central interval the absolute difference from the
+infinite-chain coefficient at site $j$ is at most
+$C\exp[-(L-|j|)/(8M)]$, since $v\beta\le M+1$ and eventually the
+remaining distance is longer than the test length. Off that
+interval the infinite coefficient is bounded by
+$C\exp[-|j|/(8M)]$. Summing these geometric bounds gives
+\[
+       M^{-1}|R_{L,m}(p)-R_{\infty,m}(p)|
+               \le C e^{-L/(16M)}\le C M^{-4}.
+\]
+Thus one can compare both a longer ring and the line to the
+cosine sum on the single ring of length $L_*$. A momentum allowed
+on the longer ring need not be allowed on the shorter one.
+Since $A_M\ge c M^{-59/60}$, the second error in
+\eqref{eq:long-total} is $o(A_M)$. We have proved, for any
+$L/M\to\infty$, including the infinite line,
+\begin{equation}\label{eq:mode-vacuum}
+ \frac{R_{L,m}(p)}{M}=
+          \frac1M\sum_{j\in\Z}\cos(pj)V_m(|j|)+o(A_M).
+\end{equation}
+
+\subsection{The spin weight and the real-time answer}
+
+By \cref{thm:spin-scale}, $W_M\asymp A_M$. Indeed the two states
+at the first excited energy exhaust the window about $(2/15,0)$
+for large $M$ by \cref{thm:threeheat}. Along each subsequence of
+\eqref{eq:spin-vaclim}, $W_M/A_M\to a_0$. Thus dividing the
+vacuum pair by $W_M$ gives the same limit on the full sequence,
+with coefficient one. Its discrete harmonic in the periodic
+coordinate is exactly $V_m(a)$ before division, by the finite
+Fourier sum. With $pM\to2\pi\kappa$, \eqref{eq:mode-vacuum}
+and the $L^1$ assertion of \cref{thm:spin-scale} yield
+\begin{equation}\label{eq:direct-harmonic}
+ \frac{R_{L,m}(p)}{M W_M}
+ \longrightarrow \frac1{(2\pi)^2}\int_\R\!\dd r\int_0^{2\pi}\!
+ \frac{\cos(\kappa r)\cos(m\theta)}
+      {[2(\cosh r-\cos\theta)]^x}\dd\theta .
+\end{equation}
+The mesh widths are $2\pi/M$ in both variables. The two half-lines
+give the reflected vacuum pair, with the single row at zero
+negligible by \eqref{eq:spin-strip}. The phases converge uniformly
+on compact sets and have modulus at most one.
+
+We identify this integral for $0<x<1$. For $r\ne0$ and $m\ge0$,
+\[
+ \int_0^{2\pi}\frac{\cos(m\theta)\dd\theta}
+                {[2(\cosh r-\cos\theta)]^x}
+   =2\sin(\pi x)\int_{|r|}^\infty
+            \frac{e^{-mu}\dd u}{[2(\cosh u-\cosh r)]^x}.
+\]
+For instance, integrate $e^{imz}[2(\cosh r-\cos z)]^{-x}$
+on a rectangle in the upper half-plane with vertical sides
+at $\epsilon$ and $2\pi-\epsilon$, taking the branch positive
+for the power on the real axis. The upper integral vanishes as
+its height tends to infinity. Along the vertical sides the
+limits of the powers agree up to height $|r|$. Above it the
+arguments of the base tend to $\pi$ and $-\pi$, respectively.
+The limits are integrable since
+$|\cosh r-\cos(\epsilon+iu)|\ge|\cosh r-\cosh u|$,
+as follows by squaring, and $x<1$.
+This gives the equality by reflection.
+
+With $y_1=u+r$, $y_2=u-r$, the denominator before taking the
+power factors as $2\sinh(y_1/2)\,2\sinh(y_2/2)$. Put
+$B_x=\mathrm B(x/2,1-x)$. Each factor to power $-x$ has integral
+$B_x$ on the positive axis by substituting $e^{-y}$.
+At $\kappa=m=0$ we obtain $I_x=\sin(\pi x)B_x^2$. More generally,
+if $Y_1,Y_2$ are independent with density
+$B_x^{-1}(2\sinh(y/2))^{-x}$ on $y>0$, then
+\begin{equation}\label{eq:delay-profile}
+ F_x(\kappa,T)=
+  \E\!\left[\one_{\{(Y_1+Y_2)/2>|T|\}}
+                       \cos\big(\kappa(Y_1-Y_2)/2\big)\right].
+\end{equation}
+This is a bounded continuous function of both arguments and is
+even in $T$. In the double integral in \eqref{eq:direct-harmonic},
+division by $I_x$ gives
+$\E[e^{-m(Y_1+Y_2)/2}\cos(\kappa(Y_1-Y_2)/2)]$, which equals
+$h_m(F_x(\kappa,\cdot))$ by integration in $T$.
+
+Apply \cref{prop:scaled-criterion} to \eqref{eq:physical-kubo}
+with normalization $M W_M I_x/(2\pi)^2$. We obtain
+$K_{\beta,L}(p,t)/{\cal S}_\beta\to F_x(\kappa,T)$, including
+on the line. The value at $(0,0)$ is one, so division by the
+static susceptibility proves \eqref{eq:joint-release}. For the
+rounded momenta the error in $pv\beta$ is at most $2\pi v\beta/L$.
+The sequential assertion therefore gives local uniform convergence
+in both variables by compactness. The time asymptotics and the
+passage through each fixed level follow from the integral
+\eqref{eq:reading} as in \cref{sec:fields}. In particular the
+strict inequalities before and after the limiting crossing give
+the same conclusion on simultaneous finite rings. This completes
+the proof of \cref{thm:joint-release}.

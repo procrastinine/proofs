@@ -1,0 +1,458 @@
+\chapter{From local probabilities to propagation}\label{ch:joint}
+
+\section{Local probability estimates and convergence}\label{sec:probability}
+Chapter~\ref{ch:rotation} described the order of the rotations and the energy comparisons that they require. We now give the tests and prove the estimates on which they rely by induction on the length of the interval being tested.
+For a cell interval $J$, the notation $J^{+R}$ uses the same convention of clipping at the ends as before.
+For two samples with fields $h,h'$ and the same choices of cuts, let
+\[
+ d_J(h,h')=\max_{i\text{ in a cell of }J^{+R}}|h_i-h_i'|.
+\]
+A local Lipschitz cost for a term on $J$ is a bound on its difference divided by this distance, comparing samples in the same field grid boxes on that neighborhood with identical relevant cuts.
+At zero distance we require equality.
+Only samples passing the indicated tests on the interval are compared.
+
+\subsection{The induction and a joint probability bound}\label{sec:joint}
+Let $c_*>0$ be sufficiently small, depending only on $R$.
+Assume $M\ge C K$ and $A\ge C(1+B)^2$, with constants to be increased below.
+For an interval $K'$ of length $W$, require successful preliminary tests for the cells of $(K')^{+2R}$ and success on all proper nonempty subintervals of $K'$.
+Call this event prior success on $K'$.
+At prior success the preliminary data needed on $K'$ are available.
+The induction hypothesis for every proper subinterval $J$ is that the diagonal correction terms assigned to $J$ have a sum of norms and local Lipschitz costs at most
+\begin{equation}\label{prebound}
+ \exp(-c_* MA |J|).
+\end{equation}
+These are precisely the diagonal terms newly included when passing from $D_{|J|}$ to $D_{|J|+1}$.
+The hypothesis is empty when $W=1$.
+
+Every denominator of scale $r$ formed on a rectangle interval $Q\subseteq K'$ with principal input $I\subseteq Q$, $|I|=r$, now has a defined value $G$.
+It uses $D_{\rm loc}$ and corrections on strict subintervals of $K'$ since they have length below $r$.
+We also allow the full difference on $K'$ at $r=W$ when $K'$ is the whole chain, for the final comparison.
+All differences are for nonzero shifts.
+Let $F$ be the active set.
+By \eqref{prebound}, the correction $G-G^0$ to the bare difference satisfies
+\begin{equation}\label{loclip}
+ |(G-G^0)(h)-(G-G^0)(h')|
+ \le 2\sum_{\substack{J\subseteq Q,\; |J|<r\\J\cap F\ne\varnothing}}
+        e^{-c_* MA|J|}d_J(h,h')
+\end{equation}
+on pairs as above.
+Only terms meeting $F$ can contribute to a diagonal difference.
+
+For any list of $a$ such differences with rightmost active cells $x_i$ satisfying \eqref{ordered}, or its reflection using leftmost active cells, we claim that
+\begin{equation}\label{list}
+ \Prob\big(\text{prior success on }K',\
+           |G_i|\le u_i\quad(1\le i\le a)\big)
+       \le e^{C K A a}\prod_{i=1}^a u_i^\beta,\qquad 0<u_i\le1 .
+\end{equation}
+The same estimate holds conditional on fields outside the physical region of the tests.
+Here $J_i$ in \eqref{ordered} may be any interval containing $Q_i$.
+For a singleton no separation is needed.
+
+Consider a rightward list.
+Section~\ref{sec:pivots} gives a pivot field in a cell $b_i$ with $|b_i-x_i|\le1$ for each row, with a partial derivative of modulus at least $e^{-KA}$ for the bare part.
+We can fix physical pivot indices at a cost $(CB)^a$.
+Indeed the windows are prescribed before the cuts are chosen, so each indexed cell has at most $CB$ possible physical sites over all choices.
+The pivots are distinct.
+Condition on the other fields.
+The possible choices of cuts as the pivot fields vary cost at most $(T+1)^{2a}$ because a changing field belongs to at most one trial window.
+On each choice the positions and sizes of all cells are fixed.
+Use a grid of side at most $\g^{10K}$ in the changing coordinates, as in Section~\ref{sec:pivots}, for at most $e^{C KAa}$ boxes.
+Restrict each box to the samples with prior success witnessing these pivot choices.
+For a nonempty set fix one such witness, and let $d_i$ be the bare derivative in its pivot at that point.
+
+For the two vectors of pivot fields $v,v'$ of any two points of this set put
+\[
+ \norm{v-v'}_\mu=\max_j e^{-\mu x_j}|v_j-v_j'|,\qquad \mu=4KA .
+\]
+We show
+\begin{equation}\label{invLip}
+ \norm{v-v'}_\mu\le 2e^{KA}\norm{G(v)-G(v')}_\mu .
+\end{equation}
+The weights control the combined effect of all earlier coordinates uniformly in the length.
+In row $i$ the bare energy difference uses no pivot to the right of $b_i$ in the list.
+For all earlier pivots together the weighted cost is at most
+$e^{KA}\sum_{l\ge1} e^{-\mu l}$, in units of $\norm{v-v'}_\mu$.
+The derivative in the chosen pivot differs from $d_i$ by at most $CB e^{KA}\g^{10K}$ throughout the segment, since only a bounded neighborhood of that field contributes to its derivative.
+This follows from the local continuations at the witness and the second derivative bound, without requiring the segment to pass any tests.
+Both errors are smaller than $e^{-KA}/8$.
+
+For \eqref{loclip}, each changed coordinate in $J^{+R}$ costs in row $i$ at most $e^{\mu(x_j-x_i)}$ in the same units.
+An interval $J$ of length $l$ meeting the active set has its left endpoint $y\le x_i$.
+Thus for every pivot there in the enlarged interval,
+$x_j\le y+l+R+1$.
+Summing the bound for the maximum over the pivots first over $y\le x_i$ and then over $l$ gives a cost at most
+\[
+  \frac{2}{1-e^{-\mu}}
+       \sum_{l\ge1}e^{-c_* MA l+\mu(l+R+1)}<e^{-KA}/8
+\]
+for $M\ge C K$ with sufficiently large $C$.
+Consequently after subtracting the diagonal map with entries $d_i$, the error in weighted norm is less than $\tfrac12 e^{-KA}\norm{v-v'}_\mu$, proving \eqref{invLip}.
+
+The same proof of \eqref{invLip} works on fixing any subset of the pivot coordinates, keeping only the rows of the remaining pivots on the right.
+The removed input differences are zero and all estimates on the remaining rows are unchanged.
+Order the coordinates by decreasing $e^{-\mu x_i}u_i$.
+For the first coordinate the allowed set has diameter at most $4e^{KA}u_i$ by \eqref{invLip}.
+For each given value of that coordinate the same statement holds for the next one by the restricted inequality, and so on.
+Integrate in this order using \eqref{holder} for the conditional law at each stage, given the previous coordinates and the nonpivot fields.
+This costs at most $\prod_i \rho(4e^{KA}u_i)^\beta$.
+Equivalently one may first use this argument for compact subsets of the tested set, with compact projections, and then use inner regularity.
+Including the choices above proves \eqref{list}.
+We never require the map to satisfy an estimate across a change of cuts.
+
+Write $\ell(G)=\log^+(1/|G|)$, with $\ell(0)=+\infty$.
+Applying \eqref{list} also to each sublist gives
+\begin{equation}\label{moment}
+ \E\left[\one_{\{\text{prior success}\}}
+        \exp\Big(\tfrac\beta2\sum_{i=1}^a\ell(G_i)\Big)\right]
+ \le e^{C K A a}.
+\end{equation}
+Indeed expand the product using
+$e^{\beta\ell/2}=1+\frac{\beta}{2}\int_0^\infty e^{\beta u/2}\one_{\ell>u}\,du$.
+
+\subsection{Tests on one interval}\label{sec:tests}
+Fix a sufficiently large constant $C_2$ and put
+\[
+ H_*=C_2(B+KA).
+\]
+Declare success on $K'$ if there is prior success and the following two tests hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every possible single difference $G$ whose rectangle interval is exactly $K'$ at scale $r$, including the final comparison when applicable, require
+\begin{equation}\label{basic}
+ \ell(G)\le C_2(B r+KA)\le H_* r .
+\end{equation}
+We test every nonzero change on $I$, even when the matrix element being divided happens to vanish. This will give the spacing estimate for arbitrary labels at the final rotation.
+There are at most $e^{CB W}$ choices of the two local strings, $I$ and the step, and $W\le 3r+2R$.
+\item For all the lists of Section~\ref{sec:stopcount} with root interval $K'$ satisfying \eqref{ordered} or its reflection, require
+\begin{equation}\label{group}
+ \sum_{i\text{ in list}}\ell(G_i)\le H_* L .
+\end{equation}
+These lists can be defined just by the reconstruction there, testing every choice with the indicated interval, length and ordering properties.
+No choice depends on the values of the stopped matrix entries.
+\end{enumerate}
+Here and below any test of a denominator uses all bare contributions to the difference and corrections on the specified rectangle.
+At prior success all the terms required for both tests are available.
+For (i) use \eqref{list} for one difference.
+For (ii) there are at most $C_R L$ rows and $W\le C_R L$.
+Use \eqref{moment}, Markov's inequality and \eqref{countpruned}, summing over $L\ge W/C_R$.
+Increasing $C_2$ gives
+\begin{equation}\label{localprob}
+ \Prob(\text{prior success but failure on }K')
+       \le e^{-24pA-8B W} .
+\end{equation}
+The inequality also holds conditional on the exterior fields as in \eqref{list}.
+There is no factor depending on the total number of cells.
+
+\subsection{A bound on all divisions in a tree}\label{sec:loss}
+For a scalar term write $D(T)$ for the sum of $\ell$ over all its denominator occurrences, including multiplicities.
+At success on its root interval,
+\begin{equation}\label{total}
+ D(T)\le C H_* w .
+\end{equation}
+In fact we prove by induction on the tree the stronger bound
+\[
+ D(T)/H_*\le C_4 w-C_3(|I(T)|+C_5)
+\]
+with suitable constants.
+Apply Section~\ref{sec:cover} within this tree.
+The internal marks above the stops cost at most $C_6 H_* L$.
+For the omitted commutators and a possible root division use \eqref{basic} and the sum of lengths proved in Section~\ref{sec:contact} and the subsequent selection argument.
+For the remaining marks take a largest $\ell$ at each mark, apply \eqref{group} to the bounded number of ordered lists and allow a factor of three.
+The tests of proper subintervals hold as part of success on the root interval.
+
+Induction applied to the stops gives the desired bound provided
+\[
+ C_6 L+C_3(|I(T)|+C_5)
+     \le C_4 f+C_3\sum_{i=1}^t(l_i+C_5).
+\]
+By \eqref{half}, first take $C_3>2C_6$, then $C_5$ sufficiently large to absorb $C_R t$ from \eqref{half} when $t\ge2$.
+For $t\le1$ we have $f\ge1$.
+Taking $C_4$ large enough pays all terms involving $f$ and any remaining constant, including the tree consisting of a single free leaf.
+This proves \eqref{total}.
+The induction concerns the tree even when its subtrees have the same interval as the root.
+Their denominator tests are already included among the tests on that interval.
+
+\subsection{Absolute convergence and local Lipschitz estimates}\label{sec:close}
+Choose the parameters in the following order.
+All constants through \eqref{total} apart from $c_*$ and the size requirements on $M,A$ are fixed in terms of the model.
+Take $c_*$ sufficiently small compared with the reciprocal of the constant bounding the length of a tree by its number of leaves.
+The value $K\le e^{Cp}$ from Section~\ref{sec:pivots} was independent of $M$.
+Increase $K$ to at least $k_*^4$ if needed.
+Set
+\[
+ M=\lceil C_7 K\rceil,\qquad B=24 b T M,
+\]
+first taking $C_7$ large, then requiring $A\ge C(1+B)^2$ with a sufficiently large constant.
+These choices ensure all previous requirements, and $C H_*\le MA/40$ for the constant in \eqref{total}, since $B/M\le Cp$.
+We have $B\le e^{Cp}$, and increasing $C_0$ in \eqref{range} pays for the lower bound on $A$.
+
+To close the induction on $W$, consider all terms assigned to $K'$ with $w$ leaves, at success there.
+Use the same formal trees for two samples in the same local grid boxes with the same cut choices, allowing zero values.
+Every leaf has entries of modulus and local Lipschitz cost at most $e^{-MA/4}$.
+For any denominator before inversion the local Lipschitz bound in units of $d_{K'}$ is at most
+$C(1+W)B e^{KA}$ by the preliminary derivative bounds and \eqref{loclip}.
+Here the support of every denominator and every leaf is inside $K'$ and all additional field dependence is within its fixed collar.
+For a difference of products, telescope one factor at a time.
+Use
+$|1/a-1/b|=|a-b|/(|a b|)$
+for a reciprocal.
+In each summand the total cost of all reciprocal factors is bounded by the product of the two full positive-cost estimates \eqref{total}, one at each sample.
+A changed leaf retains its small Lipschitz factor.
+Since $W\le C_R w$, the count \eqref{numberfull} thus bounds the sum of norms and local Lipschitz costs by
+\begin{equation}\label{sumorder}
+ e^{CB w}C(1+w)^3 e^{KA}\exp(-MAw/4+MAw/20)
+ \le e^{-MAw/8}.
+\end{equation}
+The conversion from entries to operator norm is absorbed in $e^{CBw}$.
+We have increased $C_7$ and the lower bound on $A$ if needed.
+Summing over $w\ge W/C_R$ proves \eqref{prebound} on $K'$.
+Thus the definitions and estimates by length are complete, including the initial case $W=1$.
+
+On a chain passing all tests the formal calculation is exact.
+For each length, the diagonal corrections used as inputs in the denominators have already been constructed as absolutely convergent series on shorter intervals.
+In the step by step conjugations the rectangular identity is a finite telescoping sum and \eqref{lie} is the exact exponential identity.
+Substitution of the series for the inputs agrees with the tree calculation by absolute convergence, using \eqref{sumorder}.
+At each fixed number of leaves there are only finitely many terms, and the construction has only $m-1$ steps.
+This justifies also the decomposition by assigned intervals used to define $\Phi_{<r}$.
+
+\section{Success in the chain and the final rotation}\label{sec:success}
+\subsection{Local failures for many boundary choices}
+We explain in detail the locality required to use \eqref{localprob} for all subintervals at once.
+For a system starting at physical site $l$, give the $j$th cell the nominal position $l+(j-1)B$.
+The even cells are middles of windows starting there, and the odd ones are cores.
+Each indexed cell is within $4B$ of its nominal position, including the last, by the window rule.
+Its actual size and position are determined by the adjacent windows and possible physical ends.
+When a window fails one may temporarily put its cut at the first trial to locate the cells.
+Only successful windows are used for the matrices in the construction.
+
+At a prescribed cell interval $K'$ of length $W$ consider the event of prior success but failure in its own tests.
+To determine it one needs only a bounded number of neighboring cells beyond $K'$.
+Indeed the preliminary data are determined on that neighborhood, and all correction terms in the tests are computed on subintervals by the induction just given.
+In every tree the intervals of all descendants are contained in that of the root.
+The order in \eqref{lie} uses only the nominal positions, since $s+\lfloor l/B\rfloor$ equals one plus the integer part of the nominal position divided by $B$, and a collar clipped at a physical end needs only the location of that end if it is reached.
+In particular, an inverse contributing on $Q\subseteq K'$ uses only the corners of its backward differences within $Q$. A larger collar for a term assigned outside $K'$ has no effect. Omitted rotations contribute the identity, and a common translation of the starts preserves the order of tied residues.
+No choice of phase uses a distant field.
+Thus the extra neighborhood for the preliminary data does not grow with the number of steps.
+In particular the event can be evaluated with the fields in a deterministic physical interval of length at most $CB W$ about the nominal positions of $K'$, intersected with the prescribed chain.
+
+For a fixed first nominal position and $W$, there are at most $(CB)^C$ different local specifications needed as the two physical endpoints and pins vary.
+One records the parity of the first cell, the locations of either end if within a bounded number of cells of $K'$ and otherwise its absence from this neighborhood, and any pins reached.
+There are $O(B)$ possible positions per nearby end since a bounded number of cell indices beyond or within $K'$ is needed at each edge.
+The grid of nominal positions and the choice of windows away from these ends are already determined.
+The same count applies to the preliminary failure tests, with $W=1$.
+Group together all failures of a given first nominal position $y$ and length $W$.
+The resulting event $E_{y,W}$ is supported in an interval of length at most $CBW$ and has probability at most $e^{-16pA-4B W}$ conditional on all fields outside this interval.
+This uses \eqref{localprob}, the preliminary bounds and the union bound, with $A$ as above.
+If none occurs, induction on interval length gives success in all the required systems.
+
+\subsection{Probability of avoiding the failures}
+Declare two of these events neighbors when their deterministic supporting intervals intersect.
+For an event of length parameter $W$ there are at most $CB(W+W')$ neighbors with length parameter $W'$.
+Give it weight $a_W=e^{-10pA-2B W}$.
+Since $A\ge C(1+B)^2$, we have
+\[
+ e^{-16pA-4B W}\le a_W
+       \prod_{(y',W')\text{ neighboring }(y,W)}(1-a_{W'}).
+\]
+Indeed the negative logarithm of the product is at most $CB(W+1)e^{-10pA}$.
+
+It follows that the probability of any event $E_{y,W}$ conditional on avoiding any subset of the other events is at most $a_W$.
+For completeness, induct on the size of the subset.
+First condition on avoiding just its nonneighbors, using the bound conditional on the exterior fields.
+The cost of also avoiding its neighbors is at most the reciprocal of the displayed product, by conditioning on their avoidance successively and applying the induction hypothesis.
+This also proves positivity of all avoidance probabilities by multiplication.
+Everything here can be conditional on the fields outside the prescribed chain.
+There are at most $n$ first nominal positions.
+Multiplying the resulting bounds proves \eqref{globalprob} with $\G$ the event of no failures, since
+$2\sum_{W\ge1}a_W\le\lambda^2$.
+
+The same argument shows that for any additional event on an interval of length at most $CB$ with conditional probability at most $u$ given its exterior fields,
+\begin{equation}\label{additional}
+ \Prob(\text{additional event}\mid \G)\le 2u .
+\end{equation}
+The neighbors together cost at most $\exp(CB e^{-10pA})\le2$.
+No independence of the fields has been used.
+
+\subsection{Finishing the diagonalization}
+For each $r$ combine the generators of one residue into a sum denoted by $S^{(r,c)}$.
+Their supports are disjoint, so the layer is the exponential of this sum.
+At a fixed cell the estimate \eqref{sumorder} includes all positions of terms meeting it by \eqref{numberfull}.
+For the terms in this layer $C_R w\ge r$, and for all terms $C_R w$ bounds the length.
+Thus $|S^{(r,c)}|_{c_*MA}\le e^{-2c_* MA r}$ for sufficiently small $c_*$.
+Summing over the $O_R(r)$ residues and then the lengths gives, in cell units,
+\begin{equation}\label{finaliteration}
+ \sum_{r<m,c}|S^{(r,c)}|_{c_* MA}+|\Phi_{<m}|_{c_* MA}
+          \le e^{-c_* MA},\qquad
+ \norm{V_m}\le e^{-c_* M A m}.
+\end{equation}
+The last inequality uses that each remaining term is assigned to the full interval.
+
+The singleton test at $r=m$ gives for $D_m$ the gap
+\[
+ b_m=\exp[-C_2(Bm+KA)] .
+\]
+More generally, for two labels differing only in a cell interval $I$ of length $r<m$, use the final rectangle $I^{+(r+R)}$ at step $r$.
+This gives the same lower bound with $r$ in place of $m$ for the difference of $D_r$.
+Between $D_r$ and $D_m$ only diagonal corrections with length at least $r$ have been added.
+The ones that matter meet $I$ so their total difference is at most $2r e^{-c_* M A r}$ by the weighted estimate.
+We choose $C_7$ and then $A$ large enough that this is less than $b_r/4$ for all $r$, and that $\norm{V_m}\le b_m/8$.
+
+Compare the rank-one spectral projections $P_\sigma$ of $D_m+V_m$ with those $P_\sigma^0$ of $D_m$ by integrating the resolvent difference over circles of radius $b_m/3$.
+This gives $\norm{P_\sigma-P_\sigma^0}\le C\norm{V_m}/b_m$.
+The matrix $Y=\sum_\sigma P_\sigma P_\sigma^0$ differs from identity by at most
+$C e^{CBm}\norm{V_m}/b_m\le e^{-c M A m}$.
+Its polar unitary intertwines the two families since $Y^*Y$ commutes with each $P_\sigma^0$.
+The anti-Hermitian logarithm of this unitary has norm at most $C e^{-c M A m}$.
+Use it as a last generator on all cells.
+The diagonal energies change by at most $\norm{V_m}$ by the eigenvalue perturbation bound.
+Both costs fit \eqref{finaliteration} with a smaller exponent.
+The actual spacings in the preceding comparisons are at least $b_r/2$, including $r=m$.
+
+Every cell has at most $CB$ spins, so $c MA/B\ge c'A/p$ is an admissible exponent for interaction norms in physical sites.
+Inverting the earlier conjugations and using $U_0$ from \eqref{prepared} gives \eqref{normresult}.
+A physical interval of length $l$ meets at most $C(1+l/B)$ cells by the window spacing.
+Hence $Br\le C(B+l)$ when $r$ counts these cells.
+Since $B+K\le e^{Cp}$ this proves \eqref{gapresult}, with $B_p=B$, completing part (i).
+
+\section{Consequences for spins and eigenstates}\label{sec:consequences}
+
+We include details of how the interaction norms are used, since bounds on a global unitary in the ordinary operator norm can grow with the length of the chain.
+It will be convenient to work again in cell units, using the stronger estimates \eqref{finaliteration} and the corresponding bounds for the last rotation.
+Write $U=U_0 V$.
+We have a product of rotations for $V$ with total generator norm $\sum_j |S_j|_a\le e^{-a}$ at $a=cMA$ and $D=D_{\rm loc}+D_{\rm tail}$ with $|D_{\rm tail}|_a\le e^{-a}$.
+The local part has fixed cell range $R$ and norm at weight zero at most $CB$.
+
+\subsection{Locality of the rotations}
+For a term on a bounded number of cells, conjugation by $V$ or $V^*$ changes it by terms of total norm at most $Ce^{-a}$ times its norm, with an exponential tail in the number of added cells.
+The same tail bound holds for any norm-one operator on an entire left or right interval when expanding outwards from its endpoint.
+Here is a proof uniform in the size of that interval.
+View the successive conjugations as a time-dependent evolution with anti-Hermitian generator $S(t)$, with $\int |S(t)|_a\,dt\le e^{-a}$.
+Starting on an interval $I$, use the evolution restricted to $I$ up to the first commutator with a term crossing out of $I$.
+Terms disjoint from $I$ commute with the restricted operator.
+The remaining evolution is the full evolution on the commutator.
+This identity follows by differentiating the full propagator from $s$ to the final time composed with the restricted propagator up to $s$.
+Repeat on the union of $I$ and the crossing term.
+The sum of weighted norms of possible crossing terms is at most $2|S(t)|_a$, since each contains a current endpoint.
+At $h$ crossings the ordered integrals with the commutator factors cost at most $(4\int |S(t)|_a\,dt)^h/h!$.
+The weight paid dominates $e^{a r}$ if the union adds $r$ cells.
+The remainder after truncating the number of crossings tends to zero by the same estimate without the weight.
+The no-crossing evolution is supported on $I$ and, for bounded $|I|$, differs from the input by at most $2|I|e^{-a}$ times its norm.
+The layers of $U_0$ enlarge supports by a bounded number of cells.
+
+Under $D$, only diagonal terms meeting the initial support need be used, since all terms commute.
+For a left interval, discarding terms reaching $r>R$ cells farther right costs at most $2|t|e^{-a r}$ times the operator norm by summing at its right endpoint.
+The analogous assertion holds at the other end.
+For two separated operators, transform both by $U^*$, truncate their expansions at one quarter of the intervening cell distance and use the remaining separation for the diagonal evolution.
+The retained operators then commute after discarding diagonal terms that bridge the separation.
+This gives a bound $C(1+|t|)e^{-cMA r'}$ times the product of the norms for $r'$ intervening cells beyond a fixed minimum.
+Since each cell has at most $CB$ physical spins, this proves \eqref{light}.
+
+\subsection{Entropy of the eigenvectors}
+At a physical cut use the sum of the Schmidt coefficients of a vector.
+For a product vector it is one.
+An operator $\sum_l A_l\otimes B_l$ multiplies this sum by at most $\sum_l\norm{A_l}\norm{B_l}$, by applying the Schmidt expansion and the trace norm triangle inequality to the coefficient matrix of the vector.
+For an operator on $r$ cells a matrix-unit expansion on one side bounds this factor by $e^{CBr}$ times the operator norm.
+For each $S_j$ remove the terms lying on one side by passing to the interaction picture of those terms.
+The resulting conjugations on either side preserve all factors in the product decomposition.
+The exponential series or its ordered integral therefore bounds the multiplier for $V$ by
+\[
+ \exp\left(\sum_j\sum_{I\text{ crossing the cut}}e^{CB|I|}\norm{S_{j,I}}\right)\le \exp(Ce^{-a}).
+\]
+The sum can be taken at a cell touching the cut, and $a\ge CB$ by our choices.
+Only a bounded number of gates of $U_0$ cross the cut, contributing at most $e^{CB}$.
+Twice the logarithm of the Schmidt sum is the R\'enyi entropy of order $1/2$.
+Monotonicity in the order gives the assertion of part (ii).
+
+\subsection{A prescribed site}
+Require, in addition, a classical gap at least $\g^{1/16}$ on every possible core containing $i$ with all end pins.
+Every such classical Hamiltonian is that of an interval of at most $CB$ spins with a bounded number of neighboring product labels fixed or absent.
+The union of their failure events costs at most $C B^2 e^{CB}\g^{\beta/16}\le C\g^{\beta/32}$, also conditional on the fields outside the tested region of length $CB$.
+By \eqref{additional} the cost remains at most $C\g^c$ conditional on $\G$.
+There is no factor depending on the length of the prescribed chain, even when all subintervals are considered.
+If $i$ is in a middle, the core rotations preserve $F_i$ exactly.
+If $i$ is in a core, in each control sector the classical eigenvectors are product vectors.
+The core perturbation has norm at most $e^{CB}\g^{1/2}$.
+The spectral projection estimate used for the last rotation now gives a diagonal observable in the core labels, conditioned on its two middles, whose conjugate by the core rotations differs from $F_i$ by at most $C e^{CB}\g^{1/2-1/16}$.
+Use the classical value of $F_i$ at the energy of the corresponding rank.
+This rule is a controlled permutation of the classical labels and works for all one-site diagonal observables at once.
+The sector estimate is uniform, so it applies in operator norm to the full controlled matrix.
+Conjugating by the cut rotations adds at most $C\g^{1/3}$ since only cuts meeting these cells matter.
+Thus we have a product-diagonal observable $F$ on a bounded number of cells with $U_0 F U_0^*$ within $C\g^c$ of $F_i$.
+
+Take $Q=UFU^*$.
+It is exactly conserved.
+The preceding locality argument for $V$ proves \eqref{sign}, since at least $c r/B$ additional cells are needed to reach distance $r\ge CB$.
+For a Pauli $Z_i$, $Q$ is a sign and each eigenvector of $H_\Lambda$ is an eigenvector of $Q$ by simplicity.
+This proves the magnetization estimate and completes Theorem~\ref{th:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:memory}]
+Choose $p=\lfloor\log(A)/(2C_0)\rfloor$ and center a box of length $N=\lfloor e^{p A}\rfloor$ at $i$.
+By \eqref{globalprob} its failure probability is at most $\lambda^2 N\le\lambda$.
+For any larger or differently placed interval containing $i$ apply the theorem to its intersection with this box, using open ends at artificial cuts and the prescribed conditions at true ends.
+Use the line itself as a possible larger interval.
+The omitted interactions at the artificial cuts have total norm at most $C$ and lie at distance at least $N/3$ for large $A$.
+The commutator of the extended copy with the full Hamiltonian therefore costs at most $C e^{-cAN/p}$ by \eqref{sign}.
+In the infinite system use this estimate first in finite intervals and pass to the local limit.
+Integration and the distance to $F_i$ bound the motion by $C\g^c+C|t|e^{-cAN/p}$.
+Every interval containing $i$ of length at most $N/3$ lies inside the box and has exact conservation of the copy for all times.
+Decreasing $c$ in the stated volume and time ranges proves the result.
+\end{proof}
+
+\section{Propagation at fixed coupling}\label{sec:transport}
+\begin{proof}[Proof of Theorem~\ref{th:conduct}]
+We first use a single interval of length $l\ge CB_p$ passing the tests of Theorem~\ref{th:main}.
+Diagonalize it in isolation with open ends.
+Conjugation by its $U^*$ sends each of the interactions at its edges to a term that can be restricted to the adjacent quarter of the interval and the same exterior system with error at most
+\[
+ \epsilon=C\exp(-c A l/p).
+\]
+This follows from the expansion by crossings in Section~\ref{sec:consequences}, treating any exterior tensor factor as a spectator in that expansion.
+The truncated interactions can be taken Hermitian by symmetrization.
+In the diagonal Hamiltonian omit terms of length greater than $l/4$.
+Once $l\ge CB_p$ with a sufficiently large constant they all belong to the tail, and their total norm is bounded by $l e^{-c A l/(4p)}$, absorbed into $\epsilon$ with a smaller $c$.
+
+Divide the interval into two end quarters and the remaining middle, rounding the quarters down.
+For each choice of labels on the middle, the remaining terms separate into two systems on the opposite sides.
+Indeed no diagonal term meets both quarters, and the exterior couplings act only on their respective sides.
+Assign the middle-only diagonal terms to either side.
+Thus in this basis we have a decomposition $H_{\rm left}'+H_{\rm right}'+E$ with commuting first two terms, each diagonal on the common middle, and $\norm E\le C\epsilon$.
+The error is supported in the interval and at the adjacent interactions.
+When the interval is strictly inside the $r$ separating spins, with at least $b$ spins to spare on both sides, $E$ does not meet the two exterior systems.
+In this case $H_{\rm left}'$ differs from the Hamiltonian of the left exterior system by at most $Cr$ in norm.
+For this bound the diagonal terms from the selected interval together have sum of norms at most $Cl$, by the cell bounds $CB$ per cell and \eqref{countcells}.
+It follows that the commutator with the joint Hamiltonian costs at most $Cr\epsilon$.
+Undoing the conjugation gives the claimed operator when $Cr\epsilon\le r^{-z}$.
+Integrating the commutator estimate proves the assertion on mean energy.
+
+Choose
+\[
+ l=\left\lfloor\frac{\log r}{8\lambda^2}\right\rfloor
+\]
+and test disjoint intervals of length $l$, leaving $2b$ sites between them and at either end.
+For $r\ge C\lambda^{-8}$ there are at least $r/(3l)$ trials.
+Each has conditional probability at least $e^{-\lambda^2 l}\ge r^{-1/8}$ of success given all matrices and all fields outside that trial.
+In particular the bound holds given the preceding outcomes.
+With failure probability at most $C e^{-c\sqrt r}$ there are $m_0\ge c\sqrt r$ successful trials.
+Indeed if $X$ counts successes and $u=r^{-1/8}$, successive conditioning gives
+$\E e^{-X}\le (1-(1-e^{-1})u)^{\lfloor r/(3l)\rfloor}$,
+and $u r/l\ge c\sqrt r$ under the length requirement.
+Our choice of $l$ gives $Cr\epsilon\le r^{-z}$ and $C\epsilon r^z\le 1/8$ for a sufficiently small coefficient in $z$.
+
+It remains to use the successful intervals together for the signal estimate.
+Conjugate on all of them and order the errors $E_1,\ldots,E_{m_0}$ from left to right.
+Each error is supported on its interval and within $b$ sites beyond, and $\norm{E_j}\le C\epsilon$.
+When a given error is absent, the commuting separation at its middle holds with any subset of the other errors present.
+Let $X_j(t)$ be the evolution of $O_L$ using the first $j$ errors and omitting the others.
+Then $X_{m_0-1}(t)$ commutes with $O_R$.
+For $j\ge2$, $E_j$ commutes with $X_{j-2}(t)$, since the latter uses only the left side of the previous separation and diagonal labels there.
+Duhamel's inequality, first using $\norm{X_0(t)}\le1$ and then subtracting $X_{j-2}$ in the commutator with $E_j$, gives
+\[
+ \norm{X_j(t)-X_{j-1}(t)}\le(2C\epsilon |t|)^j/j! .
+\]
+The last step bounds the desired commutator by twice this quantity with $j=m_0$.
+The conjugations do not change either exterior probe.
+This proves both assertions on the same event, chosen without reference to the exterior systems.
+\end{proof}
+
+In particular these estimates apply inside larger chains of the form \eqref{model}, since the sum of norms of interactions across any single boundary is at most $b^2+1$.
+The signal estimate also holds for local observables on the infinite chain by the thermodynamic limit.
+For fixed sufficiently small coupling the failure probabilities are summable over integer distances from any prescribed site, so the estimate applies almost surely at all sufficiently large such distances.

@@ -1,0 +1,407 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\conn}{\longleftrightarrow}
+\newcommand{\sq}{\mathrm{sq}}
+\newcommand{\qu}{\mathrm{qu}}
+\newcommand{\wt}{\mathrm{w}}
+\newcommand{\fr}{\mathrm{f}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\avg}[2]{(#1,#2)_{\mathrm{col}}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sinhc}{\operatorname{sinhc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Ree}{\operatorname{Re}}
+
+\begin{abstract}
+For a field applied and measured on one site, a short-distance contribution can survive in a real-time quench even when all separated equilibrium correlations have universal limits. We give a necessary and sufficient criterion for agreement after averaging in time. It works for lattice systems with no assumption on their dispersion or spatial dimension. For a field of dimension $d<1$ a time window with Fourier decay faster than the power $2d-1$ suffices, and a decoupled local excitation gives a sharp obstruction. We obtain the complete space and time dependence for critical cylinder pairs, and a second limit on scales well below the inverse temperature. For the three-state chain a local energy response averaged from release decays as $t^{-3/5}$. At dimension $1/2$ differences of window averages measure the logarithm of the window ratio. We determine the thermal subtraction at this boundary, including the constant and the role of slowly varying lattice factors.
+\end{abstract}
+
+\section{What a local release can detect}\label{Point:sec:test}
+
+Suppose a field on a single bond is switched off, and we record how the bond relaxes. For a bulk field at criticality the growing number of sites within a propagation distance can make the microscopic degrees of freedom unimportant. With just one source and one detector this need no longer happen. Indeed an extra spin at each site with a fixed excitation gap can contribute a signal of constant amplitude for ever. Its equilibrium correlations at positive fractions of the thermal period vanish exponentially.
+
+We give a criterion using the resolution of the clock. One advantage is that the order of the spatial and temporal limits is unrestricted. The source and detector can coincide, remain a bounded distance apart, or separate by a distance of order the inverse temperature. We first state a general result for the linear response. The pairs of a critical chain will then give explicit predictions for the shape of the signal, the observation time needed at a given scaling dimension and a temperature subtraction when that dimension is $1/2$.
+
+\subsection{Measurements and units}
+
+Let $Y_i$ be finitely many Hermitian observables in a system in thermal equilibrium, centred in the unperturbed state. Include their positions in the index $i$. They can belong to any number of spatial dimensions and may vary with the system. We use the equilibrium spectral representation. This applies to a finite Hamiltonian $H$ with inverse temperature $\beta$, and also to infinite-volume Gibbs correlations with the same spectral representation and linear response. All fields are applied in the preparation. We read the derivative
+\[
+   K_{ij}(t)=\left.\frac{\partial}{\partial h}
+          \langle Y_i(t)\rangle_{H-hY_j}\right|_{h=0},
+         \qquad Y_i(t)=e^{itH}Y_i e^{-itH}.
+\]
+For negative $t$ one may use reciprocity $K_{ij}(-t)=K_{ji}(t)$. Denote the connected equilibrium pair in imaginary time by $C_{ij}(\tau)=\langle Y_i(-i\tau)Y_j\rangle$. Use a large time scale $L$, individual positive normalization factors $w_i$ and put
+\begin{equation}\label{Point:eq:units}
+ \ell=\frac{\beta}{L},\qquad
+ C^L_{ij}(\theta)=\frac{C_{ij}(L\theta)}{w_i w_j},\qquad
+ K^L_{ij}(T)=\frac{K_{ij}(LT)}{L w_i w_j}.
+\end{equation}
+We use either $\ell=2\pi$ or $\ell\to\infty$, always with finite $\beta$ before taking limits.
+
+For clarity, write the common positive matrix measure as $\Sigma_L$. With frequencies $E$ in units $1/L$ the identities are
+\begin{align}
+   C^L_{ij}(\theta)&=\int_\R e^{-\theta E}\dd\Sigma_{L,ij}(E),
+                                  &&0<\theta<\ell,\label{Point:eq:C}\\
+   \dd\Sigma_{L,ij}(-E)&=e^{-\ell E}\dd\Sigma_{L,ji}(E),
+                                  &&E>0,\label{Point:eq:balance}\\
+   K^L_{ij}(T)&=\int_\R e^{-iTE} m_\ell(E)\dd\Sigma_{L,ij}(E),&
+   m_\ell(E)&=\int_0^\ell e^{-uE}\dd u . \label{Point:eq:K}
+\end{align}
+At zero frequency the mass is real symmetric. For instance in an eigenbasis with energies $h_a$ and Gibbs probabilities $p_a$, put the matrix of entries $p_a (Y_i)_{ab}(Y_j)_{ba}/(w_iw_j)$ at $E=L(h_b-h_a)$, summing over all pairs $a,b$. The balance relation follows by switching the indices, and differentiation of the exponential gives \eqref{Point:eq:K}. Equivalently the derivative is the integral of $C_{ij}(\tau+it)$ over $0<\tau<\beta$. The formulation by \eqref{Point:eq:C}--\eqref{Point:eq:K} allows, in particular, the infinite chains of \cite{Point:R}. For a bounded local perturbation one obtains the same formula by the convergent imaginary-time expansion of the Gibbs trace. The term of order $k$ at fixed $\beta$ is bounded by $\|Y_i\|(\beta\|Y_j\|)^k/k!$ before dividing by the relative partition function, by trace H\"older. Passage from finite volumes uses the equilibrium correlations, or their spectral limits. For the latter it suffices to have convergence at each interior imaginary time and a uniform norm bound at fixed $\beta$, as also follows below.
+
+Assume the following bound on the same-observable pairs, for some $b>0$:
+\begin{equation}\label{Point:eq:high}
+                 C^L_{ii}(\theta)\le C\theta^{-b}
+                       \qquad (0<\theta\le1).
+\end{equation}
+In the cold limit $\ell\to\infty$ also assume for some $a>0$
+\begin{equation}\label{Point:eq:low}
+                 C^L_{ii}(\theta)\le C\theta^{-a}
+                       \qquad (1\le \theta\le\ell/2).
+\end{equation}
+For different observables it suffices to take the largest upper and smallest lower exponent. An improvement for the cross terms is given below.
+
+\subsection{A criterion for agreement}
+
+A time measurement will be a finite signed Borel measure $\phi$ of compact support. Write $\widehat\phi(E)=\int e^{-iTE}\dd\phi(T)$. For a decay exponent $\gamma\ge0$ suppose
+\begin{equation}\label{Point:eq:clock}
+   |\widehat\phi(E)|\le C_\phi(1+|E|)^{-\gamma},\qquad
+                         \gamma>b-1 .
+\end{equation}
+In the cold case we require $\phi(\R)=0$ unless $a>1$. A difference of two time windows of equal total mass is one such observation. When $b<1$ we may read at an exact age. Every bounded interval with its uniform measure has $\gamma=1$.
+
+\begin{theorem}[Local release criterion]\label{Point:thm:criterion}
+Under \eqref{Point:eq:high} and, in the cold case, \eqref{Point:eq:low}, the following are equivalent, for any one entry $i,j$.
+\begin{enumerate}
+\item The equilibrium pairs $C^L_{ij}$ converge at each interior time, meaning $0<\theta<2\pi$ in thermal units or $0<\theta<\infty$ in the cold limit.
+\item $\int K^L_{ij}\dd\phi$ converges for all the time measurements just specified.
+\item The same convergence holds for smooth compactly supported densities of integral zero.
+\end{enumerate}
+In the thermal case condition 3 must additionally use one smooth compactly supported density of integral one. Each set of limits determines the others. In particular two systems agree on the equilibrium test if and only if they agree on the indicated observations after release. The convergence for condition 1 is locally uniform. Condition 2 also holds for weakly converging time measurements with a common compact support, bounded total variations and uniform bounds in \eqref{Point:eq:clock}.
+\end{theorem}
+
+\begin{proof}
+The positive and negative frequencies have different roles. For $U\ge1$, \eqref{Point:eq:high} at $1/U$ bounds the positive-frequency mass on $[0,U]$ by $C U^b$ on each diagonal. This bounds the variation of the entry $ij$ by Cauchy--Schwarz for positive matrix measures. The negative tail then costs an exponential by \eqref{Point:eq:balance}. In the cold case taking $\theta$ equal to the smaller of $1/U$ and $\ell/2$ gives
+\begin{equation}\label{Point:eq:small}
+  |\Sigma_{L,ij}|([0,U])\le C (U+1/\ell)^a
+                               \qquad (0\le U\le1).
+\end{equation}
+Here and below restrict to large $L$. These bounds give subsequential vague limits on the whole frequency line. In the thermal case they obey \eqref{Point:eq:balance}, including symmetry at zero by the identity across the whole line. In the cold case they are supported on $[0,\infty)$, with zero mass at the origin.
+
+For any such limit $\Sigma$, the integrals \eqref{Point:eq:C} tend along that subsequence to the corresponding bilateral Laplace transforms, locally uniformly in the open strip, by the bounds on both tails. The transform on an open interval determines the entry of $\Sigma$. Indeed tilt the measure by $e^{-\theta_0 E}$ with $\theta_0$ interior and apply analytic continuation followed by Fourier uniqueness for finite measures. Thus condition 1 implies uniqueness of the limiting entry.
+
+On the positive half-line $0<m_\ell(E)\le\min(\ell,1/E)$. The reflected weight is the same by balance, with the entry transposed. Consequently each frequency shell $[U,2U]$ and its reflection for $U\ge1$ together cost at most $C C_\phi U^{b-1-\gamma}$ in \eqref{Point:eq:K} tested against $\phi$. This is summable on geometric shells. At zero the multiplier in thermal units is smooth. In the cold case a measurement of total mass zero has $|\widehat\phi(E)|\le C |E|$. Its cost on $[-\delta,\delta]$ is at most $C(\delta+1/\ell)^a$ by \eqref{Point:eq:small}. If $a>1$, arbitrary mass is allowed. Estimate the part below $1/\ell$ by $C\ell^{1-a}$ and sum the dyadic bound $C U^{a-1}$ from $1/\ell$ to $\delta$. These estimates justify passage to the limit, also for changing time measurements since their Fourier transforms converge uniformly on compact sets. This proves $1\Rightarrow2$, and $2\Rightarrow3$ is immediate.
+
+For uniqueness from 3, take any two limiting measures. In thermal units the difference of their release measures is tempered, and its Fourier transform vanishes on all compactly supported smooth tests, using the extra unit-mass test. Divide by $m_{2\pi}$ on compact sets to get equality of the original entries. In the cold limit test with $\phi(T)=g'(T)\dd T$. The limiting response for this measurement is
+\[
+ i\int_{(0,\infty)}
+       \big(\widehat g(E)\dd\Sigma_{ij}(E)-
+                  \widehat g(-E)\dd\Sigma_{ji}(E)\big),
+\]
+where $\widehat g$ denotes the transform of the density. Its values on smooth compactly supported $g$ determine this signed frequency distribution by Fourier uniqueness. Restrict to positive frequencies and use the absence of a limiting atom at zero. Thus the entries coincide also in this case, proving $3\Rightarrow1$.
+\end{proof}
+
+One can use different pairs $(a_i,b_i)$ in the diagonal tests. For the entry $ij$ take the arithmetic averages $a=(a_i+a_j)/2$ and $b=(b_i+b_j)/2$. This follows from the same Cauchy--Schwarz bound on each interval. No assumption about propagation or which excitations dominate is needed.
+
+
+\section{The limiting signals at two points}\label{Point:sec:forms}
+
+Consider an entry with either of the limits
+\begin{align}
+  C^L_{ij}(\theta)&\longrightarrow
+       [2(\cosh r-\cos\theta)]^{-d}
+                              &&(\ell=2\pi),\label{Point:eq:cyl}\\
+  C^L_{ij}(\theta)&\longrightarrow
+       (r^2+\theta^2)^{-d} &&(\ell\to\infty).\label{Point:eq:plane}
+\end{align}
+Here $r$ is the limiting separation divided by $vL$, with $v$ the speed. We take $r\ge0$. A constant factor in a limit multiplies the corresponding answer. We suppose \eqref{Point:eq:high} holds with every $b>2d$ and, where appropriate, \eqref{Point:eq:low} with every $0<a<2d$. These bounds allow logarithmic factors in the microscopic normalizations.
+
+\begin{theorem}[Observation at a point]\label{Point:thm:point}
+Suppose $0<d<1$. In thermal units the response integrated over a bounded time window converges, with \eqref{Point:eq:units}, to the integral over that window of
+\begin{equation}\label{Point:eq:profile}
+   H_d(r,T)=2\sin(\pi d)\int_{\max(r,|T|)}^\infty
+                        \frac{\dd u}{[2(\cosh u-\cosh r)]^d}.
+\end{equation}
+In the cold limit, for $d>1/2$ use instead
+\begin{equation}\label{Point:eq:cprofile}
+   h_d(r,T)=2\sin(\pi d)\int_{\max(r,|T|)}^\infty
+                                      \frac{\dd u}{(u^2-r^2)^d}.
+\end{equation}
+For $d\le1/2$ use differences of equal-mass windows and replace the upper endpoint in \eqref{Point:eq:cprofile} by any fixed number greater than $r$. These assertions hold for compactly supported densities of bounded variation and for integrals over intervals with converging endpoints. For $d<1/2$ the thermal formula and the cold differences also hold at exact ages, locally uniformly. All these results hold along converging separations whenever the stated hypotheses do.
+
+At $d=1$ there is a limit on smooth compactly supported time tests. It is
+\begin{equation}\label{Point:eq:delta}
+ \frac{\pi}{\sinh r}\one_{\{|T|<r\}}\quad\text{or}\quad
+ \frac{\pi}{r}\one_{\{|T|<r\}},
+\end{equation}
+respectively in thermal or cold units, and in either case $2\pi$ times the unit point mass at zero for $r=0$.
+\end{theorem}
+
+In particular the local energy signal at dimension one has a finite integral concentrated entirely at release in this limit. A measurement with smooth resolution whose support is separated from release sees zero to leading order. At positive separation the very same measurement can give a nonzero reading on a whole interval before arrival of the front.
+
+\begin{proof}
+By \cref{Point:thm:criterion} the real-time derivative of the limiting response, as a distribution, is
+\begin{equation}\label{Point:eq:jump}
+          -i\big(C(0^++iT)-C(0^+-iT)\big),
+\end{equation}
+where $C$ denotes the respective limiting pair. Indeed differentiation multiplies \eqref{Point:eq:K} by $-iE$, cancelling the denominator in $m_\ell$. In the first case use balance at the other end, and in the second use the formula for mean-zero tests. The limiting pair is real on the imaginary-time interval, so its spectral entry is real and agrees with the transpose. The boundary values exist as distributions by the polynomial bounds on the measure. The derivative determines the result up to a constant. In the cases allowing tests of nonzero mass, such a constant is fixed by the atom at zero in the release measure.
+
+For $0<d<1$, at $T>0$ the jump is zero for $T<r$ and for $T>r$ equals $-2\sin(\pi d)$ times the integrand of \eqref{Point:eq:profile} or \eqref{Point:eq:cprofile} at $u=T$. The sign follows since $\cosh r-\cos(\epsilon+iT)$ has positive imaginary part. For $r>0$ the two singularities are locally integrable, with power $d$. For $r=0$ use oddness of \eqref{Point:eq:jump}, subtracting the test value at zero on a symmetric interval. The integrand is then bounded by a constant times $|T|^{1-2d}$. This proves the derivative identity including at zero, since the proposed primitives are locally integrable and the boundary terms in integration by parts vanish after pairing opposite sides. The constant is immaterial for measurements of mass zero.
+
+To check the other constants, for the plane pair the limiting measure has no atom at zero and when $d>1/2$ division by the frequency still gives a locally finite measure with no atom there. In thermal units a possible atom at zero can be computed by averaging $C(\pi+iT)$ over $[-U,U]$ as $U\to\infty$. Indeed this is the transform of a finite tilted measure. The pair on this line is $[2(\cosh r+\cosh T)]^{-d}$, so the atom is zero. The primitives in \eqref{Point:eq:profile} and \eqref{Point:eq:cprofile} with infinite upper endpoint tend to zero at infinity, hence also have zero mean under smooth averaging on growing intervals. Such an average of the spectral expression tends to the atom at zero by rapid decay of the Fourier test and the polynomial bound. Thus no constant is missing.
+
+At $d=1$ and $r>0$ the simple poles in \eqref{Point:eq:jump} give at $T=r$ the mass $-\pi/\sinh r$ or $-\pi/r$, with opposite signs at $-r$. This follows by integrating $\epsilon/((T-r)^2+\epsilon^2)$ at the pole. At $r=0$ both functions near zero have singular part $(\epsilon+iT)^{-2}$. Differentiating $2\epsilon/(\epsilon^2+T^2)$ gives $2\pi\delta'_0$ for \eqref{Point:eq:jump}. Equivalently its singular part is $-4\epsilon T/(\epsilon^2+T^2)^2$. The constant is again zero, proving \eqref{Point:eq:delta}.
+
+These arguments first identify the distributions. To see the window assertions, mollify the densities by a smooth probability kernel. The decay bound of exponent one holds uniformly for bounded variation by integration by parts. Pass to the limit by \cref{Point:thm:criterion} and the local integrability of the displayed functions. For exact ages when $d<1/2$ these functions are continuous and the same approximation uses exponent zero. The sequential form of the criterion proves the asserted uniformity.
+\end{proof}
+
+\subsection{The resolution threshold is sharp}\label{Point:sec:sharp}
+
+A single extra gapped excitation shows the significance of the strict inequality in \eqref{Point:eq:clock}, even with observations away from the initial time. Take $w=L^{-d}$, $d\ge 1/2$. Enlarge a system by an independent two-level spin at the source with gap one, or put an independent copy at every site to preserve translations. Add its off-diagonal Pauli matrix to the measured and preparing observable there. All connected cross terms between the systems vanish. The additional unscaled pair and release are
+\[
+    \frac{e^{-\tau}+e^{-(\beta-\tau)}}{1+e^{-\beta}},
+                   \qquad 2\tanh(\beta/2)\cos t .
+\]
+The additional pair has zero limit at separated scaled imaginary times, and satisfies both diagonal bounds with $a=b=2d$. It does not even change equilibrium products at distinct scaled space-time points for bounded observables with polynomial normalizations. Expand the product in the two independent systems. At each site with extra spins a nonzero trace requires an even number of flips. They occur with macroscopic gaps in the cyclic ordering, so the product pays exponential decay. This argument also applies along a cold sequence with marks in a fixed bounded range of scaled imaginary times.
+
+\begin{proposition}[Extra local excitations]\label{Point:prop:sharp}
+For each $0\le\gamma\le2d-1$ there is a finite time measurement supported strictly inside $(0,\infty)$ satisfying $|\widehat\phi(E)|\le C(1+|E|)^{-\gamma}$ for which the extra signal fails to vanish. For $\gamma>0$ it may be a nonnegative density. One may also require mass zero by a smooth subtraction.
+\end{proposition}
+\begin{proof}
+For $\gamma=0$ take a point at $T=1$. Otherwise take the density $u^{\gamma-1}e^{-u}$ for $u=T-1>0$, multiplied by a smooth cutoff equal to one near zero and vanishing for $u>1$. Its transform is
+\[
+      e^{-iE}\Gamma(\gamma)(1+iE)^{-\gamma}
+                       +O_N((1+|E|)^{-N})
+\]
+for every $N$, by integration by parts on the removed part. The oscillating signal in \eqref{Point:eq:units} has amplitude asymptotic to $2L^{2d-1}$ before testing. The real part of the transform at $L$ therefore gives a nonvanishing difference on a suitable sequence of $L$, including at equality. A smooth subtraction of the same mass changes this by a rapidly vanishing term.
+\end{proof}
+
+For example the obstruction with $d=4/5$ and $\gamma=0$ persists if the extra spin is attached to a critical three-state chain. For $d=1$ even a rectangular window can retain a boundary oscillation. This distinguishes the smooth-test assertion in \eqref{Point:eq:delta} from the interval result below dimension one.
+
+
+\section{Local quenches in the three- and four-state chains}\label{Point:sec:chains}
+
+For $q=3,4$ consider
+\[
+   H=-\sum_j (B_j+T_j),\quad B_j=q\one_{\{c_j=c_{j+1}\}}-1,\quad
+   T_j=q|+\rangle_j\langle+|-1,\quad |+\rangle=q^{-1/2}\sum_c |c\rangle.
+\]
+Use the physical bond $B$, its ground-state covariance $V(j)$ at spatial separation $j$, and $w_m=\sqrt{V(m)}$ for large $m$. Extend to real distances by rounding, using positive bounded values on the first few sites. Likewise for a centred spin of unit colour variance use the square root of its ground pair. The speed $v$, spin dimension $x$ and bond dimension $y$ are
+\[
+    \begin{array}{c|ccc}
+       q&v&x&y\\ \hline
+        3&3\sqrt3/2&2/15&4/5\\
+        4&\pi&1/8&1/2 .
+    \end{array}
+\]
+We use the pair results of \cite{Point:Ring,Point:D,Point:A,Point:OPE}. In particular the statements for four states use the planar height input specified in \cite[Section 4]{Point:OPE}. The general criteria of the previous sections are independent of these inputs.
+
+\begin{theorem}[At one site or two]\label{Point:thm:chain}
+Use $w_i=w_j=w_{vL}$ for the observable in question. For a bond source and a bond detector, or a spin source and the same spin as detector, \cref{Point:thm:point} holds with $d=y$ or $d=x$ respectively whenever the lattice separation divided by $vL$ tends to $r\ge0$. In particular the cold assertions are joint limits along $1\ll L\ll\beta$. One may replace the two bonds by any fixed permutation-invariant local Hermitian matrices $Y,Z$ and multiply the answers by $e(Y)e(Z)$ in the calibration of \cite[Theorem 12.1]{Point:B}. For two centred spins use their colour inner product.
+\end{theorem}
+
+\begin{proof}
+Here are the estimates we need from the planar comparison. Use $R=\beta/(2\pi)$, $n=vR$ and put $m=1+|j|+v\tau$, $0\le\tau\le\beta/2$. For $m\le C_0 n$ the connected imaginary-time correlations satisfy
+\begin{equation}\label{Point:eq:boundchain}
+ |C_\beta(j,\tau)|\le C w_m^2,\qquad
+ |C_\beta(j,\tau)-C_\infty(j,\tau)|
+          \le C(m/n)^\eta w_m^2\quad(m\le c_0 n)
+\end{equation}
+for some $\eta>0$. Here $C_\infty$ denotes the connected pair in the quantum ground state. The constants may depend on $C_0$ and the matrices. For clarity we explain the direction of the second comparison, which is important when the spatial separation is zero.
+
+Use disjoint boxes about the two marks with radii a small multiple of the smaller of $m,n$, in the imaginary-time geometry. The single-mark conditional estimates in \cite{Point:B,Point:P} cost $C w_m$ per ground-centred mark since the influence or arm probability is comparable to this pair scale at comparable distances. The same use of one box at scale $n$ bounds each thermal mean after ground centring. At bounded $m$ one uses the microscopic bound instead. This proves the first estimate. For the second compare the cylinder and plane in a common box of radius proportional to $n$ using the exploration of boundary clusters in the wired upper configuration as in \cite[Section 6]{Point:D}. Stop before revealing any edges within a sufficiently large fixed multiple of $m$ of the marks. With probability at least $1-C(m/n)^\eta$ a surrounding dual circuit separates the inside from the boundary, by the buffered crossings on successive scales. The insides can then be identical. On a failure the remaining boxes are intact and the product bound applies conditionally to each sample. For matrices given by cuts in the spin paths, leave the full marked boxes unrevealed and integrate their conditional path expressions first. The event in the exterior and the unmarked path weights there are unchanged. Equivalently for the limit statements with invariant matrices, the calibrated residual has an extra factor $m^{-\kappa}$ from \cite{Point:B} in the first bound, so it suffices to use the second comparison for the diagonal bond. For centred spins on the separated interior use independent uniform colours. Finally the squared difference of means costs at most $Cw_n^2\le C(m/n)^\eta w_m^2$, decreasing $\eta$ if necessary. This last bound follows from regular variation as below. Only the diagonal bond will require the second estimate at bounded separation in what follows.
+
+In thermal units the pair limits are \eqref{Point:eq:cyl} by \cite[Section 4]{Point:Ring} and \hyperref[G:thm:four]{Chapter~G of \emph{Potts models}}, \cite[Theorem 6.1]{Point:D} and \cite[Theorem 4.1]{Point:OPE}, accounting for $B^\circ=(q-1)X$ in the latter chapter. The spin assertion for a change of direction follows exactly by colour symmetry. For the bonds use the invariant replacement on the two disjoint boxes. In particular $w_m$ varies regularly of index $-d$. For all $\epsilon>0$ one has
+\begin{equation}\label{Point:eq:potter}
+       C_\epsilon^{-1}(n/m)^{d-\epsilon}
+       \le w_m/w_n\le C_\epsilon(n/m)^{d+\epsilon}
+                         \quad(1\le m\le n).
+\end{equation}
+Indeed iterate the limiting ratios on doublings and use comparability on the last part. Thus the first bound of \eqref{Point:eq:boundchain} gives \eqref{Point:eq:high} and \eqref{Point:eq:low} on the respective ranges, including $\theta<1/L$.
+
+For the cold pair take any $|j|/(vL)\to r$ and $\tau/L\to\theta>0$. First compare the plane with a cylinder of $R=H L$, for a fixed large $H$. In units $w_{vL}^2$ the error of this comparison is $O_{r,\theta}(H^{-\eta})$. The cylinder has limit
+\[
+           H^{-2d}[2(\cosh(r/H)-\cos(\theta/H))]^{-d}.
+\]
+Let $H$ tend to infinity. This proves \eqref{Point:eq:plane} for the ground pair. A second use of \eqref{Point:eq:boundchain} gives it along the claimed cold sequences. Thus \cref{Point:thm:point} applies in both limits.
+\end{proof}
+
+Write $K_\beta(t)$ for the response at the very bond or spin to which the preparing field was applied. Use a bar for the average from release,
+\[
+              \overline K_\beta(t)=\frac1t\int_0^t K_\beta(s)\dd s
+                 \qquad(t>0).
+\]
+This average also gives the equilibrium linear response to a change of the field with a linearly varying coefficient. Indeed each increment of field gives the corresponding step response, by time translation in the unperturbed Gibbs state. A linear ramp down from the equilibrated field over a duration $t$ therefore gives $\overline K_\beta(t)$ at the end of the ramp.
+
+\begin{corollary}[Three cold laws]\label{Point:cor:cold}
+Jointly as $1\ll t\ll\beta$ the following hold.
+\begin{enumerate}
+\item For either spin,
+\[
+       K_\beta(0)-K_\beta(t)
+              \sim \frac{2\sin(\pi x)}{1-2x}\, t w_{vt}^2 .
+\]
+\item For the three-state bond, with $A_B=\lim_{j\to\infty} j^{8/5}V(j)>0$,
+\[
+   \overline K_\beta(t)\sim
+       \frac{2\sin(4\pi/5)}{(3/5)(2/5)}\,A_B v^{-8/5}t^{-3/5}.
+\]
+\item For the four-state bond, locally uniformly in $\lambda>0$,
+\begin{equation}\label{Point:eq:logdiff}
+        \frac{\overline K_\beta(t)-\overline K_\beta(\lambda t)}
+               {t w_{vt}^2}\longrightarrow 2\log\lambda .
+\end{equation}
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Use $L=t$, $r=0$. In the first case subtract the exact-age readings at $0,1$ in \eqref{Point:eq:cprofile}. For the second, the integral from $T$ to infinity in that formula gives $T^{1-2d}/(2d-1)$ before multiplication by the sine factor. Integrate on $[0,1]$ and use the absolute pair amplitude of \cite[Theorem 1.1]{Point:A}. At $d=1/2$ the primitive is $-2\log T$ up to a constant. The two window averages have the same constant, and the difference is $2\log\lambda$.
+\end{proof}
+
+
+\section{The borderline between a point and a bulk measurement}\label{Point:sec:half}
+
+At dimension $1/2$ a direct substitution into the angular integral at the same site and zero age gives a logarithmic divergence. Cutting this integral at angular distance $1/R$ can give a wrong answer, because the equilibrium amplitude can change on the intervening scales. We give a formula in lattice units which also covers the case where the static point susceptibility stays finite.
+
+Use the setting of \cref{Point:thm:chain} for the four-state bond. More generally the following proof applies to a matched observable at $d=1/2$ with regular variation, the cylinder pair, and the two comparison bounds \eqref{Point:eq:boundchain} at the same site. Write
+\[
+  L_0(u)=u w_{vu}^2,\qquad P_\beta=K_\beta(0),\qquad
+  P^0(U)=2\int_0^U C_\infty(0,s)\dd s,\qquad R=\beta/(2\pi).
+\]
+Then $L_0$ is slowly varying. The function $P^0$ is defined with a sharp cutoff, even when the ground integral converges.
+
+\begin{theorem}[Thermal subtraction at a single bond]\label{Point:thm:half}
+There are the following asymptotic expansions.
+\begin{align}
+       P_\beta&=P^0(R)+2(\log4)L_0(R)+o(L_0(R)),\label{Point:eq:static}\\
+       P_\beta-\overline K_\beta(t)
+             &=P^0(t)-2L_0(t)+o(L_0(t))
+                              &&(1\ll t\ll\beta).\label{Point:eq:loss}
+\end{align}
+In particular
+\begin{align}
+      \frac{P_{\lambda\beta}-P_\beta}{L_0(R)}
+          &\longrightarrow 2\log\lambda
+                       &&(\lambda>0),\label{Point:eq:staticdiff}\\
+        \overline K_\beta(t)
+            &\sim 2\int_t^R w_{vu}^2\dd u
+                       &&(1\ll t\ll\beta).\label{Point:eq:ages}
+\end{align}
+The first limit is locally uniform in $\lambda$. The point susceptibility is bounded precisely when $\int_1^\infty w_{vu}^2\dd u<\infty$. In that case $P_\beta\to P^0(\infty)$ and the deficit is asymptotic to $2\int_R^\infty w_{vu}^2\dd u$. When it is unbounded, $P_\beta\sim 2\int_1^R w_{vu}^2\dd u$.
+\end{theorem}
+
+\begin{proof}
+The spectral representation gives $P_\beta=2\int_0^{\pi R} C_\beta(0,s)\dd s$ by reflection. Throughout this proof $C$ is connected. By \eqref{Point:eq:boundchain} and \eqref{Point:eq:potter}, for $0<\theta<\theta_0$ with $\theta_0$ sufficiently small,
+\[
+      \frac{|C_\beta(0,R\theta)-C_\infty(0,R\theta)|}{w_{vR}^2}
+                     \le C \theta^{-1+\eta'}
+\]
+for some $0<\eta'<1$. Indeed first obtain the bound with $\theta+1/R$ in place of $\theta$, taking $2\epsilon<\eta$ in \eqref{Point:eq:potter}. The cylinder and plane limits therefore give
+\[
+ \lim\frac{P_\beta-P^0(R)}{2L_0(R)}
+ =\lim_{\delta\downarrow0}
+      \left[\int_\delta^\pi\frac{\dd\theta}{2\sin(\theta/2)}
+                     -\int_\delta^1 \frac{\dd\theta}{\theta}\right]
+ =\log4 .
+\]
+This proves \eqref{Point:eq:static}. In particular the coefficient is independent of the short-distance lattice correlations.
+
+For \eqref{Point:eq:loss} first substitute $2\int_0^t C_\beta(0,s)\dd s$ for $P^0(t)$. The cost divided by $L_0(t)$ tends to zero, by the same comparison now with $t/R\to0$. Take $L=t$, so $\ell=\beta/t\to\infty$. In units $L_0(t)$, subtract this integral from $P_\beta-\overline K_\beta(t)$. At positive frequency $E$ the resulting multiplier against the diagonal measure of \eqref{Point:eq:C}, after reflecting the negative part, is
+\begin{equation}\label{Point:eq:subtract}
+        \frac2E\left[e^{-E}-\sinc E+
+                    e^{-\ell E}\big(\sinc E-e^E\big)\right],
+                   \qquad \sinc E=\sin(E)/E .
+\end{equation}
+Indeed the loss uses $2m_\ell(E)(1-\sinc E)$ and the integral being subtracted uses both exponential terms in the pair. The atom at zero has coefficient $-2$ and vanishing mass by \eqref{Point:eq:small}. The absolute value of this multiplier has a common upper bound for $0<E<1$, and at high frequency it is $O(E^{-2})$ for $\ell\ge2$. These bounds, \eqref{Point:eq:small} and \eqref{Point:eq:high} for some $b<2$ justify convergence on the whole half-line. The limiting measure is Lebesgue measure on $E>0$ by the Laplace transform $\theta^{-1}$. The limit is therefore
+\[
+            2\int_0^\infty\frac{e^{-E}-\sinc E}{E}\dd E=-2.
+\]
+For instance multiply the sinc term by $e^{-\delta E}$ and use $\sinc E=\int_0^1\cos(u E)\dd u$. Integrating the difference first in $E$ gives $\tfrac12\log(\delta^2+u^2)$ before the outer factor two, by differentiating in $\delta$ and $u$ or by the logarithm integral. Its integral tends to $\int_0^1\log u\dd u=-1$. The undamped integral is absolutely convergent. This proves \eqref{Point:eq:loss}.
+
+The ground pair is asymptotic to $w_{vu}^2$ as $u\to\infty$ by the plane limit. Hence \eqref{Point:eq:staticdiff} follows by regular variation on a fixed ratio interval and \eqref{Point:eq:static}. When $R/t\to\infty$, both $L_0(t)$ and $L_0(R)$ are little-oh of $\int_t^R w_{vu}^2\dd u$. For the first use just $[t,Ht]$, for the second just $[R/H,R]$, and then take $H\to\infty$. Subtracting the two expansions now gives \eqref{Point:eq:ages}. The same comparison on either side of $R$ gives the remaining assertions.
+\end{proof}
+
+In contrast, for fixed $T\ne0$ the function at $r=0$ observed with finite resolution is particularly simple:
+\[
+               H_{1/2}(0,T)=-2\log\tanh(|T|/4).
+\]
+The logarithmic singularity here concerns the ratio of two macroscopic times. It does not imply a logarithmic divergence of the point susceptibility as a function of the lattice inverse temperature. Equations \eqref{Point:eq:logdiff} and \eqref{Point:eq:staticdiff} show how to compare the two experiments without knowing an absolute bond amplitude.
+
+
+\section{A change of dispersion during the release}\label{Point:sec:fermions}
+
+The dimension-one case can also occur when the Hamiltonian changes at release. This requires an argument since \eqref{Point:eq:K} uses a single frequency in both the imaginary and real times. We give a class in which all finite-range even probes can be treated and the two frequencies need only be proportional near zero.
+
+Use two real Majoranas $a_j,b_j$ at each site, with anticommutator twice the identity matrix on indices. In spin variables one can take $a_j=(\prod_{l<j}X_l)Z_j$, $b_j=(\prod_{l<j}X_l)Y_j^{\rm P}$ with Pauli matrices $X,Y^{\rm P},Z$. Even products are local spin matrices. For a real Laurent polynomial $F$ put
+\begin{equation}\label{Point:eq:Ising}
+ H_F=-\sum_{j,l} F_l i b_j a_{j+l},\qquad
+ F(z)=\sum_l F_l z^l=(z-1)g(z),\qquad
+             v=2g(1)>0 .
+\end{equation}
+Require that $g$ have no zeros on the unit circle. For $g=1$ this is the critical Ising chain with bond $i b_j a_{j+1}=Z_jZ_{j+1}$ and field $-i b_j a_j=X_j$. Use the infinite-chain Gibbs state, equivalently the quasi-free one on even products. To see the equivalence, use open finite intervals with the interaction truncated at the ends. The one-particle matrices are uniformly bounded and converge strongly on finitely supported vectors. Polynomial approximation of continuous functions gives the limit of the Gibbs contractions at fixed $\beta$, and the same argument applies to the real-time evolution and the interior imaginary-time products. Wick's formula follows by orthogonal diagonalization into independent fermions. A perturbation by one even local matrix of arbitrary degree can be differentiated by the fixed-temperature bounds of \cref{Point:sec:test}.
+
+Given an even local Hermitian $D$, compute its ground-state Wick polynomial and change each contraction of $i b_j a_k$ by the same additive real $s$, using antisymmetry for reverse order, leaving the other contractions unchanged. Write $c_D$ for the derivative of this polynomial at $s=0$. This convention gives $c_{Z_0Z_1}=1$ and $c_{X_0}=-1$.
+
+\begin{theorem}[Different incoming and outgoing dispersions]\label{Point:thm:ising}
+Use \eqref{Point:eq:Ising} for two polynomials $F,\widetilde F$ with $\widetilde g/g$ positive real on the circle. Let $v,\widetilde v$ be their speeds. Prepare with $H_F-h Z_0'$ and evolve under $H_{\widetilde F}$, differentiating the reading of $Y'_j$ at zero field. Use any two even local Hermitian matrices $Y',Z'$. Put $w_i=w_j=(\pi vL)^{-1}$, $|j|/(vL)\to r$, and $\lambda=\widetilde v/v$. Then the limit on smooth compactly supported time tests, in the units of \eqref{Point:eq:units}, is $c_{Y'}c_{Z'}$ times \eqref{Point:eq:delta} evaluated at $\lambda T$. In particular at $r=0$ the latter distribution is $2\pi\delta_0/\lambda$. There is no restriction on which of the two dispersions is larger at lattice momenta.
+\end{theorem}
+
+\begin{proof}
+In the ordered basis $(a,b)$ the one-particle matrix and its eigenvalues are
+\[
+ A(k)=\begin{pmatrix}0&2i\overline{F(e^{ik})}\\-2iF(e^{ik})&0\end{pmatrix},
+                        \qquad a=\pm 2|F(e^{ik})|,\qquad -\pi<k\le\pi .
+\]
+Write $P_a(k)$ for the eigenprojections and $\rho(k)=\widetilde g(e^{ik})/g(e^{ik})$. This factor is bounded above and below by positive constants. The two matrices share the projections, so the outgoing dynamics leaves the initial zero-field state stationary. In the integral for the derivative, a contraction from a detector Majorana to a preparing one with separation $j+j_0$ has matrix
+\begin{equation}\label{Point:eq:leg}
+ \int_{-\pi}^\pi e^{ik(j+j_0)}\sum_a
+     \frac{2 P_a(k)e^{-\tau a-it\rho(k)a}}{1+e^{-\beta a}}\,
+                                  \frac{\dd k}{2\pi}.
+\end{equation}
+Indeed the real-time Majorana evolution has multiplier $e^{-it A}$ for the corresponding one-particle matrix, and the equilibrium contraction is $2(1+e^{-\beta A})^{-1}$. The imaginary-time shift acts on the outgoing detector with the incoming generator. Contractions within either group of Majoranas are constant, by stationarity. The derivative is the integral over $0<\tau<\beta$ of the connected Wick expression. This follows by differentiating the incoming Gibbs exponent and using cyclicity. Every surviving summand has an even number $m\ge2$ of contractions \eqref{Point:eq:leg}.
+
+First set $t=0$ to check the Euclidean pairs of the stationary chain. At $\tau=L\theta$ each such contraction is $O((1+\min(\tau,\beta-\tau))^{-1})$, by $|a|\asymp |k|$. Near zero one can label the two branches analytically by $\sigma=\pm1$ with $a=\sigma vk+O(k^2)$. Their limiting projections are onto $(1,\sigma)/\sqrt2$, since $A'(0)$ is $v$ times the first Pauli matrix. Write these projections as $P_\sigma^0$ and, passing to a subsequence, let $j/(vL)\to r'$ with $|r'|=r$. The limit of $\pi v L$ times \eqref{Point:eq:leg} is
+\[
+         \sum_{\sigma=\pm1}P_\sigma^0
+                 D(\theta-i\sigma r'),\qquad
+ D(z)=\begin{cases}
+        1/(2\sin(z/2)),&\ell=2\pi,\\
+        1/z,&\ell\to\infty .
+       \end{cases}
+\]
+This follows by the substitution $E=\sigma v L k$ and dominated convergence. In the first case the integral is $\int e^{-zE}(1+e^{-2\pi E})^{-1}\dd E$, evaluated by the beta integral. In the second it is the integral over the positive half-line.
+
+Only $m=2$ survives in the normalized Euclidean pair. Its cross contractions form a two by two determinant. The determinant vanishes for repeated sublattice indices in either group, and for two different indices on each side the coefficient is obtained by contracting all the remaining Majoranas within their groups. More explicitly, move the two chosen Majoranas in each monomial to its beginning in order $b,a$, including the signs, and write their product as $i b a$ times the compensating scalar. The sum of the residual Wick values is exactly the derivative defining $c_D$ for that group. The connected pair of two $i b a$ products is the determinant with positive sign. Taking the determinant of the last display gives \eqref{Point:eq:cyl} or \eqref{Point:eq:plane} with $d=1$, times the two coefficients. The elementary bound on \eqref{Point:eq:leg} gives \eqref{Point:eq:high} and \eqref{Point:eq:low} with exponent two on each diagonal. Thus when $\rho$ is constant the result follows by \cref{Point:thm:point} and the change of time variable.
+
+For nonconstant $\rho$ we compare with this last case. In a product of $m$ cross contractions put $E_j=L a_j$ for each integrated mode, and write $S_+$ and $S_-$ for the sums of the positive and absolute negative $E_j$, respectively. After integrating $\theta=\tau/L$ and testing $T$ against a smooth compactly supported density $\phi$, the absolute scalar multiplier is bounded by
+\[
+ \left|\widehat\phi\left(\sum_j\rho(k_j) E_j\right)\right|
+       \int_0^\ell e^{-\theta S_+-(\ell-\theta)S_-}\dd\theta
+       \le \frac{C_N}{S_++S_-}\,(1+S_++S_-)^{-N}
+\]
+for every $N$. Indeed if one sum is smaller than the other by a sufficiently large fixed factor, the Fourier argument is comparable to their sum; integrating the larger exponential costs at most its reciprocal. Otherwise the integral is bounded by $\ell e^{-c\ell(S_++S_-)}$, sufficient since $\ell\ge1$. This estimate holds off the origin. In the variables $L k_j$ it is integrable for $m\ge2$. Normalization gives an overall $O(L^{2-m})$. Replacing $\rho(k_j)$ by $\rho(0)$ has vanishing error by dominated convergence, since for bounded $L k_j$ the Fourier arguments differ by $o(1)$, with the same integrable bound. This proves the result.
+\end{proof}
+
+One consequence is that a smooth time measurement can be sensitive to the change in velocity even when the initial vacuum is common to both Hamiltonians. With the same low-energy speed the effect of an arbitrary positive change of dispersion away from zero disappears in this experiment.
+
+\begin{thebibliography}{99}
+\bibitem{Point:R} \hyperref[chap:universal-response]{Chapter~R, \emph{Propagation, thresholds and the shape of linear response}}.
+\bibitem{Point:Ring} \hyperref[chap:potts-thermal]{Chapter~Ring, \emph{Changing the lattice angles and the thermal preparation}} in \emph{Potts models}.
+\bibitem{Point:B} \hyperref[chap:potts-boundaries]{Chapter~B, \emph{The leading effect of a distant boundary}} in \emph{Potts models}.
+\bibitem{Point:D} \hyperref[chap:potts-energy]{Chapter~D, \emph{Energy measurements and their relaxation in the three-state chain}} in \emph{Potts models}.
+\bibitem{Point:A} \hyperref[chap:potts-amplitudes]{Chapter~A, \emph{Lattice amplitudes for the three-state spin and bond}} in \emph{Potts models}.
+\bibitem{Point:OPE} \hyperref[chap:potts-pairs]{Chapter~OPE, \emph{Mixed fields and the response to a magnetic preparation}} in \emph{Potts models}.
+\bibitem{Point:P} \hyperref[chap:thermal-protocols]{Chapter~P, \emph{Finite thermal protocols and equilibrium correlations}}.
+\end{thebibliography}

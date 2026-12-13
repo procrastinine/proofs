@@ -1,0 +1,1157 @@
+\chapter{One interaction rule along the chain}\label{ch:translation}
+
+\section{A translation invariant interaction rule with only the original disorder}\label{sec:translates}
+
+There is a way to get both localization and Poisson statistics using the same matrices at every translate, without introducing new random variables in the chain.
+We use a weak diagonal interaction on long intervals that is linear in the original disorder.
+We give the construction for Pauli spins.
+In particular it applies to a fixed transverse strength independent of the chain length.
+
+Let $d\ge1$ be fixed.
+Use longitudinal fields $h_i$, Ising bonds $J_i$, and amplitudes $\Gamma_i$ assigned to $[i,i+d-1]$.
+Fix a Hermitian contraction $V$ on $d$ spins and write $V_i$ for its translates.
+For $m\ge m_*\ge\max(3,d)$ let $B_{m,a}$, $0\le a\le m-d$, be diagonal matrices on $m$ spins specifying the rule.
+They will have $\sum_a\norm{B_{m,a}}\le1$.
+We denote their translates by $B_{m,a}^{(i)}$, with left end $i$.
+Fix a decay parameter $s>0$.
+Take open restrictions, retaining a term precisely when its indicated interval fits, in
+\begin{equation}\label{translatedH}
+\begin{split}
+ H={}&\sum_i h_i Z_i+\sum_i J_i Z_i Z_{i+1}+\g\sum_i\Gamma_i V_i\\
+ &+\g\sum_{m\ge m_*}s^m\sum_i\sum_{a=0}^{m-d}\Gamma_{i+a} B_{m,a}^{(i)} .
+\end{split}
+\end{equation}
+Thus only three scalar disorder variables per position are needed.
+For $d=1$, $V=X$ the first line is the original Ising example.
+Another example is $d=2$, $V=(X_1 X_2+Y_1 Y_2)/2$ for Pauli matrices $X,Y$, which preserves magnetization.
+
+To specify a set of rules of full measure, put $Z_F=\prod_{i\in F} Z_i$ and take
+\begin{equation}\label{tablecoeff}
+ B_{m,a}=4^{-m}
+  \sum_{\substack{F\subseteq [1,m]\\ \diam F\ge2}}
+                        b_{m,a,F} Z_F .
+\end{equation}
+Use independent uniform measure on $[-1,1]$ for the entries $b_{m,a,F}$ of this single table.
+The number of entries per $m,a$ is at most $2^m$, giving the required norm sum.
+There are no changes to the coefficients of the fields, nearest-neighbor bonds or spin flips.
+Once chosen, the table is held fixed, including in probabilities on the whole line.
+
+\begin{theorem}\label{th:translates}
+Fix $V,d,m_*$, $K'\ge1$ and a density bound $\rho$.
+For almost every table \eqref{tablecoeff} the following hold for every sufficiently small dyadic $\alpha=2^{-j_0}$.
+Take
+\[
+                  s=(\alpha/2)^{K'},\qquad A=\log(1/\alpha).
+\]
+Use this one fixed interaction rule for the entire range $0<\g\le\alpha$.
+Thus the norm of the added interaction on each interval of length $m$ is at most $\g(\alpha/2)^{K'm}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every law of the original variables on $[-1,1]$ with conditional densities bounded by $\rho$ given all the others, the localization conclusions \textup{(i)--(iii)}, \textup{(v)} of Theorem~\ref{th:indlong} hold.
+Use $A$ as just defined in the spatial, frequency and time estimates, and keep $\g$ itself in the motion, memory and energy bounds.
+The radii and events can be chosen with
+\begin{equation}\label{transtail}
+ \Prob(\mathcal B_x)+\E[R_x\one_{\mathcal B_x}]
+       \le C\g^c,\qquad
+ \Prob(R_x>r)\le C\g^c e^{-c A r^\theta}\qquad (r\ge1).
+\end{equation}
+In particular all these constants can be taken uniformly in $\g$.
+\item There are $C_*,\nu_*>0$, independent of $\g$ for this rule, such that in every interval of length $n$
+\begin{equation}\label{translla}
+       \Prob\{\gap(H)<\delta\}\le C_*^n\delta^{\nu_*}
+                    \qquad(\delta>0).
+\end{equation}
+One can take $C_*=\exp(C A)$.
+In addition \eqref{independentweak} holds with $\epsilon_0,\nu$ uniform also in $\alpha$.
+\item With independent variables and a common law of the $h_i$ satisfying the same bounds, all conclusions of Theorem~\ref{th:fixedindpois} hold for each fixed $0<\g\le\alpha$.
+Use the normalization \eqref{fixvariance} for \eqref{translatedH}.
+For the sector version require $[V,\sum_{i=1}^d Z_i]=0$ and allow the smallness condition on $\alpha$ also to depend on the limiting charge density.
+\end{enumerate}
+\end{theorem}
+
+In particular one can take $\alpha$ fixed, making \eqref{translatedH} an affine function of the strength $\g$ with limited level attraction throughout that interval of strengths.
+Alternatively at each small $\g$ one can take $\alpha$ to be the smallest dyadic number at least $\g$, making the extra term on each interval at most $\g^{1+K'm}$.
+The constants in \eqref{translla} need not be uniform under this second choice.
+
+The statement about almost every table concerns only the choice of the fixed interaction rule.
+All the assertions about disorder are for each allowed law and strength.
+In particular, with iid triples having independent components the model is stationary, and the same fixed table gives the conclusions for every common choice of the three bounded densities under the stated bound.
+The interaction range is unbounded, and the threshold on $\alpha$ can depend on the table.
+The theorem gives no estimate as $m_*$ tends to infinity.
+
+We first explain how varying one entry in \eqref{tablecoeff} can test a pair of states that differ in a short region.
+One variation gives a sum of translated spin products weighted by the $\Gamma_i$.
+For a pair that agrees far from the center, the number of relevant translates is small.
+By using the same product at several offsets relative to the amplitude, one can separate their contributions.
+We will vary the table only in the proof of the estimates on the physical Hamiltonian.
+To compare energies in all the rotations we will vary just the original disorder.
+
+\subsection{A bound for a matrix of translates}\label{sec:shiftmatrix}
+
+Let $u_0,\ldots,u_{p+r-2}$ be independent with densities at most $\rho$ on $[-1,1]$, and put $W_{aj}=u_{a+j}$ for $0\le a<p$, $0\le j<r$, with $p\ge2r$.
+For $0<z<1$ we have
+\begin{equation}\label{shiftmatrix}
+ \Prob\left\{\inf_{c\in\R^r,\ \norm{c}_\infty=1}\norm{Wc}_\infty\le z\right\}
+                        \le e^{C p^2}z^{p-r}.
+\end{equation}
+On the complementary event one can use the lower bound $z/2$ for complex vectors as well by taking real or imaginary parts.
+
+Here is a proof accounting for the repeated variables in $W$.
+Fix $c$ on the real unit sphere in the maximum norm.
+The linear map from $u$ to $Wc$ has rows equal to the successive translates of $c$.
+Write $P(w)=\sum_{j=0}^{r-1}c_j w^j$.
+The distance of row $a$ to any linear combination of preceding rows is the Euclidean norm of the coefficients of $P(w)Q(w)$ for a monic polynomial $Q$ of degree $a$.
+This norm is at least $2^{-(r-1)}$.
+Indeed for a nonzero polynomial $F$ put
+\[
+     M(F)=\exp\left(\int_0^{2\pi}\log|F(e^{it})|\,\frac{dt}{2\pi}\right).
+\]
+By factorization it is the absolute leading coefficient times $\prod_\lambda\max(1,|\lambda|)$ over roots with multiplicities.
+For each linear factor this follows by the power series of the logarithm inside the circle and factoring out the root outside, with the unit-circle case by integration of the logarithmic singularity.
+Hence $M(Q)\ge1$ and every coefficient of $P$ has modulus at most $2^{r-1}M(P)$ by expanding the factors.
+The geometric mean $M(PQ)$ is bounded above by the quadratic mean on the circle, which is the stated coefficient norm.
+
+The Gram determinant of the rows is therefore at least $2^{-2p(r-1)}$.
+By the sum of squares formula for minors some $p$ columns have determinant of modulus at least $e^{-C p r}$.
+Conditioning on the remaining variables gives probability at most $e^{Cpr}(4\rho z)^p$ for $\norm{Wc}_\infty\le2z$.
+A net of mesh $z/r$ on the sphere with at most $(C r/z)^r$ centers suffices since the maximum row sum is at most $r$.
+This proves \eqref{shiftmatrix}.
+
+\section{Separating local measurements in the model with translates}\label{sec:transproof}
+
+There are two length scales to keep track of.
+Use the rate $A=j_0\log2$ from the fixed rule in all spatial estimates.
+For the original strength use reference values $\g=2^{-j}$, $j\ge j_0$, and put
+\[
+                  B=j\log2,\qquad T=\lfloor B/A\rfloor\ge1.
+\]
+The factor $e^{-B}$ on every weak term permits us to start the gluing at length $T$.
+This will give the smallness in $\g$ even for $B$ arbitrarily large compared with $A$.
+We first hold the table fixed.
+For the probability estimates at this strength use independent uniform $h_i,J_i,\Gamma_i$ as the reference law.
+All interval restrictions include the terms in \eqref{translatedH} with their original assignments.
+
+\subsection{Rotations using only the original coordinates}
+
+Use \eqref{irchoice} with $K=K'+3$.
+In addition to the previous smallness requirements take $v$ so small that $10^4 K v\ll f$.
+We can use the stronger reference thresholds $u/2,f/2$ of Section~\ref{sec:tinyref} throughout the construction.
+For clarity we denote the gap exponent being used by $f_0$, equal to $f/2$ or $f$.
+The lower bound on lengths $N$ of prepared regions is now $C_*' T$ with $C_*'$ large compared also with $m_*/v$.
+In particular $m=\lceil100vN\rceil$ will satisfy $A m\ge B$.
+This $C_*'$ and all other length ratios are fixed before the lower bound on $A$.
+
+As in Section~\ref{sec:radial}, assume the condition \eqref{onlygap} with this exponent in preparing each region.
+All the estimates from the gluing of the wings through the controlled central rotation and the next gluing inputs apply.
+In detail, the coordinate $\Gamma_i$ is always assigned to $[i,i+d-1]$, even when a longer interaction uses it.
+Its interval is contained in the assignment of each such interaction.
+On that longer assignment the norm and Lipschitz cost of the entire additional term of length $m$ are together at most $2e^{-B}s^m$.
+The input bounds, the decomposition at the ends of the wings and all counts apply with $b=\max(d,2)$ or any larger fixed range.
+We specify the change of assignments for the starting length $T$ below.
+In the grid comparisons only the original coordinate intervals have to be used.
+In particular \eqref{depthall} for the perturbing leaves still implies \eqref{depthbound} for any coordinate they use.
+
+Use gluing only in volumes of length at least $T$.
+In Section~\ref{sec:crossprep}, after the usual padding, extend every resulting weak contribution of shorter assignment to length $T$, within the gluing volume.
+Use a fixed rule, for example extending first to the right and then to the left.
+The estimate \eqref{leafbudget} still holds since $B\ge AT$ and we can use half of $B$ for the length cost and the count of short assignments.
+Indeed a physical weak term of length $j'$ has norm and Lipschitz cost bounded by $C e^{-B/2-A j'/(2b)}$.
+The possible shorter assignments and their positions inside an extension cost at most a fixed polynomial in $T$.
+Decrease $c_b$ and the succeeding rates if necessary.
+Enlarging an interval preserves the activity restriction, and \eqref{depthall} follows also on the enlargement by the Lipschitz property of depth.
+
+Every nonzero perturbation leaf in a gluing now has length at least $T$.
+To check this inductively, every generator and every correction from such leaves has that minimum assignment length by the union rule, including the final polar comparison.
+So a discarded diagonal term from an earlier rotation already has this length.
+For a change in a strong term at the end of a prepared interval, a prefix shorter than $T$ contributes no change.
+Indeed no child meets the initial $b$ sites, and there is no gluing generator on such a prefix.
+The last difference using a whole interval has the required length as well.
+Thus strong terms require no additional padding, and the earlier proof for their norm and Lipschitz cost is unchanged.
+Every wing used in the induction has length at least $T$ by the lower size bound.
+
+In the tests omit all divisions of principal length below $T$.
+No such division occurs, and the list and tree proofs only use tests for actual division lengths.
+Keep the singleton tests for all eligible differences at every principal length from $T$ up, including the final comparison.
+There are no marks of width below $T$.
+For \eqref{gluegap} enlarge a shorter interval of comparison to length $T$ first.
+Every use of that estimate for a fixed finite shift is consequently valid with an extra constant depending on $T$.
+In the locality argument of Section~\ref{sec:localcharts} any new assignment used in a test of width $W$ satisfies $T\le W$.
+The extra data for the padding lie within distance $T$, so the local dependence and counts there still hold uniformly.
+
+For the comparison at a central site, write the Hamiltonian of the region as $\sum y_i T_i$ as in \eqref{radialenergy}.
+The matrices $T_i$ are now the full coefficients of the original variables in that restriction.
+Each has norm at most two.
+In the case of $\Gamma_i$ its part on assignments of length greater than $a\ge b$ has norm at most $C e^{-c A a}$, by summing over intervals containing $[i,i+d-1]$.
+Consequently in \eqref{radialenergy} one can omit assignments of length greater than $tN$ at total cost $CN e^{-c A tN}$.
+For coordinates whose \emph{original} intervals miss $B_{13tN}$, the remaining terms miss $B_{12tN}$ up to rounding.
+For those meeting $B_{13tN}$ the remaining terms fit in $B_{15tN}$.
+Thus the two truncation comparisons of Section~\ref{sec:radial} apply, with the same exponent up to a numerical constant.
+They give a pivot inside $B_{15tN}$ with the stated lower bound, using the full $T_i$ again after paying the omission error.
+The eigenvalue identity \eqref{crossidentity} holds with that $T_i$.
+In the outer comparison all bare terms using an internal pivot are still internal to the child, since a strong crossing term is an original bond with its own coordinate.
+A longer term using that pivot and crossing the child's end belongs to the weak perturbation.
+It is covered by the Lipschitz estimate \eqref{depthbound} just proved.
+An ordinary longitudinal field is used only in its original one-site term.
+
+This verifies \eqref{gpivot}, including its intrinsic version, with just the original coordinates.
+Hence for every fixed table the local gluing failures on previous success have \eqref{marklaw}.
+The exterior separation argument of Section~\ref{sec:diagouter} also applies on prior success, since it uses just the wing comparisons.
+It gives the following statement except at cost $e^{-c A N}$ including all choices in a region $S$ of length $N$.
+If two levels have gap below $e^{-f_0 A N}$, their normalized eigenvectors in the wing coordinates are within $e^{-c A N}$ of
+\begin{equation}\label{translatefactor}
+              \xi\otimes|\tau\rangle,\qquad
+              \xi'\otimes|\tau\rangle
+\end{equation}
+for unit vectors $\xi,\xi'$ on $B_{vN}$ with $|\langle\xi,\xi'\rangle|\le C e^{-c A N}$.
+Here $\tau$ is the common exterior label.
+We will need the following consequence for the physical vectors $\psi,\psi'$.
+Write $\mathcal L(O)$ for either the difference of their expectations of $O$ or the transition $\langle\psi|O|\psi'\rangle$.
+There is a constant $c_e>0$, fixed before the lower bound on $A$, such that
+\begin{equation}\label{translatefar}
+      |\mathcal L(O)|\le e^{-c_e A N}
+\end{equation}
+for any contraction on an interval disjoint from $B_{4vN}$.
+Indeed conjugate into the wing coordinates.
+The children enlarge the interval at either end by at most $\eta N$.
+The gluing changes it to an observable outside $B_{vN}$ up to norm error $Ce^{-c l v A N}$ by the crossing estimate.
+For the truncated observable use \eqref{translatefactor}.
+All these conclusions precede the test of the interior of $S$.
+
+\subsection{Physical tests using the table}
+
+Choose a small constant $\lambda>0$ with $10\lambda<\min(c_e,f/10)$.
+Take
+\[
+            k=\lceil7vN\rceil,\qquad m=\lceil100vN\rceil,
+            \qquad p_0=m-d+1 .
+\]
+In particular $m_*\le m<N/8$.
+In this subsection temporarily draw the table independently of the reference disorder.
+Define tests on the physical restriction to $S$ as follows, with no choice of hierarchy needed.
+\begin{enumerate}
+\item For all consecutive sets of $r\le 20vN$ admissible starts $i$ of length-$m$ intervals require the matrix
+\[
+               (\Gamma_{i+a})_{0\le a<p_0,\ i\ \mathrm{in\ the\ set}}
+\]
+to have lower bound $e^{-\lambda A N}$ on real vectors in the maximum norm.
+The positions $i+a$ use only original amplitude intervals in $S$.
+By \eqref{shiftmatrix} and $p_0\ge2r$ the failure probability is at most $e^{-c A N}$ including all the sets, for sufficiently large $A$.
+\item Require simplicity. For every pair with gap less than $e^{-f_0 A N}$ require
+\begin{equation}\label{translatephysical}
+ \begin{split}
+ |\mathcal L(Z_i)|,\quad |\mathcal L(Z_i Z_{i+1})|&\le e^{-3\lambda A N},\\
+ \left|\mathcal L\left(\sum_{i:\,[i,i+m-1]\subset S}
+                   \Gamma_{i+a} Z_{i-1+F}\right)\right|&\le e^{-3\lambda A N}
+ \end{split}
+\end{equation}
+for both functionals, all admissible sites and bonds, all $0\le a<p_0$ and all $F\subseteq[1,m]$ of diameter at least two.
+Here $Z_{i-1+F}$ denotes the spin product translated so the length-$m$ assignment starts at $i$.
+\end{enumerate}
+The probability of failure of the second test is at most $e^{-c A N}$.
+Indeed simplicity holds almost surely even conditionally on the table, by the longitudinal fields.
+Use \eqref{penciltest} in these fields and in $J_i$ for the first line of \eqref{translatephysical}.
+For the second line use $b_{m,a,F}$.
+Its matrix is precisely the indicated sum times $\g s^m4^{-m}$.
+The sum has norm at most $N$, and $\g s^m4^{-m}\ge e^{-K A m}$ since $B\le A m$ and $j_0$ is large.
+Dividing the sum by $N$ in applying \eqref{penciltest}, we obtain the upper bound
+\[
+              \exp\{C N+2 K A m+6\lambda A N-f_0 A N\}
+\]
+including all choices.
+This has the required decay by the choices of $v,\lambda$.
+Fubini applies to the almost sure simplicity requirement for the individual pencils.
+
+Suppose now that these physical tests and the exterior estimate hold and that such a close pair exists.
+For any $D\subseteq[1,k]$ of diameter at least two, consider
+\[
+                 c_i=\mathcal L(Z_{i-1+D}),
+                        \qquad [i,i+k-1]\subset S .
+\]
+Let $J$ be the set of the starts here for which $[i,i+k-1]$ meets $B_{4vN}$.
+It is an interval of at most $20vN$ consecutive starts by the center length bound.
+By \eqref{translatefar} all other $c_i$ have modulus at most $e^{-c_e A N}$.
+We can place these length-$k$ intervals at a common offset $b_0$ within length-$m$ intervals fitting in $S$, simultaneously for all $i\in J$.
+Use $b_0=0$ if there is room on the right and $b_0=m-k$ otherwise.
+In the latter case there is room on the left since the span of $J$ and twice $m$ together are shorter than $N$.
+This argument permits the center itself to reach a true end.
+
+Use $F=b_0+D$ in \eqref{translatephysical}.
+For each $a$ this gives
+\[
+           \left|\sum_{i\in J}\Gamma_{i-b_0+a} c_i\right|
+                    \le e^{-3\lambda A N}+N e^{-c_e A N}.
+\]
+Applying the first physical test yields $|c_i|\le e^{-\lambda A N}$ throughout $J$, also for complex transitions and large enough $N,A$.
+Together with the single-site and bond tests, this proves that every spin product on any interval of length at most $k$ has both functionals bounded by $e^{-\lambda A N}$.
+For the identity both vanish.
+
+Now use the cuts of Section~\ref{sec:diagchoose}, giving an interval $I$ of length at most $k$ and the approximate products \eqref{dprod}.
+Each configuration projector on $I$ is an average of spin products with signs.
+Its two functionals satisfy the same bound.
+Even summed over $2^{|I|}$ configurations they are both below $1/2$ in absolute sum for large $A$.
+This contradicts the product calculation following \eqref{dprod}.
+It proves \eqref{onlygap} with exponent $f_0$.
+
+\subsection{Fixing one rule for all translates and all disorder laws}
+
+The tests involving the table were imposed solely on the physical restriction to an interval of length $N$.
+For given table and $j_0,j$ the reference probability of these tests failing is the same at every translate.
+By the preceding estimates the mean of this conditional probability over tables is at most $e^{-c A N}$.
+The probability in the table of exceeding $e^{-c A N/2}$ is therefore at most $e^{-c A N/2}$.
+This is summable over $j_0,j,N$, also for the two choices of $f_0$.
+Indeed $B\le A m$ allows at most $C j_0 N$ choices of $j$.
+Almost surely beyond a table-dependent lower bound on $j_0$, all these reference probabilities have the asserted exponential estimate at every eligible length.
+
+We need one more estimate for the smallest gap at very fine resolutions.
+For $n\ge m_*$ and integer $a\ge16 K A$ consider a gap below $e^{-an}$.
+When $B>an/16$ its reference probability is at most $e^{-c a n}$ for every table.
+Indeed the norm of the weak interaction is at most $C n e^{-B}$.
+The diagonal of fields and bonds has a gap below $e^{-an}+C n e^{-B}$ in this event by min--max, and a union bound over the $4^n$ pairs using a differing field proves the claim.
+
+When $B\le an/16$ set $m=n$, so each table direction uses just one interval.
+Use the coefficient with amplitude $\Gamma_i$ at its first position and exclude $|\Gamma_i|<e^{-an/8}$ at cost $e^{-an/8}$.
+Test the first line of \eqref{translatephysical} and this choice in the second at threshold $e^{-an/4}$.
+The same pencil bound, including the draw of the table, gives failure at most
+\[
+                  \exp(C n+2 B+2 K A n+an/2-an).
+\]
+This is at most $e^{-c a n}$.
+On success, every spin product on the whole interval has both functionals bounded by $e^{-an/8}$ for such a pair.
+As above this is impossible using the full configuration projectors, now without any product approximation.
+Another Markov bound and summation over $n,a,j_0,j$ give a common table-dependent threshold on $j_0$ beyond which the reference probabilities are at most $e^{-c' a n}$.
+Here there are at most $C a^2 n$ eligible pairs of indices at each $n,a$ in the second case.
+
+Fix a table satisfying both statements.
+Every gluing and exterior test had the required reference probability estimate for \emph{each} fixed table.
+In the exterior argument it is enough to mark the failure of its block separation on previous success, as in Section~\ref{sec:diagchoose}.
+Thus the marks in Section~\ref{sec:grades} can include all the physical and exterior tests for prepared regions, with \eqref{marklaw}.
+There is no additional randomness from the table.
+
+For $2^{-j-1}<\g\le2^{-j}$ rescale all amplitudes by $\g/2^{-j}$ in the reference Hamiltonian.
+This implements \eqref{translatedH} exactly since the same factor multiplies the short and long terms using each amplitude.
+As in Section~\ref{sec:fixextra}, the conditional law of the original variables on a set of $r$ coordinates, given the others, is now bounded above by $(4\rho)^r$ times the uniform product.
+There are only $O(w)$ such coordinates in any test neighborhood of width $w$.
+Hence \eqref{marklaw} holds conditionally on the exterior with decreased rate for every stated law and large enough $j_0$.
+The fine-resolution estimate transfers in exactly the same way.
+For $n<m_*$ use the bounded-degree polynomial argument of Section~\ref{sec:glueout}.
+This proves \eqref{translla}, by rounding $a$ down at high resolutions and using probability one at the remaining resolutions.
+The small-volume constants are uniform since the leading polynomial only uses the longitudinal fields.
+
+\subsection{Uniformity down to zero strength}
+
+Use Section~\ref{sec:grades} with $M_1=C_0 T$ for a sufficiently large integer $C_0$.
+It suffices to replace $A$ by $A T^{1-\theta}$ in \eqref{gradeprob} and its proof.
+In detail, for the initial grade only marks of widths at least $T$ occur, with total cost $C e^{-c A T}$ at a site.
+For later grades $b_i$ is at least a constant times $T^{1-\theta}M_i^\theta$.
+These two estimates give the bounds on seed probabilities in that proof with the new coefficient and a sufficiently small fixed $a_*$.
+The squaring and exponential moment arguments are unchanged, as is the ratio of the lengths.
+In particular summing over sites and grades as in Section~\ref{sec:glueout} gives
+\[
+  \Prob(R_x>r)\le C\exp\left(-c A T^{1-\theta}\max(T,r)^\theta\right)
+                         \qquad (r\ge1)
+\]
+and the same bound at $r=1$ for $\mathcal B_x$.
+Since $AT\ge B/2$, splitting the exponent pays for \eqref{transtail}, including the first moment.
+All generators of the top gluing have lengths at least $T$.
+Thus after reserving half the length decay in \eqref{gluerate}, their weighted sums are at most $C e^{-c A T}\le C\g^c$.
+This gives the motion and memory estimates off $\mathcal B_x$.
+In the energy bound the weak terms crossing the cut already have total norm at most $C e^{-B}$, and the same reservation of length decay gives $C\g^c$ for the effect of gluing, including the sum over distances to the cut.
+The other spatial and dynamical estimates in Section~\ref{sec:glueout} apply with the indicated $A$.
+In the time-average proof enlarging a fixed shift comparison to length at least $T$ costs at most a factor $e^{u A T}$ in the observable-dependent constant.
+
+For an interval of length less than $T$ use ordinary matrix perturbation theory.
+The probability that the diagonal of fields and bonds has a gap below $e^{-B/4}$ is at most $C 4^T e^{-B/4}$ by conditioning on a differing field.
+Even summed over all such intervals containing a specified site it is at most $Ce^{-c B}$.
+On success, by the polar comparison with perturbation norm $C T e^{-B}$ there is a diagonalizer within $Ce^{-c B}$ of identity in operator norm, since $T\le B/A$.
+This gives both the spatial and motion estimates, including the crossing bounds for energy, and entropy by the Schmidt sum bound with an additional factor $e^{CT}$ on the norm error.
+For the dynamical commutator the corrected diagonal differs from the original one by $C T e^{-B}$, and the original diagonal has range two.
+Thus at the separations in part \textup{(v)} the error is at most $C(1+|t|)e^{-c B}$, sufficient since the separation is at most $T$.
+On failure add the event to $\mathcal B_x$ and raise $R_x$ to at least $T$ for every site of that interval, using an unrestricted diagonalizer there.
+This preserves the bounds in \eqref{transtail} after reducing constants in the exponents.
+This proves part \textup{(i)}.
+
+To finish part \textup{(ii)}, consider resolutions $e^{-an}$ for large $a<16 K A+1$ in volumes $n\ge m_*$.
+For $n<T$ the same classical comparison as for $B>an/16$ gives probability at most $e^{-c a n}$ since $B\ge A n$ and $a\le C A$.
+For $n\ge T$ use \eqref{sizepay} with $s_0=\lfloor an/(20 K A)\rfloor$ for the length limit on top intervals.
+On the remaining event apply the final energy comparison \eqref{dtrue} with $s_0$ whenever $s_0\ge1$.
+This calculation still uses just the original variables with their conditional density bound and has cost at most $e^{Cn-an/2}$.
+If $s_0=0$, on the remaining event all sites are ordinary and the longitudinal-field test suffices.
+Since $A(1+s_0)^\theta\ge c a n^\theta$, the two estimates give \eqref{independentweak}.
+The higher resolutions and bounded volumes already have the needed estimates.
+
+\subsection{Level statistics with the rule fixed}
+
+We detail why the proof of Theorem~\ref{th:fixedindpois} applies, since the same amplitude occurs in many matrix entries.
+Use the independent original variables, with their stated laws, in the reference and second draws of Section~\ref{sec:tinyref}.
+The rescaling to dyadic strength preserves independence and changes the density bound by at most two.
+In the variance and normalization use the actual law in \eqref{translatedH}, equivalently the rescaled law in the dyadic model.
+
+The stronger hierarchy and its relaxed tests are both available by the preceding proof.
+All the original variables have assignments of fixed bounded length.
+Their number is linear in $n$.
+Thus all are redrawn in their bins, and each varied variable still has a physical coefficient of norm at most two.
+The proof of \eqref{redrawok} uses just the gap on each prepared interval and the gluing tests, which were established using the original coordinates.
+For \eqref{tinysecant} use the full coefficient of each coordinate as in the central comparison above.
+Locality of the physical assignments and measurability of the extension are unchanged.
+
+For the covariance in Section~\ref{sec:tinyllt}, disjoint interval terms still have zero product-state covariance.
+Each original amplitude is in intervals containing its assignment.
+Changing it alters the unnormalized covariance entries by at most a constant, by summing the exponentially decaying norms of those terms times their lengths.
+This gives the same martingale estimate using the $O(n)$ independent original variables.
+The lower variance estimate uses the unchanged longitudinal fields.
+The product-trace block argument uses only the assigned interaction bounds.
+Every ordinary field still occurs just in its bare term, so \eqref{tinyinverse} applies without change.
+
+In Section~\ref{sec:tinyrank} the pivot in \eqref{tinydetect} is now always among the original coordinates.
+All the ordinary field and bond responses used in \eqref{tinyouter}--\eqref{tinybond} are available directly.
+The approximation of the initial field gradients in Section~\ref{sec:tinyend} uses the original one-site operators $Z_i$.
+The other gradients only need the norm bound in \eqref{tinysecant} and the separating comparisons already verified.
+The same estimates therefore give the factorial moments and the conditional statement, with all variables except the indicated initial fields revealed.
+Magnetization preservation, when imposed, holds term by term including the entire addition.
+At fixed $\g,\alpha$ the starting length $T$ is fixed, and the comparisons of Section~\ref{sec:tinyref} only require the divisions actually used.
+In \eqref{tinyouter} and \eqref{tinydetect} the proof uses the assigned correction bounds and the pivot comparison, both unchanged at every depth.
+This proves part \textup{(iii)} and completes the proof of Theorem~\ref{th:translates}.
+
+\section{Several variations of a small gap}\label{sec:genpencil}
+
+We next give a result for a space of interactions of finite spins.
+It will allow just one random scalar per position, including models where the same scalar controls a strong field and a weak interaction.
+For those models a change of the perturbation strength cannot in general be absorbed by rescaling one family of independent amplitudes.
+To handle all strengths with a single interaction we will use two or three variations of a small gap simultaneously.
+
+Consider a Hermitian pencil on a space of dimension $D$,
+\[
+                     H(t)=H_0+\sum_{j=1}^r t_j T_j ,
+\]
+with a joint density of $t$ bounded by $M$ and simple spectrum somewhere.
+At two simple levels with unit eigenvectors $u,v$, consider the matrix of columns
+\begin{equation}\label{compressionmatrix}
+         C_j=\begin{pmatrix}
+         \langle u,T_j u\rangle-\langle v,T_j v\rangle\\
+         \operatorname{Re}\langle v,T_j u\rangle\\
+         \operatorname{Im}\langle v,T_j u\rangle
+                         \end{pmatrix}.
+\end{equation}
+Equivalently they specify the compressions to the pair after removing the scalar parts, in coordinates on the traceless Hermitian matrices.
+For real symmetric pencils with real vectors omit the last row.
+Use the Euclidean volume of the columns, given by the square root of their Gram determinant.
+
+\begin{proposition}\label{prop:manypencil}
+For $1\le r\le3$, $w,z>0$,
+\begin{equation}\label{manypencil}
+ \Prob\{\text{some pair at distance below }w
+       \text{ has column volume at least }z\}
+               \le C D^{C} M w^r/z .
+\end{equation}
+The constants are numerical.
+The same estimate applies to the stated real version for $r\le2$.
+\end{proposition}
+
+\begin{proof}
+Use the ordered eigenvalues at simple points and fix two indices.
+Let $P$ be the projection on $u$ and $g$ the signed difference of the two levels, in that order.
+The first row of \eqref{compressionmatrix} is the derivative of $g$, and the last two rows are the real and imaginary parts of
+\[
+                   g\langle v,(\partial_j P) u\rangle .
+\]
+This follows by differentiating the eigenvalue equation.
+Thus the volume in question is bounded by a sum of at most $C D^C$ terms of the following kinds.
+\begin{enumerate}
+\item A Jacobian of $g$ and $r-1$ real or imaginary entries of $P$, in absolute value times $|g|^{r-1}$.
+\item A Jacobian of $r$ such entries of $P$, in absolute value times $|g|^r$.
+\end{enumerate}
+Indeed expand the minors multilinearly at the given point, with coefficients bounded by a numerical constant.
+This uses the matrix elements of the derivative and involves no derivatives of the vectors in that expansion.
+
+For each of these maps any given image point has at most $C D^C$ preimages with nonzero Jacobian on the specified simple branches.
+Introduce two more unknowns $E,E'$ for the two eigenvalues and use the polynomial equations
+\[
+     \det(E-H(t))=\det(E'-H(t))=0 .
+\]
+Each entry of $P$ is the corresponding entry of $\operatorname{adj}(E-H(t))$ divided by $\partial_E\det(E-H(t))$.
+Add the $r$ equations for the chosen image, clearing these nonzero denominators and using real polynomials for real or imaginary parts.
+An equation for $g$ uses $E-E'$.
+All degrees are at most $D+1$.
+The resulting square system is nonsingular at each preimage under consideration, by eliminating the two eigenvalue equations with their nonzero derivatives.
+
+For clarity, a system of $s$ polynomials in $s$ variables of degrees at most $d'$ has at most $(d'+1)^s$ nonsingular real roots.
+Any prescribed finite collection of these roots persists under addition of $\epsilon x_j^{d'+1}$ to equation $j$ for small nonzero $\epsilon$, by the implicit function theorem.
+In the resulting quotient ring every monomial reduces to a sum of monomials with individual degrees at most $d'$ by reduction of total degree.
+Evaluation at distinct roots gives independent functionals, by interpolation, proving the bound.
+Here $s=r+2$ is bounded.
+
+Integrate the absolute Jacobians on the given set by change of variables.
+One may partition their nonzero sets into countably many measurable pieces within neighborhoods of injectivity.
+All projection coordinates have modulus at most one.
+In the first case the image has volume at most $Cw$ because $|g|<w$, and in the second it has volume at most $C$.
+The additional factors of $|g|$ consequently give $C D^C w^r$ in both cases.
+Apply the density bound, divide by $z$ and sum over the pairs.
+\end{proof}
+
+In particular, one can obtain a power two from a gap derivative and a rotation of its eigenspace.
+In the complex case two independent directions of rotation are possible.
+The powers in \eqref{manypencil} do not depend on the number of levels outside the pair.
+No lower bound on the distances to those other levels was required.
+
+\section{Localization after small changes of a general interaction}\label{sec:genmodel}
+
+Here we allow the weak interaction to be any sufficiently rapidly decaying, translation invariant rule linear in the disorder.
+We describe a distribution of arbitrarily small changes to such a rule.
+For each initial rule, almost every such change gives the results below, with one perturbed rule for the entire interval of small coupling strengths.
+The distribution of the changes is independent of the initial rule.
+
+\subsection{The space of interactions}
+
+Let $\mathcal S$ be an alphabet of $q\ge2$ symbols for a spin in its product basis, and take $Z=\diag(z_a:a\in\mathcal S)$ as in \eqref{main:model}, identical at every site.
+In addition to $h_i$ allow finitely many types of coordinates $y_{i,c}$, $1\le c\le l_0$, assigned to intervals $[i,i+d_c-1]$ of fixed lengths at most $b$.
+Their strong terms have prescribed diagonal Hermitian contractions $D_c$ on those intervals, possibly zero.
+One may take $l_0=0$.
+We give two choices for the weak terms using the fields.
+\begin{enumerate}
+\item Without a charge restriction put $x_{i,0}=h_i$ and $d_0=1$.
+\item To preserve a charge put $x_{i,0}=h_{i+1}-h_i$ and $d_0=2$.
+The fields themselves are still assigned individually to their own sites.
+\end{enumerate}
+Write $x_{i,c}=y_{i,c}$ for $c>0$.
+For $m\ge d_c$, $0\le a\le m-d_c$, let $W_{m,c,a}$ be Hermitian on $m$ spins and let $W_{m,c,a}^{(i)}$ denote its translate with left end $i$.
+Take the open restriction, using the indicated assignment of every summand, of
+\begin{equation}\label{genH}
+ H(W)=\sum_i h_i Z_i + \sum_{i,c>0} y_{i,c} D_c^{(i)}
+    +\g\sum_{i,m,c,a} x_{i+a,c}\,W_{m,c,a}^{(i)} .
+\end{equation}
+For a sufficiently large fixed $A$ use the space with norm
+\[
+              \norm W_A=\sum_{m,c,a} e^{A m}\norm{W_{m,c,a}}<\infty .
+\]
+All finite-range rules of this form are included as possible starting interactions.
+For instance in the one-variable case the weak term is a sum of fields times translates of a fixed observable of exponential locality, with the prescribed open restrictions.
+There is no smallness condition on $\norm W_A$ before choosing $\g$.
+
+In the second choice take the conserved quantities to be sums of diagonal one-site matrices with integer vectors $Q(a)\in\mathbb Z^s$ of values.
+Use coordinates on the charge lattice in which the differences of these vectors generate $\mathbb Z^s$.
+Require each weak matrix to commute with all components of the charge on its assignment.
+Suppose
+\begin{equation}\label{chargecondition}
+ z_a=z_*+\omega\cdot Q(a),\qquad
+            |\omega\cdot k|\ge c_0 e^{-C_0|k|}
+          \quad (0\ne k\in\mathbb Z^s)
+\end{equation}
+for fixed positive constants.
+For one charge this permits any nonzero factor $\omega$, including the usual equally spaced spin values after a change of origin.
+The restriction in \eqref{chargecondition} ensures that a uniform change of field can distinguish different total charges even in a large volume.
+In the first choice set $s=0$ and omit the charge hypotheses.
+
+\subsection{Small changes and conclusions}
+
+Choose the real symmetric or the complex Hermitian space, using the same choice for the initial and added interactions.
+For each length $m$ use a list $\mathcal T_m$ of Hermitian contractions spanning the matrices in that space, respecting the charge in the second choice.
+Use a list of length at most $C_q^m$ with expansion cost in absolute sum at most $C_q^m$ for any contraction.
+Include also translations within the $m$ sites of each member of the corresponding lists of elementary matrices on shorter intervals, padded by identities.
+One explicit choice uses the diagonal matrix units and real symmetric pairs of matrix units, also the imaginary antisymmetric pairs times $i$ for the Hermitian space.
+In a charge space pair only strings of the same total charge.
+Include these elementary matrices at each shorter length with all the stated offsets, keeping the length and offset as indices even for repetitions.
+This satisfies the bounds after increasing $C_q$.
+In particular the list contains the full configuration projections.
+We use this explicit choice below.
+
+Fix an integer $M\ge\max(3,d_0)$.
+Choose independent uniform $b_{m,a,F}$ in $[-1,1]$, $m\ge M$, $0\le a\le m-d_0$, $F\in\mathcal T_m$.
+The change acts only on the terms indexed by $c=0$.
+With $C_q$ as just chosen put
+\begin{equation}\label{genchange}
+       \widehat W_{m,0,a}=W_{m,0,a}+
+            (2 C_q)^{-m}e^{-A m}
+                     \sum_{F\in\mathcal T_m} b_{m,a,F}F
+                                      \qquad(m\ge M),
+\end{equation}
+leaving all other terms unchanged.
+The distribution is supported on a compact set of changes of norm at most $\sum_{m\ge M}m2^{-m}$, by truncation and finite-dimensional compactness.
+After making the choice, keep all these matrices fixed.
+
+\begin{theorem}\label{th:generic}
+Fix the spin and coordinate data above and a density bound $\rho$.
+For sufficiently large $A$ depending only on these data, for every $W$ with finite $\norm W_A$ and every $M$ as above, almost every choice in \eqref{genchange} gives the following conclusions in \eqref{genH} with $\widehat W$.
+They hold for all sufficiently small $\g>0$, with a threshold allowed to depend on $W,M$ and the choice in \eqref{genchange}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Allow any law of the original $h_i,y_{i,c}$ on $[-1,1]$ with conditional densities bounded by $\rho$ given all the others.
+The localization and level-spacing conclusions of Theorem~\ref{th:translates}\textup{(i),(ii)} hold, with $A$ as above and constants allowed to depend on the fixed rule and $M$.
+Use the $q$-state conclusions of Theorem~\ref{th:indlong} for spin observables.
+In particular the constants in limited level attraction can be taken independent of $\g$.
+\item Suppose the variables are independent with the same distribution for all $h_i$, under the same density bounds.
+Use the full spectrum, or in the charge-preserving case the levels in a single sector of total charge $M_n$ with $M_n/n\to m$ in the interior of the convex hull of the $Q(a)$.
+For the sector assume it is nonempty and fix the limiting charge density before the almost sure choice and the smallness threshold.
+All conclusions of Theorem~\ref{th:fixedindpois} hold with the product law and covariance specified below.
+\end{enumerate}
+\end{theorem}
+
+Thus for every initial rule the set of changes giving the conclusions has full probability under the same arbitrarily small perturbation distribution.
+By choosing the onset $M$ one can preserve any prescribed finite list of the original assignments.
+The result does not assert localization at the initial rule itself.
+Even if the initial rule has finite range, typical changed rules have unbounded range.
+
+
+For the full spectrum use uniform product labels, with $N_n=q^n$.
+For the sector put $m_n=M_n/n$ and use the single-site law
+\begin{equation}\label{genbias}
+          p_n(a)=\frac{\exp(\xi_n\cdot Q(a))}
+                           {\sum_{b'\in\mathcal S}\exp(\xi_n\cdot Q(b'))},
+          \qquad \sum_a p_n(a) Q(a)=m_n .
+\end{equation}
+Here $N_n$ is the sector dimension.
+The tilt exists and is unique for large $n$, since the log of the denominator minus $\xi_n\cdot m_n$ is strictly convex with positive Hessian and grows at least linearly at infinity, uniformly near the limiting interior point.
+Thus $p_n$ converges to a strictly positive law $p$.
+Use the sample mean $c_n$ of the specified levels.
+Use \eqref{fixvariance} with the product trace for these labels, taking the Schur complement of the whole charge block in a sector.
+For the full spectrum omit the charge coordinates even if charge is conserved.
+The conditioning in Theorem~\ref{th:fixedindpois} concerns precisely the original fields $h_i$.
+Only these and the optional original variables $y_{i,c}$ are sampled in the chain.
+
+\section{A single interaction for a continuum of strengths}\label{sec:genuniform}
+
+We prove part \textup{(i)} of Theorem~\ref{th:generic}.
+In the real case write $r_0=2$ and in the complex case $r_0=3$.
+The main use of Proposition~\ref{prop:manypencil} will be to pay for a grid of strengths, leaving an exponential saving at each length.
+No grid of all the disorder coordinates is needed in this argument.
+
+\subsection{The deterministic comparisons}
+
+Use \eqref{irchoice} with $b$ increased to include $d_0$ and with $K$ a sufficiently large numerical constant, for instance $10$.
+Let $B=j\log2$ and work on one band
+\[
+                     e^{-B}/2\le\g\le e^{-B}.
+\]
+Take $B$ large enough that $T=\lfloor B/A\rfloor\ge M$ and that $1+\norm{\widehat W}_A\le e^{B/10}$ uniformly over all tables.
+The physical weak terms assigned to length $m'$ have norm and Lipschitz cost in sum at most $C e^{-9B/10-A m'}$.
+Thus the padding to minimum length $T$ of Section~\ref{sec:transproof} applies.
+Use the same geometric constants, choosing $v$ sufficiently small in terms of $f$ and the earlier constants.
+Take all lengths $N$ of prepared regions at least $C_*' T$ with $C_*'$ sufficiently large depending only on the fixed ratios.
+In particular $B\le v A N$.
+In all estimates we can use either $f_0=f$ or $f_0=f/2$.
+
+As in Section~\ref{sec:transproof}, every matrix multiplying an original variable has norm at most two and its tail at lengths above $a\ge b$ has norm at most $Ce^{-c A a}$.
+The identity \eqref{radialenergy} is exact.
+The difference between two neighboring fields in a weak term uses only coordinates inside its assignment.
+In a gluing an ordinary field occurs in just its own term of the bare diagonal.
+It also occurs in weak leaves, subject to the same assignment and depth bounds as the amplitudes in Section~\ref{sec:transproof}.
+No strong crossing term uses a coordinate assigned strictly within a child, since each such term uses just its own variable.
+Thus the comparisons and the probability estimates for gluing, and the exterior separation needed for \eqref{translatefactor}, hold for each fixed table and strength using only the original variables.
+They hold directly with the conditional density bound, or by comparison with the uniform product on each test neighborhood.
+These estimates are uniform in the band and require only prior successes as before.
+
+In a charge model make the diagonalizations charge preserving, by ordering separately in each joint sector when necessary as in Section~\ref{sec:tinyref}.
+In particular all truncations of the wing gluing that omit whole generators preserve each charge.
+With real symmetric matrices all rotations can be taken real orthogonal. The divisions of real entries use real denominators, and the phase choices and polar maps preserve reality.
+Any nonzero term of a rotation preserves the charge on its assignment, since the active labels in the product basis have zero charge change and the diagonal divisions preserve them.
+
+\subsection{Testing a close pair on a grid}
+
+Put $w=e^{-f_0 A N}$, $k=\lceil7vN\rceil$, $m'=\lceil100vN\rceil$.
+Use independently uniform original coordinates and table entries for the reference probability in this subsection.
+The first test in Section~\ref{sec:transproof} is now made on the matrices of consecutive translates of $x_{i,0}$ with $m'-d_0+1$ rows.
+Use threshold $e^{-\lambda A N}$, with $\lambda$ chosen below.
+For the difference of neighboring fields, the proof of \eqref{shiftmatrix} still applies.
+The polynomial of a row becomes $(w'-1)P(w')$ in the polynomial variable $w'$, which has the same geometric mean as $P$.
+There is one more input coordinate and the net needs at most half the old mesh, preserving the estimate up to the numerical constant.
+Thus failure costs at most $e^{-c A N}$.
+Use this test also to restrict the original variables in the argument that follows.
+
+Pairs belonging to different charges, when present, can be treated at the actual fixed strength for any fixed table.
+In fact the sum of all the longitudinal field directions equals the sum of the $Z_i$, by the difference convention on every assignment.
+At two levels of different total charge its difference of expectations is at least $c_0 e^{-C N}$ by \eqref{chargecondition}.
+Hence the one-coordinate test gives probability at most $e^{C N} w$ of such a close pair, including the sum over $N$ choices.
+Simplicity for each fixed strength after choosing the table will follow below from the whole-volume estimates.
+Alternatively the cross-charge comparison follows by varying all fields together on parallel lines, translating the two spectra relative to each other at this constant speed, at cost $e^{C N}$ from the density and the number of pairs.
+
+For the remaining pairs we give the grid argument explicitly.
+The norm of $\partial_\g H$ on the band is at most $C N e^{B/10}$.
+Use a deterministic grid of strengths such that the change in the physical matrix from any point to its nearest grid point has norm at most $w$.
+This takes at most $C N/w$ values, since the band has length at most $e^{-B}$.
+Suppose the wings and the exterior comparison have succeeded at the actual strength and two levels in the same sector are closer than $w$ there.
+Here a sector means the whole space in the unrestricted model.
+At a nearest grid point there are two levels of the same sector within $3w$ of each other, by the eigenvalue inequality in that sector.
+Moreover both corresponding vectors satisfy \eqref{translatefactor} with a common exterior label in the \emph{original} wing coordinates, allowing a decrease of the constant in the error exponent.
+Indeed $H^{(r)}$ of Section~\ref{sec:diagouter} in those coordinates has different exterior groups separated by $e^{-c_{11}lv A N}$, much larger than $w$ and the error in \eqref{dtail}.
+The change of matrix costs only $w$ more in the projected eigenvalue equation.
+The same inverse on the other groups gives the assertion for any orthonormal vectors at the two nearby levels.
+In particular this argument requires no continuity of the separate eigenvectors along the grid step.
+Use the same cuts through the wings as in Section~\ref{sec:diagchoose}.
+Thus \eqref{translatefar} and \eqref{dprod} hold at the grid point for the pair.
+The exponent $c_e$ in \eqref{translatefar} can be decreased by a fixed factor.
+In a charge sector the vectors $u,u'$ in \eqref{dprod} can be taken in the same interior charge sector, with a common exterior vector of definite charge.
+Indeed the wing labels have definite charges and the truncation at cuts leaves separate charge-preserving unitaries inside and outside.
+
+For the two vectors at the grid point take any real linear functional on their compression coordinates \eqref{compressionmatrix} with coefficient vector of Euclidean norm one.
+Denote the resulting functional on physical observables by $\mathcal L$.
+In the real case take real eigenvectors.
+There is a Hermitian contraction on $I$ of \eqref{dprod}, in the appropriate real or complex and charge class, with $|\mathcal L|$ larger than a numerical constant.
+To see this, orthonormalize $u,u'$, which cost $O(e^{-c A})$ in norm since the full vectors are orthogonal.
+On their span use the diagonal difference and the real and, if allowed, imaginary matrix units to test the largest component of the coefficient vector.
+Extend by zero on the rest of the interior space.
+The product approximation changes the result by at most $C e^{-c A}$.
+Consequently on some elementary matrix on a length-$k$ interval the functional is at least $e^{-C k}$ in modulus, by expansion after extending by identities.
+This interval may be taken to contain $I$.
+
+For each such elementary matrix form the vector of its translates under $\mathcal L$, as in the calculation with $c_i$ following \eqref{translatephysical}.
+Off the interval $J$ there, its entries have modulus at most $C e^{-c_e A N}$.
+The same offset $b_0$ fits all the relevant translates, and the padded matrix is one of the table directions before its scalar factor and sum over positions.
+The first test with the matrix of shifts therefore gives, for some $a,F$,
+\begin{equation}\label{genvariation}
+ \left|\mathcal L\left(
+   \sum_{i:\,[i,i+m'-1]\subset S} x_{i+a,0} F^{(i)}
+                       \right)\right|
+       \ge e^{-\lambda A N-C k}-C N e^{-c_e A N}
+       \ge e^{-2\lambda A N}.
+\end{equation}
+Take $10\lambda<c_e$, and increase the lower bound on $A$ as needed.
+All estimates here apply to each unit functional, without a union over them.
+
+Each matrix in \eqref{genvariation} is a derivative in its table entry after multiplication by $\g e^{-A m'}(2C_q)^{-m'}$.
+This factor is at least $e^{-K A m'}$ since $B\le v A N$.
+The matrix with $r_0$ rows formed by the compression columns of \emph{all} those derivatives consequently has every singular value at least $e^{-2\lambda A N-K A m'}$.
+Indeed the transpose takes each unit vector to a vector with at least one component of that modulus.
+By the sum of squares of its maximal minors there is an $r_0$-tuple with determinant of modulus at least
+\[
+                  e^{-C N-r_0(2\lambda A N+K A m')}.
+\]
+There are at most $e^{C N}$ choices of this tuple.
+Condition on the original disorder and the other table entries.
+The pencil in the chosen entries is affine.
+It has a simple point for almost every such conditioning.
+In fact at the grid strength the joint polynomial is nonzero somewhere, by cancelling the weak rule on the volume using the full-length directions and choosing fields with distinct diagonal energies.
+For this witness the table entries may be arbitrary real numbers.
+One can choose the fields with nonzero first field or nonzero first difference as needed so that the common scalar of those directions is nonzero.
+The strong diagonal may be taken just as the fields by setting the other variables to zero.
+In the charge case the matrix to be cancelled commutes with the charges.
+This proves the required assertion by Fubini.
+
+Proposition~\ref{prop:manypencil}, summed over choices and grid points, bounds the probability by
+\[
+           \exp\{C N+r_0(2\lambda A N+K A m')\}\,w^{r_0-1}.
+\]
+This is at most $e^{-c A N}$ by $r_0\ge2$ and the smallness of $v,\lambda$ compared with $f/K$.
+Here the tested event at the grid consists simply of a pair at distance at most $3w$ with such a minor, or nonsimplicity.
+Together with the test of the shifts these are events on the physical interval alone, independent of its eventual hierarchy.
+They exclude the close pair on previous success at \emph{any} strength of the band.
+
+The reference probabilities of these events conditional on a table are independent of the translate of the interval.
+Use Markov's inequality as in Section~\ref{sec:transproof}, then sum over $j,N$ with $B\le v A N$.
+Almost surely for every sufficiently large $j$ the probabilities conditional on the table are bounded by $e^{-c' A N}$ for all eligible lengths.
+The comparison with any of the stated original laws costs only $e^{C N}$ even conditionally off the interval.
+The exterior and cross-charge tests are used at each fixed strength separately, with their already uniform bounds.
+This gives the physical failures needed for the hierarchy, including the stronger reference conditions.
+
+
+\subsection{The whole-volume estimate}
+
+We also give the estimate at arbitrarily fine resolution, used in particular for simplicity.
+Write $w=e^{-an}$ with $a$ an integer larger than $C_1 A$ for $C_1$ a sufficiently large numerical constant.
+For $n\ge M$ and $B>an/100$ compare with the strong diagonal by the eigenvalue inequality.
+The norm change is at most $C n e^{-9B/10}$.
+Conditioning on a differing field of a pair of diagonal configurations bounds the probability by $e^{C n}(w+C n e^{-9B/10})$.
+This has the required decay in $an$.
+
+For $B\le an/100$ again use the grid of at most $C n/w$ strengths.
+Under the uniform reference law exclude $|x_{i,0}|<e^{-an/100}$ at the first position at cost $C e^{-an/100}$.
+Take length $n$ in \eqref{genchange} and offset zero for the amplitude.
+The full matrix directions there already test every unit functional on the compression of any pair in one sector, since one can extend any Hermitian matrix of norm one on the pair by zero.
+The same holds in the real version.
+The singular value argument now gives an $r_0$-tuple with minor at least
+\[
+             \exp\{-C n-r_0(B+an/100+A n)\}.
+\]
+For large enough $C_1$ the pencil estimate multiplied by the grid cost therefore gives $e^{-c a n}$ after summing over the choices.
+As before the comparison of eigenvalues within each sector suffices to pass to the grid.
+For crossings between sectors the parallel-line argument works at every fixed table and strength, with bound $e^{C n}w$.
+Taking conditional reference probabilities for the grid tests and applying Markov's inequality and summability over $n,a$ and the $O(an)$ relevant $j$ gives the bound $e^{-c' an}$ for all large $j$, almost surely in the table.
+All estimates transfer to the allowed original laws.
+Sending $a$ to infinity gives simplicity at each fixed strength.
+
+For $n<M$ use the polynomial estimate in Section~\ref{sec:glueout}.
+For the leading discriminant in the fields use a direction with a fixed positive minimum spacing for their strong diagonal at these bounded lengths.
+The weak perturbation in this direction is small enough to preserve half that spacing, uniformly once $B$ is large.
+The same leading coefficient argument on parallel lines therefore applies.
+The constants here can depend on $M$.
+Rounding $a$ down for other fine resolutions and using probability one at coarser resolutions proves limited level attraction uniformly at small coupling.
+
+All applications of summability above concern countably many data of the reference tests.
+In particular there is a common full measure set of tables giving these bounds.
+Sections~\ref{sec:grades}, \ref{sec:glueout} and the starting-length proof in Section~\ref{sec:transproof} now give part \textup{(i)} of Theorem~\ref{th:generic}.
+In the short-volume comparison one may use $C T e^{-9B/10}$ as the perturbation bound.
+For the range $a\le C_1 A$ in \eqref{independentweak} use $s_0=\lfloor an/(2 C_1 A)\rfloor$ in \eqref{sizepay} and \eqref{dtrue}.
+When no prepared region occurs, the same final energy comparison uses ordinary pivots of depth one.
+If $s_0=0$ one can make that comparison without the grid loss $e^{2g A}$, since there are no prepared inputs, and the weak leaves are affine on the entire cube.
+The field comparison across the whole cube also follows from the proof of \eqref{tinyinverse}, since the weak leaves involving a varied field have the same Lipschitz bounds across all cells.
+This gives $e^{C n-an}$ for the comparison on success.
+As before these estimates require only a fixed sufficiently large lower bound on $A$, with the lower bound on $B$ chosen afterwards.
+
+\section{Local field responses for a finite alphabet}\label{sec:genresponses}
+
+For part \textup{(ii)} of Theorem~\ref{th:generic} the new difficulty is that a tuple of energy gradients might lose rank even though every pair can be separated.
+We give local estimates to rule this out.
+They use only the original longitudinal fields.
+In particular the argument does not need an independently varied bond.
+
+Take a fixed sufficiently small $\g$, keeping $B$ and $T$ as above.
+Use $L,H_*,\Delta,\delta$ from Section~\ref{sec:tinyref} for Theorem~\ref{th:fixedindpois}, with the exponent $\theta$ of the hierarchy here.
+Use the reference construction and redraw on all original variables, requiring a top gluing with all prepared lengths at most $L$.
+As in that section the failure probabilities are summable in $n$.
+In fact all spatial estimates used there are available, including the gluing estimates with just prior success for the relaxed conditions at the second draw.
+For charge-preserving interactions order the central levels within the joint sectors.
+The construction preserves every component of the charge.
+There are $O(n)$ variables to redraw and the full matrix of each has norm at most two.
+Use those matrices in \eqref{tinysecant} and its Lipschitz extension.
+That proof is unchanged, since each assignment of a physical term only uses variables with assignments inside it.
+
+Write $\bar z_n=\sum_a p_n(a)z_a$ in a sector and use the uniform average for the full spectrum.
+Write $\bar z$ for its limit.
+The mean of $Z_i$ in the sector equals $\bar z_n$ exactly by permutation invariance and \eqref{chargecondition}.
+Denote the actual expectations over the full spectrum or the sector by $\operatorname{av}$ as before.
+At any ordinary site,
+\begin{equation}\label{genordinary}
+                 d_{\sigma,h_i}=z_{\sigma_i}-\bar z_n+O(e^{-c l A T}) .
+\end{equation}
+Indeed the change of $Z_i$ costs this much by the minimum length of gluing, and the extra matrix in the derivative is bounded by $Ce^{-9B/10}$.
+Both \eqref{tinydetect} and \eqref{tinyouter} hold as stated.
+For the first take difference quotients of the relaxed comparisons on the fixed spatial construction.
+For the second the sole bare term in an ordinary field is still its own field term, and any correction using this field must contain its site.
+The same depth argument applies.
+
+\subsection{Sites with a long ordinary neighborhood}
+
+For finer estimates choose a large constant $C_2'$ depending on the spatial rates, and put
+\[
+                 D=\lceil C_2' T\rceil,\qquad I_i=[i-4D,i+4D].
+\]
+These lengths are fixed as $n$ tends to infinity.
+Take $C_2'$ large enough that the crossing errors below over distance $D$ with rate $c l A$ are at most $e^{-10B}$.
+The lower bound on $A$ comes after this choice.
+All requirements on $B$ that involve $\norm{\widehat W}_A$ can be achieved by making the coupling smaller.
+For instance we may suppose $1+\norm{\widehat W}_A\le e^{B/1000}$.
+
+Require $I_i\subset[1,n]$ and every site there ordinary.
+Require also success of the empty-family gluing in $I_i$ and a minimum spacing greater than $e^{-B/100}$ in its strong diagonal $D_{I_i}^0$.
+Here and below the strong diagonal consists of just the first two sums in \eqref{genH}.
+With summable reference failures, at least $9n/10$ sites satisfy all these conditions, for sufficiently large $B$.
+Indeed for the first require absence of the same enlarged neighborhoods of the $G_j$ as in Section~\ref{sec:tinyref} throughout $I_i$.
+The mean cost is $C D e^{-cB}$ by \eqref{transtail} and the grade estimates proving it.
+The empty-family gluing fails with probability at most $C D e^{-c A T}$ by the minimum test length.
+For the strong spacing use a union over at most $q^{2|I_i|}$ pairs with a differing field, at cost $e^{C D-B/100}$.
+This tends to zero for the stated order of choices.
+All these sufficient conditions have dependence distance $O(D+L)$ on the reference event controlling maximum lengths, using only the grades of size at most $L$ in the sufficient local conditions.
+The residue-class concentration argument of Section~\ref{sec:tinyref} proves the claim.
+It also permits imposing further local conditions below with sufficiently small failure probabilities.
+Call the resulting sites regular in this section.
+
+Write $H_{I_i}=D_{I_i}^0+\g P_{I_i}$, where $P$ here includes the whole weak rule, with the factor $\g$ removed.
+For a label $\tau$ on $I_i$ let $D_\tau$ denote its strong energy.
+Define
+\begin{equation}\label{genR}
+      R_i(\tau)=\partial_{h_i}\sum_{\tau'\ne\tau}
+          \frac{|\langle\tau'|P_{I_i}|\tau\rangle|^2}{D_\tau-D_{\tau'}} .
+\end{equation}
+For a full label $\sigma$ with restriction $\tau$ to $I_i$ we have at regular sites
+\begin{equation}\label{genexp}
+\begin{split}
+ d_{\sigma,h_i}={}& z_{\sigma_i}-\bar z_n+
+  \g\left(\langle\tau|\partial_{h_i}P_{I_i}|\tau\rangle
+                   -\operatorname{av}(\partial_{h_i}P_{[1,n]})\right)\\
+ &+\g^2 R_i(\tau)+O(e^{-5B/2}) .
+\end{split}
+\end{equation}
+The sector average in this formula uses the prescribed sector in the full chain.
+We also have $|R_i(\tau)|\le e^{B/4}$ after increasing the lower bound on $B$.
+
+To verify this, first replace the expectation of the full derivative by its expectation in the isolated chain with the restricted label.
+The part outside the radius-$D$ neighborhood in the derivative costs at most $Ce^{-10B}$ by the length bound on the physical rule.
+The child unitaries in the top gluing act trivially in $I_i$.
+Restrict the gluing generators to assignments inside $[i-2D,i+2D]$.
+The omitted part costs at most $Ce^{-10B}$ in both comparisons by the crossing estimate.
+Every retained generator is identical in the two calculations.
+Indeed the initial weak assignments, including their padding to length $T$, use only the ordinary data there and cannot have been clipped at the ends of $I_i$.
+Subsequent assignments are determined by their input intervals, bare terms and fixed absolute residue order, by Section~\ref{sec:localcharts}.
+No final full-volume generator is retained.
+This proves the replacement, including the labels.
+The isolated unitary differs from identity in norm by at most $C D e^{-c l A T}$, so its labels agree with continuation from the strong diagonal by the gap and the eigenvalue inequality.
+
+For details on the error in the expansion, allow complex changes of $h_i$ of modulus $e^{-B/100}/20$ and complex strength of modulus $e^{-B/20}$.
+The bound $\norm{P_{I_i}}\le C D e^{B/1000}$ also holds there up to a fixed factor.
+The contour of radius $e^{-B/100}/3$ about $D_\tau$ isolates a simple level throughout this bidisc, by the resolvent series.
+The level displacement from that fixed center is bounded by the contour radius.
+The first two Taylor coefficients in strength are the diagonal entry of $P_{I_i}$ and the sum in \eqref{genR} before differentiation.
+They follow by expanding the eigenvalue equation in the product basis with the $\tau$ component fixed at one, using the analytic product of the two matrix entries for complex parameters.
+Cauchy's bounds, also for the derivative in $h_i$, give the stated error and bound on $R_i$.
+At the real point the derivative is the desired expectation.
+This proves \eqref{genexp}.
+
+\subsection{Distinguishing reflected labels}
+
+Let $\varphi$ be the expectation in a product label string of the infinite-volume weak coefficient of $h_0$, with no factor $\g$.
+It is an exponentially local function of the symbols about zero, defined by the absolutely convergent sum of the indicated matrix entries.
+In \eqref{genexp} the diagonal weak derivative is its translated value up to $Ce^{-10B}$, with any completion of the prescribed labels.
+The average subtracted there is the same at all regular sites up to this error, by permutation invariance of the uniform law on the full spectrum or sector and the same truncation.
+
+If reflection of the $z_a$ about the midpoint of their extreme values permutes the alphabet, denote this permutation by $\iota$.
+Almost surely in the table there are two fixed finite patterns on $[-a_0,a_0]$ with the same middle symbol such that the values of
+\begin{equation}\label{geneven}
+                         \varphi(\sigma)+\varphi(\iota\sigma)
+\end{equation}
+on their respective cylinders are separated by a fixed positive distance.
+Indeed we may vary the matrix on a length-$M$ assignment at offset zero in the direction of the diagonal indicator that the first two symbols agree.
+This direction is a sum of available diagonal projections.
+Without a charge constraint its contribution is that indicator on $(0,1)$ times a nonzero constant.
+With the field difference it is the indicator on $(-1,0)$ minus that on $(0,1)$, times a nonzero constant.
+In either case two strings equal except at site $1$, starting with equal symbols at $0,1$ and ending with different ones, give a nonzero change in their difference of \eqref{geneven}.
+Equality has probability zero by the continuous table entries.
+Exponential locality then gives two finite patterns, with $a_0$ allowed to depend on the table.
+Take $B$ sufficiently large that $D>2a_0$.
+
+
+\subsection{A label at the mean field value}
+
+The sign argument of Section~\ref{sec:tinyrank} did not have to handle a row whose ordinary labels all equal a symbol $a_*$ with $z_{a_*}=\bar z$.
+There is at most one such symbol.
+We now show that if such a label string is allowed, its centered field response has fixed nonzero sign with a lower bound depending on the coupling on a positive fraction of regular sites chosen before the strings.
+More precisely, the sites and sign may depend on the reference data, but work simultaneously for all strings equal to $a_*$ at every ordinary site.
+
+Without the difference of neighboring fields, the first-order term suffices.
+The value of $\varphi$ at the constant string differs from its uniform product mean almost surely.
+To see this vary the coefficient of the projection on the constant string on a length-$M$ assignment at offset zero.
+The two weights are $1$ and $q^{-M}$.
+Hence \eqref{genexp} gives the assertion, for all sufficiently small coupling.
+Here there is no charge condition and the full label mean is independent of $n$.
+
+With the field difference, suppose first that the specified sector has limiting charge density different from $Q(a_*)$.
+Then the candidate label is impossible if the ordinary fraction is sufficiently close to one, as we may require in the concentration argument.
+In the full spectrum of a charge-preserving model, $z_{a_*}=\bar z$ implies $Q(a_*)=q^{-1}\sum_{a\in\mathcal S}Q(a)$ by \eqref{chargecondition} applied after multiplying by $q$.
+Thus in all remaining cases $Q(a_*)$ is an interior point of the convex hull.
+
+For a constant string, the weak field response and its sector or full average in \eqref{genexp} now vanish up to $Ce^{-10B}$.
+Indeed for each offset and length the two translates with coefficients $+1,-1$ have identical expectations, except for terms reaching the ends, whose lengths exceed $D$.
+We use the second-order term.
+For $I_i$ with the constant label denoted by $\tau_*$ we claim that, after imposing a further condition of arbitrarily small fixed failure probability at regular sites,
+\begin{equation}\label{genrlower}
+                        |R_i(\tau_*)|\ge e^{-B/10}.
+\end{equation}
+This claim is for almost every fixed table, all sufficiently large $j$, and any of the original laws with the stated density bounds.
+
+There is a word of some length $k'$ different from the constant one with the same total charge $k' Q(a_*)$.
+Indeed an interior point of the integer polytope is a convex combination of other vertices with rational coefficients when the point itself is integral, by using affinely independent vertices and solving the linear system.
+Clear the denominators.
+Append copies of $a_*$ to make the length $m'\ge\max(M,2k'+6)$.
+In the perturbation table choose the real symmetric matrix interchanging this word and the constant word of length $m'$, with all other entries zero.
+Use the offset $a=m'-2$ for the field difference, so this difference acts as a scalar coefficient at the last two positions of the assignment.
+
+As a function of this one table entry, $R_i(\tau_*)$ is quadratic.
+Its quadratic coefficient is a fixed nonzero scalar factor times
+\begin{equation}\label{genrational}
+          \partial_{h_i}\sum_{u:\,[u,u+m'-1]\subset I_i}
+                    \frac{(h_{u+a+1}-h_{u+a})^2}{D_{\tau_*}-D_{\tau(u)}} ,
+\end{equation}
+where $\tau(u)$ is the constant string with the chosen replacement starting at $u$.
+Different starts give different strings since the nonempty finite set of changed symbols is translated.
+This proves the expression including the absence of mixed terms between these starts in that coefficient.
+
+For sufficiently large $B$ the differentiated expression depends on just a fixed neighborhood of $i$, independently of $B$.
+Indeed the strong diagonal differences use only the changed sites and terms meeting them, and only the two numerator positions or a changed site can contribute to the derivative.
+It is a nonzero rational function of those original variables.
+For example let $h_{i+1}$ grow, fixing the others at generic values.
+The term with $u=i-a$ has derivative growing linearly in $h_{i+1}$ with nonzero coefficient, since only its numerator uses either of these two fields.
+The other term with $i$ in the numerator is independent of $h_{i+1}$.
+For terms with $i$ in the changed sites, the numerator is independent of $h_{i+1}$ since $a>2k'$.
+The differentiated reciprocal is bounded at infinity.
+All denominators are nonzero polynomials, since a changed symbol has a different field value.
+This proves the claim of nonvanishing.
+
+Including the scalar factor, one can exclude absolute quadratic coefficient below some fixed $b_*>0$ at arbitrarily small probability, uniformly under the original density bound.
+Indeed clear denominators, use the nullity of the zero set, and then use density domination on the fixed neighborhood.
+On the rest, using uniform original variables and averaging the one table entry, the probability of violating \eqref{genrlower} is at most $C b_*^{-1/2}e^{-B/20}$ by the quadratic sublevel estimate.
+No condition involving the earlier rotations is needed for this estimate.
+After Markov's inequality and summation over $j$, almost every table has conditional reference probability at most $e^{-B/40}$ for that failure with coefficient at least $b_*$ for all sufficiently large $j$.
+The estimate is the same at every translate, since it concerns only the isolated physical expression.
+Transfer to the given law on $I_i$ costs $e^{C D}$, which is absorbed by the lower bound on $A$.
+This proves \eqref{genrlower} with the claimed exceptions.
+The count of regular sites is preserved with an arbitrarily small decrease in their fraction, by the local concentration argument.
+
+At fixed $\g$ and large $n$, $z_{a_*}-\bar z_n$ is negligible compared with $\g^2 e^{-B/10}$.
+Thus \eqref{genexp} gives a lower bound $\g^2 e^{-B/10}/2$ in modulus.
+Select the larger of the two sets according to the sign of the term in \eqref{genrlower}.
+This selection is made from the reference data alone and proves the asserted common sign and lower bound.
+
+\section{Poisson statistics with one or more disorder variables per site}\label{sec:genpois}
+
+We finish the proof of Theorem~\ref{th:generic}.
+We give the changes to the probability estimates in Sections~\ref{sec:tinyllt}--\ref{sec:tinyend}, including the rank argument for the new alphabet and the conditioning on several conserved quantities.
+
+\subsection{The product law in a sector}
+
+Let $\mathcal C$ be the event of the specified total charge under \eqref{genbias}.
+The conditioned string is uniform in that sector.
+In the full spectrum take $\mathcal C$ sure and $p_n$ uniform.
+In the next calculations put $s=0$ when counting the full spectrum.
+If $s>0$ write $K_n$ for the covariance matrix of $Q$ under $p_n$.
+It is uniformly positive for large $n$ since the support differences generate the lattice and the limiting probabilities are positive.
+We have
+\begin{equation}\label{genchargecost}
+           P_n=\Prob_*(\mathcal C)
+              =(2\pi n)^{-s/2}(\det K_n)^{-1/2}
+                                      (1+O(1/n)).
+\end{equation}
+On $j'$ specified sites the density ratio of the sector law to the product law is $1+O((1+j')^2/n)$ for $j'\le\sqrt n$.
+
+Here are details for these two estimates.
+In Fourier inversion on $[-\pi,\pi]^s$ the one-site characteristic function has modulus bounded strictly below one away from any neighborhood of zero, uniformly for large $n$, by the generating condition.
+Near zero the centered function has logarithm
+\[
+             -u^T K_n u/2+i B_n(u)+O(|u|^4)
+\]
+with $B_n$ a real homogeneous cubic of bounded coefficients and the remainder uniform.
+For $l=n-j'$ remaining sites the target is shifted from its mean by some $b'$ with $|b'|\le C j'$.
+Scale $u=v/\sqrt l$.
+The contribution away from $|v|\le l^{1/12}$ is exponentially small in $l^{1/6}$ using the Gaussian modulus bound.
+On the ball, after extracting the Gaussian the cubic phase and the target displacement give a real-part error at most
+\[
+                C l^{-1}(|v|^4+|v|^6+|b'|^2|v|^2)
+\]
+using $1-\cos t\le t^2/2$.
+The imaginary part integrates to zero.
+Integration proves \eqref{genchargecost}, and division by the same estimate with $j'=0$ proves the ratio.
+This also controls sector averages of bounded functions on $j'$ sites.
+For larger $j'$ use the trivial total variation bound.
+Consequently the difference of the product-state energy mean from $c_n$ is $O(1)$ by summing against the physical interaction bounds.
+
+\subsection{From product traces to small intervals}
+
+The normalized covariance of the energy and charges concentrates about its disorder average as in Section~\ref{sec:tinyllt}.
+Each original coordinate changes only terms containing its assignment, with an exponentially summable bound also after weighting by length.
+The same bounded differences proof gives the summable estimate at $n^{-1/4}$.
+To see uniform positivity for fixed limiting label law, center in the independent $h_i$ in disorder.
+For a linear combination of the energy with coefficient $a$ and the charges this contributes at least $c n a^2$ to the expected product-state variance.
+Indeed the coefficient of $h_i$ differs from $Z_i$ by at most $Ce^{-9B/10}$ in norm, and the variance of $Z_i$ stays bounded away from zero.
+The variances of the fields also have a uniform lower bound.
+The charge block is uniformly positive, so the full matrix is uniformly positive after division by $n$, and the Schur complement has the required bounds.
+
+The low frequency argument with independent blocks applies in dimension $d'=1+s$.
+The product density commutes with each physical term by charge preservation.
+For $O(H_*)$ prescribed labels the energy change in the coupling of product strings is at most $C H_*(1+L)$, by the diagonal terms on the prepared intervals and the summable correction bounds.
+Use the ball of radius $n^{-1/2+\epsilon}$ with $0<\epsilon<1/(16(d'+1))$.
+The block and prescription errors after integration and multiplication by $n^{d'/2}$ are bounded by
+\[
+            C(n^{3/8}+H_*(1+L)) n^{-1/2+(d'+1)\epsilon}=o(1).
+\]
+The product of the block characteristic functions has Gaussian decay there by the same Taylor argument, since the block norms are $O(n^{1/4})$.
+After scaling by $\sqrt n$ it is given to vanishing error on compact sets by the Gaussian with the disorder-averaged normalized covariance.
+
+For larger frequencies use the truncation of Section~\ref{sec:tinyllt} at length $D'=\lceil C_0 L^3\rceil$.
+For two different symbols $a,b'$ let $\Delta_i^{a b'}$ be the energy at symbol $a$ minus that at $b'$ for the same other labels.
+At ordinary sites the analogue of \eqref{tinyinverse} holds with coefficient $z_a-z_{b'}$ in place of two.
+Indeed the ordinary fields enter only the one-site bare terms and weak leaves, whose Lipschitz bounds hold across all cells of these fields.
+All earlier prepared unitaries are fixed in such a comparison, so the proof by the tree estimates works across the grids exactly as there.
+The coefficients have modulus at least $\kappa$ and one can use even different symbol pairs at different sites.
+This gives \eqref{tinydom} for these differences.
+
+For $u\in[-\pi,\pi]^s$ and $|t|\le(\log n)/\Delta$ require at least $n/2$ ordinary sites at each string with some pair satisfying
+\begin{equation}\label{genphase}
+  \left|\sin\left(\frac{t\Delta_i^{a b'}+
+                    u\cdot(Q(a)-Q(b'))}{2}\right)\right|
+                  \ge b_1\min(1,|(t,u)|)
+\end{equation}
+for a sufficiently small fixed $b_1$.
+By the lattice condition the maximum over pairs at $t=0$ is at least $c\min(1,|u|)$.
+This follows by compactness away from zero and the spanning condition near zero.
+All the differences are bounded at ordinary sites.
+Hence if $|t|$ is sufficiently small compared with $\min(1,|u|)$ the assertion is automatic.
+Otherwise a violation for all pairs implies one for a fixed different pair, for which the excluded bands in the bounded range of the energy difference have total length $O(b_1)$.
+The same net in polar variables near zero and ordinary variables away from zero costs $e^{O(L^3)}$.
+Thus the union bound over templates and strings using \eqref{tinydom} proves the requirement with summable losses.
+
+For a free site with symbol phases $\theta_a$, the squared modulus of its factor is
+\[
+     1-4\sum_{a<b'}p_n(a)p_n(b')
+                              \sin^2((\theta_a-\theta_{b'})/2)
+\]
+in any ordering of the alphabet.
+All probabilities have a positive lower bound.
+The residue class and independent neighborhood argument following \eqref{tinyphase} therefore gives the same exponential suppression above $n^{-1/2+\epsilon}$, now with $n^{2\epsilon}/D'$ dominating $L^3$.
+Fourier inversion, using $du/(2\pi)^s$ and \eqref{genchargecost} in a sector, gives \eqref{tinyllt} with the stated Schur complement.
+This proves also its uniform bounds and versions with prescribed labels and parallelepipeds, by the same majorization and approximation argument.
+
+\subsection{Rank beyond the two signs}
+
+Use the gradient selection of Section~\ref{sec:tinyrank} with $\lambda=e^{-A L}$ and a fixed tuple size $k$.
+The lower bound \eqref{tinydetect} still implies at most $e^{C_k A L}$ specifications of the skipped rows after selecting $r$ rows.
+We show that if there is a skipped row then those $r$ strings lose an exponential fraction of their choices.
+
+Require every pattern of the $r$ symbols at the regular sites.
+If the constant-label test of Section~\ref{sec:genresponses} is relevant, require every pattern also on its common-sign subset.
+When the reflection exists, require every joint pattern of the $r$ strings on a block of radius $a_0$ about a regular site, with $a_0$ as in \eqref{geneven}.
+In each requirement a missing pattern costs $e^{-c_k n}$ up to polynomial factors, under independent product strings then conditioned to the sector.
+Indeed in the last requirement choose linearly many disjoint blocks, and the sets of sites depend only on reference data.
+The constants here may depend on the fixed coupling.
+All the indicated neighborhoods consist of ordinary sites.
+
+Write $z_-=\min z_a$, $z_+=\max z_a$ and $b_z=z_+-z_->0$.
+For real coefficients $a_j$ the analog of \eqref{lowerordinary} is
+\[
+ \max_{i\ \mathrm{regular}}\left|\sum_{j=1}^r a_j d_{\sigma^j,h_i}\right|
+                \ge (b_z/2-\epsilon_0')\sum_j|a_j|,
+ \qquad \epsilon_0'=C e^{-c l A T}.
+\]
+Use the two opposite extreme patterns and \eqref{genordinary}.
+Hence if $\tau$ is a row within $\lambda$ of the span, it is within that error of a combination with $\sum|a_j|\le C$ independently of $r$.
+On every pattern $(s_1,\ldots,s_r)$ the value
+\[
+           \bar z_n(1-\textstyle\sum_j a_j)+\sum_j a_j z_{s_j}
+\]
+must be within $\epsilon'=C\epsilon_0'+\lambda$ of the alphabet of field values.
+On all ordinary sites the value $z_{\tau_i}$ must be the unique corresponding symbol for the observed pattern, once $\epsilon'$ is small.
+The extreme patterns give $\sum|a_j|\le1+2\epsilon'/b_z$.
+Change a single symbol between two nearest distinct field values at distance $\kappa_*$.
+The two allowed outputs either agree or differ by at least $\kappa_*$.
+Thus each $|a_j|$ is at most $2\epsilon'/\kappa_*$ or at least $1-2\epsilon'/\kappa_*$.
+
+If all coefficients are small, changing one symbol arbitrarily cannot change the allowed output, since its change in the displayed expression is below $\kappa_*/2$.
+All patterns have the same output, and the extreme patterns give $\sum|a_j|\le 2\epsilon'/b_z$.
+This includes the case $r=0$.
+For small enough fixed coupling and large $n$ the resulting symbol must satisfy $z_{a_*}=\bar z$, or the finite alphabet already rules it out.
+It is therefore either impossible by the charge or subject to the common-sign test.
+In the latter case choose a pattern on that subset of sites with each selected centered gradient of sign opposite to the common sign after multiplication by its coefficient, ignoring zero coefficients.
+This is possible using $z_-$ and $z_+$ since $\bar z$ is strictly between them and \eqref{genordinary} holds.
+The resulting approximation error exceeds $\lambda$, a contradiction.
+
+Otherwise one coefficient, say $a_1$, is within $C\epsilon'$ of $+1$ or $-1$ and the total modulus of the rest is $O(\epsilon')$.
+For the positive sign, $\tau$ agrees with $\sigma^1$ on all ordinary sites.
+Using \eqref{tinyouter} and the extreme patterns bounds $|a_1-1|+\sum_{j>1}|a_j|$ by $C(\lambda+e^{-c l A d_*})$, where $d_*$ is the least depth of a difference.
+The same contradiction with \eqref{tinydetect} follows as before.
+
+For the negative sign, the alphabet must be invariant under reflection about $\bar z$.
+Indeed for each symbol the reflected value must be within $C\epsilon'+2|\bar z_n-\bar z|$ of the finite set of values.
+If any distance is positive we can take the coupling sufficiently small to exclude it.
+Otherwise reflection is the permutation $\iota$, and $\tau_i=\iota\sigma_i^1$ at all ordinary sites.
+Choose two regular sites realizing the separated patterns of \eqref{geneven} for the first selected row, with identical middle symbols between the two sites in each selected row.
+Their existence is part of the joint block pattern requirement.
+At the two sites the values of $d_{\tau,h_i}+d_{\sigma^1,h_i}$ differ by at least $c_{\rm rule}\g$ by \eqref{genexp}, with $c_{\rm rule}>0$, since the zeroth-order sums agree and the averages cancel up to the tail error.
+In contrast, every individual selected response changes by at most $C_{\rm rule}\g$ between these two sites, by the same expansion and equality of the middle symbols.
+The presumed row approximation would give a difference in the sum of at most $2\lambda+C_{\rm rule}\epsilon'\g$.
+This is impossible for small coupling and then large $n$.
+
+All choices requiring small coupling in this argument are independent of the tuple size.
+The missing-pattern estimate now proves \eqref{tinybad} as before.
+For full rank but a pattern missing on the usable ordinary prefix, the $q^k$ patterns give the same $e^{-c_k H_*}$ saving.
+Use \eqref{tinyprob} in both cases.
+
+\subsection{Integration and conditioning}
+
+For \eqref{gradprefix}, first truncate the physical derivative in $h_i$ to a neighborhood of radius $H_*/4$ at exponentially small cost.
+Each original term it uses contains $i$ and the norms in length are exponentially summable.
+The top prepared intervals enlarge the support at each end by at most $L$.
+The crossing bound in the rest of the distance to $2H_*$ gives \eqref{gradprefix} with a possibly smaller constant in the exponent.
+The extreme-pattern bound for linear combinations applies on the usable ordinary prefix as soon as every pattern has appeared, by \eqref{genordinary}.
+This gives the required minor for integrating in the first fields.
+
+For a prescription in the sector the conversion from the product law to a count gives $N_n/P_n$ per string, since the product probabilities are equal at fixed total charge.
+The relative error in replacing the prescription distribution by its product version is $o(1)$ on $O(H_*)$ prescribed sites by the estimate after \eqref{genchargecost}.
+All the other steps from \eqref{tinylinear} through \eqref{tinycancel} now apply verbatim with the alphabet just used and with $q^k$ in the pattern count.
+In particular the conditional density comparison in the first fixed number of usable bins has the same vanishing total variation cost.
+Local observable marks are treated by the identical truncation in the product basis.
+The reference losses including the regular-site counts are summable, and the conditional exceptional counts have the same exponential estimates in $H_*$.
+Thus the last conditioning argument in Section~\ref{sec:tinyquenched}, and the averaging of consecutive spacings, give all the assertions of part \textup{(ii)}.
+This completes the proof of Theorem~\ref{th:generic}.

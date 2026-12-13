@@ -1,0 +1,695 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\conn}{\longleftrightarrow}
+\newcommand{\sq}{\mathrm{sq}}
+\newcommand{\qu}{\mathrm{qu}}
+\newcommand{\wt}{\mathrm{w}}
+\newcommand{\fr}{\mathrm{f}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\avg}[2]{(#1,#2)_{\mathrm{col}}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sinhc}{\operatorname{sinhc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Varc}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\trn}{\mathrm{tr}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\mB}{\mathcal B}
+\newcommand{\lsc}{\ell}
+\newcommand{\Id}{\mathbf 1}
+
+\begin{abstract}
+Consider two Gibbs preparations on a quantum chain, with fields that may differ in every cell of one thermal length. We prove a two-sided estimate for the optimal error in telling them apart. In the critical three-state chain its logarithm at large separation is comparable to the sum of squared differences of the calibrated cell fields. At small separation the trace distance is comparable to the square root of this sum. The constants are uniform in temperature in the scaling regime, in the number of cells and over bounded inhomogeneous backgrounds. The bounds hold for local measurements on intervals after a common drive, with buffers specified in thermal units. For products of critical chains with two, three or four colours we give a necessary and sufficient test for this scale of discrimination. The test asks whether a bounded combination of the limiting calibrated profiles can cancel. Its proof uses conditional fluctuations of positive spin histories and bounded measurements constructed from short pulses.
+\end{abstract}
+
+\section{Distinguishability on a growing region}\label{Qd:sec:main}
+
+When a weak field is removed, the resulting motion may be measured on a region whose size is itself diverging. Small discrepancies that vanish on every bounded number of thermal lengths can accumulate on a longer interval. We ask for the scale of this effect when one can optimize over all measurements. Our result is uniform over a class of \emph{different} fields in every thermal cell. No randomness or spatial periodicity in the choice of fields is required.
+
+\subsection{Model and units}
+
+Use the critical three-state chain in the conventions of \cite[Section 4]{Qd:J}. Write
+\[
+ H=-\sum_j(B_j+T_j),\qquad B_j=3\one_{\{c_j=c_{j+1}\}}-1,
+ \qquad T_j=3|+\rangle_j\langle+|-1,
+\]
+where $|+\rangle$ is the uniform unit vector. The speed is $v_*=3\sqrt3/2$. At physical inverse temperature $\beta$ choose the even positive integer $\ell$ nearest to $v_*\beta/(2\pi)$, for sufficiently large $\beta$. A cell consists of $\ell$ consecutive sites. All constants below allow this fixed choice of multiple of the thermal length. Use rings of $m$ cells and the infinite line.
+
+Let $F_1,F_2$ be an orthonormal real basis of centred functions of a uniformly chosen colour, and $F_{3,j}=B_j-\langle B_0\rangle_\infty$ with the infinite ground-state centring. Write $F_{a,j}=F_a(c_j)$ for $a=1,2$. Set
+\[
+ b_a^2=\langle F_{a,0}F_{a,\ell}\rangle_\infty,\qquad
+ X_{ia}=\frac{1}{\ell b_a}\sum_{j=i\ell}^{(i+1)\ell-1}F_{a,j}.
+\]
+Thus $X_i$ has three components. The normalization factors $b_a$ are positive and comparable to $\ell^{-2/15}$ for the magnetic components and $\ell^{-4/5}$ for the bond component \cite{Qd:A}. For a vector $h_i\in\R^3$ on each cell put
+\begin{equation}\label{Qd:eq:gibbs}
+    X(h)=\sum_i h_i\cdot X_i,\quad
+    Z(h)=\tr e^{-\beta H+X(h)},\qquad \rho_h=e^{-\beta H+X(h)}/Z(h).
+\end{equation}
+The preparations have an arbitrary common bound $\sup_i |h_i|\le M$, independent of the two sizes. On the line use local limits with this bound. We will also allow other microscopic matrices with the same calibration, as specified below.
+
+For two systems prepared with fields $h,k$, write
+\[
+   D^2=\sum_i |h_i-k_i|^2,\qquad
+   d=\tfrac12\|\rho_h-\rho_k\|_1,\qquad P_{\rm err}=\tfrac12(1-d).
+\]
+On the line take $d$ to be the supremum of the same distances on finite intervals. For equal prior probabilities $P_{\rm err}$ is the optimal error probability, or its infimum over finite regions on the line. Indeed the positive spectral projection of the difference of two finite density matrices maximizes the difference in detection probabilities. Throughout, constants $c,C>0$ can change from one occurrence to the next.
+
+\begin{theorem}[A scale for optimal discrimination]\label{Qd:thm:distance}
+There are $\beta_0,m_0,c,C>0$ depending only on the bounds above such that for $\beta\ge\beta_0$ and $m\ge m_0$,
+\begin{align}
+       c\min(1,D)&\le d\le C\min(1,D),\label{Qd:eq:small}\\
+       c\exp(-C D^2)&\le 1-d\le C\exp(-c D^2).\label{Qd:eq:large}
+\end{align}
+The same conclusions hold on the line, including $d=1$ when $D=\infty$. The inequalities are unchanged after any common unitary evolution on the ring or any common reversible quasi-local dynamics on the line.
+\end{theorem}
+
+Thus vanishing distinguishability is equivalent to $D\to0$, and asymptotically perfect distinguishability to $D\to\infty$. For example changing the field in $m$ cells by $\delta$ in norm has threshold $m\delta^2$ of order one, including when the changes have varying signs and directions. This is a test for the entire state. In Section~\ref{Qd:sec:region} we locate detectors within the changed region and obtain the analogous threshold for restriction to an interval, even when the two fields also differ outside it. Section~\ref{Qd:sec:choice} characterizes the control shapes for which these conclusions persist in coupled preparations of several chains.
+
+\begin{theorem}[Uniform susceptibility]\label{Qd:thm:susc}
+On the same rings, for every real test $u=(u_i)$,
+\begin{equation}\label{Qd:eq:hess}
+   c\sum_i|u_i|^2
+      \le \left.\frac{\dd^2}{\dd t^2}\log Z(h+t u)\right|_{t=0}
+      \le C\sum_i|u_i|^2 .
+\end{equation}
+The bounds extend to finitely supported tests on the line using the derivative of the mean of $X(u)$. In particular on rings the sum of the relative entropies in the two orders is comparable to $D^2$.
+\end{theorem}
+
+In both theorems one may use, at magnetic scale, any two fixed finite-support Hermitian matrices with the same respective magnetic calibrations as $F_1,F_2$. At energy scale one may use a fixed permutation-invariant Hermitian matrix with energy calibration one. Centre each by its own ground expectation. Use the same microscopic choice in the two preparations. The calibrations are those of \cite[Section 6]{Qd:P}, equivalently the correlations with distant spins and the response to a distant change of boundary condition for the energy. A fixed nonsingular real change of the three coordinates is immaterial. If the microscopic definitions on the two sides can differ as well, the criterion on bounded observation intervals in \cite[Theorem 5.1]{Qd:J} still applies. No error uniform in the number of cells from neglecting such microscopic differences is assumed here.
+
+\subsection{What is particular to the model}
+
+The new lower bound in \eqref{Qd:eq:hess} will use the following features. At the reference state the susceptibility on the line has a strictly positive Fourier transform on the band of cell frequencies. The spatial transfer for a thermal cell mixes uniformly, and the positive imaginary-time weight of a bounded change within a fixed number of cells has bounded moments of both signs. These facts allow one to use independent conditional fluctuations inside separated blocks. For the passage to actual measurements we also need bounded approximations of the local means and uniform control of analytic perturbations. We derive them from the local estimates of \cite{Qd:P,Qd:J}. The proof will indicate where each condition matters. In particular a bound on the relative entropy from below, alone, would not imply the required lower bound on trace distance.
+
+\section{Local response and the reference state}\label{Qd:sec:static}
+
+Write $\langle O\rangle_h=\tr \rho_h O$ on a ring. For complex fields use the same normalized expression wherever defined. Distance is in cells, using circular distance on the ring. We will use the following consequences of the thermal block estimates. We give the details relevant to uniformity in the number of cells.
+
+\begin{lemma}\label{Qd:lem:analytic}
+There is a complex neighbourhood of each bounded set of real cell fields, with radius in the supremum norm independent of $\ell,m$, on which the partition function on the ring does not vanish. The following statements hold there, decreasing the radius if necessary.
+\begin{enumerate}
+\item The means of single $X_{ia}$ and of any norm-one matrix on a fixed number of consecutive cells are bounded uniformly. Their changes due to arbitrary modifications beyond distance $r$ are $O(e^{-cr})$, including comparison to an infinite continuation or a different ring. The constants may depend on the support bound in cells.
+\item For such a measurement on or near $i$, derivatives in one cell variable at $j$ of any fixed positive order satisfy the same bound $C_k e^{-c\dist(i,j)}$. In particular for the matrix $\mB_h$ of second derivatives of $\log Z$,
+\begin{equation}\label{Qd:eq:decay}
+                 |(\mB_h)_{ia,jb}|\le C e^{-c\dist(i,j)} .
+\end{equation}
+\item Replacing the three microscopic matrices by the indicated diagonal representatives changes each entry of $\mB_h$ by $o(1)$ as $\ell\to\infty$, uniformly in the entries and in $m$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The three cell densities obey the local variation bounds of \cite[Section 7]{Qd:P} with exponent one. The two scaling dimensions there satisfy the strict inequalities needed for that argument. For a cell cut by an endpoint of a test one may use the restricted cell with the same bounds. The proof constructs block operators on the critical space of cut lists enlarged for any terms crossing a cut. A block has width between two fixed large multiples of $\ell$. At real fields the reference kernels are positive on the critical space and have uniformly bounded $L^p$ norms and reciprocal norms for each fixed finite $p$. The actual kernels are within $O(\ell^{-\eta})$ in Hilbert--Schmidt norm for some $\eta>0$ after the stated normalization. Complex perturbations of size $\epsilon$ in the coefficients change these bounds by $O(\epsilon)$ in Hilbert--Schmidt distance. These estimates apply simultaneously to different choices on every cell because a block uses only boundedly many cells and the estimates are per block. The kernels of a fixed set of blocks agree for any two continuations with the same field there and at the cuts.
+
+By the normalized product estimates of \cite[Section 5]{Qd:Ring}, the trace divided by the product of nonzero block normalizations is $1+O(e^{-cm})$ on such a neighbourhood. Take $m_0$ large. The same estimates give boundedness and locality for replacement of one block by a bounded Hilbert--Schmidt kernel. For the $X_{ia}$ insertion this is the local measurement estimate of \cite[Section 7]{Qd:P}. For a norm-one matrix it follows by reflection of the measured block, pairing the matrix with its conjugate on the reflected copy, as in \cite[Lemma 5.2]{Qd:J}. The resulting bare insertion costs at most one even in the absolute expansion for complex fields. This gives part 1. Compare to the field with one parameter kept fixed, and use Cauchy's formula to prove part 2. The last part follows by differentiating the uniform calibration comparison of the $X_{ia}$ readings from \cite{Qd:P} by the same formula.
+\end{proof}
+
+Thus the upper bound in \eqref{Qd:eq:hess} follows by the sum over each row. Also it is enough to prove the lower bound for the diagonal representatives, because the Hessian errors tend to zero in operator norm. Indeed truncate \eqref{Qd:eq:decay} at a fixed large distance and then take $\ell$ large. The entropy assertion follows by integrating the Hessian on the segment from $h$ to $k$, since
+\begin{equation}\label{Qd:eq:ent}
+   D(\rho_h\Vert\rho_k)+D(\rho_k\Vert\rho_h)
+               =(h-k)\cdot(\nabla\log Z(h)-\nabla\log Z(k)).
+\end{equation}
+
+\begin{lemma}[The reference lower bound]\label{Qd:lem:ref}
+At $h=0$ the Hessian on the infinite line is bounded below by $c I$ on the square-summable cell coordinates, uniformly for sufficiently large $\ell$.
+\end{lemma}
+\begin{proof}
+By \cite[Section 4]{Qd:J}, including the derivative assertion from \cite[Theorem 7.1]{Qd:P}, each fixed entry has a limit as $\ell\to\infty$. The limiting matrix is diagonal in the three components. In component $a$ it is the integral over pairs of cells of the kernel
+\[
+   K_x(r)=\frac1{2\pi}\int_0^{2\pi}
+                   [2(\cosh r-\cos t)]^{-x}\dd t
+\]
+at $x=2/15,2/15,4/5$ respectively. The harmless rounding in $\ell$ changes neither the cell length in the limit nor the normalization. The Fourier transform of $K_x$ is continuous and strictly positive by \cite[Proposition 3.1]{Qd:J}. With $u$ of finite support take the function equal to $u_i$ on $[i,i+1)$. Its Fourier transform is
+\[
+ \left(\int_0^1 e^{-ipr}\dd r\right)\sum_i u_i e^{-ipi}.
+\]
+On $[-\pi,\pi]$ the first factor has modulus at least $2/\pi$. Keeping just this band in the continuum quadratic form gives a lower bound by a positive constant times $\sum_i|u_i|^2$ by Parseval. The convergence of the matrix entries gives convergence in operator norm by translation invariance and the uniform exponential tails \eqref{Qd:eq:decay}. This proves the lemma.
+\end{proof}
+
+In particular strict positivity at every fixed frequency of the continuum problem has led to a uniform bound for cell amplitudes. The finite width of the cells is important in this step.
+
+
+\section{Fluctuations in a bounded background}\label{Qd:sec:cuts}
+
+We now prove the missing inequality of \cref{Qd:thm:susc}. Work with the diagonal representatives. Positive spin paths on the thermal circle give the following random variables, with $t$ the fraction of the imaginary-time period,
+\[
+       S_{ia}=\int_0^1 X_{ia}(\sigma(\beta t))\dd t,\qquad
+       S(u)=\sum_i u_i\cdot S_i .
+\]
+The field changes the path weight by the factor $\exp S(h)$. In particular the Hessian in \eqref{Qd:eq:hess} is exactly the variance of $S(u)$ under that change of measure. The bond leaving a cell is included in the variable of that cell. Thus pinning the whole path at the first site of each of two cells cuts off a segment, including its last bond, on which all the variables in the intervening half-open cell interval can be read.
+
+Use the law on the infinite line at zero applied field as reference and denote its expectation by $\E_*$. In the spatial direction successive paths form a stationary reversible Markov chain, by the positive transfer of \cite[Section 4]{Qd:U} after conjugation by the Perron vector. Write $\pi$ for its one-path distribution, $P$ for the transition by $\ell$ sites, and use densities relative to $\pi$. From \cite[Lemma 8.3]{Qd:U},
+\begin{equation}\label{Qd:eq:mix}
+           c\le P(x,y)\le C,\qquad
+           \|P^j-\Pi\|_{2\to2}\le C e^{-cj},
+\end{equation}
+where $\Pi$ projects onto constants. The second inequality follows also by subtracting a small multiple of $\Pi$ and rescaling to a Markov contraction. For any fixed $L,p$,
+\begin{equation}\label{Qd:eq:exp}
+        \E_*\exp\big(p\sum_{j=0}^{L-1}|S_j|\big)\le C_{p,L}.
+\end{equation}
+For $p>0$ bound by the sum over sign choices on the $3L$ coordinates. Each term is a relative partition function with a compact preparing profile, uniformly bounded by \cite[Sections 1 and 6]{Qd:P}, first on rings and then in the limit at fixed $\beta$. The same bound for $p\le0$ is immediate.
+
+\subsection{The cost of conditioning}
+
+For a consecutive block $I=[i,i+L)$ of cells let $\mathcal F_I$ specify the two endpoint paths at the sites $i\ell,(i+L)\ell$. Put
+\[
+          Y_I=\sum_{j\in I}u_j\cdot S_j,\qquad w_I=\sum_{j\in I}|u_j|^2 .
+\]
+Regard a block of a ring as a block on the line when using the reference law.
+
+\begin{lemma}\label{Qd:lem:cost}
+There are constants independent of $L$ such that
+\begin{equation}\label{Qd:eq:cost}
+ a_I:=\E_*\Var_*(Y_I\mid\mathcal F_I)
+ \ \ge\ c w_I-C\sum_{j=0}^{L-1}
+         (e^{-c j}+e^{-c(L-1-j)})|u_{i+j}|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \cref{Qd:lem:ref} the unconditioned variance on the line is at least $c w_I$. For a single centred cell coordinate $S_{ia}-\E_*S_{ia}$ form the kernel
+\[
+    A(x,y)=P(x,y)\E_*[S_{ia}-\E_* S_{ia}\mid x,y]
+\]
+given the paths at the cell ends. It has bounded Hilbert--Schmidt norm by \eqref{Qd:eq:mix}, \eqref{Qd:eq:exp} and Jensen's inequality, and $\Pi A\Pi=0$. For the cell at offset $j$ the conditional mean of the centred variable given the block ends is
+\[
+            \frac{(P^j A P^{L-1-j})(x,y)}{P^L(x,y)} .
+\]
+Every positive power of $P$ has the same upper and lower density bounds as $P$. The $L^2$ norm of this mean under the actual reference endpoint law is therefore at most $C(e^{-c j}+e^{-c(L-1-j)})$, by subtracting the double projection in the numerator and using the Hilbert--Schmidt ideal inequality. Sum the means with their coefficients and use weighted Cauchy--Schwarz. The sum of the two geometric weights is bounded independently of $L$. Subtracting the resulting variance of the conditional mean proves \eqref{Qd:eq:cost}.
+\end{proof}
+
+\subsection{Changing the measure of a block}
+
+Uniform estimates on the \emph{two} ends together will be useful. In the tilted law the remaining part of a long ring need not have fields of either sign or a fixed spatial period.
+
+\begin{lemma}\label{Qd:lem:change}
+Assume $m\ge L+2$. The marginal on the block, including both endpoint paths, has density $W$ relative to the reference law such that
+\[
+         \E_*[W^p+W^{-p}]\le C_{p,L,M}\qquad(1\le p<\infty).
+\]
+\end{lemma}
+\begin{proof}
+The one-cell tilted kernels are
+\[
+           Q_j(x,y)=P(x,y)\E_*[\exp(h_j\cdot S_j)\mid x,y].
+\]
+The $L^p(\pi\otimes\pi)$ norms of $Q_j$ and $1/Q_j$ are bounded for every fixed $p$ by conditional Jensen and \eqref{Qd:eq:mix}--\eqref{Qd:eq:exp}. We verify the same assertion for their products divided by the integral of the product kernel.
+
+First let $v$ be a probability density in $L^2(\pi)$. For $Q$ any factor or its transpose, Jensen with measure $v\dd\pi$ and Cauchy--Schwarz give
+\[
+       \int\big((Qv)^p+(Qv)^{-p}\big)\dd\pi\le C_p\|v\|_2 .
+\]
+Consequently the normalized output has $L^2$ norm at most $C\|v\|_2^{1/2}$, by using $p=4$ and $(\int Qv)^{-1}\le\|(Qv)^{-1}\|_4$. Iterating from $v=1$ bounds both marginal densities of every normalized product in $L^2$. For a product of length $l\ge2$ divide first only by the mass of its middle $l-2$ factors. The kernel becomes
+\[
+          F(x,y)=\int Q_1(x,z)Q_l(w,y)\dd\chi(z,w),
+\]
+where $\chi$ is the probability law of the two ends of the normalized middle product. For $l=2$ take the diagonal coupling of $\pi$ with itself. Jensen, Cauchy--Schwarz in $\chi$ and the two $L^2$ marginal bounds give $\int (F^p+F^{-p})\dd\pi\dd\pi\le C_p$. Indeed the terms required for the first factor are integrals of $\int Q_1(x,z)^{\pm 2p}\dd\pi(x)$ against the first marginal, and likewise at the other end. In particular the remaining normalization is bounded above and below. This proves the product assertion.
+
+Let $G$ be the normalized product on the complementary arc. The path weight on $I$ relative to the reference is proportional to
+\[
+                    \exp\big(\sum_{j\in I} h_j\cdot S_j\big)G(y,x).
+\]
+This follows by closing the chain of spatial transitions, with the Perron factors cancelling around the ring. The reference endpoint density is $P^L(x,y)$, bounded above. Apply Cauchy--Schwarz, the product assertion and \eqref{Qd:eq:exp} to both signs of the exponent. As before these bounds control the remaining normalization.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{Qd:thm:susc}]
+Write $\E_h$ for the expectation on the tilted ring and
+\[
+    R_I=Y_I-\E_h[Y_I\mid\mathcal F_I],\qquad
+    b_I=\E_h R_I^2 .
+\]
+If $w_I>0$, by the minimizing property of the reference conditional mean and H\"older's inequality,
+\[
+ a_I\le \E_* R_I^2
+     =\E_h(W^{-1}R_I^2)
+     \le b_I^{1/2}(\E_h R_I^4)^{1/4}(\E_h W^{-4})^{1/4}
+     \le C_{L,M} b_I^{1/2} w_I^{1/2}.
+\]
+The last step uses \cref{Qd:lem:change}, conditional Jensen and \eqref{Qd:eq:exp}, and the same inequality holds if $w_I=0$.
+
+Now sum over every starting position $i$ on the ring. By \cref{Qd:lem:cost} and summability of the two boundary weights,
+\[
+     (c L-C)\|u\|_2^2\le\sum_I a_I
+       \le C_{L,M}\Big(\sum_I b_I\Big)^{1/2}\sqrt L\,\|u\|_2 .
+\]
+Fix $L$ large enough to make $cL-C>0$, and take $m\ge 2L+2$. Divide the blocks into at most $2L$ families of disjoint half-open blocks. This is possible by greedy colouring, since each block intersects at most $2L-2$ others. For each family condition on all its end paths and on the exterior of its interiors. Given this information the interiors are independent with their two-end conditional laws, and all remaining terms of $S(u)$ are fixed. The unconditioned variance of $S(u)$ is thus at least the sum of the $b_I$ in that family. The preceding display gives a positive lower bound times $\|u\|_2^2$. By \cref{Qd:lem:analytic} it persists for the general matrices and on passage to the line for fixed finite tests.
+\end{proof}
+
+Only the reference state needed a Fourier estimate. The change of measure in this proof can have very poor constants at strong fields, but they are used on a block whose length was chosen in the reference state.
+
+
+\section{A measurement on separated cells}\label{Qd:sec:measure}
+
+A cell field in \eqref{Qd:eq:gibbs} can have diverging norm. We first replace all its readings by readings of bounded matrices, to accuracy in the derivative as an operator on square-summable coefficients. We can choose a single such replacement independently of both preparations.
+
+\begin{lemma}[Bounded measurements]\label{Qd:lem:bounded}
+Given $\epsilon>0$, there are Hermitian matrices $O_{ia}$ supported on a fixed enlargement of cell $i$, of norm at most $C_\epsilon$, such that
+\begin{equation}\label{Qd:eq:od}
+    \big\|(\partial_{h_{jb}}\langle O_{ia}\rangle_h)_{ia,jb}
+                              -\mB_h\big\|_{2\to2}\le\epsilon
+\end{equation}
+for every sufficiently large $\ell$ and $m$, and on the line. The matrices are translates by whole cells. They are independent of $h$.
+\end{lemma}
+\begin{proof}
+Put $H_0=\beta H$. For $Y=X_{ia}$ let
+\[
+             U_s=e^{isH_0}e^{-is(H_0+Y)},\qquad
+             O_{ia}=\frac{U_s^*-U_s}{2is},\qquad 0<s<1 ,
+\]
+where in both factors we use the same open restriction to a fixed enlargement of the cell. Replacing the full pulse there by the open one costs $O(\ell^C e^{-c\ell})$ in norm for $U_s$. Indeed in the interaction picture only the evolution of $Y$ is needed, so finite propagation \cite{Qd:LR} for each summand, with sufficiently large fixed buffer, followed by Duhamel gives this bound. Take $m$ larger than the enlargement.
+
+By \cite[Lemma 5.3]{Qd:J} on a ring of $m'$ cells,
+\begin{equation}\label{Qd:eq:opapprox}
+       |\langle O_{ia}-X_{ia}\rangle_h|
+          \le C(1+m')^p s^\alpha + C s^{-1}\ell^C e^{-c\ell}
+\end{equation}
+for some $\alpha>0,p<\infty$. The pulse estimate there uses only the thermal bound on $Y$ with fixed support, which holds for the whole cell average by \cite[Theorem 6.1]{Qd:P}. If the original ring is longer than $m'=\lceil K|\log s|\rceil$, or on the line, take this size of comparison ring with fields copied around $i$. By \cref{Qd:lem:analytic} the additional error is at most $C(1+s^{-1})e^{-c m'}$. Otherwise apply \eqref{Qd:eq:opapprox} directly. Fix $K$ large. Thus the real mean error is at most $C s^\gamma$ for some $\gamma>0$, uniformly for all sufficiently small $s$ and $\ell$ sufficiently large depending on $s$. This holds also on enlarging the field bound by one.
+
+To estimate a derivative in one real coordinate, approximate it by differentiating the polynomial interpolating at $0,t,\ldots,(k-1)t$ relative to the given field. Taylor's formula and the complex bound of \cref{Qd:lem:analytic} bound the derivative error, including the differentiated interpolation, by
+\[
+                    C_k(s^\gamma/t+s^{-1}t^{k-1}).
+\]
+Take $t=s^{\gamma/2}$, $k>1+2/\gamma$. Each entry is therefore small by a positive power of $s$, and is also bounded by $C s^{-1}e^{-c\dist(i,j)}$ by \cref{Qd:lem:analytic}. Sum in rows and columns, splitting at $K'|\log s|$ with $K'$ large. Both sums tend to zero. Fix a sufficiently small $s$ and then increase the lower bound on $\ell$.
+\end{proof}
+
+Fix $\epsilon$ smaller than half the lower bound in \cref{Qd:thm:susc}. Write $o_i(h)$ for the three means of $O_i$. Integrating \eqref{Qd:eq:od} gives
+\begin{equation}\label{Qd:eq:gap}
+ c D^2\le\sum_i (h_i-k_i)\cdot(o_i(h)-o_i(k))\le C D^2 .
+\end{equation}
+This holds also on the line for square-summable differences by approximation, since the derivatives have exponential tails.
+
+We next use one of a fixed number of classes of cells. In each class all separations exceed a fixed $s_0$, large enough to put each $O_i$ in its own transfer block. This division is possible by greedy colouring on a ring and by residue classes on the line. Between two measured cells put cuts a fixed distance from the measured supports and fill the remaining space with blocks of comparable lengths, increasing $s_0$ once if needed.
+
+\begin{lemma}[Fluctuations of the measurement]\label{Qd:lem:concentrate}
+For a finite subset of one such class and real vectors $v_i$ on it with $\sum_i |v_i|^2\le1$, put $Y=\sum_i v_i\cdot O_i$. There are uniform $a,C>0$ such that
+\begin{equation}\label{Qd:eq:mgf}
+       \log\langle e^{zY}\rangle_h=z\langle Y\rangle_h+R_h(z),
+       \qquad |R_h(z)|\le C|z|^2,\qquad
+                   |z|\max_i |v_i|\le a .
+\end{equation}
+The logarithm starts from zero. This holds for complex $z$ and throughout a fixed complex neighbourhood of the real preparing fields. For two real preparations,
+\begin{equation}\label{Qd:eq:remainder}
+            |R_h(z)-R_k(z)|\le C|z|^2\min(1,\|h-k\|_\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Omit any zero coefficients. Since the supports are disjoint, the exponential is a product. Insert at a common angle, in each measured block, the single bounded matrix
+$\exp(z_i\,v_i\cdot O_i/|v_i|)$ with independent complex $z_i$. Its change from the identity has norm $O(|z_i|)$ for small arguments. By the reflection estimate in \cref{Qd:lem:analytic} the Hilbert--Schmidt changes in the block kernels have this same bound uniformly, and their first derivatives have bounded norm. Thus the normalized product estimate \cite[Section 5]{Qd:Ring} applies simultaneously to all the insertions. The trace ratio is nonzero on a fixed polydisc about zero. Its logarithmic derivative in $z_i$ is the reading with one block replaced by the derivative of that block, using the perturbed product in the denominator. It is bounded and changes by $O(e^{-c\dist(i,j)})$ when the perturbation in a distinct block $j$ is removed. Cauchy's formula bounds every entry of the logarithmic Hessian by $C e^{-c\dist(i,j)}$ on a smaller polydisc. This argument is uniform in the number of insertions. On the line one can first take the limit with the set of measured cells fixed, integrating the converging logarithmic derivatives from zero.
+
+Set $z_i=z |v_i|$. The Hessian bound summed against these weights gives \eqref{Qd:eq:mgf} by integration on the segment, with no factor from the number of measured cells. Cauchy's estimate in the unit supremum direction of $h-k$ along the real segment between them proves \eqref{Qd:eq:remainder}, also using the individual bounds when the difference is large.
+\end{proof}
+
+\begin{proposition}[Reading a mean difference]\label{Qd:prop:mean}
+Suppose for some $D_0>0$ that $Y$ as in \cref{Qd:lem:concentrate} satisfies
+\[
+     c D_0\le \langle Y\rangle_h-\langle Y\rangle_k\le C D_0,\quad
+     D_0\max |v_i|\le C,\quad \min(1,\|h-k\|_\infty)\le C D_0 .
+\]
+The trace distance $d_{\rm obs}$ on any region containing the support of this measurement satisfies
+\[
+           d_{\rm obs}\ge c'\min(1,D_0),\qquad
+             1-d_{\rm obs}\le C'\exp(-c'D_0^2).
+\]
+\end{proposition}
+\begin{proof}
+For the second estimate, compare the measured value with the midpoint of the means. The two error probabilities are each at most $\exp(-t cD_0/2+Ct^2)$ by \eqref{Qd:eq:mgf} with $z=\pm t$. Take $t$ a small constant times $D_0$. This proves both assertions for $D_0$ above a fixed large constant $D_*$. For $D_0\le D_*$ use $z=it$ with $t>0$ sufficiently small and fixed. The difference of the two logarithms is
+\[
+                it(\langle Y\rangle_h-\langle Y\rangle_k)+O(t^2 D_0)
+\]
+by \eqref{Qd:eq:remainder}. Its modulus lies between $ctD_0/2$ and $1/2$ by the choice of $t$. Exponentiating gives a difference at least $c'tD_0$ in the characteristic functions, since each has modulus at least $e^{-Ct^2}$ and $|e^w-1|\ge |w|/2$ on $|w|\le1/2$. The norm of $e^{itY}$ is one, so the difference is at most $2d_{\rm obs}$.
+\end{proof}
+
+
+\begin{proof}[Proof of \cref{Qd:thm:distance}]
+First suppose $0<D<\infty$. Apply \eqref{Qd:eq:gap} with $v_i=(h_i-k_i)/D$ and choose a class contributing at least a fixed fraction of the lower bound. On the line a finite subset suffices, since the sum converges absolutely. The upper bound for the mean difference on this subset follows from the derivative operator norm, and $D\max_i|v_i|\le2M$. With $D_0=D$, \cref{Qd:prop:mean} gives the two bounds that require a measurement.
+
+For the other two bounds consider a ring. Let $\rho=\rho_h,\sigma=\rho_k$. In respective orthonormal eigenbases $u_a,v_b$ with eigenvalues $p_a,q_b$, Jensen's inequality applied with probabilities $p_a|\langle u_a,v_b\rangle|^2$ gives
+\[
+      \tr\sqrt\rho\sqrt\sigma
+        =\sum_{a,b}p_a|\langle u_a,v_b\rangle|^2\sqrt{q_b/p_a}
+        \ge \exp[-D(\rho\Vert\sigma)/2].
+\]
+The two square roots are unit vectors in Hilbert--Schmidt space. Their pure states restrict to the two given states for left multiplication. Diagonalizing the difference of the two rank-one projections therefore gives
+\begin{equation}\label{Qd:eq:purify}
+       d\le\sqrt{1-|\tr\sqrt\rho\sqrt\sigma|^2}
+         \le\sqrt{1-e^{-CD^2}},
+\end{equation}
+by \cref{Qd:thm:susc} and nonnegativity of relative entropy. This implies both remaining bounds. Copy increasing segments of the two fields onto rings using a common field elsewhere. The sum of squares can only decrease, so convergence of every local expectation proves the bounds on the line. The case $D=0$ follows as well.
+
+Finally suppose $D=\infty$ and take the differences on $[-n,n]$ with norm $D_n\to\infty$. Compare first with the profile obtained by matching $k$ outside that interval and using $h$ inside it. Replacing this profile by $h$ in the sum in \eqref{Qd:eq:gap} restricted to $[-n,n]$ costs at most a constant, by exponential locality from both ends and the uniform bound on each coefficient. For the selected class the corresponding change of the mean with the normalized coefficients is at most $C/D_n$. Thus \cref{Qd:prop:mean} gives $1-d\le C e^{-c D_n^2}$ for all large $n$. This proves $d=1$. Any common reversible dynamics preserves the norm of the difference of states since it maps the unit ball onto itself. On the line the local unit ball is norm dense in that ball up to arbitrarily small rescaling.
+\end{proof}
+
+\section{Intervals of arbitrary length}\label{Qd:sec:region}
+
+The upper bound for a measurement restricted to an interval should depend on the field differences nearby. For this we strengthen the fixed-size locality estimate of \cref{Qd:lem:analytic}. The improvement uses reality of the preparation on the measured segment. It applies also to general Hermitian microscopic matrices, which can have complex entries.
+
+\begin{lemma}[Uniformity in the size of an interval]\label{Qd:lem:long}
+Take any finite interval $I$ of the line. If two real preparations coincide up to distance $r$ from $I$, then
+\begin{equation}\label{Qd:eq:long}
+     \|\rho_h^I-\rho_k^I\|_1\le C e^{-c r}\min(1,\|h-k\|_\infty).
+\end{equation}
+Here the superscript denotes restriction to $I$. The constants are independent of its length. The bound without the minimum also compares a ring with a line across a common segment containing this neighbourhood, provided the ring has an unmeasured arc of length at least $2r$. For $s$ ordered disjoint intervals $I_1,\ldots,I_s$ on the line separated by gaps at least $r$,
+\begin{equation}\label{Qd:eq:split}
+    \left\|\rho_h^{\cup I_j}-\bigotimes_{j=1}^s\rho_h^{I_j}\right\|_1
+                         \le C(s-1)e^{-c r}.
+\end{equation}
+For \eqref{Qd:eq:long} take $r$ larger than a fixed constant.
+\end{lemma}
+\begin{proof}
+Use a segment of consecutive blocks containing $I$, with its two outside cuts a bounded distance beyond the ends of $I$. The lengths of the individual blocks are in a fixed range as in \cref{Qd:lem:analytic}. Denote the product of the ordinary kernels on the segment by $A$ and its replacement for an arbitrary insertion $O$ at angle zero by $A_O$. We claim that for fields real on and across this segment,
+\begin{equation}\label{Qd:eq:reflect}
+               \|A_O\|_{\HS}\le \|O\|\|A\|_{\HS}.
+\end{equation}
+
+To see this, integrate all the internal lists first, so that the segment is one block. At its ends expand each extra term crossing a cut in a real linear combination of products of Hermitian matrices on the two sides, by Hermitian bases. In the two half factors put the real square root of the absolute strength, assigning the sign to just one side. Equivalently keep the real field coefficient in just one factor and split the positive spatial weight. This is a choice of the lists of \cite[Section 7]{Qd:P} with the same small-norm estimates. All half factors for the present real fields are Hermitian. In the squared norm of $A$ each end list is then paired with its complex conjugate on the reflected copy. A pair of simultaneous factors has the form $C\otimes\overline C$ up to reflection, a Hermitian matrix. Summation of the ordered lists restores a single exponential with Hermitian exponent on the doubled segment. This includes the ordinary critical bonds from the critical lists. In the interior the two exponents are the given one and its reflected conjugate. Conjugation by the critical Perron vectors cancels against their squared integration density. Thus up to the same positive scalar in both norms, the squared norms are the doubled Gibbs trace without and with $O\otimes\overline O$ at one angle. Positivity of the Gibbs matrix proves \eqref{Qd:eq:reflect}. This proof works also for several disjoint measured segments with one joint insertion and the tensor product of the ordinary kernels.
+
+Let $a$ denote the product of the one-block scalar normalizations on the segment for a given continuation. We have $\|A/a\|_{\HS}\le C$ by the product estimate of \cite[Section 5]{Qd:Ring}, using the single-block bound for short products. Thus $\|A_O/a\|_{\HS}\le C$ for $\|O\|\le1$. The complementary long product with its own normalization differs in trace norm by $O(e^{-c r})$ from $u\otimes f$, with $u$ a right vector at the right end of the segment and $f$ a left functional at the left end. Consequently the trace ratio equals
+\[
+                 \frac{f A_O u}{f A u}+O(e^{-c r}).
+\]
+Indeed $f A u=a$ in the normalization $f(u_{\rm left})=1$. In two continuations with the same neighbouring blocks, the two end vectors and functionals differ by $O(e^{-cr})$, by the contraction argument of \cite[Section 5]{Qd:Ring}. Use the first normalization $a$ in both the numerator and the denominator before comparing. Both normalized kernels are bounded in norm by \eqref{Qd:eq:reflect}, and the denominator stays bounded below. This proves the comparison without the minimum. Only fields on and across the measured segment need be real. Small complex changes in the distant fields are allowed, since the same product bounds and boundary comparison hold there. Vary the exterior fields in the unit supremum direction of their difference. Cauchy's formula for the difference from the reading with the original exterior gives the extra factor in \eqref{Qd:eq:long}. Take local limits and use trace norm duality.
+
+For two segments use the joint version of \eqref{Qd:eq:reflect}, obtaining a uniform bound after division by both their scalar products of normalizations. Replace the intervening gap products by the rank-one terms, first on a large circle as in \cite[Lemma 5.2]{Qd:J}. The cost is $C e^{-cr}$ in the joint reading because the contraction is a trace against the tensor product of the two gap products with the interfaces permuted, and both errors are in trace norm. With rank-one gaps the reading factors on product matrices, so by linearity it agrees on every matrix with the product of the two boundary functionals. These are the individual marginals to error $C e^{-cr}$ in norm by the same argument. This proves \eqref{Qd:eq:split} for two intervals on taking the line limit. Split off the leftmost interval from the convex hull of the remaining ones and restrict the latter to their union. Iteration, using trace norm contractivity under restriction, proves the displayed estimate. For small gaps use the trivial bound two.
+\end{proof}
+
+
+\subsection{Distinguishing two profiles within a window}
+
+Use an interval $I$ of whole cells and write $I^{+r}$ for its enlargement by $r$ cells at either end, $I^{-r}$ for its contraction by the same amount (possibly empty). Put
+\[
+       d_I=\tfrac12\|\rho_h^I-\rho_k^I\|_1,\qquad
+       D_J^2=\sum_{j\in J}|h_j-k_j|^2,\qquad
+       b=\sup_j |h_j-k_j| .
+\]
+
+\begin{theorem}[Local tests]\label{Qd:thm:window}
+For any two bounded profiles on the line, uniformly over finite intervals and all sufficiently large $\beta$,
+\begin{align}
+ c e^{-C D_I^2}\ &\le\ 1-d_I\ \le\ C e^{-c D_I^2}, \label{Qd:eq:localerr}\\
+ c\min(1,D_{I^{-r}})-C b e^{-cr}
+        \ &\le\ d_I\ \le\ C\min(1,D_{I^{+r}})+C b e^{-cr}
+                    \qquad (r\ge0).                         \label{Qd:eq:local}
+\end{align}
+In particular asymptotically perfect discrimination on a sequence of intervals is equivalent to divergence of $D_I$. Vanishing of $d_I$ requires $D_{I^{-r}}\to0$ for every sequence $r\to\infty$. If $b\to0$ then $d_I\to0$ is equivalent to $D_I\to0$.
+
+For constant fields of difference $\delta$ in norm and $m=|I|$ sufficiently large, putting $D_0=\sqrt m\,\delta$ gives
+\begin{equation}\label{Qd:eq:const}
+       c\min(1,D_0)\le d_I\le C\min(1,D_0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of the bounds limiting discrimination]
+For the upper bound in \eqref{Qd:eq:local}, replace $k$ outside $I^{+r}$ by $h$, apply \cref{Qd:thm:distance} to this compact difference, and then \cref{Qd:lem:long}. For $r$ smaller than the fixed buffer needed for that lemma use the larger buffer, at extra cost $O(b)$.
+
+For the lower bound on $1-d_I$, use the same replacement $k'$ with a fixed buffer $r_0$ large enough to give $d_I(k',k)\le1/4$. On a large ring the relative entropy of $\rho_{k'}$ with respect to $\rho_h$ is at most $C(D_I^2+1)$, including the cost of the buffer. Here copy fields up to a distant seam with $k'=h$ on the whole complementary region. For any projection test on $I$ let $p$ be the probability of declaring $k$ under $h$ and $q$ the probability of declaring $h$ under $k$. Under $k'$ the probability $p'$ of declaring $k$ is at least $1-q-1/4$. The binary relative entropy bound on the ring, passed to the line, gives
+\begin{equation}\label{Qd:eq:testentropy}
+          p'\log(1/p)-\log 2\le C(D_I^2+1).
+\end{equation}
+If $q\ge1/4$ the error sum is already bounded below. Otherwise $p'\ge1/2$, giving $p+q\ge c e^{-C D_I^2}$. Minimize over tests. This use of the entropy of the modified preparation avoids any requirement that a small buffer error be smaller than the optimal error itself.
+
+Here is a finite-dimensional verification of the binary bound. For positive definite states $\rho,\sigma$ let $\Delta$ act on Hilbert--Schmidt space by $X\mapsto \sigma X\rho^{-1}$. It is positive definite and $\langle\sqrt\rho,-\log\Delta\,\sqrt\rho\rangle=D(\rho\Vert\sigma)$. Compress to the orthonormal pair $P_i\sqrt\rho/\sqrt{p_i}$ for the two nonzero outcome projections with $p_i=\tr\rho P_i$. The compression of $\Delta$ is diagonal with entries $(\tr\sigma P_i)/p_i$. For every $s>0$ the compression of $(\Delta+s)^{-1}$ dominates the inverse of the compression of $\Delta+s$, by restricting the supremum in the quadratic variational formula for an inverse. Integrating this inequality after subtracting $(1+s)^{-1}$ times the identity gives the corresponding inequality for $-\log$. Since $\sqrt\rho$ belongs to the compressed subspace, the binary relative entropy is a lower bound. Dropping the second nonnegative cross-entropy term and bounding binary entropy by $\log 2$ proves \eqref{Qd:eq:testentropy}. Trivial tests and passage to limits follow directly or by lower semicontinuity.
+\end{proof}
+
+\begin{proof}[Proof of the bounds providing a measurement]
+For the upper bound on $1-d_I$, discard a fixed number of cells at each end so that the bounded measurements fit inside $I$. Denote the remaining interval by $J$. Apply \eqref{Qd:eq:gap} to the difference restricted to $J$ and replace the exterior by the true one, as in the infinite-distance case of \cref{Qd:thm:distance}. This costs $O(1)$ in the unnormalized sum and $D_J^2\ge D_I^2-O(1)$. Thus for $D_I$ larger than a fixed constant we can apply \cref{Qd:prop:mean} with $D_0=D_J$. For smaller $D_I$ increase the constant in \eqref{Qd:eq:localerr}.
+
+The small-signal lower bound in \eqref{Qd:eq:local} needs a more local argument since the sum could be smaller than the cost at the ends. Write
+\[
+       \delta_i=h_i-k_i,\qquad y_i=o_i(h)-o_i(k),\qquad
+       y=A\delta,\quad
+       A=\int_0^1 \partial o(k+t\delta)\dd t.
+\]
+The kernel of $A$ has exponential tails, so this equation holds also for bounded differences by truncation and locality. Moreover $\|A\|_{2\to2}\le C$ and $\Re (u,Au)\ge c\|u\|_2^2$ by \cref{Qd:lem:bounded,Qd:thm:susc}. It has an inverse with
+\begin{equation}\label{Qd:eq:inverse}
+                      |(A^{-1})_{ij}|\le C e^{-c|i-j|}.
+\end{equation}
+Indeed $I-\tau A$ is a strict contraction on square-summable sequences for sufficiently small fixed $\tau>0$. Conjugating by the weight $\exp(\lambda\min(|i-j|,N))$ in row $i$, for a fixed centre $j$, changes $A$ by $O(\lambda)$ in operator norm by summing its exponential tails. The inverse of the conjugate therefore stays bounded for small fixed $\lambda$. Apply it to the unit vectors at $j$ and let $N\to\infty$. Both inverse identities extend to bounded sequences by absolute summation. In particular $\|y\|_\infty\le Cb$ and
+\begin{equation}\label{Qd:eq:inner}
+             D_{I^{-r}}\le C\|y\|_{\ell^2(I^{-\lfloor r/2\rfloor})}
+                               +C b e^{-cr}
+\end{equation}
+by summing the exponential tails from both ends.
+
+We record a localized form of \eqref{Qd:eq:remainder}. For a measurement supported on cells indexed by a subset of an interval $K$ as in \cref{Qd:lem:concentrate}, define
+\[
+            B_K=\sup_j e^{-\lambda\,\dist(j,K)}|y_j|.
+\]
+For sufficiently small fixed $\lambda>0$ one has
+\begin{equation}\label{Qd:eq:localrem}
+                   |R_h(z)-R_k(z)|\le C |z|^2 B_K .
+\end{equation}
+In fact \eqref{Qd:eq:inverse} gives $|\delta_j|\le C B_K e^{\lambda\dist(j,K)}$. Each entry $i,l$ of the logarithmic Hessian in the independent insertion variables in \cref{Qd:lem:concentrate} has derivative in a preparing coordinate at $j$ bounded by
+\[
+                   C e^{-c(|i-l|+|i-j|)} .
+\]
+To obtain this bound first differentiate the estimate decaying in $|i-l|$ by Cauchy's formula. Alternatively use locality of the first logarithmic derivative at $i$ under changes at $j$, with the same complex insertion variables, then differentiate in $z_l$ and the coordinate at $j$. This gives decay in $|i-j|$. Take the geometric mean. Integrating along the field segment and summing over $j$ gives $C B_K e^{-c|i-l|}$ for $i,l\in K$ after decreasing exponents. Integrating twice in the weighted insertion variables proves \eqref{Qd:eq:localrem}.
+
+Let $s$ be fixed large enough that all the measurements indexed by $J=I^{-s}$ fit. It suffices to consider $r\ge 2s+4$ and $I^{-r}$ nonempty, since for smaller $r$ we can increase it to $2s+4$ at cost $C b$ in the norm. Put $R=\lfloor r/2\rfloor-s$ and $W_j=\|y\|_{\ell^2(J^{-j})}$ for $0\le j\le R$. If $W_R\le b e^{-\lambda R}$, \eqref{Qd:eq:inner} already suffices. Otherwise choose $k_*$ maximizing $e^{\lambda j} W_j$ on this range. Write $K=J^{-k_*}$ and $W=W_{k_*}$. Then $W\ge W_R$ and $B_K\le C W$. Indeed, for points in $J$ at distance $d$ from $K$ use $W_{k_*-d}\le e^{\lambda d}W$. For points outside $J$ use $b\le e^{\lambda k_*}W$ by the maximum property and the strict inequality for $W_R$.
+
+Choose a separated class contributing at least a fixed fraction of $W^2$ and use $v_i=y_i/W$ there. The mean gap is between $c W$ and $W$, and $W\max |v_i|\le C$. The proof of \cref{Qd:prop:mean} applies with $D_0=W$, using \eqref{Qd:eq:localrem} in place of \eqref{Qd:eq:remainder}. Thus $d_I\ge c\min(1,W)$, proving the remaining lower bound by \eqref{Qd:eq:inner}.
+
+The assertions for sequences follow by taking first fixed large buffers and then letting them grow, using the uniform boundedness of fields. For constant fields take a sufficiently large fixed buffer in \eqref{Qd:eq:local}. If $D_0\le1$ the subtracted error is at most $C D_0 e^{-cr}/\sqrt m$, and otherwise it is at most $2CM e^{-cr}$. Increasing the buffer and then the minimum length proves \eqref{Qd:eq:const}.
+\end{proof}
+
+
+\subsection{After release or a common drive}
+
+\begin{corollary}\label{Qd:cor:driven}
+Evolve the two line states by the same time-dependent interactions of uniformly bounded range and strength for physical duration at most $T\beta$ with fixed $T$. All conclusions of \cref{Qd:thm:window} hold for the resulting trace distance on $I$, with constants now depending also on these bounds. They hold for either sign of time.
+\end{corollary}
+\begin{proof}
+By finite propagation \cite{Qd:LR}, any final norm-one matrix on $I$ can be evolved back with the dynamics restricted to $I^{+j}$ at operator norm cost
+\begin{equation}\label{Qd:eq:LR}
+                      C e^{-a\ell j},\qquad j\ge j_0(T).
+\end{equation}
+Here $j_0$ absorbs the time and fixed interaction range. The bound is independent of the length of $I$. In the commutator estimate against a term at either cut the sum of the decaying factors over the interval is bounded by a geometric series from that end. Integrating over the omitted cut terms gives \eqref{Qd:eq:LR}, uniformly also for a drive by taking norms before integrating each ordered product. The same bound holds for the inverse evolution.
+
+Write $d_I(t)$ for the final distance. Approximate at radius $r\ge j_0$, and telescope the remaining corrections at radii $j+1$, $j\ge r$. Thus
+\[
+        d_I(t)\le d_{I^{+r}}+C\sum_{j\ge r} e^{-a\ell j}d_{I^{+(j+1)}} .
+\]
+Use \eqref{Qd:eq:local} with a fixed buffer on the right. The field norm on the enlarged interval with this buffer is at most $D_{I^{+r}}+C\sqrt{1+j-r}\, b$. To obtain the upper bound of \eqref{Qd:eq:local} with buffer $r$, start the telescope at $\lfloor r/2\rfloor$ and use the other half as the buffer in the first term. For $r$ large this gives exactly the asserted bound after adjusting the exponent. Smaller buffers cost $O(b)$ as before.
+
+In the reverse direction use the same telescoping estimate from $I^{-\lfloor r/2\rfloor}$ at time zero back to the final time, with starting radius $\lfloor r/2\rfloor$. Bound the tail by the upper bound just proved, using a fixed buffer. This gives for large $r$
+\[
+        d_{I^{-\lfloor r/2\rfloor}}
+              \le d_I(t)+C e^{-cr}\big(\min(1,D_{I^{-r}})+b\big),
+\]
+since the extra norm from $O(r+j+1)$ cells is at most $C\sqrt{r+j+1}\,b$. Apply the lower bound in \eqref{Qd:eq:local} to the left with the remaining buffer. Increasing the minimum $r$ allows absorption into its positive term, proving the second assertion of \eqref{Qd:eq:local} needed here.
+
+For the exponential bounds it suffices to use \eqref{Qd:eq:LR} once in each direction,
+\[
+          d_{I^{-j}}-C e^{-a\ell j}\le d_I(t)
+                      \le d_{I^{+j}}+C e^{-a\ell j}.
+\]
+Choose $j=j_0+\lceil\eta D_I^2\rceil$ with $\eta>0$ small enough that $8M^2\eta<1/2$. The enlarged squared norm is at most $C+2D_I^2$ and the contracted one is at least $D_I^2/2-C$, also if the latter interval is empty. The error is smaller than half the resulting exponential lower bound on $1-d_I(t)$ once $\ell$ is sufficiently large. This proves \eqref{Qd:eq:localerr}. The remaining statements follow as before.
+\end{proof}
+
+
+\section{Which microscopic controls are distinguishable?}\label{Qd:sec:choice}
+
+The proof suggests two possible limitations. We used the continuum susceptibility of one critical point, and we took fields constant throughout a cell. We now remove both restrictions. There is a precise condition on the family of allowed controls. It can fail even with one highly localized magnet per cell, since magnets in two different cells can approach the same point.
+
+\subsection{Independent critical chains with a coupled preparation}
+
+Take a fixed finite number of critical Potts chains with $q=2,3,4$, possibly different in different layers. The reference Hamiltonian is their sum, with each multiplied by a fixed positive speed factor. Allow any integer cell size $\ell$ comparable to $\beta$. For each layer use its own orthonormal basis of centred colour functions, and optionally its bond $B=q\one_{\{c_0=c_1\}}-1$. The normalization $w(\ell)$ of a spin or bond is the square root of its connected plane pair at separation $\ell$. The comparison bounds are $w(\ell)\asymp p_\ell$ for a spin and $w(\ell)\asymp D_\ell$ for a bond in the notation of \cite{Qd:U,Qd:B}. For a mark in the layer use an upper ratio exponent $d>0$ such that
+\begin{equation}\label{Qd:eq:ratio}
+          w(l)/w(\ell)\le C(\ell/l)^d,\qquad 1\le l\le\ell ,
+\end{equation}
+modifying bounded scales by a fixed positive convention if needed. These are single-chain bounds. Every spin has such an exponent $d<1/2$ by \cite[Section 3]{Qd:U}. One can take $d>2/15$ for a three-state spin and $d>4/5$ for its bond by \cite{Qd:A}. For the four-state bond and spin, the planar input specified in \cite[Section 4]{Qd:OPE} gives \eqref{Qd:eq:ratio} with $d>1/2$ and $d>1/8$ respectively. The arguments below use only the ratio bounds selected for the experiment. We do not include an Ising bond among the controls.
+
+A component $a$ specifies a nonempty subset of the layers and one of the indicated marks in each of them. Write $d_a$ for the sum of their exponents. Use the product of those marks at the same site $j$, with each factor first centred by its \emph{unperturbed thermal mean on the line} and divided by its own $w(\ell)$. Denote this product by $G_{a,j}$. We allow any fixed finite list of distinct such components. In particular the preparation can couple the layers at finite scaled strength. We also allow a factor to be replaced by a fixed local Hermitian matrix with the same calibration, using its own thermal centring. For an energy factor take a permutation-invariant matrix. As before, the calibrations in one layer are those of \cite[Section 6]{Qd:P}. A fixed finite linear combination of products can be treated by collecting the corresponding components.
+
+A control in cell $i$ is specified by real signed atomic measures on its lattice sites, using coordinates $x=j/\ell-i\in[0,1)$. Write the corresponding coordinate matrices as
+\begin{equation}\label{Qd:eq:profiles}
+      X_{i\alpha}=\sum_{a,j}\mu_{i\alpha a}(\{j/\ell-i\})G_{a,j},
+                  \qquad 1\le\alpha\le p ,
+\end{equation}
+where $j$ is in cell $i$ and $p$ is fixed. The measures can vary with every index, with the size and with the temperature, subject to
+\begin{equation}\label{Qd:eq:frost}
+ |\mu_{i\alpha a}|([0,1])\le C,\quad
+ |\mu_{i\alpha a}|([x-u,x+u])\le C u^{s_a}
+   \quad(\ell^{-1}\le u\le1),\qquad
+         0\le s_a\le1,\quad 2d_a<1+s_a.
+\end{equation}
+Use these $X_i$ in \eqref{Qd:eq:gibbs} with bounded $p$-vectors $h_i$. Coefficients in this formula are real. In a comparison the two preparations use the same control matrices. We permit a finite choice of microscopic representatives for each component, even within a cell, by imposing \eqref{Qd:eq:frost} on the separate measures before collecting them with the same calibration.
+
+\subsection{A necessary and sufficient condition}
+
+Consider any family of these arrays on the line or on rings. For rings extend each array periodically. Take all limits obtained as $\ell\to\infty$ and, on rings, $m\to\infty$, allowing an arbitrary cell to be shifted to the origin before taking the limit. Use weak convergence in each fixed cell on the \emph{closed} interval $[0,1]$. Subsequences exist by the uniform variation bound. Denote a limit by $\mu^*$. Let $\tau_i$ translate a measure by $i$ into the whole line.
+
+We use the condition
+\begin{equation}\label{Qd:eq:criterion}
+ \begin{split}
+ &\text{For every such limit and every bounded real sequence }u_i\in\R^p,\\
+ &\qquad \sum_{i,\alpha} u_{i\alpha}\tau_i\mu^*_{i\alpha a}=0
+            \ \text{for all }a\quad\Longrightarrow\quad u=0 .
+ \end{split}
+\end{equation}
+Equality of measures is on compactly supported tests. In particular masses reaching opposite sides of a common cell boundary must be combined. Only the calibrated components appear in this condition.
+
+\begin{theorem}[Distinguishable controls]\label{Qd:thm:criterion}
+Fix $M>0$. For the indicated family the following assertions are equivalent.
+\begin{enumerate}
+\item Condition \eqref{Qd:eq:criterion} holds.
+\item For all sufficiently large $\ell$ and, on rings, $m$, uniformly on the family, the susceptibility satisfies \eqref{Qd:eq:hess} for all $|h_i|\le M$. On the line use finite directions.
+\item For bounded preparations in the family the distance satisfies both \eqref{Qd:eq:small} and \eqref{Qd:eq:large}, with constants uniform for the same sizes.
+\item Whenever two such preparations have $d\to0$ as the sizes tend to infinity, one has $D\to0$.
+\end{enumerate}
+When these hold, \cref{Qd:thm:window,Qd:cor:driven} hold on the line with the same choice of coordinates. For constant $h,k$ one has \eqref{Qd:eq:const} even for varying control shapes. If \eqref{Qd:eq:criterion} fails, there are bounded preparations with $D$ fixed and positive, differing only on finitely many cells at each size, yet with $d\to0$. Both the loss of distinguishability and the positive conclusions allow any common reversible evolution for global tests.
+\end{theorem}
+
+For example, with a fixed gap between the allowed supports and the cell boundaries, linear independence of the $p$ columns as vector measures in each limiting cell suffices and is necessary. The same statement holds without such a gap when all $s_a>0$, since the limits have no atoms. Thus one can choose several different spin magnets per thermal length whose shapes vary from one location to the next. Distinct point magnets remaining separated within each cell are allowed for each single spin. In contrast two magnets coupled to the same component at the last site of one cell and the first of the next can cancel with opposite strengths. Another failure is one control per cell with weights $+1,-1$ at its two ends. Its limiting translates cancel for a constant sequence of coefficients, even though no finite set of the limiting translates is linearly dependent.
+
+\subsection{Local bounds for the general controls}
+
+We check the inputs to the earlier proof apart from the reference lower bound. We will also use a convenient reflection-symmetric diagonal representative. When a product contains both spin and energy factors, keep all its bonds at $(j,j+1)$ and average the product of all its spins at $j$ with the product at $j+1$. In a pure spin product one can keep the site $j$ alone. This convention ensures that every mark depends on either one site path or a symmetric pair of adjacent site paths. Denote the representative by $G^0_{a,j}$. The representative of a single spin or a single energy is as before, up to the stated scalar centring.
+
+In a single layer the conditioned expectation in a box of physical radius $l\le c\ell$ of a ground-centred local mark before normalization is bounded in absolute value by $Cw(l)$. Its difference from the calibrated mark has the bound $Cl^{-\kappa}w(l)$, for some $\kappa>0$, by \cite[Section 6]{Qd:P} and its single-mark inputs. These estimates include changing the anchor of a spin by one site, since the calibration is unchanged. They persist for thermal centring by taking the same box estimates at a small fixed multiple of $\ell$ on the unperturbed cylinder. The bounds on the norms of the entrywise absolute value matrices at microscopic scale are immediate. The estimates apply at layer inverse temperatures proportional to $\beta$ by the fixed speed assumption.
+
+For the product, the conditioned expectations at zero perturbation factor over layers. By \eqref{Qd:eq:ratio} their normalized product is bounded by $C(l/\ell)^{-d_a}$. A replacement by the difference from $G^0_{a,j}$ gains $l^{-\kappa}$ by telescoping, with $\kappa$ decreased so that $2(d_a+\kappa)<1+s_a$. These are exactly the hypotheses of the one-box argument of \cite[Section 5]{Qd:P}. They give the equal-gap thermal bounds with exponent strictly less than $1/2$ and a power gain in $\ell$ for a replacement. In particular the relative partition functions in \eqref{Qd:eq:exp} are bounded on any fixed interval of cells at every fixed strength, since only the sum of variations and the bounds \eqref{Qd:eq:frost} are used. Here and below \eqref{Qd:eq:exp} is for the diagonal representatives.
+
+For the spatial blocks the critical transfer is the tensor product of the individual ones, so \eqref{Qd:eq:mix}, the single-cell comparison of kernels and the fixed-aspect trace bounds all persist. In choosing block cuts use the averaging procedure of \cite[Section 7]{Qd:P}. For any one of our measures the sum over candidate cuts of its absolute mass crossing them is at most a fixed multiple of its variation, by finite range. Only boundedly many controls meet a cut window. Hence the total crossing mass is $O(1/\ell)$ at a suitable common cut, even for point magnets. The cost of paired additional factors at this cut is $O(\ell^{d_a-1})$ per component, tending to zero by \eqref{Qd:eq:frost}. All other block estimates in \cref{Qd:lem:analytic} use only the thermal bounds just proved, including the small power for replacement errors. The positivity for the reference product is positivity of the exponential of the real joint potential of all layers on the diagonal paths. In particular the conclusions of \cref{Qd:lem:analytic,Qd:lem:bounded,Qd:lem:concentrate,Qd:lem:long} hold with these choices. In \cref{Qd:lem:bounded} the pulse for a given cell now uses that cell's own control, with identical support and norm bounds across cells. The projection onto a separated class in \cref{Qd:lem:concentrate} uses the same cut windows, with the block widths enlarged by fixed factors to leave room for the choice of cuts.
+
+The conditional law in Section~\ref{Qd:sec:cuts} can be cut at a site in all layers at once. Even the symmetrized marks assigned to a cell use at most the first site of the next one. Thus that argument will apply once we have a uniform lower bound on the reference line variance of every finite block, using the actual cell shapes. For rings we use these shapes periodically on the reference line.
+
+
+\subsection{A lower bound from spatial transfer}
+
+At the unperturbed preparation let $Z_a(j)$ be the time average over the thermal circle of the diagonal mark $G^0_{a,j}$. The variables have mean zero. The cross covariances between different components vanish at every separation. Indeed in a layer where they differ, either only one is present, the two spin functions are orthogonal, or a spin is paired with an invariant bond. Independence of layers, colour symmetry and thermal centring give zero in each case. Write
+\[
+       C_a(r)=\E_* Z_a(j)Z_a(j+r),\qquad
+       \widehat C_a(\theta)=\sum_{r\in\Z} C_a(r)e^{ir\theta}.
+\]
+
+\begin{lemma}\label{Qd:lem:symbol}
+Uniformly over the reference models and sizes described above, with the finite layer choices and speed bounds fixed,
+\begin{equation}\label{Qd:eq:symbol}
+            \widehat C_a(\theta)\ge\frac{c\ell}{1+\ell^2\theta^2}
+                         \qquad (|\theta|\le\pi/2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider the spatial transfer by one site on the product of the path spaces at the reference preparation. It is reversible and positive semidefinite by \cite[Section 4]{Qd:U}. On the orthogonal complement of constants its spectrum is in $[0,1-c/\ell]$, by \eqref{Qd:eq:mix} applied at $\ell$ sites. For a mark on a site we have its usual covariance expansion in powers of this transfer. For a mark on an edge, condition on the end path at the right of the first edge and the one at the left of the second. By symmetry of the edge mark the two conditional mean functions are identical. Both cases thus give a positive measure $\nu$ supported in $[0,1-c/\ell]$ with
+\begin{equation}\label{Qd:eq:mom}
+                     C_a(r)=\int \lambda^{r-1}\dd\nu(\lambda)
+                               \quad(r\ge1).
+\end{equation}
+For a site mark multiply its spectral measure by $\lambda$. All moments are finite at fixed lattice size and temperature. The Fourier series converges absolutely there and is nonnegative by the covariance identity applied to long waves on finite intervals. Thus, subtracting its value at $\pi$,
+\begin{align}
+ \widehat C_a(\theta)&\ge\widehat C_a(\theta)-\widehat C_a(\pi)\notag\\
+   &=2\int\frac{(1+\cos\theta)(1-\lambda)}
+               {(1+\lambda)(1-2\lambda\cos\theta+\lambda^2)}\dd\nu(\lambda).
+                                                          \label{Qd:eq:sub}
+\end{align}
+This subtraction allows even a very large or poorly controlled variance on a single edge.
+
+There is a fixed small $\delta>0$ for which
+\begin{equation}\label{Qd:eq:markedlower}
+                    C_a(\lfloor\delta\ell\rfloor)\ge c_\delta>0 .
+\end{equation}
+For a single spin the pair before normalization is the thermal connection probability. At the specified separation and time difference at most a sufficiently small fixed fraction of the thermal period, this is bounded below by $c_\delta w(\ell)^2$. In an embedded box, require the two arms to surrounding circuits in disjoint boxes of proportional size and crossings of a fixed number of rectangles joining them. Buffered comparison and positive association give the bound, as in \cite[Section 3]{Qd:U}. The argument allows displacing the spatial endpoints by one site. For an energy factor the same conclusion for the connected bond pair follows from the plane comparison and displacement estimate in \cite[Section 6, equations (6.5)--(6.6)]{Qd:D}, using \cite[Theorem 10.2]{Qd:B}. There the lower bound is obtained at a small fixed fraction of the circumference by comparison with the equal-time plane pair, and persists on an interval of angles about zero. Choose the fraction sufficiently small in every layer. At all other angles the connected bond pairs are nonnegative by the colour connection identity of \cite[Section 10]{Qd:B}, and the spin pairs are nonnegative as well. Multiply the individual bounds and integrate over time differences, using the common interval of positive length and the positive average in the definition of $G^0$.
+
+For $|\theta|\le\pi/2$ set $u=\ell(1-\lambda)\ge c>0$. The integrand in \eqref{Qd:eq:sub} is bounded below by
+\[
+   c\ell\frac{u}{u^2+\ell^2\theta^2}
+   \ge \frac{c\ell}{1+\ell^2\theta^2}\frac{u}{1+u^2}
+   \ge \frac{c_\delta\ell}{1+\ell^2\theta^2}
+                         \lambda^{\lfloor\delta\ell\rfloor-1}.
+\]
+For the last step use $\lfloor\delta\ell\rfloor-1\ge\delta\ell/2$. This proves \eqref{Qd:eq:symbol} by \eqref{Qd:eq:mom} and \eqref{Qd:eq:markedlower}.
+\end{proof}
+
+\begin{lemma}[From a weak limit to a uniform lower bound]\label{Qd:lem:localized}
+Under \eqref{Qd:eq:criterion} there is a common $c>0$ such that every finite linear combination of the diagonal controls on the reference line has time-average variance at least $c\|u\|_2^2$, for all sufficiently large sizes. Here $u$ is its array of coefficients and periodic shapes are unwrapped on the line.
+\end{lemma}
+\begin{proof}
+Denote this variance by $Q(u)$, using the symmetric matrix $A$ of the quadratic form. By \eqref{Qd:eq:decay}, $|A_{ij}|\le C e^{-c|i-j|}$ in cell blocks. Suppose there is a sequence of sizes tending to infinity and finitely supported unit vectors with $Q(u)\to0$. Choose integers $L\to\infty$ slowly enough that $L\le\ell$ and $Q(u)\le L^{-2}$. Localize by the translates of $w_L(x)=\max(0,1-|x|/L)$. The square norms of $w_L(\cdot-k)u$, summed over $k\in\Z$, add up to $a_L=\sum_j w_L(j)^2\asymp L$. Their variances add up to
+\[
+  a_L Q(u)-\tfrac12\sum_{i,j} u_i^\mathsf{T} A_{ij} u_j
+                   \sum_k\big(w_L(i-k)-w_L(j-k)\big)^2
+       \le a_L Q(u)+C/L .
+\]
+Indeed the inner sum is at most $C|i-j|^2/L$ by telescoping nearest-neighbour differences in square norm. Use the exponential tails of $A$ and $2|u_i||u_j|\le |u_i|^2+|u_j|^2$. Some nonzero localized vector has variance at most $C/L^2$ times its squared norm. Normalize it to have maximum cell norm one and shift a maximizing cell to zero. The resulting array $v$ satisfies $|v_0|=1$, $|v_i|\le1$, has at most $2L+1$ nonzero entries and obeys $Q(v)\le C/L$.
+
+For each component write $f_j$ for the combined weights in that component at site $j$ with coefficients $v$. By orthogonality, Parseval and \cref{Qd:lem:symbol}, with $\widehat f(\theta)=\sum_j f_j e^{ij\theta}$,
+\begin{equation}\label{Qd:eq:weak}
+    \int_{-\pi/2}^{\pi/2}\frac{\ell}{1+\ell^2\theta^2}
+                      |\widehat f(\theta)|^2\dd\theta\le C Q(v).
+\end{equation}
+If $\phi$ is a fixed smooth compactly supported test and $g_j=\phi(j/\ell)$, then
+\[
+  \int_{-\pi}^{\pi}\frac{1+\ell^2\theta^2}{\ell}
+                   |\widehat g(\theta)|^2\dd\theta\le C_\phi.
+\]
+This follows by Parseval for $g$ and its first differences, since $|\theta|\le C|e^{i\theta}-1|$ on this interval. For $|\theta|\ge\pi/2$ its transform is $O_{\phi,N}(\ell^{1-N})$ for every $N$ by $N$ summations by parts. As $\sum_j|f_j|\le C L$, \eqref{Qd:eq:weak} implies $\sum_j f_j g_j\to0$. Extract all the cellwise weak limits and a pointwise limit $v^*$ along a subsequence. Each component therefore gives the zero measure in \eqref{Qd:eq:criterion}. But $|v^*_0|=1$, a contradiction.
+\end{proof}
+
+By \cref{Qd:lem:localized}, the proof in Section~\ref{Qd:sec:cuts} applies to any block in any of the arrays. In the comparison of marginal densities one may use different measures and matrices in each cell since all estimates are uniform. This proves item 2 of \cref{Qd:thm:criterion} from item 1. On the line one may either cut at infinity in the product proof or use rings reproducing a growing interval. In the latter argument use just blocks meeting the finite support of the direction in the variance lower bound. Their reference laws and shapes are unchanged. All the remaining estimates in Sections~\ref{Qd:sec:measure} and~\ref{Qd:sec:region} use only the local bounds already verified and the susceptibility bound. This gives items 3 and 4, and the interval conclusions. For use on the line with a compact difference, the relative entropy upper bound on approximating rings requires only the uniform upper susceptibility bound. There is no need for \eqref{Qd:eq:criterion} on the artificial seam.
+
+
+\subsection{Failure of separation}
+
+\begin{lemma}\label{Qd:lem:weakzero}
+In a fixed finite interval of cells, suppose for each component the combined signed measure of a diagonal preparation converges weakly to zero, with uniform bounds \eqref{Qd:eq:frost}. Then its centred time average under the reference line law tends to zero in $L^2$. The same holds on rings whose numbers of cells tend to infinity.
+\end{lemma}
+\begin{proof}
+Compare to an even ring of $2K\ell$ sites containing the interval with buffer at least $K\ell/2$, for $K$ sufficiently large. The error in the variance is $O(e^{-cK})$ by \cref{Qd:lem:analytic}, using a derivative in the compact preparation. This works on the line or on an original ring of size tending to infinity in cells. At fixed $K$ the two-point functions on this comparison ring are uniformly equicontinuous in scaled spatial positions at time separations bounded away from zero on the circle. In detail, write $D_0=\beta(H-E_0)$ for its nonnegative unperturbed Hamiltonian in thermal units and $S$ for a simultaneous one-site translation. The momentum bound of \hyperref[thm:ring]{Chapter~L, Theorem~2.1} in each layer implies
+\[
+             \|(S^r-1)e^{-tD_0}\|\le C_{K,t}|r|/\ell
+                             \qquad(t>0),
+\]
+by telescoping the powers and using $|S-1|$ bounded by $C_K(1+D_0)/\ell$ in the joint eigenbasis. Every normalized point mark between two positive fixed fractions of the heat has bounded norm by the single-mark box estimate conditional on the two time slices, using positivity of the unperturbed kernel to bound the matrix norm. Also $\tr e^{-tD_0}$ is bounded by \cite[Lemma 4.1]{Qd:U}. Split the two gaps to apply these bounds to the change of a translated mark. This proves the required equicontinuity.
+
+For one component the pair at spatial separation $r$ and circular time distance $t$ is bounded by
+\[
+                C(\ell^{-1}+|r|/\ell+t)^{-2d_a}
+\]
+on the fixed interval, by two disjoint boxes and the bare bounds at microscopic distances. The integrated contribution from $|r|/\ell+t\le\epsilon$ is at most $C\epsilon^{1+s_a-2d_a}$ for $\ell\epsilon\ge1$, by summing dyadic shells down to $\ell^{-1}$ with \eqref{Qd:eq:frost}. Thus for that component the time separations below $\delta$ contribute at most $C\epsilon^{1+s_a-2d_a}+C\delta\epsilon^{-2d_a}$ in absolute value. On the remaining time interval the weakly zero signed measures give a vanishing integral by equicontinuity and bounded variation, using compactness of the spatial tests in the uniform norm. The subtracted mean also tends to zero since each mean is constant in space and bounded at fixed $K$. Let first the size tend to infinity and then $\delta,\epsilon$ tend to zero in this order. Cauchy--Schwarz controls the variance of the sum of the finitely many components, without needing orthogonality on the comparison ring. Finally let $K\to\infty$.
+\end{proof}
+
+
+\begin{proof}[Completion of the proof of \cref{Qd:thm:criterion}]
+Suppose \eqref{Qd:eq:criterion} fails. Choose a violating limit and normalize its sequence $u$ so $\sup |u_i|\le1$ and $|u_0|\ge1/2$ after a shift and rescaling. Fix a positive $D_*\le M/4$. For the cutoff $w_L$ used above, take
+\[
+      h_i=c_L w_L(i)u_i,\qquad k_i=0,\qquad
+            c_L=\frac{D_*}{\|w_L u\|_2}\le 2D_* .
+\]
+Work at sizes on the defining subsequence, first with $L$ fixed, copying these coefficients into the chosen window. They satisfy $D=D_*$. For a ring take $m>4L+4$. Use the diagonal representatives first. Split the perturbation in the path exponent by writing the weight of a mark at the absolute scaled position $x$ in cell $i$ as
+\[
+          c_L w_L(x)u_i+c_L\big(w_L(i)-w_L(x)\big)u_i.
+\]
+Denote the corresponding time averages by $U,V$ respectively. The signed measures for $U$ converge weakly to zero, since in the limiting cancellation the continuous cutoff has the same value for all contributions at $x$. By \cref{Qd:lem:weakzero}, $\Var_* U=o(1)$ at fixed $L$, also using the unperturbed ring measure when appropriate. All exponential moments of $|U|+|V|$ are bounded at fixed $L$ by \eqref{Qd:eq:exp}. Hence, after subtracting the reference mean from $U$, adding it to $V$ changes the relative partition function and its first two derivatives along the simultaneous tilt by $o(1)$ uniformly for tilt in $[0,1]$. This follows from Cauchy--Schwarz with one factor $|U-\E_*U|$ and a bounded exponential moment for the rest. One can centre $V$ as well, so the denominator is at least one by Jensen.
+
+The remaining $V$ is a field of size $O(1/L)$ per cell on $O(L)$ cells with the same measure bounds after extracting this factor, by the Lipschitz bound on $w_L$. The upper susceptibility estimate therefore bounds the second derivative of the log partition function by $C/L$ along this tilt. It follows that the full direction has reference variance at most $C/L+o(1)$, and that the relative entropy between the tilted state and the unperturbed one on a ring has the same upper bound by integration. For a line preparation use this bound first on arbitrarily large rings containing the compact perturbation and then use \eqref{Qd:eq:purify} and restriction. All comparison errors at fixed $L$ can be made uniform over these rings when their lengths tend to infinity in cells, by \cref{Qd:lem:weakzero} and the uniform moment estimates.
+
+For the general representatives the log partition Hessian in the original coordinates differs by $o(1)$ in operator norm from the diagonal one along the entire segment, by \cref{Qd:lem:analytic} and the replacement estimates already verified. Thus the same bound on its directional second derivative applies before integration. Let $L$ increase sufficiently slowly with the sizes, keeping all $o(1)$ errors tending to zero. This contradicts items 2 and 4 simultaneously, and proves the final assertion. Conversely item 2 gives the measurement and entropy proof of item 3 directly, and item 3 implies item 4. All implications are proved.
+\end{proof}
+
+The profile condition is a test on the preparation controls. Subsequent common dynamics preserves the global information, but it can change which local measurements recover it. The time bound in \cref{Qd:cor:driven} ensures that this issue costs only a bounded change of window in thermal units. At longer times, measurements in a fixed region need not have this property.
+
+\begin{thebibliography}{99}
+\bibitem{Qd:J} \hyperref[chap:inverse-quench]{Chapter~J, \emph{Inferring a thermal preparation from local means}}.
+\bibitem{Qd:P} \hyperref[chap:thermal-protocols]{Chapter~P, \emph{Finite thermal protocols and equilibrium correlations}}.
+\bibitem{Qd:Ring} \hyperref[chap:potts-thermal]{Chapter~Ring, \emph{Changing the lattice angles and the thermal preparation}} in \emph{Potts models}.
+\bibitem{Qd:U} \hyperref[chap:quench-universality]{Chapter~U, \emph{Calibration of local fields and loss from cold states}}.
+\bibitem{Qd:V} \hyperref[chap:potts-fields]{Chapter~V, \emph{The complete spin and energy matrices at three colours}} in \emph{Potts models}.
+\bibitem{Qd:A} \hyperref[chap:potts-amplitudes]{Chapter~A, \emph{Lattice amplitudes for the three-state spin and bond}} in \emph{Potts models}.
+\bibitem{Qd:LR} E.~H.~Lieb and D.~W.~Robinson, \emph{The finite group velocity of quantum spin systems}, Commun.\ Math.\ Phys.\ \textbf{28} (1972), 251--257.
+\bibitem{Qd:D} \hyperref[chap:potts-energy]{Chapter~D, \emph{Energy measurements and their relaxation in the three-state chain}} in \emph{Potts models}.
+\bibitem{Qd:OPE} \hyperref[chap:potts-pairs]{Chapter~OPE, \emph{Mixed fields and the response to a magnetic preparation}} in \emph{Potts models}.
+\bibitem{Qd:B} \hyperref[chap:potts-boundaries]{Chapter~B, \emph{The leading effect of a distant boundary}} in \emph{Potts models}.
+\end{thebibliography}

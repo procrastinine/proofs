@@ -1,0 +1,332 @@
+\chapter{What remains of a qubit?}\label{sec:intro}
+
+Entangle a qubit with a quantum memory. Put the qubit aside.
+While the memory evolves, measure some of its sites and write
+down the results. Someone with the record can update the state
+of the untouched qubit. When that state becomes pure, the memory
+has lost all its entanglement with the qubit. How long does this take?
+
+\section{Two answers in the same experiment}
+
+Suppose the conditional state of this reference qubit has eigenvalues
+$1-x$ and $x$, with $0\le x\le 1/2$. The two numbers
+\[
+ \one_{\{x>0\}},\qquad
+ h_2(x)=-x\log_2 x-(1-x)\log_2(1-x)
+\]
+both measure entanglement in bits. They agree at $0$ and $1/2$.
+Between these values, the first asks whether any entanglement
+remains. The second, the von Neumann entropy, measures how much.
+
+A single measurement shows how far apart the answers can be.
+Start with a Bell pair. On the memory qubit use a measurement
+with matrices $\diag(1,a)$ and $\diag(0,\sqrt{1-a^2})$, where
+$0<a<1$. On observing the first outcome $k$ times in succession,
+the two amplitudes have ratio $a^k$. The record has probability
+$(1+a^{2k})/2$, and the smaller eigenvalue is $a^{2k}/(1+a^{2k})$.
+For $a=1/2$ the first test continues to give one bit in every column.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Number of outcomes $k$ & 0 & 1 & 3 & 6 \\
+\midrule
+Smaller eigenvalue & $1/2$ & $1/5$ & $1/65$ & $1/4097$ \\
+Entropy in bits & 1 & 0.722 & 0.115 & 0.0033 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The second outcome would have purified the qubit immediately.
+The question is whether a discrepancy can persist in an extended
+system after averaging over \emph{all} records with their physical
+probabilities. It can, even for the usual model of random unitary
+gates and projective measurements.
+
+\begin{keyidea}{A separation of phases}
+On a ring of $L$ sites with nearest-neighbour Haar gates, there is
+an interval of measurement rates where a qubit loses half its
+mean entropy in time $\Theta(\ln L)$, yet takes $e^{\Theta(L)}$ layers
+to become exactly pure. This happens at every fixed local
+dimension $d\ge2$. The interval includes rates within a constant
+times $1/d$ below the transition in exact purification.
+See \cref{thm:ac:nn-gap,thm:series:gap}.
+\end{keyidea}
+
+\clearpage
+\section{A physical clock and a geometric clock}
+
+Here is the experiment behind this assertion. Encode one half
+of a Bell pair by a random isometry into $L$ sites of dimension
+$d$. In every layer apply $\lfloor gL\rfloor$ independent two-site
+gates on uniformly chosen neighbouring pairs, in order and with
+replacement. Then measure a uniform subset of exactly $\lfloor pL\rfloor$
+sites in a fixed basis. All gates and the encoding are sampled
+from Haar measure, and choices in different layers are independent.
+Keep the schedule, gates and outcomes. The state $\rho_t$ of the
+reference after layer $t$ is conditional on all of this information,
+as in \cref{def:ref-entropy} and the experiment of
+Gullans and Huse~\cite{gullans-huse-2020}.
+
+Write $\tau$ for the first time $\rho_t$ has rank one, and
+$t_\theta$ for the first time $\E S_1(\rho_t)\le\theta$,
+where $0<\theta<1$ is fixed. The reference stays pure once
+it is pure. Its mean entropy is nonincreasing because averaging
+over future outcomes leaves the state unchanged and entropy
+is concave. Thus both times test memory loss, and
+\[
+                  \E S_1(\rho_t)\le \Pr(\tau>t).
+\]
+The converse comparison fails on the scale of a phase diagram.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.42\linewidth}p{.26\linewidth}p{.25\linewidth}@{}}
+\toprule
+Measurement rate & Exact time $\tau$ & Entropy time $t_\theta$\\
+\midrule
+Small fixed $p>0$ & $e^{\Theta(L)}$ & $e^{\Theta(L)}$\\
+$h-c_g/d\le p<h$ & $e^{\Theta(L)}$ & $\Theta(\ln L)$\\
+$p=h=1-e^{-g}$ & $\Theta(L)$ & $\Theta(\ln L)$\\
+$h<p<1$ & $\Theta(\ln L)$ & $\Theta(\ln L)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $g>0$, $d$ and $p$ are fixed as $L$ grows. For the random
+time the entries apply to the mean and every fixed interior
+quantile. The omitted range below $h$ will matter when we vary $d$.
+See \cref{cor:nn:fixed,thm:nn-linear,thm:series:gap,thm:ac:block-weak}.
+Above $h$, exact purification takes $\kappa_\ast^{-1}\ln L$
+layers up to bounded fluctuations. Here $\kappa_\ast^{-1}$ is
+the correlation time in the corresponding independent percolation
+model. The distribution of the last losses is the same for a wide
+class of gate ranges after adjusting two constants.
+
+There is a precise reason why a drawing can give the exact time.
+For a fixed record let $K$ be the unnormalized map from input to
+output. A measurement breaks its wire in the tensor contraction.
+If $C$ is the smallest number of remaining wires that separate
+input from output when cut, then, almost surely,
+\[
+                       \rk K=d^C
+\]
+for every consistent record. Each cut gives a factorization,
+and disjoint paths give a nonzero minor. A generic encoder of one
+qubit therefore keeps two independent images exactly while
+$C\ge1$ (\cref{thm:generic-rank}). This realizes the geometric
+description proposed in \cite{skinner-ruhman-nahum-2019}.
+
+\clearpage
+\section{Why a few bonds matter more than the length of a path}
+
+At a gate in the drawing one can follow either of the two wires.
+For the question $C\ge1$ one may even erase the order of the
+gates in a layer. Put in a horizontal bond wherever a gate was
+used and a vertical bond wherever a site escaped measurement.
+In the resulting row graph time runs vertically. A path between
+the two ends of the experiment can travel in either direction
+in time. It is a path in a tensor contraction.
+
+If the number of gates were Poisson and sites were measured
+independently, the bond probabilities would be $h$ and $1-p$.
+They add to one at $p=h$. With both counts fixed the individual
+bonds are dependent. We compare the probability of \emph{changing
+a crossing} when a set of bonds is varied. This costs much less
+than comparing the two laws of the entire schedule. In particular
+the distribution functions of the two critical lifetimes differ
+by $O(L^{-\delta})$ for some $\delta>0$ (\cref{thm:nn-law}).
+This gives a dynamical exponent $z=1$ without assuming a
+conformally invariant scaling limit.
+
+A bond can decide a macroscopic crossing only if there are long
+open paths from both ends and long separating dual paths on the
+two sides. In the independent critical lattice let $A(L)$ be the
+probability of four such alternating paths across an annulus
+from a fixed small radius to $L$. Define
+\[
+                   H(L)=L^2 A(L),\qquad w(L)=1/H(L).
+\]
+Up to constants $H(L)$ counts the expected number of decisive
+bonds, also called pivotal bonds. It has three physical uses.
+\begin{description}[leftmargin=1.6em,style=nextline]
+\item[Changing the rate.] At $|p-h|=O(w(L))$ the lifetime is
+of order $L$. Outside this window its ratio to $L$ vanishes
+or diverges according to the side of the transition
+(\cref{thm:nn-window,thm:nn-times}).
+\item[Changing the schedule.] At depth of order $L$, exchange
+measurement flags in each layer, leaving the count unchanged.
+Moving a fraction of order $w(L)$ can change survival with
+probability of order one (\cref{thm:noise}).
+\item[Changing the local dimension.] In this window, the entropy
+of a qubit follows the step from one bit to zero at $\tau$ if
+and only if $H(L)/d\to0$, as described on the next page.
+\end{description}
+The first two experiments depend on where the paths run.
+The third depends also on the singular values of the map along
+those paths.
+
+\clearpage
+\section{The order of limits}\label{sec:guide:limits}
+
+A nearest-neighbour gate meeting a site that is measured before
+and after the interaction acts on the other site by a random
+$d$ by $d$ matrix. It typically has full rank. But the area spanned
+by two transmitted vectors shrinks relative to their squared
+lengths. The two-copy calculation for a series of such filters gives
+a factor $d/(d+1)$ per filter in the squared area
+(\cref{eq:series:cov}). When all paths pass through the same
+filters, the losses accumulate. When many routes are available,
+one can instead bound how much information leaks to the record.
+
+\begin{keyidea}{When the two tests agree}
+Use the exact counts at $|p-h|\le C_0/H(L)$ and allow $d$ to grow
+with $L$. For a Haar-encoded qubit and Haar gates,
+\[
+ \sup_{j\ge0}\big|S_1(\rho_j)-\one_{\{j<\tau\}}\big|
+  \ \xrightarrow{\Pr}\ 0
+       \quad\Longleftrightarrow\quad d/H(L)\longrightarrow\infty .
+\]
+Sufficiency holds simultaneously for all R\'enyi orders.
+If $d/H(L)\to0$, the mean entropy at any fixed positive multiple
+of $L$ tends to zero. Exact survival still has probability bounded
+away from zero and one. See \cref{thm:finite:step,thm:finite:fast}.
+\end{keyidea}
+
+The estimate is uniform up to the random last layer. For the
+converse, convergence of the entropy to one on surviving records
+would force $2\sqrt{\det\rho_j}$ to converge to one there, by
+continuity on the qubit state space. A positive fraction of the
+surviving circuits have at least $cH(L)$ compulsory filters.
+Their contribution to the determinant rules out such convergence
+when $d/H(L)$ stays bounded.
+
+To see why the same scale suffices, consider the cost of small
+cuts. For three changes in one box of side $r$, our bound involves
+$H(r)^3$. There are order $(L/r)^2$ such boxes. A strict inequality
+for alternating arms gives
+\[
+ \frac{H(L)}{H(r)}\ge c(L/r)^{2/3+\delta},
+ \qquad
+ \sum_{\substack{r\le L\\ r\ {\rm dyadic}}}
+       (L/r)^2 H(r)^3\asymp H(L)^3 .
+\]
+The proof changes the winding of open paths without breaking
+their connections. Different windings cancel in a complex
+contour integral (\cref{thm:wind:arms}). The strict gain over
+$2/3$ is what removes a possible logarithm in the dimension.
+
+For small fixed $\Delta=h-p>0$, taking $d\ge C_g/\Delta$ suffices
+for exponential entropy time (\cref{thm:finite:slow}).
+Taking $d\le c_g/\Delta$ gives logarithmic time. The constants
+leave room for more than one transition. Neither estimate
+requires monotonicity of entropy in $p$.
+
+\clearpage
+\section{A long gate needs two contacts}
+
+Now keep the measurement rate at the critical value for the ring
+with $g=1$. Give separation one weight one and each separation
+$L/3\le r\le L/2$ weight $\lambda r^{-\alpha}$, normalizing these
+weights to choose the distance of each of the $L$ gates in a
+layer. Compare with using only nearest neighbours. In $L$ layers
+we see order $\lambda L^{3-\alpha}$ long draws for fixed
+$\lambda>0$, $\alpha>1$. For one of them to join two large
+clusters, both endpoints need access to large distances.
+Write $\pi_\square(L)$ for the probability of one open path
+from a point to distance $L$ in the critical independent lattice.
+
+The count of possible contacts gives the right answer even
+when the long gates compete with short ones for places on the
+list. For exact survival, \cref{thm:bond:ring} gives
+\[
+   \Pr(\tau_\lambda>L)-\Pr(\tau_0>L)
+       \asymp \min\{1,\lambda L^{3-\alpha}\pi_\square(L)^2\}.
+\]
+There is also a version for a square with free sides. If
+$\pi_\square(L)\asymp L^{-x}$, the corresponding threshold
+would be $3-2x$, with a change of order one at equality.
+At that point the lifetime remains linear. We can prove the
+order-one response for $1<\alpha\le8/3$ and a little beyond,
+and a vanishing response for $\alpha\ge3$ and a little below
+(\cref{cor:bond:ranges}). The status of the sharper square-lattice
+exponent is discussed in \cref{sec:discussion}.
+
+\begin{keyidea}{Where the number \texorpdfstring{$67/24$}{67/24} is exact}
+On the triangular site lattice the one-arm exponent is $5/48$.
+A circuit that joins clusters by measuring parities realizes this
+percolation experiment directly. There the threshold for a band
+of distant links is $3-2(5/48)=67/24$ (\cref{thm:crossover}).
+For isotropic links of weight proportional to $r^{-2-\sigma}$,
+the same count gives $\sigma_c=2-2(5/48)=43/24$
+(\cref{thm:iso:band,cor:iso:4324}).
+\end{keyidea}
+
+This is a way to test the relevance criterion of Sak~\cite{sak-1973}
+in the setting proposed by Block et al.~\cite{block-et-al-2022}.
+Its interpretation depends on how the long gates are added.
+A band at the observation scale tests a perturbation of the
+original critical point. Interactions at all distances can move
+that point. We compare the displacement to the width of the
+original window in \cref{thm:sq:window,thm:tri:bulk}.
+The short-range universality class for a fixed power law at
+its own transition is an open question.
+
+\clearpage
+\section{What remains universal?}
+
+\paragraph{A fixed law.}
+When all separations have weights $r^{-\alpha}$, $\alpha>1$,
+the limiting probability of a gate at a given distance is
+summable. The associated infinite lattice determines a critical
+measurement rate for exact Haar purification. Below an interior
+threshold the mean lifetime is exponential in the circumference,
+above it logarithmic, and at the threshold subexponential
+(\cref{thm:ac:haar-weak,thm:ac:haar-strong,thm:ac:critical-memory}).
+For sufficiently spread-out laws in $1<\alpha<7/5$, we can
+go further. A Fourier estimate gives $z=(\alpha-1)/2$ for the
+exact time on even rings. The assumptions in \cref{thm:fl:main}
+allow a broad core of fixed width and, sufficiently close to
+$\alpha=1$, the pure power law itself.
+
+\paragraph{The last few qudits.}
+On the logarithmic side of the transition, start with a maximally
+mixed register. The last few qudits of Hartley entropy disappear
+as if they had independent geometric lifetimes. At any given
+layer in this final interval their number has an asymptotically
+Poisson law (\cref{thm:last:process}).
+
+\paragraph{A different gate law.}
+A circuit of Clifford gates maps Pauli operators to Pauli
+operators. With a Clifford encoder, a measured stabilizer
+qubit has entropy zero or one. Here the two tests of purification
+coincide, yet a change of gate distribution on the same schedule
+can change an exponential lifetime to a logarithmic one
+(\cref{cor:ac:separation}). In the nearest-neighbour Haar example
+we kept the gates the same and changed what we asked of them.
+Both distinctions matter when comparing phases.
+
+\paragraph{A fully mixed register.}
+To isolate the effect of the gate distribution, measure one
+random Pauli string at a time on $L$ qubits with no spatial
+restriction. Before each measurement, with probability $p$,
+apply a rotation by $\theta$ about an independent random Pauli
+axis. Here $p$ is an insertion probability. In $D=2^L$ steps
+the register can purify appreciably. Its spectrum process on
+this scale has the same limit as for global Haar scrambling
+precisely when $Dp\sin^2(2\theta)\to\infty$
+(\cref{thm:rotation}). In the Haar limit even the mean and the
+typical entropy decay at different rates (\cref{thm:entropy}).
+
+\paragraph{A different way of moving the bonds.}
+An independent refresh, a swap of two neighbouring flags and a
+directed particle jump change a critical crossing at comparable
+time scales. In several cases a single rate correction matches
+their entire evolution on this scale (\cref{thm:clock,thm:gps-clock}).
+The common ingredient is the conditional probability that a
+local update changes how a distant boundary is connected.
+
+\medskip
+\noindent
+Each part opens with a guide to the experiments and their proofs.
+For the mathematical inputs see \cref{sec:assumptions}. A link to
+Lean by a statement leads to \cref{app:lean}, which distinguishes
+a proof of the stated result from a proof of a step under explicit
+hypotheses.

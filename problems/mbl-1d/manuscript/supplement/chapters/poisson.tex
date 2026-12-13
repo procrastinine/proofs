@@ -1,0 +1,524 @@
+\chapter{Looking at one mean spacing}\label{ch:poisson}
+
+\section{Local level statistics at fixed coupling}\label{sec:statintro}
+The small gaps in \eqref{lla} include the closest pair anywhere in a finite sample.
+The distribution of levels near a prescribed energy is a different question.
+For the constructed stationary laws we can also answer it for a class of interacting chains.
+We use a nonzero longitudinal interaction to distinguish a spin configuration from the configuration with every spin reversed.
+
+Use Pauli spins with $Z_i$ having entries $+1,-1$, a common reference law with bounded density and the open Hamiltonian on $[1,n]$
+\begin{equation}\label{statmodel}
+ H_n=\sum_{i=1}^n h_i Z_i+J\sum_{i=1}^{n-1}Z_iZ_{i+1}
+                   +\g\sum_I V_I .
+\end{equation}
+The perturbing interactions are translates of fixed terms of bounded range and norm at most one, each with zero diagonal in the spin basis.
+Fix $j_0>0$ and take $j_0\g\le |J|\le1$.
+Both the transverse Ising example with constant transverse amplitude and Heisenberg exchange with $J=\g/3$ are included.
+Take either stationary ergodic law of Theorem~\ref{th:law} with $\mathcal P=\{1\}$, using the constructions in Section~\ref{sec:laws}.
+
+\begin{theorem}\label{th:pois}
+For sufficiently small \emph{fixed} $\g>0$ the number
+\[
+ v^2=\lim_{n\to\infty}\frac{2^{-n}}{n}\tr(H_n^2)
+\]
+exists almost surely, is deterministic and is strictly positive.
+Put $p_v(e)=(2\pi v^2)^{-1/2}\exp(-e^2/(2v^2))$.
+For a deterministic sequence $e_n/\sqrt n\to e\in\R$, set
+\begin{equation}\label{microscale}
+ d_n=\frac{\sqrt n}{2^n p_v(e)} .
+\end{equation}
+Counting all eigenvalues, the point process
+\[
+ \sum_\sigma\delta_{(E_\sigma-e_n)/d_n}
+\]
+converges in distribution to a rate-one Poisson process on $\R$.
+Thus counts in disjoint bounded intervals converge jointly to independent Poisson variables with means equal to the respective lengths.
+
+One may mark each point by any fixed number of the initial spin labels of its eigenvector in the diagonalization.
+In the limit the labels at each point are independent fair signs, independent also across points and of the energies.
+This convergence holds jointly with any bounded measurable function of the field sample, with the limiting marked process independent of that function.
+For finitely many distinct limiting energies $e$ the limits are independent.
+\end{theorem}
+
+The marks can equivalently be read from the signs of the physical expectations $\la Z_i\ra$ since the dressing is uniformly small.
+We explain at the end how to use the actual matrix elements of observables supported near the left end as marks.
+This theorem concerns the specified field laws, at energies on the scale of the width of the spectrum around its mean.
+It makes no claim at nonzero limiting energy per site.
+
+\section{Extending the diagonal energies to all field values}\label{sec:proxy}
+Throughout the proof of Theorem~\ref{th:pois}, $\g$ is sufficiently small and fixed.
+Constants in this proof may depend on it, as well as on a fixed moment order, unless uniformity is specified.
+The smallness required of $\g$ will be independent of the moment order.
+In particular we do not assume the fields independent.
+
+Here is the field regularity that will be needed.
+Write $m_0(dh)=dh/2$ on $[-1,1]$.
+For every finite set $S$ the field law satisfies
+\begin{equation}\label{reg}
+ \nu\le m_0^{\otimes S}\otimes\sigma_{S^c},
+       \qquad \sigma_{S^c}(\text{whole space})\le C_8^{|S|}.
+\end{equation}
+The constant $C_8$ can be chosen independently of small $\g$.
+For the first law use \eqref{thick} successively and the density of the reference law.
+For the second use \eqref{mixdom}, passing to limits for any fixed $S$ just as for one site.
+A law obtained by tilting $\nu$ by a bounded nonnegative density satisfies \eqref{reg} with an extra fixed multiplier on the right.
+So does one obtained by resampling any finite number of fields independently and uniformly within their respective bins of a fixed partition into intervals.
+Indeed this product kernel preserves $m_0$ and can be applied on both sides of the measure inequality.
+For a tilt we allow the mass bound $C_9 C_8^{|S|}$, with $C_9$ fixed.
+The complementary measure is not required to equal the complementary marginal.
+
+\subsection{A smooth local extension}
+The true eigenvalues are needed on the successful samples.
+For integration in a few coordinates it will be convenient to have functions on the entire cube.
+We construct
+\begin{equation}\label{extenergy}
+ \mathcal E_n(\sigma,h)
+     =\sum_i h_i\sigma_i+J\sum_{i<n}\sigma_i\sigma_{i+1}
+            +\sum_{I\subseteq[1,n]} B_{n,I}(\sigma_I,h_I)
+\end{equation}
+where $\sigma_i=\pm1$.
+The terms are real, twice continuously differentiable in the fields, with
+\begin{equation}\label{extbound}
+ \sup_x\sum_{I\ni x}e^{c A|I|}\|B_{n,I}\|_{C^2}
+                 \le C\g^{1+c}
+\end{equation}
+uniformly in $n$ and small $\g$.
+The norm is the supremum over all labels and fields of the absolute value and each partial derivative through order two.
+On successful samples,
+\begin{equation}\label{exterr}
+ \max_\sigma|\mathcal E_n(\sigma,h)-E_\sigma|
+                 \le C e^{-c A n}=o(2^{-n}).
+\end{equation}
+
+To see this, use the series for the diagonal $D_n$ just before the last spectral comparison in Section~\ref{sec:bare}.
+Here the subscript $n$ is the step since the number of cells is $n$.
+Use the same tree expansion on the whole field cube with the following modification.
+Proceed by length of the assigned interval of a diagonal correction.
+All numerical denominators in a term are computed from the bare part and the already extended corrections on shorter intervals.
+For the entire tree with $w$ leaves let $G_1,\ldots,G_m$ be these denominators with repetitions.
+Replace their reciprocal product by
+\begin{equation}\label{smoothcut}
+ \left(\prod_{j=1}^m G_j^{-1}\right)
+ \chi\left(e^{C_{10}uAw}\prod_{j=1}^m
+                      \frac{G_j^2}{1+G_j^2}\right),
+\end{equation}
+set to zero where a factor vanishes.
+Use a smooth function $\chi$ equal to zero on $[0,1/2]$ and one on $[1,\infty)$.
+Take real parts after summing.
+At success this does not change the expression.
+Indeed $m\le3w$ and $\sum_j\ell(G_j)\le C u A w$ by the proof of Proposition~\ref{prop:bad}.
+Since $G^2/(1+G^2)\ge\min(1,G^2)/2$, a fixed large $C_{10}$ suffices.
+This argument uses induction on the shorter corrections in the denominators.
+The numerator inputs are expanded all the way to the original leaves, so only one cutoff for the reciprocal product of this tree is used.
+
+On the support of the cutoff, $\prod_j\max(1,|G_j|^{-1})\le \sqrt{2}\,e^{C_{10}uAw/2}$.
+The factor in \eqref{smoothcut} and its first two derivatives in the $G_j$ are bounded by $C(1+w)^2 e^{C' u A w}$, with $C'$ independent of $u$.
+For example logarithmic differentiation of $G^2/(1+G^2)$ costs at most $2/|G|$ and its next logarithmic derivative at most $C/|G|^2$, and derivatives of $\chi$ are used only at bounded argument.
+Assuming \eqref{extbound} through smaller lengths, each fixed partial derivative of a denominator through order two is bounded by a constant, by summing at the differentiated site.
+All leaf values are bounded by $C\g$ and independent of the fields.
+Thus using \eqref{main:numberfull} the sum of the $C^2$ costs at order $w$ at a site is at most
+$C^w(1+w)^6\g^w e^{C' uAw}\le\g^{0.9w}$,
+choosing the upper bound on $u$ sufficiently small.
+The zero diagonal of $V_I$ excludes $w=1$.
+As $|I|\le C_R w$, this proves \eqref{extbound} by summing, closing the induction and justifying the differentiations.
+The only error on success is the last comparison, bounded by \eqref{rawV}.
+We use the extension only as an integration device.
+
+In particular the field gradient row $g_\sigma=\nabla_h\mathcal E_n(\sigma,h)$ satisfies
+\begin{equation}\label{signapprox}
+ \norm{g_\sigma-\sigma}_\infty\le C\g^{1+c}\le 1/100 .
+\end{equation}
+Changing one spin changes the correction in \eqref{extenergy} by at most $C\g^{1+c}$.
+Each entry of the gradient depends on distant spin labels only up to an exponentially small error, by \eqref{extbound}.
+
+\subsection{The macroscopic width}
+The normalized trace mean of $H_n$ is zero and
+\begin{equation}\label{variance}
+ \frac{2^{-n}}{n}\tr H_n^2
+ =\frac1n\sum_{i=1}^n h_i^2+\frac{n-1}{n}J^2
+                      +\frac{\g^2}{n}2^{-n}\tr\big(\sum_I V_I\big)^2 .
+\end{equation}
+The cross terms vanish by the spin traces and the zero diagonal.
+For the last term, disjoint supports give zero and the other contributions per site are fixed in the interior by translation invariance.
+The ergodic theorem gives the claimed limit $v^2$, positive since the fields have absolutely continuous marginals.
+By \eqref{exterr}, for almost every sample the mean of \eqref{extenergy} over uniform labels tends to zero and its variance divided by $n$ tends to $v^2$.
+Changing a bounded number of initial fields or fixing a bounded number of initial labels changes all energies by at most a bounded amount by \eqref{extbound}.
+The last statement about the variance still holds, and the mean is then bounded.
+
+\section{Counting exceptional tuples of levels}\label{sec:rank}
+
+Fix $k$ and, for each of $k$ ordered rows, a center $e_{a,n}/\sqrt n\to e_a$ and a bounded interval $B_a$.
+The windows and their common order of magnitude are
+\begin{equation}\label{windows}
+ W_{a,n}=e_{a,n}+d_{a,n} B_a,\quad
+ d_{a,n}=\frac{\sqrt n}{2^n p_v(e_a)},\qquad
+ d=\sqrt n\,2^{-n}.
+\end{equation}
+We count ordered tuples of \emph{distinct} labels with $\mathcal E_n(\sigma^a,h)\in W_{a,n}$ for all $a$.
+We may impose further restrictions on a fixed initial segment of the labels.
+We say $r$ rows have all patterns by site $m$ if the first $m$ columns of their sign matrix include every element of $\sg^r$.
+
+\begin{lemma}\label{lem:except}
+Under any law satisfying \eqref{reg}, including the extra factor $C_9$, the expected number of these tuples is bounded uniformly in $n$.
+The part with a pair of labels opposite at every site tends to zero.
+The limit superior of the part missing a pattern by site $L$ is bounded by $C_k e^{-c_k L}$, uniformly in the law with the stated constants.
+\end{lemma}
+
+Here and below the bounds can depend on the fixed windows.
+In particular all ordinary moments of the number of labels in finitely many such windows are bounded, by grouping identical labels.
+
+\subsection{Selecting independent rows}
+Take one representative of each pair $\sigma,-\sigma$ occurring in a tuple and keep every unpaired row.
+For fixed $h$, scan the representatives in order, retaining a row if its gradient has distance at least $1/100$ in maximum norm from the linear span of previously retained gradients.
+Write $r$ for the number retained, at least one.
+There are $r$ coordinates $P$ such that the minor of these gradients in $P$ has determinant bounded below in modulus by $100^{-r}$.
+Indeed, at each step subtract a linear combination of the preceding rows which makes the gradient zero on the pivots already chosen, and choose a new coordinate where the remaining modulus is at least $1/100$.
+All entries of the original gradients are bounded by two.
+Consequently the inverse of this minor has norm at most $C_k$.
+
+Each representative that was discarded has a gradient within $1/100$ of $\sum_{a=1}^r t_a g_{\sigma^a}$ for some coefficients, where $\sigma^a$ now number the retained labels.
+The coefficients are bounded by $C_k$ by using $P$, and the signs of the linear combination recover the discarded label, with absolute values at least $0.98$.
+If the retained labels have all patterns by $n$, put $T_1=\sum_a |t_a|$.
+Testing the column aligned with the coefficients gives $0.99 T_1\le1.02$ by \eqref{signapprox}.
+Conversely at every sign pattern $\omega$ one has
+\[
+ \left|\sum_a t_a\omega_a\right|\ge 0.98-0.01T_1>0.96 .
+\]
+Squaring and averaging over the patterns shows that $\max_a |t_a|\ge0.96^2/T_1>0.88$.
+This coefficient fixes the sign of the combination of gradients at every column, up to its own sign, so the discarded representative would equal another up to reversal.
+This is impossible.
+Thus discarding any representative forces a missing pattern among the retained labels.
+
+Fix the retained labels, the choice of $P$ and all the fields off $P$.
+As the fields on $P$ vary, the number of possible discarded labels is bounded by $C_k$.
+Indeed all the entries of each retained gradient are Lipschitz in those fields with a common bound by \eqref{extbound}.
+A fixed sufficiently fine net in the bounded coefficient and pivot cubes therefore approximates each of the above combinations within $1/2$ in maximum norm, preserving its signs.
+The size of this net is independent of $n$.
+
+For these same fixed data, the Lebesgue measure of the pivot values giving the prescribed energy windows in the retained rows and a minor bounded below as above is at most
+\begin{equation}\label{pivotvol}
+ C_k d^r .
+\end{equation}
+This holds for any fixed positive lower bound on the determinant, with the constant adjusted accordingly.
+Divide the pivot cube into boundedly many small convex boxes.
+On any box meeting the specified determinant condition the derivative varies by less than half the least singular value at a witnessing point, by the uniform second derivative bounds.
+Subtract the linear map at that point to obtain an inverse Lipschitz bound on the box.
+The set of pivot values in question thus has diameter at most $C_k d$ there.
+
+Using \eqref{reg} on $P$, the tuples with a discarded representative contribute at most a sum over $1\le r\le k$ of
+\begin{equation}\label{rankcost}
+ C_k n^r(2^r-1)^n d^r=o(1).
+\end{equation}
+Indeed there are $n^r$ choices of pivots, at most $2^r(2^r-1)^n$ choices of retained rows missing a pattern, and boundedly many ways to fill in the other rows at fixed complementary fields.
+This also estimates the case where all representatives are retained but miss a pattern in the entire chain.
+No error depending on $k$ was required in \eqref{signapprox}.
+
+\subsection{Coarse energy concentration over the labels}
+We give two bounds at fixed fields.
+For a small constant $h_*>0$ assume at most $n/8$ sites have $|h_i|<h_*$.
+Fix the first $m\le n/4$ labels arbitrarily and take the rest to be independent fair signs.
+For intervals $B,B'$ of bounded length, at arbitrary locations,
+\begin{align}
+ \Prob_\sigma(\mathcal E_n(\sigma,h)\in B)&\le C n^{-1/2},\label{oned}\\
+ \Prob_\sigma(\mathcal E_n(\sigma,h)\in B,\,
+                \mathcal E_n(-\sigma,h)\in B')&\le C n^{-1}.\label{twod}
+\end{align}
+For fixed $\g$ the constants may depend on $\g$, $h_*$ and the interval length bound.
+The smallness needed of $\g$ depends on $h_*,j_0$ and the interaction bounds, independently of the lengths of $B,B'$.
+
+Choose at least $c n$ sites among $m+2,\ldots,n-1$ with $|h_i|\ge h_*$, mutually at distance at least three.
+Expose their nearest neighbors, which form independent pairs.
+Except with exponentially small probability there are at least $c' n$ sites with opposite neighbors and at least $c'n$ with equal neighbors.
+Call the corresponding sets of sites $P_1,P_2$.
+Expose all other signs outside the two sets.
+For the odd and even energies
+\[
+ O(\sigma)=\tfrac12(\mathcal E_n(\sigma,h)-\mathcal E_n(-\sigma,h)),
+ \qquad D(\sigma)=\tfrac12(\mathcal E_n(\sigma,h)+\mathcal E_n(-\sigma,h)),
+\]
+the classical parts are respectively the field and bond energies.
+Orient the flips on $P_1$ to increase the classical field energy and those on $P_2$ to increase the classical bond energy.
+A step on $P_1$ increases the former by at least $2h_*$ and leaves the latter fixed.
+A step on $P_2$ increases the latter by $4|J|$ and changes the former by at most two.
+The errors in these increments for $O,D$ are at most $\epsilon_0=C\g^{1+c}$ by \eqref{extbound}.
+
+Take an arbitrary increasing maximal chain in each set of signs, starting with all flips unperformed, ending with all flips performed, and changing one sign per step.
+Two points of the product of the chains satisfying both energy restrictions have rank differences $a,b$ in the two chains obeying
+\[
+ h_*|a|\le C_B+3|b|,\qquad
+ 2|J|\,|b|\le C_B+\epsilon_0 |a| ,
+\]
+where $C_B$ bounds the combined interval lengths.
+These follow by moving along one chain and then the other.
+Since $|J|\ge j_0\g$, for sufficiently small $\g$ there are only boundedly many possible pairs of ranks satisfying both restrictions relative to any one solution.
+A uniform sign vector on $P_i$ is obtained by taking a random ordering of the flips and an independent binomial rank with parameters $|P_i|,1/2$.
+The two largest rank probabilities are each bounded by $C/\sqrt n$, giving \eqref{twod}.
+For \eqref{oned}, fix $P_2$ arbitrarily and use the single increasing chain on $P_1$, on which the total energy increases by at least $h_*$ per step.
+
+\subsection{Using a short initial segment}
+It remains to consider tuples whose $r$ representatives have all patterns, first achieved at some site $m$.
+At \emph{every} choice of fields one can use $r$ pivot coordinates among the first $m$ with determinant at least a constant $c_k>0$ in modulus.
+Indeed, take the columns of one occurrence of each pattern.
+For any unit vector $t\in\R^r$, the column aligned with it has scalar product with $t$ of modulus at least $0.99\sum_a |t_a|\ge0.99$, by \eqref{signapprox}.
+The restricted matrix times its transpose is thus bounded below by $0.99^2$ times the identity.
+Expansion of its determinant by minors gives the assertion.
+
+There are at most $m^r$ choices of $P$ and a fraction at most $C_k e^{-c_k m}$ of all prefixes of length $m$ fail to include every pattern through $m-1$.
+For $m>n/4$ the resulting sum, using \eqref{pivotvol} without any coarse restriction, tends to zero as in \eqref{rankcost}.
+For $m\le n/4$ fix $P$ and the complementary fields and set the pivots temporarily equal to zero.
+If the windows are achieved somewhere, then at this reference value the energies must be in intervals about the same centers of bounded length $C_k$, since all field derivatives have modulus at most two.
+
+First suppose there are at most $n/8$ small fields at the reference value.
+For fixed prefixes the fraction of label completions meeting the coarse restrictions is bounded by $C_k n^{-r/2}$ by \eqref{oned} and independence of the $r$ uniform rows in this counting argument.
+It is bounded by $C_k n^{-(r+1)/2}$ if one of the representatives occurs together with its reversal, by \eqref{twod}.
+These bounds do not require that the remaining labels be distinct.
+Integrate the pivots by \eqref{pivotvol} and \eqref{reg}.
+The contribution for this $m$ is at most
+\begin{equation}\label{mpattern}
+ C_k m^r e^{-c_k m}\, 2^{nr}n^{-r/2}d^r
+ =C_k m^r e^{-c_k m}
+\end{equation}
+with the additional factor $n^{-1/2}$ when a reversal occurs.
+
+If there are too many small fields at the reference value, for large $n$ there is a set $Q$ of $\lfloor n/9\rfloor$ small fields off $P$.
+Use \eqref{reg} on $P\cup Q$ and integrate on $P$ first with \eqref{pivotvol}, at any fixed values of the other fields.
+After summing over $Q$ the cost per choice of labels and pivots is bounded by
+\[
+ C_k d^r 2^n(C_8 h_*)^{\lfloor n/9\rfloor}.
+\]
+Choose $h_*$ so small that the factor after $d^r$ decays exponentially, and then take $\g$ small enough for the coarse estimates.
+This choice uses only $C_8$ and the bounds in \eqref{statmodel}, not $k$.
+Even summing over all representative labels and all pivot choices gives a vanishing error.
+This use of joint domination avoids any assumption on rare events under the complementary measure in \eqref{reg}.
+Summing \eqref{mpattern}, or starting the sum at $m>L$ for tuples without reversals missing a pattern through $L$, proves Lemma~\ref{lem:except}.
+
+\section{A local central limit theorem with the fields fixed}\label{sec:locallimit}
+For a label $\sigma$ uniform after a fixed number of prescribed initial signs write $\E_\sigma$ for expectation over its free signs.
+
+\begin{lemma}\label{lem:llt}
+For $\nu$-almost every $h$ and $x_n/\sqrt n\to e$, the measures
+\[
+ \sqrt n\,\Prob_\sigma\big(\mathcal E_n(\sigma,h)-x_n\in dy\big)
+\]
+converge on bounded intervals to $p_v(e)\,dy$.
+For any fixed $L,R_0$ this holds uniformly under arbitrary changes of the first $L$ fields in $[-1,1]$ and all prescriptions of the first $R_0$ labels.
+The same full measure set can be used for all these choices.
+\end{lemma}
+
+\begin{proof}
+Let $X=\mathcal E_n(\sigma,h)$, $\phi_n(t)=\E_\sigma e^{itX}$.
+We work on the event of the mean and variance estimates following \eqref{variance}.
+
+\paragraph{Small frequencies.}
+Split the spins into disjoint successive blocks of length $\lfloor n^{1/4}\rfloor$, with a possibly shorter last block.
+In $X-\E_\sigma X$ retain just the centered terms internal to blocks.
+The resulting sum $Y$ consists of independent centered variables each of modulus at most $C n^{1/4}$.
+The omitted terms have total $L^2$ norm at most $C n^{3/8}$.
+Indeed truncate the intervals in \eqref{extenergy} at length
+$\ell_n=\lceil C_{11}\log n\rceil$, with $C_{11}$ large enough that the omitted tail has uniform norm at most $n^{-10}$ by \eqref{extbound}.
+For the remaining terms crossing block cuts the sums at distinct cuts depend on disjoint sets of signs, each centered sum bounded by a constant.
+There are $O(n^{3/4})$ cuts.
+In particular $\E_\sigma Y^2/n\to v^2$ uniformly under the indicated changes.
+
+For $|t|\le n^{-0.46}$ we can replace $\phi_n(t)$ by
+$e^{it\E_\sigma X}\E_\sigma e^{itY}$ at error $C |t| n^{3/8}$, integrable on this range with integral $o(n^{-1/2})$.
+For a centered block variable $Y_b$ and an independent copy $Y_b'$, use
+\[
+ 1-|\E_\sigma e^{itY_b}|^2
+  =\E_\sigma[1-\cos(t(Y_b-Y_b'))]\ge c t^2\E_\sigma Y_b^2
+\]
+on this range, since the argument is uniformly small.
+Multiplying gives $|\E_\sigma e^{itY}|\le e^{-c n t^2}$.
+For $t=s/\sqrt n$ and fixed $s$, Taylor expansion of the independent factors gives the limit $e^{-v^2 s^2/2}$.
+The summed third order errors are bounded by $C |t|^3 n^{1/4}\E_\sigma Y^2=o(1)$, and $\E_\sigma X$ is bounded.
+
+\paragraph{Frequencies up to an arbitrary fixed cutoff.}
+Use the truncation at $\ell_n$ above and fix an integer $T\ge1$.
+Choose a deterministic set $S_n$ of $N_n\ge c n/\log n$ sites in the middle half of the chain, at pairwise distance at least $3\ell_n$.
+At site $i$ denote the truncated energy with spin $+1$ minus that with spin $-1$, all other spins plus, by $\Delta_i$.
+The map on $h_{S_n}$ with these components is twice the identity plus a constant vector and an error whose Jacobian has absolute row sums at most $C\g^{1+c}$ by \eqref{extbound}.
+The same property holds on every subset of sites with the other fields fixed.
+It is injective there by the maximum norm bound, and every determinant on $s$ such variables has modulus at least one for small $\g$, since all eigenvalues are within $C\g^{1+c}$ of two.
+Also $|\Delta_i|\le C$.
+
+For almost every field sample and all large $n$, at each $0<t\le T$ at least half these sites satisfy
+\begin{equation}\label{phase}
+ |\sin(t\Delta_i/2)|\ge b_T\min(t,1)
+\end{equation}
+for some $b_T>0$.
+To prove this, the function $|\sin(tx/2)|/\min(t,1)$ extends continuously to $t=0$ with value $|x|/2$ and is uniformly continuous on the compact rectangle in question.
+For each $t$ the set of $x\in[-C,C]$ where it is less than $2b_T$ has length at most $C_T b_T$.
+For small $t$ use the linear lower bound for sine near zero, and away from zero sum intervals about its finitely many zeros.
+By the change of variables just proved and \eqref{reg}, the probability that a specified set of $s$ sites all give such values is at most $(C_8 C_T b_T)^s$.
+Choose $b_T$ small, take a finite net in $[0,T]$ for the uniform continuity error $b_T$ and sum over subsets of size $\lceil N_n/2\rceil$ and the net.
+The resulting bound $C_T' e^{-c N_n}$ is summable.
+This proves \eqref{phase} by Borel--Cantelli.
+The truncated differences for $S_n$ do not use the first $L$ fields for all large $n$.
+
+Choose a fixed radius $R_T$ large enough that if all other signs within $R_T$ of $i$ are plus, the actual truncated flip difference $\widetilde\Delta_i$ satisfies \eqref{phase} with $b_T/2$ wherever $\Delta_i$ satisfies it.
+Indeed the change is exponentially small in $R_T$ by \eqref{extbound}, and $t/\min(t,1)\le T$.
+Conditional on the signs outside $S_n$, no remaining term can involve two of the free signs in $S_n$.
+Thus the modulus of the conditional characteristic function of the truncated energy is
+\[
+ \prod_{i\in S_n} |\cos(t\widetilde\Delta_i/2)|.
+\]
+For the sites in \eqref{phase} the events of all plus neighbors through distance $R_T$ are independent under the conditioning variables' distribution, of probability $2^{-2R_T}$ for large $n$.
+Averaging the product bound, using one as a bound on every unused factor, gives
+\begin{equation}\label{charest}
+ |\phi_n(t)|\le \exp[-c_T N_n\min(t^2,1)]+ T n^{-10},
+       \qquad 0<|t|\le T .
+\end{equation}
+Its integral on $n^{-0.46}\le|t|\le T$ is $o(n^{-1/2})$.
+All these estimates hold with the first $R_0$ signs fixed, since the neighborhoods used are in the interior.
+
+\paragraph{Inversion.}
+Apply Fourier inversion to a Schwartz function $f$ of compact Fourier support.
+On the small frequency range change variables to $s=t\sqrt n$.
+The preceding estimates and dominated convergence give
+\[
+ \sqrt n\,\E_\sigma f(X-x_n)
+ \ \longrightarrow\
+ \frac{1}{2\pi}\!\int_\R e^{-ise-v^2s^2/2}\,ds
+             \int_\R f(y)\,dy
+ =p_v(e)\int_\R f(y)\,dy.
+\]
+By \eqref{reg} the event of more than $n/9$ fields smaller in modulus than $h_*$ has summable probability by the subset argument used after \eqref{mpattern}.
+Thus almost surely the measures under consideration have bounded mass on every unit interval uniformly in its position, by \eqref{oned}, also after the fixed initial changes.
+Cutting off the Fourier transform of a smooth compactly supported test at increasing frequencies approximates it in Schwartz norms, so the limit holds also for such tests.
+Smooth majorants and minorants give the interval assertion.
+All the full measure requirements used only countably many cutoffs and the mean, variance and small-field bounds, proving the uniformity claimed.
+\end{proof}
+
+For independent uniform label rows with prescribed initial signs, the product version of Lemma~\ref{lem:llt} follows by taking products on boxes.
+It applies to bounded parallelepipeds with sides given by matrices of bounded norm and bounded inverse, uniformly if their centers stay bounded in the translated variables.
+Indeed every sequence of such sets of fixed initial side lengths has a subsequence with converging parameters, and the limiting boundary has zero volume.
+Inner and outer box approximations then give the statement also for varying parameters.
+
+\section{Integrating at the mean spacing}\label{sec:micro}
+\begin{proof}[Proof of Theorem~\ref{th:pois}]
+It suffices first to use the extended energies in \eqref{windows}.
+We prove the count limit also under any tilt of $\nu$ by a fixed bounded nonnegative density of integral one.
+In the following argument $h$ denotes a sample under this possibly tilted law.
+
+\paragraph{Resampling finitely many fields.}
+Fix $L$ at least as large as the number of initial signs used as marks.
+For now require all patterns in the $k$ rows by site $L$.
+Thus the rows are distinct without any further exclusion.
+Partition $[-1,1]$ into equal intervals of length $\epsilon$ and resample the first $L$ fields independently and uniformly within their own intervals, keeping the rest unchanged.
+For fixed $L$ the resulting law tends in total variation to the original one as $\epsilon\to0$.
+Indeed use its density with respect to the finite product measure on the right of \eqref{reg} for $S=[1,L]$, with the tilt included in the bound.
+The new density is the average of the old one on the corresponding box in $S$.
+These averaging operators converge to identity in $L^1$, by approximation with continuous functions.
+
+The change in the expected tuple count due to this resampling tends to zero uniformly in $n$ for fixed $L$.
+Its square is bounded as a random variable by the $2k$-th power of the number of levels in the union of the windows.
+Lemma~\ref{lem:except} bounds the expectations of this power under both laws uniformly, since \eqref{reg} is preserved up to the same fixed multiplier.
+Use Cauchy--Schwarz for the variation of the difference of the laws.
+
+\paragraph{An integral over $k$ of the resampled fields.}
+Fix the bins and all unresampled fields by fixing $h$.
+Let $b$ have the bin centers at the first $L$ coordinates and the original values elsewhere.
+For fixed small $\epsilon$ prescribe the initial $R_0\ge L$ signs of each row, with $R_0$ large enough that the gradients in the first $L$ sites at $b$ are determined within $\epsilon$ in each entry by these signs.
+This is possible by \eqref{extbound}.
+Using plus signs beyond $R_0$ to evaluate those gradients, select $k$ pivots $P$ among the first $L$ by the all-pattern argument preceding \eqref{mpattern}.
+Use, for example, the first lexicographic choice meeting the bound there.
+Call the resulting matrix $M$.
+It and its inverse have norms bounded by $C_k$.
+This choice makes no use of the remaining signs in the actual tuple.
+
+Fix also the sampled values at the nonpivots.
+Write $b'$ for the resulting fields with the pivots still at their centers.
+In the pivot variables $z\in Q=[-\epsilon/2,\epsilon/2]^k$ relative to those centers put
+\[
+ F(z)=\big(\mathcal E_n(\sigma^a,b'+z)-e_{a,n}\big)_{a=1}^k,
+\]
+extending $z$ by zero outside $P$.
+Uniformly over the remaining signs and the resampled coordinates,
+\[
+ \sup_Q\norm{DF-M}\le C_k\epsilon,\qquad
+ F(z)=F(0)+Mz+O_k(\epsilon^2).
+\]
+The sum of the absolute second derivatives with one specified index is bounded by \eqref{extbound}.
+Consequently the first bound holds even when changing all $L$ initial coordinates.
+For small $\epsilon$ this map is injective on $Q$ and its Jacobian determinant in absolute value differs from $|\det M|$ by a relative $O_k(\epsilon)$.
+
+Put $Q_\pm=[-\epsilon/2\mp C_k'\epsilon^2,\epsilon/2\pm C_k'\epsilon^2]^k$, with $C_k'$ sufficiently large.
+The conditional probability, over the resampled pivot fields, of meeting all windows is bounded above and below respectively by
+\begin{equation}\label{micint}
+ \frac{(1\pm C_k\epsilon)\prod_a(d_{a,n}|B_a|)}
+        {\epsilon^k|\det M|}
+ \,\one_{\{F(0)\in M Q_\pm\}}
+\end{equation}
+for all sufficiently large $n$.
+Indeed the desired target in the translated energies has every coordinate $O(d)=o(\epsilon^2)$.
+The outer inclusion follows by applying $M^{-1}$ and using the uniform remainder bound.
+For the inner one, when $F(0)\in M Q_-$, every target point $y$ has a preimage in $Q$.
+The map
+\[
+ z\longmapsto M^{-1}\big(y-F(0)-(F(z)-F(0)-Mz)\big)
+\]
+carries $Q$ to itself and has Lipschitz constant less than one.
+The determinant bound and change of variables prove \eqref{micint}.
+
+\paragraph{Cancellation of the factors from integration.}
+For each prescribed initial segment of the labels we take independent uniform signs beyond it, multiplying probabilities by the total number of label completions.
+Almost surely in $h$, by the product form of Lemma~\ref{lem:llt}, the probability over those signs in the indicator of \eqref{micint} is
+\[
+ n^{-k/2}
+ \left[\left(\prod_a p_v(e_a)\right)
+       |\det M|(\epsilon\pm 2 C_k'\epsilon^2)^k+o(1)\right].
+\]
+This holds uniformly over the nonpivot draws and the indicated choices of $M$ at fixed $\epsilon,L,R_0$.
+The determinant and the power of the bin length therefore cancel in \eqref{micint} to relative error $O_k(\epsilon)$.
+The remaining product of scales satisfies
+\[
+ 2^{nk} n^{-k/2} \prod_a d_{a,n}p_v(e_a)=1 .
+\]
+
+To integrate the limit, on the event of at most $n/9$ small fields in $h$ use \eqref{oned} in each row to bound the probability in the preceding display involving $M Q_\pm$ by $C_k n^{-k/2}$.
+This suffices for bounded convergence at fixed $\epsilon$ after multiplication by the other factors and the number of labels.
+On the exceptional event simply bound the indicator by one and use \eqref{micint}.
+The resulting cost $C_{k,\epsilon} n^{k/2}$ times an exponentially small probability vanishes.
+In particular the variation of $M$ with $n$ and the original fields is harmless.
+
+Summing over the prescribed signs amounts to taking their probabilities under independent fair rows, since each prescription has $2^{(n-R_0)k}$ completions.
+Thus after sending $n$ to infinity in the bounds, and then $\epsilon$ to zero at fixed $L$, the expected number of tuples with all patterns through $L$ and the specified marks tends to
+\[
+ \left(\prod_{a=1}^k |B_a|\right)
+ \Prob_{\rm fair}(\text{specified marks and all patterns through }L).
+\]
+Here we used the uniform total variation comparison to remove the resampling.
+By Lemma~\ref{lem:except} we may let $L$ increase, obtaining just the product of the interval lengths and the fair mark probabilities.
+
+\paragraph{From moments to point processes.}
+For any finite collection of disjoint marked windows at a common center these are the mixed factorial moments of independent Poisson counts.
+The argument also allows windows with distinct limiting centers $e$ since they are eventually disjoint.
+The factorial moments give convergence in distribution by ordinary moments, as the limiting joint moment generating function is finite in a neighborhood of zero.
+For instance the bounds on higher moments give uniform integrability along every weakly convergent subsequence, whose limit is then determined by its moments.
+These count limits give the point process assertion, since the first moment bounds give tightness on compact sets and the limiting process gives zero mass to fixed endpoints almost surely.
+
+The uniform error in \eqref{exterr} is $o(d)$ on the original successful samples.
+By the first moment limit, windows of fixed arbitrarily small rescaled width about the endpoints have arbitrarily small limiting probability of containing any extended level.
+This transfers convergence to the actual eigenvalues, also after any fixed bounded tilt.
+Applying the tilted conclusion to indicators of field events gives the asserted independence in the limit.
+Finally the one-site estimate for the conjugation in Section~\ref{sec:infinite} shows that a label equals the sign of the physical expectation of $Z_i$, completing the proof.
+\end{proof}
+
+\paragraph{Marks from local observables.}
+For a fixed local observable $O$ near the left end, one may also use its diagonal matrix element in the eigenvector at each point.
+The limiting mark is constructed by taking an independent sequence of fair labels at each point, using the same sample of fields for all the points, and evaluating the limit of the corresponding diagonal expectations.
+In particular these marks need not be independent after averaging over the common fields.
+
+Here are details of existence and convergence for this description.
+Conjugate $O$ as in the finite chain to compute its diagonal entries in the label basis.
+For an integer $r$ first use only layers of lengths at most $r$, omitting the final spectral comparison for $n>r$.
+At length $j$ there are $O(j)$ disjoint-support layers, each enlarging the current interval by at most $Cj$ at each end.
+The resulting operator therefore uses only an initial interval of length $C_O+C r^3$.
+For fixed $r$ it agrees for all sufficiently large $n$, since the order uses the same absolute positions, every interval used in a generator has length $O(r)$ and its data are local by the interval decomposition.
+For $j>r$ the sum of the per-site norms of all remaining layers is at most $C\g^{c r}$ by \eqref{rawsum} and $|I|\le C_R w$, including the final comparison for $n>r$.
+Telescoping their action on the fixed truncated observable gives a uniform error at most
+$C_O(1+r^3)\g^{c r}$.
+This proves uniform approximation by functions of the fields and finitely many initial labels.
+For each truncation these are just finitely many bounded measurable functions of the field sample indexed by an initial label.
+Use the joint convergence just proved for this finite vector, and then the uniform approximation and tightness of the number of points in bounded windows.
+The result holds simultaneously for finitely many such observables.

@@ -1,0 +1,375 @@
+\section{Controlling the spin normalization at all lengths}\label{sec:spin-contact}
+
+We next obtain matching bounds for the part of a small square
+moment due to the exterior vacuum. This will allow us to compare
+rectangles while keeping both marks inside one small square.
+For $1\le j\le L$ define
+\[
+ V_L(j)=\frac{b_L^L}{j^2}\sum_{r,t\in\Z} w_j(r)w_j(t)G_L(|t|,r).
+\]
+In the positive expansion of $D_{L,M}(j)$ the terms with exterior
+vacuum sum to $b_L^{M-L}V_L(j)$. At each fixed $|t|<j$ the
+spatially averaged contribution again is nonnegative, because the
+Fourier transform of $w_j$ is nonnegative. Also $G_L(t,r)\ge0$
+by letting the exterior length in the positive spin pair tend
+to infinity after vacuum normalization.
+
+\begin{lemma}\label{lem:spin-window}\leanmark{(Lean)}{lem:spin-window}
+Suppose that along a sequence of circumferences $L$ the vacuum
+measures \eqref{eq:spin-rho} converge with coefficient $a$ in
+\eqref{eq:spin-shape}. If $j/L\to z\in(0,1/2)$, then
+\begin{equation}\label{eq:spin-vbound}
+ c a z^{-\eta}\le \liminf\frac{V_L(j)}{U_L}
+       \le \limsup\frac{V_L(j)}{U_L}\le C a z^{-\eta},
+\end{equation}
+where the constants are independent of $z$.
+\end{lemma}
+\begin{proof}
+For the times close to zero we have
+\begin{equation}\label{eq:spin-strip}
+ \frac{b_L^L}{j^2 U_L}\sum_{\substack{r,t\in\Z\\ |t|\le\epsilon L}}
+        w_j(r)w_j(t)G_L(|t|,r)
+       \le C (L/j)^2(\epsilon+L^{-1})^{2-u}
+                       \qquad (0<\epsilon\le1/2).
+\end{equation}
+Indeed replace the spatial average at each time by the full trace
+with the same weights and apply \cref{lem:spin-point}. The sum
+of $(1+\max(|r|,|t|))^{-u}$ over spatial representatives is at
+most $C(1+|t|)^{1-u}$ since $1<u<2$.
+
+At positive scaled times the spatial average divided by its
+weight is at most $G_L(t,0)$. The limiting value of
+$G_L(t,0)/U_L$ at $2\pi t/L\to s>0$ is $a P(s)$, where
+\[
+  P(s)=[2(\cosh s-1)]^{-x}=e^{-xs}(1-e^{-s})^{-\eta}.
+\]
+In particular $P(2\pi y)\le y^{-\eta}$ for $y>0$. Summing away
+from $t=0$ by Riemann sums, then using \eqref{eq:spin-strip}
+as $\epsilon\downarrow0$, gives the upper bound with
+$C=2e^{d_*}/(1-\eta)$.
+
+For the lower bound suppose $a>0$ and put $s=8\pi z$. Then
+\begin{equation}\label{eq:spin-cut}
+ aP(2s)-e^{-xs-2}aP(s)\ge \tfrac12 a P(2s)\ge c a z^{-\eta}.
+\end{equation}
+The first inequality follows from
+$e^{-xs}P(s)/P(2s)=(1+e^{-s})^\eta\le2$, and the second from
+$1-e^{-2s}\le2s$ and $s\le8\pi$. In the spectral sum for the
+left side a term is positive only if its limiting energy $\mathsf h$
+satisfies $\mathsf h<x+2/s$. Since $\mathsf h\ge x+|l|$ on the charged levels,
+this gives $2\pi z|l|<1/2$. A finite set of such levels has
+total mass at time $2s$ at least $c a z^{-\eta}/2$, by retaining
+positive terms in \eqref{eq:spin-cut}.
+
+For the corresponding finite-volume levels the spatial average
+$j^{-1}\sum_{r=0}^{j-1}e^{ip_i r}$ eventually has modulus at
+least $1/2$, as $j|p_i|\to2\pi z|l|$. For every $|t|<j$,
+$e^{-d_i|t|}\ge e^{-d_i j}$ and $e^{-d_i j}\to e^{-2\pi z \mathsf h}
+\ge e^{-2s \mathsf h}$. Applying these estimates to the fixed finite
+set in the vacuum expansion and using $b_L^L\to e^{d_*}$ gives
+the lower bound. One may group the finite-volume levels in small
+disjoint neighbourhoods of the selected limiting pairs, since
+their bounded-energy limits form a discrete set.
+\end{proof}
+
+\subsection{Shortening one period and separating the vacuum}
+
+For $0<z\le1$ define
+\[
+ B(z)=\limsup_{\substack{N\to\infty,\ j/N\to z\\1\le j\le N}}
+                              D_{N,N}(j)/U_N.
+\]
+By \eqref{eq:spin-jensen} we have $B(z)\le z^{-2}$. We claim
+\begin{equation}\label{eq:spin-contact}
+                              B(z)\le C z^{-\eta}.
+\end{equation}
+Let $j\le L\le N$. Shorten one period of the square to $L$,
+then use the exterior expansion in the other direction.
+For sufficiently large $L$ the excited eigenvalues are at most
+$e^{-1/(4L)}$ by \eqref{eq:spin-allowed}. Also $b_L\le e^{1/L}$
+by \eqref{eq:deriv} and \eqref{eq:contraction}. Hence
+\begin{align}
+ D_{N,N}(j)&\le b_N^{N-L} D_{L,N}(j)\notag\\
+   &\le e^{1+N/L} V_L(j)+
+               e^{1-(N/L-1)/4}D_{L,L}(j).\label{eq:spin-thin}
+\end{align}
+Fix $0<p<1$ and, for $z<p/2$, take $L=\lfloor pN\rfloor$.
+By \eqref{eq:spin-increase} and \cref{lem:spin-window},
+\[
+ B(z)\le p^{-\gamma}
+          \big[C e^{1+1/p}(z/p)^{-\eta}
+                    +e^{1-(1/p-1)/4} B(z/p)\big].
+\]
+Choose $p$ so small that $e^{1-(1/p-1)/4}p^{\eta-\gamma}<1/2$.
+Multiplying by $z^\eta$ and iterating up to $[p/2,1]$ proves
+\eqref{eq:spin-contact}. All the limits to this point are for
+fixed positive ratios.
+
+\subsection{A sign at four aspect ratios}
+
+The reverse estimate will use the separation between the lowest
+two scaled powers of the transfer and all higher ones. Set
+\[
+                       k=4/3,\qquad \omega=11/25.
+\]
+We compare four rectangles whose second periods divided by their
+common first period tend to $k,k^{-1},k^2,k^{-2}$.
+
+\begin{lemma}\label{lem:spin-numbers}\leanmark{Lean}{lem:spin-numbers}
+For $1.105\le b\le1.120$ and
+$X\in\{-d_*,d_*\}\cup[4.6,\infty)$ we have
+\begin{equation}\label{eq:spin-functional}
+ g(b,X)=\omega-b e^{-3X/16}
+      +0.9995 b^3 e^{-37X/48}-\omega b^4 e^{-175X/144}\ge0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $X=-d_*$ this is concave in $b$, since
+$0.9995e^{4X/9}<2\omega b$. At $X=d_*$ its derivative in $b$
+exceeds $0.2$, even on using the lower endpoint for the positive
+term and the upper endpoint for the negative cubic. The required
+endpoint estimates are
+\[
+     g(1.105,-d_*),\,g(1.120,-d_*)>0.015,\qquad
+     g(1.105,d_*)>0.0005 .
+\]
+For example, take $0.4188790<d_*<0.4188791$. For $0\le y\le4$
+bound $e^y$ from below by $\sum_{j=0}^{24}y^j/j!$ and from
+above by adding $2y^{25}/25!$ to the sum, and take reciprocals
+for negative arguments.
+
+For $X\ge4.6$ write the last two terms as
+$b^3(0.9995-\omega b e^{-4X/9})e^{-37X/48}$. The coefficient is
+at least $1.105^3(0.9995-0.44\cdot1.120\cdot0.14)>1.25$.
+Set $t=e^{-3(X-4.6)/16}$. Using $t^{37/9}\ge t^5\ge5t-4$ on
+$[0,1]$, we obtain
+\[
+ g(b,X)\ge0.44-1.12\cdot0.4223\,t+1.25\cdot0.0286(5t-4)>0 .
+\]
+Here $e^{-3\cdot4.6/16}<0.4223$ and
+$e^{-37\cdot4.6/48}>0.0286$ follow from the same exponential
+bounds, and $11d_*>4.6$ as needed in \eqref{eq:spin-allowed}.
+\end{proof}
+
+Suppose the first period $L$ tends to infinity and the four second
+periods $M_h$ satisfy $M_h/L\to k^h$ for $h=1,-1,2,-2$.
+For every eigenvalue $w=b_{L,i}$ of $B_L$, uniformly in $b$
+in the same interval, we have eventually
+\begin{equation}\label{eq:spin-finsign}
+ \omega w^{M_{-2}}-b w^{M_{-1}}
+          +(1-c)b^3w^{M_1}-\omega b^4 w^{M_2}\ge0,
+                       \qquad c=1/2500 .
+\end{equation}
+Indeed $w=0$ is immediate. Otherwise divide by $w^{M_{-2}}$
+and put $X=-L\log w$. From a sequence violating the inequality
+extract a limit of $b$. The values of $X$ are bounded below
+by the vacuum estimate. At any finite limit of $X$,
+\eqref{eq:spin-allowed} and \eqref{eq:spin-functional} give
+the bound with the strictly larger constant $1/2000$, since
+\[
+  k^{-1}-k^{-2}=3/16,\qquad k-k^{-2}=37/48,\qquad
+                       k^2-k^{-2}=175/144.
+\]
+If $X\to+\infty$, only the strictly positive $\omega$ remains.
+Both cases contradict failure of \eqref{eq:spin-finsign}.
+
+\subsection{Taking the limit with two nearby marks}
+
+Fix $c_0>0$ and consider sequences $N\to\infty$ such that
+$A_N/U_N\ge c_0$. We will show that for every fixed $\sigma\ge1$
+\begin{equation}\label{eq:spin-liminf}
+          \liminf_{M/N\to\sigma}\frac{U_M}{U_N}
+                             \ge c_1\sigma^{-29/30},
+\end{equation}
+where $c_1>0$ depends on $c_0$ and is independent of $\sigma$.
+At first we can take $c_0=1$ and use record lengths.
+
+Write $L_p=\lfloor pN\rfloor$ for any fixed $p>0$. For a countable
+list of $p$ we may take limits on a common subsequence,
+\begin{equation}\label{eq:spin-ab}
+      U_{L_p}/U_N\to \mathcal U(p),\qquad
+      G_{L_p}(t,r)/U_N\to \mathcal V(p)[2(\cosh s-\cos\theta)]^{-x}
+\end{equation}
+in circumference units $2\pi t/L_p\to s>0$,
+$2\pi r/L_p\to\theta$. Indeed \eqref{eq:spin-increase} gives
+$\mathcal U(p)\le p^{-\gamma}$ for $p\le1$. For $p\ge1$ we have
+$\mathcal U(p)\le C p^\zeta$, since
+$A_l\le C(l/N)^\zeta A_N$ for $l\ge N$ by
+\eqref{eq:spin-jensen} and \eqref{eq:spin-short2}.
+The vacuum limit follows from \eqref{eq:spin-shape}, with
+$0\le \mathcal V(p)\le C \mathcal U(p)$. In \eqref{eq:spin-vbound} one can
+therefore use $U_N$ as divisor at $L_p$ if $a$ is replaced by
+$\mathcal V(p)$.
+
+For every sufficiently small fixed $p_0>0$ we have
+\begin{equation}\label{eq:spin-start}
+                            \mathcal V(p_0)\ge c_2>0,
+\end{equation}
+where $c_2$ may depend on $p_0,c_0$. Indeed take $L=L_{p_0}$
+and $j=\lfloor L/4\rfloor$ in \eqref{eq:spin-thin}. Its left
+side divided by $U_N$ is at least $c_0$ by \eqref{eq:spin-jensen}.
+The excited term has limsup at most
+$16e^{1-(1/p_0-1)/4}p_0^{-\gamma}$
+by \eqref{eq:spin-jensen} and \eqref{eq:spin-increase}.
+Take $p_0<1/k$ small enough that this is below $c_0/2$.
+The other term is at most a fixed multiple of $\mathcal V(p_0)$ in
+the limit by \eqref{eq:spin-vbound}.
+
+Use the geometric sequence $p_n=p_0 k^n$, $n\in\Z$. For pairs
+$p,q$ from this sequence write
+\begin{equation}\label{eq:spin-Klimit}
+ K(p,q)=\lim_{\delta\downarrow0}\delta^\eta
+       \lim_{N\to\infty}\frac{D_{L_p,L_q}(\lfloor\delta N\rfloor)}{U_N}.
+\end{equation}
+Both limits are taken along subsequences. First fix a sequence
+$\delta\downarrow0$ and extract in $N$ for every $p,q,\delta$
+with $\delta<\min(p,q)$. The terms are bounded by shortening
+and \eqref{eq:spin-jensen} at fixed ratios. For $q\ge p$ we have
+\begin{align}
+ K(p,p)&\le C p^\eta \mathcal U(p),\label{eq:spin-Ku}\\
+ c e^{d_*(q/p-1)}p^\eta \mathcal V(p)&\le K(p,q)
+       \le e^{d_*(q/p-1)} K(p,p).\label{eq:spin-Krect}
+\end{align}
+Indeed \eqref{eq:spin-contact} at ratio $\delta/p$ proves the
+first bound already for the outer limsup. The second upper bound
+follows by \eqref{eq:spin-short}, and symmetry then permits
+extraction of the outer limit for all pairs. Retaining only the
+exterior vacuum gives the lower bound by
+\eqref{eq:spin-vbound}. In particular $K(p_0,p_1)$ has a fixed
+positive lower bound depending only on $c_0$ once we have chosen
+$p_0$ in terms of $c_0$.
+
+\subsection{A monotone difference of rectangles}
+
+For $n\in\Z$ write $f_n=K(p_n,p_{n+1})$, $g_n=K(p_n,p_{n+2})$
+and set
+\[
+              J_n(b)=b f_n-\omega(b^2 g_n+g_{n-1}).
+\]
+Throughout $1.105\le b\le1.120$ we have
+\begin{equation}\label{eq:spin-mono}
+             b^2 J_n(b)-J_{n-1}(b)\ge c b^3 f_n,
+                    \qquad c=1/2500 .
+\end{equation}
+To see this, use symmetry to make $p_n$ the first period after
+cancelling $g_{n-1}$. Before taking the limits in
+\eqref{eq:spin-Klimit}, the four rectangles now have
+$L=L_{p_n}$, $M_h=L_{p_{n+h}}$. For $\delta<p_{n-2}$ the four
+periods eventually exceed the marked square size $j=\lfloor\delta
+N\rfloor$. In the expansion of $D_{L,M_h}(j)$ an exterior eigenvalue
+$w=0$ contributes nothing. For each $w>0$ its contribution is
+$w^{M_h}$ times a nonnegative coefficient independent of $h$.
+Multiply \eqref{eq:spin-finsign} by this coefficient and sum.
+After multiplication by $\delta^\eta/U_N$ both limits preserve
+the inequality, giving
+\[
+          \omega g_{n-2}-b f_{n-1}+(1-c)b^3 f_n-\omega b^4 g_n\ge0 .
+\]
+This is \eqref{eq:spin-mono}.
+
+We claim $J_n(b)\ge c b f_n$ for every $n$ and all $b$ in this
+interval. At $b=1.120$, $b^{2n}J_n(b)\to0$ as $n\to-\infty$.
+Indeed by \eqref{eq:spin-Ku} and \eqref{eq:spin-Krect}
+the terms $f_n,g_n$ are $O(p_n^{\eta-\gamma})$ as $p_n\to0$,
+and $k^{\gamma-\eta}=(4/3)^{58/75}<5/4<1.120^2$.
+By \eqref{eq:spin-mono}, $b^{2n}J_n(b)$ is nondecreasing in $n$,
+so $J_n(b)\ge0$. Applying \eqref{eq:spin-mono} again gives the
+claimed margin. If it holds at $b$ and $(1-c)b\le b'\le b$,
+the term $b f_n$ falls by at most $c b f_n$ and the subtracted
+terms do not increase. Hence $J_n(b')\ge0$ for all $n$.
+Now \eqref{eq:spin-mono} restores the margin at $b'$.
+Finitely many steps give the claim down to $b=1.105$.
+
+At that lower endpoint, for every $n\ge0$ we obtain
+\[
+     0<c f_0\le b^{2n} f_n\le k^{7n/10} f_n
+                              \le C_{p_0}p_n^{29/30}\mathcal U(p_n).
+\]
+Here $1.105^{20}<(4/3)^7$ and $7/10+\eta=29/30$.
+For any $\sigma\ge1$ choose $n\ge0$ with
+$\sigma/k\le p_n<\sigma$. Along $M/N\to\sigma$, $L_{p_n}<M$
+eventually. Thus $U_M\ge(L_{p_n}/M)^\gamma U_{L_{p_n}}$,
+proving \eqref{eq:spin-liminf}, since any sequence with a
+smaller liminf would admit the same extractions.
+
+\subsection{Passing from records to every length}
+
+Take $c_0=1$ in \eqref{eq:spin-liminf}. Choose an integer $B>1$
+so large that $c_1 B^{\gamma-29/30}>2$. For every sufficiently
+large record length $N$,
+\[
+                   (BN)^\gamma U_{BN}>N^\gamma A_N.
+\]
+By definition there is a new record in $(N,BN]$. Hence every
+sufficiently large $M$ lies between a record $N$ and $BN$.
+
+Let $j=\lfloor N/2\rfloor$. For any $L,L'$ between $j$ and $BN$
+we have $D_{L,L'}(j)\le C_B A_N$ by shortening to the square of
+side $j$ and using the record property. We show how to lengthen
+the second period without losing a positive lower bound.
+For fixed $L$ we have
+\begin{equation}\label{eq:spin-powers}
+        D_{L,L'}(j)=\sum_i a_i b_{L,i}^{L'-j},\qquad a_i\ge0,
+                             \qquad L'\ge j,
+\end{equation}
+with $a_i$ independent of $L'$, by the expansion of
+\eqref{eq:spin-Fejer}. If $D_{L,N}(j)\ge c' A_N$, put
+$\epsilon=\min(1,c'/(2C_B))$. The indices with
+$b_{L,i}^{N-j}<\epsilon$ contribute at most
+$\epsilon D_{L,j}(j)\le c' A_N/2$.
+For all remaining indices $b_{L,i}^{M-N}\ge\epsilon^{2B}$
+because $M-N\le2B(N-j)$. Thus $D_{L,M}(j)\ge
+(c'/2)\epsilon^{2B} A_N$. Starting with $D_{N,N}(j)\ge A_N$
+and applying this fact twice, exchanging the periods in between,
+gives $D_{M,M}(j)\ge c_B A_N$. By \eqref{eq:spin-jensen},
+$A_M\ge c'_B A_N$. Since $U_M\le C'_B A_N$ by
+\eqref{eq:spin-short2} and the record property, we have established
+\begin{equation}\label{eq:spin-all}
+                         A_M\le U_M\le C A_M
+\end{equation}
+at all lengths, increasing $C$ to include bounded lengths.
+
+Now \eqref{eq:spin-liminf} applies at all lengths with one
+$c_0>0$. For $\rho>29/30$ choose an integer $B>1$ so large that
+$c_1B^{\rho-29/30}>2$. Then $g(L)=L^\rho U_L$ satisfies
+$g(BL)>g(L)$ for all sufficiently large $L$. For $M\ge L$
+above this threshold, a maximizer $l$ of $g$ on $[L,M]$ must
+exceed $M/B$. By \eqref{eq:spin-increase},
+\[
+        L^\rho A_L\le g(l)
+               \le \max(1,B^{\gamma-\rho})M^\rho U_M .
+\]
+Together with \eqref{eq:spin-all} this proves
+\eqref{eq:spin-comparison}, including smaller starting lengths
+by increasing the constant. Taking $L=1$ and $\rho=59/60$
+gives the asserted absolute lower bound.
+
+\subsection{A positive vacuum weight at the prescribed circumference}
+
+We are now free to choose a larger square for each prescribed
+circumference. Fix $c_0>0$ as in \eqref{eq:spin-all}, and an integer
+$R>1$ so large that \eqref{eq:spin-start} holds with $p_0=1/R$.
+For any sequence of prescribed lengths $L\to\infty$, take $N=RL$.
+Then $L_{p_0}=L$ exactly and $U_L\le R^\gamma U_N$. Thus
+\eqref{eq:spin-start} gives a lower bound $c_2/R^\gamma$ on the
+vacuum coefficient with divisor $U_L$. All constants are independent
+of the sequence. The same reasoning works if $N/L\to R$, since
+the estimates for the two rectangles only use their limiting aspect.
+Together with the upper bound following \eqref{eq:spin-shape} and
+\eqref{eq:spin-all} this proves \eqref{eq:spin-vaclim}.
+
+The limiting mass at the first energy
+is the coefficient of $e^{-xs}$ in the spin expansion at
+$\theta=0$, and thus equals $a_0$. Equivalently one may sum over
+a fixed small neighbourhood of $(2/15,0)$ containing no other
+allowed limiting pair. The measured energies $\mathsf h_i$ and $h_N$
+have the same limits there by \eqref{eq:cubic}.
+
+For $L^1$ convergence, use \eqref{eq:spin-strip} at $j=N$ to
+control the times close to zero after summing over the spatial
+period, since $w_N$ sums to one in each residue class.
+At large positive times use $|G_N(t,r)|\le G_N(t,0)$, the
+spectral gap and $G_N(\lfloor N/2\rfloor,0)\le C U_N$.
+The tails are then bounded by a decaying exponential in scaled
+time. This completes the proof of \cref{thm:spin-scale}.

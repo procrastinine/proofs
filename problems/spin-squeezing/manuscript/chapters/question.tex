@@ -1,0 +1,366 @@
+\chapter{How well can we predict the rotation?}\label{ch:question}\hypertarget{question}{}
+
+Prepare $N$ spin halves along $x$ and let them interact freely.
+After a small rotation about $z$, the mean $y$ spin changes at a
+rate set by the mean $x$ spin. Initially the slope is $N/2$ and
+the standard deviation is $\sqrt N/2$, so a single reading resolves
+an angle of order $N^{-1/2}$. How much can the interactions improve
+this precision before the signal is lost?
+
+\section{The first minimum in a dipolar array}
+
+Consider a square array with a spin at every site, open boundaries
+or shortest periodic distances, and
+\[
+ H=-\sum_{i<j}J_{ij}
+   \big(s_i^x s_j^x+s_i^y s_j^y+(1-g)s_i^z s_j^z\big),
+       \qquad J_{ij}=|i-j|^{-3}.
+\]
+The anisotropy $g$ is fixed throughout each run. The conserved
+total spin along $z$ fluctuates from shot to shot. It causes
+the magnetization to turn in the plane. Measuring along an
+inclined axis allows us to subtract the part of the motion
+predicted by this fluctuation. We use the squared Wineland
+parameter $\sqcost$, the angular variance in units of $1/N$,
+optimized over the transverse axis.
+
+Let $\gamma=N^{-1}\sum_{i<j}J_{ij}$ and $z=\gamma gt$.
+For $g=N^{-a}$ with $a>1/2$, we prove
+\begin{equation}\label{question:curve}
+ z=\kappa N^{1/3},\qquad
+ N^{2/3}\sqcost(t)\longrightarrow
+ \underbrace{\frac{1}{\kappa^2}}_{\text{initial noise}}
+ +\underbrace{\frac{\kappa^4}{6}}_{\text{curvature}},
+ \qquad \frac{2\av{X(t)}}{N}\longrightarrow 1 ,
+\end{equation}
+where $X$ is total spin along $x$ and $\kappa>0$.
+The first term decreases because the tilt becomes more effective
+as the spin turns. The second increases because a spin component
+is a sine of the angle, while the measurement subtracts a linear
+prediction. Spatially varying rotations could contribute at the
+same order. Chapters~\ref{ch:spatial} and \ref{ch:dipolar} bound
+their contribution from the couplings.
+
+The curve has its minimum at $\kappa=3^{1/6}$. We prove that this
+also locates every optimum over $0\le z\le N^{3/4}$, an interval
+extending past the first loss of polarization. The minimum cost
+is asymptotic to $3^{2/3}/(2N^{2/3})$, or a single-shot angular
+error of $3^{1/3}/(\sqrt2\,N^{5/6})$. This improvement takes
+a physical time of order $N^{a+1/3}$.
+
+\section{What changes when the exchange is held fixed?}
+
+The XY quench in a dipolar array \cite{bornet} has $g=1$.
+For that Hamiltonian we prove $\sqcost<0.82$ at a fixed time
+on all sufficiently large open squares
+(Theorem~\ref{experiment:finite-gain}). The size dependence of its
+minimum remains open. Even a slowly diverging gain would require
+control beyond the initial decrease.
+
+One proposal \cite{block} relates this question to magnetic order
+in equilibrium at the energy of the initial state. A large
+magnetization should survive, and a fluctuation of the conserved
+spin should make it turn. Two otherwise identical samples with
+opposite fluctuations should turn in opposite directions.
+There are two issues. A finite-volume Gibbs state with exact
+rotation symmetry has zero mean planar spin. A large mean
+\emph{square} in this state does not determine how much signal
+survives in the evolving product. Even if the signal survives,
+angular motion independent of the conserved spin can limit the
+gain. We will see how both issues depend on the preparation.
+
+The physical picture has several sources. The low levels of
+a finite magnet can form a tower with nearly quadratic dependence
+on the conserved spin \cite{tower-spin,comparin}. Separating that
+collective rotation from spin waves suggests one-axis twisting
+even with nonuniform bonds \cite{rotor-wave}. The thermal
+proposal \cite{block} asks for order at the energy occupied by
+the initial state. A further possibility is that the magnetization
+decays slowly enough for squeezing even without a permanent
+moment \cite{slow}. For nonuniform systems the spatial structure
+of the low modes has also been studied through the spectral
+dimension of an interaction graph \cite{solfanelli}.
+
+We take the complete time evolution in each finite sample and
+ask for bounds uniform in its size. In particular a low-lying
+tower can explain a spin measurement only if the populated states
+contribute to that measurement with sufficiently similar rotation
+rates. We quantify how similar they need to be and where the
+required estimates follow from the couplings.
+
+\section{What a spin measurement resolves}\label{question:measurement}
+
+Write $\mathbf S=(X,Y,Q)=\sum_i\mathbf s_i$ for the measured spin,
+in units with $\hbar=1$. Each $\mathbf s_i$ is one half of a Pauli
+vector unless stated otherwise. We take $[H,Q]=0$ and use the
+Heisenberg convention $A(t)=e^{\ii Ht}A e^{-\ii Ht}$. In the simplest
+case a half turn about $x$ reverses $Y,Q$ and preserves the experiment,
+so the mean spin remains along $x$. We measure
+\begin{equation}\label{question:xi}
+ \sqcost(t)=\frac{N\min_{u^2+v^2=1}
+        \Var_{\sigma}(uY(t)+vQ)}{\av{X(t)}_\sigma^2}.
+\end{equation}
+Here $\sigma$ is the state at the start of free evolution,
+$\av A_\sigma=\Tr\sigma A$, and $\sqcost=+\infty$ at zero signal.
+Equivalently, a finite upper bound requires a physical unit axis and
+a nonzero mean spin. If the mean is tilted, we minimize in the plane
+normal to the actual mean. The signal for each axis is obtained by
+rotating about its orthogonal partner in that plane.
+
+We say that squeezing is \emph{scalable by $T_N$} if there are
+$t_N\in[0,T_N]$ with $\sqcost(t_N)\to0$ as $N\to\infty$. When a
+nonvanishing spin per particle is required, we say so separately.
+This distinction matters when the initial polarization approaches
+zero or the signal decays during the observation.
+
+\paragraph{Release of a polarized product.}
+Our primary experiment uses one time-independent Hamiltonian, from
+the state
+\begin{equation}\label{question:product}
+ \sigma_p=\bigotimes_{i=1}^N\frac{1+2p s_i^x}{2},\qquad 0<p\le1.
+\end{equation}
+No earlier spin readings are available. At $p=1$ this is the pure
+product along $+x$. The energy match with $\rho_\beta=e^{-\beta H}/Z_\beta$
+is the equality $\Tr\sigma_p H=\Tr\rho_\beta H$ for the finite sample.
+Where we take this match only in energy density we specify it. We
+test for planar order in the symmetric ensemble by
+\begin{equation}\label{question:order}
+ \liminf_N\frac{\av{X^2+Y^2}_{\rho_\beta}}{N^2}>0,\qquad
+ \frac{\av{Q^2}_{\rho_\beta}}{N^2}\longrightarrow0 .
+\end{equation}
+A limit theory with distinct symmetry-broken states requires a
+notion of a bulk limit. The test \eqref{question:order} makes sense
+even for a sequence of graphs with no such limit.
+
+\paragraph{Release of an oriented thermal magnet.}
+One can instead start at thermal equilibrium and measure the
+orientation, possibly together with the earlier motion. Then
+thermal moment bounds are available on the state from which the
+preparation is made. The measurements can disturb the subsequent
+spin. Part~II bounds that disturbance and asks which information
+is needed. A slowly varying field gives a different, controlled
+preparation.
+
+\section{The noise left after predicting the spin}\label{question:prediction}
+
+For the product \eqref{question:product}, the charge has variance
+$N/4$ for every $p$. Use the real inner product
+$(A,B)_p=\tfrac12\av{AB+BA}_{\sigma_p}$ on Hermitian observables,
+quotienting out zero length. Normalize the signal, the slope of the
+linear prediction, and the remaining variance by
+\begin{equation}\label{question:mbd}
+ M=\frac{2\av{X(t)}_{\sigma_p}}{N},\quad
+ B=\frac4N(Y(t),Q)_p,\quad
+ D=\frac4N\av{(Y(t)-BQ)^2}_{\sigma_p}.
+\end{equation}
+Thus $Y(t)=BQ+$ an error orthogonal to $Q$.
+The two transverse readings have normalized covariance and determinant
+\[
+ V=\frac4N\operatorname{Cov}_{\sigma_p}(Y(t),Q)
+   =\begin{pmatrix}D+B^2&B\\ B&1\end{pmatrix},
+ \qquad \det V=D .
+\]
+Covariance of a vector here means its real symmetrized matrix.
+For the products $B(0)=0$, $D(0)=1$ and $M(0)=p$.
+
+\begin{prop}[A physical axis and a lower bound]\label{question:axis}
+When $M\ne0$, the cost $J_{\rm fit}$ of measuring
+$(Y-BQ)/\sqrt{1+B^2}$ and the minimum obey
+\begin{equation}\label{question:trial}
+ J_{\rm fit}=\frac{D}{M^2(1+B^2)},\qquad
+ \frac{J_{\rm fit}}{1+M^2J_{\rm fit}}\le\sqcost\le J_{\rm fit}.
+\end{equation}
+In particular the axis attains the leading cost whenever the
+minimum tends to zero. In inverse units the error of this prescription
+is at most $M^2$.
+\end{prop}
+\begin{proof}
+The axis gives the upper bound. The smaller eigenvalue is at least
+the determinant divided by the trace. For the last statement invert
+the inequalities, using $D\ge M^2$ by spin uncertainty.
+\end{proof}
+
+For partially polarized spins one can say more. The part of the
+error along the \emph{initial} transverse spin is fixed exactly.
+This observation will let us test even products whose initial
+polarization is too small for a relative approximation to their
+motion.
+
+\begin{thm}[Exact decomposition of the product noise]\label{question:score}
+For every charge-conserving Hamiltonian, with $M,B,D$ as in
+\eqref{question:mbd}, put $L=Y(t)-BQ-(M/p)Y$. Then
+\begin{equation}\label{question:pythagoras}
+ (L,Y)_p=(L,Q)_p=0,\qquad D=(M/p)^2+\frac4N\av{L^2}_{\sigma_p}.
+\end{equation}
+In particular, at nonzero signal,
+\[
+ \frac{1}{J_{\rm fit}}\le p^2(1+B^2).
+\]
+For a reflection-symmetric quench, scalable squeezing at chosen
+times is equivalent to nonzero signal eventually and the simultaneous
+conditions
+\begin{equation}\label{question:criterion}
+ p|B|\longrightarrow\infty,\qquad
+ \frac{\av{L^2}_{\sigma_p}}{NM^2 B^2}\longrightarrow0 .
+\end{equation}
+\end{thm}
+\begin{proof}
+At one site $[s^z,\sigma_p^{(1)}]=\ii p\{s^y,\sigma_p^{(1)}\}$.
+The product structure gives $[Q,\sigma_p]=\ii p\{Y,\sigma_p\}$.
+Taking the trace against $Y(t)$ and using
+$[Y(t),Q]=\ii X(t)$ gives $2p(Y(t),Y)_p=\av{X(t)}_{\sigma_p}$.
+The input spins $Q,Y$ are orthogonal and both have squared norm $N/4$.
+Pythagoras proves \eqref{question:pythagoras}. Inserting it into
+\eqref{question:trial}, with $|M|\le1$, proves the equivalence.
+\end{proof}
+
+The first term of \eqref{question:pythagoras} is the cost of the
+original angular uncertainty. The second counts everything that a
+linear prediction from both initial transverse spins misses. The
+identity is kinematic. A proof from the interactions must still
+bound that second term, obtain the slope and track the signal at
+the \emph{same time}.
+
+\section{Which quenches squeeze, and when?}\label{question:map}
+
+For the dipolar quench of \eqref{question:curve}, we can decide
+whether a given sequence of readout times gives scalable squeezing
+throughout the interval $0\le z\le N^{3/4}$. It does so exactly when
+\begin{equation}\label{question:time}
+                1\ll z\ll\sqrt N .
+\end{equation}
+Here $1\ll z\ll\sqrt N$ means $z\to\infty$ and $z/\sqrt N\to0$.
+In that range $\sqcost\sim z^{-2}+z^4/(6N^2)$.
+The first inequality gives time to build up the slope $B$.
+By the time $z$ is of order $\sqrt N$, curvature alone leaves
+an error comparable to the predicted spin.
+
+\begin{center}
+\begingroup\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule
+Exchange & Sufficient tuning for \eqref{question:time} & Result\\
+\midrule
+Graphs with the form and row bounds of
+Chapter~\ref{ch:first} & $g=o(N^{-23/12})$ & Thm.~\ref{first:min}\\
+Dipolar square or $1/r^{3/2}$ chain, open or periodic &
+$g=N^{-a}$, $a>1/2$ & Thm.~\ref{dip:time}\\
+Periodic nearest-neighbor cube &
+$g=N^{-a}$, $a>5/6$ & Cor.~\ref{space:cube}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+These are sufficient rates of approach to isotropic exchange.
+They need not mark a transition. For the dipolar square the same
+result extends to $z=N^{5/6}$ if $a>7/12$
+(Theorem~\ref{space:physical}). Even at $g=N^{-0.49}$ we obtain
+$\sqcost\sim N^{-3/5}$ at $\gamma t=N^{0.79}$, without locating
+the minimum. At fixed
+XY exchange, $g=1$, the scalable gain question is open even
+for the clean periodic square.
+
+\paragraph{Can the gain grow without thermal order?}
+For finite-range chains and squares near rotational symmetry
+there is a different limit. Take $g\to0$ arbitrarily slowly
+and the side length $L\ge 1/g$. Theorem~\ref{weak:bulk} gives
+$\sqcost\sim(\gamma gt)^{-2}$ for $1\ll gt\le c\log(1/g)$,
+on either side of isotropy. Here $\gamma$ measures the signed
+uniform torque from the axial bonds. In particular there are
+sequences for which the gain diverges before the sample can
+be traversed and the equilibrium state at the product energy
+has vanishing planar order (Proposition~\ref{weak:order}).
+This joint limit leaves open the necessity of order when all
+couplings are fixed.
+
+\paragraph{How does the input polarization limit the gain?}
+For any dynamics preserving $Q$, Theorem~\ref{limit:bound} requires
+$Np^4/\log N\to\infty$ for a diverging gain. With finite-range
+interactions in dimension $d$ the same restriction applies with
+$N$ replaced by $\min(N,(1+|t|)^d)$ at readout, with that
+volume also tending to infinity (Theorem~\ref{limit:light}).
+Both constraints apply even if the quench preserves a
+macroscopic moment.
+
+\paragraph{Unassisted quench with growing spin at each site.}
+There is a joint limit in which we can decide the quench
+from the interactions. Let the spin length $s$ grow and use
+the precession time of a spin in an aligned neighborhood as
+the unit of time. Up to $t=s^\epsilon$ for some $\epsilon>0$,
+Theorem~\ref{wave:main} relates the noise to spatial variation
+in the static tilt produced by an axial field. It permits
+arbitrarily many sites at each $s$. For uniform response it
+gives a cost of order $t^{-2}$ at growing times. The number
+of entangled sites also diverges in the cubic and dipolar
+geometries by Proposition~\ref{wave:depthbound}.
+Theorem~\ref{wave:orders} compares the quench with the thermal
+state at its energy, including a regime of gain without thermal
+order. The growing spin is essential to the error bound.
+
+\section{How far does the correspondence with order go?}
+
+An equilibrium magnet can be prepared for readout in several
+ways. Which information about the magnet is available before
+the measurement changes the relation to order.
+
+\paragraph{Release after observing the motion.}
+For a Gibbs state at a temperature bounded above and away from
+zero, assume the conserved charge has variance $O(N)$.
+For a single spin rotation the order criterion is a nonvanishing
+$\av{X^2}/N^2$. More generally it is the rank of the response
+of order parameters to conserved rotations. In the class of
+collective preparations of Theorem~\ref{rank:thm:main} the rank
+determines how many independent axes can have vanishing noise
+and a nonzero response at the same time. The construction uses
+a fixed number of earlier readings and a set of records of
+probability bounded below. The noise at release is of ordinary
+size. Resolving $r$ directions costs $(r/2+o(1))\log N$ in relative
+entropy under the conditions of Theorem~\ref{rank:thm:entropy}.
+
+For the periodic cubic XY magnet and dipolar square this
+preparation gives costs $O(1/\log N)$ and $O(1/\log\log N)$
+respectively (Theorem~\ref{motion:thm:main}).
+Corollary~\ref{motion:cor:magnets} verifies the required
+equilibrium bounds at the energy of the fully polarized product.
+
+\paragraph{Release after observing only the direction.}
+An instantaneous preparation gives a different test. Under
+the hypotheses of Theorem~\ref{instant:thm:finite}, squeezing
+on its time interval is equivalent to saturation of an
+equilibrium bound on the mean square angular velocity. The test
+requires no knowledge of the final covariance of the prepared
+state. For preparations preserving all rotation-invariant
+statistics, with a concentrating ordered moment and finite
+nonzero susceptibility, Theorem~\ref{spectrum:t:shape} gives
+a frequency description. At some $1\ll t\ll\sqrt N$ the cost
+tends to zero precisely when the central rotation frequency
+is determined by the charge in the sense of
+\eqref{spectrum:e:line}.
+
+\paragraph{Selecting a direction in equilibrium.}
+For a field with $hN$ proportional to temperature $T$,
+Theorem~\ref{bias:test} gives an equivalence with zero-field
+order and suppression of charge fluctuations. In dimension
+at least three, for the fixed nearest-neighbor XXZ exchange
+\eqref{bias:H}, the cost is of order $\sqrt h+T$ once
+the field selects a direction at low temperature.
+The threshold is $h$ of order $\max(N^{-2},T/N)$
+(Theorem~\ref{bias:fixed}). The gain survives a subsequent
+free evolution for at least order $h^{-1/2}$ time
+(Proposition~\ref{bias:release}).
+
+\paragraph{Controlled evolution from a product.}
+In the two periodic magnets a varying field can select a
+direction while reducing the fluctuations of $Q$.
+Theorem~\ref{ramp:thm:ramp} gives $\sqcost=O((\log N)/N)$
+from the fully polarized state in time $O_\epsilon(N^{3+\epsilon})$.
+During this evolution the field breaks the very symmetry that
+conserves $Q$ in the free quench. The bound on preparation
+time is sufficient and can be much longer than the time a
+physical sample stays coherent.
+
+\paragraph{The outstanding implication.}
+For the fixed dipolar and cubic interactions, does the freely
+evolving product itself retain a macroscopic response while
+the error in \eqref{question:criterion} becomes small?

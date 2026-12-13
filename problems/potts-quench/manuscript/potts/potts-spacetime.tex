@@ -1,0 +1,930 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\conn}{\longleftrightarrow}
+\newcommand{\sq}{\mathrm{sq}}
+\newcommand{\qu}{\mathrm{qu}}
+\newcommand{\wt}{\mathrm{w}}
+\newcommand{\fr}{\mathrm{f}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\avg}[2]{(#1,#2)_{\mathrm{col}}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sinhc}{\operatorname{sinhc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ad}{\operatorname{Ad}}
+
+\begin{abstract}
+What does an equal-time spin correlation tell us about a quench? For the two-, three- and four-state ferromagnetic Potts chains we prove a rotational comparison for the ground-state spin pair, with the velocity fixed by the lattice. The comparison needs no scaling exponent and no uniform convergence as a lattice angle tends to zero. In consequence, regular variation of the spatial correlation alone determines the frequency distribution at wavelengths well below the thermal length, and the initial loss in a magnetic quench. The proof uses an angle symmetry of commuting transfers. We construct it for the physical Potts spins, identify the boundary derivative with the quantum Hamiltonian, and estimate the effect of a rotation at large distances.
+\end{abstract}
+
+\section{A dynamical consequence of a spatial measurement}\label{S:sec:experiment}
+In units with $\hbar=1$ and exchange constant one consider
+\[
+ H=-\sum_j \left(q\one_{\{c_j=c_{j+1}\}}+q|+\rangle_j\langle+|-2\right),
+ \qquad |+\rangle=q^{-1/2}\sum_c |c\rangle,
+ \qquad q\in\{2,3,4\}.
+\]
+Here the first term uses the colour basis. Choose a real function $F$ on colours with mean zero and variance one under uniform colours. Write $\Omega$ for the ground state obtained from rings. Define
+\[
+ C(j,\tau)=\langle F_j\Omega,e^{-\tau(H-E_0)}F_0\Omega\rangle,\quad
+ G(j)=C(j,0),\quad g(r)=G(\lfloor r\rfloor),\quad \tau,r\ge0 ,
+\]
+where the expectation stands for a thermodynamic limit. To state the result put
+\begin{equation}\label{S:eq:velocity}
+ 2\cos\lambda=\sqrt q,\qquad
+ h=\frac{\lambda}{\sqrt q\sin\lambda},\qquad
+ v=\frac{\pi}{2h}.
+\end{equation}
+At $\lambda=0$ take the continuous value. The three velocities are $2,3\sqrt3/2,\pi$. Multiplying the Hamiltonian by $J>0$ multiplies the velocity by $J$.
+
+\begin{theorem}[Rotational comparison]\label{S:thm:rotation}
+Let $r=(j^2+v^2\tau^2)^{1/2}$. Uniformly in direction as $r\to\infty$,
+\begin{equation}\label{S:eq:radial}
+ C(j,\tau)=g(r)+O(1/r)=g(r)(1+o(1)).
+\end{equation}
+There is also a comparison at fixed spatial separation. Let $\phi_{\rm sq}$ be the critical square-lattice random-cluster law with parameter $\sqrt q/(1+\sqrt q)$. For positive integers $m$,
+\begin{equation}\label{S:eq:square}
+ \sup_{j\in\Z}\left|C(j,m/v)-
+ \phi_{\rm sq}\big(0\conn(j+m,j-m)\big)\right|\le C m^{-2}.
+\end{equation}
+\end{theorem}
+
+In particular the two-dimensional shape follows from the row, even if that row has a slowly varying factor. At zero time the row identity is exact \cite[Theorem 7.23]{S:Q}. We give a further application to the temperature-dependent spin spectrum in \cref{S:sec:frequency}.
+
+\subsection{Inputs and strategy}\label{S:sec:assumptions}
+We use the following results.
+\begin{itemize}
+\item Duminil-Copin, Li and Manolescu \cite[Theorem 1.1]{S:DCLM} prove uniqueness and absence of an infinite cluster for each fixed doubly periodic isoradial graph used below. Every angle in any one application is strictly between zero and $\pi$. We use the random-cluster representation with independently and uniformly coloured clusters.
+\item The zero-temperature limit and the bounds on a row are given in \cite[Sections 7 and 10]{S:Q}. In particular $G(j)$ decreases for $j\ge0$, $G(j)\asymp p_j^2$ for $j\ge1$ with $p_j$ the probability of an arm to scale $j$, and $p_j\ge c j^{-b}$ for some $b<1/2$. The arm comparison and strict exponent here need no predicted value of $b$. We use finite-range Lieb--Robinson bounds in the form of \cite{S:Q}.
+\item We use Nelson's analytic vector theorem \cite{S:Nelson} for a symmetric generator defined first on an explicit domain. We include the local positivity argument that gives the requisite analytic vectors.
+\end{itemize}
+
+For three colours the equal-time identity and
+regular variation also follow from the
+\hyperref[C:cor:quantum-row]{diagonal row
+comparison} without the preceding planar inputs. We retain
+the geometric argument here because it also controls other
+numbers of colours.
+
+The analytic argument follows the idea of translating angles in the plane developed for six-vertex rows in \cite[Section 4]{S:O}. We give the construction and estimates directly for the colour transfer. A pair of successive rows brings the spin back to a fixed column. A common angle change has no effect on the joint colour distribution along that column, by transferring in the other direction. It therefore gives a unitary symmetry after continuation to imaginary angle changes. On each joint spectral value the continued transfers are scalar analytic contractions. At low energy, their dependence on the angle is determined up to cubic errors by just the first angular harmonic. We use that estimate at the boundary as well as in the interior, so it controls the physical generator of time translations.
+
+
+\section{Transferring in either direction}\label{S:sec:transfer}
+\subsection{The finite row}
+On a periodic row of $N$ sites let $S|a\rangle=|(a_{i+1})_i\rangle$. For $0<s<1$ set
+\[
+ r(s)=\frac{\sin(\lambda s)}{\sqrt q\sin(\lambda(1-s))},\qquad
+ T_N(s)_{b,a}=\prod_{i\in\Z/N}
+   \big(\delta_{a_i b_i}+r(s)\big)\big(1+q r(s)\delta_{a_{i+1} b_i}\big).
+\]
+The same continuous convention applies to $r$ as in \eqref{S:eq:velocity}. Row labels $a,b$ are colour configurations. Write $\Lambda_N(s)$ for the Perron eigenvalue of this strictly positive matrix. We shall use
+\begin{equation}\label{S:eq:A}
+ U_N(s)=T_N(s)/\Lambda_N(s),\qquad A_N(s)=S^{-1} U_N(s)^2 .
+\end{equation}
+
+\begin{lemma}[Exchange and reflection]\label{S:lem:exchange}\leanmark{(Lean)}{S:lem:exchange}
+All the $T_N(s)$ commute with each other and their transposes. The positive unit ground vector $\Omega_N$ of $H_N$ is the common right and left Perron vector. Consequently $U_N(s),A_N(s)$ are normal contractions. On the real interval
+\[
+ U_N(s)^*=S^{-1}U_N(1-s),\qquad A_N(s)^*=A_N(1-s).
+\]
+With $H_N^0=H_N-\min H_N$ the endpoint formulas are
+\begin{equation}\label{S:eq:ends}
+ A_N(0)=S^{-1},\qquad A_N(1)=S,\qquad
+ S A_N'(0)=-2h H_N^0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We will need the inhomogeneous exchange as well. Take a periodic list $\mathbf s$ of $2N$ parameters and write $V_\epsilon(\mathbf s)$ for the row $T_N$ with the two occurrences of $r(s)$ at index $i$ replaced, in order, by $r(s_{2i+\epsilon})$ and $r(s_{2i+\epsilon+1})$. We claim
+\begin{equation}\label{S:eq:exchange}
+ V_1(\mathbf s+t)V_0(\mathbf s)=V_1(\mathbf s)V_0(\mathbf s+t)
+\end{equation}
+when both lists are strict, meaning that all entries are in $(0,1)$. Take $t\ge0$, reversing the lists if necessary. Use the adjacent-parameter identity of
+\hyperref[chap:critical-potts]{Chapter~L, Section~2}. With
+$u=r(s)$, $u'=r(s+t)$, $d=r(t)$ and $J$ the matrix of ones, it reads
+\[
+ X_{ab}(u,u')=e_a+u\mathbf1+qu'(u+\delta_{ab})e_b,\qquad
+ (I+dJ)X_{ab}(u,u')=(1+qd\delta_{ab})X_{ab}(u',u).
+\]
+For the $(c,a)$ entry on the left of \eqref{S:eq:exchange}, summing the intermediate colour at site $i$ gives
+\[
+ X_{a_i c_{i-1}}(u,u')^{\mathsf T} X_{c_i a_{i+1}}(w',w),\qquad
+ u=r(s_{2i}),\quad w=r(s_{2i+1}).
+\]
+Move the symmetric matrix $I+dJ$ from one side of the pairing to the other. The ratio to the pairing with primes exchanged is
+$(1+qd\delta_{a_i c_{i-1}})/(1+qd\delta_{a_{i+1}c_i})$.
+These ratios telescope.
+
+For a constant list the commutation, reflection and Perron
+properties were proved in Chapter~L. The derivative in
+\eqref{S:eq:ends} follows by differentiating the quotient in
+\eqref{S:eq:A} at zero. The argument for a general list will
+let us read the same array in the other direction.
+\end{proof}
+
+\subsection{The column symmetry}
+Write $M$ for multiplication by a function of the colour at site zero. A column word is a product of fixed such matrices and $A_N(s)$ with any strict arguments, including repetitions. Its vacuum coefficient is its expectation between $\Omega_N$ and $\Omega_N$.
+
+\begin{lemma}[Common angle change]\label{S:lem:column}
+The vacuum coefficients of all column words have limits continuous in their strict arguments. They are invariant under adding the same real number to every argument, provided the new arguments are still strict.
+\end{lemma}
+\begin{proof}
+Index a plane array by integers $(k,m)$ of the same parity. A single step from time $m$ to time $m+1$ goes from row sites $k=2i+m$ to $k=2i+m+1$. Its first bond goes from $k$ to $k+1$, its second from $k+2$ to $k+1$. After two steps $S^{-1}$ restores the original indexing by the even values of $k$. This explains both the square and the shift in \eqref{S:eq:A}. Use the two periods $(2N,0),(0,2M')$ on a torus, choosing the list of successive parameters in the time direction to be the parameters of the word, each repeated twice, and then repeating the list to fill the period. All marks are at $k=0$. Consecutive marks on the same row can be combined. Pad with one pair of unmarked strict rows if needed.
+
+The weights are the critical isoradial Potts weights. Indeed use increments $-e_1=(-1,0)$ in $k$ and $(\cos(\pi s_m),\sin(\pi s_m))$ in $m$ for the full array of integer pairs. This tiles the plane by unit rhombi, with opposite corners of even parity joined by a primal bond. Its two possible bond odds, after extracting constants from the spin weights, are $1/r(s_m)$ and $q r(s_m)$. These are exactly the isoradial odds of \cite{S:DCLM}, with rhombus angles at the other two corners $\pi s_m$ and $\pi(1-s_m)$ respectively. The periodic lists give doubly periodic graphs, with positive minimum vertical increment for each list. At $s=1/2$ the primal lattice is square. The displacement of a site $j$ after $m$ pairs, in ordinary square-lattice coordinates up to rotation or reflection, is $(j+m,j-m)$.
+
+As both periods grow, with no aspect restriction, the marked coefficient on the torus tends to its unique plane value. To check this, enclose all marks in a fixed box of array indices. On the edges of the box free and wired laws bracket increasing tests for every exterior partition. The probability that a marked cluster leaves the box tends to zero as the box grows, by the same bracketing and absence of an infinite cluster in the wired plane law. Local edge probabilities follow by inclusion-exclusion, and colouring the marked clusters proves convergence. This also gives continuity at any fixed strict periodic list. First choose a finite box making the bracketing gaps and arm errors small at that list, and then vary the entries using continuity of the finite sums.
+
+Taking the time length to infinity first at fixed $N$ gives precisely the normalized vacuum coefficient in the lemma. Indeed the filler rows commute, share their Perron vector and have strictly smaller remaining spectral radius. The iterated limit equals the plane value by the unrestricted convergence just proved. Now take the spatial length to infinity first instead. A step in $k$ uses sites at $m=2i+k$, with the two bond parameters $s_{2i+k},s_{2i+k+1}$ from the list. The transfer for a pair of steps is
+\[
+ S^{-1} V_1(\mathbf s)V_0(\mathbf s)
+\]
+on the transverse ring. All marks together are one diagonal function on its even row at $k=0$. For a common parameter shift the two pair transfers commute. Indeed a product of two pairs can be written in a moving indexing as $S^{-2} V_3 V_2 V_1 V_0$ with the lists in the appropriate order. Here $V_{\epsilon+2}=S V_\epsilon S^{-1}$ and \eqref{S:eq:exchange} with a cyclic relabelling interchanges any two neighbouring lists differing by the shift. Sorting the two pairs gives commutation. The strictly positive transverse matrices thus have common positive left and right Perron vectors. Their expectation of the diagonal function is unchanged. Passing to the plane proves the result.
+\end{proof}
+
+
+\section{The angle as a spectral variable}\label{S:sec:angle}
+Take formal column words applied to the vacuum, with inner products given by their limiting Gram matrices. Quotient by zero norm and complete to a Hilbert space $\cH$. It is separable by continuity. The vacuum vector is denoted by $\Omega$. Left multiplication by a colour function $M$ or a pair transfer $A(s)$ has norm at most $\|M\|_\infty$ or $1$, respectively, by the finite bounds. These transfers commute and satisfy the adjoint rule of \cref{S:lem:exchange}. In particular they generate an abelian von Neumann algebra.
+
+\begin{lemma}[Continuation of angle changes]\label{S:lem:hol}
+The operators $A(s)$ are the restrictions of a holomorphic family of contractions $A(z)$ on $0<\Re z<1$. There is a strongly continuous unitary group $V_b$ fixing $\Omega$ and commuting with all the $M$ such that
+\begin{equation}\label{S:eq:shift}
+ V_b A(z)V_b^*=A(z+ib),\qquad A(z)^*=A(1-\bar z).
+\end{equation}
+The whole family belongs to the same abelian algebra.
+\end{lemma}
+\begin{proof}
+For a finite linear combination $h_0$ of words write $h(t)$ for the result of adding $t$ to all its parameters, for real $t$ near zero. By \cref{S:lem:column} and reflection,
+\[
+ \langle h(t),g(u)\rangle=\langle h_0,g(t+u)\rangle .
+\]
+In particular a zero vector stays zero for sufficiently small $t$. The function $f(t)=\langle h_0,h(t)\rangle$ is continuous and its Hankel kernel $f(t+u)$ is positive semidefinite.
+
+For completeness this last fact gives the needed local analyticity as follows. On a smaller interval smooth $f$ by a nonnegative smooth approximate identity. Translations by the convolution variable preserve kernel positivity on that interval, by splitting the translation equally between the arguments. For a smooth approximation $f_\epsilon$, taking finite differences in both arguments shows $f_\epsilon^{(2k)}\ge0$, and
+$|f_\epsilon^{(2k+1)}|^2\le f_\epsilon^{(2k)} f_\epsilon^{(2k+2)}$.
+At any point $x$ of a still smaller interval, expand $f_\epsilon(x+r)+f_\epsilon(x-r)$ to degree $2k+1$ with $r$ fixed sufficiently small. The integral remainder is nonnegative. Thus
+$f_\epsilon^{(2k)}(x)\le C(2k)!r^{-2k}$
+uniformly. The odd bounds and Taylor's formula give real analyticity with a common smaller radius, also in the limit by compactness of the analytic extensions. The same estimates apply to the derivatives of $f$. Differences in the Gram identity show that $h(t)$ has vector derivatives of every order, with
+\[
+ \|h^{(k)}(0)\|^2=f^{(2k)}(0)\le C(2k)!r^{-2k}.
+\]
+Indeed the inner products of two difference quotients converge jointly to the corresponding mixed derivative of the kernel, so they are Cauchy in norm. The estimates are local uniformly in the centre point and imply convergence to the vector function of its Taylor series.
+
+Define $B h^{(k)}(0)=h^{(k+1)}(0)$ on the span of all such derivatives. Differentiating the cross identities makes this symmetric and well defined, since the proposed derivative of a zero linear combination is orthogonal to every word. Each vector in the span is analytic for $B$ by the estimates. Nelson's analytic vector theorem \cite{S:Nelson} gives a self-adjoint closure, still denoted by $B$. The undifferentiated words span a core as well, by approximating derivatives and their images by finite differences. For any word, $h(t)=e^{tB}h_0$ locally. The group $V_b=e^{ibB}$ fixes $\Omega$ and commutes with $M$, since $M$ preserves the core and commutes with differentiation of the translated word.
+
+For strict $s$, differentiating $A(s+t)h(t)$ between word vectors gives the weak derivative
+\[
+ \frac{\dd}{\dd s}\langle g_0,A(s)h_0\rangle
+   =\langle B g_0,A(s)h_0\rangle-\langle g_0,A(s)B h_0\rangle .
+\]
+The derivative exists also with the unshifted vector, by subtracting $A(s+t)(h(t)-h_0)$ and strong continuity. Integrate on an interior interval and use the graph core to obtain the identity for all vectors in $\operatorname{Dom} B$. Thus $A(s+ib)=V_b A(s)V_b^*$ satisfies the weak Cauchy--Riemann equations there. The contraction bound yields holomorphy by the Cauchy formula and density. Analytic uniqueness gives the adjoint rule and membership in the abelian algebra, by testing against its commutant.
+\end{proof}
+
+\subsection{Why there is a fixed neighbourhood of the endpoints}
+It is important that small energy controls the transfer near the boundary of the strip. Bounds on strict real rows alone would leave this in doubt. We prove a local analyticity estimate independent of the ring size.
+
+\begin{lemma}[Conjugation near the identity]\label{S:lem:dress}
+For some $\delta>0$ the unnormalized $T_N(z)$ is invertible for $|z|<\delta$. For a matrix $X$ on an interval of $l$ sites, the conjugations by $T_N(z)$ and $T_N(z)^{\mathsf T}$ are analytic there. Each has Taylor coefficients at zero bounded by $C^{l+j}\|X\|$ at order $j$, supported on the interval enlarged by $j$ sites on each side. These bounds are uniform in $N$. In particular for real $s\ge0$ sufficiently small and $X$ fixed,
+\begin{equation}\label{S:eq:product}
+ \|(S A_N(s)-e^{-2hs H_N^0})X\Omega_N\|\le C_X s^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $D_a(z)$ for the diagonal matrix with entries $1+q r(z)\delta_{ab}$ and $L(z)=I+r(z)J$. The addition formula gives $D_a(z)D_a(-z)=I$ and $L(z)L(-z)=I$. In the $(b,b')$ entry of $T_N(z)T_N(-z)^{\mathsf T}$ the factor from summing over $a_i$ is the $(b_i,b'_i)$ entry of
+\[
+ L(z)D_{b_{i-1}}(z)D_{b'_{i-1}}(-z)L(-z).
+\]
+If $b_{i-1}=b'_{i-1}$ this is $\delta_{b_i b'_i}$. Otherwise the matrix is $I+O(|z|)$ uniformly. On a ring the only entries besides the identity are therefore those with \emph{all} sites different, giving
+\begin{equation}\label{S:eq:inverse}
+ \|T_N(z)T_N(-z)^{\mathsf T}-I\|\le (C|z|)^N
+\end{equation}
+by row and column sums. The reversed identity follows with the direction of propagation reversed, or by spatial reflection. Indeed reflection interchanges $T_N$ and its transpose up to the choice of row origins.
+
+Insert $X$ between the two factors on the left. Outside its interval the same local rule applies. A stretch of disagreements following the interval must be contiguous, starting at its right end. A stretch of length $k$ costs $(C|z|)^k$ in each entry, the other exterior entries costing at most $1+C|z|$ for the first returning agreement and one thereafter. The sum on the interval itself is bounded by $C^l\|X\|$ by expansion in the colour basis. At fixed $b$ or fixed $b'$ there are at most $q^{l+k}$ choices in an entry of this type. This gives an operator norm bound $C_1^l\|X\|$ for small $|z|$, also after multiplying on the right by the inverse of the product in \eqref{S:eq:inverse}. The resulting matrix is precisely $\Ad_{T_N(z)} X$. The transposed argument uses the other end of the interval.
+
+For the support assertion, at order $j<N$ the inverse correction in \eqref{S:eq:inverse} is absent. On the left of the interval the first possible dependence on its neighbouring exterior colour in a term of the expansion costs one power of $z$, through a diagonal $D$. On the right a disagreement propagates at least one order per site, and a dependence on the value of the first returning agreement costs one further order. All remaining exterior factors are identity matrices. This proves the support statement, which is automatic if the enlarged interval covers the ring. Cauchy's bound gives the coefficient estimates. The composition of two conjugations at the same parameter has a uniform bound for fixed $X$ on a smaller disc, by summing these estimates. On $\Omega_N$ the conjugation by $T_N(s)^2$ acts on $X\Omega_N$ exactly as $S A_N(s)$. Its constant and first-order terms are those in \eqref{S:eq:ends}. The heat operator has a uniform second-order remainder on the same vector by
+$\|(H_N^0)^2 X\Omega_N\|\le\|[H_N,[H_N,X]]\|\le C_X$.
+\end{proof}
+
+
+\begin{proposition}[Scalar representation and quantum energy]\label{S:prop:scalar}
+Use a simultaneous spectral representation of the transfers and write $f(z)$ for their scalar eigenvalue functions, allowing multiplicities. Up to a common null set they have the following properties.
+\begin{enumerate}
+\item They are analytic contractions on $0<\Re z<1$ with
+$f(1-\bar z)=\overline{f(z)}$. They continue without zeros across each boundary line in bands of a fixed positive width, and have modulus one on both lines.
+\item With respect to the spectral probability $\mu$ of $F_0\Omega$, the random functions $f(z)$ and $f(z+ib)$ have the same law for every real $b$.
+\item Put
+\begin{equation}\label{S:eq:e}
+ e=-\frac1\pi\frac{f'(0)}{f(0)},\qquad e^{ip}=f(1),\qquad p\in\R/(2\pi\Z).
+\end{equation}
+Then $e\ge0$ and the ground-state spin correlations are
+\begin{align}
+ C(j,\tau)&=\int e^{ipj-v\tau e}\dd\mu ,\label{S:eq:cor}\\
+ \phi_{\rm sq}(0\conn(j+m,j-m))&=\int e^{ipj} f(1/2)^m\dd\mu,\qquad m\ge0 .\label{S:eq:sqc}
+\end{align}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Work with a finite equivalent measure for the separable spectral representation. On each of countably many interior discs the Taylor series for $A(z)$ has norm-summable coefficients on smaller discs. Use their multiplication representatives and a countable dense set of arguments to get a consistent scalar analytic contraction with the stated reflection rule. For the law in part 2 use \eqref{S:eq:shift}. Indeed $F_0\Omega$ is fixed by the group, so all joint moments, including conjugates, are preserved, and they determine the law on evaluations. The action by $z\mapsto z+ib$ also preserves the null sets of a faithful spectral measure on the space of scalar functions, since the unitary conjugation preserves zero spectral projections.
+
+We give details that ensure a \emph{common} radius of continuation. By \cref{S:lem:dress} there exist $D>1$ and $\delta>0$ such that for a local matrix supported on the interval $[-l,l]$, the action on its vacuum vector by $A_N(s)$ is represented, near zero, by a series of local matrices with $j$-th coefficient supported on $[-l-j-1,l+j+1]$ and bounded by $D^{l+j+1}\|X\|$. Indeed use two conjugations and the shift, absorbing the number of splits of $j$ into $D$. At one use the two transposed conjugations and the opposite shift, by reflection. This is an assertion on vectors for real arguments, continued to $|z|<\delta$ or $|1-z|<\delta$ by the series. It does not require a ring-independent complex bound on the original full transfer.
+
+For every word pattern with a fixed number of factors, take all arguments in a sufficiently short open interval just above zero. Its vector on the ring has a representation by a sum of local matrices $X_{N,l}$ of radii $l$ applied to $\Omega_N$, with
+$\sum_l D^{2l}\|X_{N,l}\|\le C_{\rm word}$ uniformly in $N$. In fact an application of a pair with parameter $s$ costs at most
+\[
+ \sum_{j\ge0} B^{l+j+1}D^{l+j+1}|s|^j\|X\|
+ \le 2(BD)^{l+1}\|X\|\quad (BD|s|\le1/2)
+\]
+in the norm with weights $B^l$. Starting with required final weight $D^2$, iterate the bound backwards through the finite pattern, increasing the required input weight and shrinking the argument interval at each step. One-site matrices cost only their norms. The span of words with these argument restrictions is dense by successively using analytic uniqueness in each argument of a word tested against an orthogonal vector.
+
+On any such word $g$ one more pair has a bounded vector continuation in discs at both endpoints of one fixed radius, by the weighted summability. Test against other fixed words and take the plane limit. Scalar normal-family compactness and uniqueness from the real interval give analytic matrix elements there. The bounds by the test vector norms in the limit define bounded holomorphic vectors $A(z)g$ on smaller discs. On the real interval the vector error relative to the endpoint on the ring is $O_g(|s|)$ at zero and $O_g(|1-s|)$ at one. Since the ring endpoints are unitary, the limiting endpoint norms are both $\|g\|$.
+
+For a countable dense set of these vectors expand the holomorphic vectors at each endpoint. The $L^2$ norms of their spectral Taylor coefficients, times any smaller radius to the corresponding power, are summable by Cauchy's bound. Thus their fibre norms with those weights are summable almost everywhere. At almost every point some such vector is nonzero. The series on that vector is proportional to it on the interior part of the disc, hence on the entire disc, and continues $f$. The continuity and contraction bound from the interior and the norm equalities give modulus one at the endpoints almost everywhere. Under rational translations parallel to the boundary the same statements hold simultaneously, by preservation of null sets. The discs thus cover fixed bands across the two boundaries. Their continuations agree on overlaps, and continuity gives boundary modulus one everywhere. Reflection, for example $f(z)\overline{f(-\bar z)}=1$ near zero, excludes zeros throughout smaller bands. This proves part 1. In particular the endpoint operators are strong limits and unitary inverses.
+
+The boundary derivative of the log modulus in the inward direction is nonpositive. The logarithmic derivative is real there, so $e\ge0$. On $F_0\Omega_N$ the shifts $S,S^{-1}$ can be approximated uniformly in $N$ by $A_N(1-\eta), A_N(\eta)$ as $\eta\downarrow0$. This follows from \cref{S:lem:dress}, and products of a fixed number of these approximations cost the sum of their errors since all the propagators commute and contract. The square identity \eqref{S:eq:sqc} now follows from the homogeneous square array in \cref{S:lem:column}, using the shifts for the spatial displacement. For a shift in a finite word one may first replace every such factor by strict rows and then let the arguments approach the corresponding endpoints. Equivalently, the finite-ring correlation on the square array already includes the displaced marks, and its plane limit follows from the same uniqueness argument. Spatial reflection allows either sign of $j$.
+
+For $\tau>0$ and $M$ large choose $s=\tau/(2hM)$. By commutation and \eqref{S:eq:product},
+\[
+ \big\|(S A_N(s))^M F_0\Omega_N-e^{-\tau H_N^0} F_0\Omega_N\big\|
+      \le C_F M s^2 .
+\]
+Include any fixed shift $S^j$ and take the plane limit first, with $M$ fixed. The limit for the heat operator is the ground-state pair, either by \cite[Lemma 7.27]{S:Q} and the box comparison for the two marked clusters, or directly by taking the time size to infinity on the ring and then its spatial size to infinity. Indeed the same fixed-box bracketing applies to every large torus with both sizes tending to infinity. The spectral factor on the left is $(f(1)f(s))^M$, which tends to $\exp(-v\tau e)$ by \eqref{S:eq:e} and \eqref{S:eq:velocity}. Dominated convergence gives \eqref{S:eq:cor}, including the equal-time case by the endpoint rule.
+\end{proof}
+
+
+\section{An estimate at low energy}\label{S:sec:low}
+We use positivity of a harmonic function in the angle strip. This gives estimates at the ends of the strip and on its middle line at the same time. All constants in this section are uniform outside the common null set. Put $d=-\log|f(1/2)|$, allowing $+\infty$.
+
+\begin{lemma}[First angular harmonic]\label{S:lem:low}
+If either $e$ or $d$ is sufficiently small, then $d=e+O(e^3)$, and there are $a,b\ge0$ and $\sigma\in\{-1,1\}$ such that, with $w=\exp(i\pi(z-1/2))$,
+\begin{equation}\label{S:eq:harm}
+ f(z)=\sigma\exp\{-a w-b/w+O(e^3)\},
+ \qquad a+b=e+O(e^3).
+\end{equation}
+The error in the exponent has the same bound through two derivatives, uniformly for $0\le\Re z\le1$, $|\Im z|\le1$. Here $\sigma=1$, since $A_N(1/2)=U_N(1/2)^*U_N(1/2)$ is positive. Let $P$ represent $p$ in $(-\pi,\pi]$. In particular $|P|\le e+Ce^3$. For the values $p(\theta),e(\theta)$ of \eqref{S:eq:e} on the translated function $f(z+i\theta/\pi)$ one has
+\begin{equation}\label{S:eq:boost}
+ \dot p(0)= e,\qquad \dot e(0)=P+O(e^3).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $e=0$ or $d=0$ the contraction is a constant of modulus one by the boundary point lemma or the maximum principle. Reflection makes it real. Otherwise put $m=\min(e,d)$. We show that there is a zero-free rectangle of height of order $\log(1/m)$. A zero $w_j$ of the scalar function in the right half-plane satisfies $\Re w_j\ge c|w_j|$ by the fixed zero-free bands of \cref{S:prop:scalar}. The Schwarz lemma gives
+\[
+ |f(z)|\le\left|\frac{w-w_j}{w+\overline{w_j}}\right|.
+\]
+At $w=1$ the negative logarithm on the right is at least $c|w_j|/(1+|w_j|^2)$. At $w=-i$ its inward derivative in the $w$ plane is $2\Re w_j/|w_j+i|^2$. The derivative of $-\log|f|$ in that direction is $e$, by \eqref{S:eq:e}. Thus each zero satisfies
+$\min(|w_j|,1/|w_j|)\le C m$.
+Choose $Y$ by $\exp(-\pi Y)=C_0 m$ with $C_0$ large enough. For small $m$ the rectangle $0\le x=\Re z\le1$, $|y|=|\Im z|\le Y$ contains no zeros, including on its edge.
+
+Here $u(x,y)=-\log|f(x+iy)|$ is harmonic, nonnegative and symmetric in $x$ about $1/2$, and zero on the vertical sides. Let $c_n^\pm$ be the sine coefficients of the values at $y=\pm Y$, with basis $\sin(n\pi x)$. The even coefficients vanish and
+$|c_n^\pm|\le n c_1^\pm$
+because $|\sin(n\pi x)|\le n\sin(\pi x)$. The harmonic solution is the sum over odd $n$ of
+\[
+ \sin(n\pi x)\left[
+  c_n^+ \frac{\sinh(n\pi(Y+y))}{\sinh(2n\pi Y)}
+ +c_n^- \frac{\sinh(n\pi(Y-y))}{\sinh(2n\pi Y)}\right] .
+\]
+This follows by taking sine coefficients in the harmonic equation. In $|y|\le1$ the terms with $n\ge3$, including derivatives up to order two, cost at most $C(c_1^++c_1^-)e^{-3\pi Y}$. For $n=1$ replace the two quotients by $e^{-\pi Y\pm\pi y}$ with the same error. Thus
+\[
+ u(x,y)=\Re(a w+b/w)+O((a+b)e^{-2\pi Y}),\qquad
+ a=c_1^- e^{-\pi Y},\quad b=c_1^+ e^{-\pi Y}.
+\]
+Reading this at the centre and taking the $x$-derivative at zero gives $d,e=(a+b)(1+O(m^2))$, individually. The Cauchy--Riemann equations control the imaginary part of the logarithm with its constant fixed by the sign $\sigma$ at the centre. This proves \eqref{S:eq:harm}.
+
+In particular $P=b-a+O(e^3)$. The translation changes $w$ to $e^{-\theta}w$, so the derivative of $e$ is $b-a+O(e^3)$ by the two derivative bounds. For the momentum use $f'(1)/f(1)=\pi e$ by reflection. This gives the exact first identity in \eqref{S:eq:boost}.
+\end{proof}
+
+\subsection{Comparison with the square lattice}
+At the middle of the interval $A_N(1/2)=U_N(1/2)^*U_N(1/2)$ is positive. Thus $f(1/2)\ge0$ and in the small range of \cref{S:lem:low} the sign is positive. At every integer $m>0$ the square transfer in \eqref{S:eq:sqc} has multiplier $\exp(-md)$. Its difference from $\exp(-me)$ is at most $C m^{-2}$ pointwise. In the small range use $C m e^3\exp(-me/2)$, where $e^3$ denotes the cube of the energy variable, and elsewhere both terms are exponentially small. This proves \eqref{S:eq:square}.
+
+We record the elementary spatial comparison
+\begin{equation}\label{S:eq:diff}
+ |G(j+1)-G(j)|\le C/(1+j)\qquad(j\ge0).
+\end{equation}
+Indeed, for finite temperature $G_\beta(j)$ is a moment of a probability on $[0,1]$, using the positive spatial transfer on site histories \cite[Section 4]{S:U}. The property passes to the plane by compactness. Use the maximum of $(1-s)s^j$.
+
+\section{Rotation and the equal-time axis}\label{S:sec:proof}
+Let $\chi$ be a smooth cutoff on the nonnegative axis, one near zero and vanishing outside the small range of \cref{S:lem:low}. For real $x$ and $y\ge1$ use
+\[
+ Z(x,y)=\int \chi(e)\exp(ixP-ye)\dd\mu.
+\]
+At an integer $x$ this differs from $C(x,y/v)$ by $O(e^{-cy})$ by \eqref{S:eq:cor}.
+
+By the invariance in \cref{S:prop:scalar}, replacing $f$ by $f(z+i\theta/\pi)$ in this integral gives the same result for every $\theta$. The chosen momentum representative is smooth along the orbit wherever $\chi$ or its derivative can contribute, since $|P|\le Ce$ there. The derivative of the integrand is bounded along the whole orbit for fixed $x,y$, by \eqref{S:eq:boost} applied at each translate. Differentiate and multiply by $i$. The terms $i x e$ and $-yP$ from differentiating the exponent yield the angular derivative
+\begin{equation}\label{S:eq:rotate}
+ |(x\partial_y-y\partial_x)Z(x,y)|
+ \le C\left(e^{-cy}+ y\int \chi(e)e^3\exp(-ye)\dd\mu\right)
+ \le C/y^2 .
+\end{equation}
+Here the term with derivative of $\chi$ has exponential decay. The exact momentum derivative is useful, as the right side is independent of $x$.
+
+We also need a bound near the spatial axis. For $j\ge1$ and $0\le y\le c_0 j$,
+\begin{equation}\label{S:eq:smalltime}
+ |C(j,y/v)-G(j)|\le C(y/j)^2+C e^{-cj}.
+\end{equation}
+To prove it, use the two analytic ground-state products in the upper and lower time half-planes, reflected so that their values at the two imaginary times of magnitude $y/v$ are equal by spatial reflection. Each has absolute value at most one by spectral positivity. On the real diameter of a disc of radius $a j$ their jump is a commutator bounded by $C e^{-c j}$ by the Lieb--Robinson bound, for fixed $a>0$ small. It is bounded also by $C|t|e^{-cj}$ there, by integrating the same estimate with the local derivative of one spin, using the equal-time commutation. Apply the Cauchy formula on the two half-discs and add. The diameter integral is $O(e^{-cj})$ at all these imaginary points, including the limit at zero, by $|t|/|t\pm i y/v|\le1$. The outer circle integral is a bounded holomorphic function on the concentric half-radius disc. Averaging the two values removes its first-order term and gives \eqref{S:eq:smalltime} by Cauchy's estimate. One can work on arbitrarily large rings first, using the uniform locality bound.
+
+We finish \cref{S:thm:rotation}. By symmetry take $j\ge0$ and write $y=v\tau$. For $y\le4\sqrt r$, \eqref{S:eq:smalltime} gives $O(1/r)$ error from $G(j)$ and $r-j=O(1)$, so \eqref{S:eq:diff} suffices. For larger $y$ we again compare to a point near the axis. On the circle of radius $r$ choose the even reference abscissa $j_*=2\lfloor r/2\rfloor-2$ and the positive ordinate $y_*$. Thus $2\sqrt{r-1}\le y_*\le 3\sqrt r$. At that point $Z$ differs from $g(r)$ by $O(1/r)$ by the first case. Integrate \eqref{S:eq:rotate} along the circle from the reference point to $(j,y)$. The error is bounded by
+\[
+ \frac C{r^2}\int_{\arcsin(y_*/r)}^{\pi/2}
+                   \frac{\dd\theta}{\sin^2\theta}\le C r^{-3/2}.
+\]
+This proves the uniform absolute estimate. Finally $r g(r)\to\infty$ by the strict arm exponent. This proves \eqref{S:eq:radial}.
+
+
+\section{A dispersion bound for all local excitations}\label{S:sec:dispersion}
+The two-point calculation has a further consequence beyond the regime of long wavelengths. Write $\mathsf H$ for the nonnegative ground-state generator, and $\mathsf S$ for the unitary spatial shift, in the Hilbert space generated from the limiting ground state by all local colour matrices.
+
+\begin{theorem}[Energy and momentum]\label{S:thm:sine}
+For $q=2,3,4$, in the ground-state representation,
+\begin{equation}\label{S:eq:sine}
+ \mathsf H\ \ge\ v |I-\mathsf S|.
+\end{equation}
+In particular the spectral measure of any local excitation is supported on
+$E\ge 2v|\sin(p/2)|$ for $\mathsf S=e^{ip}$. This concerns a ground state on the infinite line. It does not assert a lower bound on energy \emph{differences} in a Gibbs state.
+\end{theorem}
+
+\begin{proof}
+First we check that no sector generated by local matrices is lost in our column representation. One can identify $\cH$ isometrically with the closed span of the column word sequences in the quotient of bounded sequences of ring vectors by sequences tending to zero in norm. The quotient norm is the limsup of ring norms and the inner products on word sequences have actual limits. By the local approximations in \cref{S:prop:scalar}, $S^{\pm1}$ acting on sequences preserves this subspace and restricts to the corresponding endpoint. Indeed for each of the dense small-argument words the errors from replacing either endpoint by a strict pair tend to zero uniformly in ring size. The uniform norm bound extends this to the closure.
+
+If $X\Omega_N$ is a local sequence in the subspace, so are its images by diagonal matrices at any site and its images by $e^{-\tau H_N^0}$. For the latter repeat the product estimate in \cref{S:prop:scalar} with $X$ and use strong convergence of the scalar products of transfers, by dominated convergence of the multipliers to $\exp(-v\tau e)$. Thus the heat action is this multiplier on the given vector. The derivative at $\tau=0$ also belongs to the subspace, since the error in the difference quotient is bounded uniformly by $C_X\tau$ by the double commutator. Consequently the subspace contains the image of each such vector under $[H_N,D_j]$ for any one-site diagonal matrix $D_j$, by subtraction. If $P_a,P_b$ are different single-colour projections at $j$ then
+\[
+ P_a[H_N,P_b]P_b=-|a\rangle\langle b|_j .
+\]
+Starting with the vacuum and repeating proves the assertion for every local matrix. This identifies all local vacuum inner products and their Euclidean evolution in the subspace. In particular the physical ground-state space is represented there with $\mathsf S=f(1)$ and $\mathsf H=ve$ in the scalar representation. The identification agrees with the thermodynamic limit on local observables by the finite-ring construction. The heat semigroup determines its nonnegative generator.
+
+The \hyperref[thm:ring]{finite-ring
+momentum bound} now gives the result. Indeed for any vector
+$\xi_N$ obtained by a fixed local matrix from $\Omega_N$,
+\[
+ \langle\xi_N,H_N^0\xi_N\rangle
+    \ge v\langle\xi_N,|I-S|\xi_N\rangle
+             -\frac{v(q-1)}{2N}\|\xi_N\|^2 .
+\]
+The left side has the limit just established by the local
+commutator, and the right side uses only the shift and
+uniform approximation of $|1-z|$ by trigonometric
+polynomials on the unit circle. To see the inequality
+on the whole form domain, first insert the heat operator
+$e^{-\delta H_N^0}$ on the vectors for a fixed $\delta>0$.
+Both the heat operators and their energy derivatives have
+the indicated limits. The derivatives follow by uniform
+approximation of $x e^{-2\delta x}$ by polynomials in
+$e^{-\delta x}$ on $[0,\infty)$. After heat smoothing both
+forms are bounded, so the inequality passes from the dense
+local subspace to every vector. Let $\delta\downarrow0$
+and use the spectral theorem.
+\end{proof}
+
+
+\section{From the static exponent to a response}\label{S:sec:frequency}
+We now distinguish a property of a row that can be measured in equilibrium from the shape of a space-time correlation. The required property is regular variation
+\begin{equation}\label{S:eq:regular}
+ \frac{g(\ell y)}{g(\ell)}\longrightarrow y^{-2x}
+ \quad\text{for each }y>0,\qquad 0<x<1/2 .
+\end{equation}
+The distinction is important for models with logarithmic corrections. An estimate $g(\ell)=\ell^{-2x+o(1)}$ does not by itself give \eqref{S:eq:regular}.
+
+Use inverse temperature $\beta$ and take infinite volume first. In the equilibrium state let $S_{\beta,k}$ be the symmetrized spectral measure for the one-site spin at spatial momentum $k$, so its cosine transform is the spatial sum of the symmetrized correlations with weights $\cos(kj)$. Write $K_{\beta,k}$ for the linear reading of this mode after preparation in a field in the same mode and release under $H$. Equivalently the Kubo formula gives
+\[
+ D_{\beta,k}(t)=K_{\beta,k}(0)-K_{\beta,k}(t)
+  =\int (1-\cos(t\omega))\frac{2\tanh(\beta\omega/2)}{\omega}\dd S_{\beta,k}(\omega).
+\]
+
+\begin{corollary}[Line shape and initial loss]\label{S:cor:shape}
+In the Potts chains of \cref{S:thm:rotation}, the row test \eqref{S:eq:regular} implies both of the following limits. Put $A_x=\pi 4^{1-x}/\Gamma(x)^2$.
+\begin{enumerate}
+\item For $\ell=1/|k|\to\infty$ and $\ell/\beta\to0$ the image of $S_{\beta,k}/(\ell g(\ell))$ under $w=\ell|\omega|/v$ tends weakly to
+\[
+ \dd M_x(w)= A_x\one_{\{w>1\}} (w^2-1)^{x-1}\dd w .
+\]
+\item For $t\to\infty$, $t/\beta\to0$ and $v|k|t\to z\in[0,\infty)$,
+\begin{equation}\label{S:eq:loss}
+ \frac{D_{\beta,k}(t)}{v t^2 g(vt)}
+ \longrightarrow
+ \begin{cases}
+ 2 z^{2x-2}\displaystyle\int_1^\infty\frac{1-\cos(zw)}{w}\dd M_x(w),&z>0,\\[6pt]
+ D_x=\dfrac{\pi A_x}{\Gamma(3-2x)\sin(\pi x)},&z=0 .
+ \end{cases}
+\end{equation}
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By monotonicity, \eqref{S:eq:regular} holds along converging positive arguments. By \cref{S:thm:rotation},
+\[
+ \frac{C(\lfloor \ell y\rfloor,\ell s/v)}{g(\ell)}\longrightarrow
+ (y^2+s^2)^{-x}
+\]
+for $(y,s)\ne(0,0)$, $s\ge0$. This is precisely the input to \cite[Proposition 10.25]{S:Q}, which proves both limits, using the plane comparison of its Theorem 10.24. These implications use the critical crossing, mixing and arm bounds specified there. Neither step uses any comparison of loop laws at small angles.
+\end{proof}
+
+\paragraph{An actual preparation.}
+There is an analogous measurement with no temperature derivative. Take any fixed local Hermitian matrices $X,Y$, with magnetic projections $f_X,f_Y$ as in \cite[Section 3]{S:U}. They are determined by correlations with a distant one-site spin divided by the unperturbed spin pair. Let $\sigma$ be homogeneous and stationary for $H-\eta\sum Y_j$, with critical excess energy per site $\epsilon_\sigma$. At $t\to\infty$, $t^2\epsilon_\sigma\to0$ and $0<|\eta| t^2\sqrt{g(t)}\to0$, the same row test gives
+\begin{equation}\label{S:eq:actual}
+ \frac{\sigma(X)-\sigma(X(t))}{\eta\,v t^2 g(vt)}
+     \longrightarrow D_x\avg{f_X}{f_Y}.
+\end{equation}
+Here the scalar product averages over colours. Indeed in \cite[Theorem 10.1]{S:U} the leading term is that scalar product times the zero-temperature matched loss, with an error $o(t^2 g(t))$ after division by $\eta$. The comparison of \cite[Theorem 10.24]{S:Q} allows the zero-temperature loss in \eqref{S:eq:loss} at $z=0$. This proves \eqref{S:eq:actual} even for zero overlap. These limits concern the initial part of a release on the scale of the preparation. They do not determine the decay at ages $t/\beta\gg1$.
+
+\subsection{Checking the row test from planar estimates}\label{S:sec:loop}
+We isolate a way to verify \eqref{S:eq:regular} when only the exponent and macroscopic loop convergence are available separately. This step involves only a square lattice, and accounts for the difference between a power bound and a limiting amplitude ratio.
+
+\begin{proposition}[From macroscopic loops to regular variation]\label{S:prop:loop}
+For the square-lattice random-cluster models with $q=2,3,4$, suppose the uncoloured medial loop collections on meshes tending to zero have a common limit in the spherical matching topology of \cite[Section 1.2]{S:O}. Then for each $y>0$ the ratio $g(\ell y)/g(\ell)$ has a positive limit. If also $g(\ell)=\ell^{-2x+o(1)}$, this limit is $y^{-2x}$.
+\end{proposition}
+\begin{proof}
+Use the exact row identity, with square edge length chosen so a diagonal step has length one. Consider any two sequences of meshes $1/\ell$ tending to zero. For target centres $z$ on that diagonal at distances $1,y$ from zero, use their rounded centres $z_\ell$ in the row. For fixed small $r>0$ let $\Pi_\ell(r,z)$ be the probability of an open connection between the two discs of radius $r$ at zero and $z_\ell$, in the scaled coordinates.
+
+We detail how the square-lattice estimates in \cite[Sections 8.2--8.3]{S:Q} apply. In those sections the lattice is allowed to vary, but here always take the square lattice. Their proofs use only finite energy at fixed mesh where needed, self-duality up to translation, association and the buffered square crossing bounds. The constants may depend on the fixed $q$. In particular the comparison of Corollary 8.7 there gives
+\begin{equation}\label{S:eq:regend}
+ \frac{g(\ell y)}{g(\ell)}
+    =\frac{\Pi_\ell(r,z_y)}{\Pi_\ell(r,z_1)}
+         (1+O(\delta(r))),\qquad \delta(r)\longrightarrow0 .
+\end{equation}
+Indeed take inner radius $r\ell$ in row units and the largest number $K$ of the separated annuli in that corollary with $2^9 16^K r<\min(1,y)/4$, reducing it by one for rounding if necessary. The error is $C(1-c)^K$. For fixed $r$ the two disc probabilities are bounded below by a positive constant by crossings.
+
+For clarity, let $Y_\ell(r,z)$ be the event that a common territory of the rounded medial loops meets the two discs. Use first the exact continuum centres, without rounding them to the grid. A territory is a component of the complement of the disjoint simple loops obtained by separating the two turns inside each tile. It corresponds to a primal or a dual cluster. The event fails exactly when a loop separates the discs without meeting them, by \cite[Lemmas 8.9--8.10]{S:Q}. Its probabilities have the same subsequential limits along the two mesh sequences at all common continuity radii of the subsequential monotone limits. To see this, pass to subsequences on which these monotone limits exist, for both centres. Couple the two loop collections so their matching distance tends to zero in probability, by the common weak limit. This step only requires matching of loops with diameter bounded away from zero in a fixed compact set, with the traversal order respected. Equivalently use a common finite partition of the limiting law into small continuity sets up to an arbitrarily small remainder.
+
+A separating loop can be taken along the territory of the first disc as in \cite[Lemma 8.11]{S:Q}. With probability tending to one as $M\to\infty$, uniformly in small meshes, all primal and dual clusters meeting a fixed larger disc stay inside radius $M$, by disjoint annuli and buffered crossing bounds. The separating loop then stays in a compact set and has diameter bounded below in terms of $r$. Spherical matching gives uniform Euclidean matching there, and rounding costs only a vanishing error. A sufficiently close matched loop still separates the two discs shrunk by any fixed small amount, by homotopy avoiding those smaller discs. This proves the assertion at the stated continuity radii, by shrinking and enlarging and then sending $M$ to infinity. A change of centre by a mesh step costs the same vanishing change of radius.
+
+Finally the probability of a territory connection is twice the primal disc probability up to a relative error tending to zero with $r$, with a vanishing adjustment of radii. This is the comparison of \cite[Lemma 8.12]{S:Q}. It uses translation by one dual displacement to compare primal with dual. A simultaneous primal and dual connection costs an additional factor tending to zero, since a dual arm prevents every primal circuit in the intervening annuli and conditioning on the increasing primal connection can only reduce this decreasing event's probability. Thus at common continuity radii both sequences of $\Pi_\ell(r,z)$ agree up to a relative $o_{r\downarrow0}(1)$ after taking subsequential limits. There are arbitrarily small such radii. By \eqref{S:eq:regend} the two limits of the power ratio must agree. The ratios are bounded above and away from zero for fixed $y$ by the arm estimates. The resulting positive function of $y$ is nonincreasing and multiplicative, hence a power. Iterating a fixed dilation and taking logarithms identifies that power from the logarithmic exponent.
+\end{proof}
+
+\paragraph{Numerical implications of recent preprints.}
+For three states, Theorem 1.1(ii) of \cite{S:O} supplies the loop input, and the arm estimate of \cite[Lemma 5.4]{S:Occ} gives $g(\ell)\asymp\ell^{-4/15}$ using the row identity and arm comparison, as in \cite[Section 2]{S:U}. Thus the value for \eqref{S:eq:regular} is $x=2/15$. For four states one can directly use \cite[Proposition 1.3]{S:Chen}, as in \cite[Lemma 10.17]{S:Q}, or the loop input of \cite{S:O} and the logarithmic exponent of \cite{S:Chen}. This gives $x=1/8$ without ruling out a slowly varying factor. For two states the determinant already gives $x=1/8$. The three- and four-state numerical conclusions depend on the indicated preprint results. The rotational estimate, the dispersion bound and the implication from the row test are independent of those results.
+
+Consequently the proposed three-state edge in the frequency density has power $-13/15$, the four-state edge $-7/8$. In particular the Ising and four-state profiles here agree after calibration of the velocity and the static correlation. This agreement in the magnetic experiment leaves room for distinct energy exponents, as in \cite[Section 2]{S:U}.
+
+
+\section{Switching off fields of zero total strength}\label{S:sec:balanced}
+The susceptibility to a uniform field diverges at zero temperature. There is a related experiment in which one can normalize by the \emph{whole} initial response even at zero temperature. Apply opposite magnetic fields at two sites a distance $\ell$ apart, then release both and read the difference of the spins. For a row obeying \eqref{S:eq:regular}, the response changes sign before time $\ell/v$. It is most negative at $\ell/v$, and approaches zero from below with a power fixed by $x$. By varying the pattern of the fields one can change both the power and the sign. Here and below the assertions about the shape refer to the limiting curve, with $\ell\to\infty$ before the large-age limit.
+
+We first give the result for general field profiles. It concerns an actual field, with no differentiation at zero and no restriction on how fast the temperature can fall.
+
+\subsection{The experiment}
+Write $\mathcal F$ for the space of real mean-zero colour functions with scalar product $\avg{f}{g}=q^{-1}\sum_c f(c)g(c)$. Take two arrays
+\[
+ X=\sum_j x_j(c_j),\qquad Y=\sum_j y_j(c_j),\qquad
+ x_j,y_j\in\mathcal F,\qquad \sum_j x_j=\sum_j y_j=0 .
+\]
+We call such arrays balanced. The coefficients can vary with the positive integer $\ell$. Their supports lie in $[-C\ell,C\ell]$ and $\sum_j(\|x_j\|+\|y_j\|)\le C$. Write $g_\ell=g(\ell)$ and take
+\begin{equation}\label{S:eq:dipregime}
+ \ell\to\infty,\qquad \ell/\beta\to0,\qquad
+    0<|\eta|\ell\sqrt{g_\ell}\longrightarrow0 .
+\end{equation}
+Prepare a Gibbs state $\sigma$ at inverse temperature $\beta$ for $H-\eta Y$, including the case $\beta=\infty$ of a ground state. As usual take infinite volume first using rings. Any limit of the indicated finite-ring preparations is allowed. Read $X(t)$ under $H$. At zero field the reading vanishes by symmetry. For the two profiles let
+\[
+ U_\ell=\sum_j x_j\delta_{j/\ell},\qquad W_\ell=\sum_j y_j\delta_{j/\ell}.
+\]
+For limiting vector measures $U,W$ we abbreviate integration against $\avg{\dd U(z)}{\dd W(w)}$ by writing $\int_{U,W}$. This is the sum of products of component measures in any orthonormal basis of $\mathcal F$.
+
+\begin{theorem}[A release with a finite initial normalization]\label{S:thm:balanced}
+In the regime \eqref{S:eq:dipregime}, suppose $U_\ell\to U$ and $W_\ell\to W$ weakly and the row test \eqref{S:eq:regular} holds. Then, locally uniformly in $s\in\R$,
+\begin{align}
+ \frac{\sigma(X(s\ell/v))}{\eta\ell g_\ell}
+     &\longrightarrow
+ \mathcal A_x(U,W;s)
+  =\frac{2\sin(\pi x)}{v}
+      \int_{|s|}^\infty\!\left(\int_{U,W}
+       \frac{\one_{\{t>|z-w|\}}}{(t^2-(z-w)^2)^x}\right)\dd t .
+                 \label{S:eq:balanced}\\
+ \mathcal A_x(U,W;0)&=-\frac{B_x}{v}\int_{U,W}|z-w|^{1-2x},
+ \qquad B_x=\frac{2\sqrt\pi\,\Gamma(x+1/2)}{(1-2x)\Gamma(x)} .
+                 \label{S:eq:balancedB}
+\end{align}
+The kernel with zero indicator is taken to be zero. The time integral uses the combined spatial reading before going to infinity. For $U=W\ne0$ the initial value is strictly positive.
+
+There is a comparison before imposing any row test. Let $\langle\cdot\rangle$ denote the unperturbed ground expectation and let $C_{XY}(\tau)$ be its imaginary-time pair at separation $\tau\ge0$. Then uniformly on $|t|\le C_0\ell$,
+\begin{equation}\label{S:eq:balcomp}
+ \frac{\sigma(X(t))}{\eta}=
+  2\int_0^\infty C_{XY}(\tau)\dd\tau
+   - i\int_0^t\langle[X(u),Y]\rangle\dd u +o(\ell g_\ell).
+\end{equation}
+In particular the critical Gibbs susceptibility for these two arrays differs from the first term by $o(\ell g_\ell)$.
+\end{theorem}
+
+The comparison with the first term is a substantive part of the result. A small density of very slow excitations can contribute to the susceptibility while escaping detection in the loss at every bounded scaled age. We prove the comparison by studying fluctuations of the spin histories. Time integrals of balanced arrays become Gaussian in long intervals. This remains true on the thermal circle, where a local observation in space can extend around the entire circumference in time.
+
+\begin{corollary}[Zero crossing and large ages]\label{S:cor:dipole}
+For $U=W=F(\delta_0-\delta_1)$ with $\|F\|=1$, the ratio to the initial signal on $0\le s\le1$ is
+\begin{equation}\label{S:eq:dipole}
+ 1-(s/s_x)^{1-2x},\qquad
+ s_x=\left(\frac{\Gamma(1-x)\Gamma(x+1/2)}{\sqrt\pi}\right)^{1/(1-2x)}<1 .
+\end{equation}
+It increases strictly to zero from below for $s>1$.
+More generally let $U=W\ne0$ and let $m\ge1$ be the first integer for which $M_m=\int z^m\dd U(z)\ne0$. As $s\to+\infty$,
+\begin{equation}\label{S:eq:latemoment}
+ \mathcal A_x(U,U;s)\sim
+ \frac{2\sin(\pi x)}{v}
+ \frac{(-1)^m\binom{2m}{m}(x)_m}{m!(2x+2m-1)}
+         \|M_m\|^2\,s^{1-2x-2m},
+\end{equation}
+where $(x)_m=x(x+1)\cdots(x+m-1)$.
+\end{corollary}
+\begin{proof}
+In the two-site experiment only the two self terms contribute to the loss up to $s=1$. The integral from $s$ to infinity when $s\ge1$ has strictly negative integrand since $t^{-2x}<(t^2-1)^{-x}$. Substituting \eqref{S:eq:balancedB} and the reflection formula gives \eqref{S:eq:dipole} and proves $s_x<1$. For general compactly supported $U$ a first nonzero moment exists by polynomial approximation. In the convergent expansion of $t^{-2x}(1-(z-w)^2/t^2)^{-x}$ for $t$ larger than the diameter of the support, all powers below $2m$ of the difference integrate to zero. The power $2m$ gives $(-1)^m\binom{2m}{m}\|M_m\|^2$. Integrating term by term for sufficiently large $s$ proves the result.
+\end{proof}
+
+\subsection{Bounds for the plane}
+The strict arm estimates of \cite[Section 7]{S:Q} give numbers $0<a<b<1/2$ with
+\begin{equation}\label{S:eq:armnew}
+ c(r/R)^{2b}\le g(R)/g(r)\le C(r/R)^{2a}\quad(1\le r\le R).
+\end{equation}
+Here $g(r)$ is comparable to the square of the one-arm probability $p_r$. Write $Y(\tau)$ temporarily for the classical reading on an imaginary-time spin history. Its labels at different times have the Euclidean law. Set
+\[
+ Z(u)=Y(\ell u)/\sqrt{g_\ell},\qquad
+ K_\ell(u)=\E[Z(u)Z(0)],\qquad
+ V_\ell(Y)=\int_\R K_\ell(u)\dd u.
+\]
+Unless a boundary or temperature is specified the expectation is in the plane. Reversibility and the spectral theorem give $K_\ell(u)\ge0$. Uniformly in the indicated arrays,
+\begin{equation}\label{S:eq:dipbound}
+ K_\ell(u)\le C\begin{cases}
+    (|u|+1/\ell)^{-2b}, & |u|\le1,\\
+    |u|^{-2-2a}, & |u|\ge1 .
+ \end{cases}
+\end{equation}
+Indeed for small times use Cauchy--Schwarz after half the imaginary time and the temporal spin bound $C(0,t)\le Cg(\max(1,t))$ from \cref{S:thm:rotation}. For large times, by colouring, the spin spectral measure is scalar in colour space. For example this follows by polarization of all space-time pairs and uniqueness of the spectral transform. The factor multiplying the unit spin measure is
+$\|\sum_j e^{ipj}y_j\|^2\le C\ell^2|1-e^{ip}|^2$.
+By \cref{S:thm:sine} it is at most $C(\ell E)^2$ at energy $E$. Absorb this factor into half of $e^{-|u|\ell E}$ and use \eqref{S:eq:armnew} on the other half. The same absolute bound holds for mixed balanced correlations by Cauchy--Schwarz, including translates. In particular $V_\ell$ is a bounded nonnegative quadratic form and
+\begin{equation}\label{S:eq:vartime}
+ \E\left(\int_0^L Z(u)\dd u\right)^2 =
+  L V_\ell(Y)+O(1)\qquad(L\ge1),
+\end{equation}
+by the integrable first moment of the covariance.
+
+The contribution of two copies separated by $D\ell$ in space to this quadratic form tends uniformly to zero as $D\to\infty$. Indeed the space-time pair is at most $C g(D\ell)$ at such a separation, by \cref{S:thm:rotation} and \eqref{S:eq:armnew}. Use this up to any fixed time in scaled units and use \eqref{S:eq:dipbound} thereafter. This decorrelation of translates will allow passage from the plane to long thermal histories.
+
+
+\section{Fluctuations on a long thermal circle}\label{S:sec:CLT}
+We first record a comparison that permits arbitrary boundary spins, needed also for the nonlinear preparation. A rectangle may be embedded in a cylinder or a torus. All buffers used in the comparison must be embedded as well.
+
+\begin{lemma}[Probabilities in a buffered rectangle]\label{S:lem:buffer}
+Take concentric rectangles whose side lengths and intervening widths are comparable to $r\ge1$. In the larger one use the critical spin law conditional on any prescribed exterior spins. For any nonnegative function of the spins in the smaller rectangle its mean is between $c$ and $C$ times its plane mean, with constants depending only on the aspect and buffer bounds and $q$. One can use a fixed number of intermediate rectangles whose intervening widths are still comparable to $r$. For bounded $r$ one may take fixed extra spatial margins to keep the collars nonempty.
+
+For bounded functions of an inner box of size $r$ and the exterior of a box of size $Dr$, the absolute covariance in the plane tends uniformly to zero as $D\to\infty$ for unit bounds on the functions.
+\end{lemma}
+
+\begin{proof}
+We explain the ratio assertion in detail because an additive comparison of probabilities would not suffice. Work first on a time mesh and use the buffered crossing estimates of \cite[Section 7]{S:Q}. For an uncoloured random-cluster law, changing free to a coarser outer partition multiplies probabilities by a normalized increasing function $q^{-m}$ of the edges, where $m$ counts cluster mergers. This remains an increasing likelihood ratio on an inner edge set after marginalization, by monotonicity of the conditional law of the other edges. The same is true of changing any partition to the fully wired one. Thus the extreme ratios on the inner set are bounded by the wired-to-free ratio at all open and the free-to-wired ratio at all closed. To see the upper comparison to free, for example, the largest ratio for any partition relative to free is at all open, where it is at most the ratio for wired relative to free. For the reverse comparison the largest ratio of free to that partition is at all closed, bounded by the ratio of free to wired there.
+
+Both bounds are uniform. For an increasing inner event in the free law, find the outermost primal circuit around the inner set in a collar. There is a fixed positive probability of success. Conditional on the outside exploration the interior is wired, so its event probability is at least that in the larger wired rectangle. For a decreasing event in the wired law use instead a dual circuit and a free interior. These arguments use collars strictly inside the outer rectangle and can use fixed chains of buffered crossings. For each fixed physical size the probabilities of the crossing events in the extremal buffered laws converge as the time mesh tends to zero by the finite-rectangle construction in \cite[Section 7]{S:Q}. Thus one may first make the mesh sufficiently fine at that size.
+
+For spins with an uncoloured exterior partition, force a dual circuit around the observation rectangle in a first collar. Its probability stays bounded below even conditional on any prescribed interior spin pattern. Indeed equal prescribed colours can be wired together, with connections of different prescribed colours forbidden. The latter constraint is decreasing in the raw edges, so the law in a collar with no pins is dominated by the fully wired law. On success the conditional probability of any spin pattern given the edges is a function of the edges only up to this collar, by independent uniform colouring. The preceding comparison for \emph{all} inner edge events, using a further buffer, compares the probabilities of the pattern together with success, hence of the pattern itself. This includes comparison with the plane, which induces a mixture of exterior partitions.
+
+Finally start with prescribed exterior spins and explore their clusters in an outer collar. The event that they miss an intermediate rectangle has probability bounded below, also conditional on any prescribed spin pattern in the observation rectangle, by the dual collar argument. On a miss, conditional on this exploration alone, the remaining free graph induces an uncoloured mixture on the intermediate rectangle. Applying the two comparisons just proved gives both bounds. The mesh argument passes to joint laws at finitely many times by the usual path expansion and then to the entire spin histories by a monotone class argument. It also works with arbitrarily varying exterior histories of finite jump count, which suffice for conditional applications.
+
+For the last assertion compare two conditional spin laws by exploring from the outer boundary in a common upper wired graph. One can use monotone opening probabilities with the prescribed colours as just explained. When this exploration misses the inner box, all unqueried spins in the separated region can be chosen identical, by the domain Markov property. The chance to reach the inner box tends to zero by the dual circuit bound on successive fixed-ratio annuli. Conditioning and averaging prove the assertion.
+\end{proof}
+
+\begin{lemma}[Short pieces of a history]\label{S:lem:short}
+On intervals of length at most one in the $u$ coordinate,
+\[
+ \E\left|\int_I Z(u)\dd u\right|^k\le C^k(k!)^{2b}\qquad(k\text{ even})
+\]
+in the plane. The same holds with bounded measurable time weights of absolute value at most one, and balance of $Y$ is unnecessary. For every fixed interval length all fixed moments are uniformly bounded. On an interval of length $d\le1$ the $k$-th root bound for fixed $k$ improves to $C_k d^{1-b}$.
+\end{lemma}
+
+\begin{proof}
+In an even moment expansion fix the positions. At every time mark the centred spin must have an arm out of a small box of radius comparable to the distance to the nearest other mark capped at the interval length, or its colour averages to zero. Use disjoint boxes and the conditional upper arm bound in \cite[Section 7]{S:Q}. At distances of order one in lattice units use the trivial bound. Thus, after the spatial sums by the total variation bound and time rescaling to the unit interval, the integral costs at most
+\[
+ (C d^{1-b})^k\int_{[0,1]^k}\prod_j\delta_j^{-b}\dd^k t ,
+\]
+where $\delta_j$ is the nearest other time distance. Use a uniform random order of the marks. With probability at least $1/2$ a nearest neighbour of $j$ comes earlier. Applying Jensen's inequality to the sum of negative logarithms bounds the product by the order average with distance to earlier marks only, exponent $2b$, and first distance one. Integrate in reverse order. For $j$ earlier marks the integral of that inverse distance power is at most $C(1+j)^{2b}$ by splitting at the midpoints and using concavity. This proves the bounds, including when $d\ell<1$ by the trivial bound. For longer intervals split into unit pieces.
+\end{proof}
+
+\begin{theorem}[Gaussian fluctuations of differences]\label{S:thm:gauss}
+Let $L\to\infty$ in the scaled imaginary time $u$, and let $Y$ be any balanced array as above. On the plane,
+\begin{equation}\label{S:eq:clt}
+ \frac1{\sqrt L}\int_0^L Z(u)\dd u
+\end{equation}
+is asymptotically centred Gaussian with variance $V_\ell(Y)$. The same holds on the thermal circle of length $L=\beta/\ell$, and on any interval occupying a fixed fraction of that circle when normalized by the square root of its own scaled length. Here and below this means convergence along every subsequence where the displayed variance has a limit, including zero. Second moments converge as well. The joint version holds for finitely many balanced arrays by taking linear combinations.
+\end{theorem}
+
+\begin{proof}
+\emph{Long histories in the plane.}
+Split $[0,L]$ into intervals of fixed length $m\ge1$ and a remainder. Put $N=\lfloor L/m\rfloor$ and
+\[
+ A_i=\frac1{\sqrt m}\int_{im}^{(i+1)m}Z(u)\dd u,\qquad
+ B_i=\E[A_i\mid\mathcal G_{im}],\qquad D_i=A_i-B_i ,
+\]
+for $0\le i<N$, where $\mathcal G$ is the past of the entire row. For the conditional expectations work on very large finite spatial rings in their ground states. There the row process is stationary, Markov and reversible, since the semigroup $e^{-t(H-E_0)}$ becomes stochastic after conjugation by the positive ground vector. Writing $P_t$ for the stochastic semigroup in the scaled time and $f$ for the row observable $Z$, the predictor is the row function $m^{-1/2}\int_0^m P_t f\dd t$. Consequently for $k\ge0$,
+\begin{equation}\label{S:eq:predict}
+ \E[B_iB_{i+k}]=\frac1m\int_0^m\!\int_0^m
+      K_\ell(km+t+t')\dd t\dd t'
+\end{equation}
+with the covariance on that ring. All estimates on sums of such covariances can be taken in the plane. Indeed for each fixed $\ell,L,m$ the ring covariances and all the finitely many block moments used below tend to the plane values by the ground-state limit and bounded convergence. The characteristic function of the sum of the $A_i$ also converges, for instance by its absolutely convergent expansion at each fixed length. Choose a diagonal sequence of sufficiently large rings making the errors in these tests tend to zero. No assertion of a Markov property after taking the spatial limit is required.
+
+Summing \eqref{S:eq:predict} over $k\ge0$ in the plane gives at most
+$m^{-1}\int_0^\infty uK_\ell(u)\dd u\le C/m$.
+Thus both the mean squared predictor and $\E|N^{-1/2}\sum_i B_i|^2$ cost at most $C/m+o(1)$. On the other hand, for fixed $m$,
+\begin{equation}\label{S:eq:LLN}
+ N^{-1}\sum_i A_i^2-\E A_0^2\longrightarrow0\quad\text{in }L^1 .
+\end{equation}
+Indeed the fourth and eighth moments are bounded by \cref{S:lem:short}. Truncate the squares, use the last part of \cref{S:lem:buffer} for widely separated blocks and sum their covariances. The bounded number of neighbouring lags for any fixed separation cutoff costs $O_m(1/N)$ with a constant depending on that cutoff. Removing the truncation proves even mean-square convergence. Also $\E A_0^2=V_\ell(Y)+O(1/m)$ by \eqref{S:eq:vartime}.
+
+One may now let $m$ increase sufficiently slowly. More explicitly, for each integer $m$ keep it fixed until the errors in \eqref{S:eq:LLN}, the ring approximations, the relative remainder length and $\E|A_0|^4/N$ are all at most $1/m$ thereafter, and take increasing thresholds. The omitted piece of the history divided by $\sqrt L$ tends to zero in mean square by \eqref{S:eq:dipbound}. The average of $D_i^2$ differs from that of $A_i^2$ by $o(1)$ in $L^1$ by the predictor estimate. Its difference from $N^{-1}\sum_i\E[D_i^2\mid\mathcal G_{im}]$ goes to zero in $L^2$ by orthogonality of the centred increments of the squares, since $\E|D_i|^4\le16\E|A_i|^4$.
+
+For completeness put $d_i=D_i/\sqrt N$ and $v_i=\E[d_i^2\mid\mathcal G_{im}]$. Along a subsequence with $V_\ell(Y)\to V$ we have $\sum v_i\to V$ in probability, $\sum\E d_i^2=O(1)$ and $\sum\E d_i^4=o(1)$. Stop before the first increment that would make the predicted sum exceed $V+1$, replacing the remaining $d_i,v_i$ by zero. This changes the variables with probability $o(1)$. For any real $t$, the conditional mean of $\exp(itd_i+t^2v_i/2)$ differs from one in absolute value by at most
+$C_{t,V}(\E[|d_i|^3\mid\mathcal G_{im}]+v_i^2)$ by Taylor expansion. The summed expectations tend to zero by Cauchy--Schwarz and conditional Jensen. All partial products are bounded by $e^{t^2(V+1)/2}$, so telescoping their expectations gives a final expectation tending to one. Removing the convergent real factor proves convergence to the Gaussian characteristic function. The predictor sum is negligible and \eqref{S:eq:vartime} gives convergence of the second moments.
+
+
+\emph{From plane to circle.}
+Fix $0<\alpha<1$. Use \eqref{S:eq:clt} with length $\alpha L$ on an interval of the circle. Denote this variable by $Q_0$ and use translates $Q_i$ with spatial shifts $iD\ell$ for $0\le i<M$, with $D$ a positive integer. For fixed $M,D$ the whole observation fits inside a buffered rectangle with comparison constant $C_\alpha$ independent of $M,D$ once $L$ is sufficiently large. Indeed its spatial extent is $O_{M,D}(\ell)=o(\beta)$. In the plane every subsequential limiting vector, after taking limits of the covariance matrices, is jointly Gaussian by the first part. The marginal variances tend to $V$, and all off-diagonal covariances have absolute value at most $\epsilon_D\to0$ by the decorrelation of translates after \eqref{S:eq:vartime}.
+
+Take $f$ a bounded Lipschitz test and let $m_f$ be its mean for a centred Gaussian of variance $V$. Spatial translation invariance and \cref{S:lem:buffer} give
+\[
+ |\E_\beta f(Q_0)-m_f|\le
+ C_\alpha\E_{\rm plane}\left|M^{-1}\sum_{i=0}^{M-1}f(Q_i)-m_f\right|.
+\]
+In the upper limit the right side is bounded by $C_{\alpha,f}(M^{-1}+o_D(1))^{1/2}$, by continuity of Gaussian pairs in their covariance and the independent limit at zero covariance. Send $D,M$ to infinity. Second moments converge as well. Indeed convergence in law and of the second moments in the plane imply uniform integrability of the squares there, and the same domination transfers uniform integrability to the circle. Finally the contribution from an omitted interval of length $(1-\alpha)L$, normalized by $\sqrt L$, has second moment tending to $(1-\alpha)V$. Letting $\alpha\uparrow1$ proves both assertions for the full circle.
+\end{proof}
+
+For later use we strengthen the moment bound. In physical time put $S_I=\int_I Y(\tau)\dd\tau$. Work in a spatial ring large enough for all boxes below, or on the infinite line. An interval can be on the circle or between two prescribed time boundaries. It can start or end at a prescribed boundary. All bounds are in the critical law.
+
+\begin{lemma}[Exponential integrability at the variance scale]\label{S:lem:dipmgf}
+For physical length $D=|I|\ge\ell$ and real $\lambda$,
+\begin{equation}\label{S:eq:subG}
+ \log \E e^{\lambda S_I}
+ \le C\big(|\lambda|\sqrt{D\ell g_\ell}+\lambda^2 D\ell g_\ell\big).
+\end{equation}
+This holds conditionally on any exterior time history. It holds on the full circle as well. Constants may depend on the support and total variation bounds. One can require the spatial ring size to exceed a fixed large multiple of $D+\ell$.
+\end{lemma}
+\begin{proof}
+First consider a subinterval of length $r$ at distance at least $r$ from the prescribed time ends. For $r\ge\ell$, \cref{S:lem:buffer} in a rectangle with widths of order $r$ and \eqref{S:eq:vartime} give
+$\|S\|_2\le C\sqrt{r\ell g_\ell}$. The support can require a longer spatial side by a fixed factor. For $1\le r<\ell$, apply the same comparison to each site separately and use \cref{S:lem:short} with the length scale $r$ for its single-site bound. This gives $C r\sqrt{g(r)}$ by the triangle inequality. At $r<1$ use the trivial $Cr$. Both are bounded by $C\sqrt{r\ell g_\ell}$ by \eqref{S:eq:armnew}. The comparison for a short interior subinterval can always use an extra fixed spatial margin and a smaller fixed fraction of its time distance as buffer. Decompose any interval dyadically from both ends into such pieces, of lengths decreasing geometrically. The sum of their square roots is $O(\sqrt D)$. Consequently
+\begin{equation}\label{S:eq:condL2}
+ \E[|S_I|^2\mid\text{exterior time history}]\le C D\ell g_\ell
+\end{equation}
+even for $D<\ell$. Cutting the time circle at an endpoint and conditioning on that row is allowed.
+
+For clarity, this conditional terminal estimate controls the maximum of the partial integrals as well. Put $A=\sqrt{D\ell g_\ell}$ and use any finite grid in $I$. Conditional on the past at a grid point the second moment of the remaining integral is at most $CA^2$ by the same argument, including with a fixed final row. Let the first crossing of absolute size $K A$ by a partial integral occur on the grid. Given the history there, the final integral has size at least $KA/2$ with probability at least $1-4C/K^2$. The terminal estimate thus bounds the probability of any crossing by $1/2$ for a fixed large $K$. Restart after the first crossing, measuring displacement from each restart. Conditional probabilities are again bounded by $1/2$. The overshoot is at most $C$ times the grid spacing because $Y$ is uniformly bounded. Taking the spacing to zero gives $\Pr(|S_I|>mKA)\le2^{-m}$ for all positive integers $m$. In particular for $|\lambda|A\le c$ the logarithm in \eqref{S:eq:subG} is at most $C|\lambda|A$. Otherwise partition $I$ into $\lceil(\lambda A/c)^2\rceil$ equal pieces and apply the small-parameter bound conditionally in succession. The proof above works on pieces of any length. Summing the logarithms proves \eqref{S:eq:subG}.
+\end{proof}
+
+\section{A pressure at zero total field and its real-time release}\label{S:sec:dipreal}
+\subsection{The static contribution}
+Let $P_\beta(\eta Y)$ be the change in $\beta^{-1}\log\tr e^{-\beta H}$ on adding $-\eta Y$, without division by spatial volume. At zero temperature this denotes the gain in ground energy, with a positive sign for a decrease. The following formula is uniform in the strength relative to the thermal length. We write limits in infinite volume, and the proof also gives the same asymptotics for the upper and lower limits of the changes on large rings.
+\begin{proposition}[Balanced pressure]\label{S:prop:dippressure}
+In \eqref{S:eq:dipregime},
+\begin{equation}\label{S:eq:dippressure}
+ P_\beta(\eta Y)=\tfrac12\eta^2\ell g_\ell\big(V_\ell(Y)+o(1)\big).
+\end{equation}
+Consequently the reading at the switch satisfies
+$\sigma(X)/\eta=2\int_0^\infty C_{XY}(\tau)\dd\tau+o(\ell g_\ell)$.
+\end{proposition}
+
+\begin{proof}
+At finite temperature the partition function ratio equals $\E_\beta e^{\eta S_{[0,\beta]}}$ by the diagonal spin expansion. Set $z=\eta\sqrt{\beta\ell g_\ell}$. For bounded $z$ the assertion follows from \cref{S:thm:gauss,S:lem:dipmgf} by convergence of exponential moments on compact parameter sets. For $z\to0$ use also that the mean is exactly zero and the third-order remainder is uniformly $O(|z|^3)$ by \eqref{S:eq:subG}. The second moment statement in \cref{S:thm:gauss} gives the critical susceptibility, by polarization.
+
+Suppose now $|z|\to\infty$. We show why even an arbitrarily long preparatory time does not require a perturbation expansion on the entire circle. Fix a large $A$. Divide the circle into equal intervals of length $D$ with
+$|\eta|\sqrt{D\ell g_\ell}\to A$, for instance using $\lfloor z^2/A^2\rfloor$ intervals. Here $D/\ell\to\infty$ by \eqref{S:eq:dipregime}. We compare the logarithm of the conditional moment generating function on one interval, given any exterior history, with $\tfrac12 A^2 V_\ell(Y)$. Write $S=S_{\rm mid}+S_{\rm ends}$ by removing a fraction $\delta$ of the length at the two ends combined, with $0<\delta<1/2$. For fixed real $p$, \cref{S:lem:buffer} and the plane Gaussian limit give
+\begin{equation}\label{S:eq:mid}
+ \left|\log \E e^{p\eta S_{\rm mid}}
+        -\tfrac12 p^2 A^2(1-\delta)V_\ell(Y)\right|
+ \le C_\delta+o(1)
+\end{equation}
+uniformly over exterior histories. The plane exponential moments used here follow also from \cref{S:lem:dipmgf} by the plane limit. Spatial rings may first be taken arbitrarily large at the specified physical scales. For the two ends, Cauchy--Schwarz and \eqref{S:eq:subG} give
+$\log\E e^{p\eta S_{\rm ends}}\le C(|p| A\sqrt\delta+p^2A^2\delta)+o(1)$.
+Take $p>1$, $p'=p/(p-1)$. H\"older gives
+\[
+\begin{split}
+ \log\E e^{\eta S}&\le p^{-1}\log\E e^{p\eta S_{\rm mid}}
+                   +(p')^{-1}\log\E e^{p'\eta S_{\rm ends}},\\
+ \log\E e^{\eta S}&\ge p\log\E e^{\eta S_{\rm mid}/p}
+                   -(p-1)\log\E e^{-\eta S_{\rm ends}/(p-1)} .
+\end{split}
+\]
+Both bounds are uniform under the conditioning. Thus the bounds on individual factors can be multiplied for the full partition function ratio by successive conditioning in the unperturbed law. After division by the number of intervals times $A^2$, the limiting absolute error from $V_\ell(Y)/2$ is at most
+\[
+ C\big(p-1+\delta+\delta/(p-1)+\sqrt\delta/A\big)+C_{p,\delta}/A^2
+ \qquad(1<p\le2).
+\]
+First let $A$ grow, then let $\delta$ tend to zero and $p$ to one in that order. This proves \eqref{S:eq:dippressure} for arbitrarily large $|z|$. For zero temperature apply the same conditional bounds with a fixed target length $A^2/(\eta^2\ell g_\ell)$, choosing the number of intervals so that the actual length tends to the target as the circumference tends to infinity on each sufficiently large spatial ring. The buffers require only that this target length fit in the ring with a fixed margin factor. The uniform two-sided comparisons of the middle with the plane are independent of ring size once that is so. Passing first to zero temperature and then to the line gives the same estimates.
+
+Finally difference quotients at $Y\pm\epsilon X$ bound $\sigma(X)/\eta$ after division by $\eta^2$, by convexity on each finite ring. This is valid for either sign of $\eta$. Apply \eqref{S:eq:dippressure} at fixed $\epsilon>0$, use the uniform boundedness of the quadratic form and then let $\epsilon$ go to zero. The bilinear form is $2\int_0^\infty C_{XY}(\tau)\dd\tau/(\ell g_\ell)$ by reversibility. This gives the last assertion.
+\end{proof}
+
+
+\subsection{Real time without smoothing the lattice sites}
+We use the finite-volume estimate of \cite[Section 4, Eq.\ (4.11)]{S:G}. For its application here take
+\[
+ A=\ell(H-\eta Y),\quad X'=X/\sqrt{g_\ell},\quad
+ Y'=Y/\sqrt{g_\ell},\quad y=\eta\ell\sqrt{g_\ell},\quad d=\beta/\ell .
+\]
+Then $A+yY'=\ell H$. The estimate uses only the following properties of the matrices at a given scale.
+\begin{enumerate}
+\item In the equilibrium state for $A$ at inverse temperature $d\ge1$, including its ground state, the free energy test \cite[Eq.\ (4.1)]{S:G} holds for $X',Y'$ with fixed constants.
+\item The spectral measures $m$ of $X',Y'$ in that state in the energy-difference variable $E$ of $A$ satisfy
+\begin{equation}\label{S:eq:loctail}
+ \int\frac{\dd m(E)}{1+|E|}\le C,\qquad
+ \int_{|E|>M}\frac{\dd m(E)}{1+|E|}\le C M^{2b-1}\quad(M\ge1).
+\end{equation}
+\end{enumerate}
+Indeed in the proof there, the second condition supplies the high-frequency tail in Eq.\ (4.7), with the positive saving $1-2b$, and bounds the mass below every fixed cutoff. The fourth moment after cutoff and the estimates of the unitary remainder are matrix inequalities using the first condition. Neither translation invariance nor an averaging over sites is needed once these estimates hold.
+
+For the first condition the additional magnetic tilt in physical units is of order $1/(\ell\sqrt{g_\ell})$ times one of the arrays. Partition the time direction into intervals of length between $\ell$ and $2\ell$ and use \cref{S:lem:dipmgf} for the full critical partition function ratio, including the incoming field. The unmodified denominator relative to critical is at least one by Jensen. This gives a log ratio bounded above by $C d$ as required. Take the ground limit at each large ring for $d=\infty$.
+
+For the second condition consider a time interval of length $\ell/M$ in physical units. Conditional on the two time ends of an enclosing slab of width $C_0\ell$, with $C_0$ fixed large, the incoming law differs from the critical conditional law by the normalized exponential of the field in the slab. By \cref{S:lem:dipmgf} this density is bounded in every fixed $L^p$ and tends to one there because $y\to0$. This holds uniformly over the two end configurations. Use \cref{S:lem:buffer,S:lem:short} on the critical conditional fourth moment of the integral of $X'$ in scaled time. Thus in the incoming law,
+\begin{equation}\label{S:eq:locavg}
+ \E_\sigma\left|\int_0^{1/M}X'(\ell u)\dd u\right|^2\le C M^{-2+2b}.
+\end{equation}
+Here the argument $\ell u$ is imaginary time. The left side is
+$\int 2\int_0^{1/M}(1/M-u)e^{-uE}\dd u\,\dd m(E)$,
+so $m([-M,M])\le C M^{2b}$. This proves \eqref{S:eq:loctail} by dyadic summation. The proof for $Y'$ is identical. In this and the following comparisons take $\beta/\ell$ large enough for each fixed slab. The spectral identities hold first on finite rings, with the ground limit obtained there.
+
+We detail also the identification of the low frequencies. Compare products of integrals of $X',Y'$ over any two fixed bounded intervals in scaled imaginary time. The incoming expectation differs by $o(1)$ from the critical plane expectation. Indeed replace the conditional density on a slab of width $C_0\ell$ by one, as in \eqref{S:eq:locavg}. Then use the distant-boundary coupling of \cref{S:lem:buffer} in the central region of size $O(\ell)$ and send $C_0$ to infinity. The fourth moments are bounded independently of $C_0$ using only a fixed inner buffer. The same argument compares products using two copies of the same observable.
+
+It follows that the matrix spectral measures agree in the vague limit. To see this take simultaneous subsequential limits, available by the compact bounds and Cauchy--Schwarz. The negative-energy part off zero vanishes by detailed balance with $d\to\infty$. At any two intervals with a fixed positive separation the double Laplace integral passes to the limit by exponential decay on the positive tail and detailed balance on the negative tail, first on diagonal entries and then by Cauchy--Schwarz. The limits of the integrals therefore agree. Shrinking the intervals and using continuity at positive times gives equality of Laplace transforms and hence of the measures. Zero-energy atoms are included in this argument. The integrated commutators for $X',Y'$ consequently agree up to $o(1)$ uniformly on bounded scaled time intervals, by \eqref{S:eq:loctail} and the bound $C/(1+|E|)$ for their integrated frequency kernels.
+
+Applying \cite[Eq.\ (4.11)]{S:G} now gives the real-time loss in \eqref{S:eq:balcomp}. Combining it with \cref{S:prop:dippressure} proves that comparison. The passage from arbitrarily large rings to the line for real time at fixed $\ell$ uses locality.
+
+\subsection{Evaluation when the row is regularly varying}
+At each $u>0$, \cref{S:thm:rotation} and the row test give
+\begin{equation}\label{S:eq:diptransform}
+ C_{XY}(\ell u/v)/g_\ell\longrightarrow
+             \int_{U,W} (u^2+(z-w)^2)^{-x}.
+\end{equation}
+The convergence of the kernels is uniform on the fixed spatial supports, and product measures converge on continuous tests by approximation by sums of products. For the time integral use \eqref{S:eq:dipbound}. Balance permits subtraction of $u^{-2x}$ inside the spatial integral. Integration then gives \eqref{S:eq:balancedB}, since
+\[
+ \int_\R\left[|u|^{-2x}-(u^2+r^2)^{-x}\right]\dd u
+     = B_x |r|^{1-2x}
+\]
+by differentiating in $r>0$ and using scaling. For a nonzero matched measure the value is strictly positive. Indeed $|r|^{1-2x}$ is a positive constant times $\int_\R(1-\cos(kr))|k|^{2x-2}\dd k$, and after cancellation of the constant the resulting quadratic form integrates the squared norm of the Fourier transform against this positive weight.
+
+For the loss, the convergence of positive-time Laplace transforms in \eqref{S:eq:diptransform} and the spectral bounds \eqref{S:eq:loctail} identify the limiting integrated commutator. In detail the limiting transform for complex $u$ with $\Re u>0$ is obtained by replacing $u$ by that complex variable, using the factors $(u+ir)^{-x}(u-ir)^{-x}$ at $r=z-w$. This follows by analytic uniqueness. Take $u=\epsilon+it$, multiply by $i$, subtract the term with reversed time with the same factor $i$, and integrate from $0$ to $s$. Removal of $\epsilon$ in the spectral expression is justified by \eqref{S:eq:loctail}. In the position expression the absolute integrand is bounded by $|t-r|^{-x}|t+r|^{-x}$, uniformly integrable on bounded time intervals uniformly in $r$ by $2x<1$. The boundary difference is
+$2\sin(\pi x)\one_{\{t>|r|\}}(t^2-r^2)^{-x}$ at $t>0$. Time reversal gives evenness of the loss. Its full integral after the spatial combination is the initial value, as can also be seen from
+\[
+ 2\sin(\pi x)\int_0^\infty
+ \left[t^{-2x}-\one_{\{t>|r|\}}(t^2-r^2)^{-x}\right]\dd t
+    =B_x|r|^{1-2x}.
+\]
+For example rotate the contour for $u^{-2x}-(u^2+r^2)^{-x}$ from the positive real axis to the positive imaginary axis and take real parts. The decay at infinity is $O_r(|u|^{-2x-2})$, and both endpoint singularities are integrable. This proves \eqref{S:eq:balanced} and completes \cref{S:thm:balanced}.
+
+
+\section{The full response at short wavelengths}\label{S:sec:fullwave}
+Return to a sinusoidal field on the whole line and take its derivative at zero. Write $\mu_{\beta,k}$ for the even positive measure whose cosine transform is $K_{\beta,k}$, with mass $\chi_\beta(k)$, and write
+\[
+ \dd\mu_{\beta,k}(\omega)=
+       \frac{2\tanh(\beta\omega/2)}{\omega}\dd S_{\beta,k}(\omega).
+\]
+The multiplier takes the value $\beta$ at zero. Thus convergence of the symmetrized spectrum at wavelength $\ell\ll\beta$ does not suffice for the following result.
+
+\begin{theorem}[No extra static response at small frequency]\label{S:thm:fullwave}
+Use the hypotheses of \cref{S:thm:rotation}. For each $k\ne0$ in $[-\pi,\pi]$, let $S_{\infty,k}$ be the ground spin spectrum as in \cite[Theorem 10.24]{S:Q} and put
+$\dd\mu_{\infty,k}=2\dd S_{\infty,k}/|\omega|$.
+For $\ell=1/|k|\to\infty$, $\ell/\beta\to0$, and every bounded continuous $f$ on $[0,\infty)$,
+\begin{equation}\label{S:eq:Kcompare}
+ \frac{1}{\ell^2g(\ell)}
+ \int f(\ell|\omega|)\dd(\mu_{\beta,k}-\mu_{\infty,k})(\omega)
+ \longrightarrow0 .
+\end{equation}
+In particular, for every $0<c<v$,
+\[
+ \mu_{\beta,k}\{|\omega|\le c|k|\}=o(\ell^2g(\ell)).
+\]
+For all ratios of thermal length to wavelength, with $l=\min(\beta,1/|k|)$ large and $1/0=\infty$,
+\begin{equation}\label{S:eq:allwave}
+ \chi_\beta(k)\asymp l^2 g(l).
+\end{equation}
+The first time the linear reading has lost a sufficiently small fixed fraction of its initial value is comparable to $l$, with no restriction on $\beta|k|$.
+
+If in addition \eqref{S:eq:regular} holds, then for $\ell\to\infty$, $\ell/\beta\to0$,
+\begin{align}
+ \frac{\chi_\beta(k)}{\ell^2g(\ell)}
+  &\longrightarrow \frac{\pi4^{1-x}\Gamma(1-x)}{v\,\Gamma(x)},
+       \label{S:eq:statamp}\\
+ \frac{K_{\beta,k}(s\ell/v)}{\chi_\beta(k)}
+  &\longrightarrow
+ \frac{\displaystyle\int_1^\infty
+              \cos(sw)(w^2-1)^{x-1}\frac{\dd w}{w}}
+      {\displaystyle\int_1^\infty (w^2-1)^{x-1}\frac{\dd w}{w}}
+       \label{S:eq:kfrac}
+\end{align}
+locally uniformly in real $s$. The limiting ratio is asymptotic, in the sense of an additive $o(s^{-x})$ error at positive large $s$, to
+\[
+ \frac{2^x}{\Gamma(1-x)}s^{-x}\cos(s+\pi x/2).
+\]
+\end{theorem}
+
+\begin{proof}
+For $j\in\Z$ set
+\[
+ V_\beta(j)=\int_0^\beta [C_\beta(0,\tau)-C_\beta(j,\tau)]\dd\tau,
+ \qquad
+ V_\infty(j)=2\int_0^\infty [C(0,\tau)-C(j,\tau)]\dd\tau ,
+\]
+where $C_\beta$ is the thermal spin pair without any rescaling. Each is half the corresponding susceptibility for the difference of two spins. The second moment conclusion of \cref{S:thm:gauss} gives
+\begin{equation}\label{S:eq:Vlim}
+ V_\beta(j)-V_\infty(j)=o(jg(j))\quad (1\le j,\ j/\beta\to0),
+ \qquad 0\le V_\infty(j)\le C jg(j)\quad(j\ge1).
+\end{equation}
+Here one may keep $j$ fixed. Indeed the proof of the Gaussian result only used $L\to\infty$ and bounds uniform in integer $\ell\ge1$, with $\ell=j$ here. The last estimate is \eqref{S:eq:dipbound}.
+
+For finite $\beta$, $\int_0^\beta C_\beta(j,\tau)\dd\tau$ is a positive mixture of $t^{|j|}$, $0\le t<1$, by projecting the nonnegative spatial transfer onto the constant time harmonic \cite[Section 4]{S:U}. Thus $V_\beta$ is increasing and concave on the nonnegative integers. So is $V_\infty$ by \eqref{S:eq:Vlim}. Both vanish at zero and are even. Write $\nabla^2 V(j)=V(j+1)+V(j-1)-2V(j)$. For either function,
+\begin{equation}\label{S:eq:tailV}
+ \sum_{|j|>m}|\nabla^2 V(j)|\le 2 V(m)/m\qquad(m\ge1).
+\end{equation}
+This follows by telescoping the nonincreasing nonnegative increments. Consequently the Fourier series of the second difference converges absolutely.
+
+For $k\ne0$ this series is $2(1-\cos k)\chi_\beta(k)$, and at zero temperature it is $2(1-\cos k)\chi_\infty(k)$ with $\chi_\infty(k)=\int\dd\mu_{\infty,k}$. We justify the latter identification. Put
+\[
+ U_k(\tau)=\int e^{-\tau|\omega|}\dd S_{\infty,k}(\omega).
+\]
+By \cite[proof of Theorem 10.24, Step 2]{S:Q} it is the Fourier sum of $C(j,\tau)$, locally uniformly in $k\ne0$ by the spatial tail bound there. Thus on this open set it is the continuous density in $\dd k/(2\pi)$ of the ground momentum measure after the heat weight. There is no atom at zero, since the spatial averages of the coefficients tend to zero. For instance at time zero use $G(j)\to0$, then use domination by the time-zero measure. By \cref{S:thm:sine},
+\[
+ U_k(\tau)\le e^{-2v\tau|\sin(k/2)|}U_k(0)
+\]
+first almost everywhere by the spectral theorem, then everywhere off zero by continuity. This proves the support bound $|\omega|\ge2v|\sin(k/2)|$ for $S_{\infty,k}$ and continuity of $\chi_\infty(k)=2\int_0^\infty U_k(\tau)\dd\tau$ there. On integrating the Fourier coefficients of $2(1-\cos k)U_k(\tau)$ in time, absolute integrability follows from $V_\infty(1)<\infty$ and positivity. Fourier uniqueness now gives the asserted identity.
+
+Take a smooth cutoff $\psi(j/m)$ equal to one for $|j|\le m$ and vanishing for $|j|\ge2m$, with $m=\lfloor M\ell\rfloor$, $M\ge2$. By \eqref{S:eq:tailV}, the omitted parts of the two series cost at most $C g(\ell)M^{-2a}$ in the limit at each fixed $M$, using \eqref{S:eq:Vlim} and \eqref{S:eq:armnew}. In the remaining difference sum twice by parts. The second difference of $e^{-ikj}\psi(j/m)$ costs at most $C/\ell^2$. The total cost is therefore
+\[
+ \frac{C}{\ell^2}\sum_{j=1}^{2m+1}|V_\beta(j)-V_\infty(j)|
+         =o_M(g(\ell)),
+\]
+by \eqref{S:eq:Vlim}, uniformly over this range by the sequence formulation, and \eqref{S:eq:armnew}. Let $M$ tend to infinity. Since $2(1-\cos k)\asymp\ell^{-2}$ we have proved \eqref{S:eq:Kcompare} for $f=1$.
+
+Away from zero in the variable $\ell|\omega|$, \eqref{S:eq:Kcompare} follows for every bounded continuous test supported there from \cite[Theorem 10.24]{S:Q}, by the uniform convergence of the multiplier divided by $\ell$. The two scaled symmetrized masses are bounded. Use a continuous cutoff equal to one on $[0,c]$ and zero above some $c'\in(c,v)$. Subtracting the result off this cutoff from the mass comparison and using the ground support just proved gives the small-frequency assertion by positivity. This proves \eqref{S:eq:Kcompare} in full. The high-frequency tails of the rescaled measures above $M$ are bounded by $C/M$ using the symmetrized masses. Hence the cosine transforms also agree to leading order locally uniformly after scaling.
+
+For $\ell/\beta\to0$ the upper bound in \eqref{S:eq:allwave} now follows by the ground support and the symmetrized mass bound. The lower bound, the bounded-$\beta|k|$ case and the two-sided loss bounds at times up to a small multiple of $l$ are \cite[Theorem 10.8]{S:Q}. These cases exhaust all sequences by extraction. The first-passage conclusion follows by continuity and \eqref{S:eq:armnew}, using the bounded-time double commutator bound for microscopic times.
+
+Finally \cref{S:cor:shape} gives the limiting measure in $w=\ell|\omega|/v$, now multiplied by $2/(vw)$. The integral of $(w^2-1)^{x-1}/w$ over $w>1$ is $\Gamma(x)\Gamma(1-x)/2$ by the beta integral. This gives \eqref{S:eq:statamp} and \eqref{S:eq:kfrac}. At the lower edge subtract $2^{x-1}(w-1)^{x-1}e^{1-w}$ from the integrand without the cosine. The remainder vanishes at the edge and has integrable derivative, giving $O(1/s)$ by integration by parts. The subtracted term has transform $2^{x-1}\Gamma(x)e^{is}(1-is)^{-x}$ before taking real parts. This proves the final assertion.
+\end{proof}
+
+The results in \cref{S:sec:balanced,S:sec:fullwave} use the same row exponent in different ways. Opposite local fields remove a long-wavelength contribution by exact cancellation and leave a negative power tail. A single spatial mode selects a threshold at a nonzero frequency and gives oscillatory decay. Both limits allow a slowly varying factor in the spatial correlation. The first result includes an actual ground-state preparation, whereas \eqref{S:eq:kfrac} concerns a Gibbs derivative.
+
+\appendix
+\section{Formal statements}\label{S:sec:formal}
+
+% BEGIN LEAN TABLE
+In the margin, \textsf{Lean} links to a proof of the stated result
+and \textsf{(Lean)} to a partial result. For each partial result
+we specify what is checked. Names omit the prefix \texttt{Quench.}
+A dash indicates a statement for which this table gives no Lean proof.
+
+\begin{longtable}{@{}p{.22\textwidth}p{.12\textwidth}>{\raggedright\arraybackslash}p{.59\textwidth}@{}}
+\toprule
+Statement & Scope & Lean declarations\\
+\midrule
+\endfirsthead
+\toprule
+Statement & Scope & Lean declarations\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\hypertarget{lean:S:thm:rotation}{\cref{S:thm:rotation}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:lem:exchange}{\cref{S:lem:exchange}} & Partial & \ld{Potts.\allowbreak Vacuum.\allowbreak endpoint} \\
+\multicolumn{3}{@{}p{.98\textwidth}@{}}{\small Finite-row exchange, transposition, normality, the common positive ground vector, real contraction bounds and the normalized endpoint derivative are checked. The endpoint at angle one is given by interior reflection and a limit in the paper. The norm inequalities in Lean are on real coordinate vectors.}\\
+\addlinespace[3pt]
+\hypertarget{lean:S:lem:column}{\cref{S:lem:column}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:lem:hol}{\cref{S:lem:hol}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:lem:dress}{\cref{S:lem:dress}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:prop:scalar}{\cref{S:prop:scalar}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:lem:low}{\cref{S:lem:low}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:thm:sine}{\cref{S:thm:sine}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:cor:shape}{\cref{S:cor:shape}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:prop:loop}{\cref{S:prop:loop}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:thm:balanced}{\cref{S:thm:balanced}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:cor:dipole}{\cref{S:cor:dipole}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:lem:buffer}{\cref{S:lem:buffer}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:lem:short}{\cref{S:lem:short}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:thm:gauss}{\cref{S:thm:gauss}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:lem:dipmgf}{\cref{S:lem:dipmgf}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:prop:dippressure}{\cref{S:prop:dippressure}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:S:thm:fullwave}{\cref{S:thm:fullwave}} & --- &  \\
+\addlinespace[3pt]
+\end{longtable}
+% END LEAN TABLE
+
+\begin{thebibliography}{99}
+\bibitem{S:Q} \hyperref[chap:potts-quench]{Chapter~Q, \emph{Thermal response, ordered states and tests of gap scaling}} in \emph{Quenches}.
+\bibitem{S:DCLM} H.~Duminil-Copin, J.-H.~Li and I.~Manolescu, \emph{Universality for the random-cluster model on isoradial graphs}, Electron.\ J.\ Probab.\ \textbf{23} (2018), \href{https://arxiv.org/abs/1711.02338}{arXiv:1711.02338}.
+\bibitem{S:Occ} OpenAI, \emph{Natural Occupation Measures for Critical Square-Lattice FK Interfaces}, \href{https://github.com/openai/math/tree/main/preprints/Natural-Occupation-Measures-for-Critical-Square-Lattice-FK-Interfaces-October-5-2026}{preprint} (October 5, 2026).
+\bibitem{S:Chen} H.-B.~Chen, H.~Duminil-Copin, T.~He, F.~Jacopin, D.~Krachun, I.~Manolescu and J.~Xia, \emph{Critical exponents for planar random-cluster model with cluster-weight $q=4$}, \href{https://arxiv.org/abs/2605.30030}{arXiv:2605.30030v1} (2026).
+\bibitem{S:U} \hyperref[chap:quench-universality]{Chapter~U, \emph{Calibration of local fields and loss from cold states}} in \emph{Quenches}.
+\bibitem{S:O} OpenAI, \emph{Conformal Limits of Critical Square-Lattice Random-Cluster Interfaces}, \href{https://github.com/openai/math/tree/main/preprints/Conformal-Limits-of-Critical-Square-Lattice-Random-Cluster-Interfaces-October-5-2026}{preprint} (October 5, 2026).
+\bibitem{S:Nelson} E.~Nelson, \emph{Analytic vectors}, Ann.\ of Math.\ \textbf{70} (1959), 572--615.
+\bibitem{S:G} \hyperref[chap:universal-response]{Chapter~R, \emph{Propagation, thresholds and the shape of linear response}} in \emph{Quenches}.
+\end{thebibliography}

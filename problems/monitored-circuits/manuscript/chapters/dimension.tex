@@ -1,0 +1,1491 @@
+\chapter{How large must the local dimension be?}\label{sec:finite-scale}
+
+We next quantify the approach of the entropy regime to the
+transition in rank. There is an issue with estimating the length
+of one open path. It can be much larger than the number of edges
+that every path must use. We count small separating cuts instead.
+To make this work with Born probabilities we will first contract
+parts of the graph with only two connections to the rest.
+
+Use the independent critical probabilities $(h,1-h)$ with
+$h=1-e^{-g}$ and $g>0$ fixed. As in \cref{thm:nn-window,app:nc}
+write $H(l)=l^2 A(l)=1/w(l)$, with $A(l)=1$ below the fixed
+inner cutoff. Define
+\begin{equation}\label{eq:finite:scale}
+ D_*(n)=\left(\sum_{\substack{r\le n\\ r\ {\rm dyadic}}}
+                      (n/r)^2 H(r)^3\right)^{1/3}.
+\end{equation}
+Here and below dyadic lengths are $1,2,4,\ldots$.
+The expression arises from the cost of three or more cuts in a
+small region. If the number of pivotal bonds grew as $n^{2/3}$,
+all dyadic scales would contribute equally to the sum. By the
+strict gain in \cref{thm:wind:arms,lem:nc:growth}, however,
+\begin{equation}\label{eq:finite:pivotal}
+ c n^{2/3+\delta}\le c' H(n)\le D_*(n)
+                 \le C H(n)\le C' n^{1-\delta}
+\end{equation}
+for some $\delta>0$. This will make the dimension scale for
+retention agree with the one for purification.
+
+\begin{theorem}[Retention near the transition]\label{thm:finite:slow}
+Consider the nearest-neighbour circuit with both counts exact and
+independent unitary two-designs, including the encoder when used.
+Let $h-p\asymp 1/H(n)$ for large $n$. There are $C,c>0$
+depending only on $g$ and the two comparison constants such that
+for
+\[
+                 L\ge C n,\qquad d\ge C H(n)
+\]
+the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item A register of dimension $2\le m\le e^{cL/n}$ encoded as
+in \cref{thm:ac:contour} has mean reference entropy at least
+$\log_2 m-e^{-c L/n}$ bits at every $t\le n e^{c L/n}$. From
+the maximally mixed input the register min-entropy is at least
+$c L/n$ bits simultaneously up to this time with probability
+at least $1-e^{-c L/n}$.
+\item For an interval $A$ let $u=\min(|A|,L-|A|,t)$. From
+any initial state independent of the circuit, at any time,
+\[
+            \Pr\{S_\infty(A)<c u/n\}\le C e^{-cu/n}
+\]
+in bits.
+\end{enumerate}
+\end{theorem}
+
+For all sufficiently small fixed $\Delta=h-p>0$ the dimension
+needed for exponential memory and linear growth of spatial
+entropy is at most $C_g/\Delta$, by taking the first $n$ with
+$\Delta H(n)\ge1$. Conversely \cref{thm:series:gap} gives
+logarithmic entropy time for the Haar circuit when $d\le c_g/\Delta$.
+Thus in the Haar model the measurement rates at which the behaviour
+of the memory can change are confined to a band of distances
+of order $1/d$ below the transition in rank. This conclusion
+does not require a unique transition or monotonicity of entropy
+in the measurement rate.
+
+\section{A local test on a graph}
+
+Fix the record in the representation \eqref{eq:ct:choi}. We will
+also use the version with open output legs in \cref{eq:space:purity}.
+We call an edge set in a connected graph a \emph{bond cut} if it
+is a nonempty minimal edge cut, equivalently the edges between
+two connected complementary sets of vertices. This usage is
+distinct from a single bond of the percolation model.
+
+Take a connected part $G$ of the graph of gates and intact wires.
+Among its vertices mark a set $B$ containing every vertex with
+an intact connection to the exterior, any terminals, and every
+gate whose sign has already been prescribed. A split wire gives
+independent fixed states on its ends, so it requires no marking.
+Two distinct marked vertices $a,b$ have prescribed opposite signs.
+Let $\mathcal D$ consist of
+\begin{itemize}
+\item bond cuts of size one separating $a,b$,
+\item bond cuts of size two with a vertex of $B$ on each side,
+\item all bond cuts of size at least three.
+\end{itemize}
+For a sufficiently large absolute constant $K_0$ put
+\begin{equation}\label{eq:finite:cost}
+           J(G)=\frac{|V(G)|}{d^4}
+                   +\sum_{S\in\mathcal D}(K_0/d)^{|S|}.
+\end{equation}
+
+\begin{lemma}[Cost of opposite signs]\label{lem:finite:test}
+Suppose there are several such tests on disjoint sets of gates.
+They may share terminal vertices, with consistent signs. Use
+disjoint sets of tested wires. For each test assume $J(G)$ is
+smaller than an absolute constant. With $s$ prescribed negative
+gates in total, the bound in \cref{lem:ct:cost} may be replaced by
+\begin{equation}\label{eq:finite:test}
+        (1-D^{-2})^{-1/2}(1-d^{-4})^{-s/2}
+                     \prod_G C\sqrt{J(G)} .
+\end{equation}
+Here $D$ is the encoder dimension in \eqref{eq:ct:choi}. For
+open output legs use the Hilbert--Schmidt norm, omit the encoder
+factor and average over uniform records as in the proof of
+\cref{thm:space:volume}. At prescribed output terminals all the
+legs at one terminal are treated alike.
+\end{lemma}
+
+\paragraph{Second moments on a portion of the graph.}
+The following observation will be useful both inside a test and
+when combining the tests. On the two ends of an edge allow any
+pure state of trace one. Associate to it the purity $p_e$ of
+either reduced state. It is $1/d$ on an original intact wire.
+For any specified gates on which we make the expansion into
+$I$ and $T_U-I$, distinct assignments of signs are orthogonal
+in mean square over their labels. This holds also for
+matrix-valued outputs, since a gate with just one centred
+factor has conditional mean zero. Thus we may sum the squared
+bounds over assignments. With the sign convention of
+\cref{lem:ct:cost}, a tested edge contributes $p_e$ to the
+squared bound for unlike signs and one for like signs. Indeed
+exactly one end is traced in the former case. Each negative
+gate costs $(1-d^{-4})^{-1}$, as in that lemma.
+
+More explicitly the complementary contraction, with all
+unrestricted effects restored, is positive on its remaining
+legs. Its Hilbert--Schmidt norm is at most its trace. The
+tested edges are independent tensor factors before any of
+the specified gates are applied. With all their states
+normalized, the complementary trace is common to the bounds
+for all sign choices, by tracing also the other legs of this
+positive matrix. Its mean is one after the same averaging as
+in \cref{lem:ct:cost} or its open-output version. The encoder
+test, if present, is applied just once to all the input legs.
+These statements also apply to a network with two free legs
+and no other exterior, by assigning sign $-$ to any leg left
+open in the norm and $+$ to a leg traced out. A positive state
+of trace one on unused legs, independent of the tested edges,
+costs at most one.
+
+\paragraph{The graph reduction.}
+For the moment identify the vertices of $B$ to a root, keeping
+loops and multiple edges. Retain the root component after
+removing bridges. The discarded parts are attached by single
+edges and contain no marked vertices. They can first be
+contracted, giving states on individual legs. For each such
+state the trace has mean one by $\E T_U=I$, so we weight by
+this trace and normalize the state. The parts are independent.
+Every simple $a$--$b$ path is retained, since between successive
+visits to $B$ it makes a cycle in the identified graph.
+
+In a bridgeless connected graph put two edges in the same
+class when exactly the same simple cycles use them. For
+distinct edges this is equivalent to their deletion disconnecting
+the graph. Indeed after one is removed the other must be a
+bridge, and the criterion is symmetric. A class of $m\ge2$
+edges joins $m$ components in a cycle. To see this, remove one
+of its edges. All bridges now belong to the class and all the
+other members are bridges. Contracting the components between
+these bridges gives a tree whose every edge must lie on the
+path between the two ends of the removed edge. Each component
+before contraction is bridgeless.
+
+In the component containing the root, replace the rest of this
+cycle by one link. It consists of the $m$ wires in series
+with $m-1$ intervening connected graphs, each with two contacts.
+The contacts in a graph may coincide. Within such a graph keep
+the two contacts in its main piece by adding a temporary edge
+between them while finding classes, then removing that edge.
+This accounts for the return path outside the graph. No other
+edge is equivalent to the temporary one since the intervening
+graph itself has no bridges. Each remaining class lies in a
+single component of the cycle decomposition, because each
+remaining edge lies in a cycle internal to its component.
+Within a component the classes are preserved by representing
+the outside chain by one edge. In fact a simple cycle using
+the outside goes from one contact to the other there, and every
+such use of the replacement edge expands to a cycle. These
+facts also show that a replacement edge forms a singleton class.
+
+Continue until all nonsingleton classes have been replaced.
+This gives a main graph and, recursively, links made of wires
+and intervening graphs. More formally, in each graph with a
+distinguished temporary edge take the side containing that
+edge as the main piece when replacing a class. A previously
+formed link that moves into an intervening graph is kept there
+as a link. Removing the distinguished edge at the end leaves
+each intervening graph connected and bridgeless even with the
+links represented by single edges. A bridge there would also
+be a bridge before the replacements, using any series wire
+if it is a link. Finally undo the identification of $B$ in
+the main graph, returning all edge ends to their actual
+vertices. This graph is connected, since every replacement
+keeps the connection it replaced. Its simple paths may use
+a link in either direction.
+
+\paragraph{Sign sums and their expansion.}
+Give each original wire cost $1/d$. In a graph $P$ intervening
+in a link, call its contacts $x,y$. With the costs $w_e$ of
+its wires and already evaluated links, let
+\[
+ O_P=\sum_{\sigma_x=+,\ \sigma_y=-}\prod_{e\in\partial\sigma}w_e,
+ \qquad
+ I_P=\sum_{\substack{\sigma_x=\sigma_y=+\\\sigma\not\equiv+}}
+                         \prod_{e\in\partial\sigma}w_e .
+\]
+Here $\partial\sigma$ is the set of edges with unlike ends.
+Reversing all signs gives the same sums. If $x=y$, $O_P=0$.
+Assign to a link $L'$ with $m$ series wires the cost
+\begin{equation}\label{eq:finite:rec}
+ w_{L'}=K_1 x_{L'},\qquad
+ x_{L'}=m/d+\sum_{P\ {\rm in}\ L'}O_P,\qquad
+ y_{L'}=\sum_{P\ {\rm in}\ L'}(I_P+|V(P)|/d^4)
+\end{equation}
+for a sufficiently large absolute $K_1$. The sums are only
+over the directly intervening graphs, whose vertex sets
+exclude those of deeper links.
+
+In the final main graph take the union of all simple paths
+from $a$ to $b$. Every remaining part is attached to this
+union at just one vertex. Indeed a path with distinct ends
+on the union and interior outside could be included in a
+simple $a$--$b$ path. To check this, take an $a$--$b$ path
+through the first end. If the other end is off this path,
+follow another $a$--$b$ path from that end in both directions
+up to its first hits on the first path. The hits are distinct,
+so use one different from the first end and splice in the
+detour. Let $P_0$ denote the union and use $O_{P_0}$ with
+contacts $a,b$. We claim
+\begin{equation}\label{eq:finite:inject}
+                  O_{P_0}+\sum_{L'} y_{L'}\le C J(G).
+\end{equation}
+
+To verify this, expand each selected link in a cut by
+\eqref{eq:finite:rec}. A term selects one of its $m$ series
+wires or a cut with opposite contacts in one intervening graph.
+Extend signs across that link with just the chosen changes,
+and constantly across unselected links. Each term thus gives
+a physical cut $S$ of $G$, extending constantly also over
+discarded branches. For a term starting at $I_P$, extend the
+common contact sign throughout the exterior of $P$.
+No two selected wires are in the same class. Every selected
+wire therefore belongs to the retained part and no pair
+disconnects the graph with $B$ identified. A physical bridge
+in $S$ must separate $a,b$. In fact it cannot be in an
+intervening graph, which was bridgeless. In the main graph it
+must be on a simple $a$--$b$ path, possibly as a wire in a
+link on this path. For terms starting at $I_P$, no bridge
+can occur.
+
+The physical cut determines its signs up to a global reversal.
+It determines the expansion as well, since on a selected link
+the location of the change specifies the choice of wire or
+intervening graph. For the $I_P$ terms the starting graph is
+the first graph in the hierarchy with changes in two or more
+of its edges or links and no changes outside its descendants
+and itself. Indeed a nonempty cut in any intervening graph
+has at least two edges. Equivalently follow the unique link
+containing all the changes until they separate. The $O_{P_0}$
+terms have opposite signs on $a,b$ and the $I_P$ terms have
+equal signs there. The total number of link expansions for a
+term is at most $2|S|$, since each choice either terminates
+at a wire or branches into at least two choices to be expanded.
+
+Finally every cut decomposes into disjoint bond cuts by
+successively removing a nonempty minimal cut contained in it.
+The remainder is a cut by symmetric difference. Every such
+bond cut belongs to $\mathcal D$ by the bridge and pair
+restrictions just proved. Hence the sum of the expanded weights
+is at most
+\[
+ \prod_{S'\in\mathcal D}\big(1+(K_1^2/d)^{|S'|}\big)-1
+                  \le \exp(J(G))-1
+\]
+for $K_0\ge K_1^2$. The vertex terms in \eqref{eq:finite:rec}
+sum to at most $|V(G)|/d^4$. This proves \eqref{eq:finite:inject}.
+
+\paragraph{Normalizing the links.}
+We prove \cref{lem:finite:test}. Contract each link from the
+inside out, leaving its two exterior legs free. At each step
+the resulting positive matrix $\sigma$ on those legs is pure
+up to normalization. In fact all original edge states at fixed
+record are pure, and every gate effect before expansion has
+rank one. Write
+\[
+      \tau=\tr\sigma,\qquad
+      p'=\tr[(\tr_2 \sigma/\tau)^2],
+\]
+putting $p'=0$ when $\tau=0$. We absorb $\tau$ into the law of
+the independent labels in this link, and pass the normalized
+state to its parent. This defines a probability law. Given the
+normalized states used in the step, $\E\tau=1$ since the
+remaining gate effects have mean identity. In particular this
+weighting preserves the joint marginal of all the child states.
+
+Allow a link to fail a test determined by its own labels and
+normalized inputs. Conditional on success throughout its
+descendants, we will make the probability of failure at most
+$C y_{L'}$ and, conditional also on its own success, the mean
+of $p'$ at most $w_{L'}$. These are claims under the weighted
+law. To prove them, abbreviate $x=x_{L'}$, $y=y_{L'}$. We
+can assume $x$ smaller than a fixed constant, since otherwise
+we need no test and $K_1 x\ge1$. By \eqref{eq:finite:inject}
+we have $y$ small. In the following two estimates, use the
+child laws conditioned on success and the \emph{unweighted}
+fresh labels of the directly intervening graphs. We have
+\begin{equation}\label{eq:finite:link}
+          \E \tau^2 p'\le C x,\qquad
+          \E(\tau-1)^2\le C (y+x^2).
+\end{equation}
+
+Indeed for the first bound expand all the fresh effects,
+tracing one free leg and leaving the other open. For the
+second trace both legs and remove the all-positive assignment,
+which gives exactly one. Orthogonality and the squared bounds
+above apply, with the product of the factors for negative
+gates bounded by $e^{2y}$. After averaging over child states,
+each edge weight is at most its assigned cost, by independence
+and induction. Along the series, a wire has weights $1,1/d$
+for equal and unequal signs. For an intervening graph the
+corresponding weights are $1+I_P,O_P$. In the first calculation
+there is at least one flip, so the sum is at most $x e^{x+y}$.
+In the second there is either an $I_P$ or at least two flips,
+giving at most $(y+x^2)e^{x+y}$. This proves
+\eqref{eq:finite:link} with absolute constants independent of
+$K_1$.
+
+If $y\le x$, declare success and use
+\[
+      \E\tau p'\le 2\E\tau^2p'+2\E(\tau-1)^2\le C x,
+\]
+splitting at $\tau=1/2$. If $y>x$, declare failure for
+$\tau<1/2$. The failed weight is at most
+$2\E(\tau-1)^2\le C y$. On success the unnormalized weighted
+mean of $p'$ is at most $2\E\tau^2p'\le Cx$. The probability
+of success is at least $1/2$ since $y$ is small. Taking
+$K_1$ large proves the induction. In particular the total
+probability of any failure in a test graph is at most
+$C\sum_{L'}y_{L'}\le C J(G)$. A large fluctuation on an
+intervening graph therefore need not be charged as a new
+loss of entanglement every time its state is used in a larger
+graph.
+
+\paragraph{Combining the tests.}
+It suffices to process the links used in $P_0$ and their
+descendants, as well as any one-leg branches needed in doing
+so. Conditional on their joint success the states of the
+distinct links of $P_0$ are independent, with mean reduced
+purities bounded by their costs. Expand the free gates of
+$P_0$ and keep the prescribed signs. All edges of $P_0$
+have both ends tested. With the factor for the prescribed
+gates taken out, the squared bound after averaging over
+successful link states costs at most
+\[
+        \exp(2|V(G)|/d^4)O_{P_0}\le C J(G)
+\]
+times the squared complementary trace. Here extending the
+sum to all signs with the two given opposite signs only
+increases the bound. In case of any failure in $G$, restore
+all unrestricted gates of $P_0$ instead. We then only use
+the bound by the trace, paying the probability $O(J(G))$.
+In this last step the restored effects of $P_0$ are averaged
+\emph{after} the norm bound by the trace. Their mean is
+identity, removing any dependence of that trace on the
+normalized states of the failed test.
+
+For clarity, partition by which graphs have a failure before
+applying the norm inequality. The processed links and one-leg
+branches have no other connections to exterior gates. At
+fixed record their scalar weights thus factor, and the
+complementary trace for the successful graphs is independent
+of their normalized link states. Averaging first over all
+restored gates leaves just the trace with identity effects
+there. In the open-output case this last trace may depend on
+the record through the input legs. Its uniform record average
+is one as in \eqref{eq:space:purity}, and every cost bound
+above is uniform in that record. Taking square roots of the
+squared bounds and summing over failure sets costs at most
+$\prod_G(C\sqrt{J(G)}+C J(G))$. This proves
+\eqref{eq:finite:test} upon adjusting $C$.
+
+\section{Counting separating cuts}
+
+For the estimates in a rectangle first take independent
+Poisson($g$) gate counts at each horizontal bond in each
+layer. Order gates by independent continuous uniform times
+within each layer. Take independent vertical bonds with
+probability $1-p$. Forgetting order and retaining only the
+presence of each gate location gives independent row bonds
+of parameters $(h,1-p)$.
+
+Use a rectangle with both lengths comparable to $n$, allowing
+the constants to be large and fixed. Include every gate on a
+bond within its columns and layers and also every gate crossing
+either lateral side, using just the leg pair of the inside
+column for the latter. Use intact wires in these columns
+between included gates within this time interval. We may
+also include a common terminal on one horizontal side, at the
+actual input or output of the circuit. At the input all first
+row sites are attached to it. At the output use the final
+vertical bonds to reach the terminal. All other sides are free.
+
+Mark all gates crossing a lateral side. At the free time ends
+mark any gate having a wire that continues unbroken to the
+end of the rectangle on one of the columns, using only the
+data in the rectangle. This includes every possible intact
+connection to the exterior. Mark the terminal if present.
+Finally choose two contacts $a,b$, one of which is this
+terminal if it is included. Every nonterminal contact must
+be a gate on one of a bounded number of prescribed vertical
+lines and belong to a simple cycle of intact wires of diameter
+at least $c_0 n$ within the rectangle, away from the terminal.
+Mark these contacts too. Require them to be connected and
+use their connected component for $G$. All choices can
+depend on the geometry. Include only the marks of $G$ in
+$B$. Denote by $N_k$ the number of members of $\mathcal D$
+of size $k$, setting counts to zero if the construction
+fails.
+
+\begin{lemma}[Counts in a rectangle]\label{lem:finite:counts}
+Under the independent law just specified and
+$h-p\asymp 1/H(n)$,
+\begin{align*}
+       \E N_1&\le C H(n),\\
+       \E N_2&\le C\sum_{r\le C n}(n/r) H(r)^2,\\
+       \E N_k&\le C^k\sum_{r\le C n}(n/r)^2 H(r)^k
+                                                   &&(k\ge3),
+\end{align*}
+where all sums are dyadic.
+\end{lemma}
+
+\begin{proof}
+For any fixed $C_0$ we may use the four alternating arm bound
+$C A(R)/A(r)$ and a half-annulus bound $C(r/R)^{\mu'}$ for
+three alternating arms with some $\mu'>1$, up to scale
+$C_0n$. To see this, use \cref{lem:nc:local} and
+\eqref{eq:nc:bad} at scale $\lfloor c_1 n\rfloor$, choosing
+$c_1$ small by \cref{lem:nc:growth}. For the half-annuli
+choose $1<\mu'<\mu$ and fix a sufficiently large ratio $M$
+before choosing $c_1$. In each shell of ratio $M$ use the
+portion from twice the inner radius to half the outer radius,
+with probability at most $C(4/M)^\mu\le M^{-\mu'}$. These
+portions are independent. Missing initial, final and bounded
+scales only cost a fixed factor. In both bounds for radii
+above $c_1 n$ we can discard that portion altogether. The
+bounds allow either orientation by exchanging the coordinates.
+
+\paragraph{From wires to annuli.}
+Represent a wire on its site, with a short half-bond to the
+midpoint at each incident gate, and a vertical step across
+each layer interface. Subdivide as necessary. A gate connects
+both site histories at its time. In the row description
+all points on one site within a layer are connected, and an
+open horizontal bond can be used by going through any gate
+there. Thus a row path can be followed on the subdivided
+graph within one lattice spacing of the path, even if no
+gate occurs at a site for several layers. Unused end
+segments at a free side can be included for this purpose.
+They are dangling paths and do not connect distinct vertices.
+At a terminal we use a wired rim as in the proof of
+\eqref{eq:nc:jt}, with all sites at the actual input identified
+or with a final row identified beyond the final vertical steps.
+
+Take a bond cut of size $k$. Give the two connected sides
+different colours for this paragraph, and put one change
+along each cut wire, extending the respective colours from
+the ends. Locate that change at a nearest row site by a fixed
+rule, for example at the site of the lower end just above
+the gate or input. Let $T$ be the distinct locations and
+$j=|T|\le k$. Outside a bounded neighbourhood of $T$ any
+open row connection between the two sides would be a physical
+detour avoiding all changes, which is impossible. Conversely
+each of the two sides extends from each change to every other
+change by an intact path on its side of the cut, allowing
+travel through the common terminal. All such statements near
+a wired rim use the indicated identification.
+
+Consider an annulus isolating a nonempty proper cluster of
+locations from the others, with a fixed margin on both rims.
+In the interior this gives four alternating arms. Indeed two
+open arms from the inner to the outer rim on the two sides
+cannot be connected in the annulus. Trim them to simple
+crossings. In each of the two intervening sectors the crossing
+alternative of \cref{lem:nc:local} gives a closed dual arm.
+In a half-annulus on a free side we have both open arms
+with a closed dual arm between them. At a wired side use the
+open arm on the side of the cut opposite the terminal.
+It cannot reach either portion of the wired side in the
+half-annulus, so the same alternative gives closed dual arms
+on both sides of it. Here the dual arms are in the ordinary
+bond lattice, since the extra rim along the terminal is
+already connected. At a free side include the bonds on the
+side in testing for open connections. All these arguments
+can be made on the triangulation preceding \cref{lem:nc:local}.
+The projections of physical paths may have backtracking or
+repeated vertices, but the two sides cannot meet at a row
+site within the annulus. Margins of several lattice spacings
+allow the paths to be restricted to the bonds of the annulus.
+
+\paragraph{Summation at a given diameter.}
+Group by dyadic $r$ with $r\le 1+\mathrm{diam}(T)<2r$.
+Use a cover by $C(n/r)^2$ squares of side $O(r)$ such that
+each $T$ in the group is in some square. In each square we
+claim an expected count at most $(C H(r))^k$. In fact use
+the profiles of \eqref{eq:nc:jt}, with $R$ replaced by $r$,
+the sides and corners of our rectangle, and exponent $\mu'$.
+Take the same cluster annuli as in \eqref{eq:bond:jt} with
+outer radii capped at $r/16$. Up to a small multiple of the
+nearest side distance use the full annulus. From a large
+multiple of that distance to a small multiple of the corner
+distance use half-annuli centred on the projection to the
+side. These ranges can be shrunk by fixed factors to ensure
+disjoint supports, as in \eqref{eq:nc:jt}. The factors for
+all proper clusters satisfy the inequalities of (P1) of \cref{def:exact:profiles}
+by the arm requirements above. For the full cluster no arms
+are needed, since the profile stops at $r$, comparable to
+one plus its diameter. Thus the probability of the necessary
+row events is at most $C^j\mathsf G(T)$ by the proof of
+\cref{lem:exact:tele}.
+
+For fixed $T$ the number of possible choices of cut wires
+is bounded by
+\[
+       2^{Cj+C\sum_e Z_e},
+\]
+where $Z_e$ are gate counts on the $O(j)$ bonds at the
+locations, including bonds crossing the sides. Indeed
+at each site there is at most one outgoing wire per
+incident gate on that site and possibly one from the input.
+Conditional on the entire row bond field, all such counts
+are independent with uniformly bounded exponential moments
+of each fixed order, by Poisson conditioning on presence.
+Thus multiplicities cost at most $C^j$ even for adaptive
+choices of the component. By \eqref{eq:nc:sum} restricted
+to the covering square and \cref{lem:exact:add}, the sum
+of $\mathsf G(T)$ over $j$ points there is at most
+$(C H(r))^j$. Explicitly the $i$th addition costs at most
+$Ci H(r)$, and summing over orders permits division by $j!$.
+Summing $1\le j\le k$ proves the claim since $\inf_r H(r)>0$.
+This proves the bound for $k\ge3$.
+
+\paragraph{One and two changes.}
+For $k=1$ the two sides reach macroscopic distance from the
+single change. Indeed each contains its contact and the
+entire cycle at that contact, since no bridge is on a cycle.
+On a terminal side use the wired rim itself. Hence the same
+annulus requirements apply to the singleton out to a small
+multiple of $n$. The profiles at scale $n$ give $C H(n)$
+on summation.
+
+For $k=2$ each side reaches a mark. Let $\mathcal L$ be the
+union of the rectangle boundary and the prescribed lines for
+the contacts. A marked gate at a free time end has an
+unbroken extension to the boundary. We may follow that
+extension as well, since it contains no other gate within
+the rectangle. Thus if a covering square is at distance
+$s\gg r$ from $\mathcal L$, both sides reach distance
+comparable to $s$. In addition to the annuli just used we
+can use an interior annulus from $C r$ to $c s$ around
+the square, giving the extra factor $C A(s)/A(r)$. Use
+dyadic $s$ starting at $r$, including all the squares at
+distance $O(r)$ in the first group. There are at most
+$Cns/r^2$ squares in each group, using a regular cover.
+By \cref{lem:nc:growth} their combined cost at scale $r$
+is bounded by
+\[
+   C H(r)^2\sum_{s\ge r}\frac{n s}{r^2}
+                            (r/s)^{1+\delta}
+         \le C(n/r) H(r)^2 .
+\]
+This proves the remaining estimate.
+\end{proof}
+
+\section{Several rectangles with the counts fixed}
+
+We need an upper bound on joint failures, including when
+the rectangles share rows. A comparison with a small additive
+error for each rectangle would be insufficient. We give a
+multiplicative estimate which also applies to rare arm events.
+
+\begin{lemma}[Simultaneous arms]\label{lem:finite:arms}
+Consider the nearest-neighbour law with exact counts at
+$|p-h|\le C_0 w(n)$, $L\ge C_1 n$. Take any number $m$
+of square annuli or half-annuli with disjoint bond supports,
+outer radii $R_i\le C_2 n$ and inner radii $r_i\ge1$.
+Here $C_1$ is sufficiently large in terms of $C_2$ so that
+each test is in a plane patch. In each annulus ask for four
+alternating arms, and in each half-annulus for three
+alternating arms, with the straight side on a coordinate
+line. Then for some $\nu>1$ the joint probability is at most
+\begin{equation}\label{eq:finite:arms}
+ C^m\prod_{\rm full}\frac{A(R_i)}{A(r_i)}
+           \prod_{\rm half}(r_i/R_i)^\nu .
+\end{equation}
+Tests can be anywhere in time. The constant does not depend
+on their number.
+\end{lemma}
+
+\begin{proof}
+First double the experiment, using an independent copy.
+For a full annulus keep the two four-arm tests separately.
+For a half-annulus require the same order of the three arms
+in the two copies, fixing the orders before doubling and
+summing over orders at the end. Place the second half on
+the opposite side by reflection and duality as in
+\cref{lem:bond:cap}. On shrinking the range from $[r,R]$
+to $[4(r+4),R/4]$ the two triples give six alternating arms
+of a full annulus. We can fill unused bonds, including a
+strip along the reflection line, with independent critical
+variables. The assignment of bonds to new annuli uses each
+original bond at most once. The new annuli are regarded as
+separate copies of patches in the plane, even if their
+positions overlap. In each patch the bonds from one original
+row of either copy lie on one line. The old rows remain
+independent groups, some of whose bits have been complemented.
+
+Expand as in \eqref{eq:bond:two-row} about the independent
+parameters $(h,1-p)$ before the reflection. Each occupied
+group costs $C/L$ and supplies at most two points.
+Complementation only changes difference signs. All new
+independent probabilities are within $C_0 w(n)$ of the
+corresponding critical values. For a patch $i$ write
+$\phi_i=A(R_i)/A(r_i)$ for four arms and
+$\phi_i=(r_i/R_i)^{2\nu}$ for six arms, allowing the fixed
+changes of radii above. Bounded ratios can be ignored at
+constant cost. For points $T_i$ of the expansion in the
+patch, the necessary event under the independent law costs
+at most
+\begin{equation}\label{eq:finite:patch}
+ C^{1+|T_i|}\phi_i\,\mathsf G_i(T_i),\qquad
+ \Xi_y(l)=(1+\min(l,b_y))^{-\nu},
+\end{equation}
+where $b_y$ is the distance to the nearest corner of either
+rim capped at $R_i$. We decrease $\nu>1$ as necessary.
+
+Here are details of this use of \eqref{eq:nc:jt}. The four-arm
+bound on independent annuli and the three-arm bound on
+independent half-annuli hold as in \cref{lem:finite:counts}.
+The independent six-arm bound with exponent $2\nu$ follows
+by the same fixed-ratio multiplication from the proof of
+\cref{lem:bond:cap} and \cref{lem:nc:local}(a), using an
+exponent strictly below $2+\epsilon$ there. This also applies
+after reflection since the local comparison permits individual
+perturbations. The pivotal argument for alternating paths in
+\eqref{eq:nc:jt} works for both four and six arms. It gives
+the profile in \eqref{eq:finite:patch} up to a corner by
+using the weaker common power $\nu$ in the interior and
+along a side. In the reserved annuli around the patch centre
+retain the four or six arms of a successful setting. The
+respective bounds multiply to at most $C^{1+|T_i|}\phi_i$
+because the gaps have total logarithmic width $O(1+|T_i|)$,
+using \cref{lem:nc:growth} for four arms. This gives
+\eqref{eq:finite:patch}, including $T_i=\emptyset$.
+
+We spell out the cost of summing the correction factors over
+all patches. For a group $s$ and already chosen points $X$
+in other groups, let
+\[
+ B_s(X)=\sum_i\sum_{y\in W_{si}}
+          \Xi_y(\mathrm{dist}(y,X_i)),\qquad b_s=B_s(\emptyset),
+\]
+where $W_{si}$ is the portion of the group in patch $i$ and
+$X_i$ the points of $X$ there. Adding one point of $s$
+raises the sum for remaining points by at most a constant,
+by summability along its line in its own patch. The row sum
+for the product of the tree weights, with a factor $e$ per
+added point, is therefore at most
+$1+C(B_s(X)+B_s(X)^2)/L$ relative to the preceding product,
+by \cref{lem:exact:add}. Moreover
+\[
+         \sum_s(b_s+b_s^2)\le C m L.
+\]
+Indeed $\sum_y\Xi_y(\infty)\le C R_i^{2-\nu}$ in one patch
+and $\sum_y\Xi_y(\infty)^2\le C$ there, taking $\nu<2$.
+Apply Cauchy--Schwarz to at most $L$ points of each group.
+
+The excess over $b_s$ charges a point $x$ only for nearby
+sites in its own patch. As in \cref{prop:bond:whole} there
+are $d_s(x)\ge0$ with
+\[
+ B_s(X)+B_s(X)^2\le C(b_s+b_s^2)+\sum_{x\in X}d_s(x),
+ \qquad \sum_s d_s(x)=o(L).
+\]
+For an explicit verification, assign sites contributing to
+the excess to their nearest point in that patch. The linear
+cost per point sums to $O(L^{2-\nu})$. For the square split
+at distance $M$ large and fixed. Greater distances cost at
+most $C L M^{2-2\nu}$ per point by Cauchy--Schwarz on $s$
+and summation in the plane. Within $M$, there are at most
+$C_M$ earlier points near the line of $s$ \emph{in each
+patch}, but we must control their total over patches. In
+original coordinates a point within $M$ of this line is
+within $C(M+1)$ heights of the original row of $s$ in one
+of the two copies. Indeed on opposite sides of a reflection
+both points are within $M+O(1)$ of the common side, and
+unfolding the reflection changes their separation by at
+most $O(M+1)$. Each original height in each copy supplies
+at most two points. The near sum is thus bounded by $C_M$
+in total. Bound its square by $C_M$ times itself, giving
+a total near charge $C'_M$ per point. First taking $M$
+large and then $L$ large makes the charge divided by $L$
+arbitrarily small.
+
+Backwards summation as in \cref{prop:bond:whole} now costs
+at most $\exp(Cm)$. The independent patch requirements
+factor, so we obtain $C^m\prod_i\phi_i$ for the doubled
+experiment. Taking a square root and summing over orders
+proves \eqref{eq:finite:arms}.
+\end{proof}
+
+\begin{corollary}\label{cor:finite:cost}
+Take $m$ rectangles as in \cref{lem:finite:counts} on disjoint
+bond sets, including incident horizontal bonds at the sides.
+Assume that together they use at most $L/2$ locations per
+horizontal row, $L\ge C n$ and $d\ge C_\eta D_*(n)$. With
+the exact counts and $h-p\asymp 1/H(n)$,
+\[
+              \E\prod_{i=1}^m J(G_i)\le \eta^m
+\]
+for any fixed $\eta>0$, taking $C_\eta$ sufficiently large.
+As before put the cost zero if the required contacts do
+not exist.
+\end{corollary}
+
+\begin{proof}
+Repeat the proof of \cref{lem:finite:counts} simultaneously,
+using \cref{lem:finite:arms} for all the required annuli,
+with the exponent $\nu$ there in place of $\mu'$.
+The supports used in that proof are inside each rectangle.
+In particular at a free side the half-annuli use only bonds
+in the rectangle and at a wired side the dual paths to the
+sides of the open arm use the bonds up to the wired rim.
+The conditional exponential moment bound on gate counts
+also holds. Condition only on the presence indicators in the
+rectangles, including their lateral bonds. For one occupied
+location the ratio of probabilities of $a+1$ and $a$ draws
+there is at most $2\lfloor gL\rfloor/(L(a+1))$ for $a\ge1$,
+by the redirection argument of \eqref{eq:bond:lip} with at
+least $L/2$ unrestricted locations. This remains true after
+revealing exact counts at other tested locations. Hence
+the joint bound follows by successive conditioning.
+A vertex count can be included in this argument at cost
+$C n^2$ per rectangle by summing individual counts.
+
+Thus mixed moments with one count per rectangle are bounded
+by the products of the respective upper bounds with fixed
+enlargements of constants. In the two-change estimate use
+Hölder's inequality in the form
+\[
+ \sum_r (n/r) H(r)^2
+ \le \left(\sum_r(n/r)^2 H(r)^3\right)^{2/3}
+             \left(\sum_r r/n\right)^{1/3}\le C D_*(n)^2 .
+\]
+The fixed extra scales above $n$ cost bounded factors by
+\cref{lem:nc:growth}. For $k\ge3$ use also
+$\sup_{r\le C n}H(r)\le C D_*(n)$. Thus the sum per rectangle
+after weighting is at most
+\[
+      C n^2/d^4+\sum_{k\ge1}(C D_*(n)/d)^k.
+\]
+This proves the assertion.
+\end{proof}
+
+\section{The grid at scale \texorpdfstring{$n$}{n}}
+
+\begin{proof}[Proof of \cref{thm:finite:slow}]
+Take cells with both side lengths between $B_*=K n$ and
+$2 B_*$, with $K$ a sufficiently large fixed integer,
+by partitioning the space and time intervals separately.
+Use the grid of \cref{lem:ct:grid} in (a) and the grid with
+its top fixed as in \eqref{eq:space:purity} in (b).
+We give the construction for at least one row of cells.
+For (a) a shorter experiment can be extended to $B_*$
+layers when bounding record differences, then marginalized.
+For (b) it suffices to consider $u\ge 2B_*$, use at most
+the last $L$ layers and put the endpoints of the interval
+at column divisions.
+
+\paragraph{Representatives.}
+In each cell require four open crossings around its centre
+as in \cref{lem:sq:circuit}, with inner radius
+$\lfloor B_*/8\rfloor$. There is then a closed walk in
+these strips around the centre. To obtain one, choose
+intersections in successive corner overlaps and traverse
+the portions between them on the four paths. Lift the
+walk to intact wires by following the site histories, as
+in \cref{lem:finite:counts}. There is a simple cycle with
+a gate on the vertical line halfway between the two central
+columns (choosing a nearest such line for odd width) and
+diameter at least $c B_*$. Indeed the algebraic number of
+crossings of this line in the upper strip is one, orienting
+the top portion to the right. Draw a traversal through a
+gate from one column to the other as crossing at its
+midpoint, with no crossing for a return to the same column.
+Decompose the closed walk into simple cycles, deleting
+backtracks. At least one cycle has nonzero count there,
+so must cross in the lower strip as well. Choose one of
+its gates on the line as representative by a fixed rule.
+
+For neighbouring cells use a crossing of the rectangle
+between the centres, of transverse half-width
+$\lfloor B_*/32\rfloor$, reaching inside both inner squares.
+For the cap use the analogous crossing to the input or to
+the output, including the final vertical steps at the output.
+The last crossing stops at the first hit of the output,
+so no horizontal bond on an extra row is used. These paths
+meet the four-strip connections in the row graph, so the
+representatives are connected. All lifts are in the one
+or two cells under consideration. To see the last assertion
+even if a column contains no gate for many layers, trim the
+lift to the subpath between the required vertices. Any
+portion extending past a free time end without a gate in
+between can only return along the same wire and may be
+removed. At the output the terminal is on the required side
+of the interval in case (b). On a failed cell use a fixed
+default sign.
+
+A successful bond of the grid needs all these crossings and
+$J(G)\le\epsilon$ for the test with these contacts on the
+corresponding rectangle. All tests use only local data.
+At nonterminal changes there are no other representatives in
+the rectangle. In particular any additional prescribed gate
+signs when imposing grid components are outside the test.
+
+\paragraph{Geometrical failure.}
+The probability of a missing crossing in a test can be made
+arbitrarily small, first taking $K$ large and then $n$ large.
+Indeed in the independent model apply \cref{cor:nc:rect}
+to the dual crossing, exchanging axes to put the lowered
+probability in the vertical direction. The critical scales
+are comparable under this exchange by rotation. Use
+\cref{lem:nc:finite}(a) for the exact law. Simultaneous
+crossing failures on disjoint supports cost at most the
+product of their probabilities, by the decreasing-event
+bound preceding \cref{lem:nc:finite}.
+
+For any list of $l$ grid bonds one can choose at least
+$c_1 l$ with disjoint test rectangles including their
+one-column neighbourhoods and using in total at most half
+the horizontal locations in any layer. The constant $c_1$
+is absolute. Indeed first thin by bounded overlap in grid
+coordinates, ignoring the common terminal. Then partition
+the grid columns into a fixed number of consecutive sectors
+of width at most $L/4$ in physical columns and take the
+most frequent sector for the left ends, allowing two further
+cells of padding. Take $L/B_*$ sufficiently large. For such
+a choice \cref{cor:finite:cost} and Markov's inequality
+give a bound $(\eta/\epsilon)^{c_1 l}$ for simultaneous
+excessive costs. Consequently, for every fixed connected
+dual set of $l$ edges the probability of fewer than half
+its changes available for successful tests is at most
+$\delta^l$ with $\delta$ arbitrarily small. Indeed one of
+the two failure types accounts for at least a fixed fraction
+of the edges, so choose a disjoint subfamily of that type
+and sum over the at most $2^l$ subfamilies. In (b) ignore
+the two boundary edges at the top, increasing the minimum
+$u/B_*$ by an absolute constant if necessary.
+
+\paragraph{Entropy.}
+For (a) the grid has $N'\asymp L/B_*$ columns and
+$h'\le C(1+t/B_*)$ rows. Except on an event of probability
+at most $C N'(h'+1)e^{-cN'}$, every connected dual set of
+length at least $N'$ has at least half its edges available,
+by the count in \cref{lem:ct:grid}. In the inclusion-exclusion
+there, a consistent family of total length $l$ fixes at most
+$16l$ gate signs. Select at least $c_2 l$ of its successful
+changes on disjoint rectangles and apply \cref{lem:finite:test}
+directly, without specifying the signs of any intermediate
+gates. Thus the cost after summing the prescribed assignments
+is at most
+\[
+           2\left[2^{16}(1-d^{-4})^{-8}
+                         (C\sqrt\epsilon)^{c_2}\right]^l .
+\]
+Choose $\epsilon$ small, then $K$, then the constants in the
+size and dimension bounds. The sum over lengths and families
+in \cref{lem:ct:grid} now gives \eqref{eq:weak:record} with
+$e^{-c L/n}$ on the right, uniformly up to $n e^{c' L/n}$
+layers for sufficiently small $c'>0$. The last part of the
+proof of \cref{thm:ac:weak-quantum}, including its largest
+eigenvalue bound, gives (a) at any one such time. To obtain
+the simultaneous bound, purify the register input. Along
+each record the reference matrices are a martingale since
+the sum of the operations at each step preserves trace.
+The largest eigenvalue, which is the same on the two sides,
+is a nonnegative submartingale by convexity. Thus its
+probability of ever exceeding a given threshold is at most
+its final expectation divided by that threshold, by conditioning
+at the first exceedance.
+
+In (b) use only the connected component from the first
+endpoint, whose length is at least $c u/B_*$. The same
+counts with a fixed starting point give exceptional
+probability at most $C e^{-c u/n}$. On the remaining
+geometries use the open-output version of
+\cref{lem:finite:test} for each prescribed assignment.
+The series over the component is at most $C e^{-c u/n}$
+by the same choice of constants. This proves
+\eqref{eq:space:purity} with $u/n$ in the exponent and
+hence (b).
+\end{proof}
+
+\section{The last output before purification}
+
+The previous argument used many local tests in the percolating
+phase. In the critical window there is a different application
+of just one test. Write $T$ for the first time the input can
+no longer reach an output on intact wires. For Haar gates
+$T=\tau$ almost surely. For a discrete design the geometric
+time $T$ is still defined, and all nonzero trajectories have
+rank one at and after $T$.
+
+\begin{theorem}[Purification in one layer]\label{thm:finite:step}
+Use the exact budgets, $|p-h|\le C_0/H(L)$, and independent
+two-designs for gates and encoder. Write $\rho_j$ for the
+conditional state of a reference of dimension $m$, initially
+maximally entangled with the encoded register. Uniformly for
+$2\le m\le d^L$, if $H(L)/d\to0$ then
+\begin{equation}\label{eq:finite:step}
+     \max_{0\le j<T}\|\rho_j-I/m\|_2
+            =O_{\Pr}\big(\sqrt{H(L)/d}\big).
+\end{equation}
+In particular for a logical qubit and all R\'enyi orders
+simultaneously, including zero and infinity,
+\[
+       \sup_{j\ge0}\left|S_\beta(\rho_j)-\one_{\{j<T\}}\right|
+                      \longrightarrow 0
+\]
+in probability and in mean, in bits. For $m=o(d/H(L))$
+the pre-purification error in \eqref{eq:finite:step} also
+vanishes in trace norm. From the maximally mixed register
+input the register purity before $T$ is $O_{\Pr}(H(L)/d)$
+uniformly over time.
+\end{theorem}
+
+\begin{proof}
+Choose a large constant $M$. We may restrict attention to
+$T\le M L$, since $\E T=O(L)$ by \cref{thm:nn-window}
+applied to the same geometry with Haar labels. Expose the
+geometry of these $\lceil M L\rceil$ layers.
+
+\paragraph{Leaving one output open.}
+At the gates of layer $T$ at least one site is reachable
+just before monitoring, since the previous layer had a
+reachable output. All such sites are about to be measured.
+Choose one using only the geometry, skip its measurement,
+and measure all other sites of this layer. This is an
+extension of the experiment up through layer $T-1$. For this
+extension there is a single intact output incident to the
+component of the common input. Moreover this component, up
+to the added output edge, is exactly the input component
+of the whole exposed cylinder \emph{without} an identified
+top. Indeed there is no intact exit from it after layer $T$.
+A path making a first exit would already have reached a
+site left unmeasured there. This is why no regularity of
+the conditional law of a slab given its last crossing is
+required.
+
+Use the graph of the extension with just this connected
+component, including the input and the single output, for
+$G$. All other contacts with the rest are through split
+wires. Only the two terminals are marked. The output edge
+itself is a bridge, and no other bond cut can contain it.
+For other cuts take the position $z$ of the chosen site
+at the top of layer $T$ as endpoint, following the last
+wire all the way to this position. We claim that, on
+$T\le M L$, apart from a set of probability tending to zero,
+\begin{equation}\label{eq:finite:last}
+           \E[\one_{\mathcal H} J(G)]\le C_M H(L)/d
+\end{equation}
+where $\mathcal H$ denotes the retained set of geometries.
+We prove the bounds uniformly over the choice of site.
+
+\paragraph{Counting in the whole cylinder.}
+Require at least $c L$ distinct gate locations occupied in
+each row of the exposed cylinder, an event of failure
+probability $C_M L e^{-c'L}$. For instance use the union
+bound over subsets of $\lceil c L\rceil$ locations containing
+all draws, with $c$ small. Take $\mathcal H$ to be this
+event of adequate occupancy intersected with $T\le M L$.
+Conditional on all presence indicators satisfying this
+requirement, the exponential moment estimate in the proof
+of \cref{lem:finite:counts} still holds. Indeed to lower a
+count from $a+1$ to $a\ge1$, redirect to any of the other
+occupied locations. While fewer than $c L/2$ of their counts
+have been exposed the ratio is bounded by $C_g/(a+1)$.
+For a set of at least $c L/2$ locations use simply the
+bound $\lfloor gL\rfloor$ on their total count.
+
+For $k\ge3$ the proof of \cref{lem:finite:counts} with
+\cref{lem:finite:arms} now applies directly. Use a wired
+bottom and no lateral sides. There is no restriction from
+the top, since we can sample extra independent layers of
+the exact law and the input component has no exit. In
+particular an open detour in the longer cylinder would
+be a genuine detour in that component. The annuli used
+for clusters and the profiles can be capped at $L/100$.
+The loss is bounded by constants depending on $M$ since
+all distances are $O_M(L)$. Small covering squares lift
+to the plane, and at scales comparable to $L$ use the
+cylinder metric as in \cref{lem:exact:add}. We obtain
+\[
+      \E[\one_{\mathcal H} N_k]\le (C_M H(L))^k,\qquad k\ge3.
+\]
+
+For $k=1,2$ every counted cut separates the terminals.
+We show that the bound in these cases is $C_M H(L)^k$
+even with the endpoint chosen from the geometry. Group
+by dyadic $r$ with
+\[
+     r\le1+\max_{x\in T'}\|x-z\|<2r ,
+\]
+where $T'$ denotes the locations of changes as in
+\cref{lem:finite:counts}, excluding the output bridge.
+Cover the cylinder by $C_M(1+L/r)^2$ squares of side $O(r)$
+so that one contains all changes. Let $Z_Q$ count the
+cuts of this group in a square $Q$, putting it equal to
+zero off $\mathcal H$. For every fixed positive integer $b$,
+\[
+               \E Z_Q^b\le C_{M,b} H(r)^{kb}.
+\]
+To see this, take the union of the locations of any $b$
+such cuts. Use the cluster annuli for this union up to
+$c_M r$. In an annulus isolating a cluster, take a change
+of one of the cuts in the cluster. If that cut has a change
+outside the cluster, both sides reach the outer rim or the
+wired side by connection to the other change. Otherwise
+the cluster contains a change at distance at least $r-1$
+from $z$. For a nonempty annulus its inner cluster has
+diameter much smaller than $r$. Thus the output side reaches
+outside the annulus by connection to $z$ and the input side
+by connection to the bottom. This applies even to the full
+cluster. Bounded $r$ needs no arm estimate. The proof of
+\cref{lem:finite:counts} therefore bounds the sum over
+$j\le kb$ distinct locations by $C_{M,b} H(r)^{kb}$.
+The choices assigning wires to the $b$ cuts cost bounded
+factors in expectation by the conditional moment bound
+above. This proves the moment claim.
+
+All changes for this group lie within $2r$ of the \emph{same}
+$z$, so for the count in the group use the maximum over
+$Q$, enlarging the cover squares if necessary. Its mean is
+at most
+\[
+               C_{M,b}(1+L/r)^{2/b} H(r)^k .
+\]
+Take $2/b<\delta$ from \cref{lem:nc:growth} and sum in $r$.
+This proves the required two bounds. Including the output
+bridge and $O_M(L^2)$ vertices now gives \eqref{eq:finite:last}
+by summing the geometric series for $H(L)/d$ small.
+
+\paragraph{From one site to the trajectory.}
+For the extension, let $\rho'$ be the conditional reference
+state. At each fixed geometry the estimate is
+\[
+              \E\|\rho'-I/m\|_2\le C\sqrt{J(G)}.
+\]
+Here is why the constant is independent of $m$. Expand the
+traceless part of the unnormalized reference matrix in a
+Hermitian Hilbert--Schmidt orthonormal basis of traceless
+matrices. Its $m^2-1$ coefficients are the tests
+\eqref{eq:ct:choi} for the corresponding transposed logical
+matrices divided by $m$, with the record normalization
+there. In \cref{lem:ct:cost} the squared encoder factor is
+at most $(1-D^{-2})^{-1}\tr(X_*^2)$, hence the sum of these
+factors is at most $(1-D^{-2})^{-1}$. Sum the conditional
+second moments in \cref{lem:finite:test} before taking a
+square root, using the common complementary trace. Averaging
+over uniform records gives exactly the Born mean claimed.
+When $J(G)$ exceeds the small threshold use the trivial
+norm bound of one.
+
+Conditional on the schedule and the labels, $\rho_j-I/m$
+up to $T-1$ followed by $\rho'-I/m$ is a matrix martingale
+under Born sampling. Its norm is a nonnegative submartingale.
+By conditioning on the first time the norm exceeds $u$ we
+obtain
+\[
+   \Pr\{\mathcal H,\ \max_{j<T}\|\rho_j-I/m\|_2>u\}
+                   \le (C_M/u)\sqrt{H(L)/d}.
+\]
+First taking $M$ large proves \eqref{eq:finite:step}.
+The trace norm is at most $\sqrt m$ times this norm. For
+a qubit the largest eigenvalue therefore stays near $1/2$
+until $T$, when the state becomes pure. Finally for $m=d^L$
+the reference and register spectra coincide and the purity
+is $1/m+\|\rho_j-I/m\|_2^2$. This proves all assertions.
+\end{proof}
+
+\section{When the dimension is too small for a sharp drop}
+
+The comparison for a family of arm events can also detect
+many filters in a circuit whose counts have already been
+fixed. We give two results. The first shows that the scale
+$H(L)$ is necessary for the approximation by rank. The
+second compares the two lifetimes when $d$ is smaller
+still.
+
+\begin{theorem}[Loss on the critical time scale]\label{thm:finite:fast}
+Use the exact budgets, $|p-h|\le C_0/H(L)$, independent
+two-designs and $aL\le t\le bL$ for fixed $0<a<b<\infty$.
+\begin{enumerate}[label=(\alph*)]
+\item For a logical qubit with any independent encoding, the
+mean square root of the determinant satisfies
+\begin{equation}\label{eq:finite:necessary}
+  2\E\sqrt{\det\rho_t}
+    \le \Pr\{T>t\}-c(1-e^{-c H(L)/d}).
+\end{equation}
+In particular convergence to the step in
+\cref{thm:finite:step} requires $H(L)/d\to0$.
+\item If $d/H(L)\to0$, then $\E\mathcal D\to0$ for
+\eqref{eq:gap:wedge}, uniformly in the independent input
+state, including any reference dimension. In particular the
+time for the mean entropy of a logical qubit to fall below
+any fixed level in $(0,1)$ is $o(L)$. The largest eigenvalue
+of the register from the maximally mixed input tends to one
+in probability at time $t$.
+\end{enumerate}
+\end{theorem}
+
+We first give the comparison that lets us retain local
+gate configurations at the pivotal bonds of large tests.
+
+\begin{lemma}[A finite number of local specifications]\label{lem:finite:marked}
+Take a slab of height $O(L)$ in the window of
+\cref{thm:finite:fast}. Compare the exact law to the
+independent Poisson and Bernoulli law in
+\cref{lem:finite:counts}. Consider a fixed finite number of
+rectangle or slab crossings of lengths comparable to $L$,
+primal or dual, and tests for four alternating arms from
+a fixed radius to a radius comparable to $L$. We may
+prescribe a Boolean combination of their answers, also
+allowing each test to set a fixed number of bonds to given
+values. We may further require fixed local patterns of
+bond states, with gate counts equal to prescribed bounded
+integers on specified horizontal bonds, on bounded sets of
+bonds. Assume there are $j$ marked positions separated by
+at least $cL$ such that every realization of the event
+forces four alternating arms around each mark from a fixed
+radius to $c'L$ in the ordinary field. We allow changes
+within the fixed inner radii. Then the difference of the
+two probabilities is $o(A(L)^j)$, uniformly with the indicated
+bounds fixed.
+\end{lemma}
+
+\begin{proof}
+First fix the required counts and vertical specifications.
+Leave any other presence requirements as Boolean tests.
+For the specified exact counts on horizontal bonds, the multinomial
+formula gives a ratio $1+O(1/L)$ to their Poisson probabilities,
+since the total number in each affected row is $gL+O(1)$.
+For vertical specifications use the same bound from sampling
+without replacement. Inconsistent patterns are omitted.
+The remaining coordinates still have exact row laws with
+row lengths $L-O(1)$ and means within $O(1/L)$ of the
+independent parameters. The row expansion of
+\eqref{eq:bond:two-row} therefore applies, including the
+single-point terms.
+
+To detail the estimate, let $F$ be the fixed set of special
+points consisting of the prescribed and individually reset
+bonds, the marked points, the centres of arm tests and all
+corners of all tests. For $1<\mu_1<2$ sufficiently close
+to one use
+\[
+     \Xi_y(l)=(1+\min(l,L,\mathrm{dist}(y,F)))^{-\mu_1}.
+\]
+For any nonempty set $X$ of points in the expansion we have
+under the independent law
+\[
+       P'(J_X)\le C^{1+|X|} A(L)^j\mathsf G(X).
+\]
+Indeed a change in the answer requires a pivotal change
+of one of the tests. Away from $F$ the usual interior and
+side arguments in \eqref{eq:nc:jt} apply up to a small
+fraction of the distance to $F$, using the fixed finite
+list of tests. They allow the settings at other points
+of $X$ to depend on the pivotal point. Reserve the annuli
+about each mark as in \eqref{eq:bond:jt}, omitting scales
+close to distances to points of $X$ or of the fixed local
+patterns. The existence of a successful setting gives
+the four arms in every retained annulus. A pivotal
+change of a local presence test itself costs at most one,
+since such a point belongs to $F$. The empty
+term has probability at most $C A(L)^j$ by the same
+reserved arms.
+
+With a bounded number of points of $F$, summing along a
+row gives
+\[
+ b_s\le C\left(L^{1-\mu_1}
+       +\sum_{z\in F}(1+|s-z_2|)^{1-\mu_1}\right).
+\]
+Thus $\sum_s(b_s+b_s^2)=o(L)$, and the same row estimate as
+in \cref{lem:nc:finite} makes the nonempty sum $o(A(L)^j)$.
+This proves the claim including the probabilities of the
+local patterns.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:finite:fast}(a)]
+For a site $z$ in the middle third of the slab require the
+filter pattern of \cref{lem:series:arms}, without the priority
+condition, and require that closing its upper vertical bond
+kill an otherwise present crossing of the slab. This event
+has probability at least $c A(L)$ in the independent model.
+Indeed take four alternating arms between a large fixed radius
+and $c_1 L$ at $z$, with separated contacts on both rims.
+For small fixed $c_1$ use \cref{lem:nc:local} and the contact
+and avoidance construction of \cref{lem:nc:piv} as in the
+proof of \cref{lem:series:arms}. Make the filter at the centre
+with the two vertical open arms and two horizontal closed dual
+arms exactly as there. Outside, continue the open arms in
+vertical tubes to the two ends of the slab and join the
+dual arms horizontally around the cylinder. To do so, bring
+the four arms out in their axial directions by radius $3c_1 L$,
+use tubes of width a small multiple of $c_1L$ in those
+directions, and join the two horizontal tubes by a crossing
+on the back of the cylinder. These are a bounded number of
+fixed-aspect crossings with same-colour transverse joins and
+disjoint supports for opposite colours. Their probabilities
+are bounded below in the window by the argument at the start
+of the proof of \cref{thm:nn-window}. Closing the upper bond
+completes the dual barrier.
+
+The event forces four arms to a small fixed multiple of $L$
+by pivotality, so \cref{lem:finite:marked} gives the same
+lower bound for the exact law. The count of such filters
+has second moment at most $C H(L)^2$. Indeed for two at
+distance $l$ the bound is $C A(L) A(l)$ by
+\cref{lem:finite:arms} in the two small and one large
+annuli of the second moment in \cref{lem:series:arms}.
+Thus with probability at least $c$ there is a crossing
+and every crossing passes through at least $c H(L)$ of
+these filters.
+
+For clarity the following calculation applies to any $k$
+such compulsory filters. For fixed record the unnormalized
+pure state, written as a matrix with two columns, factors as
+\[
+              Y=P_k F_k P_{k-1}\cdots F_1 P_0 .
+\]
+The compulsory filters are ordered along a simple crossing
+as in \cref{lem:series:arms}. The two end matrices include
+all exterior tensors and scalar normalizations, and are
+rectangular if necessary. An overall scalar for components
+not on the path can be included in any $P_i$. With the
+other tensors fixed, \eqref{eq:series:cov} gives
+\begin{align*}
+ \E_F\|Y\|_2^2&=d^{-k}\prod_i\|P_i\|_2^2,\\
+ \E_F\|\textstyle\bigwedge^2Y\|_2^2
+   &=\left(\frac{d}{(d+1)D_2}\right)^k
+                    \prod_i\|\textstyle\bigwedge^2 P_i\|_2^2 .
+\end{align*}
+For $P_0$ the squared exterior norm is at most $\|P_0\|_2^4/4$,
+and for all other factors at most $D_2\|P_i\|_2^4/d^2$,
+by the respective rank bounds. Taking a square root and
+summing over records yields
+\[
+          2\E\sqrt{\det\rho_t}\le(d/(d+1))^{k/2}
+\]
+at this geometry, since the squared norms of the true
+unnormalized states sum to one. On other geometries use
+the bound $\one_{\{T>t\}}$. This proves
+\eqref{eq:finite:necessary}.
+\end{proof}
+
+\begin{lemma}[Filter passages under fixed counts]\label{lem:finite:passage}
+Fix $\varepsilon>0$. For $R=\lfloor c_* L\rfloor$ with
+$c_*>0$ sufficiently small, take an annulus of outer radius
+$R$ in the slab, and let $D_0$ be the event of four
+alternating arms from the fixed inner radius $a$ to $R$.
+In the exact model of \cref{thm:finite:fast} we have
+\[
+  \Pr\{D_0\text{ and no concentric subannulus with }
+                  \mathcal F(\lceil c H(L)\rceil)\}
+                          \le\varepsilon A(R)
+\]
+for $c>0$ sufficiently small and all large $L$. Here the
+filter pattern in $\mathcal F$ omits the priority requirement.
+The constant $c_*$ may be chosen independently of $\varepsilon$
+if the subannuli are allowed to occupy just an inner portion
+of the indicated annulus.
+\end{lemma}
+
+\begin{proof}
+We first explain how to express the trials in
+\cref{lem:series:arms} using a fixed number of crossing tests
+and counts of local pivotal filters. In a trial between
+radii $3r,7r$ keep the two radial dual crossings in the east
+and west wall tubes of half-width $r/4$. In the north
+require an open vertical crossing of $[-r,r]\times[3r,7r]$.
+Require dual vertical crossings in the two columns
+$[4r,5r]$ and $[-5r,-4r]$ from height $-r$ to $13r/2$.
+Use the reflected tests in the south. These are the
+ordinary crossing tests of the trial. Use the two test
+squares at $(0,\pm5r)$ from \cref{lem:series:arms}.
+For each site $z$ in the northern square count one if it
+has the local filter pattern and its upper bond is pivotal
+for the dual horizontal crossing of
+\[
+                  [-6r,6r]\times[4r,6r]
+\]
+with the bond open in the primal field. In the southern
+square use the reflected rectangle, still testing the upper
+bond of the filter. All coordinates here are relative to
+the centre, with bounded rounding.
+
+If the ordinary tests hold, every counted filter in the
+north is compulsory in the northern sector. Indeed closing
+the indicated bond makes a dual crossing, which meets both
+dual vertical crossings and through them joins the two
+walls. This barrier lies between the inner and outer rims.
+More explicitly, take the portion of the new horizontal
+path between the columns, extending it to its intersections
+with the vertical paths. Continue on those paths to the
+first hits of the walls. These hits are in the portions of
+the walls crossing the columns. The resulting arc lies
+in the sector, since the vertical portions approach the
+walls from above and the central horizontal portion is
+above both walls. It separates the rims, and the northern
+open vertical crossing in the original field ensures it
+must use the changed bond. The same statement holds in
+the south. The two radial open crossings ensure both sectors
+are used. Consequently these tests and counts give a
+sufficient event for $\mathcal F$.
+
+Under the independent law the proof of \cref{lem:series:arms}
+gives the estimate with these more specific trials.
+To verify the additional requirements in
+\eqref{eq:series:trial}, use the same pair of test vertices.
+Take the two vertical open tubes in $|x|<r$ through these
+vertices between the two rims, and run the dual horizontal
+tubes from them out to $x=\pm6r$ in the respective strips of
+half-width $r$ about $y=\pm5r$. These conditions give the
+two pivotalities. They fit the separated contacts at
+radius $r/3$ around each vertex by turning to the axial
+directions by radius $3r/4$ there and using thinner tubes.
+The two additional columns of dual crossings can be required
+by Harris's inequality since they are disjoint from all
+open tubes in the band. They can be kept away from
+the joining regions in the collars, meeting the two
+horizontal dual tubes and the corresponding radial walls.
+Thus the lower bound $c A(r)^2 P'(J)$ in that proof still
+holds, and its upper moment bounds use only the necessary
+four arms. The iteration now gives, for any fixed small
+$\varepsilon$, finitely many trials with $r_i\asymp L$
+such that
+\begin{equation}\label{eq:finite:trials}
+ P'\{D_0,\ \text{no trial has its ordinary tests and
+ both counts at least }c_3 H(L)\}
+                  \le \tfrac14\varepsilon A(R)
+\end{equation}
+with $c_3>0$. In making this assertion first take the window
+perturbation small on the scale used for the trials.
+For fixed $c_*$ one can start at $r_1\ll R$ instead of
+$R/50$. Indeed the outside four arms from $20r$ to $R$
+in the error estimate for \eqref{eq:series:trial} still cost
+at most $C A(R)/A(r)$ by the independent estimate in
+\cref{lem:finite:counts}. The relative error and trial
+probability there are uniform for all $r\le r_1$, by taking
+$r_1/L$ a small fixed constant after the error tolerance.
+There is no need to reduce $R/L$ with that tolerance.
+
+\paragraph{Sampling the filters.}
+Independently retain each candidate site with probability
+$u/H(L)$, where $u$ is a large fixed number. A trial is
+detected if its ordinary tests hold and on each side there
+is at least one retained counted site. By
+\eqref{eq:finite:trials}, taking $u$ large makes the
+probability of $D_0$ and no detection at most
+$\varepsilon A(R)/2$ in the independent model. We show that
+this probability changes by $o(A(R))$ with the exact
+budgets.
+
+It suffices to compare the intersection of $D_0$, any
+answers to the ordinary tests, and the absence of a retained
+counted site in any given subcollection of the test squares.
+Indeed there are only a fixed number of squares, and one can
+expand all presence conditions by subtraction. For absence
+use inclusion-exclusion, whose terms of order $k$ involve
+$k$ distinct specified counted sites and a factor
+$(u/H(L))^k$. Under either law, before this factor and
+before imposing the ordinary tests, the sum of probabilities
+of $D_0$ and $k$ specified counted sites is bounded by
+\begin{equation}\label{eq:finite:factorial}
+             C A(R)\frac{(C H(L))^k}{(k!)^{\delta/2}} .
+\end{equation}
+Here $C$ may depend on the fixed trials. In fact each
+counted site requires four alternating arms in the actual
+field to distance $c_4 L$, by pivotality in the interior of
+its indicated rectangle. The small annuli about their
+clusters up to scale $c_5 L$ therefore have the full
+four-arm bounds of \cref{lem:finite:arms}, or the independent
+bounds, taking $c_5$ sufficiently small. Use a separate
+annulus from the fixed radius to $c_5 L$ for $D_0$,
+disjoint from these as all trial squares are away from
+the centre. Its cost is at most $C A(R)$. The remaining
+profiles are just $A(\min(l,\lfloor c_5 L\rfloor))$.
+Apply \cref{lem:exact:tele,lem:exact:add} and
+\eqref{eq:qnn:sum}. This proves \eqref{eq:finite:factorial}.
+
+The factorial allows truncation with arbitrarily small
+relative error for every fixed $u$. At fixed $k$ the
+contribution of tuples with a pair closer than $\lambda L$
+is $o_\lambda(1)A(R)$, by putting the pair first in the
+tree sum and using $H(\lceil\lambda L\rceil)\le
+C\lambda^\delta H(L)$ for the second point. For all remaining
+tuples \cref{lem:finite:marked} applies with the $k$ sites
+and the centre of $D_0$ as marks. It gives a difference
+$o(A(L)^{k+1})$ for each tuple. There are $O_k(L^{2k})$
+choices and the sampling factor is $(u/H(L))^k$, so the
+total difference is $o(A(R))$. Taking $\lambda$ arbitrarily
+small and the truncation arbitrarily large proves the
+comparison.
+
+Finally if every trial satisfying its ordinary tests has
+some count less than $cH(L)$, the conditional probability
+of any detection is at most the number of trials times
+$u c$. Take $c$ small enough for this to be less than
+$1/4$. The exact bound on no detection proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:finite:fast}(b)]
+We show that except for arbitrarily small probability there
+is a bounded number of disjoint two-port passages, with at
+least $c H(L)$ filters apiece, such that cutting them prevents
+every crossing. The constants may depend on that probability.
+
+Independently mark each vertical bond with probability
+$q=K/H(L)$. After deleting the marked open bonds the
+probability of a crossing is arbitrarily small for fixed
+$K$ sufficiently large and $L$ large. Indeed with failure
+probability $O(L e^{-c qL})$ each layer loses at least
+$q(1-h)L/3$ bonds. The remaining sets at fixed counts are
+uniform. Compare with a larger exact graph at measurement
+rate $p+q(1-h)/4$ and use \cref{thm:nn-window} and
+monotonicity. That theorem gives the asserted smallness by
+taking $K$ large, since a contrary sequence with $K\to\infty$
+and $L$ sufficiently large would have scaled time tending
+to zero. Here $qL$ grows at least as a positive power.
+
+Whenever deletion suffices, take an inclusion-minimal set
+of the marked open bonds destroying the crossing. Such a
+set is a bond cut in the crossing component with the two
+rims wired. Indeed after deletion every removed edge must
+join the two terminal components, or restoring it would
+not help. In the original connected component no third
+component can then remain. The empty set is used if already
+disconnected. For nonempty sets we have the estimate
+\[
+  \sum_{|S|=k}\Pr\{S\text{ is such a minimal marked cut}\}
+     \le \frac{(C q H(L))^k}{(k!)^{\delta/2}} .
+\]
+This is the same proof as \eqref{eq:finite:factorial}, now
+using the profiles of \cref{lem:finite:counts} with two
+wired ends and no corners, and the marks instead of sampling.
+The full cluster also gives arms up to $cL$ since its
+two sides reach the two ends. Use \eqref{eq:qnn:sum} on
+the cylinder, covering it by squares for the same sum.
+Thus with arbitrarily high probability the set has bounded
+size. We may also require mutual distances and distances to
+the two rims at least $\lambda L$ for fixed small $\lambda$.
+For close pairs use the same first two additions as above.
+For an end strip add the near point first, using the strip
+sum in the proof of \cref{lem:series:local} with no corners.
+
+Every selected bond therefore has four arms in the actual
+configuration to radius $R=\lfloor c_* L\rfloor$ with
+$c_*<\lambda/10$. Apply \cref{lem:finite:passage} to all
+marked bonds at this distance from the rims. The total
+failure probability is at most $C q L^2\varepsilon A(R)$,
+arbitrarily small since $K,c_*$ have already been fixed.
+The annuli for the selected bonds have disjoint outer
+squares. Closing both passages in each annulus prevents any
+crossing, since a crossing would have to visit a selected
+bond and then cross its annulus. This proves the geometric
+assertion.
+
+Given these choices, use the first bit equal to one in the
+sum \eqref{eq:series:cylinder}. The all-zero term vanishes.
+The conditional mean of $\mathcal D$ is at most
+\[
+       C (d/(d+1))^{(c H(L)-2)/4},
+\]
+which tends to zero when $d/H(L)\to0$. On exceptional
+geometries use $\mathcal D\le1$. This proves the limit.
+For the remaining statements use \eqref{eq:gap:wedge} and
+the entropy bound for a qubit following \eqref{eq:gap:small}.
+\end{proof}

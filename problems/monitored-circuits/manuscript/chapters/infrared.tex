@@ -1,0 +1,1234 @@
+\chapter{The infrared bound for a spread-out law}\label{app:infrared}
+
+We give the proof of \cref{thm:fl:ir}. The first estimates
+compare changes in the vertical and horizontal densities. We
+then expand the two-point function and use the random walk
+of \cref{sec:fl:lace} to control the expansion.
+
+\section{Tuning inequalities}\label{sec:fl:tuning}
+
+\begin{extresult}[van den Berg--Kesten inequality~\cite{van-den-berg-kesten-1985}]\label{ext:fl:bk}
+For a product measure on $\{0,1\}^E$ with $E$ finite and increasing events
+$A_1,\dots,A_j$, $\Pr(A_1\circ\cdots\circ A_j)\le\prod_i\Pr(A_i)$. Here
+$A_1\circ\cdots\circ A_j$ is the event that the $A_i$ occur on pairwise
+disjoint sets of coordinates; an event $A$ \emph{occurs on} $K\subset E$ for
+$\omega$ if every configuration that agrees with $\omega$ on $K$ lies in $A$.
+\end{extresult}
+
+For $j=2$ this is \cref{ext:ac:classical}(b). For $j>2$ apply the case $j=2$ to
+$A_1$ and the increasing event $A_2\circ\cdots\circ A_j$, and induct. This is
+legitimate because $A_1\circ(A_2\circ\cdots\circ A_j)=A_1\circ\cdots\circ A_j$.
+The inclusion $\supset$ is clear. For $\subset$, let $A_1$ and
+$A_2\circ\cdots\circ A_j$ occur for $\omega$ on disjoint sets $K_1$ and $K'$,
+and let $\omega'$ agree with $\omega$ on $K'$ and have all other coordinates
+closed. Then $A_2\circ\cdots\circ A_j$ occurs for $\omega'$, on disjoint sets
+$K_2,\dots,K_j$. Since the $A_i$ are increasing, $A_i$ also occurs for
+$\omega'$ on the set $F_i$ of open coordinates of $\omega'$ in $K_i$. The sets
+$F_i$ lie in $K'$, where $\omega$ and $\omega'$ agree, so $A_i$ occurs for
+$\omega$ on $F_i$, and $K_1,F_2,\dots,F_j$ are disjoint.
+
+We apply \cref{ext:fl:bk} to connection events in $J$-percolation as follows.
+Restrict all events to a finite set $E_n$ of bonds. A disjoint occurrence of
+connection events in the full graph is the increasing union over $n$ of the
+restricted disjoint occurrences, so the inequality passes to the limit
+$E_n\uparrow$ all bonds. For example,
+$\Pr_J(\{a_1\conn b_1\}\circ\cdots\circ\{a_j\conn b_j\})\le\prod_iG_J(b_i-a_i)$.
+When one of the events is ``the bond $e$ is open'', its factor is $J(e)$.
+
+\begin{lemma}[Basic facts]\label{lem:fl:basic}
+Let $J,J'$ be kernels.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $J\le J'$ pointwise, then $G_J\le G_{J'}$.
+\item Let $s\mapsto J_s$ be nondecreasing with each $J_s(z)$ continuous in $s$.
+  Then $s\mapsto G_{J_s}(z)$, $\chi_{J_s}$ and $\Delta_{J_s}(z)$ are
+  nondecreasing and left-continuous.
+\item $G_J(z)\le\one\{z=0\}+(J*G_J)(z)$, and
+  $\chi_J\le\sum_{n\ge0}\norm{J}_1^n$.
+\item If $z_1,z_2,z_3$ lie in one cluster, there is a vertex $y$ with
+  $\{z_1\conn y\}\circ\{z_2\conn y\}\circ\{z_3\conn y\}$. If $z_1,\dots,z_4$ lie
+  in one cluster, then for one of the three pairings $\{i,j\}|\{k,l\}$ there
+  are vertices $y,y'$ with the five connections $z_i\conn y$, $z_j\conn y$,
+  $y\conn y'$, $z_k\conn y'$, $z_l\conn y'$ occurring disjointly. Hence
+  \begin{align*}
+    \Pr_J(z_1,z_2,z_3\text{ in one cluster})&\le\sum_y\prod_{i=1}^3G_J(z_i-y),\\
+    \Pr_J(z_1,\dots,z_4\text{ in one cluster})&\le
+    \sum_{\{i,j\}|\{k,l\}}\ \sum_{y,y'}G_J(z_i-y)G_J(z_j-y)\\
+    &\qquad\times G_J(y-y')G_J(z_k-y')G_J(z_l-y').
+  \end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Couple through uniform marks $U_e$: bond $e$ is open under $J$ if
+$U_e<J(e)$, and under $J'$ if $U_e<J'(e)$. (b) Let $E_n$ be finite bond sets
+increasing to all bonds. Then $G_{J_s}(z)=\sup_n\Pr_{J_s}(0\conn z\text{ in }E_n)$.
+Each term is a polynomial in finitely many continuous nondecreasing functions of
+$s$. A supremum of nondecreasing continuous functions is nondecreasing and lower
+semicontinuous, hence left-continuous. Monotone convergence transfers this to
+$\chi$ and $\Delta$. (c) A path from $0$ to $z\ne0$ starts with an open bond
+$\{0,a\}$, and $a\conn z$ occurs disjointly from it; apply \cref{ext:fl:bk}.
+Iterating over self-avoiding paths bounds $\chi_J$ by the path sum. (d) Inside
+the open cluster, take a minimal subtree spanning the given vertices. For three
+terminals it is a union of three edge-disjoint paths from one vertex $y$, some
+possibly of length zero. For four terminals it has at most two branch vertices
+$y,y'$ joined by a path, with two terminals hanging from each, or $y=y'$. In
+both cases the stated connections are witnessed by edge-disjoint paths. Apply
+\cref{ext:fl:bk}, and use $G_J(0)=1$ in degenerate cases.
+\end{proof}
+
+\begin{lemma}[Tuning inequalities]\label{lem:fl:tuning}
+Let $J_0$ and $K$ be kernels with $J_s:=J_0+sK\le1$ for $s\in[0,1]$. Write
+$G_s,\chi_s,\Delta_s$ and $m:=\norm{K}_1$, and use the convention $1/\infty=0$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\chi_1^{-1}\ge\chi_0^{-1}-m$. In particular, if $m<\chi_0^{-1}$ then
+  $\chi_1\le(\chi_0^{-1}-m)^{-1}<\infty$.
+\item Suppose $\chi_s<\infty$ for all $s<1$, and $\bar\Delta\ge\Delta_s$
+  pointwise for all $s<1$. Then
+  \[
+    \chi_0^{-1}-\chi_1^{-1}\ \ge\ m-2\sum_zK(z)\bar\Delta(z).
+  \]
+\item For kernels $J\le J'$,
+  $0\le G_{J'}-G_J\le G_{J'}*(J'-J)*G_{J'}$ pointwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(c) Couple through uniform marks as in \cref{lem:fl:basic}(a). Suppose $0\conn z$
+under $J'$ but not under $J$. Then a simple $J'$-open path from $0$ to $z$
+contains an oriented bond $e=(e^-,e^+)$ with $J(e)\le U_e<J'(e)$, and the events
+$\{0\conn e^-\}$ and $\{e^+\conn z\}$ occur disjointly off $e$. By
+\cref{ext:fl:bk} and independence of $U_e$, the probability is at most
+$\sum_e(J'-J)(e^+-e^-)\,G_{J'}(e^-)G_{J'}(z-e^+)$, which is the claimed
+convolution.
+
+(a) Let $E_n$ be finite and increasing to all bonds, and $C_n(a)$ the cluster
+of $a$ using bonds of $E_n$. By Russo's formula on the finite product space
+(\cref{ext:ac:classical}(c) and the chain rule, since each bond probability
+$J_s(b)$ is affine in $s$),
+$\frac{\dd}{\dd s}\Pr_s(a\conn x\text{ in }E_n)=\sum_{b\in E_n}K(b)\Pr_s(b\text{ pivotal})$.
+If $b$ is pivotal, then for one orientation $(b^-,b^+)$ the events
+$\{a\conn b^-\}$ and $\{b^+\conn x\}$ occur disjointly in $E_n\setminus\{b\}$.
+Summing over $x$ and $b$ and using \cref{ext:fl:bk},
+\[
+  \tfrac{\dd}{\dd s}\E_s|C_n(a)|\ \le\ \sum_{u}\Pr_s(a\conn u\text{ in }E_n)
+  \sum_{w}K(w-u)\,\E_s|C_n(w)|\ \le\ m\,\E_s|C_n(a)|\,\bar\chi_n(s),
+\]
+where $\bar\chi_n(s)=\max_a\E_s|C_n(a)|$. The maximum is over the finitely many
+vertices of $E_n$; for every other vertex $|C_n(a)|=1$. Thus $\bar\chi_n$ is a
+maximum of finitely many $C^1$ functions, each with derivative at most
+$m\bar\chi_n^2$. Hence its upper right Dini derivative is at most
+$m\bar\chi_n^2$, so $1/\bar\chi_n$ has lower right Dini derivative at least
+$-m$, and $1/\bar\chi_n(1)\ge1/\bar\chi_n(0)-m$. Since
+$\bar\chi_n(0)\le\chi_0$, if $\chi_0^{-1}>m$ then
+$\E_1|C_n(0)|\le(\chi_0^{-1}-m)^{-1}$ for all $n$. Letting $n\to\infty$,
+$\E_1|C_n(0)|\uparrow\chi_1$.
+
+(b) Fix $s_2<1$. For $x\in\Z^2$ let $A=\{0\conn x\}$ and $A_n=\{0\conn x\text{ in }E_n\}$.
+Russo's formula integrated over $[s_1,s_2]$ holds for $A_n$. Pivotality
+converges pointwise:
+$\one\{A_n(\omega^b)\}-\one\{A_n(\omega_b)\}\to\one\{A(\omega^b)\}-\one\{A(\omega_b)\}$,
+where $\omega^b,\omega_b$ force $b$ open or closed. The pivotal probabilities
+are dominated by $\sum_{\pm}G_{s_2}(b^\mp)G_{s_2}(x-b^\pm)$. Summed against $K$
+this is finite, since $\sum_x$ of it equals $m\chi_{s_2}^2<\infty$. By
+dominated convergence,
+\[
+  G_{s_2}(x)-G_{s_1}(x)=\int_{s_1}^{s_2}\sum_bK(b)\,\Pr_s(b\text{ pivotal for }A)\,\dd s .
+\]
+We bound the pivotal sum from below at fixed $s<1$, writing $G=G_s$ and
+$\chi=\chi_s$. For an oriented bond $(u,w)$, let $\tilde C$ be the cluster of
+$0$ with $b=\{u,w\}$ closed; it is finite a.s.\ since $\chi<\infty$. Given
+$\tilde C$, the bonds not incident to $\tilde C$ are independent of $\tilde C$.
+The event ``$u\in\tilde C$, $w\notin\tilde C$, and $w\conn x$ off $\tilde C$''
+implies that $b$ is pivotal for $A$ (in the orientation $(u,w)$), and the two
+orientations give disjoint events. If $w\conn x$ but not off $\tilde C$, some
+$y\in\tilde C$ has $\{w\conn y\}\circ\{y\conn x\}$. Hence
+$\one\{w\notin\tilde C\}\Pr(w\conn x\text{ off }\tilde C\mid\tilde C)\ge
+G(x-w)-\sum_{y\in\tilde C}G(y-w)G(x-y)$; when $w\in\tilde C$ the right side is
+$\le0$, since the term $y=w$ already equals $G(x-w)$. Summing over $x$,
+\[
+  \sum_x\Pr(b\text{ pivotal, orientation }(u,w))\ \ge\ \chi\Bigl[\Pr(u\in\tilde C)
+  -\sum_y\Pr(u\in\tilde C,y\in\tilde C)\,G(y-w)\Bigr].
+\]
+We bound the two terms. First, $\Pr(u\in\tilde C)\ge G(u)-J_s(w-u)G(w)$: if
+$0\conn u$ only through $b$, then $b$ is open and is the last step of a simple
+path, so $0\conn w$ off $b$. Second, by \cref{lem:fl:basic}(d),
+$\Pr(0,u,y\text{ in one cluster})\le\sum_{y'}G(y')G(u-y')G(y-y')$. Multiply by
+$K(w-u)$ and sum over $(u,w)$. Using $G(z)=G(-z)$ and translation invariance,
+the first term gives $m\chi^2-\chi^2\sum_zK(z)J_s(z)$, and the second gives at
+most $\chi^2\sum_zK(z)\Delta_s(z)$. Since
+$J_s(z)\le G_s(z)\le\Delta_s(z)$ for $z\ne0$,
+\[
+  \sum_x\sum_bK(b)\Pr_s(b\text{ pivotal for }0\conn x)\ \ge\ \chi_s^2\Bigl(m-2\sum_zK(z)\bar\Delta(z)\Bigr).
+\]
+The same computation without the subtracted terms gives the upper bound
+$m\chi_s^2$. Summing the integrated Russo formula over $x$ (Tonelli), $\chi$ is
+Lipschitz on $[0,s_2]$ with $\chi'\ge\chi^2(m-2\sum K\bar\Delta)$ almost
+everywhere. Integrating $(1/\chi)'$ gives
+$\chi_0^{-1}-\chi_{s_2}^{-1}\ge s_2(m-2\sum K\bar\Delta)$. Let $s_2\uparrow1$
+and use \cref{lem:fl:basic}(b).
+\end{proof}
+
+\begin{remark}[On the factor $2$]\label{rem:fl:factor-two}
+The factor $2$ in the lower bound of (b) has two sources. One copy of $\sum_zK(z)\bar\Delta(z)$ bounds the three-point term $\sum_y\Pr(u\in\tilde C,y\in\tilde C)G(y-w)$. The other comes from the event that $0\conn u$ only through the varied bond itself, which costs $\sum_zK(z)J_s(z)\le\sum_zK(z)\Delta_s(z)$. Every use below has $\bar\Delta=O(\beta)$, so the constant is immaterial.
+\end{remark}
+
+\begin{lemma}[Row cuts]\label{lem:fl:rowcut}
+Let $J$ be a kernel supported in $\{(r,0):r\ne0\}\cup\{(0,\pm1)\}$ with
+$\chi_J<\infty$. Put $a_t=\sum_xG_J(x,t)$ and $A_j=\sum_{x,t}t^jG_J(x,t)$. Then:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $a_t=a_{-t}$, and $a_{T+1+s}\le J(0,1)\,a_Ta_s$ for all integers $T,s\ge0$;
+\item if $a_T\le1/2$ for some $T\ge1$, then $a_t\le2^{-\lfloor|t|/(T+1)\rfloor}\chi_J$
+  for all $t$; in particular every $A_j$ is finite and odd moments vanish;
+\item for every $k\ge1$ there is a positive integer
+  $T\le(2(2k+1)A_{2k})^{1/(2k+1)}+1$ with $a_T\le1/2$.
+\end{enumerate}
+The same holds, with the same proof, for the cylinder models of
+\cref{lem:fl:projection}.
+\end{lemma}
+
+\begin{proof}
+(a) Time reflection preserves the law, which gives $a_t=a_{-t}$. A simple open
+path from $(0,0)$ to $(x,T+1+s)$ first enters row $T+1$ through a vertical bond
+$\{(z,T),(z,T+1)\}$, and its two parts occur disjointly off that bond.
+\Cref{ext:fl:bk} gives $\sum_z G(z,T)\,J(0,1)\,G(x-z,s)$; sum over $x$. Since
+$\sum_ta_t=\chi_J<\infty$, some $T$ has $a_T\le1/2$. (b) Iterating (a) gives
+$a_{j(T+1)+r}\le2^{-j}a_r\le2^{-j}\chi_J$. (c) If $a_t>1/2$ for
+$1\le t\le T_0$, then
+$A_{2k}\ge\frac12\sum_{t\le T_0}t^{2k}\ge T_0^{2k+1}/(2(2k+1))$.
+\end{proof}
+
+\section{Proof of the infrared bound}\label{sec:fl:ir}
+
+We prove \cref{thm:fl:ir} by a lace expansion for bond percolation in infinite
+volume with a weighted kernel. The expansion and the bootstrap follow the
+scheme of Borgs, Chayes, van der Hofstad, Slade and
+Spencer~\cite[\S\S3--5]{borgs-chayes-vanderhofstad-slade-spencer-2005} and of
+Heydenreich, van der Hofstad and Sakai~\cite[\S5]{heydenreich-vanderhofstad-sakai-2008};
+every inclusion, diagrammatic estimate and bootstrap step is proved below. The
+only symmetry used is $D(z)=D(-z)$.
+
+\paragraph{Notation.} The notation of this subsection is local to it. Points
+of $\Z^2$ are denoted by letters such as $a,t,u,v,w,x,z$, without reference to
+the split into space and time; $N$ and $M$ denote orders of the expansion, not
+the ring size and the core width; and $\Pi$, $T$, $W$, $H$, $U$, $K$, $\eps$,
+$\vartheta$ and the constants $c_\bullet$, $e_\bullet$ are defined below.
+Throughout, $D$ is as in \cref{thm:fl:ir}. We write
+$\mathbb B=[-\pi,\pi]^2$, and $\int$ denotes integration over $\mathbb B$ (or
+over $\mathbb B^m$) with respect to normalized Lebesgue measure. For
+$f\in\ell^1(\Z^2)$, $\widehat f(p)=\sum_xf(x)e^{ip\cdot x}$ and
+$(f*g)(x)=\sum_zf(z)g(x-z)$. All functions on $\Z^2$ below are real and even,
+so their transforms are real and even. For $y\in[0,1/\sup D]$ we write
+$J:=yD$, $\Pr_y:=\Pr_{yD}$, $G=G_y:=G_{yD}$, $\chi(y):=\chi_{yD}$ and
+$y_*:=y_*(D)$. Put
+\[
+  \widetilde G:=J*G,\qquad
+  |f|_q:=\sum_x[1-\cos(q\cdot x)]\,|f(x)|,\qquad
+  f_q(x):=[1-\cos(q\cdot x)]f(x).
+\]
+For $\lambda\in[0,1)$ let $C_\lambda:=\sum_{n\ge0}\lambda^nD^{*n}$. Then
+$C_\lambda\ge0$ is even, $\norm{C_\lambda}_1=(1-\lambda)^{-1}$ and
+$\widehat C_\lambda=(1-\lambda\widehat D)^{-1}$. For $y<y_*$ put
+\[
+  \lambda_y:=1-\chi(y)^{-1}\in[0,1),\qquad \widehat C:=\widehat C_{\lambda_y},
+\]
+so that $\widehat C(0)=\chi(y)=\widehat G(0)$. Write
+$S_0:=8+4\beta$ and $S_2:=8\beta$.
+
+\begin{lemma}[Elementary facts]\label{lem:fl:ir-basic}
+Let $y<y_*$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\norm{G}_1=\chi(y)<\infty$; almost surely every cluster is finite.
+\item $0\le G(x)-\one_0(x)\le\widetilde G(x)$ and
+  $\widetilde G(x)\le J(x)+(J*J*G)(x)$ for all $x$.
+\item On $[0,y_*)$ the function $\chi$ is nondecreasing and continuous, and
+  $0\le\chi(y)^{-1}-\chi(y')^{-1}\le y'-y$ for $0\le y\le y'<y_*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\sum_xG(x)=\E_y|C(0)|$, and the cluster of each vertex has the law of a
+translate of $C(0)$. (b) The first claim is \cref{lem:fl:basic}(c). For the
+second, $\widetilde G(x)=J(x)G(0)+\sum_{v\ne x}J(v)G(x-v)$, and
+$G(x-v)\le\widetilde G(x-v)$ for $v\ne x$ by the first claim. (c)
+Monotonicity is \cref{lem:fl:basic}(a). Apply \cref{lem:fl:tuning}(a) with
+$J_0=yD$ and the kernel $(y'-y)D$ in the role of $K$, so $m=y'-y$ and
+$J_1=y'D\le1$: it gives
+$\chi(y')^{-1}\ge\chi(y)^{-1}-(y'-y)$. Thus $1/\chi$ is $1$-Lipschitz on
+$[0,y_*)$, and $\chi\le\chi(y')<\infty$ there, so $\chi$ is continuous.
+\end{proof}
+
+\begin{lemma}[Random-walk integrals]\label{lem:fl:ir-rw}
+Let $\lambda\in[0,1)$ and $p\in\mathbb B$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\tfrac12\le\widehat C_\lambda(p)\le(1-\lambda)^{-1}$ and
+  $0\le[1-\widehat D(p)]\,\widehat C_\lambda(p)\le2$.
+\item $\int\widehat D^2\widehat C_\lambda^3\le8\,\mathrm{Tri}(D)\le S_2$ and
+  $\int\widehat C_\lambda^3\le8+4\,\mathrm{Tri}(D)\le S_0$. Consequently
+  $\int\widehat C_\lambda^j\le S_0$ and
+  $\int\widehat D^2\widehat C_\lambda^j\le2^{3-j}S_2$ for $j=0,1,2,3$.
+\item For all $a_1,a_2,a_3\in\mathbb B$,
+  $\int\widehat D(p)^2\,\widehat C_\lambda(p+a_1)\widehat C_\lambda(p+a_2)\widehat C_\lambda(p+a_3)\,\dd p\le40\beta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $1-\lambda\widehat D\in[1-\lambda,1+\lambda]\subset(0,2]$. If
+$\widehat D(p)\ge0$ then $1-\widehat D(p)\le1-\lambda\widehat D(p)$; if
+$\widehat D(p)<0$ then $1-\widehat D(p)\le2$ and $1-\lambda\widehat D(p)\ge1$.
+(b) The set $\{\widehat D=1\}$ is null, since $\mathrm{Tri}(D)<\infty$. If
+$\widehat D(p)\ge0$, then $\widehat C_\lambda(p)\le(1-\widehat D(p))^{-1}$, so
+$\widehat D^2\widehat C_\lambda^3\le\widehat D^2(1-\widehat D)^{-3}$. If
+$\widehat D(p)<0$, then $\widehat C_\lambda(p)\le1$ and $(1-\widehat D(p))^3\le8$,
+so $\widehat D^2\widehat C_\lambda^3\le\widehat D^2\le8\widehat D^2(1-\widehat D)^{-3}$.
+For the second bound, where $\widehat D\le1/2$ we have $1-\lambda\widehat D\ge1/2$
+and $\widehat C_\lambda^3\le8$; where $\widehat D>1/2$ we have $1<4\widehat D^2$ and
+$\widehat C_\lambda^3\le4\widehat D^2(1-\widehat D)^{-3}$. The consequences follow
+from H\"older's inequality on the probability space $\mathbb B$ (with
+$S_0\ge1$) and from $\widehat C_\lambda^{j-3}\le2^{3-j}$.
+(c) By H\"older's inequality for the measure $\widehat D(p)^2\,\dd p$, it suffices
+to show $\int\widehat D(p)^2\widehat C_\lambda(p+a)^3\,\dd p\le40\beta$ for each
+$a$. Where $\widehat D(p+a)<1/2$ we have $1-\lambda\widehat D(p+a)>1/2$, so the
+integrand is at most $8\widehat D(p)^2$, and
+$\int\widehat D^2=\sum_zD(z)^2\le\sup D\le\beta$. Where $\widehat D(p+a)\ge1/2$ the
+integrand is at most $\widehat C_\lambda(p+a)^3\le4\widehat D(p+a)^2\widehat C_\lambda(p+a)^3$,
+whose integral is at most $4S_2=32\beta$ by (b) and translation invariance of
+$\dd p$.
+\end{proof}
+
+\begin{lemma}[Fourier tools]\label{lem:fl:ir-fourier}
+Let $f,g\in\ell^1(\Z^2)$ be real and even, and $p,q\in\mathbb B$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\widehat{f*g}=\widehat f\widehat g$, $f(x)=\int\widehat f(p)e^{-ip\cdot x}\,\dd p$,
+  and $\sum_xf(x)g(x+b)=\int\widehat f\,\widehat g\,e^{-ip\cdot b}\,\dd p$ for
+  $b\in\Z^2$. In particular $|(f*g)(x)|\le\int|\widehat f\widehat g|$.
+\item Put $\widehat f^{\cos}(p,q):=\sum_xf(x)\cos(p\cdot x)\cos(q\cdot x)=\tfrac12[\widehat f(p+q)+\widehat f(p-q)]$
+  and $\widehat f^{\sin}(p,q):=\sum_xf(x)\sin(p\cdot x)\sin(q\cdot x)=\tfrac12[\widehat f(p-q)-\widehat f(p+q)]$.
+  Then $\widehat f(p+q)\widehat f(p-q)=\widehat f^{\cos}(p,q)^2-\widehat f^{\sin}(p,q)^2$,
+  and $\widehat f^{\cos}(\cdot,q)$ is the transform of $x\mapsto\cos(q\cdot x)f(x)$.
+\item $\widehat{f_q}(p)=\widehat f(p)-\widehat f^{\cos}(p,q)=-\tfrac12\Delta_q\widehat f(p)$,
+  where $\Delta_q\widehat f(p):=\widehat f(p+q)+\widehat f(p-q)-2\widehat f(p)$.
+  Moreover $|\widehat{f_q}(p)|\le|f|_q$, $|\Delta_q\widehat f(p)|\le2|f|_q$,
+  $|\widehat f(p\pm q)-\widehat f(p)|\le|f|_q+(2\norm f_1|f|_q)^{1/2}$ and
+  $\widehat f^{\sin}(p,q)^2\le4|f|_p|f|_q$.
+\item For real $t_1,\dots,t_n$,
+  $1-\cos(t_1+\dots+t_n)\le n\sum_{j=1}^n[1-\cos t_j]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) These are the convolution theorem, Fourier inversion and Parseval's identity
+for $\ell^1\subset\ell^2$; the shifted form uses $g(\cdot+b)$, whose transform is
+$e^{-ip\cdot b}\widehat g$, and evenness. (b) By the
+addition formula and evenness,
+$\widehat f(p\pm q)=\sum_xf(x)[\cos(p\cdot x)\cos(q\cdot x)\mp\sin(p\cdot x)\sin(q\cdot x)]
+=\widehat f^{\cos}(p,q)\mp\widehat f^{\sin}(p,q)$; multiply the two identities. (c) The identity is the definition. Next,
+$|\widehat{f_q}(p)|=|\sum_xf(x)[1-\cos(q\cdot x)]\cos(p\cdot x)|\le|f|_q$. Since
+$\cos((p+q)\cdot x)-\cos(p\cdot x)=-\cos(p\cdot x)[1-\cos(q\cdot x)]-\sin(p\cdot x)\sin(q\cdot x)$
+and $\sin^2t\le2(1-\cos t)$, the Cauchy--Schwarz inequality gives
+$\sum_x|f(x)||\sin(q\cdot x)|\le(\norm f_1\cdot2|f|_q)^{1/2}$, hence the third
+bound, and also
+$\widehat f^{\sin}(p,q)^2\le\sum_x|f|\sin^2(p\cdot x)\sum_x|f|\sin^2(q\cdot x)\le4|f|_p|f|_q$.
+(d) With $s=\sum_jt_j$ and $\vartheta_j=\sum_{m<j}t_m$,
+$1-e^{is}=\sum_j(1-e^{it_j})e^{i\vartheta_j}$. Hence
+$2(1-\cos s)=|1-e^{is}|^2\le(\sum_j|1-e^{it_j}|)^2\le n\sum_j|1-e^{it_j}|^2=2n\sum_j(1-\cos t_j)$.
+\end{proof}
+
+% Part B: connections, pivotal bonds, the cutting lemma, the expansion.
+
+\paragraph{Connections.} Fix $y<y_*$; then all clusters are finite almost
+surely (\cref{lem:fl:ir-basic}(a)), and we work on that event throughout. A
+\emph{bond} is an unordered pair $\{a,a'\}$ of distinct vertices; a
+\emph{directed bond} is an ordered pair $(u,v)$ with underlying bond $\{u,v\}$.
+A \emph{path} from $a$ to $a'$ is a sequence $a=w_0,w_1,\dots,w_n=a'$ of
+distinct vertices ($n\ge0$); its bonds are the $\{w_{i-1},w_i\}$, and it is
+open if they are all open. We write $a\conn a'$ if there is an open path from
+$a$ to $a'$, $C(a)$ for the set of such $a'$, and $a\Leftrightarrow a'$ if
+$a=a'$ or there are two open paths from $a$ to $a'$ with no bond in common. For
+a bond $b$, $\omega^b$ is the configuration $\omega$ with $b$ made closed, and
+$\widetilde C^b(a)$ is the cluster of $a$ in $\omega^b$. For $A\subset\Z^2$, we
+say $a\conn a'$ \emph{through} $A$ if $a\conn a'$ and every open path from $a$
+to $a'$ has a vertex in $A$ (for $a=a'$ this means $a\in A$), and $a\conn a'$
+\emph{off} $A$ if some open path from $a$ to $a'$ has no vertex in $A$. Put
+$G^A(a,a'):=\Pr_y(a\conn a'\text{ off }A)$. Since
+$\{a\conn a'\}$ is the disjoint union of these two events,
+\begin{equation}\label{eq:fl:ir-through}
+  \Pr_y(a\conn a'\text{ through }A)=G(a'-a)-G^A(a,a').
+\end{equation}
+A directed bond $(u,v)$ is \emph{pivotal} for $a\to a'$ if, in
+$\omega^{\{u,v\}}$, $a\conn u$ and $v\conn a'$ but not $a\conn a'$. This
+property does not depend on the status of $\{u,v\}$.
+
+\begin{lemma}[BK inequality in infinite volume]\label{lem:fl:ir-bk}
+Call an event \emph{finitely witnessed} if it is a union of events
+$\{\text{all bonds of }F\text{ are open}\}$ with $F$ finite. For such events
+$A_1,\dots,A_j$, let $A_1\circ\dots\circ A_j$ be the event that there are
+pairwise disjoint finite sets $F_1,\dots,F_j$ of open bonds such that, for each
+$i$, every configuration in which all bonds of $F_i$ are open lies in $A_i$.
+Then $\Pr_y(A_1\circ\dots\circ A_j)\le\prod_i\Pr_y(A_i)$. The event
+$\{a_1\conn a_1'\}\circ\dots\circ\{a_j\conn a_j'\}$ is the event that there are
+open paths from $a_i$ to $a_i'$, $i\le j$, no two of which share a bond; and
+$\{a\Leftrightarrow a'\}=\{a\conn a'\}\circ\{a\conn a'\}$.
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda_n$ be finite sets of bonds increasing to the set of all bonds, and
+let $A_i^n$ be the union of the cylinders in the definition of $A_i$ with
+$F\subset\Lambda_n$. Each $A_i^n$ is increasing and depends only on the bonds
+of $\Lambda_n$, and the law of these bonds is a product measure. In the sense
+of \cref{ext:fl:bk}, $A^n_1,\dots,A^n_j$ occur on disjoint sets of coordinates
+exactly when there are disjoint sets $F_i\subset\Lambda_n$ of open bonds as in
+the statement. Indeed, given such $F_i$, the configuration in which exactly
+the bonds of $F_i$ are open lies in $A_i$, so some cylinder of $A_i$ has
+$F\subset F_i\subset\Lambda_n$; hence every configuration in which $F_i$ is
+open lies in $A_i^n$, and $A_i^n$ occurs on $F_i$. Conversely, if
+$A_i^n$ occurs on $K_i$, closing every bond outside $K_i$ keeps $A_i^n$, so
+some cylinder of $A_i^n$ has $F\subset K_i$. These events increase in $n$ to
+$A_1\circ\dots\circ A_j$, since disjoint finite witnesses lie in some
+$\Lambda_n$. Hence
+$\Pr_y(A_1\circ\dots\circ A_j)=\lim_n\Pr_y(A_1^n\circ\dots\circ A_j^n)\le\lim_n\prod_i\Pr_y(A_i^n)\le\prod_i\Pr_y(A_i)$
+by \cref{ext:fl:bk}. For connection events, a witness of $\{a\conn a'\}$ is a
+set of open bonds containing the bonds of an open path from $a$ to $a'$, and
+the bonds of such a path form a witness.
+\end{proof}
+
+\begin{lemma}[Pivotal bonds]\label{lem:fl:ir-piv}
+Let $a\conn a'$ in a configuration in which $C(a)$ is finite.
+\begin{enumerate}[label=(\alph*),nosep]
+\item A directed bond $(u,v)$ is pivotal for $a\to a'$ if and only if every open
+  path from $a$ to $a'$ contains $\{u,v\}$ and visits $u$ immediately before
+  $v$. In particular pivotal bonds are open, and at most one direction of a bond
+  is pivotal.
+\item For distinct pivotal bonds $e,f$ for $a\to a'$, put
+  $X_e:=\widetilde C^{e}(a)$ (with $e$ read as a bond). Then $X_e\subsetneq X_f$
+  or $X_f\subsetneq X_e$. Write $e\prec f$ in the first case. Every open path
+  from $a$ to $a'$ traverses the pivotal bonds in $\prec$-increasing order.
+\item $a\Leftrightarrow a'$ if and only if no directed bond is pivotal for
+  $a\to a'$.
+\item If $e=(u,v)$ is pivotal for $a\to a'$, then the directed bonds pivotal
+  for $a\to u$ are exactly the bonds $f$ pivotal for $a\to a'$ with $f\prec e$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $(u,v)$ be pivotal and $b=\{u,v\}$. An open path $\pi$ from $a$ to $a'$
+that avoids $b$ is open in $\omega^b$, which is impossible; so $\pi$ uses $b$,
+once. If $\pi$ traversed $b$ from $v$ to $u$, its initial segment would give
+$a\conn v$ in $\omega^b$, and with $v\conn a'$ in $\omega^b$ this gives
+$a\conn a'$ in $\omega^b$. Conversely, if every open path traverses $b$ from $u$
+to $v$, then no open path from $a$ to $a'$ exists in $\omega^b$, and the
+initial and final segments of any one of them give $a\conn u$ and $v\conn a'$
+in $\omega^b$.
+
+(b) Fix an open path $\pi$ from $a$ to $a'$; by (a) it traverses $e=(u,v)$ and
+$f=(u',v')$; suppose $e$ comes first. No vertex $w$ of $\pi$ after $u$ lies in
+$X_e$: otherwise the segment of $\pi$ from $v$ to $w$, which avoids $e$, would
+give $a\conn v$ in $\omega^e$, and then $a\conn a'$ in $\omega^e$. In
+particular neither endpoint of $f$ lies in $X_e$, so the bonds that are open in
+$\omega^e$ and have both endpoints in $X_e$ are open in $\omega^f$, and
+$X_e\subset X_f$. The initial segment of $\pi$ up to $v$ avoids $f$, so
+$v\in X_f\setminus X_e$. Thus the order in which $\pi$ traverses $e,f$ is
+determined by strict inclusion, the same for every $\pi$.
+
+(c) If $a=a'$ no bond is pivotal, and $a\Leftrightarrow a$. Let $a\ne a'$. If
+$(u,v)$ is pivotal, every open path from $a$ to $a'$ uses $\{u,v\}$ by (a), so
+$a\not\Leftrightarrow a'$. Conversely, suppose $a\not\Leftrightarrow a'$, and
+let $H$ be the finite graph whose vertices are $C(a)$ and whose edges are the
+open bonds with both endpoints in $C(a)$. The paths from $a$ to $a'$ in $H$ are
+the open paths from $a$ to $a'$. By Menger's theorem (edge
+form)~\cite{diestel-2017}, the largest number of edge-disjoint $a$--$a'$ paths
+in $H$, which is $1$, equals the least number of edges of $H$ whose removal
+separates $a$ from $a'$. So there is a bond $b$ with $a\not\conn a'$ in
+$\omega^b$. An open path from $a$ to $a'$ contains $b$; orienting $b=(u,v)$ in
+the direction of traversal, its two segments give $a\conn u$ and $v\conn a'$ in
+$\omega^b$.
+
+(d) $e$ itself is not pivotal for $a\to u$, since $a\conn u$ in $\omega^e$. Let
+$f=(u',v')\prec e$ and let $\pi$ be an open path from $a$ to $a'$; by (b) it
+traverses $f$ before $e$. Its segment from $a$ to $u$ is an open path from $a$
+to $u$. If some open path $\pi'$ from $a$ to $u$ avoided $f$, then $\pi'$
+followed by the segment of $\pi$ from $u$ to $a'$ (which comes after $f$)
+would contain an open path from $a$ to $a'$ avoiding $f$, contradicting (a).
+Hence every open path from $a$ to $u$ contains $f$; it traverses $f$ from $u'$
+to $v'$, since otherwise it would give $a\conn v'$ in $\omega^f$ and, with the
+segment of $\pi$ from $v'$ to $a'$, $a\conn a'$ in $\omega^f$. By (a), $f$ is
+pivotal for $a\to u$.
+
+Conversely, let $g=(c,c')$ be pivotal for $a\to u$, and $X:=\widetilde C^g(a)$,
+so $c\in X$ and $c',u\notin X$. Every open path from $a$ to $a'$ visits $u$ (it
+traverses $e$), so an open path from $a$ to $a'$ in $\omega^g$ would give
+$a\conn u$ in $\omega^g$; hence $a'\notin X$. Next,
+$c'\conn u$ in $\omega^g$, and $e\ne g$ is open, so $c'\conn v$ in $\omega^g$.
+Let $\pi''$ be an open path from $v$ to $a'$ in $\omega^e$. If $\pi''$ contained
+$g$, it would visit $c$; but $c\in\widetilde C^e(a)$, because an open path from
+$a$ to $c$ in $\omega^g$ cannot visit $u$ (else $u\in X$) and so avoids $e$.
+Then $v\in\widetilde C^e(a)$, which is impossible. So $\pi''$ avoids $g$, and
+$c'\conn a'$ in $\omega^g$. Thus $g$ is pivotal for $a\to a'$. Finally
+$u\in X_e\setminus X_g$, so $X_g\subsetneq X_e$ by (b), that is, $g\prec e$.
+\end{proof}
+
+For $A\subset\Z^2$ and vertices $v,u,u',a'$ define, following
+\cite[\S3]{borgs-chayes-vanderhofstad-slade-spencer-2005},
+\begin{align*}
+  E'(v,a';A)&:=\{v\conn a'\text{ through }A\}\cap\{\text{no }(u,u')\text{ pivotal for }v\to a'\text{ has }v\conn u\text{ through }A\},\\
+  E(v,u,u',a';A)&:=E'(v,u;A)\cap\{(u,u')\text{ is open and pivotal for }v\to a'\}.
+\end{align*}
+On $\{v\conn u\}$, every $(w,w')$ pivotal for $v\to u$ has $v\conn w$, hence
+$v\conn w$ through $\Z^2$, so
+\begin{equation}\label{eq:fl:ir-Eprime-whole}
+  E'(v,u;\Z^2)=\{v\Leftrightarrow u\}
+\end{equation}
+by \cref{lem:fl:ir-piv}(c).
+
+\begin{lemma}[Partition]\label{lem:fl:ir-partition}
+For $A\subset\Z^2$ and vertices $v,a'$, up to a null event,
+\[
+  \{v\conn a'\text{ through }A\}=E'(v,a';A)\ \sqcup\ \bigsqcup_{(u,u')}E(v,u,u',a';A).
+\]
+In particular $\{0\conn x\}\setminus\{0\Leftrightarrow x\}=\bigsqcup_{(u,u')}\bigl(\{0\Leftrightarrow u\}\cap\{(u,u')\text{ open and pivotal for }0\to x\}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Let $v\conn a'$ through $A$, and let $P_A$ be the set of $(u,u')$ pivotal for
+$v\to a'$ with $v\conn u$ through $A$. If $P_A=\emptyset$, then
+$E'(v,a';A)$ occurs and no $E(v,u,u',a';A)$ does. Otherwise $P_A$ is finite,
+since its elements are bonds of one open path (\cref{lem:fl:ir-piv}(a)); let
+$e=(u,u')$ be its $\prec$-least element. By \cref{lem:fl:ir-piv}(d), the bonds
+pivotal for $v\to u$ are the $f\prec e$, none of which is in $P_A$; so
+$E(v,u,u',a';A)$ occurs. For any other $(w,w')\in P_A$ we have $e\prec(w,w')$,
+so $e$ is pivotal for $v\to w$ with $v\conn u$ through $A$, and
+$E(v,w,w',a';A)$ fails; $E'(v,a';A)$ fails since $e\in P_A$. Conversely,
+$E(v,u,u',a';A)$ implies $v\conn a'$ through $A$: every open path from $v$ to
+$a'$ traverses $(u,u')$ (\cref{lem:fl:ir-piv}(a)), and its segment from $v$ to
+$u$ has a vertex in $A$. The last claim is the case $A=\Z^2$, by
+\eqref{eq:fl:ir-Eprime-whole}.
+\end{proof}
+
+\begin{lemma}[Cutting lemma]\label{lem:fl:ir-cut}
+Let $A\subset\Z^2$, let $v,a'\in\Z^2$ and let $(u,u')$ be a directed bond,
+$b=\{u,u'\}$. Then
+\[
+  \Pr_y\bigl(E(v,u,u',a';A)\bigr)=J(u'-u)\,\E_y\Bigl[\one_{E'(v,u;A)}\,G^{\widetilde C^{b}(v)}(u',a')\Bigr],
+\]
+where $G^{S}(u',a')$ is evaluated at the set $S=\widetilde C^b(v)$ of the outer
+configuration.
+\end{lemma}
+
+\begin{proof}
+For a finite set $S\ni v$ let $F_S:=\{\widetilde C^b(v)=S\}$; it is determined by
+the bonds other than $b$ with an endpoint in $S$. Let $H_S$ be the graph on $S$
+whose edges are the bonds other than $b$ that are open and have both endpoints
+in $S$. Fix $S$ with $u\in S$, $u'\notin S$, and work on $F_S$.
+
+First, every open path from $v$ that ends in $S$ is a path of $H_S$. A path
+from $v$ that avoids $b$ stays in $\widetilde C^b(v)=S$. A path that uses $b$
+first reaches an endpoint of $b$ along a segment avoiding $b$, hence inside
+$S$, so it reaches $u$, crosses to $u'\notin S$, and can never return to $S$,
+because every bond other than $b$ between $S$ and its complement is closed.
+Consequently, for $w\in S$ the events $\{v\conn w\}$ and
+$\{v\conn w\text{ through }A\}$ are the same for $\omega$ and for $H_S$. By
+\cref{lem:fl:ir-piv}(a) pivotality for $v\to u$ is a property of the set of
+open paths from $v$ to $u$, and the tails of pivotal bonds lie on these paths,
+hence in $S$. So on $F_S$ the event $E'(v,u;A)$ coincides with the event
+$E'_S$ obtained by evaluating its definition in $H_S$, which is determined by
+the bonds other than $b$ with both endpoints in $S$.
+
+Second, on $F_S$, $(u,u')$ is pivotal for $v\to a'$ if and only if
+$u'\conn a'$ off $S$: in $\omega^b$ we have $v\conn u$, and $v\conn a'$ fails
+iff $a'\notin S$; an open path of $\omega^b$ from $u'$ that meets $S$ would put
+$u'$ in $S$, and an open path from $u'$ avoiding $S$ does not use $b$.
+
+On the event that $(u,u')$ is pivotal for $v\to a'$, $S=\widetilde C^b(v)$
+contains $u$ but not $u'$. Hence
+$E'(v,u;A)\cap\{(u,u')\text{ pivotal}\}=\bigsqcup_SF_S\cap E'_S\cap\{u'\conn a'\text{ off }S\}$,
+the union over finite $S$ with $v,u\in S$, $u'\notin S$. This event does not
+depend on $b$, so it is independent of $\{b\text{ open}\}$. Moreover
+$F_S\cap E'_S$ depends on bonds other than $b$ with an endpoint in $S$, and
+$\{u'\conn a'\text{ off }S\}$ on bonds with no endpoint in $S$. Therefore
+\[
+  \Pr_y(E(v,u,u',a';A))=J(u'-u)\sum_S\Pr_y(F_S\cap E'(v,u;A))\,G^S(u',a').
+\]
+The sum may be extended to all finite $S\ni v$: if $u'\in S$ then $G^S(u',a')=0$;
+if $u,u'\notin S$ then on $F_S$ there is no open path from $v$ to $u$, so
+$E'(v,u;A)\cap F_S=\emptyset$. Summing over $S$ gives the claim.
+\end{proof}
+
+\paragraph{The expansion.} Let $\omega_0,\omega_1,\dots$ be independent
+configurations with law $\Pr_y$, with expectations $\E_0,\E_1,\dots$. For
+directed bonds $(u_0,v_0),(u_1,v_1),\dots$ put $v_{-1}:=0$ and let
+$\widetilde C_j:=\widetilde C^{\{u_j,v_j\}}(v_{j-1})$ be computed in $\omega_j$.
+Define $\Pi^{(0)}(x):=\Pr_y(0\Leftrightarrow x)-\one_0(x)$ and, for $N\ge1$,
+\begin{multline*}
+  \Pi^{(N)}(x):=\sum_{(u_0,v_0),\dots,(u_{N-1},v_{N-1})}\ \prod_{i=0}^{N-1}J(v_i-u_i)\;
+  \E_0\Bigl[\one\{0\Leftrightarrow u_0\}\,\E_1\Bigl[\one_{E'(v_0,u_1;\widetilde C_0)}\cdots\\
+  \cdots\E_{N-1}\Bigl[\one_{E'(v_{N-2},u_{N-1};\widetilde C_{N-2})}\,
+  \Pr_N\bigl(E'(v_{N-1},x;\widetilde C_{N-1})\bigr)\Bigr]\cdots\Bigr]\Bigr],
+\end{multline*}
+where $\Pr_N$ is the law of $\omega_N$ and the set $\widetilde C_{N-1}$ is held
+fixed inside it. For $N=1$ the chain of intermediate factors is empty:
+$\Pi^{(1)}(x)=\sum_{(u_0,v_0)}J(v_0-u_0)\,\E_0\bigl[\one\{0\Leftrightarrow u_0\}\Pr_1(E'(v_0,x;\widetilde C_0))\bigr]$. Define $R_M(x)$ for $M\ge0$ by the same formula with $N=M+1$,
+the factor $\Pr_{M+1}(E'(v_M,x;\widetilde C_M))$ replaced by
+$\Pr_{M+1}(v_M\conn x\text{ through }\widetilde C_M)$, and the overall sign
+$(-1)^{M+1}$. Put $\Pi_M:=\sum_{N=0}^M(-1)^N\Pi^{(N)}$.
+
+\begin{proposition}[Expansion identity]\label{prop:fl:ir-expansion}
+Let $y<y_*$. For every $M\ge0$ and $x\in\Z^2$,
+\[
+  G(x)=\one_0(x)+\Pi_M(x)+(J*G)(x)+(\Pi_M*J*G)(x)+R_M(x).
+\]
+Moreover $\Pi^{(N)}\ge0$, $\Pi^{(N)}(x)=\Pi^{(N)}(-x)$,
+$\sum_x\Pi^{(N)}(x)\le y^N\chi(y)^{N+1}$, $|R_0(x)|\le((\one_0+\Pi^{(0)})*J*G)(x)$,
+and $|R_M(x)|\le(\Pi^{(M)}*J*G)(x)$ for $M\ge1$.
+\end{proposition}
+
+\begin{proof}
+Every sum and expectation below has nonnegative terms and is finite by the
+bounds proved at the end, so it may be rearranged and split freely.
+
+$M=0$. By \cref{lem:fl:ir-partition} with $A=\Z^2$,
+\eqref{eq:fl:ir-Eprime-whole} and \cref{lem:fl:ir-cut},
+\[
+  G(x)=\one_0(x)+\Pi^{(0)}(x)+\sum_{(u,v)}J(v-u)\,\E_0\bigl[\one\{0\Leftrightarrow u\}\,G^{\widetilde C_0}(v,x)\bigr].
+\]
+Insert $G^{\widetilde C_0}(v,x)=G(x-v)-\Pr_1(v\conn x\text{ through }\widetilde C_0)$
+from \eqref{eq:fl:ir-through}. The term with $G(x-v)$ equals
+$\sum_{u,v}[\one_0(u)+\Pi^{(0)}(u)]J(v-u)G(x-v)=(J*G)(x)+(\Pi^{(0)}*J*G)(x)$,
+and the other term is $R_0(x)$.
+
+$M-1\to M$. In $R_{M-1}(x)$ the innermost factor is
+$\Pr_M(v_{M-1}\conn x\text{ through }A)$ with $A=\widetilde C_{M-1}$ fixed. By
+\cref{lem:fl:ir-partition,lem:fl:ir-cut} and \eqref{eq:fl:ir-through},
+\begin{multline*}
+  \Pr_M(v_{M-1}\conn x\text{ through }A)=\Pr_M(E'(v_{M-1},x;A))\\
+  +\sum_{(u_M,v_M)}J(v_M-u_M)\Pr_M(E'(v_{M-1},u_M;A))\,G(x-v_M)\\
+  -\sum_{(u_M,v_M)}J(v_M-u_M)\,\E_M\bigl[\one_{E'(v_{M-1},u_M;A)}\\
+  \times\Pr_{M+1}(v_M\conn x\text{ through }\widetilde C_M)\bigr].
+\end{multline*}
+Substituting into $R_{M-1}$, the three terms give $(-1)^M\Pi^{(M)}(x)$,
+$(-1)^M(\Pi^{(M)}*J*G)(x)$ and $R_M(x)$. Hence
+$R_{M-1}=(-1)^M\Pi^{(M)}+(-1)^M\Pi^{(M)}*J*G+R_M$, which gives the identity for
+$M$.
+
+Bounds. Nonnegativity is clear. Since $E'(v,u;A)\subset\{v\conn u\}$ and
+$\{0\Leftrightarrow u_0\}\subset\{0\conn u_0\}$, replacing each indicator by
+the corresponding connection makes the nested expectations factor:
+$\Pi^{(N)}(x)\le\sum\prod_iJ(v_i-u_i)\,G(u_0)G(u_1-v_0)\cdots G(x-v_{N-1})$,
+whose sum over $x$ is $y^N\chi^{N+1}$. Likewise
+$\Pr_{M+1}(v_M\conn x\text{ through }\widetilde C_M)\le G(x-v_M)$ gives, for
+$M\ge1$, $|R_M(x)|\le\sum_{u_M,v_M}\Pi^{(M)}(u_M)J(v_M-u_M)G(x-v_M)$; for $M=0$
+the outermost factor is $\Pr_y(0\Leftrightarrow u_0)=\one_0(u_0)+\Pi^{(0)}(u_0)$
+in place of $\Pi^{(M)}(u_M)$. Finally, the law
+$\Pr_y$ is invariant under $z\mapsto-z$, because $J$ is even; applying this map
+to every $\omega_j$ and to the summation variables shows
+$\Pi^{(N)}(x)=\Pi^{(N)}(-x)$.
+\end{proof}
+
+% Part C: inclusions and diagrammatic bounds.
+
+\begin{lemma}[Inclusions]\label{lem:fl:ir-incl}
+Let $A\subset\Z^2$ and $v,u,x,z'\in\Z^2$, and consider a configuration in which
+all clusters are finite.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $0\Leftrightarrow u$ and $z'\in C(0)$, then for some $w$ the event
+  $\{0\conn u\}\circ\{0\conn w\}\circ\{w\conn u\}\circ\{w\conn z'\}$ occurs.
+\item If $E'(v,x;A)$ occurs, then for some $t\in\Z^2$ and $z\in A$ the event
+  $\{v\conn t\}\circ\{t\conn z\}\circ\{z\conn x\}\circ\{t\conn x\}$ occurs.
+\item If $E'(v,u;A)$ occurs and $z'\in C(v)$, then for some $t,w\in\Z^2$ and
+  $z\in A$ one of the following events occurs:
+  \begin{align*}
+    F''(v,t,z,u,w,z')&:=\{v\conn w\}\circ\{w\conn t\}\circ\{t\conn z\}\circ\{z\conn u\}\circ\{t\conn u\}\circ\{w\conn z'\},\\
+    F'(v,t,z,u,w,z')&:=\{v\conn t\}\circ\{t\conn z\}\circ\{z\conn u\}\circ\{t\conn w\}\circ\{w\conn u\}\circ\{w\conn z'\}.
+  \end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (b) and (c), write $a'$ for $x$, respectively $u$, so that $E'(v,a';A)$
+occurs. We first construct $t$, an open path $\pi_0$ from $v$ to $t$, and two
+open paths $P_1,P_2$ from $t$ to $a'$ such that $\pi_0,P_1,P_2$ have pairwise no
+bond in common and each $P_j$ has a vertex in $A$.
+
+If no bond is pivotal for $v\to a'$, let $t:=v$ and let $\pi_0$ be the trivial
+path; by \cref{lem:fl:ir-piv}(c) there are open paths $P_1,P_2$ from $v$ to
+$a'$ without common bond. Otherwise let $e=(c,t)$ be the $\prec$-greatest
+pivotal bond for $v\to a'$, and let $X:=\widetilde C^e(v)$ and
+$Y:=\widetilde C^e(t)$. These are disjoint, because $t\conn a'$ but
+$v\not\conn a'$ in $\omega^e$. Since $v\conn c$ but, by the definition of
+$E'$, not through $A$, there is an open path $\pi'$ from $v$ to $c$ with no
+vertex in $A$. It does not use $e$, since it would then visit $t$ by a segment
+avoiding $e$, putting $t$ in $X$; so all its vertices lie in $X$. Let $\pi_0$
+be $\pi'$ followed by $e$. In $\omega$ the only open bond between $X$ and its
+complement is $e$, so an open path starting at $t$ that uses $e$ enters $X$ and
+never leaves it; hence every open path from $t$ to $a'$ avoids $e$ and has all
+its bonds inside $Y$. If $t\not\Leftrightarrow a'$, \cref{lem:fl:ir-piv}(c)
+gives a bond $g$ pivotal for $t\to a'$. Every open path from $v$ to $a'$
+traverses $e$ and then continues by an open path from $t$ to $a'$, which
+traverses $g$ (\cref{lem:fl:ir-piv}(a)). So by \cref{lem:fl:ir-piv}(a) $g$ is
+pivotal for $v\to a'$, and it is traversed after $e$, so $e\prec g$: a
+contradiction. Hence there are open paths $P_1,P_2$ from $t$ to $a'$ without
+common bond; their bonds lie in $Y$, while those of $\pi_0$ lie in $X$ or equal
+$e$.
+
+In both cases, every vertex of $\pi_0$ other than $t$ lies outside $A$. If an
+open path $\pi''$ from $t$ to $a'$ had no vertex in $A$, then $t\notin A$, and
+the walk $\pi_0\pi''$ would contain an open path from $v$ to $a'$ with no
+vertex in $A$, contradicting $v\conn a'$ through $A$. So each $P_j$ has a
+vertex in $A$.
+
+(b) Choose $z\in A$ on $P_1$. Then $\pi_0$, the two segments of $P_1$ at $z$,
+and $P_2$ witness the event.
+
+(c) Let $\Gamma$ be the set of vertices of $\pi_0,P_1,P_2$; it contains $v$.
+Take an open path from $z'$ to $v$, let $w$ be its first vertex in $\Gamma$, and
+let $\pi_1$ be its segment from $z'$ to $w$. Each bond of $\pi_1$ has an endpoint
+outside $\Gamma$, so $\pi_1$ shares no bond with $\pi_0,P_1,P_2$. If $w$ lies on
+$\pi_0$, choose $z\in A$ on $P_1$: the two segments of $\pi_0$ at $w$, the two
+segments of $P_1$ at $z$, $P_2$ and $\pi_1$ witness $F''(v,t,z,u,w,z')$.
+Otherwise $w$ lies on some $P_j$ and not on $\pi_0$; choose $z\in A$ on
+$P_{3-j}$: $\pi_0$, the two segments of $P_{3-j}$ at $z$, the two segments of
+$P_j$ at $w$ and $\pi_1$ witness $F'(v,t,z,u,w,z')$.
+
+(a) Take open paths $P_1,P_2$ from $0$ to $u$ without common bond and argue as
+in (c) with $\Gamma$ the set of their vertices: if $w$ lies on $P_j$, the two
+segments of $P_j$ at $w$, $P_{3-j}$ and $\pi_1$ witness the event.
+\end{proof}
+
+\paragraph{Diagrams.} Put
+\begin{gather*}
+  A_3(a,b,c):=G(b-a)G(c-a)G(c-b),\qquad B_1(s,t,z,r):=\widetilde G(r-t)\,G(z-s),\\
+  B_2^{(1)}(z,r,s',t'):=G(r-z)G(t'-z)G(s'-r)G(t'-s'),\\
+  B_2^{(2)}(z,r,s',t'):=\one\{s'=r\}\sum_aG(a-r)G(z-a)G(t'-a)G(t'-z),
+\end{gather*}
+$B_2:=B_2^{(1)}+B_2^{(2)}$, and for $N\ge1$
+\begin{multline*}
+  P^{(N)}(x):=\sum A_3(0,s_1,t_1)\prod_{i=1}^{N-1}\Bigl[B_1(s_i,t_i,z_i,r_i)\,B_2(z_i,r_i,s_{i+1},t_{i+1})\Bigr]\\
+  \times B_1(s_N,t_N,z_N,r_N)\,A_3(z_N,r_N,x),
+\end{multline*}
+the sum over all $s_i,t_i,z_i,r_i\in\Z^2$.
+
+\begin{proposition}[Diagram bounds]\label{prop:fl:ir-diagram}
+For $y<y_*$: $\Pi^{(0)}(x)\le\one\{x\ne0\}G(x)^2\le G(x)\widetilde G(x)$, and
+$\Pi^{(N)}(x)\le P^{(N)}(x)$ for $N\ge1$.
+\end{proposition}
+
+\begin{proof}
+For $x\ne0$, $\{0\Leftrightarrow x\}=\{0\conn x\}\circ\{0\conn x\}$, so
+\cref{lem:fl:ir-bk} and \cref{lem:fl:ir-basic}(b) give the first claim. Let
+$N\ge1$. We bound the nested expectations in $\Pi^{(N)}(x)$ from the inside
+out; all terms are nonnegative. Note $\widetilde C_j\subset C(v_{j-1})$ in
+$\omega_j$. By \cref{lem:fl:ir-incl}(b) and \cref{lem:fl:ir-bk}, with
+$A=\widetilde C_{N-1}$ fixed,
+\[
+  \Pr_N\bigl(E'(v_{N-1},x;A)\bigr)\le\sum_{z_N}\one\{z_N\in A\}\sum_{t}G(t-v_{N-1})G(z_N-t)G(x-z_N)G(x-t).
+\]
+For $1\le j\le N-1$, by \cref{lem:fl:ir-incl}(c), with $A=\widetilde C_{j-1}$ fixed,
+\begin{multline*}
+  \E_j\bigl[\one_{E'(v_{j-1},u_j;A)}\one\{z_{j+1}\in\widetilde C_j\}\bigr]
+  \le\sum_{z_j}\one\{z_j\in A\}\sum_{t,w}\Bigl[G(w-v_{j-1})G(t-w)G(z_j-t)\\
+  \times G(u_j-z_j)G(u_j-t)
+  +G(t-v_{j-1})G(z_j-t)G(u_j-z_j)G(w-t)G(u_j-w)\Bigr]\,G(z_{j+1}-w),
+\end{multline*}
+and by \cref{lem:fl:ir-incl}(a),
+$\E_0[\one\{0\Leftrightarrow u_0\}\one\{z_1\in\widetilde C_0\}]\le\sum_{w}G(u_0)G(w)G(u_0-w)G(z_1-w)$.
+Insert these bounds successively, drop the indicators $\one\{z_j\in\cdot\}$,
+and sum over each $v_{j-1}$ using
+$\sum_{v}J(v-u_{j-1})G(a-v)=\widetilde G(a-u_{j-1})$. Name the variables as
+follows: $s_j$ is the vertex $w$ of level $j-1$ (the one joined to $z_j$),
+$t_j:=u_{j-1}$, and $r_j$ is the vertex of level $j$ joined to $v_{j-1}$ (it
+is $w$ in the first bracket, $t$ in the second bracket and at level $N$). Then
+level $0$ gives $A_3(0,s_1,t_1)G(z_1-s_1)$; the sum over $v_{j-1}$ gives
+$\widetilde G(r_j-t_j)$, which with $G(z_j-s_j)$ forms $B_1(s_j,t_j,z_j,r_j)$;
+the remaining four factors of the first bracket are the summand of
+$B_2^{(2)}(z_j,r_j,s_{j+1},t_{j+1})$ with $a=t$, $s_{j+1}=r_j=w$,
+$t_{j+1}=u_j$; those of the second bracket are
+$B_2^{(1)}(z_j,r_j,s_{j+1},t_{j+1})$ with $r_j=t$, $s_{j+1}=w$, $t_{j+1}=u_j$;
+and level $N$ leaves $A_3(z_N,r_N,x)$ with $r_N=t$. This is $P^{(N)}(x)$.
+\end{proof}
+
+Put
+\begin{gather*}
+  T:=\sup_x(G*G*\widetilde G)(x),\qquad T':=\sup_x(G*G*G)(x),\\
+  W(b;q):=\sum_x\widetilde G_q(x)\,G(x+b),\qquad W(q):=\sup_bW(b;q),\\
+  H(c_1,c_2;q):=\sum_{z,r,a,t,w}\widetilde G(r-c_1)G(z)G(a-r)G(z-a)G(t-a)\\
+  \times G_q(t-z)\widetilde G(w+c_2-t)G(w-r),
+\end{gather*}
+$H(q):=\sup_{c_1,c_2}H(c_1,c_2;q)$ and $W_0(q):=W(0;q)$. Since $G\ge\one_0$,
+we have $G*\widetilde G\le T$ and $G*G\le T'$ pointwise.
+
+\begin{lemma}[Weighted two-line sums]\label{lem:fl:ir-W}
+For all $b$: $\sum_xG_q(x)G(x+b)\le W(q)$ and
+$\sum_xG_q(x)\widetilde G(x+b)\le\sum_x\widetilde G_q(x)\widetilde G(x+b)\le yW(q)$.
+\end{lemma}
+
+\begin{proof}
+$G_q\le\widetilde G_q$ pointwise, since $G_q(0)=0$ and $G(x)\le\widetilde G(x)$
+for $x\ne0$. And
+$\sum_x\widetilde G_q(x)\widetilde G(x+b)=\sum_zJ(z)W(b-z;q)\le yW(q)$.
+\end{proof}
+
+\begin{proposition}[Diagram sums]\label{prop:fl:ir-sums}
+Let $y<y_*$, $m:=\max(1,y)$ and $\vartheta:=2TT'$. Then
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\sum_x\Pi^{(0)}(x)\le T$ and $\sum_x[1-\cos(q\cdot x)]\Pi^{(0)}(x)\le W_0(q)$;
+\item $\sum_xP^{(N)}(x)\le T'\vartheta^N$ for $N\ge1$;
+\item $\sum_x[1-\cos(q\cdot x)]P^{(1)}(x)\le W_0(q)+16TW(q)+45T^2W(q)$;
+\item for $N\ge2$,
+  \begin{multline*}
+    \sum_x[1-\cos(q\cdot x)]P^{(N)}(x)\le(2N+1)\Bigl[2TT'\vartheta^{N-1}W(q)+NmT'^2\vartheta^{N-1}W(q)\\
+    +(N-1)T'^2\vartheta^{N-2}\bigl(T^2W(q)+H(q)\bigr)\Bigr].
+  \end{multline*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By \cref{prop:fl:ir-diagram},
+$\sum_x\Pi^{(0)}(x)\le(G*\widetilde G)(0)\le T$, and the weighted sum is at most
+$\sum_x\widetilde G_q(x)G(x)=W_0(q)$.
+
+\emph{Chains.} All of $A_3,B_1,B_2$ depend only on differences of their
+arguments. Define $\Psi^{(0)}(s,t):=A_3(0,s,t)$ and
+$\Psi^{(n)}(s',t'):=\sum_{s,t,z,r}\Psi^{(n-1)}(s,t)B_1(s,t,z,r)B_2(z,r,s',t')$;
+and $\bar\psi^{(0)}(r-z):=\sum_xA_3(z,r,x)$,
+$\bar\psi^{(n)}(r-z):=\sum_{s',t',z',r'}B_2(z,r,s',t')B_1(s',t',z',r')\bar\psi^{(n-1)}(r'-z')$.
+Then for $1\le i\le N$,
+\begin{equation}\label{eq:fl:ir-split}
+  \sum_xP^{(N)}(x)=\sum_{s,t,z,r}\Psi^{(i-1)}(s,t)\,B_1(s,t,z,r)\,\bar\psi^{(N-i)}(r-z).
+\end{equation}
+We claim $\norm{\Psi^{(n)}}_1,\norm{\bar\psi^{(n)}}_1\le T'\vartheta^n$. For $n=0$
+both equal $(G*G*G)(0)\le T'$. For the induction it suffices that
+\[
+  \sup_{s,t}\sum_{z,r,s',t'}B_1(s,t,z,r)B_2(z,r,s',t')\le\vartheta,\qquad
+  \sup_e\sum_{r,s',t',z'}B_2(0,r,s',t')B_1(s',t',z',z'+e)\le\vartheta,
+\]
+and each of the two pieces $B_2^{(1)},B_2^{(2)}$ contributes at most $TT'$ to
+each supremum. For $B_1B_2^{(1)}$, the sum over $s',t'$ is
+$(G*G*G)(z-r)\le T'$ and the remaining sum is $(G*G*\widetilde G)(s-t)\le T$.
+For $B_1B_2^{(2)}$, sum over $t'$, which gives $(G*G)(z-a)$, and over $r$, which
+gives $(\widetilde G*G)(a-t)$; then substitute $a=z-c$:
+\begin{align*}
+  \sum_cG(c)(G*G)(c)\sum_zG(z-s)(\widetilde G*G)(z-c-t)
+  &=\sum_cG(c)(G*G)(c)\,(G*\widetilde G*G)(s-c-t)\\
+  &\le T\,(G*G*G)(0).
+\end{align*}
+For the second supremum, the sum over $z'$ gives $F_1(t'-s'-e)$ with
+$F_1:=G*\widetilde G$. With $B_2^{(1)}(0,r,s',t')$, sum over $r$, which gives
+$(G*G)(s')$, and then over $s'$ at fixed $c=t'-s'$, which gives
+$(G*G*G)(c)\le T'$; what remains is $\sum_cG(c)F_1(c-e)\le T$. With
+$B_2^{(2)}(0,r,r,t')$, the sum over $r$ is $(G*F_1)(t'-a-e)\le T$ and the rest is
+$(G*G*G)(0)\le T'$.
+
+(b) Use \eqref{eq:fl:ir-split} with $i=N$ and
+$\sum_zB_1(s,t,z,z+e)=(G*\widetilde G)(t-s-e)\le T$:
+$\sum_xP^{(N)}(x)\le\norm{\Psi^{(N-1)}}_1\,T\,\norm{\bar\psi^{(0)}}_1\le TT'^2\vartheta^{N-1}\le T'\vartheta^N$.
+
+\emph{Weighted sums.} We use \cref{lem:fl:ir-W} repeatedly, together with three
+local estimates. First, for every $e$,
+\begin{equation}\label{eq:fl:ir-endA}
+  \sum_{s,t,z}G(s)G_q(t)G(t-s)\,\widetilde G(z+e-t)G(z-s)\le TW(q):
+\end{equation}
+the sum over $z$ is $F_1(t-s-e)$, and with $c=t-s$ the sum over $t$ is
+$\sum_tG_q(t)G(t-c)\le W(q)$, leaving $\sum_cG(c)F_1(c-e)\le T$. Second, for
+all $s,t$,
+\begin{equation}\label{eq:fl:ir-endB}
+  \sum_{z,r,x}B_1(s,t,z,r)\,G(r-z)\,G(x-z)G_q(x-r)\le TW(q),
+\end{equation}
+and the same holds with the weight on $G(x-z)$ instead of $G(x-r)$, since the
+sum over $x$ is at most $W(q)$ in both cases and
+$\sum_{z,r}B_1(s,t,z,r)G(r-z)=(G*G*\widetilde G)(s-t)\le T$. Third, for all
+$s,t,e$: $\sum_z\widetilde G_q(z+e-t)G(z-s)\le W(q)$ and
+$\sum_z\widetilde G(z+e-t)G_q(z-s)\le yW(q)$.
+
+(c) Write $A_3(a,b,c)=\one\{a=b=c\}+A_3'(a,b,c)$. Since
+$A_3(a,a,a)=G(0)^3=1$, $A_3'\ge0$; and if $a,b,c$ are not all equal, one of
+$b-a,c-a,c-b$ is nonzero, so $A_3'(a,b,c)$ is at most the sum of the three
+products obtained from $A_3$ by replacing one factor $G$ by $\widetilde G$.
+Hence $\sum_{b,c}A_3'(a,b,c)\le3T$, and $\bar\psi'(r-z):=\sum_xA_3'(z,r,x)$
+has $\norm{\bar\psi'}_1\le3T$. Moreover a weight that vanishes when all
+arguments of $A_3$ coincide does not distinguish $A_3'$ from $A_3$. Expanding
+both factors $A_3$ in $P^{(1)}$ gives four terms.
+\begin{itemize}[nosep]
+\item $\one\one$: $\sum_x[1-\cos(q\cdot x)]B_1(0,0,x,x)=\sum_x\widetilde G_q(x)G(x)=W_0(q)$.
+\item $\one A_3'$: the summand is $\widetilde G(r)G(z)A_3'(z,r,x)$. Bound
+  $1-\cos(q\cdot x)\le2[1-\cos(q\cdot r)]+2[1-\cos(q\cdot(x-r))]$ by
+  \cref{lem:fl:ir-fourier}(d). The first part gives
+  $2\sum_e\bar\psi'(e)\sum_z\widetilde G_q(z+e)G(z)\le6TW(q)$; the second gives
+  $2\sum_{z,r}\widetilde G(r)G(z)G(r-z)\sum_xG(x-z)G_q(x-r)\le2TW(q)$.
+\item $A_3'\one$: the summand is $A_3'(0,s,t)\widetilde G(x-t)G(x-s)$; split
+  along $0\to t\to x$. The weight on $t$ gives
+  $2\sum_{s,t}G(s)G_q(t)G(t-s)F_1(t-s)\le2W(q)(G*G*\widetilde G)(0)\le2TW(q)$
+  (substitute $c=t-s$ and sum over $t$ first); the weight on $x-t$ gives at
+  most $2\cdot3T\cdot W(q)$.
+\item $A_3'A_3'$: split along $0\to t\to r\to x$ with factor $3$. The weight on
+  $t$ gives at most $\norm{\bar\psi'}_1TW(q)\le3T^2W(q)$ by \eqref{eq:fl:ir-endA};
+  on $r-t$, at most $3T\cdot3T\cdot W(q)$; on $x-r$, at most $3T\cdot TW(q)$
+  by \eqref{eq:fl:ir-endB}. Total at most $3\cdot15T^2W(q)$.
+\end{itemize}
+Summing, $W_0+8TW+8TW+45T^2W$.
+
+(d) Fix the summation variables of $P^{(N)}(x)$. The \emph{spine} is the
+sequence of $2N+1$ displacements: $t_1-0$; for each $i\le N$, $r_i-t_i$ if $i$
+is odd and $z_i-s_i$ if $i$ is even; for each $i\le N-1$, $s_{i+1}-r_i$ if $i$
+is odd and $t_{i+1}-z_i$ if $i$ is even; and finally $x-r_N$ if $N$ is odd,
+$x-z_N$ if $N$ is even. These displacements add up to $x$, and each is the
+argument of one factor of the summand: of $G(t_1)$ in $A_3(0,s_1,t_1)$, of
+$\widetilde G(r_i-t_i)$ or $G(z_i-s_i)$ in $B_1$, of $G(s_{i+1}-r_i)$ in
+$B_2^{(1)}$ (in $B_2^{(2)}$ this displacement is $0$) or of $G(t_{i+1}-z_i)$ in
+$B_2^{(1)}$ and $B_2^{(2)}$, and of $G(x-r_N)$ or $G(x-z_N)$ in $A_3$. By
+\cref{lem:fl:ir-fourier}(d), $1-\cos(q\cdot x)\le(2N+1)\sum_\ell[1-\cos(q\cdot\Delta_\ell)]$
+over the spine displacements $\Delta_\ell$. So the weighted sum is at most
+$2N+1$ times the sum, over the $2N+1$ spine factors, of $\sum_xP^{(N)}(x)$ with
+that factor $f$ replaced by $f_q$ (and the $B_2^{(2)}$ term dropped when the
+displacement is $s_{i+1}-r_i$). We bound each of these.
+
+\emph{End factors.} For the first one, use \eqref{eq:fl:ir-split} with $i=1$,
+sum over $\bar\psi^{(N-1)}(e)$ last, and apply \eqref{eq:fl:ir-endA}: at most
+$TW(q)T'\vartheta^{N-1}$. For the last one, use \eqref{eq:fl:ir-split} with $i=N$
+and \eqref{eq:fl:ir-endB}: at most $T'\vartheta^{N-1}TW(q)$.
+
+\emph{Factors in $B_1$.} Use \eqref{eq:fl:ir-split} with the relevant $i$ and
+write $r=z+e$: by the third local estimate the sum is at most
+$\norm{\Psi^{(i-1)}}_1\norm{\bar\psi^{(N-i)}}_1\,mW(q)\le mW(q)T'^2\vartheta^{N-1}$.
+
+\emph{Factors in $B_2$.} At position $i\le N-1$ write
+\[
+  \sum_xP^{(N)}(x)=\sum_{z,r,s',t'}L(z,r)\,B_2(z,r,s',t')\,K(s',t'),
+\]
+with $L(z,r):=\sum_{s,t}\Psi^{(i-1)}(s,t)B_1(s,t,z,r)$ and
+$K(s',t'):=\sum_{z',r'}B_1(s',t',z',r')\bar\psi^{(N-i-1)}(r'-z')$. For the term
+$B_2^{(1)}$ put $L_1(z,r):=L(z,r)G(r-z)$ and $\varrho(t'-s'):=G(t'-s')K(s',t')$.
+Then $\norm{L_1}_1\le T\norm{\Psi^{(i-1)}}_1$, because
+$\sum_{z,r}B_1(s,t,z,r)G(r-z)\le T$, and $\norm{\varrho}_1\le T\norm{\bar\psi^{(N-i-1)}}_1$,
+because $\sum_{c,z'}G(c)G(z')\widetilde G(z'+e-c)\le T$. The weighted $B_2^{(1)}$
+term is
+$\sum_{z,r,s',t'}L_1(z,r)G_q(t'-z)G(s'-r)\varrho(t'-s')$ or the same with the
+weight on $G(s'-r)$; summing over $s',t'$ at fixed $z,r$ and using
+\cref{lem:fl:ir-W} bounds it by $\norm{L_1}_1\norm{\varrho}_1W(q)$. For the term
+$B_2^{(2)}$ (weight on $G(t'-z)$), translate so that $s=0$: with $c_1=t-s$ and
+$c_2=r'-z'$,
+\[
+  \sum_{z,r,s',t',z'}B_1(s,t,z,r)B_2^{(2)}(z,r,s',t')_{q}\,B_1(s',t',z',z'+c_2)=H(c_1,c_2;q),
+\]
+where the subscript $q$ means that $G(t'-z)$ carries the weight. Hence this term
+is at most $\norm{\Psi^{(i-1)}}_1\norm{\bar\psi^{(N-i-1)}}_1H(q)$. Altogether
+the $B_2$ factor at position $i$ contributes at most
+$T'^2\vartheta^{N-2}(T^2W(q)+H(q))$.
+
+There are $2$ end factors, $N$ factors in $B_1$ and $N-1$ in $B_2$.
+\end{proof}
+
+\begin{corollary}[Convergence of the expansion]\label{cor:fl:ir-conv}
+Let $y<y_*$ with $T\le1/8$ and $T'\le2$. Then $\Pi:=\sum_{N\ge0}(-1)^N\Pi^{(N)}$
+converges in $\ell^1(\Z^2)$, $\Pi$ is even,
+\[
+  \eps_0:=\sum_{N\ge0}\norm{\Pi^{(N)}}_1\le17T,\qquad
+  \abs{\Pi}_q\le2W_0(q)+144H(q)+868\,mT\,W(q),
+\]
+and, for all $p$,
+\begin{equation}\label{eq:fl:ir-Ghat}
+  \widehat G(p)\bigl[1-y\widehat D(p)(1+\widehat\Pi(p))\bigr]=1+\widehat\Pi(p).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Here $\vartheta=2TT'\le4T\le1/2$. By \cref{prop:fl:ir-sums}(a),(b) and
+\cref{prop:fl:ir-diagram}, $\eps_0\le T+\sum_{N\ge1}T'\vartheta^N\le T+2\cdot2\vartheta\le17T$.
+For the weighted sum, $\vartheta^{N-2}\le2^{-(N-2)}$ and $\vartheta\le4T$ give
+$\sum_{N\ge2}(2N+1)\vartheta^{N-1}\le14\vartheta$,
+$\sum_{N\ge2}(2N+1)N\vartheta^{N-1}\le50\vartheta$ and
+$\sum_{N\ge2}(2N+1)(N-1)\vartheta^{N-2}\le36$, using
+$\sum_{k\ge0}2^{-k}=2$, $\sum_kk2^{-k}=2$, $\sum_kk^22^{-k}=6$. Hence, with
+$T'\le2$,
+\[
+  \abs{\Pi}_q\le2W_0+16TW+45T^2W+224T^2W+800mTW+144(T^2W+H),
+\]
+and $T\le1/8$ gives the stated form. By \cref{prop:fl:ir-expansion},
+$\norm{R_M}_1\le\norm{\Pi^{(M)}}_1\,y\,\chi(y)\le T'\vartheta^My\chi(y)\to0$.
+Letting $M\to\infty$ in the expansion identity, all terms converging in
+$\ell^1$, gives $G=\one_0+\Pi+J*G+\Pi*J*G$; take Fourier transforms.
+\end{proof}
+
+% Part D: Fourier bounds on the diagrams under the bootstrap hypothesis.
+
+\paragraph{Bootstrap functions.} Fix $c_U:=8$. For $y<y_*$ and $p,q\in\mathbb B$
+put
+\[
+  U(q,p):=c_U\,\widehat C(q)^{-1}\bigl[\widehat C(p-q)\widehat C(p)+\widehat C(p)\widehat C(p+q)+\widehat C(p-q)\widehat C(p+q)\bigr],
+\]
+with $\widehat C=\widehat C_{\lambda_y}$ as above, and
+\[
+  f_1(y):=y,\qquad f_2(y):=\sup_p\frac{\abs{\widehat G(p)}}{\widehat C(p)},\qquad
+  f_3(y):=\sup_{p,q}\frac{\abs{\Delta_q\widehat G(p)}}{U(q,p)},\qquad
+  f(y):=\max_if_i(y).
+\]
+
+\begin{lemma}[Diagram estimates in Fourier space]\label{lem:fl:ir-fourier-bounds}
+Let $K\ge1$, $\beta\le1/4$, $y<y_*$ and $f(y)\le K$. Put
+$c_K:=K+32K^3+32K^4+8K^6$. Then, for all $q$,
+\begin{enumerate}[label=(\alph*),nosep]
+\item $T\le c_K\beta$ and $T'\le1+3c_K\beta$;
+\item $W(q)\le c_W\,\widehat C(q)^{-1}$ with $c_W:=9K^3(4+3c_U)$;
+\item $W_0(q)\le c_{W_0}\beta\,\widehat C(q)^{-1}$ with $c_{W_0}:=4Kc_K+120c_UK^4$;
+\item $H(q)\le c_H\beta\,\widehat C(q)^{-1}$ with $c_H:=972\,c_UK^{10}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use $\abs{\widehat G}\le K\widehat C$, $\abs{\Delta_q\widehat G}\le KU$,
+$y\le K$, $\widehat{\widetilde G}=y\widehat D\widehat G$,
+\cref{lem:fl:ir-rw} with $S_0\le9$, and \cref{lem:fl:ir-fourier}(a) in the
+form $\sup_x\abs{(f*g*h)(x)}\le\int\abs{\widehat f\widehat g\widehat h}$. Also
+$\widehat C(q)^{-1}=1-\lambda_y\widehat D(q)$, and
+$1-\widehat D(q)\le2\widehat C(q)^{-1}$ by \cref{lem:fl:ir-rw}(a). By H\"older's
+inequality and translation invariance,
+$\int\widehat C(p+a_1)\widehat C(p+a_2)\widehat C(p+a_3)\,\dd p\le S_0$, so
+\begin{equation}\label{eq:fl:ir-Uint}
+  \int U(q,p)\,\widehat C(p)\,\dd p\le3c_US_0\widehat C(q)^{-1},\qquad
+  \int U(q,p)\,\widehat D(p)^2\widehat C(p)\,\dd p\le120c_U\beta\,\widehat C(q)^{-1},
+\end{equation}
+the second by \cref{lem:fl:ir-rw}(c).
+
+(a) By \cref{lem:fl:ir-basic}(b), $0\le G\le\one_0+\widetilde G$, so
+$G*G*\widetilde G\le\widetilde G+2\widetilde G*\widetilde G+\widetilde G^{*3}$ and
+$G*G*G\le\one_0+3\widetilde G+3\widetilde G*\widetilde G+\widetilde G^{*3}$
+pointwise. Now
+$\sup\widetilde G\le\sup J+\sup(J*J*G)\le y\beta+y^2K\int\widehat D^2\widehat C\le(K+32K^3)\beta$,
+$\sup\widetilde G*\widetilde G\le y^2K^2\int\widehat D^2\widehat C^2\le16K^4\beta$ and
+$\sup\widetilde G^{*3}\le y^3K^3\int\abs{\widehat D}^3\widehat C^3\le8K^6\beta$.
+
+(b) Write $\widetilde G(x)=\sum_zJ(z)G(x-z)$ and use
+$1-\cos(q\cdot x)\le2[1-\cos(q\cdot z)]+2[1-\cos(q\cdot(x-z))]$:
+\[
+  W(b;q)\le2\sum_zJ_q(z)(G*G)(z+b)+2\sum_zJ(z)\sum_wG_q(w)G(w+z+b).
+\]
+In the first sum, $\sum_zJ_q(z)=y(1-\widehat D(q))\le2K\widehat C(q)^{-1}$ and
+$\sup G*G\le\int\widehat G^2\le K^2S_0$. In the second,
+$\widehat{G_q}=-\frac12\Delta_q\widehat G$ by \cref{lem:fl:ir-fourier}(c), so
+$\abs{\sum_wG_q(w)G(w+c)}\le\frac12\int\abs{\Delta_q\widehat G}\abs{\widehat G}\le\frac12K^2\int U\widehat C\le\frac32c_UK^2S_0\widehat C(q)^{-1}$
+by \eqref{eq:fl:ir-Uint}. Hence $W(b;q)\le(4+3c_U)K^3S_0\widehat C(q)^{-1}$.
+
+(c) Since $G\le\one_0+\widetilde G$ and $\widetilde G_q(0)=0$,
+$W_0(q)\le\sum_x\widetilde G_q(x)\widetilde G(x)$. Split
+$1-\cos(q\cdot x)$ as in (b):
+\[
+  W_0(q)\le2\sum_zJ_q(z)(G*\widetilde G)(z)+2\sum_wG_q(w)(J*\widetilde G)(w).
+\]
+The first term is at most
+$2y(1-\widehat D(q))T\le4Kc_K\beta\,\widehat C(q)^{-1}$. The second term equals
+\[
+  -\int\Delta_q\widehat G(p)\,y^2\widehat D(p)^2\widehat G(p)\,\dd p
+  \ \le\ K^2\cdot K^2\int U\widehat D^2\widehat C\ \le\ 120c_UK^4\beta\,\widehat C(q)^{-1}.
+\]
+
+(d) Summing over $w$ first gives
+$\sum_w\widetilde G(w+c_2-t)G(w-r)=F_1(t-r-c_2)$ with $F_1:=G*\widetilde G$, so
+\[
+  H(c_1,c_2;q)=\sum_{r,z,a,t}\widetilde G(r-c_1)G(z)G(a-r)G(z-a)G(t-a)G_q(t-z)F_1(t-r-c_2).
+\]
+Change variables to $\zeta_1=r$, $\zeta_2=z$, $\zeta_3=a-r$, $\zeta_4=t-a$, so
+that $z-a=\zeta_2-\zeta_1-\zeta_3$, $t-z=\zeta_1+\zeta_3+\zeta_4-\zeta_2$ and
+$t-r=\zeta_3+\zeta_4$. Write the three factors $G(z-a)$, $G_q(t-z)$,
+$F_1(t-r-c_2)$ by Fourier inversion with variables $k_1,k_2,k_3$. The resulting
+quadruple sum and triple integral converge absolutely, because
+$\sum_\zeta\widetilde G(\zeta_1-c_1)G(\zeta_2)G(\zeta_3)G(\zeta_4)<\infty$ and
+the transforms are bounded; by Fubini, summing over each $\zeta_i$ produces a
+Fourier transform, and with evenness
+\[
+  H(c_1,c_2;q)=\int_{\mathbb B^3}e^{i(k_1-k_2)\cdot c_1+ik_3\cdot c_2}\,
+  \widehat{\widetilde G}\widehat G(k_1-k_2)\,\widehat G(k_1)\,\widehat G(k_1-k_2-k_3)\,\widehat G(k_2+k_3)\,
+  \widehat{G_q}(k_2)\,\widehat F_1(k_3)\,\dd k.
+\]
+Substitute $p=k_1-k_2$, $r=k_2$, $l=k_3$ (a measure-preserving map of
+$\mathbb B^3$) and use $\abs{\widehat{\widetilde G}\widehat G}\le yK^2\abs{\widehat D}\widehat C^2$,
+$\abs{\widehat F_1}\le yK^2\abs{\widehat D}\widehat C^2$ and
+$\abs{\widehat{G_q}}=\frac12\abs{\Delta_q\widehat G}\le\frac12KU$:
+\[
+  H(c_1,c_2;q)\le\tfrac12c_UK^{10}\,\widehat C(q)^{-1}\sum_{(j_1,j_2)}I_{j_1,j_2},
+\]
+where $(j_1,j_2)$ runs over $(-1,0),(0,1),(-1,1)$ and
+\[
+  I_{j_1,j_2}:=\int_{\mathbb B^3}\abs{\widehat D(p)}\widehat C(p)^2\,\abs{\widehat D(l)}\widehat C(l)^2\,
+  \widehat C(p-l)\widehat C(p+r)\widehat C(r+l)\,\widehat C(r+j_1q)\widehat C(r+j_2q)\,\dd p\,\dd l\,\dd r.
+\]
+Write the integrand as $F_1F_2F_3$ with
+\begin{gather*}
+  F_1:=\abs{\widehat D(p)\widehat D(l)}^{1/2}\widehat C(p)\widehat C(l)\widehat C(r+l),\qquad
+  F_2:=\abs{\widehat D(p)\widehat D(l)}^{1/2}\widehat C(p)\widehat C(l)\widehat C(r+j_2q),\\
+  F_3:=\widehat C(p-l)\widehat C(p+r)\widehat C(r+j_1q).
+\end{gather*} Integrating in
+the order $r,p,l$ for $F_1^3,F_2^3$ and $l,p,r$ for $F_3^3$, translation
+invariance gives $\int F_1^3,\int F_2^3\le S_{3/2}^2S_0$ and
+$\int F_3^3\le S_0^3$, where
+\[
+  S_{3/2}:=\int\abs{\widehat D}^{3/2}\widehat C^3\le\Bigl(\int\widehat D^2\widehat C^3\Bigr)^{3/4}\Bigl(\int\widehat C^3\Bigr)^{1/4}\le S_2^{3/4}S_0^{1/4}.
+\]
+By H\"older's inequality,
+$I_{j_1,j_2}\le S_{3/2}^{4/3}S_0^{5/3}\le S_0^2S_2\le81\cdot8\beta=648\beta$. Hence
+$H(q)\le\frac12c_UK^{10}\cdot3\cdot648\beta\,\widehat C(q)^{-1}=972c_UK^{10}\beta\,\widehat C(q)^{-1}$.
+\end{proof}
+
+% Part E: the bootstrap and the proof of the theorem.
+
+Fix $K:=4$ and $c_U:=8$, and put
+\begin{gather*}
+  c_T:=c_K=K+32K^3+32K^4+8K^6=43012,\qquad c_W:=9K^3(4+3c_U),\\
+  c_{W_0}:=4Kc_T+120c_UK^4,\qquad c_H:=972c_UK^{10},\\
+  c_\Pi:=2c_{W_0}+144c_H+868Kc_Tc_W\ (<3.6\cdot10^{12}).
+\end{gather*}
+For $\beta>0$ put $\eps:=17c_T\beta$, $\eps':=\eps/(1-\eps)$,
+$e_1:=2\eps+Kc_\Pi\beta$, $1+e_2:=(1+2\eps')(1+2\eps)+2Kc_\Pi\beta$,
+$1+e_3:=(1-\eps-e_1)^{-1}$, $e_4:=\beta\bigl(\sqrt2\,c_\Pi+(34c_T c_\Pi)^{1/2}\bigr)$ and
+$e_5:=\sqrt2(1+e_2)+(2K(1+\eps)(1+e_2))^{1/2}$. We need $\beta_0\in(0,1/4]$
+such that for $\beta\le\beta_0$: $c_T\beta\le1/8$, $\eps+e_1\le1/2$, and
+\begin{gather}
+  1+\eps'\le3,\qquad(1+\eps)(1+e_3)\le3,\label{eq:fl:ir-beta1}\\
+  \frac{4c_\Pi\beta(1+e_3)+8(1+\eps)(1+e_3)^3(1+e_2)^2+e_4e_5(1+e_3)^2}{c_U}\le3.\notag
+\end{gather}
+All quantities on the left are nondecreasing in $\beta$, and at
+$\beta=10^{-15}$ they are at most $1.02$, $1.02$ and $1.11$, while
+$c_T\beta\le10^{-10}$ and $\eps+e_1\le0.015$. So $\beta_0=10^{-15}$
+works.
+
+\begin{lemma}[Improvement]\label{lem:fl:ir-improve}
+Let $\beta\le\beta_0$, $y<y_*$ and $f(y)\le4$. Then $f(y)\le3$. Moreover, with
+$b:=1+\widehat\Pi(0)$,
+\begin{equation}\label{eq:fl:ir-final}
+  \lambda_y-y=\frac{\widehat\Pi(0)}{1+\widehat\Pi(0)},\quad\abs{\lambda_y-y}\le\eps',\qquad
+  \frac{1-\eps}{1+\eps+e_1}\le\frac{\widehat G(p)}{\widehat C(p)}\le\frac{1+\eps}{1-\eps-e_1}\quad(p\in\mathbb B).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:fl:ir-fourier-bounds} with $K=4$: $T\le c_T\beta\le1/8$ and
+$T'\le1+3/8\le2$, so \cref{cor:fl:ir-conv} applies. With $m\le K$ it gives
+$\norm\Pi_1\le\eps_0\le17T\le\eps$ and, for all $q$,
+\begin{equation}\label{eq:fl:ir-Piq}
+  \abs\Pi_q\le(2c_{W_0}+144c_H+868Kc_Tc_W)\beta\,\widehat C(q)^{-1}=c_\Pi\beta\,\widehat C(q)^{-1}.
+\end{equation}
+Let $\widehat b(p):=1+\widehat\Pi(p)$ and $a:=yD+yD*\Pi$, so
+$\widehat a=y\widehat D\widehat b$, and by \eqref{eq:fl:ir-Ghat}
+$\widehat G(1-\widehat a)=\widehat b$. All these transforms are real, and
+$\abs{\widehat b-1}\le\eps<1$, so $1-\widehat a(p)\ne0$ and
+$\widehat G=\widehat b\widehat A$ with $\widehat A:=(1-\widehat a)^{-1}$.
+
+\emph{The mass.} At $p=0$, $\chi(1-y\widehat b(0))=\widehat b(0)$, so
+$\chi^{-1}=\widehat b(0)^{-1}-y$ and $\lambda_y=1-\chi^{-1}=1+y-\widehat b(0)^{-1}$.
+This is the identity in \eqref{eq:fl:ir-final}, and
+$\abs{\lambda_y-y}\le\eps/(1-\eps)$. As $\lambda_y<1$, also
+$y<1+\eps'\le3$: $f_1(y)\le3$.
+
+\emph{The two-point function.} Using $\widehat b(0)\lambda_y=\widehat b(0)(1+y)-1$,
+a direct computation gives
+\[
+  1-\widehat a(p)=\widehat b(0)\,\widehat C(p)^{-1}+\mathcal E(p),\qquad
+  \mathcal E(p):=-\widehat\Pi(0)\bigl(1-\widehat D(p)\bigr)+y\widehat D(p)\bigl(\widehat\Pi(0)-\widehat\Pi(p)\bigr).
+\]
+Since $\abs{\widehat\Pi(0)-\widehat\Pi(p)}\le\abs\Pi_p$, $1-\widehat D\le2\widehat C^{-1}$
+and \eqref{eq:fl:ir-Piq}, $\abs{\mathcal E(p)}\widehat C(p)\le2\eps+Kc_\Pi\beta=e_1$. Hence
+\[
+  \frac{\widehat G(p)}{\widehat C(p)}=\frac{\widehat b(p)}{\widehat b(0)+\mathcal E(p)\widehat C(p)},\qquad
+  \abs{\widehat A(p)}\le(1+e_3)\widehat C(p),
+\]
+which gives the bounds in \eqref{eq:fl:ir-final} and
+$f_2(y)\le(1+\eps)(1+e_3)\le3$.
+
+\emph{The second difference.} We have
+\[
+  \Delta_q\widehat G(p)=\Delta_q\widehat b(p)\,\widehat A(p)+\widehat b(p)\,\Delta_q\widehat A(p)
+  +\sum_{\pm}\bigl(\widehat b(p\pm q)-\widehat b(p)\bigr)\bigl(\widehat A(p\pm q)-\widehat A(p)\bigr).
+\]
+Write $\widehat C_\pm:=\widehat C(p\pm q)$, $\widehat C:=\widehat C(p)$, and note
+$U(q,p)\ge c_U\widehat C(q)^{-1}\widehat C\widehat C_+\ge\frac12c_U\widehat C(q)^{-1}\widehat C$.
+
+First term: $\abs{\Delta_q\widehat b(p)}=\abs{\Delta_q\widehat\Pi(p)}\le2\abs\Pi_q$
+by \cref{lem:fl:ir-fourier}(c), so the term is at most
+$2c_\Pi\beta(1+e_3)\widehat C(q)^{-1}\widehat C\le4c_\Pi\beta(1+e_3)U/c_U$.
+
+Second term. Let $\xi:=\widehat a(p)$, $\xi_\pm:=\widehat a(p\pm q)$,
+$\gamma:=\frac12(\xi_++\xi_-)=\widehat a^{\cos}(p,q)$ and
+$s:=\frac12(\xi_--\xi_+)=\widehat a^{\sin}(p,q)$, and $\widehat A_\pm:=\widehat A(p\pm q)$. Since
+$(1-\xi_+)(1-\xi_-)=(1-\gamma)^2-s^2$, multiplying out gives
+$\Delta_q\widehat A(p)=2\widehat A\widehat A_+\widehat A_-\bigl[(1-\gamma)(\gamma-\xi)+s^2\bigr]$,
+and $2(1-\gamma)\widehat A_+\widehat A_-=\widehat A_++\widehat A_-$, so
+\[
+  \Delta_q\widehat A(p)=-(\widehat A_++\widehat A_-)\widehat A\,\widehat{a_q}(p)+2\widehat A\widehat A_+\widehat A_-\,\widehat a^{\sin}(p,q)^2.
+\]
+By \cref{lem:fl:ir-fourier}(c), $\abs{\widehat{a_q}(p)}\le\abs a_q$ and
+$\widehat a^{\sin}(p,q)^2\le4\abs a_p\abs a_q$. Splitting $1-\cos$ over the
+convolution as in \cref{lem:fl:ir-fourier-bounds}(b),
+$\abs a_q\le y(1-\widehat D(q))(1+2\eps)+2y\abs\Pi_q$, and
+$y(1-\widehat D(q))\le\lambda_y(1-\widehat D(q))+\eps'(1-\widehat D(q))\le(1+2\eps')\widehat C(q)^{-1}$.
+Hence $\abs a_q\le(1+e_2)\widehat C(q)^{-1}$, and likewise for $\abs a_p$.
+Together with $\abs{\widehat b}\le1+\eps$ and the bound on $\abs{\widehat A}$,
+the second term is at most
+\[
+  (1+\eps)(1+e_3)^3(1+e_2)^2\,\widehat C(q)^{-1}\bigl[\widehat C\widehat C_++\widehat C\widehat C_-+8\widehat C_+\widehat C_-\bigr]
+  \le\frac{8(1+\eps)(1+e_3)^3(1+e_2)^2}{c_U}\,U(q,p).
+\]
+
+Third term. By \cref{lem:fl:ir-fourier}(c) and \eqref{eq:fl:ir-Piq}, with
+$\widehat C(q)^{-1}\le2$, so that
+$\widehat C(q)^{-1}\le\sqrt2\,\widehat C(q)^{-1/2}$,
+$\abs{\widehat b(p\pm q)-\widehat b(p)}\le\abs\Pi_q+(2\eps\abs\Pi_q)^{1/2}\le e_4\widehat C(q)^{-1/2}$.
+Also $\norm a_1\le K(1+\eps)$, so
+$\abs{\widehat a(p\pm q)-\widehat a(p)}\le\abs a_q+(2\norm a_1\abs a_q)^{1/2}\le e_5\widehat C(q)^{-1/2}$,
+and $\widehat A(p\pm q)-\widehat A(p)=(\widehat a(p\pm q)-\widehat a(p))\widehat A_\pm\widehat A$.
+So the third term is at most
+$e_4e_5(1+e_3)^2\widehat C(q)^{-1}(\widehat C_+\widehat C+\widehat C_-\widehat C)\le e_4e_5(1+e_3)^2U/c_U$.
+
+By \eqref{eq:fl:ir-beta1}, $f_3(y)\le3$.
+\end{proof}
+
+\begin{lemma}[Continuity]\label{lem:fl:ir-cont}
+$f(0)\le1$, and $f_1,f_2,f_3$ are continuous on $[0,y_*)$.
+\end{lemma}
+
+\begin{proof}
+At $y=0$ we have $G=\one_0$, $\chi=1$, $\lambda_0=0$, $\widehat C\equiv1$ and
+$\widehat G\equiv1$, so $f_1=0$, $f_2=1$, $f_3=0$. Fix $y_1<y_*$ and put
+$\chi_1:=\chi(y_1)$ and $\lambda_1:=1-\chi_1^{-1}<1$. For
+$0\le y\le y'\le y_1$, \cref{lem:fl:basic}(a) gives $G_y\le G_{y'}$, so
+$\abs{\widehat G_{y'}(p)-\widehat G_y(p)}\le\chi(y')-\chi(y)$ and
+$\abs{\Delta_q\widehat G_{y'}(p)-\Delta_q\widehat G_y(p)}\le4(\chi(y')-\chi(y))$ for all
+$p,q$. By \cref{lem:fl:ir-basic}(c), $\chi$ and $\lambda_y$ are continuous. For
+$\lambda,\lambda'\le\lambda_1$ we have
+$\abs{\widehat C_\lambda^{-1}-\widehat C_{\lambda'}^{-1}}\le\abs{\lambda-\lambda'}$ and
+$\abs{\widehat C_\lambda-\widehat C_{\lambda'}}\le(1-\lambda_1)^{-2}\abs{\lambda-\lambda'}$.
+Hence $y\mapsto\abs{\widehat G_y(p)}\widehat C_{\lambda_y}(p)^{-1}$ is continuous on
+$[0,y_1]$ uniformly in $p$, and so is its supremum $f_2$. For $f_3$, the
+numerator is at most $4\chi_1$ and continuous uniformly in $(p,q)$; the
+denominator is at least $\frac34c_U(1-\lambda_1)$, because
+$\widehat C(q)^{-1}\ge1-\lambda_1$ and $\widehat C\ge\frac12$, and it is
+continuous uniformly in $(p,q)$. So the quotient is continuous uniformly in
+$(p,q)$, and so is its supremum. As $y_1<y_*$ is arbitrary, the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:fl:ir}]
+Let $\beta\le\beta_0=10^{-15}$. By \cref{lem:fl:ir-cont}, $f$ is continuous on
+$[0,y_*)$ with $f(0)\le1$, and by \cref{lem:fl:ir-improve} it never takes a
+value in $(3,4]$. By the intermediate value theorem $f\le3$ on $[0,y_*)$, so
+\eqref{eq:fl:ir-final} holds for every $y<y_*$. First, $\lambda_y<1$ and
+$\abs{\lambda_y-y}\le\eps'$ give $y<1+\eps'$ for all $y<y_*$, so
+$y_*\le1+\eps'$. Next,
+\[
+  \widehat C(p)^{-1}=\chi^{-1}+\lambda_y(1-\widehat D(p))
+  =\bigl[\chi^{-1}+y(1-\widehat D(p))\bigr]+(\lambda_y-y)(1-\widehat D(p)).
+\]
+We claim $1-\widehat D(p)\le4[\chi^{-1}+y(1-\widehat D(p))]$. If $y\ge1/2$ this
+is clear. If $y<1/2$, then $\chi\le\sum_ny^n=(1-y)^{-1}$ by
+\cref{lem:fl:basic}(c), so $\chi^{-1}>1/2$ and $1-\widehat D\le2<4\chi^{-1}$.
+Hence $\widehat C(p)^{-1}=(1+e_0(p))[\chi^{-1}+y(1-\widehat D(p))]$ with
+$\abs{e_0(p)}\le4\eps'$. Put $\bar\delta:=\eps+e_1+4\eps'$. By
+\eqref{eq:fl:ir-final},
+\[
+  (1-\bar\delta)^3\le\frac{1-\eps}{(1+\eps+e_1)(1+4\eps')}\le
+  \widehat G(p)\bigl[\chi^{-1}+y(1-\widehat D(p))\bigr]\le
+  \frac{1+\eps}{(1-\eps-e_1)(1-4\eps')}\le\frac{1+\bar\delta}{(1-\bar\delta)^2}.
+\]
+For $\bar\delta\le1/10$ both outer bounds lie within $4\bar\delta$ of $1$. Since
+$\eps'\le2\eps$ we have $\bar\delta\le11\eps+Kc_\Pi\beta\le(187c_T+4c_\Pi)\beta$,
+and $4(187c_T+4c_\Pi)<5.8\cdot10^{13}$. So the theorem holds with
+\[
+  \beta_0=10^{-15},\qquad C_0=6\cdot10^{13}:
+\]
+then $\bar\delta\le C_0\beta/4\le1/60$, the two-sided bound has error at most
+$4\bar\delta\le C_0\beta$, and $y_*\le1+\eps'\le1+2\eps\le1+C_0\beta$.
+\end{proof}

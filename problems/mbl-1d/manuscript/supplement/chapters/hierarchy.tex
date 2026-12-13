@@ -1,0 +1,566 @@
+\chapter{Adding spins to a quantum bath}\label{ch:hierarchy}
+
+\section{Disordered spins with strong diagonal interactions}\label{trace:sec:model}
+
+We next derive the joint memory condition from an assumption on the interactions that change a spin.
+The exponents depend on the number of states and on the conditional concentration of the fields.
+The diagonal interactions have a different role. They can change the relative positions of entire spectra when one more spin is added.
+
+\subsection{A general model with exterior labels}
+
+At each stage we specify a Hamiltonian $H_j(y)$ acting on the first $j$ sites and the initial space.
+The argument $y$ denotes the product string after $j$.
+In expressions integrated over $y$ use the corresponding marginal of $\mu$.
+Disorder is sampled separately, with expectation $\E$.
+Start with any fixed measurable Hermitian matrix $H_0(y)$ on the initial space.
+For $j\ge1$ let the random vector of onsite energies be $x_j=(x_{j,s})_{s=1}^{d_j}$, and set
+\begin{equation}\label{trace:hier}
+ H_j(y)=H_j^0(y)+W_j(y),\qquad
+ H_j^0(y)=\bigoplus_{s=1}^{d_j}
+       \left[H_{j-1}(s,y)+(x_{j,s}+c_{j,s}(y))\,1\right].
+\end{equation}
+The scalar shifts $c_{j,s}(y)$ are real, and $W_j(y)$ is any Hermitian matrix with zero diagonal blocks in the displayed decomposition.
+These data may be measurable functions of the earlier fields $x_1,\ldots,x_{j-1}$.
+They can also depend on the whole exterior string $y$.
+We require only
+\begin{equation}\label{trace:moment}
+        \E\int\nm{W_j(y)}_2^2\,d\mu(y)\le B_j .
+\end{equation}
+At each stage all matrices are finite almost everywhere.
+The scalar shifts, though possibly large, do not affect conjugation of an observable in $\A_{j-1}$ by the unperturbed dynamics.
+
+For each $s$ choose a reference $r\ne s$.
+Condition on the earlier fields and on all differences $x_{j,l}-x_{j,r}$ with $l\ne s$.
+Require that $x_{j,s}-x_{j,r}$ then gives every interval of length $u$ mass at most
+\begin{equation}\label{trace:holder}
+                     \rho_j u^\beta,\qquad 0<\beta\le1.
+\end{equation}
+There is no independence assumption between sites.
+For $x_{j,\pm}=\pm h_j$ a conditional density bound $\rho$ for $h_j$ gives $\beta=1,\rho_j=\rho/2$.
+For larger alphabets, conditional bounds on each onsite energy given all the others at that site and the past suffice.
+All estimates can also be used after conditioning on auxiliary data for which these hypotheses hold.
+
+The freedom in \eqref{trace:hier} includes any fixed finite-range diagonal interaction, by assigning each diagonal term to its leftmost site, and any summable family of diagonal interactions at a given leftmost site.
+For terms that change a spin, group matrix elements according to the rightmost site at which the input and output strings differ.
+That site's group is $W_j$, and the later spins can control the matrix elements.
+Even a term acting on all earlier sites is permitted in this group.
+One example on two-state spins is
+\begin{equation}\label{trace:ising}
+     \sum_{j\ge1}\big(h_j Z_j+J_j Z_j Z_{j+1}
+                           +g_j X_j+f_j X_{j-1}X_j\big),
+\end{equation}
+with an initial spin at zero.
+The $J_j$ can be of order one everywhere, and it suffices to bound $|g_j|^2+|f_j|^2$ in mean by $B_j$ for coefficients chosen using the past.
+For this assignment the truncation at $n$ keeps $J_n Z_n Z_{n+1}$ with the exterior spin fixed.
+We also discuss open boundaries below.
+
+\subsection{Diagonalization and the decay threshold}
+
+Put $C_\beta=10$ for $0<\beta<1$ and $C_1=\pi$.
+Choose any nonincreasing $w_j>0$ and define
+\begin{equation}\label{trace:prices}
+ R_j=8 C_\beta \rho_j B_j w_j^{\beta-2}
+                      +4\cdot 2^\beta\rho_j D_j w_j^\beta,\qquad
+ S_m=\sum_{j>m}\sqrt{R_j}.
+\end{equation}
+Denote conjugation by $e^{itH_n(y)}$ on $\A_n$ by $\alpha_t^{[n]}$.
+
+\begin{theorem}[Diagonalization for spin additions]\label{trace:th:hier}
+Suppose $\sum_j\sqrt{B_j}<\infty$ and $S_0<\infty$.
+Almost surely the maps $\alpha_t^{[n]}$ on any $\A_k$, $k\le n$, converge in $\nm{\cdot}_2$ on each observable uniformly on compact time intervals.
+Their limit extends to a continuous trace-preserving dynamics on $\M$.
+For the probabilities in \eqref{trace:e} of this dynamics,
+\begin{equation}\label{trace:pricee}
+                         \E e_m\le S_m^2 .
+\end{equation}
+In particular almost surely a unitary $U$ as in Theorem~\ref{trace:th:criterion} exists with the simultaneous estimates \eqref{trace:distance}.
+These conclusions permit arbitrary dependence on the exterior labels in \eqref{trace:hier}.
+
+Suppose in particular $D_j\le C q^j$ for some $q>1$, $\sup_j\rho_j<\infty$ and $B_j\le C\alpha^{2j}$.
+Then the conclusion holds whenever
+\begin{equation}\label{trace:threshold}
+      r=q^{1-\beta/2}\alpha^\beta<1,\qquad
+                    \E e_m\le C' r^{m+1}.
+\end{equation}
+At the endpoint $\alpha=q^{1/2-1/\beta}$ the same diagonalization holds if $B_j\le C\alpha^{2j}u_j^2$ with $u_j>0$ nonincreasing and $\sum_j u_j^{\beta/2}<\infty$.
+\end{theorem}
+
+Thus for two-state spins with uniformly bounded conditional densities the strict range is $0<\alpha<1/\sqrt2$.
+The endpoint estimate includes a factor $u_j=j^{-2-\eps}$ in the size of the interaction.
+The criterion gives a complete commuting family of conserved labels in the trace algebra, without an assertion about simplicity of the spectrum or convergence of a particular sequence of finite-volume eigenbases.
+
+\subsection{A field estimate at one addition}
+
+Write $k_w(z)=z^2/(w^2+z^2)$ for $w>0$ and real $z$.
+
+\begin{lemma}\label{trace:lem:field}
+In \eqref{trace:hier}, fix the past and the exterior string, and choose an eigenvector $v$ of one unperturbed block, of norm one, independently of the new onsite energies.
+Let $a$ be its unperturbed energy, including $x_{j,s}$.
+Then
+\begin{equation}\label{trace:fieldest}
+      \E_{x_j}\ip{v}{k_w(H_j-a)v}
+               \le C_\beta\rho_j w^{\beta-2}\nm{W_j v}^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+After conditioning as in \eqref{trace:holder} subtract the reference energy.
+Write the matrix and the selected eigenvector as
+\[
+       \begin{pmatrix} A+h & B \\ B^*&D\end{pmatrix},\qquad
+           v=(u,0),\quad Au=d u,\quad a=d+h ,
+\]
+where $h=x_{j,s}-x_{j,r}$ and all other entries are fixed.
+Here $D$ includes the interaction between the other blocks.
+Set $G=(A-d-iw)^{-1}$, $z=B^*u$, $L=D-d-iw-B^*GB$.
+By the Schur complement,
+\begin{align*}
+ \ip{v}{k_w(H_j-a)v}
+   &=1-w\operatorname{Im}\ip{v}{(H_j-a-iw)^{-1}v}\\
+   &= w^{-1}\operatorname{Im}\ip{z}{(L-h)^{-1}z}.
+\end{align*}
+All energy differences are unchanged by subtracting the reference.
+Since $\operatorname{Im} L\le-w$, the function
+$g(\zeta)=\operatorname{Im}\ip{z}{(L-\zeta)^{-1}z}$
+is nonnegative harmonic for $\operatorname{Im}\zeta>-w$.
+On every horizontal line there its integral is $\pi\nm z^2$, by closing the contour upwards and using the leading term $-\nm z^2/\zeta$.
+This proves the result for $\beta=1$.
+
+In the other cases $g$ on the real line is the Poisson extension from the line at height $-w/2$, by the half-plane formula for a bounded harmonic function on this smaller half-plane.
+The Poisson kernel at height $w/2$ is
+\[
+         \frac{2}{\pi w}\frac{1}{1+4x^2/w^2}.
+\]
+Integrated against the conditional law, any translate costs at most
+\[
+   \frac{2\rho_j w^{\beta-1}}{\pi}
+       \left(1+\sum_{l\ge1}2^{-2(l-1)}2^{l\beta}\right)
+             \le \frac{10\rho_j w^{\beta-1}}{\pi}.
+\]
+Use the central interval of length $w$ and the annuli up to length $2^l w$.
+Integration on the lower line and $\nm z=\nm{W_jv}$ give \eqref{trace:fieldest}.
+\end{proof}
+
+
+\subsection{Predicting a whole string from the energy}
+
+Fix $m$ and measure the sites from $m+1$ through $n$.
+For a string $b$ on these sites, we seek a real function $F_b$ of the energy approximating its projection $p_b$.
+We work with the Euclidean norm on vectors of all these functions.
+For a vector of matrices use the square root of the sum of squared normalized Hilbert--Schmidt norms.
+The number of components will not multiply the error.
+
+At step $m$ use the constant one for the empty string.
+At each $j>m$, for each exterior string $y$, we construct a vector $F_{j,y}(u)$ of norm at most one and Lipschitz constant at most $2/w_j$.
+Take an orthonormal eigenbasis $(v_l)$ of the unperturbed blocks in \eqref{trace:hier}, respecting their labels $s_l$.
+Write $a_l$ for the corresponding energy and $d_l$ for the old energy before the scalar shift and field.
+The vector to be predicted at $a_l$ is
+\[
+           b_l=F_{j-1,(s_l,y)}(d_l)\otimes \delta_{s_l}.
+\]
+Keep a point $a_l$ if there is no $a_k$ from a different block at distance at most $w_j$.
+At kept points set $F_{j,y}(a_l)=b_l$.
+This prescription is consistent even at coincidences in the same block.
+The Lipschitz bound holds within a block by $w_j\le w_{j-1}$ and between blocks by separation of the kept points.
+Interpolate linearly and extend constantly beyond the end points, taking zero if no point was kept.
+The construction is measurable by ordering each block's eigenvalues, with no choice of eigenvectors needed in defining the function.
+
+Let $A$ denote the vector of matrices diagonal in the old basis with entries $b_l$.
+For a kept point the squared difference $\nm{F_{j,y}(u)-b_l}^2$ is at most $8 k_{w_j}(u-a_l)$.
+For other points use four.
+Conditionally on the past, a specified $l$ is discarded with probability at most $D_j\rho_j(2w_j)^\beta$, by conditioning as in \eqref{trace:holder} and taking a union over the other blocks.
+Averaging the squared column errors, Lemma~\ref{trace:lem:field} gives
+\begin{equation}\label{trace:predictstep}
+       \E\int \sum_b\nm{F_{j,y,b}(H_j(y))-A_b}_2^2\,d\mu(y)\le R_j.
+\end{equation}
+Indeed the average of $\nm{W_jv_l}^2$ over the basis is $\nm{W_j}_2^2$.
+The error of $A$ relative to the new physical string projections is exactly the old error averaged in square over the equally weighted choices of $s_l$ and the old exterior.
+This follows by taking the normalized trace separately on each block.
+The triangle inequality in the combined Hilbert space, including the disorder and exterior integrals, yields
+\begin{equation}\label{trace:predict}
+ \E\int\sum_b\nm{p_b-F_{n,y,b}(H_n(y))}_2^2\,d\mu(y)
+                \le \left(\sum_{j=m+1}^n\sqrt{R_j}\right)^2.
+\end{equation}
+This step uses the average in \eqref{trace:moment}, without a maximum over exterior labels.
+The same bound holds in any single finite system with fixed exterior labels if the moment bound is uniform in those labels at every earlier step.
+The earlier errors then involve finite averages over the intermediate spins.
+
+\subsection{Passing to infinite time and volume}
+
+On $\A_{j-1}$ the unperturbed evolution at step $j$ is exactly the old one.
+For contractions $X$ in this algebra Duhamel's formula gives
+\begin{equation}\label{trace:duh}
+    \nm{\alpha_t^{[j]}(X)-\alpha_t^{[j-1]}(X)}_2
+       \le 2|t|\,b_j,\qquad
+       b_j=\left(\int\nm{W_j(y)}_2^2\,d\mu(y)\right)^{1/2}.
+\end{equation}
+By \eqref{trace:moment}, $\sum b_j<\infty$ almost surely.
+The limits thus exist uniformly on compact time sets and uniformly on the unit ball of each $\A_k$.
+On the increasing union they preserve products, adjoints and trace by uniform operator bounds, and extend by $\nm{\cdot}_2$-isometry and bounded approximation to $\M$.
+The group identity follows first on this union by approximating the intermediate evolved observable by its evolution at a fixed finite step, using the isometry in the second evolution, and then passing to the limit.
+This gives the inverse as well.
+Continuity follows from uniform convergence on compact time sets, since at each finite step it follows from bounded convergence in the exterior variable.
+
+Write $P_N$ for the time average on $\A_N$.
+It is the orthogonal projection in the tracial Hilbert space of this algebra, given at each exterior string by compression to equal-energy blocks.
+In particular it maps contractions to contractions.
+For the measurement of $(m,N]$, \eqref{trace:predict} gives
+\[
+             \E\sum_b\nm{p_b-P_Np_b}_2^2\le S_m^2 .
+\]
+For the coarser measurement on $(m,n]$ with $n\le N$ the same inequality holds by the inclusion of the change events.
+Fix $m,n$ and a sample.
+Any weak limit along a subsequence of the finite list $(P_Np_b)_b$ for this coarser measurement is invariant for the infinite dynamics.
+Indeed \eqref{trace:duh} bounds their individual changes in $\nm{\cdot}_2$ by $2|t|\sum_{j>N}b_j$.
+By weak compactness and lower semicontinuity,
+\[
+       e_{m,n}\le\liminf_{N\to\infty}\sum_b\nm{p_b-P_Np_b}_2^2 .
+\]
+Here one takes a subsequence realizing the lower limit before extracting the weak limit.
+Fatou's lemma and monotone convergence in $n$ prove \eqref{trace:pricee}.
+Since $e_m$ is nonincreasing and $S_m\to0$, Theorem~\ref{trace:th:criterion} applies almost surely.
+
+For \eqref{trace:threshold} take $w_j=(\alpha/\sqrt q)^j$, so $R_j\le C' r^j$.
+At the endpoint include $u_j$ as an extra factor in $w_j$, giving $R_j\le C'u_j^\beta$.
+This completes Theorem~\ref{trace:th:hier}.
+
+\section{Memory simultaneously in every finite system}\label{trace:sec:finite}
+
+The construction with exterior strings keeps all diagonal terms already assigned to the prefix.
+For a finite chain one often wants to omit terms extending outside it.
+We give a version in which the two choices may be compared on the same sample, including the supremum over all times and lengths.
+
+\subsection{An estimate with boundary conditions}
+
+Consider the finite recursion \eqref{trace:hier} with a nonempty index set $\mathcal B_j$ in place of the exterior strings.
+For $t\in\mathcal B_j$ and a sign or label $s$ at $j$, the previous index $(s,y)$ is replaced by a fixed index $\theta_j(t,s)\in\mathcal B_{j-1}$ independent of the fields.
+Take
+$\E\nm{W_j(t)}_2^2\le B_j$ for every index.
+Fix $i\ge1$ and a real diagonal observable $Z_i$ at site $i$ with entries $\pm1$.
+For $n\ge i$ let
+\[
+ C_{n,t}(u)=\tau(e^{iuH_n(t)} Z_i e^{-iuH_n(t)} Z_i).
+\]
+
+\begin{theorem}[Boundary conditions]\label{trace:th:branches}
+For positive numbers $v_j$ and every specified $n,t$,
+\begin{equation}\label{trace:branchrow}
+        \E\sup_{u\in\R}(1-C_{n,t}(u))
+         \le 2\left(\sum_{j=i}^n v_j\right)
+               \left(\sum_{j=i}^n R_j/v_j\right).
+\end{equation}
+For finite $\mathcal B_j$ and summable $v_j$ the common bound is
+\begin{equation}\label{trace:branchmax}
+     \E\sup_{n\ge i,\,t\in\mathcal B_n,\,u\in\R}(1-C_{n,t}(u))
+       \le 2\left(\sum_{j\ge i}v_j\right)
+               \left(\sum_{j\ge i}|\mathcal B_j|R_j/v_j\right).
+\end{equation}
+In particular, if $|\mathcal B_j|R_j\le K v_j^2$, the right side is at most $2K(\sum_{j\ge i}v_j)^2$.
+\end{theorem}
+
+\begin{proof}
+At each index let $d_{j,t}$ be the least $\nm{\cdot}_2$-distance from $Z_i$ to $f(H_j(t))$ over $[-1,1]$-valued functions of Lipschitz constant $2/w_j$ or less.
+A minimum is attained by compactness of the allowed values on the finite spectrum, using linear interpolation.
+It is measurable, for example by the continuity of the distance in the matrix.
+Indeed for Hermitian $A,B$ the spectral expansions in their two bases give
+$\nm{f(A)-f(B)}_2\le(2/w_j)\nm{A-B}_2$.
+
+Put $V_j=\sum_{l=i}^j v_l$ and $L_{j,t}=d_{j,t}^2/V_j$.
+At $j=i$ use the scalar version of \eqref{trace:predictstep} with target the measured sign.
+At each subsequent step take the minimizing function in each predecessor in the same interpolation argument.
+The old squared error is the mean of the predecessor squared errors.
+If $a$ is the norm of the new interpolation error, then $\E a^2\le R_j$, and
+\[
+ d_{j,t}\le \left(\frac{1}{d_j}\sum_s d_{j-1,\theta_j(t,s)}^2\right)^{1/2}+a ,
+\]
+where $d_j$ without a second subscript denotes the site dimension.
+One can use measurable minimizers, or take a sequence of measurable near-minimizers from a countable dense class for uniform convergence on compact intervals and pass to the limit.
+The inequality $(x+a)^2/(V+v)\le x^2/V+a^2/v$ gives
+\begin{equation}\label{trace:jump}
+ \E J_{j,t}\le R_j/v_j,\qquad
+ J_{j,t}=\left(L_{j,t}-\frac1{d_j}\sum_s L_{j-1,\theta_j(t,s)}\right)_+ ,
+\end{equation}
+with $J_{i,t}=L_{i,t}$.
+The supremum of $1-C_{n,t}$ is at most $2d_{n,t}^2$ by comparison with the invariant predictor.
+Iteration in expectation gives \eqref{trace:branchrow}.
+For the common estimate use the samplewise bound
+$L_{n,t}\le\sum_{j=i}^n\sum_{a\in\mathcal B_j}J_{j,a}$, since each predecessor mean is bounded by the largest predecessor.
+This proves \eqref{trace:branchmax}.
+\end{proof}
+
+For a fixed range $R$ of dependence on later spins, a boundary condition can simply record the next $R$ spins or the end of the chain if it comes earlier.
+These indices have bounded cardinality for bounded site dimension.
+The entries at each step for an end marker use just the interactions retained in that chain.
+Thus for \eqref{trace:ising} with bounded conditional densities and $\E(|g_j|^2+|f_j|^2)\le C\alpha^{2j}$, the expected supremum of the autocorrelation deficit over open lengths $n\ge i$ and all times is at most $C'(\sqrt2\alpha)^i$ when $\sqrt2\alpha<1$.
+Use $v_j=(\sqrt2\alpha)^{j/2}$.
+In the infinite system the same estimate follows from \eqref{trace:pricee} and \eqref{trace:h} for $(i-1,i]$.
+
+
+\subsection{Every diagonal observable on a bounded number of sites}
+
+A bound on the expected deficit at a late site gives little information about a spin close to the initial system.
+We now obtain a positive lower bound for every spin and for all the products on a prescribed number of sites, including their linear combinations.
+We use powers of a nearly conserved energy to separate the local diagonal observables.
+
+Consider two-state sites, with $x_{j,\pm}=\pm h_j$.
+The initial space is still arbitrary.
+Use a fixed integer $R\ge0$ and let the index after site $j$ be a string of $R$ subsequent signs, or any shorter string ending at the boundary.
+The predecessor map prepends the current sign and keeps at most $R$ signs.
+Use \eqref{trace:hier} for each such index with the corresponding predecessor map.
+For the infinite system use the full strings of length $R$.
+In particular the choice of empty string at the last site implements open chains if the coefficients at the end omit terms reaching beyond the chain.
+
+Assume $|h_j|\le M$, and that given all the other fields the law of $h_j$ assigns intervals of length $u$ mass at most $\rho u^\beta$.
+Assume the other data in \eqref{trace:hier} are deterministic, $\sup_{j,s,y}|c_{j,s}(y)|<\infty$ and
+\[
+         \sup_y\nm{W_j(y)}_2\le C\alpha^j,\qquad
+                      0<\alpha<2^{1/2-1/\beta},
+\]
+including all end choices.
+
+\begin{theorem}[Uniform positive memory on finite sets]\label{trace:th:positive}
+Almost surely, for every integer $k\ge1$ there is $c_k>0$ such that in all the finite systems with all the indicated boundary conditions, and in the infinite system,
+\begin{equation}\label{trace:positive}
+  \lim_{T\to\infty}\frac1T\int_0^T \tau(X^*\alpha_t(X))\,dt
+                   \ \ge\ c_k\,\nm X_2^2
+\end{equation}
+for every diagonal $X$ supported on at most $k$ of the added spins.
+The sites can be arbitrarily far apart.
+The constant may depend on the sample and $k$.
+For the energy $A_m$ consisting of the initial matrix and the terms in \eqref{trace:hier} through $m$, with all their controls on the subsequent sites retained, almost surely
+\begin{equation}\label{trace:energy}
+    \sup_{n\ge m,\,\text{boundaries},\,t\in\R}
+            \nm{\alpha_t(A_m)-A_m}_2\le C_\omega e^{-a m}
+\end{equation}
+for some deterministic $a>0$, including the infinite system.
+In \eqref{trace:positive} and \eqref{trace:energy} the notation for the dynamics refers to the system being tested.
+\end{theorem}
+
+\begin{proof}
+Let $\Delta_j$ be the supremum of $\nm{\alpha_t(Z_j)-Z_j}_2$ over times, all lengths containing $j$, all boundaries and the infinite system.
+Theorem~\ref{trace:th:branches} and \eqref{trace:pricee} give
+$\E\Delta_j^2\le C r^j$, where $r=2^{1-\beta/2}\alpha^\beta<1$.
+Indeed take $v_l=r^{l/2}$ and $w_l=(\alpha/\sqrt2)^l$.
+Thus $\Delta_j\le C_\omega e^{-a j}$ almost surely for some $a>0$ by Markov's inequality and Borel--Cantelli.
+A product of signs has motion bounded by the sum of those of its factors, using the telescoping identity.
+Any diagonal term $c_j$ in \eqref{trace:hier} acts on at most $R+1$ successive spins starting at $j$.
+Its expansion in products of signs has at most $2^{R+1}$ terms with bounded coefficients.
+Also a controlled $W_j$ has $\nm{W_j}_2\le C\alpha^j$ by averaging over its controls.
+In finite volume the total energy is conserved.
+The sum of the motions of the terms with $j>m$ is at most $C_\omega e^{-a m}$ after decreasing $a$ if necessary.
+This gives \eqref{trace:energy}.
+For the infinite system one can take the finite stages with all exterior strings retained, integrate over them, and pass to the limit at every time by \eqref{trace:duh}.
+For $n\ge m+R$, $A_m$ is the same local matrix in every system.
+Moreover
+\begin{equation}\label{trace:power}
+ \nm{A_m}\le C(m+1),\qquad
+ \nm{\alpha_t(A_m^l)-A_m^l}_2
+          \le l\,[C(m+1)]^{l-1} C_\omega e^{-am}\quad(l\ge1).
+\end{equation}
+For the first bound note that each controlled term $W_j$ has operator norm at most $C\sqrt{D_j}\alpha^j$ since this holds in every control block and $\sqrt2\alpha<1$.
+
+Fix a finite set $F$ of added sites and let $d=2^{|F|}$.
+Use the normalized diagonal basis elements $E_s=\sqrt d\,p_s$ for the strings on $F$.
+For $m\ge\max F$ in the infinite system form the square matrix
+\[
+          L_m(l,s)=\tau(E_s A_m^l),\qquad 0\le l<d .
+\]
+For $F=\varnothing$ take the one by one identity.
+Otherwise $\det L_m$ is a polynomial in the fields at $F$, of total degree at most $b=d(d-1)/2$.
+Its homogeneous part of degree $b$ is the determinant with entries
+\[
+                  d^{-1/2}\left(\sum_{i\in F}s_i h_i\right)^l .
+\]
+This is a nonzero Vandermonde polynomial.
+In particular at least one coefficient is a fixed nonzero number independent of $m$ and the outside fields.
+The same calculation applies with $A_m$ replaced by the entire Hamiltonian of any finite system containing $F$.
+
+Here is the probability estimate that we need for this polynomial.
+For degree at most $b\ge1$ in $p$ bounded variables, a fixed coefficient of modulus at least $c>0$ implies
+\begin{equation}\label{trace:poly}
+       \Prob\{|\text{polynomial}|\le u\}\le C u^{\beta/(bp)}
+                       \qquad (0<u<1)
+\end{equation}
+under the conditional concentration assumption, with a constant depending on $b,p,c,M,\rho,\beta$.
+In one variable, $b+1$ points of the sublevel set at mutual distances at least $s$ would bound every coefficient by $C_{b,M}u s^{-b}$ by Lagrange interpolation.
+Taking $s=(2C_{b,M}u/c)^{1/b}$ therefore gives a cover by at most $b$ intervals of length $2s$.
+For $p>1$ take the coefficient of the specified power in the first variable.
+Use induction to exclude modulus below $u^{(p-1)/p}$ for this coefficient, and apply the one-variable estimate conditionally on the remaining variables.
+The estimate is uniform for fixed values of the fields outside the $p$ variables since each coordinate bound is conditional on all the others.
+This proves \eqref{trace:poly}.
+
+For each finite system the matrix built with its full Hamiltonian is thus invertible almost surely, simultaneously for the countably many choices.
+Since the powers of that Hamiltonian are invariant, the invariant projection is injective on the diagonal observables supported on $F$.
+For the matrices $L_m$, \eqref{trace:poly} and Borel--Cantelli give $|\det L_m|\ge e^{-am/4}$ for all large $m$ almost surely.
+By the polynomial norm bound in \eqref{trace:power}, the smallest singular value of $L_m$ is then at least $e^{-am/2}$ for all large $m$.
+We impose this assertion for all fixed finite $F$ at once.
+
+It remains to make the lower bound uniform as the set of sites varies.
+Otherwise there are normalized observables $X$ in a sequence of systems for which $\nm{PX}_2\to0$, writing $P$ for the corresponding invariant projection.
+We may take the lengths tending to infinity, including length infinity, by finite-dimensional injectivity and compactness at bounded lengths.
+By passing to a subsequence of the ordered lists of at most $k$ sites we may write each list as a fixed set $F$ followed by a set $G$ whose sites tend to infinity.
+Either set may be empty.
+Expand
+\[
+                X=\sum_{B\subseteq G} X_B Z_B,\qquad
+         Z_B=\prod_{j\in B} Z_j,\qquad
+                  \sum_B\nm{X_B}_2^2=1 ,
+\]
+where $X_B$ is diagonal on $F$.
+Choose $B$ with $\nm{X_B}_2\ge 2^{-k/2}$.
+Fix a sufficiently large $m$ for $F$, and then take the list sufficiently far along that the length is at least $m+R$ and every site of $G$ exceeds $m+R$.
+For some $0\le l<d$,
+\[
+       |\tau(X^* A_m^l Z_B)|=|\tau(X_B^* A_m^l)|
+                  \ge d^{-1/2} 2^{-k/2}e^{-am/2}.
+\]
+On the other hand $\nm{(1-P)(A_m^l Z_B)}_2$ is bounded by the supremum of its motion, hence by
+$C_{\omega,k}(1+m)^d e^{-am}$ using \eqref{trace:power} and the bound on $\Delta_j$.
+Choose $m$ large enough that this is less than half the displayed lower bound.
+Cauchy--Schwarz now bounds $\nm{PX}_2$ below by half that lower bound divided by $\max(1,[C(m+1)]^{d-1})$.
+This contradicts the choice of the sequence and proves \eqref{trace:positive}.
+\end{proof}
+
+In \eqref{trace:energy} the convention about the diagonal terms crossing the cut matters.
+The terms are assigned to their leftmost sites.
+In \eqref{trace:positive} it matters that one tests local diagonal observables.
+For example a nonzero commutator with the Hamiltonian can have zero invariant projection.
+
+\section{Time scales and sets of frequencies}\label{trace:sec:frequency}
+
+The next result uses the square of the coupling for bounded densities, even in the absence of a theorem about the minimum spacing.
+Two ingredients are needed.
+Averaging over a newly added field controls how long a truncated evolution remains accurate.
+The prediction of a whole string reduces the number of frequency differences needed at that resolution.
+
+Use \eqref{trace:hier}--\eqref{trace:moment} with $D_j\le C q^j$, $\sup_j\rho_j<\infty$, $B_j\le C\alpha^{2j}$, $q>1$ and $0<\alpha<q^{1/2-1/\beta}$.
+Define
+\begin{equation}\label{trace:L}
+     L=\frac{2\log(1/\alpha)}{2-\beta},\qquad
+     l_0=\log(\sqrt q/\alpha)<L .
+\end{equation}
+For $X\in L^2(\tau)$ let $\nu_X$ be the positive finite measure with Fourier transform $\ip{X}{\alpha_t(X)}$, using $e^{it\lambda}$.
+
+\begin{theorem}[Propagation and spectral type]\label{trace:th:frequency}
+For every $0<l<L$, almost surely, for all $n\ge1$,
+\begin{equation}\label{trace:cone}
+  \sup_{\substack{X\in\A_n,\ \nm X\le1\\ |t|\le e^{ln}}}
+        \nm{\alpha_t(X)-\alpha_t^{[n]}(X)}_2
+                       \le C_{\omega,l}e^{-c_l n},\qquad c_l>0 .
+\end{equation}
+If $H_n$ up to addition of a scalar depends on at most the next $R$ spins, then for $X$ supported through $n$ the comparison observable on the right is supported through $n+R$.
+In particular for every contraction $Y$ supported farther away we have
+$\nm{[\alpha_t(X),Y]}_2\le2C_{\omega,l}e^{-c_l n}$ on this time interval.
+
+Under the same fixed-range condition there exists almost surely one Borel set carrying all $\nu_X$, of Hausdorff dimension at most
+\begin{equation}\label{trace:dimension}
+                      \frac{\log q}{L}<\beta .
+\end{equation}
+More generally suppose $H_n(y)$ up to a scalar assumes at most $K_n$ values as $y$ varies, outside null sets, where $\limsup n^{-1}\log K_n\le h$ almost surely.
+Then the dimension bound is $(\log q+h)/L$.
+The same conclusion holds if, up to a scalar depending on $y$, the matrices can be approximated by such families in the integrated $\nm{\cdot}_2$ norm with error at most $C_{\omega,l}e^{-ln}$ for every $l<L$.
+The approximating families may depend on $l$.
+\end{theorem}
+
+The dimension bound with $h=0$ applies also to frequency measures of observables in every normal stationary state on $\M$.
+Indeed a state with invariant density $D$ has correlations represented by the vectors $X D^{1/2}\in L^2(\tau)$ for bounded $X$.
+Alternatively apply the result first to bounded spectral truncations of $D$, then use $L^2$ convergence of their square roots.
+The theorem allows atoms.
+
+\begin{proof}
+For $T\ge1$ write
+\[
+       b_j(T)=\sup_{|t|\le T}\nm{e^{it H_j}-e^{it H_j^0}}_2 ,
+\]
+with the exterior integral included in the norm.
+In the two eigenbases the squared norm is an average, with weights given by squared overlaps, of $|e^{it(u-a)}-1|^2$.
+For the entire time interval this integrand is bounded by $8 k_{1/T}(u-a)$.
+Lemma~\ref{trace:lem:field} gives
+\begin{equation}\label{trace:dynamiccost}
+          \E b_j(T)^2\le8 C_\beta\rho_j B_j T^{2-\beta}.
+\end{equation}
+On $\A_{j-1}$ the norm of the change in evolution of any contraction is at most $2 b_j(T)$.
+Consequently the left side of \eqref{trace:cone} is at most $2\sum_{j>n} b_j(e^{ln})$, with expectation bounded by $C e^{-[(2-\beta)(L-l)/2]n}$.
+This gives \eqref{trace:cone} by Markov's inequality and Borel--Cantelli.
+The support and commutator assertions follow immediately.
+
+\subsection*{Counting the relevant transitions}
+
+Fix $l_0<l<l'<L$.
+For each $n$ take the stated approximation $\widetilde H_n$ with exponent $l'$, or use the exact matrices.
+Since scalars do not affect evolution we omit them from $\widetilde H_n$.
+They are included as translations of the arguments of the functions in \eqref{trace:predict} when comparing spectral predictions.
+Duhamel's estimate shows that \eqref{trace:cone} with exponent $l$ still holds with evolution by $\widetilde H_n$, after reducing $c_l$.
+
+Put $m=\lfloor\sqrt n\rfloor$ and measure $(m,n]$.
+For each of the at most $K_n$ different matrices choose one orthonormal eigenbasis $(v_i)$.
+For each vector let $z_{ib}=\ip{v_i}{p_b v_i}$.
+Define
+\[
+      \delta_n(y)=D_n^{-1}\sum_i\big(1-\sum_b z_{ib}^2\big).
+\]
+The quantity $\delta_n(y)$ is bounded by the squared error of any vector of scalar spectral predictors for the $p_b$ in this basis.
+Indeed $z_{ib}$ minimizes the squared distance from $p_b v_i$ to a scalar multiple of $v_i$.
+For the vector $F$ of predictors in \eqref{trace:predict} one has
+\[
+    \sum_b\nm{F_b(A)-F_b(B)}_2^2\le
+                    (2/w_n)^2\nm{A-B}_2^2
+\]
+by expanding in the two spectral bases and applying the vector Lipschitz bound.
+Use $w_n=e^{-l_0 n}$.
+By \eqref{trace:predict} the expected integrated squared error at $H_n$ is at most $C r^m$ with $r<1$ from \eqref{trace:threshold}.
+The additional squared error at the approximation, allowing the scalar translation, is bounded by $C_{\omega,l'}e^{-2(l'-l_0)n}$.
+It follows that almost surely
+\begin{equation}\label{trace:defsum}
+           \sum_n\int\delta_n(y)\,d\mu(y)<\infty .
+\end{equation}
+Only the errors of the original predictors are averaged over disorder here.
+The comparison with any chosen approximations then holds sample by sample.
+
+Give a vector label $b$ if $z_{ib}>1/2$, and discard the vector if there is no such label.
+Let $Q_b$ project onto the vectors given label $b$.
+There are at most $2D_m$ per label since $\sum_i z_{ib}=D_m$.
+Also
+\[
+             \sum_b\nm{p_b-Q_b}_2^2\le 2\delta_n(y).
+\]
+Indeed on a retained column the sum of squared errors is $2(1-\max_b z_{ib})$ and on a discarded column it is one.
+Both are at most $2(1-\sum_b z_{ib}^2)$.
+For any contraction $X$ supported through $m$,
+\[
+       \nm{X-\sum_b Q_b X Q_b}_2^2\le 8\delta_n(y).
+\]
+To see this, start with $X=\sum_b p_b X p_b$ and change first the left projections and then the right ones, using orthogonality on the unchanged side in each sum.
+Thus only pairs of vectors with the same retained label are needed, up to this squared error.
+Let $S_n$ be the union, for all the different matrices, of the corresponding energy differences.
+Then
+\begin{equation}\label{trace:freqcount}
+              |S_n|\le 2 K_n D_n D_m .
+\end{equation}
+For evolution by $\widetilde H_n$ the spectral weight of $X$ outside $S_n$ is at most $8\int\delta_n(y)\,d\mu(y)$, since on each exterior string its frequency weights are squared matrix elements divided by $D_n$.
+This set $S_n$ works for every such $X$.
+
+\subsection*{Transferring a frequency cover by a time window}
+
+Fix $0<l''<l$ and take $T=e^{ln}$.
+Choose a smooth function $\phi$ supported on $[-1,1]$ with $\nm\phi_{L^2}=1$.
+For a unitary evolution $U_t$ on a Hilbert space, the squared norm of the unitary Fourier transform of
+\[
+                    T^{-1/2}\phi(t/T) U_t X
+\]
+is the convolution of the spectral measure of $X$ with the probability density $T|\widehat\phi(T\lambda)|^2$.
+This follows by spectral calculus, using the Fourier transform with phase $e^{-it\lambda}$.
+For two evolutions the $L^1$ distance between the resulting densities is at most twice $\nm X_2$ times the supremum of the Hilbert space distance between the two evolved vectors on $[-T,T]$, by Plancherel and Cauchy--Schwarz.
+This comparison also applies when one evolution is defined only on a closed subspace containing $X$.
+
+Let $G_n$ be the $2e^{-l''n}$-neighborhood of $S_n$.
+Convolution moves mass by more than $e^{-l''n}$ with probability at most $C e^{-c n}$ by rapid decay of $\widehat\phi$.
+Testing the smoothed measures outside the $e^{-l''n}$-neighborhood, \eqref{trace:cone} and \eqref{trace:defsum} give
+$\sum_{n\ge n(X)}\nu_X(\R\setminus G_n)<\infty$ for every local contraction $X$.
+Thus $\liminf_n G_n$ carries every such measure.
+The spectral projection of its complement vanishes on a dense set and hence is zero.
+By \eqref{trace:freqcount} the Hausdorff dimension of this set is at most $(\log q+h)/l''$, since $\log D_m=o(n)$.
+Take a countable intersection for $l''\uparrow L$, choosing $l,l'$ between $l''$ and $L$ with $l>l_0$ at each step.
+For fixed range take $K_n\le D_{n+R}/D_n$.
+In that case \eqref{trace:freqcount} is bounded by $2D_{n+R} D_m$ even when the individual site dimensions are unbounded, giving \eqref{trace:dimension}.
+\end{proof}

@@ -1,5 +1,6 @@
 import Kpz.Rows.Finite.Hamiltonian
-import Kpz.Rows.Absorb
+import Kpz.Rows.SymGate
+import Kpz.Rows.NormProjection
 import Kpz.Rows.Bridge
 
 /-!
@@ -61,14 +62,14 @@ lemma emb_mem_of_comm {Λ : Set ℤ} (b : ℤ) {L : ℕ} (Y : Matrix (Cfg d L) (
   · obtain ⟨v, rfl⟩ := suppIn_iff_exists.1 hs
     rw [emb_apply_wd]
     obtain ⟨x, hx, hxΛ⟩ : ∃ x ∈ (wd b v).support, x ∉ Λ := by
-      by_contra hc; push_neg at hc; exact hw fun x hx => hc x (Finset.mem_coe.1 hx)
+      by_contra hc; push Not at hc; exact hw fun x hx => hc x (Finset.mem_coe.1 hx)
     have hxb := wd_supp b v (Finset.mem_coe.2 hx)
-    simp only [Iv, Set.mem_setOf_eq] at hxb
+    simp only [Iv, Set.mem_ofPred_eq] at hxb
     have hxi : x = b + (((⟨(x - b).toNat, by omega⟩ : Fin L) : ℕ) : ℤ) := by simp; omega
     have hvi : v ⟨(x - b).toNat, by omega⟩ ≠ 0 := by
       rw [Finsupp.mem_support_iff, hxi, wd_apply_add] at hx; exact hx
     have hc := h ⟨(x - b).toNat, by omega⟩ (hxi ▸ hxΛ)
-    rw [← (siteMU _).ptr_of_comm hc, cf_ptr, if_neg hvi]
+    rw [← (siteMU _).ptr_of_comm hc, cf_ptr, ite_eq_right hvi]
   · exact emb_apply_out b Y hs
 
 lemma emb_sub (b : ℤ) {L : ℕ} (Y Y' : Matrix (Cfg d L) (Cfg d L) ℂ) :

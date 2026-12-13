@@ -1,0 +1,537 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\conn}{\longleftrightarrow}
+\newcommand{\sq}{\mathrm{sq}}
+\newcommand{\qu}{\mathrm{qu}}
+\newcommand{\wt}{\mathrm{w}}
+\newcommand{\fr}{\mathrm{f}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\avg}[2]{(#1,#2)_{\mathrm{col}}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sinhc}{\operatorname{sinhc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ang}{\gamma}
+\newcommand{\En}{\mathcal E}
+\newcommand{\Spect}{\mathcal S}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\KK}{\mathsf K}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\PE}{\mathsf P}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\LS}{\mathsf L}
+\newcommand{\PS}{\mathsf S}
+\newcommand{\Tcal}{\mathcal T}
+
+\begin{abstract}
+How negative can an energy measurement on part of a quantum chain be after subtracting the ground energy per site? For a class of reflection-positive interactions with arbitrary local spin we bound the deficit by a Dirichlet sum of the square root of the weight. This controls the energy modes and their integrals against smooth functions of time. For the critical Potts chains with two, three or four colours we also estimate the energy excited by a mode acting at a single time. For three colours we give the consequence of the spin transformation law for several measurements on a thermal cylinder.
+\end{abstract}
+
+\section{Energy measurements with a spatial weight}
+
+A measurement of energy restricted to a region can give a negative answer even after subtracting the ground energy per site. We bound how negative it can be in terms of the variation of the square root of the weight. The comparison uses only reflection positivity across the bonds. It gives polynomial energy bounds for the stress modes independently of integrability, the spectral gap and the size of the spin.
+
+Take an even number $N$ of sites with the same finite local Hilbert space. Let $D,A_1,\ldots,A_b$ be self-adjoint single-site matrices and write $A_{\mu,j}$ for $A_\mu$ acting on site $j$ if $j$ is even, and its complex conjugate there if $j$ is odd. Use the same convention for $D_j$. Independent choices of bases are allowed, so a fixed antiunitary can identify the two types of site. Define the bond and energy density by
+\[
+ B_j=\sum_{\mu=1}^b A_{\mu,j} A_{\mu,j+1},
+ \qquad e_j=D_j-\tfrac12(B_{j-1}+B_j),
+ \qquad H_N=\sum_{j\in\Z/N}e_j .
+\]
+This includes complex and noncommuting local matrices. Equivalently the couplings across a bond may be a real positive semidefinite matrix in a self-adjoint basis and its reflected basis. Factor the matrix to get the displayed sum. Write $E_N=\min\operatorname{spec} H_N$, and $c_B$ for a nonnegative upper bound on the largest eigenvalue of $B_j$.
+
+\begin{theorem}\label{W:thm:energy}
+For all real $f_j\ge0$ put
+\[
+ H^\times(f)=\sum_j f_j D_j-\sum_j\sqrt{f_j f_{j+1}} B_j.
+\]
+At every inverse temperature $\beta>0$ one has
+\begin{equation}\label{W:eq:chess}
+  \tr e^{-\beta H^\times(f)}
+      \le \prod_j\big(\tr e^{-\beta f_j H_N}\big)^{1/N}.
+\end{equation}
+Consequently, as operators,
+\begin{align}
+ H^\times(f)&\ge \frac{E_N}{N}\sum_j f_j,\label{W:eq:cross}\\
+ \sum_j f_j(e_j-E_N/N)&\ge
+          -\frac{c_B}{2}\sum_j(\sqrt{f_{j+1}}-\sqrt{f_j})^2.
+                                                    \label{W:eq:energy}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Use the time-ordered expansion in the bonds, leaving the single-site Hamiltonians in the unperturbed evolution. The histories of one bond form a measure space $\mathcal X$ consisting of an empty history of mass one and the disjoint union for $m\ge1$ of
+\[
+   \{0<t_1<\cdots<t_m<\beta\}\times \{1,\ldots,b\}^m
+\]
+with Lebesgue and counting measures. A site sees the histories $x,y$ of its two adjacent bonds. Order their union by time, writing its events as $(s_i,\mu_i)$ for $1\le i\le m$. Coincident positive-length histories can be ignored on the null set of ties. For $a\ge0$ define
+\[
+ K_a(x,y)=a^{m/2}\tr\!\left[
+     e^{-a(\beta-s_m)D} A_{\mu_m}
+     e^{-a(s_m-s_{m-1})D}\cdots A_{\mu_1} e^{-as_1 D}
+                                  \right] ,
+\]
+with the empty value $\tr e^{-\beta aD}$. This kernel is symmetric as a function of its two histories. The corresponding operator on $L^2(\mathcal X)$ is Hilbert--Schmidt since the integrand is bounded by
+\[
+  (\dim\mathcal H_{\rm site}) e^{\beta a\|D\|}
+        (\sqrt a \max_\mu\|A_\mu\|)^m
+\]
+and the measures give factorial denominators in the two lengths.
+
+The trace of the time-ordered series is precisely
+\[
+    \tr\big(K_{f_0}K_{f_1}^* K_{f_2}K_{f_3}^*\cdots
+                         K_{f_{N-2}} K_{f_{N-1}}^*\big).
+\]
+Indeed every total ordering of all bond events occurs once in the integral over the bond histories. Each factor $\sqrt{f_jf_{j+1}}$ splits between its two endpoints, and the trace at an odd site gives the complex conjugate kernel, which by symmetry is the adjoint. The same factorial bounds justify the rearrangement. For constant $f_j=a$ the trace equals $\|K_a\|_{\mathcal S_N}^N$, the $N$th power of the Schatten norm. H\"older's inequality for the $N$ operators now gives \eqref{W:eq:chess}. Take logarithms, divide by $-\beta$ and send $\beta$ to infinity to get \eqref{W:eq:cross}. The exact identity
+\[
+  \sum_j f_j e_j =
+      H^\times(f)-\tfrac12\sum_j
+                  (\sqrt{f_{j+1}}-\sqrt{f_j})^2 B_j
+\]
+proves \eqref{W:eq:energy}.
+\end{proof}
+
+For a translation-invariant finite-range interaction one can also take sites to be blocks of $m$ consecutive spins, on rings of length $N$ divisible by $2m$. Suppose that the Hamiltonian in these blocks has the displayed form, including a possible spatial reflection inside the odd blocks. For every block origin $j$ denote the corresponding block density by $e^{[m]}_j$. Then $\widetilde e_j=e^{[m]}_j/m$ is a local density of the original Hamiltonian. Apply \eqref{W:eq:energy} to each of the $m$ translates of the block division and average. This proves \eqref{W:eq:energy} for $\widetilde e_j$ and all microscopic profiles with $c_B$ replaced by $m c_B$, because
+\[
+ \frac1m\sum_j(\sqrt{f_{j+m}}-\sqrt{f_j})^2
+              \le m\sum_j(\sqrt{f_{j+1}}-\sqrt{f_j})^2 .
+\]
+The required reflection positivity is the one across block boundaries. No positivity of the interactions wholly inside a block is needed.
+
+\subsection{The Potts density}
+
+For the critical $q$-state Potts chain put
+\[
+   P_j=q\one_{\{c_j=c_{j+1}\}},\qquad J_j=q|+\rangle_j\langle+|,
+ \qquad U_j=J_j+\tfrac12(P_{j-1}+P_j),\qquad e_j=2-U_j .
+\]
+Here $|+\rangle$ is the uniform unit vector. Use $D_j=1-J_j$ and $B_j=P_j-1$. An orthonormal basis of centred real functions of one colour, for the uniform probability measure, gives exactly the matrices $A_\mu$ by diagonal multiplication. Thus $c_B=q-1$ works in \eqref{W:eq:energy}.
+
+In this example both inequalities hold also for odd $N\ge3$. Indeed $K_a$ is positive semidefinite. To verify this directly expand the single-site evolution in $aJ$, retaining the constant $a$ in the exponential. In the colour basis this gives a finite positive measure on periodic piecewise constant colour paths $c(t)$, since the entries of $J$ are nonnegative. For a history $x$ write
+\[
+          g_x(c)=\prod_{(t,\mu)\in x}\sqrt a\,A_\mu(c(t)).
+\]
+All inserted matrices $A_\mu$ are diagonal and real. Thus $K_a(x,y)$ is the integral of $g_x(c)g_y(c)$ with the same path measure, a Gram kernel. For odd $N$ the constant-profile trace therefore still equals $\|K_a\|_{\mathcal S_N}^N$. The argument applies equally to a real diagonal bond decomposition and a single-site Hamiltonian with nonpositive off-diagonal entries in that basis.
+
+
+\subsection{Static susceptibilities}
+
+There is a useful refinement when only matrix elements out of a ground state are needed. Write $H^0=H_N-E_N$ and use zero for its inverse on its kernel. For real $g$ put $Q(g)=\sum_j g_j(e_j-E_N/N)$. If $\Omega$ is any unit ground vector, \eqref{W:eq:cross} with $f=1+s g$ gives
+\begin{equation}\label{W:eq:ground}
+  Q(g)\Omega\perp\ker H^0,\qquad
+  \|(H^0)^{-1/2}Q(g)\Omega\|^2
+       \le \tfrac18\sum_j \langle B_j\rangle_\Omega
+                                    (g_{j+1}-g_j)^2.
+\end{equation}
+Indeed the positive operator after subtraction is
+\[
+ H^0+s Q(g)+\tfrac{s^2}{8}\sum_j(g_{j+1}-g_j)^2 B_j+O(s^3).
+\]
+Testing both signs of $s$ on the kernel and polarizing gives the orthogonality. Test next on $\Omega-s(H^0)^{-1}Q(g)\Omega$ and keep the quadratic coefficient.
+
+For a thermal state put $Q_\beta(g)=Q(g)-\langle Q(g)\rangle_\beta$. Differentiating the logarithm of \eqref{W:eq:chess} twice at its equality point $f=1$, in the direction $g$, gives
+\begin{equation}\label{W:eq:thermal}
+ \int_0^\beta\!\!
+ \left\langle e^{tH_N}Q_\beta(g)e^{-tH_N}Q_\beta(g)\right\rangle_\beta
+                 \dd t
+ \le \frac{\beta}{N}\operatorname{Var}_\beta(H_N)\sum_jg_j^2+
+       \tfrac14\sum_j\langle B_j\rangle_\beta(g_{j+1}-g_j)^2 .
+\end{equation}
+In fact the first derivative of $H^\times(1+s g)$ is $\sum g_j e_j$, and its second derivative is the last operator on the right of \eqref{W:eq:thermal}. The two derivatives of the exponential under the trace give the displayed imaginary-time integral times $\beta$, minus $\beta$ times that second derivative in expectation.
+
+\section{Fourier modes and real-time smoothing}
+
+Fix a velocity $v>0$ for units and put
+\[
+  h_N=\frac{N}{2\pi v}(H_N-E_N),\qquad
+  \EE_{n}^{(N)}=\frac{N}{2\pi v}\sum_{j=0}^{N-1}
+      e^{2\pi i n j/N}(e_j-E_N/N),\qquad n\in\Z.
+\]
+Thus $\EE_{0}^{(N)}=h_N$ and $(\EE_{n}^{(N)})^*=\EE_{-n}^{(N)}$. All estimates that follow use just \eqref{W:eq:energy}, with any uniform constant there.
+
+\begin{corollary}\label{W:cor:form}
+For $t>0$ and every $N$,
+\begin{equation}\label{W:eq:form}
+ \|(h_N+t)^{-1/2}\EE_{n}^{(N)}(h_N+t)^{-1/2}\|
+        \le C(1+|n|/\sqrt t).
+\end{equation}
+Consequently, with $P_{\le R}=\one_{\{h_N\le R\}}$ and $R\ge1$,
+\begin{align}
+ \|P_{\le R}\EE_{n}^{(N)}P_{\le R}\|
+     &\le C(R+|n|\sqrt R),\label{W:eq:low}\\
+ \|e^{-u h_N}\EE_{n}^{(N)}e^{-u h_N}\|
+     &\le C(u^{-1}+|n|u^{-1/2})\qquad(0<u\le1).\label{W:eq:heat}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+Take $f=1\pm s g$ with $0<s\le1/2$ and $g_j$ either the sine or the cosine at frequency $n$. Its square root has squared differences summing to at most $C s^2 n^2/N$. Each of the two self-adjoint parts $L$ of $\EE_{n}^{(N)}$ therefore satisfies
+\[
+          -s^{-1}h_N-Cs n^2\le L\le s^{-1}h_N+Cs n^2.
+\]
+Take $s=\min(1/2,\sqrt t/(1+|n|))$ when $t\ge1$. For $t<1$ take $s=\min(1/2,\sqrt t/|n|)$ if $n\ne0$ and use the exact zero mode otherwise. This proves \eqref{W:eq:form}. Use $t=R$ and $t=1/u$ for the two consequences.
+\end{proof}
+
+A form bound allows the point in time to be smeared before taking a limit. This removes any need for a bound on the total number of high-energy states. Write $Q_N=1+h_N$. For a smooth function $\varphi$ on the spatial circle times $\R$, rapidly decreasing with all derivatives in its real argument $r$, let $\varphi_n(r)$ be its spatial Fourier coefficients in the convention $\varphi(\theta,r)=\sum_n\varphi_n(r)e^{in\theta}$. Define
+\[
+  \EE^{(N)}(\varphi)=\sum_{n\in\Z}\int_\R \varphi_n(r)
+                     e^{irh_N}\EE_{n}^{(N)}e^{-irh_N}\dd r.
+\]
+For a real test this is self-adjoint.
+
+\begin{theorem}\label{W:thm:smooth}
+Uniformly on every bounded set of such tests, and for each real $s$,
+\begin{equation}\label{W:eq:time}
+     \|Q_N^s \EE^{(N)}(\varphi)Q_N^{-s-1}\|
+       +\|[Q_N^s,\EE^{(N)}(\varphi)]Q_N^{-s}\|\le C_s .
+\end{equation}
+Suppose along a sequence the spectra of $h_N$ have locally finite limits including multiplicities, and the matrix elements of every fixed mode converge on bounded energy intervals in compatible eigenbases. Then the smoothed fields converge on the span of the limiting eigenvectors, with all energy moments. The same holds for every fixed product. For real tests the unitary evolutions generated by the smoothed fields also converge strongly, locally uniformly in their evolution parameter.
+\end{theorem}
+
+Here compatible eigenbases mean that each limiting eigenvector has a representative in the approximating bases with converging energy, exhausting the spectrum below any fixed cutoff off the limiting levels. One may use isometric embeddings into a larger Hilbert space to compare these bases, assigning any unused vectors to orthogonal directions. In the statement about moments the convergence compares the actions after applying $Q_N^s$ and its limiting counterpart. Extraction of such matrix elements is automatic after subselection if the counts converge, by \eqref{W:eq:low}.
+
+\begin{proof}
+Let $P_m$ be the spectral projection of $Q_N$ on $[m,m+1)$ for integers $m\ge1$. For every $b$ we have
+\begin{equation}\label{W:eq:blocks}
+ \|P_m \EE^{(N)}(\varphi)P_l\|
+      \le C_b\sqrt{ml}\,(1+|m-l|)^{-b}.
+\end{equation}
+Indeed \eqref{W:eq:form} at $t=1$ bounds the block of $\EE_{n}^{(N)}$ by $C(1+|n|)\sqrt{ml}$. Factor $e^{ir(m-l)}$ out of the integral on this block. The remaining phase operators are generated by $Q_N-m$ and $Q_N-l$ restricted to their respective blocks, of norm at most one. Integration by parts therefore gives any desired inverse power with constants summable in $n$.
+
+For the first norm in \eqref{W:eq:time} the block weights are bounded by $C_s(m/l)^{s+1/2}$. For the commutator subtract $m^s$ and $l^s$ from the two spectral powers on the block and then bound the scalar difference by the mean value theorem. This costs a factor at most
+\[
+  C_s (1+|m-l|)\max(m^{s-1},l^{s-1})
+\]
+before the right weight and the factor $\sqrt{ml}$. In both cases the total weight grows at most polynomially in $1+|m-l|$. A summable bound in the block difference proves \eqref{W:eq:time}. For a fixed input energy cutoff, \eqref{W:eq:blocks} gives arbitrarily small tails in all energy norms by sufficiently enlarging the output cutoff. Below both cutoffs convergence follows by the assumptions and the rapid decay in $n$. Uniform bounds \eqref{W:eq:time} and approximation by finite sums of eigenvectors give the product assertion by induction.
+
+Finally for real tests put $V_N(a)=\exp(ia \EE^{(N)}(\varphi))$. Differentiation and the commutator bound give
+\[
+     \|Q_N^s V_N(a)\xi\|\le e^{C_s |a|}\|Q_N^s\xi\|.
+\]
+Indeed the self-adjoint term acting on $Q_N^s V_N(a)\xi$ contributes zero to the derivative of its squared norm. Let $P=\one_{\{Q_N\le R\}}$ and $R\ge2$. In the Duhamel comparison with $\exp(iaP \EE^{(N)}(\varphi)P)$ use
+\[
+  \EE^{(N)}(\varphi)-P \EE^{(N)}(\varphi)P
+     =(1-P)\EE^{(N)}(\varphi)+P \EE^{(N)}(\varphi)(1-P).
+\]
+By \eqref{W:eq:time} with $s=0,1$, its norm on a vector $\zeta$ is at most $C R^{-1}\|Q_N^2\zeta\|$. The comparison on bounded-energy input is therefore uniform for bounded $a$ with error $O(1/R)$. For fixed cutoff off limiting energies the finite matrices converge. This proves the assertion on a dense set and hence strongly. The limit is unitary by the same convergence for the inverse, and strongly continuous by local uniformity.
+\end{proof}
+
+In particular this argument gives real-time conclusions for modes integrated against smooth test functions. For the critical Potts chain we next obtain estimates at an individual time by using a second direction of propagation.
+
+\section{Several spin measurements on a thermal cylinder}
+
+In \hyperref[chap:classical-potts]{Chapter~C} a stronger estimate
+for one particular density led to a transformation law for
+the spin. Before returning to that estimate, we give the
+consequence for measurements in a chain at positive temperature.
+For $q=3$ use
+\[
+ H_N=2N-\sum_{j\in\Z/N}(P_j+J_j),\qquad
+ P_j=q\one_{\{c_j=c_{j+1}\}},\quad
+ J_j=q|+\rangle_j\langle+|,\quad
+ |+\rangle=q^{-1/2}\sum_a|a\rangle.
+\]
+Write $v$ for the velocity, $R=\beta/(2\pi)$, $n=vR$, $x=2/15$ and $\Psi(r,\theta)=e^{r+i\theta}$. Normalize by $a_n^2$, the ground-state correlation at distance $n$ of any centred spin of unit colour variance. Use nearest-integer rounding.
+
+Extend the plane functions of
+\hyperref[C:thm:full]{Chapter~C} by
+multilinearity to arbitrary centred one-site functions,
+and denote the resulting $k$-point function by $W_k$.
+
+\begin{theorem}\label{W:thm:main}
+For the critical three-state chain and any fixed list of
+centred one-site functions $F_i$, the thermal correlation on
+the infinite line satisfies
+\[
+ a_n^{-k}\left\langle\mathcal T\prod_{i=1}^k
+             (F_i)_{j_i}(\tau_i)\right\rangle_\beta
+  =
+ \left(\prod_{i=1}^k|\Psi(z_i)|^x\right)
+       W_k((F_i,\Psi(z_i))_{i=1}^k)+o(1),
+ \qquad z_i=(j_i/n,\tau_i/R).
+\]
+Here the ground-state and thermal normalizations use the same $a_n$. The error tends to zero locally uniformly for distinct points of the cylinder.
+\end{theorem}
+
+\begin{proof}
+Write $Y=v\beta$ and take $N$ a nearest integer to $Y$.
+By the \hyperref[Ring:cor:cylinder]{thermal
+cylinder comparison}, the error on passing to the square
+cylinder of circumference $N$ is $o(p_Y^k)$, where $p_Y$ is
+the one-arm probability used there. The comparison
+$p_Y^2\asymp a_Y^2$ and the
+\hyperref[C:cor:quantum-row]{row identity},
+together with \hyperref[C:thm:plane]{regular
+variation}, give
+\[
+      p_Y\asymp a_n,\qquad a_n^2\sim D_N .
+\]
+Interchange the axes of the square array to put the periodic
+direction around the cylinder. In these coordinates the
+target points are $j_i/n+i\tau_i/R$ up to errors tending
+uniformly to zero on compact sets. Apply the
+\hyperref[C:thm:full]{cylinder limit} and
+use multilinearity. This also gives the claimed uniformity
+when some axial coordinates agree.
+\end{proof}
+
+Thus the equilibrium functions in the
+\hyperref[Ring:thm:profiles]{thermal profile
+theorem} are determined for all three-state colour fields.
+Here we used the crossing estimates needed to pass between
+geometries. The construction of $W_k$ in Chapter~C used
+only the homogeneous lattice.
+
+\section{A current with two transfer directions}
+
+\subsection{What changes with the number of colours}
+
+Take $q=2,3,4$. With $P_j,J_j,H_N$ as above, put
+\[
+ d=2\pi/N,\quad \En=(H_N-E_{0,N})/v,\quad
+ \En\chi=e_\chi\chi,\quad S\chi=e^{ip_\chi}\chi,\quad
+ h_\chi=e_\chi/d,\quad l_\chi=p_\chi/d,
+\]
+where $S|a\rangle=|(a_{i+1})_i\rangle$ and $-\pi<p_\chi\le\pi$.
+Thus the $l_\chi$ are integers. Write $\lambda=\arccos(\sqrt q/2)$,
+$\gamma=\lambda/(\sqrt q\sin\lambda)$ and $v=\pi/(2\gamma)$ as in \hyperref[chap:critical-potts]{Chapter~L}. Use continuous values at $\lambda=0$.
+
+Use the array of doubled diagonal coordinates and the
+\hyperref[C:sec:current]{tile weights of
+Chapter~C, Section~8}, with $\lambda$ as above and
+$g=\gamma$. Write
+\[
+   A_s=S^{-1}\big(e^{-N\Phi(s)}\widehat T_N(s)\big)^2 ,
+       \qquad s=\tfrac12+i\eta,\quad |\eta|\le\eta_0
+\]
+for two consecutive rows. As there, $A_s$ is positive
+semidefinite in either direction. Denote its eigenvalues
+by $a_\chi(s)$. In each $2$ by $2$ block with lower left
+corner $(2j,2l)$ differentiate all four tile parameters
+together. Write $D_{j,l}$ for the resulting logarithmic
+derivative of the weights and $W_j$ for the marked transfer.
+By the \hyperref[C:eq:current-seam]{column
+exchange identity},
+\begin{equation}\label{W:eq:localW}
+ W_j^*=-W_j,\qquad \sum_j W_j=A_s',\qquad
+  W_j-W_{j-1}=2\gamma[A_s,U_j],
+ \qquad U_j=J_j+\tfrac12(P_{j-1}+P_j).
+\end{equation}
+The prime denotes differentiation with respect to $s$.
+
+The proof uses just the complementary-angle reflection and
+$r'(0)=\gamma$ in the two adjacent exchanges, so applies
+unchanged for each $q$.
+
+We record the bounds needed for these transfers. Constants are uniform for the displayed range of $\eta$. For $1\le L$,
+\begin{align}
+  0\le a_\chi(s)&\le \exp(C/N-c e_\chi),&
+      \tr A_s^L&\le C\exp(C(L/N+N/L)),\label{W:eq:heatA}\\
+  |a'_\chi(s)|&\le C(e_\chi+1/N)\exp(C/N-c e_\chi),&
+  \|W_j\|&\le C .\label{W:eq:heatD}
+\end{align}
+Indeed, in the proof of the
+\hyperref[Ring:lem:allangles]{angle estimate}
+the barrier on the central rectangle is
+\[
+ (c_0 e_\chi-C_0/N)_+
+ \exp(-4\pi(\Re s-\delta)/\delta)\cos(4\pi\Im s/\delta).
+\]
+It gives the required lower bound on the negative
+logarithm throughout
+$\delta\le\Re s\le1-\delta$, $|\Im s|\le\delta/16$,
+with a smaller positive constant. Removing the rational
+correction $R_N$ costs $O(1/N)$ there.
+Choose $\eta_0<\delta/32$. At low energy the
+\hyperref[thm:ring]{cubic estimate} gives
+\begin{equation}\label{W:eq:tilt}
+ \log a_\chi(s)=\log a_\Omega(s)
+       - e_\chi\cosh(\pi\eta)-p_\chi\sinh(\pi\eta)
+                   +O((e_\chi+1/N)^3),
+\end{equation}
+with the stated shift convention. The vacuum logarithm and its first derivative are $O(1/N)$, and the error bound holds through one derivative. This proves the derivative estimate at low energies, and elsewhere one uses the complex neighbourhood and Cauchy's inequality. 
+For the trace we need
+$\tr e^{-L\En}\le C e^{CN/L}$ for $1\le L\le N$.
+Here is the argument for all three values of $q$. Set
+$T=L/v$ and let $\Lambda_T$ be the leading eigenvalue
+of the spatial transfer of the quantum torus in
+\cite[Section~4]{W:U}. Take an integer $m\asymp L$.
+Positivity of the remaining eigenvalues and
+\cite[Lemma~4.1]{W:U} imply
+\[
+  \Lambda_T^m\le\tr e^{-T H_m}
+           \le C e^{-T E_{0,m}},\qquad
+  \tr e^{-T H_N}\le C\Lambda_T^N .
+\]
+As $E_{0,j}=j e_\infty+O(1/j)$ by
+\hyperref[thm:ring]{Chapter~L}, the desired
+bound follows. For bounded $L$ use the dimension, and for
+$L>N$ use monotonicity. With a fixed rescaling of $L$ this
+proves the trace bound in \eqref{W:eq:heatA}. The norm bound
+for $W_j$ follows by expanding each of the four logarithmic
+derivatives in the two site colours. This inserts projections
+before and after a half step. Each unmarked half step has norm
+$\|A_s\|^{1/2}$ by reflection.
+
+\subsection{A positive expression in both directions}
+
+For a translated matrix $O_j$ write $O[k]=\sum_j e^{ikj}O_j$ with $k=2\pi n/N$. Write $u_k=2(1-\cos k)$. For $w=2\pi m/M$ form the \emph{unnormalized} double Fourier sum $G(k,w)$ of the classical two-point function of $D_{0,0},D_{j,l}$. At the coincident block use the square of the insertion. It suffices throughout to take the part even in each frequency, so the sum uses $\cos(kj)\cos(wl)$. The same sum is obtained on exchanging the axes and the frequencies, since the tile weights are invariant under coordinate interchange.
+
+Put $F(k,w)=G(k,w)-G(k,0)$. For $w\ne0$ this is nonnegative and nondecreasing in $u_w$. Indeed the terms with $l=0$ cancel. For $1\le l\le M-1$ the trace with $W_j$ and $W_0$ gives, after summation by translation,
+\begin{equation}\label{W:eq:stieltjes}
+ F(k,w)=\frac1N\sum_{\chi,\psi}
+    |\langle\chi,W[k]\psi\rangle|^2
+       \sum_{l=1}^{M-1}(1-\cos(wl))
+               a_\chi^{M-l-1}a_\psi^{l-1}.
+\end{equation}
+The sign uses skew adjointness. The two exponentials at $\pm k$ give equal sums after interchanging $\chi,\psi$ and replacing $l$ by $M-l$. For $a=\max(a_\chi,a_\psi)>0$, $t=\min(a_\chi,a_\psi)/a$, the inner sum is
+\begin{equation}\label{W:eq:kernel}
+ a^{M-2}\frac{1-t^M}{1-t}\,
+               \frac{(1+t)u_w}{2((1-t)^2+t u_w)}.
+\end{equation}
+This follows by geometric summation, including $t=1$ by a limit. A pair with both eigenvalues zero contributes nothing for $M\ge3$.
+
+\begin{proposition}\label{W:prop:Stieltjes}
+There is a constant $C$ such that for $M,N\ge8$, $k,w\ne0$,
+\begin{equation}\label{W:eq:boundF}
+      0\le F(k,w)\le C \exp(C\mathcal R)\,u_k,\qquad
+      \mathcal R=M/N+N/M .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply the estimate for the
+\hyperref[C:eq:stieltjes-current]{same
+geometric sum in Chapter~C}, with $b=t$. Its diagonal
+error is bounded by $\tfrac MN \sum_\chi |a'_\chi|^2
+a_\chi^{M-2}\le C e^{C\mathcal R}/N^2$ by
+\eqref{W:eq:heatA}--\eqref{W:eq:heatD}. In the transposed
+average at $\pi/2\le |w|\le\pi$ at least one energy
+is bounded away from zero by the
+\hyperref[thm:ring]{momentum estimate}.
+Hence the same high-frequency bound applies by
+\eqref{W:eq:heatA}. These are all the inputs in the proof
+there that depend on the transfer spectrum.
+\end{proof}
+
+\subsection{Consequences for the Hamiltonian density}
+
+We return to $s=1/2$ unless a parameter is displayed. Write $A=A_{1/2}$, $a_\chi=a_\chi(1/2)$ and $W_j=W_j(1/2)$.
+Set $u_\infty=2-e_\infty$, where $e_\infty$ is the ground energy per site. For the centred modes put
+\[
+  \UU_n=N(U-u_\infty)[k],\qquad
+  \WW_n=N W[k],\qquad k=2\pi n/N,\quad |n|\le N/2 .
+\]
+Thus the corresponding local density, scaled by $N^2$, is the inverse Fourier series of these modes. Constants in the next estimates need not be the same at each occurrence.
+
+\begin{proposition}\label{W:prop:mode}
+For $L\ge1$ each of $\UU_n,\WW_n$ has
+\begin{equation}\label{W:eq:modeHS}
+ \sum_{h_\chi,h_\psi\le L}|\langle\chi,O_n\psi\rangle|^2
+                                \le C e^{C\sqrt L}
+\end{equation}
+with constants independent of $N,n$. For each fixed $H$ and $n\ne0$,
+\begin{equation}\label{W:eq:strong}
+ \sum_{h_\chi\le H}\ \sum_{\psi}
+ \frac{|\langle\psi,\WW_n\chi\rangle|^2}{1+\min(h_\psi,N)}
+        \le C_H n^2,\qquad
+ \lim_{L\to\infty}\limsup_{N\to\infty}
+ \sum_{h_\chi\le H,\ h_\psi>L}|\langle\psi,\UU_n\chi\rangle|^2=0 .
+\end{equation}
+The first bound holds for all nonzero $|n|\le N/2$ with the same $C_H$.
+\end{proposition}
+
+\begin{proof}
+The estimates for the
+\hyperref[C:eq:stressgrowth]{density} and
+the \hyperref[C:eq:Dbound]{current} in
+Chapter~C apply with $\WW_n=2i\gamma\mathcal D_n$.
+Indeed the number of levels through $L$ is at most
+$C e^{C\sqrt L}$ by the preceding heat bound at $N/\sqrt L$,
+or by dimension when $L>N^2$. The zero modes are diagonal
+and have entries $O(1+h_\chi)$ by \eqref{W:eq:heatD} and the
+ground energy estimate. For $n\ne0$ the proof uses
+\cref{W:prop:Stieltjes} first at $M=N$ and then at
+$M\asymp N/\sqrt L$ for $L\le\sqrt N$. In the first
+application the large $h_\psi$ tail for $\UU_n$ is bounded
+by $C_H n^4/\min(L,N)$ using \eqref{W:eq:localW} and
+$|a_\chi-a_\psi|\ge c\min(h_\psi/N,1)$.
+In the second the signed term in \eqref{W:eq:tilt} gives
+\[
+  \max_{\eta=\pm\eta_0}|a_\chi(1/2+i\eta)
+               -a_\psi(1/2+i\eta)|\ge c|k|
+\]
+at momentum difference $k\ne0$. Indeed the error is
+$O(N^{-3/2})$ while $|k|\ge 2\pi/N$. Thus division in
+\eqref{W:eq:localW} costs a bounded factor. This verifies the
+inputs for \eqref{W:eq:modeHS} and the
+\hyperref[C:eq:Utail]{tail estimate} for
+all three $q$.
+\end{proof}
+
+In particular if $0<t\le1$, insertion between the two heat operators $\exp(-t h)$, with $h=\En/d$, makes each of these modes Hilbert--Schmidt with norm at most $C\exp(C/t)$. This follows by summation of \eqref{W:eq:modeHS}. One may sum over the spatial frequencies at the same cost, since each pair of states contributes at only one frequency. The same estimates hold with normalized square transfer powers of length $tN$ in place of the heat operators by \eqref{W:eq:heatA}, dividing by $a_\Omega$ and taking powers rounded up. Here $a_\chi/a_\Omega\le e^{-c e_\chi}$ follows by
+\eqref{W:eq:heatA} for $Ne_\chi$ large, and by \eqref{W:eq:tilt}
+and the uniform lower bound on $Ne_\chi$ off the vacuum
+from \cite[Lemma~4.1]{W:U} otherwise. This argument applies
+at large $N$. For the finitely many smaller $N$ use strict
+Perron dominance.
+
+\section{Two perpendicular seams at the square angle}
+
+A Hamiltonian insertion in a transverse quantization gives useful information also in the zero mode, which could not be recovered from the last identity in \eqref{W:eq:localW}. We now give its exact interpretation. At $s=1/2$ ignore the constant tile factors and write $w(a,b)=1+\sqrt q\,\delta_{ab}$. A mark $U_j$ placed at the site $(2j,2l)$ of an even row can be implemented by a function of nearby spins. For $P_j$ and $P_{j-1}$ it is the corresponding diagonal matrix element. For $J_j$ one can use
+\begin{equation}\label{W:eq:split}
+       \frac{\sum_{a'} w(a',b)w(a',c)}{w(a,b)w(a,c)},
+\end{equation}
+where $a$ is the site colour and $b,c$ its two neighbours one row higher. This amounts to inserting the matrix of all ones at that site, by summing the intermediate colour. One can equally use the two neighbours one row lower, or the average of these prescriptions. Use the average for reflection symmetry.
+
+Rotate this prescription by interchanging the two coordinates, giving a mark $K_{j,l}$ at the same site. In horizontal-row transfer it is represented by a self-adjoint matrix $K_j$ between the even rows just before and just after row $2l$. Thus the unmarked operation on that interval is $A^2$. Its norm is bounded, since the local function is a finite sum of products of site projections and there are four elementary rows. Put
+\[
+                \KK_n=N(K-u_\infty A^2)[k].
+\]
+
+\begin{lemma}\label{W:lem:seam}
+For $k\ne0$ we have the following exact identities.
+\begin{align}
+ (1-e^{ik}) (W[k])_{\chi\psi}
+     &= 2\gamma(a_\chi-a_\psi)(U[k])_{\chi\psi},\notag\\
+ (a_\psi-a_\chi)(W[k])_{\chi\psi}
+     &= 2\gamma(1-e^{-ik})(K[k])_{\chi\psi},\notag\\
+ (\KK_n)_{\chi\psi}
+     &= -\frac{(a_\chi-a_\psi)^2}{u_k}\,(\UU_n)_{\chi\psi}.
+ \label{W:eq:twoU}
+\end{align}
+The bound \eqref{W:eq:modeHS} holds for $\KK_n$ including $n=0$.
+\end{lemma}
+
+\begin{proof}
+The \hyperref[C:eq:perp-seam]{transverse
+exchange} of Chapter~C uses the same finite identities,
+since \eqref{W:eq:split} sums an intermediate colour for
+every $q$. It gives the second relation, and the first is
+\eqref{W:eq:localW}. Their product gives the third. The
+\hyperref[C:eq:stressgrowth]{estimate
+for the transverse density} uses this multiplier on the
+nonzero modes and \cref{W:prop:mode} in both directions on
+the zero mode. In particular the same comparison applies
+to a pair separated by half of each period with
+$M\asymp N/\sqrt L$ when $1\le L\le\sqrt N$. Its zero-mode
+contribution has nonnegative weights bounded below by
+$c e^{-C\sqrt L}$ on the indicated subspace by \eqref{W:eq:tilt}.
+For larger $L$, the crude norm $O(N^2)$ and the bound on
+the number of levels suffice.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{W:U} \hyperref[chap:quench-universality]{Chapter~U, \emph{Calibration of local fields and loss from cold states}} in \emph{Quenches}.
+\end{thebibliography}

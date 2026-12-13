@@ -1,0 +1,209 @@
+\subsection{A field on just one site}\label{sec:local}
+
+A field with a long wavelength probes a narrow band of momenta.
+If it acts on just one site, every momentum contributes. Even a
+correct limit at each bounded scaled momentum could miss a signal
+at the source itself. We give a bound that excludes this possibility.
+
+Replace $D_p^{\rm field}$ by $F_j$ in \cref{sec:experiment}, and
+write $K^{\rm loc}_{\beta,L}(j,t)$ for the derivative measured at
+site zero. Throughout this subsection put $b=v\beta$ and choose the
+representative $-L\le 2j<L$. Define
+\[
+ P_x(r,T)=\frac{2}{B_x^2}
+      \int_{\max(|r|,|T|)}^\infty [2(\cosh u-\cosh r)]^{-x}\dd u.
+\]
+The value at $(0,0)$ is finite for $0<x<1/2$. With
+$u=\max(|r|,|T|)+s$ the integrand is dominated by
+$[2(\cosh s-1)]^{-x}$. Hence $P_x$ is continuous and decays at
+large $|r|$, uniformly in $T$. The response is constant in time
+up to $|T|=|r|$.
+
+\begin{theorem}[Uniform response to a local field]\label{thm:point}\leanmark{Lean}{thm:point}
+If $\beta\to\infty$, $L/b\to\infty$ and $2\pi t/\beta\to T$, then
+\[
+ \sup_{-L\le 2j<L}\left|
+   \frac b{2\pi}\frac{K^{\rm loc}_{\beta,L}(j,t)}{K_{\beta,L}(0,0)}
+               -P_{2/15}(2\pi j/b,T)\right|\longrightarrow0.
+\]
+This includes the original site and scaled time zero.
+\end{theorem}
+
+\paragraph{A square fluctuation estimate.}
+Write $\E^*_{n,m}$ for summation with the bulk-normalized classical
+weights of \eqref{eq:spin-rotation}, of total mass $Z_{n,m}$.
+Let $X_j$ be the mean of $F$ on the even sites of a $j$ by $j$
+block divided by $\sqrt{A_j}$. Then $\E^*_{j,j}X_j^2=1$.
+
+\begin{lemma}\label{lem:square-tail}\leanmark{Lean}{lem:square-tail}
+For some $s_0>0$,
+$\sup_n \E^*_{n,n} e^{s_0|X_n|}<\infty$.
+For each $\epsilon>0$ there is a constant $C_\epsilon$ such that
+\[
+ D_{n,n}(j)\le C_\epsilon (n/j)^\epsilon A_j
+                \qquad(1\le j\le n).
+\]
+\end{lemma}
+\begin{proof}
+Put $P_n(s)=\E^*_{n,n} e^{sX_n}$. With a fixed real field per
+site on the entire rectangle, the modified one-step matrix can
+be written $D B_n D$ where $D$ is the diagonal matrix of half
+the field weight in a row. It is positive semidefinite. For such
+a matrix $A$ and $m\ge j$,
+$\tr A^m\le(\tr A^j)^{m/j}$ by the power sum inequality.
+Apply this first in one direction, then in the other. The field
+per site remains the same, so
+\[
+ P_n(s)\le P_j(s')^{(n/j)^2},\qquad
+ s'=s\,\frac{j^2\sqrt{A_j}}{n^2\sqrt{A_n}}.
+\]
+For this step any bound $A_j/A_n\le C(n/j)^\rho$ with $\rho<4$
+suffices. By \eqref{eq:spin-comparison}, we can fix $K\ge2$ so
+large that $j=\lfloor n/K\rfloor$ gives $|s'|\le |s|/2$
+whenever $n\ge K$. Then $n/j\le2K$.
+
+Let $U=\sup_n Z_{n,n}<\infty$ and $D_*=(1+U)^{(2K+1)^2}$.
+Suppose $P_j(\pm s_0)\le D_*$. For $|t|\le s_0/2$,
+\[
+ e^{tX}\le 1+|t|(X^2+e^{s_0X}+e^{-s_0X}).
+\]
+Indeed $e^z-1\le ze^z$ and $2|X|e^{tX}\le X^2+e^{2tX}$.
+Consequently $P_j(t)\le U+|t|(1+2D_*)$. Choose $s_0$ so small
+that this is at most $U+1$ and $P_n(\pm s_0)\le D_*$ for
+$n<K$, using continuity at zero. The length comparison proves
+the bound for all $n$ by induction. Adding the bounds for the
+two signs gives the first assertion.
+
+Now confine the field to the block. Write $D$ for the half weight
+on its $j$ sites in a row of length $n$. When the other period
+is $m\ge j$, the corresponding trace is
+\[
+ \tr[(D^2 B_n)^j B_n^{m-j}]
+    =\tr[Y B_n^{m-j+1}],\qquad
+ Y=D(D B_n D)^{j-1}D .
+\]
+The diagonal of $Y$ in an eigenbasis of $B_n$ is nonnegative.
+Thus shortening $m$ to $m'\ge j$ costs at most $b_n^{m-m'}$.
+Exchanging the axes keeps the same square of marks. Alternating
+the two shortenings as in \eqref{eq:spin-short2} now gives
+$\E^*_{n,n}e^{s_0|X_j|}\le C(n/j)^\zeta$.
+For $R=(n/j)^{\epsilon/2}$ and any integer $k\ge 2\zeta/\epsilon$,
+\[
+ X_j^2\le R^2+
+       \frac{(k+2)!}{s_0^{k+2} R^k}e^{s_0|X_j|}.
+\]
+This follows by considering $|X_j|\le R$ and $|X_j|>R$ in turn.
+Taking the unnormalized expectation proves the second assertion.
+\end{proof}
+
+\paragraph{Continuity at the source.}
+Take $\sigma=99/100$ and $\alpha=1/200$. In a rectangle with
+both periods between $M/4$ and $M$, the conclusion of
+\cref{lem:spin-point} now holds with $A_M$ in place of $U_M$ and
+$\sigma$ in place of $u$. Indeed the starting bound for $D$ follows
+by shortening to the smaller period, applying \cref{lem:square-tail}
+with $\epsilon=\sigma-59/60$ and using \eqref{eq:spin-comparison}.
+The iteration of \eqref{eq:spin-phase} is unchanged.
+
+Return to $B(d)=M^{-1}\sum_r C_{M,M}(d,r)$ in the proof of
+\eqref{eq:long-relative}. We claim
+\begin{equation}\label{eq:point-row}
+ B(0)\le C A_M,\qquad
+ 0\le B(0)-B(j)\le C A_M(j/M)^\alpha \qquad (0\le 2j\le M).
+\end{equation}
+For $|r|\le M/2$ the difference
+$C_{M,M}(0,r)-C_{M,M}(j,r)$ is a sum of nonnegative terms
+with the factor $1-\cos(j(p_i-p_k))$. It is at most
+\[
+ C A_M\left(\frac{M}{1+|r|}\right)^\sigma
+                 \min\{1,j^2/(1+|r|)^2\}.
+\]
+The bound with factor one follows from the improved point estimate.
+For $|r|\ge2$ remove $\lfloor |r|/2\rfloor$ from both powers as in
+\eqref{eq:spin-phase}. This supplies the factor $Cj^2/(1+|r|)^2$
+and leaves a rectangle of the required size, with the shorter
+separation at least $|r|/2$. The cases $|r|\le1$ follow by
+enlarging the constant for $j\ge1$. Bound the minimum by
+$(j/(1+|r|))^\alpha$ and sum, using $\sigma+\alpha<1$.
+Summing the point estimate itself bounds $B(0)$.
+
+The row average projects the spectral sum to pairs of equal momentum.
+In the notation of \eqref{eq:long-relative}, after division by
+$b_M^M$, twice the difference in \eqref{eq:point-row} has factors
+\[
+        (x_i^j-x_k^j)(x_i^{M-j}-x_k^{M-j})\ge0 .
+\]
+Keep the terms with $i=0$. The other factor $1-x_k^{M-j}$ for
+$k\ne0$ is at least $1-e^{-1/8}$. As $b_M^M\ge1$ eventually,
+\[
+ 0\le V_0(0)-V_0(j)\le C A_M(j/M)^\alpha .
+\]
+In the proof of \eqref{eq:long-relative} we may now choose $d=0$
+throughout the central interval since $D_0(0)\le B(0)\le C A_M$.
+For $0\le2j\le M$ this bounds $|Y_{L,0}(j)-V_0(j)|$ by
+$C e^{-L/(16M)} A_M$ when $L\ge 2M$. Use \eqref{eq:row-harmonic}
+up to $L_*$ and the sitewise cut estimate following
+\eqref{eq:long-total} for both $L$ and $L_*$ beyond this range.
+It follows, uniformly in $0\le2j\le M$, that
+\[
+ |c_{L,0}(0)-c_{L,0}(j)|\le
+                A_M\big(o(1)+ C(j/M)^\alpha\big).
+\]
+Here $M^{-79/80}=o(A_M)$ and $L/M$ may diverge arbitrarily slowly.
+
+\begin{proof}[Proof of \cref{thm:point}]
+Put $k(p,t)=K_{\beta,L}(p,t)/K_{\beta,L}(0,0)$ and
+$g(j,t)=K^{\rm loc}_{\beta,L}(j,t)/K_{\beta,L}(0,0)$.
+By linearity of the derivative, reflection and finite Fourier inversion,
+\[
+  k(p,t)=\sum_j\cos(pj)g(j,t),\qquad
+  g(j,t)=L^{-1}\sum_p\cos(pj) k(p,t).
+\]
+We take one representative $-\pi\le p<\pi$ of each mode.
+The positive measures in \eqref{eq:physical-kubo} imply
+$|k(p,t)|\le k(p,0)$. Since $K^{\rm loc}_{\beta,L}(j,0)=
+\beta c_{L,0}(j)$, the preceding estimate and
+$K_{\beta,L}(0,0)\asymp \beta M A_M$ give
+\begin{equation}\label{eq:point-contact}
+ \lim_{\delta\downarrow0}\limsup
+ \sup_{0\le j\le\delta b} b\,|g(0,0)-g(j,0)|=0 .
+\end{equation}
+
+We give the rest of the proof in terms of these Fourier relations,
+so it applies to any even response satisfying the same positivity,
+contact and bounded-momentum convergence conditions. Let
+$D=\lfloor\delta b\rfloor$. If $D|p|\ge2\pi$,
+\[
+  \frac1D\sum_{j=0}^{D-1}(1-\cos(pj))
+     \ge 1-\frac{2}{D|1-e^{ip}|}\ge\frac12 .
+\]
+By averaging $g(0,0)-g(j,0)$ over these $j$, we obtain
+\[
+ \frac bL\sum_{D|p|\ge 2\pi} |k(p,t)|
+   \le 2b\sup_{0\le j\le \delta b}|g(0,0)-g(j,0)| .
+\]
+Thus there is no loss of mass at large $\kappa=pb/(2\pi)$.
+Conversely, tightness of the nonnegative sums at time zero,
+together with the bounded-momentum convergence, implies
+\eqref{eq:point-contact}. On $|\kappa|\le R$ use
+$1-\cos(pj)\le 2\pi^2R^2\delta^2$ and truncate the rest.
+
+Extend $k(p,t)$ to a step function of $\kappa$ on the cells
+$[pb/(2\pi),pb/(2\pi)+b/L)$ and by zero elsewhere.
+By \cref{thm:joint-release} it converges locally uniformly to
+$F_x(\kappa,T)$. The tail bound proves convergence in $L^1$.
+Equation \eqref{eq:reading} expresses $F_x$ as the Fourier transform
+of the integrable continuous function $P_x(\cdot,T)$, so Fourier
+inversion applies. At $r=2\pi j/b$ the inverse transform of the step
+function, with kernel $e^{i\kappa r}/(2\pi)$, is exactly
+\[
+     e^{i\pi j/L}\frac{\sin(\pi j/L)}{\pi j/L}\,
+                         \frac{b}{2\pi}g(j,t)
+\]
+with the continuous value at zero. This uses reflection also for an
+even ring, where the single mode $-\pi$ has zero sine at every site.
+The inverse transforms converge uniformly. The multiplier has modulus
+at least $2/\pi$ and tends to one uniformly for bounded $|r|$.
+For large $|r|$ use the uniform decay of $P_x$. This proves the
+assertion on all sites.
+\end{proof}

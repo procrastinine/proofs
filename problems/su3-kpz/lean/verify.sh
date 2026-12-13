@@ -4,4 +4,5 @@ set -eu
 cd "$(dirname "$0")"
 lake build Kpz ComparatorChallenges
 lake env lean Audit.lean
+lake env lean CheckStationary.lean
 lake env lean CheckChallenges.lean

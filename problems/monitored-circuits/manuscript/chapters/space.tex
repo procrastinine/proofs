@@ -1,0 +1,884 @@
+\chapter{Spatial entanglement}\label{sec:spatial}
+
+A reference qubit tests a channel from the past to the present.
+To measure spatial entanglement we instead keep two parts of the
+same output. The two experiments differ even at strong monitoring.
+A single recent gate across the cut can produce a Bell pair long
+after the input has been forgotten. We first quantify this effect
+in terms of the distribution of distances.
+
+\section{Entanglement at high measurement rate and the sub-volume law}\label{sec:ac:subvolume}
+
+Block et al.\ observe that for $\alpha<2$ the half-ring entanglement of their Clifford circuit at high measurement rate grows like $L^{\mu}$ with $0<\mu<1$, and conjecture $\mu=2-\alpha$ (claim~\ref{claim:phase}); their heuristic counts the gates of a single layer that cross the cut. This subsection proves the conjecture, and its analogues for mutual information and logarithmic negativity between arbitrary disjoint regions, throughout the phase $\pH(g)<p<1$ of the local-limit model: at half budget for every $\alpha>1$, and at full budget for every $\alpha>2$ and, using $v_c(1)>0$ from \cref{thm:ac:inverse-square}, for every $\alpha\in(2-\delta_1,2]$. The upper bounds hold for arbitrary gate labels and local dimension, the lower bounds for Clifford labels (\cref{thm:ac:bell-lower}) and Haar labels (\cref{cor:ac:subvolume-haar}) at every $\alpha\ge0$ and $0<p<1$.
+
+\subsection{Statements}\label{sec:ac:sv-statements}
+
+\begin{definition}[Entanglement observables]\label{def:ac:ent}
+Consider the circuit of \cref{def:block-circuit} with local dimension $d$ and with arbitrary two-qudit unitary gate labels, deterministic or random with any law given the schedule. Let $\rho_0$ be a state of the ring. For a record $\mathbf m$ of the outcomes of the first $t$ layers put $p_t(\mathbf m)=\tr(K_{\mathbf m}\rho_0K_{\mathbf m}^\dagger)$, where $K_{\mathbf m}$ is the Kraus operator of these layers (\cref{sec:ac}), and, if $p_t(\mathbf m)>0$, $\rho_{\mathbf m}=K_{\mathbf m}\rho_0K_{\mathbf m}^\dagger/p_t(\mathbf m)$. For disjoint $A,B\subset\Z_L$ let $\rho_{\mathbf m,A}$ be the reduced state of $\rho_{\mathbf m}$ on $A$, and define, in bits,
+\[
+ S_A=S(\rho_{\mathbf m,A}),\qquad I_{A:B}=S_A+S_B-S_{A\cup B},\qquad N_{A:B}=\log_2\norm{(\rho_{\mathbf m,A\cup B})^{T_B}}_1 ,
+\]
+with $S_\emptyset=0$, $S$ the von Neumann entropy and $T_B$ the partial transpose on $B$ in the computational basis. We write $S_A(t)$, $I_{A:B}(t)$, $N_{A:B}(t)$ for these quantities as functions of the schedule, the labels and the record, and $\E$ for the expectation in which the schedule has the law of \cref{def:block-circuit}, the labels their law, and the record is drawn with probability $p_t(\mathbf m)$ given the schedule and the labels (the \emph{Born average}). For an unordered pair $e$ put $\bar w_e=L\mu_L(e)$, and for disjoint $A,B$
+\[
+ \bar w(A,B)=\sum_{x\in A}\sum_{y\in B}\bar w_{\{x,y\}},\qquad \bar w(A)=\bar w(A,\Z_L\setminus A).
+\]
+\end{definition}
+
+Each draw contains a given site with probability $2/L$, so $\sum_{y\ne x}\bar w_{\{x,y\}}=2$ and $\sum_e\bar w_e=L$. If $e$ has ring distance $r$, then $\bar w_e=q_L(r)$ for $r<L/2$ and $\bar w_e=2q_L(L/2)$ for $r=L/2$. For $\alpha>1$, using $1\le H_L(\alpha)\le\zeta(\alpha)$ and $r^{-\alpha}\le2^\alpha(1+r)^{-\alpha}$,
+\begin{equation}\label{eq:ac:weights}
+ \frac{(1+r)^{-\alpha}}{\zeta(\alpha)}\le \bar w_e\le2^{1+\alpha}(1+r)^{-\alpha}.
+\end{equation}
+In particular $\bar w(A,B)\ge L^{-\alpha}/\zeta(\alpha)$ for nonempty disjoint $A,B$ and $L\ge2$, since $1+r\le1+L/2\le L$.
+
+\begin{theorem}[Entanglement above the threshold: upper bounds]\label{thm:ac:subvolume}
+Let $\alpha>1$, $g\in\{1,\frac12\}$ and $\pH(g)<p<1$. There are constants $C,A_0<\infty$ and $L_0$, depending only on $\alpha,g,p$, such that the following holds for $L\ge L_0$, with $t_L=\lceil A_0\ln L\rceil$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Only recent layers matter.} For every $t\ge t_L$, with probability at least $1-L^{-\alpha-2}$ the schedule of layers $t-t_L+1,\dots,t$ is such that, for every local dimension, every initial state, all gate labels of all layers and every record with $p_t(\mathbf m)>0$, the state $\rho_{\mathbf m}$ is pure and is determined by the schedule, the labels and the outcomes of layers $t-t_L+1,\dots,t$ alone.
+\item \emph{Upper bounds.} Let $d\ge2$ and the gate labels be arbitrary. Suppose that $t\ge t_L$ and $\rho_0$ is arbitrary, or that $t\ge0$ and $\rho_0$ is a product of pure single-site states. Then for all nonempty disjoint $A,B\subset\Z_L$
+\[
+ \E I_{A:B}(t)\le C\log_2d\;\bar w(A,B),\qquad \E N_{A:B}(t)\le C\log_2d\;\bar w(A,B),
+\]
+and $\E S_A(t)\le C\log_2d\;\bar w(A)$ for every nonempty $A\ne\Z_L$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Isolated Bell pairs: lower bounds]\label{thm:ac:bell-lower}
+Let $\alpha\ge0$, $g\in\{1,\frac12\}$ and $0<p<1$, and consider the Clifford circuit ($d=2$, uniform labels). Put $c_*=g\,p^2(1-p)^2e^{-8}/80$ and $L_0=\max\{8,4/p,2/(1-p),2/g\}$. For $L\ge L_0$, every initial state $\rho_0$, every $t\ge2$ and all nonempty disjoint $A,B\subset\Z_L$,
+\[
+ \E I_{A:B}(t)\ge2c_*\,\bar w(A,B),\qquad\E N_{A:B}(t)\ge c_*\,\bar w(A,B),\qquad\E S_A(t)\ge c_*\,\bar w(A) .
+\]
+\end{theorem}
+
+So, for the Clifford circuit with $\alpha>1$ and $\pH(g)<p<1$, the Born averages of $I_{A:B}(t)$ and $N_{A:B}(t)$ are both of order $\bar w(A,B)$, and that of $S_A(t)$ is of order $\bar w(A)$, uniformly in the sets, in $t\ge t_L$ for arbitrary $\rho_0$ and in $t\ge2$ for pure product $\rho_0$. The bounds are uniform in $t$, so they hold equally for averages over any window of late times, which is how Block et al.\ define their steady-state quantities~\cite{block-et-al-2022}.
+
+\begin{corollary}[The half ring and distant arcs]\label{cor:ac:half-ring}
+Let $\alpha>1$.
+\begin{enumerate}[label=(\alph*)]
+\item For the half ring $A=\{0,1,\dots,\lfloor L/2\rfloor-1\}$, whose entropy we write $S_{L/2}=S_A$,
+\[
+ \bar w(A)=\frac{2H_L(\alpha-1)}{H_L(\alpha)},\qquad H_L(\beta)=\sum_{r=1}^{\lfloor L/2\rfloor}r^{-\beta}.
+\]
+As $L\to\infty$, $\bar w(A)\sim\frac{2^{\alpha-1}}{(2-\alpha)\zeta(\alpha)}L^{2-\alpha}$ for $1<\alpha<2$, $\bar w(A)\sim\frac{12}{\pi^2}\ln L$ for $\alpha=2$, and $\bar w(A)\to2\zeta(\alpha-1)/\zeta(\alpha)$ for $\alpha>2$.
+\item Let $0<a\le\frac14$. If $\abs A,\abs B\ge aL$ and $d_L(x,y)\ge aL$ for all $x\in A$, $y\in B$, then $a^2L^{2-\alpha}/\zeta(\alpha)\le \bar w(A,B)\le2^{1+\alpha}a^{-\alpha}L^{2-\alpha}$.
+\end{enumerate}
+Consequently, under the hypotheses of \cref{thm:ac:subvolume}, for the Clifford circuit and for $t\ge t_L$ (arbitrary $\rho_0$) or $t\ge2$ (pure product $\rho_0$): the half-ring entanglement $\E S_A(t)$ is of order $L^{2-\alpha}$ for $1<\alpha<2$, of order $\ln L$ at $\alpha=2$, and of order $1$ for $\alpha>2$; and for sets as in (b), $\E I_{A:B}(t)$ and $\E N_{A:B}(t)$ are of order $L^{2-\alpha}$.
+\end{corollary}
+
+\begin{corollary}[Where the hypothesis holds]\label{cor:ac:subvolume-ranges}
+The interval $\pH(g)<p<1$ is nonempty, and so \cref{thm:ac:subvolume,thm:ac:bell-lower,cor:ac:half-ring} apply on it, in the following cases.
+\begin{enumerate}[label=(\alph*)]
+\item Half budget, every $\alpha>1$. Here $\pH(\frac12)\le(1+D_h(\frac12))/2<1$, so every $p>(1+D_h(\frac12))/2$ is admissible.
+\item Full budget, every $\alpha>2$.
+\item Full budget, every $\alpha\in(2-\delta_1,2]$, with $\delta_1>0$ from \cref{thm:ac:inverse-square}(b).
+\item Full budget, uniformly near $\alpha=2$: there are $\delta_2>0$ and $p_\dagger<1$ such that $\pH(1)\le p_\dagger$ for every $\alpha>2-\delta_2$. Hence the conclusions hold at full budget for every fixed $\alpha>2-\delta_2$ and every fixed $p_\dagger<p<1$.
+\end{enumerate}
+In particular, for the Clifford circuit, and by \cref{cor:ac:subvolume-haar} for the Haar circuit at every fixed $d$, at the times of \cref{cor:ac:half-ring} ($t\ge t_L$ for arbitrary $\rho_0$, $t\ge2$ for a product of pure single-site states), Block et al.'s sub-volume law $\E S_{L/2}\asymp L^{2-\alpha}$, with $S_{L/2}$ as in \cref{cor:ac:half-ring}(a), holds at half budget for every $1<\alpha<2$ and $\pH(\frac12)<p<1$, and at full budget for every $2-\delta_1<\alpha<2$ and $\pH(1)<p<1$.
+\end{corollary}
+
+\begin{corollary}[Clifford circuits slightly below the Haar threshold]\label{cor:ac:subvolume-clifford}
+Let $\alpha>1$ and $g\in\{1,\frac12\}$ with $v_c(g)>0$. There is $\delta>0$, depending on $\alpha$ and $g$, such that for the Clifford circuit and every fixed $p\in[\pH(g)-\delta,1)\cap(0,1)$ the conclusion of \cref{thm:ac:subvolume}(b) holds with $d=2$ and uniform Clifford labels. Hence on this interval $\E I_{A:B}(t)\asymp\E N_{A:B}(t)\asymp \bar w(A,B)$ and $\E S_A(t)\asymp \bar w(A)$, for $t\ge t_L$ (arbitrary $\rho_0$) or $t\ge2$ (pure product $\rho_0$).
+\end{corollary}
+
+\begin{corollary}[Typical values]\label{cor:ac:typical}
+Under the hypotheses of \cref{thm:ac:subvolume} (or of \cref{cor:ac:subvolume-clifford}), consider the Clifford circuit, and let $t\ge t_L$ with $\rho_0$ arbitrary, or $t\ge2$ with $\rho_0$ a product of pure single-site states. There are $0<c\le C<\infty$, depending only on $\alpha,g,p$, such that for $L\ge L_0$ and all nonempty disjoint $A,B$:
+\begin{enumerate}[label=(\alph*)]
+\item $c\min\{1,\bar w(A,B)\}\le\Pr(I_{A:B}(t)>0)\le C\min\{1,\bar w(A,B)\}$, and the same for $\Pr(N_{A:B}(t)>0)$;
+\item for every $\eta\in(0,1)$ there is $K_\eta<\infty$ such that $\bar w(A,B)\ge K_\eta$ implies
+\[
+ \Pr\big(c_*\bar w(A,B)/2\le N_{A:B}(t)\le K_\eta \bar w(A,B)\big)\ge1-\eta,
+\]
+\[
+ \Pr\big(c_*\bar w(A,B)\le I_{A:B}(t)\le K_\eta \bar w(A,B)\big)\ge1-\eta,
+\]
+and $\bar w(A)\ge K_\eta$ implies $\Pr(c_*\bar w(A)/2\le S_A(t)\le K_\eta \bar w(A))\ge1-\eta$.
+\end{enumerate}
+Here $\Pr$ is the joint law of the schedule, the labels and the Born-distributed record. In particular every fixed interior quantile of the half-ring entropy is of order $L^{2-\alpha}$ for $1<\alpha<2$ and of order $\ln L$ at $\alpha=2$.
+\end{corollary}
+
+\begin{corollary}[Haar gates]\label{cor:ac:subvolume-haar}
+Let $\alpha\ge0$, $g\in\{1,\frac12\}$, $0<p<1$ and $d\ge2$, and consider the Haar circuit at local dimension $d$. Put $\varepsilon_d=(d-1)^2/(d^2+1)$ and $c_1=g\,p^2(1-p)^2e^{-8}/32$, and let $L_0$ be as in \cref{thm:ac:bell-lower}. For $L\ge L_0$, every initial state $\rho_0$, every $t\ge2$ and all nonempty disjoint $A,B\subset\Z_L$,
+\[
+ \E I_{A:B}(t)\ge2c_1\varepsilon_d\,\bar w(A,B),\qquad\E N_{A:B}(t)\ge c_1\varepsilon_d\,\bar w(A,B),\qquad\E S_A(t)\ge c_1\varepsilon_d\,\bar w(A) .
+\]
+Consequently, for $\alpha>1$, $\pH(g)<p<1$ and fixed $d$, and for $t\ge t_L$ with $\rho_0$ arbitrary or $t\ge2$ with $\rho_0$ a product of pure single-site states, $\E I_{A:B}(t)$ and $\E N_{A:B}(t)$ are of order $\bar w(A,B)$ and $\E S_A(t)$ is of order $\bar w(A)$, uniformly in the sets; and the conclusions of \cref{cor:ac:half-ring,cor:ac:subvolume-ranges} hold for the Haar circuit at every fixed $d$.
+\end{corollary}
+
+These are von Neumann entropies of subsystems of the ring at fixed $d$, not the reference entropy of \cref{def:ref-entropy}.
+
+\subsection{The two-point function of the local-limit model}\label{sec:ac:sv-two-point}
+
+For $z,z'\in\Z^2$ let $p(z,z')$ be the probability that the bond $\{z,z'\}$ of $\mathsf M(g,v)$ (\cref{def:ac:local}) is open, and $p(z,z')=0$ if $\{z,z'\}$ is not a bond. As computed in the proof of \cref{lem:ac:half-budget}, $\sum_{z'}p(z,z')=D_h(g)+2v<2g+2$ for every $z$. For a finite $F\subset\Z^2$ with $0\in F$ and $u\in F$ let $h_F(u)$ be the probability that $0$ and $u$ are joined by an open path all of whose bonds have both endpoints in $F$, and put
+\[
+ \varphi_{g,v}(F)=\sum_{u\in F}h_F(u)\sum_{w\in\Z^2\setminus F}p(u,w).
+\]
+At $v=v_c(g)$ this is the quantity $\varphi(S)$ of \cref{lem:ac:finite-set}.
+
+\begin{proposition}[Two-point function below the threshold]\label{prop:ac:two-point}
+Let $\alpha>1$, $g>0$ and $0<v<v_c(g)$, and let $\psi_{g,v}(z)=\Pr_{g,v}(0\conn z)$ for $z\in\Z^2$. There are $C<\infty$ and $c>0$ such that
+\[
+ \psi_{g,v}(x,t)\le Ce^{-c\abs t}(1+\abs x)^{-\alpha}\qquad\text{for all }(x,t)\in\Z^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a finite set with $\varphi_{g,v}(F)\le\frac12$.} Let $F_n=\{-n,\dots,n\}^2$. For $u\in\Z^2$ put $\eps_n(u)=\sum_{w\notin F_n}p(u,w)$ if $u\in F_n$ and $\eps_n(u)=0$ otherwise. Since $h_{F_n}(u)\le\psi_{g,v}(u)$,
+\[
+ \varphi_{g,v}(F_n)\le\sum_{u\in\Z^2}\psi_{g,v}(u)\,\eps_n(u).
+\]
+Here $\eps_n(u)\le2g+2$. Fix $u=(a,s)$. Once $n>\max\{\abs a,\abs s\}$, both vertical neighbours of $u$ lie in $F_n$, so $\eps_n(u)\le\sum_{\abs b>n}gw_{\abs{b-a}}\le2g\sum_{r>n-\abs a}w_r$, which tends to $0$. By \cref{lem:ac:subcritical}, $\sum_u\psi_{g,v}(u)=\chi(g,v)<\infty$. By dominated convergence $\varphi_{g,v}(F_n)\to0$. Fix $N$ with $\kappa_0:=\varphi_{g,v}(F)\le\frac12$ for $F=F_N$.
+
+\emph{Step 2: first exit.} Let $z\notin F$ and let $\Lambda\supset F\cup\{z\}$ be a finite box. Suppose $0$ and $z$ are joined by an open path with all bonds inside $\Lambda$, and take a self-avoiding one, $0=z_0,z_1,\dots,z_m=z$. Let $j$ be the least index with $z_{j+1}\notin F$, and put $u=z_j\in F$, $w=z_{j+1}$. The bonds $\{z_i,z_{i+1}\}$ with $i<j$ have both endpoints in $F$, the bond $\{u,w\}$ is open, and the bonds with $i>j$ join $w$ to $z$ inside $\Lambda$. These three sets of bonds are disjoint because the path is self-avoiding. So the increasing events $\{0\conn u\text{ in }F\}$, $\{\{u,w\}\text{ open}\}$ and $\{w\conn z\text{ inside }\Lambda\}$ occur disjointly, and they depend on the finitely many bonds inside $\Lambda$. By \cref{ext:ac:classical}(b), applied twice, translation invariance and monotonicity in $\Lambda$,
+\[
+ \Pr(0\conn z\text{ inside }\Lambda)\le\sum_{u\in F}\sum_{w\notin F}h_F(u)\,p(u,w)\,\psi_{g,v}(z-w).
+\]
+Open paths are finite, so letting $\Lambda\uparrow\Z^2$ gives the same bound for $\psi_{g,v}(z)$.
+
+\emph{Step 3: iteration.} Define $K(w)=\sum_{u\in F}h_F(u)p(u,w)$ for $w\notin F$ and $K(w)=0$ for $w\in F$. Then $\norm K_1=\varphi_{g,v}(F)=\kappa_0$. Step 2, and $\psi_{g,v}\le1$ on $F$, give $\psi_{g,v}\le\one_F+K*\psi_{g,v}$ pointwise, where $*$ is convolution on $\Z^2$. All functions are nonnegative, so iterating gives $\psi_{g,v}\le\sum_{k=0}^{j-1}K^{*k}*\one_F+K^{*j}*\psi_{g,v}$ for every $j$, and $K^{*j}*\psi_{g,v}\le\norm K_1^j\sup\psi_{g,v}\le\kappa_0^j\to0$. Hence
+\[
+ \psi_{g,v}\le\sum_{k\ge0}K^{*k}*\one_F .
+\]
+
+\emph{Step 4: the kernel.} A bond at $u=(a,s)\in F$ is horizontal, $\{u,(b,s)\}$ with open probability at most $gw_{\abs{b-a}}$, or vertical, $\{u,(a,s\pm1)\}$ with open probability $v$. So $K(b,s')=0$ unless $\abs{s'}\le N+1$, and the spatial marginal $\bar k(b)=\sum_{s'}K(b,s')$ satisfies $\norm{\bar k}_1=\kappa_0$ and
+\[
+ \bar k(b)\le\sum_{\abs a\le N}(2N+1)\big[gw_{\abs{b-a}}\one\{b\ne a\}+2v\one\{b=a\}\big].
+\]
+If $\abs b\ge2N+1$, then $\abs{b-a}\ge\abs b-N\ge(1+\abs b)/2$, so $\bar k(b)\le(2N+1)^2g2^\alpha(1+\abs b)^{-\alpha}$. If $\abs b\le2N$, then $\bar k(b)\le(2N+1)^2(g+2)\le(2N+1)^{2+\alpha}(g+2)(1+\abs b)^{-\alpha}$. So $\bar k(b)\le B(1+\abs b)^{-\alpha}$ with $B=2^\alpha(g+2)(2N+1)^{2+\alpha}$.
+
+\emph{Step 5: spatial convolution.} We claim $\bar k^{*k}(x)\le Bk^{1+\alpha}\kappa_0^{k-1}(1+\abs x)^{-\alpha}$ for $k\ge1$ and $x\in\Z$. For $k=1$ this is Step 4. For $k\ge2$, every term of $\bar k^{*k}(x)=\sum_{x_1+\dots+x_k=x}\prod_i\bar k(x_i)$ has some $i$ with $\abs{x_i}\ge\abs x/k$. For each of the $k$ choices of $i$, sum the other $k-1$ factors freely, which gives at most $\kappa_0^{k-1}$, and bound the remaining factor by $\sup_{\abs y\ge\abs x/k}\bar k(y)\le B(1+\abs x/k)^{-\alpha}\le Bk^\alpha(1+\abs x)^{-\alpha}$, using $1+\abs x\le k(1+\abs x/k)$.
+
+\emph{Step 6: conclusion.} Summing over time commutes with convolution, so $\sum_{t'}K^{*k}(y,t')=\bar k^{*k}(y)$, and $K^{*k}(y,t')=0$ unless $\abs{t'}\le k(N+1)$. For $k\ge1$ and $(x,t)\in\Z^2$,
+\[
+ (K^{*k}*\one_F)(x,t)=\sum_{f\in F}K^{*k}\big((x,t)-f\big)\le\one\{\abs t\le(k+1)(N+1)\}\sum_{\abs a\le N}\bar k^{*k}(x-a),
+\]
+and $(1+\abs{x-a})^{-\alpha}\le(1+N)^\alpha(1+\abs x)^{-\alpha}$ for $\abs a\le N$. Also $\one_F(x,t)\le(1+N)^\alpha(1+\abs x)^{-\alpha}\one\{\abs t\le N+1\}$. With $a_0=1$ and $a_k=(2N+1)Bk^{1+\alpha}\kappa_0^{k-1}$ for $k\ge1$, Step 3 gives
+\[
+ \psi_{g,v}(x,t)\le(1+N)^\alpha(1+\abs x)^{-\alpha}\sum_{k\ge k_t}a_k,\qquad k_t=\min\{k\ge0:(k+1)(N+1)\ge\abs t\}.
+\]
+Since $\kappa_0\le\frac12$, $a_k\le C_1(3/4)^k$ for a constant $C_1$, so $\sum_{k\ge k_t}a_k\le4C_1(3/4)^{k_t}$. Finally $k_t\ge\abs t/(N+1)-1$. This gives the claim with $c=\ln(4/3)/(N+1)$.
+\end{proof}
+
+For $g_+>0$ and $0<v_+<1$ let $\mathsf Q=\mathsf Q_L(g_+,v_+)$ be the independent bond percolation on $\Z_L\times\Z$ of \cref{lem:ac:cylinder}: on each row the pair $e$ is open with probability $1-\exp(-g_+L\mu_L(e))$, and each vertical bond $\{(x,s),(x,s+1)\}$ is open with probability $v_+$. Let $\pi:\Z^2\to\Z_L\times\Z$ reduce the first coordinate modulo $L$.
+
+\begin{lemma}[Two-point function on the ring]\label{lem:ac:ring-two-point}
+Let $\alpha>1$, $0<g_+<g_1$ and $0<v_+<v_c(g_1)$. There are $C<\infty$, $c>0$ and $L_0$ such that for $L\ge L_0$, all $x,y\in\Z_L$ and all $s,s'\in\Z$,
+\[
+ \Pr_{\mathsf Q}\big((x,s)\conn(y,s')\big)\le Ce^{-c\abs{s-s'}}\big(1+d_L(x,y)\big)^{-\alpha},\qquad
+ \Pr_{\mathsf Q}\big((x,s)\conn\Z_L\times\{s'\}\big)\le Ce^{-c\abs{s-s'}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $L_0$ be such that $g_+\zeta(\alpha)\le g_1H_L(\alpha)$ for $L\ge L_0$. Then the hazard of a ring pair at distance $r<L/2$ is $g_+q_L(r)\le g_1w_r$, and at the antipode $2g_+q_L(L/2)\le2g_1w_{L/2}$, the total hazard of the two plane bonds $\{a,a\pm(L/2,0)\}$. We use the coupling in the proof of \cref{lem:ac:cylinder}, started at $(x,s)$ instead of $(x,0)$; we recall it in the form we need. Fix $\tilde x\in\Z$ with $\pi(\tilde x,s)=(x,s)$. Explore the $\mathsf Q$-cluster of $(x,s)$, each step examining one bond $\{a,b\}$ of $\Z_L\times\Z$ with $a$ reached and $b$ not yet reached, and maintain a lift $\phi$ of the reached vertices with $\pi\circ\phi=\mathrm{id}$ and $\phi(x,s)=(\tilde x,s)$. The bond $\{a,b\}$ is decided by the plane bond(s) of $\mathsf M(g_1,v_+)$ from $\phi(a)$ to the lifts of $b$ at displacement at most $L/2$ (one bond, or two at the antipode; the vertical bond if $\{a,b\}$ is vertical), together with an independent coin. It is declared open if one of these plane bonds is open and the coin succeeds, the success probability being chosen so that $\{a,b\}$ is open with exactly its $\mathsf Q$-probability; this is possible by the comparison of hazards above. If $\{a,b\}$ is open, $\phi(b)$ is the endpoint of an open plane bond used. No plane bond is examined twice. Indeed, a plane bond examined from $\phi(a_1)$ towards a lift $P'$ of $b_1$, and again from $\phi(a_2)$, would have either $\phi(a_2)=\phi(a_1)$, which forces $a_2=a_1$ and $b_2=b_1$, so the same ring bond twice; or $\phi(a_2)=P'$ and $\phi(a_1)$ a lift of $b_2$, which forces $b_2=a_1$, a reached vertex. So the examined plane bonds and coins are fresh, the ring configuration has the law of $\mathsf Q$, and completing the unexamined plane bonds independently gives $\mathsf M(g_1,v_+)$. By induction every $\phi(b)$ is joined to $(\tilde x,s)$ by an open path of $\mathsf M(g_1,v_+)$.
+
+Fix $\tilde y\in\Z$ with $\pi(\tilde y,s')=(y,s')$ and $\abs{\tilde y-\tilde x}=d_L(x,y)=:r$. On the event $(x,s)\conn(y,s')$ in $\mathsf Q$, $\phi(y,s')=(\tilde y+kL,s')$ for some $k\in\Z$ is joined to $(\tilde x,s)$. By a union bound, translation invariance and \cref{prop:ac:two-point} for $(g_1,v_+)$,
+\[
+ \Pr_{\mathsf Q}\big((x,s)\conn(y,s')\big)\le\sum_{k\in\Z}\psi_{g_1,v_+}(\tilde y-\tilde x+kL,s'-s)\le C'e^{-c\abs{s-s'}}\sum_{k\in\Z}\big(1+\abs{\tilde y-\tilde x+kL}\big)^{-\alpha}.
+\]
+The term $k=0$ is $(1+r)^{-\alpha}$. For $k\ne0$, $\abs{\tilde y-\tilde x+kL}\ge\abs kL-L/2\ge\abs kL/2$ and $L/2\ge(1+r)/2$, so the term is at most $\abs k^{-\alpha}2^\alpha(1+r)^{-\alpha}$. The sum is at most $(1+2^{1+\alpha}\zeta(\alpha))(1+r)^{-\alpha}$. The second bound follows by summing the first over $y$: $\sum_{y\in\Z_L}(1+d_L(x,y))^{-\alpha}\le1+2\zeta(\alpha)$.
+\end{proof}
+
+\subsection{The state after a block without crossings}\label{sec:ac:sv-factor}
+
+\begin{lemma}[Output factorization]\label{lem:ac:factor}
+Fix $L$, $d$, integers $s_0\ge0$ and $n\ge1$, and for the layers $s_0+1,\dots,s_0+n$ fix the schedule, two-qudit unitary gate labels and the measurement outcomes. Let $K$ be the Kraus operator of these layers. Let $\mathcal G'$ be a set of gates of these layers that contains every gate whose label is not a tensor product of two single-site unitaries. Let $\Gamma^{\rm bl}$ be the graph with vertex set $\Z_L\times\{s_0+1,\dots,s_0+n+1\}$, an edge $\{(x,s),(y,s)\}$ for each gate of $\mathcal G'$ of layer $s$ on $\{x,y\}$, and an edge $\{(x,s),(x,s+1)\}$ whenever $x$ is not measured in layer $s$. Call $x,y\in\Z_L$ \emph{linked} if $(x,s_0+n+1)\conn(y,s_0+n+1)$ in $\Gamma^{\rm bl}$, let $\mathcal P$ be the partition of $\Z_L$ into linkage classes, and call the block \emph{crossed} if $\Gamma^{\rm bl}$ contains a path from row $s_0+1$ to row $s_0+n+1$.
+\begin{enumerate}[label=(\alph*)]
+\item If the block is not crossed, then $K=\ket a\bra b$ for some vectors with $\ket a=\bigotimes_{Q\in\mathcal P}\ket{a_Q}$, $\ket{a_Q}\in(\C^d)^{\otimes Q}$.
+\item If $s_0=0$ and $\ket{\psi_0}=\bigotimes_x\ket{\varphi_x}$ is a product vector, then $K\ket{\psi_0}=\bigotimes_{Q\in\mathcal P}\ket{a_Q}$ for some $\ket{a_Q}\in(\C^d)^{\otimes Q}$, whether or not the block is crossed.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Replace each gate $A\otimes B$ outside $\mathcal G'$ by two one-site tensors, $A$ on the site of one end and $B$ on the other; this does not change $K$. Build the wire graph $W$ of the block as in \cref{sec:ac:setting}: the world line of $x$ is $\mathrm{in}_x=\beta_{x,s_0}$, then for each $s=s_0+1,\dots,s_0+n$ the gates of $\mathcal G'$ and the one-site tensors of layer $s$ acting on $x$, in their order, followed by $\beta_{x,s}$; consecutive entries are joined by an edge, except that the edge ending at $\beta_{x,s}$ is deleted when $x$ is measured in layer $s$; and $o_x=\beta_{x,s_0+n}$. A gate of $\mathcal G'$ is a common vertex of two world lines, and every other vertex lies on one world line. The edges from $\beta_{x,s-1}$ to $\beta_{x,s}$ form the \emph{layer-$s$ portion} of $x$. As in the proofs of \cref{lem:cut-bound,lem:ac:lift}, $K$ is the contraction of a tensor network on $W$: gate and one-site tensors at their vertices, identity wires on the edges, and, for a measurement of $x$ in layer $s$ with outcome $r$, the covector $\bra r$ on the leg of the deleted edge at its tail and the vector $\ket r$ at $\beta_{x,s}$; the open legs are an input leg at each $\mathrm{in}_x$ and an output leg at each $o_x$. The contraction factorizes over the connected components of $W$: $K=\bigotimes_CT_C$, where $T_C$ contracts the tensors of $C$ and has the open legs of the terminals in $C$.
+
+\emph{Projection.} Map each edge of the layer-$s$ portion of $z$ to the vertex $(z,s)$ of $\Gamma^{\rm bl}$. Let $f_1,\dots,f_k$ be the edges of a path in $W$. Two consecutive edges meet at an inner vertex of the path. If it is a gate of $\mathcal G'$ of layer $s$ on $\{z,z'\}$, both edges lie in layer-$s$ portions of $z$ or $z'$, and their images are equal or joined by the edge of $\Gamma^{\rm bl}$ of that gate. If it is a one-site tensor of layer $s$ on $z$, both edges lie in the layer-$s$ portion of $z$. If it is $\beta_{z,s}$ with $s_0<s<s_0+n$, its two edges are the edge ending at $\beta_{z,s}$, which is present only if $z$ is unmeasured in layer $s$, and the first edge of the layer-$(s+1)$ portion; their images $(z,s)$ and $(z,s+1)$ are joined by a vertical edge of $\Gamma^{\rm bl}$. The vertices $\mathrm{in}_z$ and $o_z$ have degree at most one, so they are not inner vertices. Hence the images form a walk in $\Gamma^{\rm bl}$. The only edge at $\mathrm{in}_x$ lies in the layer-$(s_0+1)$ portion of $x$, with image in row $s_0+1$. The vertex $o_x$ has an edge only if $x$ is unmeasured in layer $s_0+n$; that edge has image $(x,s_0+n)$, which is joined to $(x,s_0+n+1)$ in $\Gamma^{\rm bl}$. Consequently: if $o_x$ and $o_y$ lie in one component of $W$, then $x$ and $y$ are linked (for $x\ne y$, apply the above to a path from $o_x$ to $o_y$); and if $\mathrm{in}_x$ and $o_y$ lie in one component, the block is crossed.
+
+(a) If the block is not crossed, no component contains both an input and an output terminal. So each $T_C$ is a scalar, a vector on the output legs of $C$, or a covector on its input legs, and $K=\ket a\bra b$ with $\ket a$ the tensor product of the scalars and of the $T_C$ with output legs. Every output terminal lies in exactly one component, and the output terminals of one component belong to one linkage class. Grouping the $T_C$ with output legs by the class that contains their outputs, and absorbing the scalars into one factor, gives $\ket a=\bigotimes_Q\ket{a_Q}$.
+
+(b) Attach $\ket{\varphi_x}$ to the input leg at $\mathrm{in}_x$. This adds no edges, so the components are unchanged, and every contraction now has open legs only at output terminals. Grouping by linkage class as in (a) gives the claim.
+\end{proof}
+
+\begin{lemma}[Information in a product over classes]\label{lem:ac:class-product}
+Let $\mathcal P$ be a partition of $\Z_L$ and $\rho=\bigotimes_{Q\in\mathcal P}\ket{a_Q}\bra{a_Q}$ with unit vectors $\ket{a_Q}\in(\C^d)^{\otimes Q}$. Write $x\sim y$ if $x,y$ lie in one class. For disjoint $A,B\subset\Z_L$,
+\begin{align*}
+ S_A(\rho)&\le\log_2d\cdot\#\{(x,y)\in A\times(\Z_L\setminus A):x\sim y\},\\
+ I_{A:B}(\rho)&\le2\log_2d\cdot\#\{(x,y)\in A\times B:x\sim y\},\\
+ N_{A:B}(\rho)&\le\log_2d\cdot\#\{(x,y)\in A\times B:x\sim y\}.
+\end{align*}
+Moreover, for every state of $\Z_L$, $0\le S_A\le\abs A\log_2d$, $0\le I_{A:B}\le2\min\{\abs A,\abs B\}\log_2d$ and $0\le N_{A:B}\le\min\{\abs A,\abs B\}\log_2d$; and $S$, $I$ and $N$ are additive over tensor products: if $\rho=\rho_1\otimes\rho_2$ on $Z_1\sqcup Z_2$, then $S_A(\rho)=S_{A\cap Z_1}(\rho_1)+S_{A\cap Z_2}(\rho_2)$, and likewise for $I_{A:B}$ and $N_{A:B}$.
+\end{lemma}
+
+\begin{proof}
+Additivity of $S$ over tensor products is standard and gives that of $I$. For $N$, the partial transpose of a tensor product is the tensor product of the partial transposes, and the trace norm is multiplicative over tensor products. $S_A\ge0$, and $I_{A:B}\ge0$ by subadditivity; $N_{A:B}\ge0$ because $\norm X_1\ge\abs{\tr X}$ and the partial transpose preserves the trace. $S_A\le\abs A\log_2d$ is the dimension bound, and $I_{A:B}\le2\min\{S_A,S_B\}$ by the Araki--Lieb inequality $S_{A\cup B}\ge\abs{S_A-S_B}$. For $N$, let $\psi$ be a unit vector on $A'\otimes B'$ with Schmidt decomposition $\sum_i\sqrt{\lambda_i}\ket{e_i}\ket{f_i}$ of rank $R\le d^{\min\{\abs{A'},\abs{B'}\}}$. Then $(\ket\psi\bra\psi)^{T_{B'}}=\sum_{i,j}\sqrt{\lambda_i\lambda_j}\ket{e_i}\bra{e_j}\otimes\ket{\bar f_j}\bra{\bar f_i}$, with $\bar f$ the complex conjugate. It acts as $\lambda_i$ on $\ket{e_i\bar f_i}$ and as $\sqrt{\lambda_i\lambda_j}$ times the exchange on $\mathrm{span}\{\ket{e_i\bar f_j},\ket{e_j\bar f_i}\}$ for $i<j$, and annihilates the orthogonal complement of these vectors. So its trace norm is $(\sum_i\sqrt{\lambda_i})^2\le R$ by Cauchy--Schwarz. For a mixed state on $A'B'$, write it as a convex combination of pure states and use the triangle inequality: $\norm{\rho^{T_{B'}}}_1\le d^{\min\{\abs{A'},\abs{B'}\}}$. This gives the general bound on $N$.
+
+Now let $\rho$ be as in the statement, and put $a_Q=\abs{A\cap Q}$, $b_Q=\abs{B\cap Q}$, $\bar a_Q=\abs{Q\setminus A}$. By additivity, $S_A(\rho)=\sum_QS_{A\cap Q}(\ket{a_Q}\bra{a_Q})\le\sum_Q\min\{a_Q,\bar a_Q\}\log_2d\le\sum_Qa_Q\bar a_Q\log_2d$, which is the first claim. Similarly $I_{A:B}(\rho)=\sum_QI_{A\cap Q:B\cap Q}$; a term with $a_Qb_Q=0$ vanishes, and otherwise it is at most $2\min\{a_Q,b_Q\}\log_2d\le2a_Qb_Q\log_2d$. For $N$, the term of $Q$ is $\log_2$ of the trace norm of the partial transpose of the reduced state of $\ket{a_Q}$ on $(A\cup B)\cap Q$. If $b_Q=0$ this is the trace norm of a state, and if $a_Q=0$ that of its full transpose, both equal to $1$; otherwise it is at most $\min\{a_Q,b_Q\}\log_2d\le a_Qb_Q\log_2d$.
+\end{proof}
+
+\subsection{Isolated Bell pairs}\label{sec:ac:sv-bell}
+
+\begin{lemma}[Isolated pairs]\label{lem:ac:bell}
+Consider the Clifford circuit with any $\alpha\ge0$, $g\in\{1,\frac12\}$, $0<p<1$, initial state $\rho_0$ and $t\ge2$. For an unordered pair $e=\{x,y\}$ let $\mathrm{Iso}_e$ be the event that $x$ and $y$ are both measured in layer $t-1$, both unmeasured in layer $t$, exactly one gate of layer $t$ acts on $e$, and no other gate of layer $t$ contains $x$ or $y$. Write $u=L-m$ and $(k)_2=k(k-1)$.
+\begin{enumerate}[label=(\roman*)]
+\item $\Pr(\mathrm{Iso}_e)=\frac{(m)_2(u)_2}{(L)_2^2}\,G\mu_L(e)\,\big(1-4/L+\mu_L(e)\big)^{G-1}$, and for $L\ge L_0$ (as in \cref{thm:ac:bell-lower}), $c_1\bar w_e\le\Pr(\mathrm{Iso}_e)\le \bar w_e$ with $c_1=gp^2(1-p)^2e^{-8}/32$.
+\item If $e\ne f$ and $\mathrm{Iso}_e\cap\mathrm{Iso}_f\ne\emptyset$, then $e\cap f=\emptyset$.
+\item Fix a schedule, and let $\mathcal I$ be its set of pairs $e$ with $\mathrm{Iso}_e$. For all labels and every record with $p_t(\mathbf m)>0$, $\rho_{\mathbf m}=\bigotimes_{e\in\mathcal I}\ket{\psi_e}\bra{\psi_e}\otimes\sigma$, where $\ket{\psi_e}=C_e\ket{r_e}$, $C_e$ is the label of the gate on $e$ in layer $t$, $r_e\in\{0,1\}^e$ are the outcomes at $x,y$ in layer $t-1$, and $\sigma$ is a state of $\Z_L\setminus\bigcup\mathcal I$.
+\item Given the schedule, the labels of the gates outside $\{C_e:e\in\mathcal I\}$ and the record, the labels $C_e$, $e\in\mathcal I$, are independent and uniform. Let $B_e$ be the indicator that $\ket{\psi_e}$ is entangled. Given the same data, the $B_e$, $e\in\mathcal I$, are independent Bernoulli variables with mean $2/5$. If $B_e=1$, then $\ket{\psi_e}$ is maximally entangled; if $B_e=0$, it is a product.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Layers are independent, and in a layer the measured set is independent of the gates. Two given sites are both measured with probability $(m)_2/(L)_2$ and both unmeasured with probability $(u)_2/(L)_2$. A draw equals $e$ with probability $\mu_L(e)$, and meets $e$ with probability $4/L-\mu_L(e)$, since it contains a given site with probability $2/L$. So exactly one of the $G$ independent draws equals $e$ and all others miss $e$ with probability $G\mu_L(e)(1-4/L+\mu_L(e))^{G-1}$. For the bounds: $(m)_2/(L)_2\ge((m-1)/L)^2\ge(p-2/L)^2\ge p^2/4$ for $L\ge4/p$; $(u)_2/(L)_2\ge((u-1)/L)^2\ge(1-p-1/L)^2\ge(1-p)^2/4$ for $L\ge2/(1-p)$; $G\mu_L(e)\ge(gL-1)\mu_L(e)\ge\frac g2\bar w_e$ for $L\ge2/g$; and $(1-4/L)^{G-1}\ge(1-4/L)^L\ge e^{-8}$ for $L\ge8$, since $\ln(1-z)\ge-2z$ for $0\le z\le\frac12$. The upper bound is $\Pr(\mathrm{Iso}_e)\le G\mu_L(e)\le g\bar w_e\le \bar w_e$.
+
+(ii) A common site of $e$ and $f$ would lie in two gates of layer $t$.
+
+(iii) Let $\mathbf r_{t-1}$, $\mathbf r_t$ be the outcomes of layers $t-1$, $t$, and $V_s$ the product of the gates of layer $s$ in their order. The measurement operator of layer $t-1$ is $\bigotimes_{e\in\mathcal I}\ket{r_e}\bra{r_e}\otimes M'$, with $M'$ acting on the other sites, because the sites of every $e\in\mathcal I$ are measured in layer $t-1$. Hence the unnormalized state after layer $t-1$ is $\bigotimes_{e\in\mathcal I}\ket{r_e}\bra{r_e}\otimes\sigma_1$. In layer $t$, the gate on $e\in\mathcal I$ is the only gate meeting $e$, so it commutes with all other gates of the layer and $V_t=\bigotimes_{e\in\mathcal I}C_e\otimes V'_t$; the sites of $e$ are unmeasured in layer $t$. So $K_{\mathbf m}\rho_0K_{\mathbf m}^\dagger=\bigotimes_{e\in\mathcal I}C_e\ket{r_e}\bra{r_e}C_e^\dagger\otimes\tilde\sigma$, where $\tilde\sigma\ge0$ does not depend on the labels $C_e$, $e\in\mathcal I$. Normalizing gives (iii).
+
+(iv) The computation in (iii) shows $p_t(\mathbf m)=\tr\tilde\sigma$, which does not depend on $(C_e)_{e\in\mathcal I}$. Under the joint law of labels and record given the schedule, which is the product of the label law and $p_t(\mathbf m)$, these labels are therefore independent of the other labels and of the record, and independent uniform. Since $r_e$ is a function of the record, it suffices to show that for every $r\in\{0,1\}^2$ a uniform two-qubit Clifford $C$ makes $C\ket r$ entangled with probability $2/5$, and maximally entangled whenever it is entangled. A two-qubit pure stabilizer state is determined by its stabilizer group, an unsigned two-dimensional isotropic subspace of $\F_2^4$ with a choice of signs of two generators. There are $15$ such subspaces (each of the $15$ nonidentity Pauli directions commutes with $6$ others, and each subspace has $3\cdot2$ ordered bases), so $60$ stabilizer states. The Clifford group acts transitively on them, because $Sp(4,\F_2)$ acts transitively on maximal isotropic subspaces (Witt's theorem) and Pauli conjugations change the signs of independent generators arbitrarily. As every element of an orbit is hit by the same number of group elements, $C\ket r$ is uniform on the $60$ stabilizer states. For a stabilizer state $\ket\psi$ and a Pauli $Q$, $\bra\psi Q\ket\psi\ne0$ only if $\pm Q$ is in its stabilizer group (as in the proof of \cref{lem:ac:clifford-encoder}). If $\ket\psi=\ket a\ket b$ is a product, $\ket a$ has a nonzero expectation of some nonidentity Pauli $P$, so $\pm P\otimes I$ stabilizes $\ket\psi$ and $\ket a$ is an eigenvector of $P$; likewise for $\ket b$. So the product stabilizer states are the $6\cdot6=36$ products of single-qubit stabilizer states. If $\ket\psi$ is not a product, then $\bra\psi P\otimes I\ket\psi=0$ for every nonidentity $P$, since otherwise $\ket\psi$ would be an eigenvector of $P\otimes I$ and hence a product; so its reduced state on the first qubit is $I/2$ and $\ket\psi$ is maximally entangled. So $24$ of the $60$ states are maximally entangled, and the probability is $24/60=2/5$. (The ancillary program \texttt{clifford\_checks.py} enumerates the orbit of $\ket{00}$ under $H$, $S$ and $\mathrm{CNOT}$ and confirms both counts; see \cref{app:numerics}.)
+\end{proof}
+
+\begin{lemma}[Second moment of the Bell count]\label{lem:ac:bell-variance}
+In the setting of \cref{lem:ac:bell}, with $L\ge L_0$, let $\mathcal E$ be a set of unordered pairs, $X_e=\one_{\mathrm{Iso}_e}B_e$, $N_{\mathcal E}=\sum_{e\in\mathcal E}X_e$ and $\bar w(\mathcal E)=\sum_{e\in\mathcal E}\bar w_e$. Then $c_*\bar w(\mathcal E)\le\E N_{\mathcal E}\le \bar w(\mathcal E)$, and if also $L\ge16$, $\Var N_{\mathcal E}\le C_V\bar w(\mathcal E)$ with $C_V=1+e^{16}\cdot16\cdot9$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:ac:bell}(iv), $\E X_e=\frac25\Pr(\mathrm{Iso}_e)$, and (i) gives the bounds on the mean, since $\frac25c_1=c_*$. For the variance, $\Var X_e\le\E X_e\le \bar w_e$. If $e\ne f$ overlap, $X_eX_f=0$ by (ii), so $\mathrm{Cov}(X_e,X_f)\le0$. Let $e,f$ be disjoint. By (iv), $\E[X_eX_f]=\frac4{25}\Pr(\mathrm{Iso}_e\cap\mathrm{Iso}_f)$. The four sites are measured in layer $t-1$ with probability $(m)_4/(L)_4\le((m)_2/(L)_2)^2$, and unmeasured in layer $t$ with probability $(u)_4/(L)_4\le((u)_2/(L)_2)^2$, where $(k)_4=k(k-1)(k-2)(k-3)$. Write $s_e=4/L-\mu_L(e)$ for the probability that a draw meets $e$, and $c_{ef}=\sum_{a\in e,b\in f}\mu_L(\{a,b\})$ for the probability that it meets both $e$ and $f$. The gate part of $\mathrm{Iso}_e\cap\mathrm{Iso}_f$ has probability $G(G-1)\mu_L(e)\mu_L(f)(1-s_e-s_f+c_{ef})^{G-2}$, and its ratio to the product of the gate parts of $\mathrm{Iso}_e$ and $\mathrm{Iso}_f$ is
+\[
+ R=\frac{G-1}{G}\cdot\frac{(1-s_e-s_f+c_{ef})^{G-2}}{\big((1-s_e)(1-s_f)\big)^{G-1}}\le\Big(1+\frac{c_{ef}}{1-s_e-s_f}\Big)^{G-2}\frac1{(1-4/L)^2}\le e^{2Lc_{ef}}\Big(1+\frac{16}L\Big),
+\]
+using $(1-s_e)(1-s_f)\ge1-s_e-s_f\ge\frac12$ for $L\ge16$. Since $Lc_{ef}=\sum_{a\in e,b\in f}\bar w_{\{a,b\}}\le4$, $e^{2Lc_{ef}}\le1+e^{8}\cdot2Lc_{ef}$, so $R-1\le e^{16}\cdot16\,(Lc_{ef}+1/L)$. Hence $\mathrm{Cov}(X_e,X_f)\le\Pr(\mathrm{Iso}_e)\Pr(\mathrm{Iso}_f)(R-1)\le e^{16}\cdot16\,\bar w_e\bar w_f(Lc_{ef}+1/L)$. Finally
+\[
+ \sum_{f}\bar w_fLc_{ef}=\sum_{a\in e}\sum_b\bar w_{\{a,b\}}\sum_{f\ni b}\bar w_f\le2\cdot2\cdot2=8,
+\]
+and $\sum_{f\in\mathcal E}\bar w_f/L\le \bar w(\mathcal E)/L\le1$, since $\sum_e\bar w_e=L$. Summing, $\Var N_{\mathcal E}\le \bar w(\mathcal E)+e^{16}\cdot16\cdot9\,\bar w(\mathcal E)$.
+\end{proof}
+
+\subsection{Proofs}\label{sec:ac:sv-proofs}
+
+\begin{proof}[Proof of \cref{thm:ac:subvolume}]
+\emph{Parameters.} Put $v=1-p\in(0,v_c(g))$. By \cref{cor:ac:vc}(b) there is $g_1>g$ with $v<v_c(g_1)$. Fix $g_+\in(g,g_1)$ and $v_+\in(v,v_c(g_1))$, and let $c_0$ be the constant of \cref{lem:ac:coupling} for $g_-=g/2<g<g_+$ and $v_-=v/2<v<v_+$. Let $C,c,L_0$ be as in \cref{lem:ac:ring-two-point} for $(g_+,g_1,v_+)$, put $A_0=(\alpha+4)/c$, and enlarge $L_0$ so that $LCe^{-ct_L}+4t_Le^{-c_0L}\le L^{-\alpha-2}$ for $L\ge L_0$; this is possible because $LCe^{-ct_L}\le CL^{-\alpha-3}$.
+
+\emph{Coupling.} For a block of layers $s_0+1,\dots,s_0+n$, couple each layer $s$ of the block with indicator families $\xi^+_{\rm pairs}(s)$, $\xi^+_{\rm sites}(s)$ as in \cref{lem:ac:coupling}, independently over $s$; the labels and the record are then generated given the schedule, as in \cref{def:block-circuit}. Let $\mathsf Q$ be the percolation on $\Z_L\times\Z$ whose row-$s$ pairs are $\xi^+_{\rm pairs}(s)$ and whose vertical bonds $\{(x,s),(x,s+1)\}$ are open iff $x\in\xi^+_{\rm sites}(s)$, for $s$ in the block, and which is completed by independent bonds of the same law elsewhere. It has the law $\mathsf Q_L(g_+,v_+)$. Let $E_{\rm cpl}$ be the event that the inclusions of \cref{lem:ac:coupling} hold in every layer of the block; $\Pr(E_{\rm cpl}^c)\le4ne^{-c_0L}$. On $E_{\rm cpl}$ the graph $\Gamma^{\rm bl}$ of \cref{lem:ac:factor} for the block, with $\mathcal G'$ the set of all gates, is a subgraph of the $\mathsf Q$-graph restricted to rows $s_0+1,\dots,s_0+n+1$.
+
+(a) Take the block of the last $t_L$ layers, $s_0=t-t_L$, and let $\mathrm{Good}$ be the intersection of $E_{\rm cpl}$ with the event that there is no $\mathsf Q$-path from row $s_0+1$ to row $t+1$. By \cref{lem:ac:ring-two-point} and a union bound over the $L$ starting sites, $\Pr(\mathrm{Good}^c)\le4t_Le^{-c_0L}+LCe^{-ct_L}\le L^{-\alpha-2}$. On $\mathrm{Good}$ the block is not crossed, whatever the labels. By \cref{lem:ac:factor}(a), the Kraus operator of the block is $K_{\rm bl}=\ket a\bra b$ with $\ket a=\bigotimes_{Q\in\mathcal P}\ket{a_Q}$, for every choice of labels and outcomes of the block. Let $K_{\rm pre}$ be the Kraus operator of the earlier layers, so $K_{\mathbf m}=K_{\rm bl}K_{\rm pre}$, and $\sigma=K_{\rm pre}\rho_0K_{\rm pre}^\dagger$. Then $K_{\mathbf m}\rho_0K_{\mathbf m}^\dagger=\bra b\sigma\ket b\,\ket a\bra a$. If $p_t(\mathbf m)>0$, then $\bra b\sigma\ket b>0$ and $\rho_{\mathbf m}=\ket a\bra a/\langle a|a\rangle$, which is pure and depends only on the schedule, labels and outcomes of the block. The event that the block is not crossed depends only on its schedule and has probability at least $\Pr(\mathrm{Good})$.
+
+(b) Let $X$ be one of $I_{A:B}(t)$, $N_{A:B}(t)$, $S_A(t)$. Put $\mathcal X=A\times B$ and $\gamma_X=2$ for $X=I_{A:B}$, $\mathcal X=A\times B$ and $\gamma_X=1$ for $X=N_{A:B}$, and $\mathcal X=A\times(\Z_L\setminus A)$ and $\gamma_X=1$ for $X=S_A$. Let $\bar w(\mathcal X)=\sum_{(x,y)\in\mathcal X}\bar w_{\{x,y\}}$, which is $\bar w(A,B)$ or $\bar w(A)$. By \cref{lem:ac:class-product}, $X\le L\log_2d$ always.
+
+\emph{Case $t\ge t_L$.} Take the block and the event $\mathrm{Good}$ of (a). On $\mathrm{Good}$, $\rho_{\mathbf m}$ is the normalized $\bigotimes_Q\ket{a_Q}\bra{a_Q}$ over the linkage classes of $\Gamma^{\rm bl}$, and since $\Gamma^{\rm bl}$ is a subgraph of the $\mathsf Q$-graph, linked sites $x,y$ satisfy $(x,t+1)\conn(y,t+1)$ in $\mathsf Q$. By \cref{lem:ac:class-product}, for all labels and all records with $p_t(\mathbf m)>0$,
+\[
+ X\le\gamma_X\log_2d\sum_{(x,y)\in\mathcal X}\one\{(x,t+1)\conn(y,t+1)\text{ in }\mathsf Q\}\qquad\text{on }\mathrm{Good}.
+\]
+Taking expectations, and using \cref{lem:ac:ring-two-point} and \eqref{eq:ac:weights},
+\[
+ \E X\le\gamma_X\log_2d\sum_{(x,y)\in\mathcal X}C\big(1+d_L(x,y)\big)^{-\alpha}+L\log_2d\,\Pr(\mathrm{Good}^c)\le\big(2C\zeta(\alpha)\bar w(\mathcal X)+L^{-\alpha-1}\big)\log_2d .
+\]
+Since $\bar w(\mathcal X)\ge L^{-\alpha}/\zeta(\alpha)$, this is at most $(2C+1)\zeta(\alpha)\log_2d\;\bar w(\mathcal X)$.
+
+\emph{Case $\rho_0=\bigotimes_x\ket{\varphi_x}\bra{\varphi_x}$ and $t<t_L$.} If $t=0$ then $X=0$. If $1\le t<t_L$, take the block of all $t$ layers ($s_0=0$, $n=t$) and the event $E_{\rm cpl}$, with $\Pr(E_{\rm cpl}^c)\le4t_Le^{-c_0L}\le L^{-\alpha-2}$. By \cref{lem:ac:factor}(b), $\rho_{\mathbf m}$ is the normalized $K_{\mathbf m}\ket{\psi_0}\bra{\psi_0}K_{\mathbf m}^\dagger=\bigotimes_Q\ket{a_Q}\bra{a_Q}$ over the linkage classes, for all labels and records with $p_t(\mathbf m)>0$, whether or not the block is crossed. The rest is as in the first case, with $E_{\rm cpl}$ in place of $\mathrm{Good}$.
+
+The constant $C_{\rm thm}=(2C+1)\zeta(\alpha)$ depends only on $\alpha,g,p$ through the choices above.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:ac:bell-lower}]
+Fix a schedule and let $\mathcal I$ be as in \cref{lem:ac:bell}(iii). On every record with $p_t(\mathbf m)>0$, $\rho_{\mathbf m}=\bigotimes_{e\in\mathcal I}\ket{\psi_e}\bra{\psi_e}\otimes\sigma$. By the additivity and nonnegativity in \cref{lem:ac:class-product}, and since a maximally entangled pair contributes $S=1$ to either of its qubits, $I=2$ and $N=\log_22=1$ between its qubits, while a product pair contributes $0$,
+\[
+ S_A\ge\sum_{e\in\mathcal I:\,\abs{e\cap A}=1}B_e,\qquad I_{A:B}\ge2\sum_{e\in\mathcal I:\,e\cap A\ne\emptyset\ne e\cap B}B_e,\qquad N_{A:B}\ge\sum_{e\in\mathcal I:\,e\cap A\ne\emptyset\ne e\cap B}B_e .
+\]
+The pairs $e$ with $\abs{e\cap A}=1$ have total weight $\bar w(A)$, and those meeting both $A$ and $B$ have total weight $\bar w(A,B)$. Take expectations and apply \cref{lem:ac:bell-variance} (the bound on the mean).
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:ac:half-ring}]
+(a) Let $D=\lfloor L/2\rfloor$. For $1\le r<L/2$, the unordered pairs at ring distance $r$ with one site in $A$ and one outside are the pairs $\{x,x+r\}$ with $D-r\le x\le D-1$ and the pairs $\{x,x-r\}$ with $0\le x\le r-1$ (indices modulo $L$): $2r$ pairs, each of weight $q_L(r)=r^{-\alpha}/H_L(\alpha)$. For even $L$ and $r=L/2$ there are $L/2=r$ pairs $\{x,x+L/2\}$, $x\in A$, each of weight $2q_L(L/2)$, again contributing $2r\cdot r^{-\alpha}/H_L(\alpha)$. Summing over $1\le r\le D$ gives the formula. As $L\to\infty$, $H_L(\alpha)\to\zeta(\alpha)$; $H_L(\alpha-1)\sim(L/2)^{2-\alpha}/(2-\alpha)$ for $\alpha<2$, $H_L(1)\sim\ln L$, and $H_L(\alpha-1)\to\zeta(\alpha-1)$ for $\alpha>2$; and $\zeta(2)=\pi^2/6$.
+
+(b) There are between $a^2L^2$ and $L^2$ pairs $(x,y)\in A\times B$, each at ring distance between $aL$ and $L/2$; apply \eqref{eq:ac:weights} with $1+L/2\le L$ and $(1+aL)^{-\alpha}\le(aL)^{-\alpha}$.
+
+The consequences follow from \cref{thm:ac:subvolume,thm:ac:bell-lower}.
+\end{proof}
+
+\begin{lemma}[A threshold uniform near the inverse square]\label{lem:ac:uniform-threshold}
+At full budget there are $\delta_2\in(0,\frac14]$ and $v_*>0$ such that $v_c(1)\ge v_*$ for every $\alpha>2-\delta_2$.
+\end{lemma}
+
+\begin{proof}
+\emph{$\alpha\ge2$.} Let $J_1=1$ and $J_r=\frac45r^{-2}$ for $r\ge2$, and consider bond percolation on $\Z$ in which $\{i,j\}$ is open with probability $1-\exp(-\beta'J_{\abs{i-j}})$, independently. For $\beta'>0$ this is the model of \cref{ext:ac:dcgt} with $\beta=\frac45\beta'$ and $\lambda=\beta'$. If $\beta'<\frac54$, its percolation probability $\theta'$ vanishes, since $\theta'>0$ would give $1\le\frac45\beta'\theta'^2<1$. By \cref{ext:ac:dct} (graph $\Z$ with nearest-neighbour edges, couplings $J_{\abs{i-j}}$, translations), the critical value is at least $\frac54$ and $\chi^J:=\sum_i\Pr_{\beta'=1}(0\conn i)<\infty$. For $\alpha\ge2$ the row model of $\mathsf M(1,0)$ opens a pair at distance $r$ with probability $1-\exp(-w_r)$, and $w_r\le J_r$: $w_1=1/\zeta(\alpha)\le1$, and for $r\ge2$, since $\zeta(\alpha)\ge1+2^{-\alpha}$ and $r^{2-\alpha}\le2^{2-\alpha}$, $w_r\le r^{-2}\,2^{2-\alpha}/(1+2^{-\alpha})=r^{-2}\cdot4/(2^\alpha+1)\le\frac45r^{-2}$. Couple the two models bond by bond so that every bond open in the row model is open in the $J$-model. Then $\chi_{\rm row}(1)\le\chi^J$, and \cref{lem:ac:row-to-plane} gives $v_c(1)\ge1/(2\chi^J)$.
+
+\emph{$2-\delta_2<\alpha\le2$.} By \cref{thm:ac:inverse-square}(b) with $g=1$ there are $\delta\in(0,\frac12]$ and a finite interval $S\ni0$ with $\varphi^{\rm row}_{\alpha,1}(S)<1$ for every $\alpha\in(2-\delta,2+\delta)$. Let $\delta_2=\delta/2$. By \cref{lem:ac:phi-continuity}, $\varphi_{\max}:=\max_{\alpha\in[2-\delta_2,2]}\varphi^{\rm row}_{\alpha,1}(S)<1$. By \cref{lem:ac:finite-set-row}, $\chi_{\rm row}(1)\le\abs S/(1-\varphi_{\max})$ on this interval, and \cref{lem:ac:row-to-plane} gives $v_c(1)\ge(1-\varphi_{\max})/(2\abs S)$.
+
+Take $v_*=\min\{1/(2\chi^J),(1-\varphi_{\max})/(2\abs S)\}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:ac:subvolume-ranges}]
+(a) \Cref{lem:ac:half-budget} gives $v_c(\frac12)\ge(1-D_h(\frac12))/2>0$ for every $\alpha>1$, that is, $\pH(\frac12)\le(1+D_h(\frac12))/2<1$. (b) \Cref{lem:ac:interior}(ii). (c) \Cref{thm:ac:inverse-square}(b). (d) \Cref{lem:ac:uniform-threshold}, with $p_\dagger=1-v_*$: if $p>p_\dagger$ then $1-p<v_*\le v_c(1)$, that is, $p>\pH(1)$. The final sentence combines (a), (c) and \cref{cor:ac:half-ring}, and, for the Haar circuit, \cref{cor:ac:subvolume-haar}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:ac:subvolume-clifford}]
+Let $\varrho=19/20$ and let $\mathcal G'$ be the set of gates whose label is not a product of single-qubit Cliffords. By \cref{lem:ac:clifford-product}, given the schedule each gate is in $\mathcal G'$ independently with probability $\varrho$. By \cref{cor:ac:vc}(c) there are $c,\Delta_0>0$ with $v_c(g-\Delta)\ge v_c(g)+c\Delta$ for $0<\Delta\le\Delta_0$. Put $\Delta=\min\{\Delta_0,(1-\varrho)g/2\}$, $g_1=g-\Delta>\varrho g$ and $\delta=c\Delta/4$, so $v_c(g_1)\ge v_c(g)+4\delta$. Let $p\in[\pH(g)-\delta,1)\cap(0,1)$, so $0<v\le v_c(g)+\delta$; put $v_+=v+\delta<v_c(g_1)$ and fix $g_0\in(\varrho g,g_1)$.
+
+Couple a layer as in the proof of \cref{lem:ac:block}: let $X_1,X_2,\dots$ be i.i.d.\ draws with law $\mu_L$, $U_1,U_2,\dots$ i.i.d.\ uniform Clifford labels, and $N$ an independent Poisson process of rate $L$; the gates of the layer are $(X_i,U_i)$, $i\le G$. The marks $\one\{U_i\text{ is not a product}\}$ are i.i.d.\ Bernoulli$(\varrho)$ and independent of the draws, so by Poisson thinning the marked draws among $X_1,\dots,X_{N(g_0/\varrho)}$ form an i.i.d.\ sample of Poisson$(g_0L)$ size. Hence the set of their pairs has independent indicators with probabilities $1-\exp(-g_0L\mu_L(e))$, and it contains the pairs of the gates of $\mathcal G'$ in the layer unless $N(g_0/\varrho)<G$, which has probability at most $e^{-c_0L}$ because $g_0/\varrho>g$. Couple the unmeasured sites with $\xi^+_{\rm sites}$ at density $v_+$ as in \cref{lem:ac:coupling}. With these families define $\mathsf Q=\mathsf Q_L(g_0,v_+)$ as in the proof of \cref{thm:ac:subvolume}. Off an event of probability at most $4ne^{-c_0L}$ for a block of $n$ layers, the graph $\Gamma^{\rm bl}$ of \cref{lem:ac:factor} with this $\mathcal G'$ is a subgraph of the $\mathsf Q$-graph. Now apply \cref{lem:ac:ring-two-point} with $(g_+,g_1,v_+)=(g_0,g_1,v_+)$ and repeat the proof of \cref{thm:ac:subvolume}(b) word for word, with \cref{lem:ac:factor} applied to $\mathcal G'$. The events $\mathrm{Good}$ and $E_{\rm cpl}$ now depend also on the labels, through $\mathcal G'$; the bound on $X$ holds for every record given the schedule and labels, so the expectation is taken in the same way. The lower bounds are \cref{thm:ac:bell-lower}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:ac:typical}]
+Let $\mathcal E_{A,B}$ be the set of pairs meeting both $A$ and $B$, and $\mathcal E_A$ the set of pairs with exactly one site in $A$, and let $N_{A,B}=N_{\mathcal E_{A,B}}$, $N_A=N_{\mathcal E_A}$ be the Bell counts of \cref{lem:ac:bell-variance}; $t\ge2$ in both cases (for $t\ge t_L$ since $t_L\ge2$ for large $L$). By the proof of \cref{thm:ac:bell-lower}, $I_{A:B}\ge2N_{A,B}$, $N_{A:B}\ge N_{A,B}$ and $S_A\ge N_A$.
+
+(a) Lower bound: $\Pr(I_{A:B}>0)$ and $\Pr(N_{A:B}>0)$ are at least $\Pr(N_{A,B}\ge1)\ge(\E N_{A,B})^2/\E[N_{A,B}^2]$. With $\E N_{A,B}\ge c_*\bar w(A,B)$ and $\Var N_{A,B}\le C_V\bar w(A,B)$ (\cref{lem:ac:bell-variance}), and since $y\mapsto y^2/(C_V\bar w(A,B)+y^2)$ is increasing, this is at least $c_*^2\bar w(A,B)/(C_V+c_*^2\bar w(A,B))\ge c\min\{1,\bar w(A,B)\}$. Upper bound: in the proof of \cref{thm:ac:subvolume}(b), on $\mathrm{Good}$ (or $E_{\rm cpl}$) both $I_{A:B}$ and $N_{A:B}$ vanish unless some $(x,y)\in A\times B$ is linked, so $\Pr(I_{A:B}>0)\le\Pr(\mathrm{Good}^c)+\sum_{x\in A,y\in B}\Pr_{\mathsf Q}((x,t+1)\conn(y,t+1))\le L^{-\alpha-2}+C\zeta(\alpha)\bar w(A,B)$, which is at most $C'\bar w(A,B)$ by $\bar w(A,B)\ge L^{-\alpha}/\zeta(\alpha)$; and it is at most $1$.
+
+(b) By Chebyshev and \cref{lem:ac:bell-variance}, $\Pr(N_{A,B}<\E N_{A,B}/2)\le4C_V\bar w(A,B)/(c_*\bar w(A,B))^2$, which is at most $\eta/2$ once $\bar w(A,B)\ge8C_V/(c_*^2\eta)$. On the complement, $I_{A:B}\ge2N_{A,B}\ge c_*\bar w(A,B)$ and $N_{A:B}\ge N_{A,B}\ge c_*\bar w(A,B)/2$. By Markov's inequality and \cref{thm:ac:subvolume}(b) (with $d=2$), $\Pr(I_{A:B}>K\bar w(A,B))\le C/K\le\eta/2$ for $K=2C/\eta$, and likewise for $N_{A:B}$. Take $K_\eta=\max\{8C_V/(c_*^2\eta),2C/\eta\}$. The argument for $S_A$, with $N_A$ and $\bar w(A)$, is the same. The last sentence follows from \cref{cor:ac:half-ring}(a), since $\bar w(A)\to\infty$ for $\alpha\le2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:ac:subvolume-haar}]
+Parts (i)--(iii) of \cref{lem:ac:bell} use neither the gate law nor $d=2$; they hold for the Haar circuit at local dimension $d$, with $r_e\in\{0,\dots,d-1\}^e$ in (iii). The argument of (iv) shows that, given the schedule, the labels of the gates outside $\{C_e:e\in\mathcal I\}$ and the record, the labels $C_e$, $e\in\mathcal I$, are independent and Haar distributed on $U(d^2)$, since $p_t(\mathbf m)$ does not depend on them. So, given these data, each $\ket{\psi_e}=C_e\ket{r_e}$, $e\in\mathcal I$, is a Haar-random unit vector of $\C^d\otimes\C^d$. With $F$ the exchange of two copies, $\E(\ket\psi\bra\psi)^{\otimes2}=(I+F)/(d^2(d^2+1))$, so the reduced state $\psi_x$ of one site has $\E\tr\psi_x^2=\tr[(I+F)(F_x\otimes I_y)]/(d^2(d^2+1))=2d/(d^2+1)$, where $F_x$ exchanges the two copies of $x$. Let $S_e$ be the entropy of one site of $\psi_e$, the same for both sites since $\psi_e$ is pure. Since $S(\psi_x)\ge-\log_2\tr\psi_x^2\ge1-\tr\psi_x^2$, the conditional expectation of $S_e$ is at least $\varepsilon_d$. Between the two sites of $\psi_e$ the mutual information is $2S_e$, and the logarithmic negativity is $2\log_2\sum_i\sqrt{\lambda_i}$, with $\lambda_i$ the Schmidt coefficients, which is the R\'enyi-$\frac12$ entropy of $\psi_x$ and hence at least $S_e$. By \cref{lem:ac:bell}(iii) and the additivity and nonnegativity in \cref{lem:ac:class-product}, as in the proof of \cref{thm:ac:bell-lower},
+\[
+ S_A\ge\sum_{e\in\mathcal I:\,\abs{e\cap A}=1}S_e,\qquad I_{A:B}\ge2\sum_{e\in\mathcal I:\,e\cap A\ne\emptyset\ne e\cap B}S_e,\qquad N_{A:B}\ge\sum_{e\in\mathcal I:\,e\cap A\ne\emptyset\ne e\cap B}S_e .
+\]
+Taking expectations, first given the schedule, the other labels and the record, and using $\Pr(\mathrm{Iso}_e)\ge c_1\bar w_e$ from \cref{lem:ac:bell}(i), gives the three lower bounds. The upper bounds of \cref{thm:ac:subvolume}(b) hold for arbitrary labels, so for fixed $d$ the two sides are of the same order, and \cref{cor:ac:half-ring}(a),(b) and \cref{cor:ac:subvolume-ranges}(a)--(d) apply as for the Clifford circuit.
+\end{proof}
+
+\subsection{Remarks}\label{sec:ac:sv-remarks}
+
+\begin{remark}[A volume law for $\alpha<1$]\label{rem:ac:volume-law}
+\Cref{thm:ac:bell-lower} holds for every $\alpha\ge0$ and every $0<p<1$. For the half ring, the count in the proof of \cref{cor:ac:half-ring}(a) gives $\bar w(A)=2H_L(\alpha-1)/H_L(\alpha)$ for every $\alpha\ge0$. For $0\le\alpha<1$, comparing the sums with integrals, $H_L(\alpha-1)\ge D^{2-\alpha}/(2-\alpha)$ and $H_L(\alpha)\le D^{1-\alpha}/(1-\alpha)$ with $D=\lfloor L/2\rfloor$, so $\bar w(A)\ge2D(1-\alpha)/(2-\alpha)$; and $H_L(1)\le1+\ln D$ gives $\bar w(A)\ge2D/(1+\ln D)$ at $\alpha=1$. Hence the Clifford circuit has $\E S_{L/2}(t)\ge c_*(1-\alpha)(L-1)/(2-\alpha)$ for $0\le\alpha<1$, a volume law at every measurement rate $0<p<1$ and every $t\ge2$, and $\E S_{L/2}(t)\ge c_*L/(2+2\ln L)$ at $\alpha=1$. Block et al.\ remark that at $\alpha=1$ the sub-volume scaling becomes a volume law and the half-chain entanglement no longer indicates the measurement-induced transition (main text, discussion of the sub-volume phase); for the Clifford circuit this holds for every $0\le\alpha<1$ at every rate, and at $\alpha=1$ up to the factor $1/\ln L$.
+\end{remark}
+
+\begin{remark}[An elementary route at half budget]\label{rem:ac:elementary}
+If $D_h(g)+2v<1$, \cref{prop:ac:two-point} holds with $F=\{0\}$: then $h_F(0)=1$, $\varphi_{g,v}(\{0\})=D_h(g)+2v=:\kappa_0<1$, Steps 2--5 apply verbatim, and Step 6 applies with $(3/4)^k$ replaced by $((1+\kappa_0)/2)^k$, the factor $4C_1$ by $2C_1/(1-\kappa_0)$ and $c=\ln(4/3)/(N+1)$ by $c=\ln(2/(1+\kappa_0))/(N+1)$, here with $N=0$; Step 1, the only use of \cref{lem:ac:subcritical} and hence of \cref{ext:ac:dct}, is not needed. At half budget, if $p>(1+D_h(\frac12))/2$, continuity and monotonicity of $D_h$ give $g_1>\frac12$ and $v_+>1-p$ with $D_h(g_1)+2v_+<1$, so the proof of \cref{thm:ac:subvolume} goes through with this elementary two-point bound, for every $\alpha>1$, and gives the sub-volume law at half budget for every $1<\alpha<2$ at the explicit rates $p>(1+D_h(\frac12))/2$. \Cref{cor:ac:subvolume-ranges}(a) extends it to all $p>\pH(\frac12)$. At full budget $D_h(1)>1$ (\cref{rem:ac:finite-witness}), so $F=\{0\}$ never works there.
+\end{remark}
+
+\section{Spatial area and volume laws at finite dimension}\label{sec:space}
+
+The entropy of a reference tests how much of the input survives.
+There is also a test requiring no encoding. Start from a pure
+product state and ask how entangled a spatial interval becomes with
+the rest of the ring. We give two estimates for this experiment.
+They take account of the probabilities of the records. In particular,
+at fixed dimension there is an interval of rates where a volume law
+for the logarithm of the Schmidt rank coexists with an area law for
+the von Neumann entropy.
+
+Use $\lfloor gL\rfloor$ independent pair draws followed by exactly
+$\lfloor pL\rfloor$ measurements per layer, as in
+\cref{thm:ac:block-weak}, and write $h=1-e^{-g}$. A draw is uniformly
+nearest-neighbour with probability $1-\rho$ and otherwise has a
+translation-invariant law $\nu_L$. Write $\mu_L$ for the resulting
+mixture and $\bar w(A)=L\mu_L(\{e:|e\cap A|=1\})$, as in
+\cref{def:ac:ent}. Allow independent unitary two-designs at the
+gates, including Haar measure. In this subsection $S_\beta(A)$
+denotes the R\'enyi entropy of order $\beta$ in bits of the
+normalized conditional state on $A$ at time $t$, with
+$S_0(A)=\log_2\rk\rho_A$ and
+$S_\infty(A)=-\log_2\|\rho_A\|_{\rm op}$.
+All estimates are for sufficiently large $L$.
+
+\begin{theorem}[Entropy controlled by a single layer of gates]\label{thm:space:area}
+For each $g>0$ there exist $c_g,C_g>0$ such that, for every fixed
+$d\ge2$, $h-c_g/d\le p<1$ and $0\le\rho\le c_g d^{-C_g}$, the
+following hold.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For every nonempty proper $A$,
+\[
+                              \E S_1(A)\le C\bar w(A).
+\]
+This holds at every time from a pure product input, and for
+$t\ge C\ln L$ from an arbitrary input. For $t\ge2$ there is a
+matching lower bound $c\bar w(A)$, even for $\E S_\infty(A)$.
+The constants can depend on $g,d,p$, uniformly in the additional
+pair law.
+\item For nearest neighbours and a pure product input, let $A$
+be an interval and let $\lambda_1\ge\lambda_2\ge\cdots$ be the
+squared Schmidt coefficients at its cut, extended by zeros. For
+every integer $r\ge0$ and every $t$,
+\[
+                       \E\sum_{j>d^{2r}}\lambda_j\le C e^{-cr}.
+\]
+In particular for some $\beta_0<1$ we have
+$\sup_{L,t,A}\E S_\beta(A)<\infty$ for every $\beta>\beta_0$
+over intervals $A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Growth of the spatial entropy]\label{thm:space:volume}
+Let $A$ be an interval, $a=\min(|A|,L-|A|)$ and $u=\min(a,t)$.
+For any initial state independent of the gates and schedule, there
+are $c,C>0$ such that
+\[
+             \Pr\{ S_\infty(A)<cu\}\le C e^{-cu}
+\]
+in either of the following regimes.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For any $g>0$, at every $d\ge2$ and all sufficiently small
+$p,\rho\ge0$, with the upper bounds depending only on $g$.
+\item For either pair law and any fixed rate of
+\cref{thm:ac:contour}, at every sufficiently large fixed $d$.
+\end{enumerate}
+In (i) the constants are uniform in $d$ and in the additional pair law.
+\end{theorem}
+
+For a pure product input and nearest neighbours we also have
+$\E S_0(A)\le C_g u\log_2 d$. Indeed the rank is at most $d^a$
+and each gate straddling the cut multiplies it by at most $d^2$,
+by expanding the gate in a one-site matrix basis. Measurements and
+other gates cannot increase it. The mean number of such gates is at
+most $2gt$. Thus in the two volume regimes every R\'enyi entropy
+has linear growth up to order the shorter length, in the sense
+of these two-sided estimates for large $u$.
+
+\begin{corollary}[An entropy gap at a spatial cut]\label{cor:space:gap}
+Fix $d\ge2$, take Haar gates and start from the all-zero state.
+For nearest neighbours and $h-c_g/d\le p<h$, at times $t\ge L$
+the half-ring entropy satisfies
+\[
+  \Pr\{S_0(A)<cL\}\le C e^{-cL},\qquad
+  \E S_1(A)\le C .
+\]
+The first assertion holds more generally in both cases of
+\cref{thm:ac:contour}, at every $d\ge2$. For the pure power law
+at either budget both assertions therefore hold on
+$h-c_g/d<p<h-c_g/(2d)$ if $\alpha\ge C_g\ln(2d)$ with $C_g$
+large enough.
+\end{corollary}
+
+\begin{proof}
+Flatten the trajectory vector as a matrix between the two sets
+of output legs. For every fixed geometry the proof of
+\cref{thm:generic-rank} gives rank $d^{C_{A:A^c}}$ on all
+consistent records, where the cut separates these two sets in
+the wire graph and the initial states are preparations. Indeed
+the pins at preparations and measurements have the same role as
+before, and routing a common index along each path is independent
+of the orientation of either terminal. The unitary polynomial
+argument applies unchanged. In particular the distribution of
+$S_0(A)/\log_2 d$ is independent of $d$. Apply
+\cref{thm:space:volume}(ii) at one sufficiently large fixed
+dimension and use $S_0\ge S_\infty$. The second assertion follows
+from \cref{thm:space:area}. For the power law use the bound on the
+non-nearest fraction in \cref{thm:series:gap}, which also ensures
+$p<1-e^{-g/\zeta(\alpha)}\le\pH(g)$. Here $\bar w(A)=O(1)$ since
+we can take $\alpha>2$.
+\end{proof}
+
+\subsection{Local measurements and the entropy across a cut}
+
+We first relate two properties of an arbitrary pure state on $A B$.
+For $i\in A$, measure all sites of $A\setminus\{i\}$ one at a time
+in orthonormal bases. Allow any order and adapt the bases to the
+earlier outcomes. The remaining state on $i B$ is pure on each
+nonzero branch. Write
+\[
+       D(i:B)=\sqrt{(1-\tr\rho_i^2)/2},\qquad
+       \Lambda_i=\sup \E D(i:B)
+\]
+where the expectation is over these measurements. Thus $\Lambda_i$
+is a version of the localizable entanglement of Verstraete, Popp
+and Cirac~\cite{vpc,pvpc}, with a whole region at one end. In a
+given finite system the supremum can also be taken over a countable
+dense set of choices, since the expression with Born weights extends
+continuously through zero branches.
+
+\begin{lemma}[Reading a disturbance by local measurements]\label{lem:space:readout}\leanmark{full}{lem:space:readout}
+Project one site $i$ in a fixed orthonormal basis. Write $p_j$
+for the outcome probabilities and $\sigma_j$ for the resulting
+states of $B$, so $\sigma=\sum_j p_j\sigma_j$ is its prior state.
+For every $j$ with $p_j>0$,
+\begin{equation}\label{eq:space:single}
+   \sqrt{p_j}\,T(\sigma_j,\sigma)\le\Lambda_i,\qquad
+                     T(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1 .
+\end{equation}
+Consequently $\sum_j p_j T(\sigma_j,\sigma)\le\sqrt d\,\Lambda_i$.
+\end{lemma}
+
+\begin{proof}
+For this one $j$, leave $i$ unmeasured and measure all the remaining
+sites outside $iB$, keeping its probability $p_j$ constant on each
+branch. This is possible since on the next site the Hermitian
+matrix obtained by inserting $|j\rangle\langle j|-p_j I$ at $i$
+and tracing out everything except that site is traceless. Use a
+Fourier basis of an eigenbasis, making every diagonal entry zero.
+Repeat conditionally. This use of a local basis to preserve a
+correlation is related to~\cite{vpc}. At the end write the pure
+state as $\sum_l\sqrt{q_l}|l\rangle|b_l\rangle$, with unit
+vectors at positive weights and $q_j=p_j$. Then
+\[
+ \begin{split}
+ p_j T\left(|b_j\rangle\langle b_j|,
+           \sum_l q_l |b_l\rangle\langle b_l|\right)^2
+ &\le \sum_l p_j q_l(1-|\langle b_j|b_l\rangle|^2)\\
+ &\le \sum_{k<l} q_k q_l(1-|\langle b_k|b_l\rangle|^2)=D(i:B)^2 .
+ \end{split}
+\]
+The first inequality uses the triangle inequality, the two pure
+states' trace distance from their two-dimensional span, and
+Cauchy--Schwarz. Since $p_j$ was preserved, the two arguments
+of $T$ average to $\sigma_j,\sigma$ with the same branch weights.
+This proves \eqref{eq:space:single}. In particular the mean trace
+distance caused by measuring $i$ is at most $\sqrt d\,\Lambda_i$
+by Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}[Entropy and approximation from single sites]\label{lem:space:local}\leanmark{step}{lem:space:local}
+For sites of dimension $d$ and any subset $J\subset A$,
+\[
+     S_1(B)\le\frac d{\ln2}\sum_{i\in A}\Lambda_i,\qquad
+     \sum_{j>d^{|A\setminus J|}}\lambda_j(\rho_B)
+                          \le\sqrt d\sum_{i\in J}\Lambda_i .
+\]
+The eigenvalues in the second formula are in decreasing order.
+\end{lemma}
+
+\begin{proof}
+Use the notation of \cref{lem:space:readout} for a measurement
+of the current pure state. For the mean entropy loss use the skew divergence bound
+of Audenaert~\cite{aud-skew}. In natural logarithms, for
+$\sigma=p\rho+(1-p)\tau$ with $0<p<1$,
+\[
+    \tr\rho(\ln\rho-\ln\sigma)
+                   \le \ln(1/p)\,T(\rho,\tau).
+\]
+For completeness put $Z_x=x\rho+(1-x)\tau$ and
+$\mathcal T_Z(H)=\int_0^\infty
+(Z+uI)^{-1}H(Z+uI)^{-1}\dd u$ on the joint support.
+Differentiating the scalar resolvent integral for the logarithm
+gives $\frac{\dd}{\dd x}\tr\rho\ln Z_x
+=\tr(\rho-\tau)\mathcal T_{Z_x}(\rho)$. Positivity and
+$\mathcal T_Z(Z)=I$ put the latter operator between $0$ and $I/x$,
+so the derivative is at most $T(\rho,\tau)/x$. Integrate from
+$p$ to one, first for positive definite states and then by mixing
+both states with the same small fraction of the identity state.
+The limit follows by spectral decomposition.
+
+Thus the mean loss, in bits, is at most
+\[
+ \frac{1}{\ln2}\sum_{0<p_j<1}
+       \frac{p_j\ln(1/p_j)}{1-p_j}T(\sigma_j,\sigma)
+       \le \frac{d}{\ln2}\,\Lambda_i .
+\]
+Here the exact loss times $\ln2$ is
+$\sum_j p_j\tr\sigma_j(\ln\sigma_j-\ln\sigma)$ by expansion,
+and $\sqrt p\ln(1/p)\le1-p$ by $\sinh x\ge x$ for $x\ge0$.
+
+Now measure the sites of $J$ in a fixed order. The expectation
+of the current $\Lambda_i$ before a step is bounded by its
+initial value, since all the earlier measurements can be included
+in its protocol. The entropy losses telescope to the first bound
+when $J=A$, since the final state on $B$ is pure. For general $J$
+the expected distance to the initial $\rho_B$ is at most the sum
+of the expected distances at the steps. On each branch $B$ has
+rank at most $d^{|A\setminus J|}$. The initial weight outside its
+support is at least the indicated eigenvalue tail and at most
+the trace distance to that branch. This proves the second bound.
+\end{proof}
+
+\subsection{Localizable entanglement after monitoring}
+
+\begin{proof}[Proof of \cref{thm:space:area}]
+Purify an arbitrary input by adjoining a reference if necessary.
+The complement $B'$ of $A$ includes this reference. Use only the
+last $T=\min(t,L)$ layers, allowing an arbitrary pure joint state
+at their bottom if $T<t$. The original record up to the bottom
+may be fixed, and the rest of the schedule and labels are fresh.
+We first treat $T$ larger than a fixed constant.
+
+For each $i\in A$ append a protocol in \cref{lem:space:local}
+to the circuit. It may depend on the schedule, the gate labels
+and the record. Include its outcomes in the record in
+\eqref{eq:gap:wedge}, using $i$ in place of $E$ there.
+The result is the mean of $D(i:B')$ after the protocol.
+We apply the proof of \cref{thm:series:gap} with two changes.
+
+\paragraph{The ends of the testing region.}
+Use cells of widths and heights in $[B,2B]$, now including the
+first and last rows. The top row consists of the output sites
+just beyond the last measurement. No horizontal gate is needed
+there. Truncate enlargements at the top and bottom. Use the strip
+test on a side only when there is a neighbouring cell on that
+side. Such a strip still has width $B$ and length in $[B,4B]$,
+up to rounding. All estimates of \cref{lem:series:local} hold with
+these aspect bounds. In the independent upper field we may add the
+ordinary horizontal bonds on the top row. The chosen annuli are
+in the interiors of the testing strips at distance at least a
+fixed positive fraction of $B$ from their boundaries, so no
+artificial gate can be a required filter. Nothing in the lower
+coupling of the designated gates uses the artificial row.
+
+The estimate \eqref{eq:series:cylinder} holds for the extended
+record, uniformly over the adaptive protocol. In fact in each
+single-copy sum of squared norms, first sum out \emph{all} the
+appended outcomes for a fixed original record and fixed labels.
+A complete adaptive sequence of orthogonal measurements preserves
+this sum, even on a vector with substituted portions. Now restore
+the portions in expectation as before. On each fixed extended record
+all appended tensors are single-site projections. Thus interchanging
+copies on a component still cancels the antisymmetric test unless
+$i$ connects to $A^c$ at the top or to the bottom. The latter
+possibility can be dropped when the bottom input is a pure product
+and no reference is present. These statements hold pointwise
+before summing the records. Since the bound applies to every
+measurable choice, it applies to $\E\Lambda_i$ by taking
+successively better protocols from a countable dense family.
+
+\paragraph{Counting from a prescribed site.}
+Keep the same Poisson upper field for nearest neighbours and
+use the actual extra draws. Their slots are independent, each
+using the extra law with probability $\rho$. They are sampled
+independently of the upper field. Select the required number
+of nearest draws by priorities as before. The probability that
+the two lists of nearest draws fail to bracket the required
+number or that the vertical coupling fails is $O(T e^{-cL})$.
+Here the lower list consists of the priorities at most $1/2$,
+and the slack in both lists is uniform for small $\rho$. The
+expected number of extra draws at an indicated site and layer
+is at most $2g\rho$. For an ordered list of distinct extra draws
+the same product bound on intensities as for Poisson draws holds
+by summing over distinct slots.
+
+Use the auxiliary graph of \cref{thm:series:gap}, including its
+rule representing cells affected by extra pairs by those pairs.
+Start at the cell of $i$. The target consists of the cells of
+$A^c$ on the top row, and, when needed, the whole bottom row.
+Allow direct contact within the same fixed adjacency distance
+also at the start and target. A nearest piece of diameter larger
+than $6B$ must use active cells or cells represented by extra
+pairs. Shorter pieces are covered by the adjacency distance.
+Thus the auxiliary connection is necessary. For a set of active
+cell indicators to have a nonzero coefficient in its multilinear
+expansion, each cell of the set must be on some simple route
+from the start to the target using cells of the set and extra
+pairs. Otherwise the coefficient cancels on varying that indicator.
+In particular all those cells can be joined to the start
+\emph{without using the target as an intermediate vertex}.
+
+Take a tree rooted at the start containing the specified cells,
+with one vertex marked for reaching a target, using extra pairs
+as needed. Include trees made of pairs alone, or just the root
+in case of direct contact. The same counting as after
+\eqref{eq:qnn:cell} bounds the contribution of trees of $k$
+vertices besides the root by $C e^{-ck}$, before imposing the
+target constraint. Indeed the number of plane shapes, types,
+attachments to the two ends of pairs and choices of the marked
+vertex is at most $C_1^{k+1}$. Each distinct cell costs the
+arbitrarily small factor in \eqref{eq:qnn:cell} including the
+coefficient bound, with boundedly many choices per parent.
+Each pair costs at most $C_g\rho B^2$, which can also be made
+small by our choice of $c_g,C_g$ since $B$ is at most a power
+of $d$ times a constant. The independence here is that of the
+extra slots and the unconditioned upper field. Restricting to
+successful coupling can only reduce the sum of the nonnegative
+bounds. The same estimates hold with the displacements of pairs
+retained as variables. After the indicated intensity factor, a
+pair entered at one end has displacement distributed as
+\[
+                 Q(z)=\tfrac L2 \nu_L(\{0,z\}),\quad z\ne0,
+\]
+a symmetric probability law. This follows by summing first over
+the endpoint near the parent, using translation invariance.
+
+To reach the bottom one needs $k+1\ge cT/B$. With nearest
+neighbours alone a top target likewise needs $k+1\ge
+c\,\mathrm{dist}(i,A^c)/B$. Consequently when $\rho=0$,
+\begin{equation}\label{eq:space:local-decay}
+       \E\Lambda_i\le C\left[
+       e^{-c\,\mathrm{dist}(i,A^c)}+
+       \one_{\{\text{bottom needed}\}}e^{-cT}+T e^{-cL}\right].
+\end{equation}
+All distances on a ring are circular.
+
+For general $\rho$ sum the top-target estimate over $i\in A$.
+For a fixed tree and displacements the marked endpoint lies
+within $C B(k+1)$ of $i+z_1+\cdots+z_m$, where the $z_j$ are
+the signed displacements used on the tree path to it. One may
+specify which ends are used at the same exponential counting
+cost. Put $D_A(z)=|\{i\in A:i+z\notin A\}|$ and let
+$|\partial A|$ count nearest-neighbour bonds across the cut.
+The number of possible starting sites is at most
+\[
+             C B(k+1)|\partial A|+\sum_{j=1}^m D_A(z_j).
+\]
+Indeed a sum of shifts leaving $A$ must have a first exit, and
+an additional displacement of size at most $l$ can affect only
+sites within $l$ of the boundary. This argument counts necessary
+positions even though the local choices of cells can depend on
+the starting site. Since
+$\sum_z Q(z)D_A(z)=\tfrac L2\nu_L(\{e:|e\cap A|=1\})$,
+retaining one factor of $\rho$ whenever a pair is used and summing
+the exponential bounds gives
+\[
+        \sum_{i\in A}\E\Lambda_i
+          \le C\big(\bar w(A)+
+              \one_{\{\text{bottom needed}\}} L e^{-cT}
+                     + LT e^{-cL}\big).
+\]
+Here $1-\rho\ge1/2$ and constants can absorb $B$.
+The first inequality in \cref{lem:space:local} proves the upper
+bound in (a). The last two terms are bounded when the bottom is
+a pure product, when $T=L$, or when $T\ge C\ln L$ with $C$
+sufficiently large. Also $\bar w(A)$ is bounded below on nontrivial
+cuts. For shorter times $t$ bounded in terms of $B$ from a product
+input, simply use twice the number of straddling gates times
+$\log_2d$.
+
+For (b) leave unmeasured the $r$ sites of $A$ nearest to each
+end of the interval, or all sites if these overlap. Apply the
+second inequality of \cref{lem:space:local} to the rest and sum
+\eqref{eq:space:local-decay} geometrically. The error $CL^2 e^{-cL}$
+is harmless since the tail vanishes for $2r\ge L$. At bounded
+times as above the number of straddling gates has uniformly bounded
+exponential moment by the binomial formula. Its rank bound proves
+the same estimate. For $0<\beta<1$, a group of $m$ eigenvalues of
+total mass $x$ contributes at most $m^{1-\beta} x^\beta$ to the
+power sum. Grouping at $d^{2r}$ and using Jensen's inequality
+proves bounded mean power sum if $2(1-\beta)\ln d<c\beta$.
+Take the logarithm and use Jensen's inequality again. Monotonicity
+in $\beta$ includes every larger order.
+
+Finally \cref{lem:ac:bell} applies to any such pair law with
+$G=\lfloor gL\rfloor$, giving isolated straddling pairs of
+mean number at least $c_{g,p}\bar w(A)$. Indeed its exact
+probability formula uses only the uniform single-site marginals,
+and $(1-4/L)^{G-1}$ is bounded below for fixed $g$. The outputs
+of these pairs are independent tensor factors as there. The
+expected one-site purity of a factor is $2d/(d^2+1)$ by
+\cref{lem:twirl}. Its mean min-entropy is at least
+$-\frac12\log_2(2d/(d^2+1))$ by Jensen's inequality, since the
+largest eigenvalue is at most the square root of the purity.
+Additivity proves the lower bound in (a).
+\end{proof}
+
+\subsection{A boundary starting at an endpoint of the interval}
+
+\begin{proof}[Proof of \cref{thm:space:volume}]
+Use only the last $\min(t,L)$ layers, with the state before them
+arbitrary. It suffices to prove
+\begin{equation}\label{eq:space:purity}
+       \E\sum_m\|Z_m\|_2\le C e^{-cu},\qquad
+       Z_m=\tr_{A^c}(K_m\rho K_m^\dagger).
+\end{equation}
+Here $\rho$ is the input to these layers, and the norm is
+Hilbert--Schmidt. Indeed the sum on the left is the Born mean of
+the square root of the purity on $A$. This dominates the mean
+largest eigenvalue, so Markov's inequality suffices. It always
+costs at most one, allowing us to discard bad geometries and to
+assume $u$ is larger than any fixed constant.
+
+We first describe the common counting argument. Partition the ring
+into intervals of lengths between $B$ and $2B$ with both endpoints
+of $A$ at divisions, for a fixed large $B$. Put a square grid
+with these columns on the cylinder, of height at least $cu/B$.
+We use the signs of the two respective grid constructions below.
+Append a fixed row at the top with signs $-$ over $A$ and $+$
+over its complement. The bottom has free signs. Draw the dual
+edges across disagreements, taking a separate exterior endpoint
+for each boundary edge at top and bottom. All interior degrees
+are even. The two exterior endpoints at the top with an incident
+edge are prescribed.
+
+Take the whole connected component starting at the first such
+endpoint. It must reach the other one or the bottom since there
+cannot be only one odd vertex. Either way it has length
+$l\ge c u/B$. There are at most $C16^l$ possible components by
+walking twice along their edges from the fixed endpoint. We sum
+over them before taking norms. For a component to be exact we
+need only specify the signs around all its incident faces, at
+most $16l$ vertices. All other signs may be summed out. This
+gives at most $2^{16l}$ assignments, omitting inconsistent ones.
+
+In both constructions below each ordinary grid bond has a local
+test of success. The probability that a specified component has
+fewer than half its changes on successful bonds, including the
+vertical bonds to the fixed row as successful, is at most $\delta^l$
+with $\delta$ arbitrarily small, apart from a global coupling
+failure of probability $CL e^{-cL}$. We may exempt a fixed number
+of bonds near the top endpoints. More explicitly, take $u$
+large enough that the exempt bonds including the two boundary
+edges number at most $l/4$. If at least $l/4$ other bonds fail,
+use the estimates for specified sets of failures in the proofs
+of \cref{lem:bl:good,lem:ct:routes} and sum over at most $2^l$
+choices. Those estimates apply to any selected set before counting
+connected sets. They only use the interval size bounds, bounded
+overlap, and in (i) the choices of $p,\rho$. Thus the probability
+that any component to be considered violates the condition is
+$O(e^{-c u/B})$. Work on the remaining geometries.
+
+\paragraph{Weak monitoring.}
+Use the block tests in \cref{sec:bl:geometry}, ending at the
+actual output. Put the first test at least $B$ and less than
+$2B$ layers after the input, using steps of $B$ thereafter.
+No initial extension is needed. At the top, a change to the
+fixed $+$ sign over $A^c$ vanishes under the trace. A change to
+the fixed $-$ sign over $A$ requires a depolarization on the
+whole corresponding interval. For interior changes use the
+same rectangles and the portions of \cref{lem:bl:line}.
+If they need gates after the last time, use the extra matchings
+of \cref{sec:bl:geometry}, just in the spatial intervals of
+the selected rectangles requiring them. Exempt from the success
+tests those bonds needing an extension whose buffered rectangles
+meet both $A$ and $A^c$. They number $O_g(1)$ since only the last
+few test rows and columns near the two ends of $A$ are involved.
+Consequently the extension uses gates within the two sides
+separately, preserving the Hilbert--Schmidt norm of the partial
+trace. As in the proof of \cref{thm:ac:block-weak} take a greedy
+subset of at least $c_g l$ successful changes with disjoint
+buffered rectangles, counting a selected output depolarization
+as using its own buffered rectangle. Expand remaining negative
+tests as identity minus depolarization at cost at most $2^{16l}$.
+
+We detail the change to \cref{lem:bl:outside} for the new observable.
+There is no encoder factor. For each fixed record, leave the output
+system $A$ open instead of tracing it, and insert the actual input
+state. The positive matrix $B_m$ is now on $A$ and the portion legs.
+As before $\sum_m\tr B_m=1$, and the $j$ selected depolarized
+output wires in $A$ are independent $I/d$ factors, since none
+meets an extension. With $P_\nu$ on the legs, put
+\[
+     b_\nu=\|\tr_{\rm legs}[B_m(I_A\otimes P_\nu)]\|_2^2 .
+\]
+The diagonal covariance argument is the same for a squared
+Hilbert--Schmidt norm, by taking its entries in an orthonormal
+matrix basis. For each subset $S$ of the legs the sum of $b_\nu$
+over words supported on $S$ is at most
+$d^{|S|-j}(\tr B_m)^2$, by precisely the same partial trace
+identity. Thus the bound for the sum of the expected norms is
+$d^{-j/2}\prod_D\|M_D\|_*^{1/2}$. A selected change therefore
+costs at most $\exp(-c B/\ln B)$ by \cref{lem:bl:line} or the
+output factor. Summing over signs and components costs at most
+\[
+         C\sum_{l\ge c u/B}
+            [16\cdot 2^{32}\exp(-c'B/\ln B)]^l .
+\]
+Choose $B$ large before choosing $p,\rho$ small. This proves
+\eqref{eq:space:purity} in (i).
+
+\paragraph{Large fixed dimension.}
+Use the grid of \cref{lem:ct:routes} up to the actual output,
+with cell scale $B$ in place of $N$ there and no bottom cap.
+A failed choice of representative can have a fixed default sign,
+with all bonds needing it declared bad. Above a successful
+top-row cell use the intact route to its chosen output wire.
+This wire belongs to the correct side since the cell columns
+respect the endpoints of $A$. Interior routes do not require
+the input terminal. The length and congestion bounds $K,B_0$
+hold unchanged.
+
+In \eqref{eq:ct:choi} contract against the actual input $D\rho^{\mathsf T}$
+and leave $A$ at the output open. The result is $d^M Z_m$.
+Use signs $-$ on these open legs and $+$ on the traced outputs.
+If $j$ distinct intact edges have prescribed opposite signs, the
+positive matrix on the open legs and negative gates after restoring
+unrestricted gates has $j$ independent $I/d$ factors. Indeed at
+each such edge one half has been traced out. Its squared norm
+bounds the sum of conditional second moments of the output entries
+up to the factor $(1-d^{-4})^{-s}$ of \cref{lem:ct:cost}, with $s$
+specified negative gates. Its trace averaged over uniform records
+is one, since replacing the specified gates by depolarization
+gives a trace-preserving circuit after summing the physical
+records. Thus for each assignment the cost is
+$(1-d^{-4})^{-s/2}d^{-j/2}$ after averaging and summing as in
+\eqref{eq:ct:choi}.
+
+For each of at least $l/2$ successful changes use the telescoping
+identity in \cref{lem:ct:grid} along its route. This costs at most
+$(2K)^l$, gives $j\ge l/(2B_0)$ and uses at most $18l$ specified
+gates. The resulting series for \eqref{eq:space:purity} is at most
+\[
+       C\sum_{l\ge c u/B}
+       \big[16\cdot 2^{16}(2K)(1-d^{-4})^{-9}
+                     d^{-1/(4B_0)}\big]^l
+\]
+apart from the exceptional geometries. For sufficiently large
+fixed $d$ this proves (ii).
+\end{proof}

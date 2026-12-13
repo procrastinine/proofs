@@ -1,0 +1,606 @@
+\chapter{A fixed power law on the ring}\label{sec:ac}
+
+We return to the draws of \cref{def:block-circuit}. Every allowed
+distance now participates at once, with the same relative weights
+at all system sizes. When $\alpha>1$ the distance law has an
+infinite-volume limit. Percolation in that limit distinguishes
+exponential and logarithmic times for exact Haar purification.
+The threshold need not lie in the interior, and the proof at an
+interior threshold requires a separate argument.
+
+\section{The local-limit percolation model}\label{sec:ac:local}
+
+\begin{definition}[Local-limit model]\label{def:ac:local}
+Let $\alpha>1$, $g>0$ and $0\le v<1$, and put $\eta(v)=-\ln(1-v)$. The model $\mathsf M(g,v)$ is independent bond percolation on $\Z^2$ with vertices $(x,s)$. The horizontal bond $\{(x,s),(x+r,s)\}$, $r\ge1$, has hazard $J=gw_r$. The vertical bond $\{(x,s),(x,s+1)\}$ has hazard $J=\eta(v)$. A bond of hazard $J$ is open with probability $1-e^{-J}$, so vertical bonds are open with probability $v$. Each vertex has total hazard $K(g,v)=2g+2\eta(v)$. For $R\in\N$, $\mathsf M_R(g,v)$ keeps only horizontal bonds of span at most $R$. Define
+\[
+\theta(g,v)=\Pr(0\conn\infty),\quad v_c(g)=\inf\{v:\theta(g,v)>0\},\quad \pH(g)=1-v_c(g),\quad p_{\rm nn}(g)=1-e^{-g/\zeta(\alpha)} .
+\]
+Define also the row masses $A_t(g,v)=\sum_{y\in\Z}\Pr(0\conn(y,t))$, the susceptibility $\chi(g,v)=\sum_tA_t(g,v)$, and the one-row susceptibility $\chi_{\rm row}(g)=\sum_{y\in\Z}\Pr(0\conn(y,0)\text{ by horizontal bonds})$. Here $\theta$ is nondecreasing in $g$ and in $v$.
+\end{definition}
+
+Here $p_{\rm nn}(g)$ counts only distance-one draws from the power law. Their intensity is $g/\zeta(\alpha)$, so their critical rate is below that of the pure nearest-neighbour circuit at density $g$.
+
+The graph $\mathsf M(g,v)$ describes the local limit of the row graph. In any fixed set of rows, \cref{lem:ac:coupling} bounds the layer between independent laws with intensities on either side of $g$ and with vertical probabilities on either side of $v$. The hazard $gL\mu_L(e)$ for a pair at fixed distance $r$ converges to $gw_r$. Taking the bracketing parameters arbitrarily close gives the stated local limit.
+
+We use the following external results.
+
+\begin{extresult}[Grimmett--Manolescu~{\cite[Theorem~1.1(a)]{grimmett-manolescu-2013}} and the remark following it]\label{ext:ac:gm}
+Consider bond percolation on $\Z^2$ in which horizontal edges are open with probability $p_h$ and vertical edges with probability $p_v$, all independently. Let $\kappa=p_h+p_v-1$. The critical surface is $\kappa=0$. The radii and volumes of open clusters have exponential tails when $\kappa<0$. Grimmett and Manolescu attribute part~(a) to Kesten~\cite[Section~3.4]{kesten-1982} and the exponential tails to~\cite[Theorems~5.4, 6.75]{grimmett-1999}.
+\end{extresult}
+
+\begin{extresult}[Duminil-Copin--Tassion~{\cite[Theorem~1.1, item~2]{duminil-copin-tassion-2016}}]\label{ext:ac:dct}
+Let $G=(V,E)$ be a locally finite, vertex-transitive infinite graph with origin $0$. Let $J_{x,y}=J_{y,x}\ge0$ for $x,y\in V$ be invariant under a group of automorphisms acting transitively on $V$; the range may be infinite. Open $\{x,y\}$ with probability $1-e^{-\beta J_{x,y}}$, independently, and let $\beta_c=\inf\{\beta\ge0:\Pr_\beta(0\conn\infty)>0\}$. Then for $\beta<\beta_c$, $\sum_{x\in V}\Pr_\beta(0\conn x)<\infty$.
+\end{extresult}
+
+\begin{extresult}[Hutchcroft~{\cite[Theorem~1.2]{hutchcroft-2021}}]\label{ext:ac:hutchcroft-ptrf}
+Let $G=(V,E,J)$ be an infinite, simple, unimodular, transitive weighted graph with positive weights and $\sum_{e\in E^\to_o}J_e<\infty$, where $E^\to_o$ is the set of edges at a vertex $o$. Suppose there are $1/2<a<1$, $c>0$ and $\eps_0>0$ with $\abs{\{e\in E^\to_o:J_e\ge\eps\}}\ge c\eps^{-a}$ for $0<\eps\le\eps_0$. Open each edge with probability $1-e^{-\beta J_e}$, independently, and let $\beta_c$ be the critical parameter. Then $\beta_c<\infty$, and there is $C$ with $\Pr_\beta(\abs{K_o}\ge n)\le Cn^{-(2a-1)/(a+1)}$ for all $0\le\beta\le\beta_c$ and $n\ge1$.
+\end{extresult}
+
+Hutchcroft notes after the statement that every weighted graph defined by a countable group and a symmetric integrable function $J$ (vertices the group elements, edges the pairs $\{x,y\}$ with $J(x^{-1}y)>0$, weight $J(x^{-1}y)$) is unimodular and transitive.
+
+\begin{extresult}[Hutchcroft~{\cite{hutchcroft-2022}}, Corollary~1.4 of arXiv version~2]\label{ext:ac:hutchcroft-jmp}
+Let $d\ge1$ and let $J:\Z^d\times\Z^d\to[0,\infty)$ be symmetric, integrable and translation invariant, with $J(x,y)\ge c\norm{x-y}^{-d-\sigma}$ for all distinct $x,y$, where $0<\sigma<d$ and $c>0$. Open $\{x,y\}$ with probability $1-e^{-\beta J(x,y)}$, independently, and let $\beta_c$ be the critical parameter. Then there is $A=A(d,\sigma)$ with $\Pr_{\beta_c}(\abs K\ge n)\le A\,(c\beta_c)^{-d/(2d-\sigma)}\,n^{-(d-\sigma)/(2d)}$ for every $n\ge1$.
+\end{extresult}
+
+\begin{extresult}[Classical tools]\label{ext:ac:classical}
+We use the following classical facts; their sources, and the steps by which we bring them to this form, are listed in \cref{sec:assumptions}.
+\begin{enumerate}[label=(\alph*)]
+\item (Harris--FKG~\cite{harris-1960}.) For independent bonds and increasing events $E_1,E_2$ depending on finitely many bonds, $\Pr(E_1\cap E_2)\ge\Pr(E_1)\Pr(E_2)$.
+\item (van den Berg--Kesten~\cite{van-den-berg-kesten-1985}.) For increasing events depending on finitely many independent bonds, the disjoint occurrence satisfies $\Pr(E_1\circ E_2)\le\Pr(E_1)\Pr(E_2)$.
+\item (Russo's formula for one bond~\cite{russo-1981}.) If $E$ is an increasing event depending on finitely many independent bonds with probabilities $(p_b)$, then $\partial\Pr(E)/\partial p_b=\Pr(b\text{ is pivotal for }E)$, and pivotality is an event of the configuration off $b$. (Proof: let $E^\pm_b$ be the events, of the configuration off $b$, that $E$ occurs when $b$ is set open, respectively closed. Then $\Pr(E)=p_b\Pr(E^+_b)+(1-p_b)\Pr(E^-_b)$, where $\Pr(E^\pm_b)$ do not depend on $p_b$, and $E^-_b\subset E^+_b$ because $E$ is increasing; so the derivative is $\Pr(E^+_b\setminus E^-_b)$, the probability that $b$ is pivotal.)
+\item (Menger; \cite[Section~3.3]{diestel-2017}.) In a finite graph, for vertex sets $A,B$, the maximum number of vertex-disjoint $A$--$B$ paths equals the minimum size of a vertex set meeting every $A$--$B$ path. Such a set may contain vertices of $A\cup B$.
+\item (Planar duality for bonds; \cite{kesten-1982,grimmett-1999}.) In nearest-neighbour bond percolation on a rectangle of $\Z^2$, there is either an open top--bottom crossing, or a closed left--right crossing of the dual rectangle, and not both.
+\item (Planar duality for sites; \cite{kesten-1982}.) In site percolation on $\Z^2$, if the open cluster of the open origin is finite, then a closed circuit in the $\ast$-adjacency (sites at $\ell^\infty$ distance one are adjacent) surrounds the origin. A $\ast$-circuit of length $j$ surrounding the origin meets the positive first axis at distance at most $j$ from the origin, so there are at most $j8^j$ of them. In site percolation on a rectangle $[a_1,a_2]\times[b_1,b_2]$ of $\Z^2$, either there is an open nearest-neighbour path in the rectangle from its bottom row to its top row, or there is a closed $\ast$-connected path in the rectangle from its left column to its right column, and not both; this is the duality of the matching pair formed by $\Z^2$ and its $\ast$-graph~\cite[Chapter~2]{kesten-1982}.
+\end{enumerate}
+\end{extresult}
+
+\begin{lemma}[From the row to the plane]\label{lem:ac:row-to-plane}
+Let $\alpha>1$ and $g>0$ with $\chi_{\rm row}(g)<\infty$. For $0\le v<1/(2\chi_{\rm row}(g))$,
+\[
+ \chi(g,v)\le\frac{\chi_{\rm row}(g)}{1-2v\chi_{\rm row}(g)}<\infty\qquad\text{and}\qquad\theta(g,v)=0 .
+\]
+Hence $v_c(g)\ge1/(2\chi_{\rm row}(g))>0$.
+\end{lemma}
+
+\begin{proof}
+Write $\chi_{\rm row}=\chi_{\rm row}(g)$ and $\psi(y)=\Pr(0\conn(y,0)\text{ by horizontal bonds})$, so that $\chi_{\rm row}=\sum_{y\in\Z}\psi(y)$. Let $\Lambda=\{-n,\dots,n\}^2$ and let $z\in\Lambda$ be joined to $0$ by an open path of $\mathsf M(g,v)$ all of whose bonds have both endpoints in $\Lambda$. Take such a self-avoiding path and list its vertical bonds in order as $\{b_0,a_1\},\{b_1,a_2\},\dots,\{b_{k-1},a_k\}$, with $k\ge0$, $a_0=0$ and $b_k=z$. Between $a_i$ and $b_i$ the path uses only horizontal bonds, so $a_i$ and $b_i$ lie in the same row, and $a_{i+1}=b_i\pm e_2$. Let $H_i$ be the event that $a_i$ and $b_i$ are joined by an open path of horizontal bonds with both endpoints in $\Lambda$ (when $a_i=b_i$, $H_i$ is the sure event), and let $V_i$ be the event that $\{b_i,a_{i+1}\}$ is open. The bonds of the $k+1$ horizontal pieces and the $k$ vertical bonds are pairwise disjoint, since the path is self-avoiding. So $H_0,V_0,H_1,\dots,V_{k-1},H_k$ occur disjointly. These events are increasing and depend on the finitely many bonds inside $\Lambda$. By \cref{ext:ac:classical}(b) in the form for several events (\cref{ext:fl:bk}) and a union bound over $k$ and the points $a_i,b_i$,
+\[
+ \Pr(0\conn z\text{ inside }\Lambda)\le\sum_{k\ge0}\ \sum_{(a_i,b_i)}\ \prod_{i=0}^k\psi(b_i-a_i)\cdot v^k ,
+\]
+where $b_i-a_i$ is read as a horizontal displacement and we used $\Pr(H_i)\le\psi(b_i-a_i)$ (monotonicity in the set of available bonds, and translation invariance). Sum over $z=b_k$, then over $a_k$ (two choices, $b_{k-1}\pm e_2$), then over $b_{k-1}$, and so on. Each horizontal piece contributes $\sum_y\psi(y)=\chi_{\rm row}$ and each vertical step $2v$. So $\sum_{z\in\Lambda}\Pr(0\conn z\text{ inside }\Lambda)\le\sum_{k\ge0}(2v)^k\chi_{\rm row}^{k+1}=\chi_{\rm row}/(1-2v\chi_{\rm row})$. Let $n\to\infty$; by monotone convergence the same bound holds for $\chi(g,v)$. Since $\chi(g,v)=\E\abs{K_0}$, with $K_0$ the open cluster of the origin, the cluster is finite almost surely, so $\theta(g,v)=0$. This holds for every $v<1/(2\chi_{\rm row})$, and $v_c(g)$ is the infimum of the $v$ with $\theta(g,v)>0$.
+\end{proof}
+
+\begin{lemma}[Position of the threshold]\label{lem:ac:interior}
+Let $\alpha>1$ and $g>0$.
+\begin{enumerate}[label=(\roman*)]
+\item $v_c(g)\le e^{-g/\zeta(\alpha)}$, i.e.\ $\pH(g)\ge p_{\rm nn}(g)>0$.
+\item If $\alpha>2$, then $\chi_{\rm row}(g)<\infty$ and $v_c(g)\ge1/(2\chi_{\rm row}(g))>0$, so $\pH(g)<1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The span-one horizontal bonds and the vertical bonds of $\mathsf M(g,v)$ form the model of \cref{ext:ac:gm} with $p_h=1-e^{-g/\zeta(\alpha)}$ and $p_v=v$. If $v>e^{-g/\zeta(\alpha)}$, then $\kappa>0$, the subgraph percolates, and so does $\mathsf M(g,v)$.
+
+(ii) In the one-row model on $\Z$, the bonds crossing the cut between $x$ and $x+1$ have total hazard $\sum_rr\,gw_r=g\zeta(\alpha-1)/\zeta(\alpha)<\infty$. So all of them are closed with positive probability. Shifts act ergodically on the product measure. Hence almost surely infinitely many closed cuts occur on both sides of the origin, and all row clusters are finite for every value of $g$. The row critical value of \cref{ext:ac:dct} (graph $\Z$ with its nearest-neighbour edges, $J_{x,y}=w_{|x-y|}$, $\beta=g$) is therefore $+\infty$, and $\chi_{\rm row}(g)<\infty$; the value $\beta_c=+\infty$ is allowed in \cref{ext:ac:dct}, whose conclusion holds for every $\beta<\beta_c$. \Cref{lem:ac:row-to-plane} gives the rest.
+\end{proof}
+
+For $g>0$ let $D_h(g)=\sum_{r\in\Z\setminus\{0\}}\big(1-e^{-gw_{\abs r}}\big)$, the expected number of open horizontal bonds at a vertex of $\mathsf M(g,v)$.
+
+\begin{lemma}[A pure phase at half budget]\label{lem:ac:half-budget}
+Let $\alpha>1$ and $g>0$. Then $D_h(g)<2g$. If $D_h(g)<1$, which holds for every $g\le\frac12$, then $\chi_{\rm row}(g)\le1/(1-D_h(g))$, and for $0\le v<(1-D_h(g))/2$
+\[
+ \chi(g,v)\le\frac1{1-D_h(g)-2v}<\infty,\qquad\theta(g,v)=0 .
+\]
+Consequently $v_c(g)\ge(1-D_h(g))/2>0$ and $\pH(g)\le(1+D_h(g))/2<1$. In particular $0<v_c(\frac12)<1$ for every $\alpha>1$.
+\end{lemma}
+
+\begin{proof}
+Since $1-e^{-a}<a$ for $a>0$ and $\sum_{r\ge1}w_r=1$, we have $D_h(g)=2\sum_{r\ge1}(1-e^{-gw_r})<2g\sum_{r\ge1}w_r=2g$. As $D_h$ is nondecreasing in $g$, $D_h(g)\le D_h(\frac12)<1$ for $g\le\frac12$.
+
+For $z,z'\in\Z^2$ let $p(z,z')=1-e^{-J}$ if $\{z,z'\}$ is a bond of $\mathsf M(g,v)$ of hazard $J$, and $p(z,z')=0$ otherwise. For every $z$, $\sum_{z'}p(z,z')=D_h(g)+2v$: the horizontal bonds at $z$ contribute $D_h(g)$, and the two vertical bonds at $z$ are open with probability $v$ each. If $0\conn z$ and $z\ne0$, then some self-avoiding path $0=z_0,z_1,\dots,z_n=z$ with $n\ge1$ has all its bonds open; its bonds are distinct, so this has probability $\prod_{i=1}^np(z_{i-1},z_i)$. There are countably many such paths. By the union bound, and then dropping self-avoidance,
+\[
+ \chi(g,v)=\sum_{z\in\Z^2}\Pr(0\conn z)\le1+\sum_{n\ge1}\ \sum_{z_1,\dots,z_n\in\Z^2}\ \prod_{i=1}^np(z_{i-1},z_i)=\sum_{n\ge0}\big(D_h(g)+2v\big)^n ,
+\]
+where the inner sum is evaluated by summing over $z_n$, then over $z_{n-1}$, and so on. (In the language of \cref{def:fl:plane}, $\mathsf M(g,v)$ is $J$-percolation for the kernel $J(\pm r,0)=1-e^{-gw_r}$, $J(0,\pm1)=v$, with $\norm J_1=D_h(g)+2v$, and this is the bound $\chi_J\le\sum_n\norm J_1^n$ of \cref{lem:fl:basic}(c).) The right side is $1/(1-D_h(g)-2v)$ when $D_h(g)+2v<1$. The same count with horizontal bonds only gives $\chi_{\rm row}(g)\le\sum_{n\ge0}D_h(g)^n=1/(1-D_h(g))$. Since $\chi(g,v)=\E\abs{K_0}$, finiteness of $\chi(g,v)$ gives $\abs{K_0}<\infty$ almost surely, that is, $\theta(g,v)=0$. So $\theta(g,v)=0$ for every $v<(1-D_h(g))/2$, hence $v_c(g)\ge(1-D_h(g))/2$ and $\pH(g)=1-v_c(g)\le(1+D_h(g))/2$. Finally $v_c(g)<1$ by \cref{lem:ac:interior}(i).
+\end{proof}
+
+\begin{lemma}[Exact layers versus independent bonds]\label{lem:ac:coupling}
+Let $0<g_-<g<g_+$ and $0<v_-<v<v_+<1$. One layer of the circuit can be coupled with two families $\xi^-\subset\xi^+$ of independent indicators on unordered pairs and on sites. In $\xi^\pm$, pair $e$ is present with probability $1-\exp(-g_\pm L\mu_L(e))$ and site $x$ is present with probability $v_\pm$. Off an event of probability at most $4e^{-c_0L}$, the coupling satisfies
+\[
+ \xi^-_{\rm pairs}\subset\{\text{pairs of the layer}\}\subset\xi^+_{\rm pairs}\quad\text{and}\quad\xi^-_{\rm sites}\subset\{\text{unmeasured sites}\}\subset\xi^+_{\rm sites}.
+\]
+Here $c_0>0$ depends on $g_\pm,g,v_\pm,v$. Independent layers give a coupling of $t$ layers with total error at most $4te^{-c_0L}$.
+\end{lemma}
+
+\begin{proof}
+Let $X_1,X_2,\dots$ be i.i.d.\ draws and let $N$ be an independent Poisson process of rate $L$. By Poisson thinning, the pairs among $X_1,\dots,X_{N(\lambda)}$ have independent Poisson multiplicities with means $\lambda L\mu_L(e)$. Take $\xi^\pm_{\rm pairs}$ to be the pairs among $X_1,\dots,X_{N(g_\pm)}$ and let the layer use $X_1,\dots,X_G$. The inclusions hold when $N(g_-)\le G\le N(g_+)$. Since $G=\lfloor gL\rfloor$, a Chernoff bound shows that this fails with probability at most $2e^{-c_0L}$. For the sites, let $(V_x)$ be i.i.d.\ uniform, let the unmeasured set be the $L-m$ sites with the smallest $V_x$, and let $\xi^\pm_{\rm sites}=\{x:V_x\le v_\pm\}$. The unmeasured set is then a uniform $(L-m)$-set. The inclusions hold when $\abs{\xi^-_{\rm sites}}\le L-m\le\abs{\xi^+_{\rm sites}}$. Since $vL\le L-m\le vL+1$, this fails with probability at most $2e^{-c_0L}$.
+\end{proof}
+
+\begin{lemma}[Comparison of the two tuning directions]\label{lem:ac:comparison}
+Let $\Lambda\subset\Z^2$ be a finite box with at least two rows and two columns. Let $o\in\Lambda$ and $T\subset\Lambda$, and let $F(g,v)=\Pr_{g,v}(o\conn T\text{ inside }\Lambda)$, with only bonds that have both endpoints in $\Lambda$. For $g>0$ and $0<v<1$,
+\[
+ \partial_gF\le C_1(g,v)\,\partial_vF,\qquad \partial_vF\le C_2(g,v)\,\partial_gF,
+\]
+where $b_1=1-e^{-gw_1}$, $C_1=8e^{4K}\big(1+\tfrac1{gv}\big)$ and $C_2=8e^{4K}e^{gw_1}/\big(w_1\min(v,b_1)^2\big)$, with $K=K(g,v)$.
+\end{lemma}
+
+\begin{proof}
+Assume $o\notin T$; otherwise $F\equiv1$. Write $\mathrm{Piv}_b$ for the event, on the configuration off $b$, that $b$ is pivotal. By \cref{ext:ac:classical}(c) and $\frac{\dd}{\dd g}(1-e^{-gw_r})=w_re^{-gw_r}$,
+\[
+ \partial_gF=\sum_{e\text{ horiz.}}w_{r(e)}e^{-gw_{r(e)}}\Pr(\mathrm{Piv}_e),\qquad \partial_vF=\sum_{f\text{ vert.}}\Pr(\mathrm{Piv}_f).
+\]
+\emph{Surgery.} Fix a horizontal $e=\{(x,j),(y,j)\}$ of span $r$. Let $j'=j+1$ if row $j+1$ meets $\Lambda$ and $j'=j-1$ otherwise. Let $B=\{x,y\}\times\{j,j'\}$, a $4$-cycle with edges $e$, $e'$ (on row $j'$), $f_x$ and $f_y$. Let $\partial B$ be the set of bonds of $\Lambda$ with an endpoint in $B$. Let $\omega\in\mathrm{Piv}_e$. Choose by a fixed rule a self-avoiding open path $\gamma$ in $\omega\cup\{e\}$ from $o$ that stops at its first vertex in $T$; it uses $e$. Let $u$ and $w$ be the first and last vertices of $\gamma$ in $B$. Then $u\neq w$, and $u\notin T$ because $u$ precedes the last vertex of $\gamma$. Let $\epsilon_{\rm in}$ be the bond of $\gamma$ entering $u$ (absent if $u=o$) and $\epsilon_{\rm out}$ the bond leaving $w$ (absent if $w$ ends $\gamma$). Let $\rho$ be the arc of the $4$-cycle from $u$ to $w$ that starts with the vertical edge at $u$, and call this edge $f$. Define $\omega'$ on the bonds other than $f$ as follows. It equals $\omega$ off $\partial B$. On $\partial B\setminus\{f\}$ it is open exactly on $\{\epsilon_{\rm in},\epsilon_{\rm out}\}\cup(\rho\setminus\{f\})$.
+
+\emph{$f$ is pivotal for $\omega'$.} With $f$ open, $\gamma[o,u]\,\rho\,\gamma[w,\text{end}]$ is an open path from $o$ to $T$. Suppose an open path $\pi$ in $\omega'$ joins $o$ to $T$ without $f$. If $\pi$ avoids $B$, it uses only bonds off $\partial B$, which are open in $\omega$, and this contradicts $\omega\in\mathrm{Piv}_e$. If $o\in B$, then $o=u$ has no open bond in $\omega'$ besides $f$, so this case is impossible. Otherwise $\pi$ first enters $B$ through $\epsilon_{\rm in}$ or $\epsilon_{\rm out}$, since every other bond of $\partial B$ open in $\omega'$ lies inside $B$. Entering at $u$ leads to a dead end, because $u\notin T$ and the only other bond at $u$ is $f$. Entering through $\epsilon_{\rm out}$ means that, in $\omega$, $o$ is joined off $\partial B$ to the outer endpoint of $\epsilon_{\rm out}$. That endpoint is joined to $T$ by the tail of $\gamma$, which avoids $B$. This again gives a path in $\omega$ avoiding $e$, a contradiction.
+
+\emph{Weights.} Bonds of $\partial B$ have an endpoint in $B$, so $\prod_{b\in\partial B}(1-p_b)\ge e^{-4K}$. Fix $e$, $\omega'$ and the roles of the at most two bonds joining $B$ to its complement that are open in $\omega'$ (at most $2$ choices). The $\omega$ mapped to $\omega'$ agree with $\omega'$ off $\partial B$ and have $\epsilon_{\rm in}$ and $\epsilon_{\rm out}$ open. Hence their total probability is at most $2e^{4K}\Pr(\omega')/\prod_{b\in\rho\setminus f}p_b$.
+\begin{itemize}
+\item \emph{Bridge case:} $u$ and $w$ lie in different columns. Then $\rho\setminus f$ consists of a span-$r$ horizontal bond at an endpoint of $f$, and possibly one vertical bond. The product is at least $b_rv$, where $b_r=1-e^{-gw_r}\ge gw_re^{-gw_r}$. Given $(\omega',f)$, the horizontal bond of $\rho$ is one of the at most two bonds open in $\omega'$ at the endpoints of $f$ other than $f$. Together with the choice of the row of $e$ among the two rows of $f$, this leaves at most $4$ choices of $e$. The weight $w_re^{-gw_r}$ is at most $b_r/g$.
+\item \emph{No-bridge case:} $u$ and $w$ lie in the same column. Then $\rho=\{f\}$, and $e$ is a horizontal bond at an endpoint of $f$. The sum of $w_{r(e)}$ over such $e$ is at most $4\sum_rw_r=4$.
+\end{itemize}
+Summing over $e$ gives $\partial_gF\le8e^{4K}(1+\frac1{gv})\sum_f\Pr(\mathrm{Piv}_f)$.
+
+For the second inequality, apply the same surgery to a pivotal vertical $f=\{(x,j),(x,j+1)\}$. Take $B=\{x,x'\}\times\{j,j+1\}$ with $x'=x\pm1$ in $\Lambda$, and let $\rho$ start with the span-one horizontal bond $h$ at $u$. Now $\prod_{\rho\setminus h}p_b\ge\min(v,b_1)^2$, and given $(\omega',h)$ there are at most $8$ choices of $(f,\text{roles})$. This gives $\partial_vF\le8e^{4K}\min(v,b_1)^{-2}\sum_h\Pr(\mathrm{Piv}_h)$, the sum running over span-one horizontal bonds. Finally $\partial_gF\ge w_1e^{-gw_1}\sum_h\Pr(\mathrm{Piv}_h)$.
+\end{proof}
+
+\begin{corollary}[Consequences for $\theta$ and $v_c$]\label{cor:ac:vc}
+Let $\mathcal K\subset(0,\infty)\times(0,1)$ be compact and convex, and let $c_{\mathcal K}=1/\max_{\mathcal K}C_2$ and $C_{\mathcal K}=\max_{\mathcal K}C_1$. If $\Delta>0$ and the rectangle $[g,g+\Delta]\times[v,v+C_{\mathcal K}\Delta]$ lies in $\mathcal K$, then
+\[
+ \theta(g,v+c_{\mathcal K}\Delta)\le\theta(g+\Delta,v)\le\theta(g,v+C_{\mathcal K}\Delta).
+\]
+Consequently, for every $g>0$:
+\begin{enumerate}[label=(\alph*)]
+\item if $v\in(v_c(g),1)$, there are $g'<g$ and $v'<v$ with $\theta(g',v')>0$;
+\item if $0<v<v_c(g)$, there is $g_1>g$ with $v<v_c(g_1)$;
+\item if $v_c(g)>0$, there are $c>0$ and $\Delta_0>0$ with $v_c(g-\Delta)\ge v_c(g)+c\Delta$ for $0<\Delta\le\Delta_0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $\Lambda_n=[-n,n]^2$ and $F_{n,N}=\Pr(0\conn\Lambda_N\setminus\Lambda_n\text{ inside }\Lambda_N)$. Along $s\mapsto(g+s,v+c_{\mathcal K}(\Delta-s))$, \cref{lem:ac:comparison} gives
+\[
+ \tfrac{\dd}{\dd s}F_{n,N}=\partial_gF_{n,N}-c_{\mathcal K}\partial_vF_{n,N}\ge(1-c_{\mathcal K}C_2)\partial_gF_{n,N}\ge0 .
+\]
+Along $s\mapsto(g+s,v+C_{\mathcal K}(\Delta-s))$ the derivative is at most $(C_1-C_{\mathcal K})\partial_vF_{n,N}\le0$. Both segments lie in $\mathcal K$ by convexity, so $F_{n,N}(g,v+c_{\mathcal K}\Delta)\le F_{n,N}(g+\Delta,v)\le F_{n,N}(g,v+C_{\mathcal K}\Delta)$. As $N\to\infty$, $F_{n,N}\uparrow\Pr(0\conn\Lambda_n^c)$, because open paths are finite. As $n\to\infty$, $\Pr(0\conn\Lambda_n^c)\downarrow\theta$. (a) Pick $v_0\in(v_c(g),v)$. For small $\Delta$, $\theta(g-\Delta,v_0+C\Delta)\ge\theta(g,v_0)>0$; take $g'=g-\Delta$ and $v'=v_0+C\Delta<v$. (b) Pick $v''\in(v,v_c(g))$. For small $\Delta$, $\theta(g+\Delta,v'')\le\theta(g,v''+C\Delta)=0$, so $v_c(g+\Delta)\ge v''>v$. (c) For $v\in[v_c(g)/2,v_c(g))$ and small $\Delta$, $\theta(g-\Delta,v+c\Delta)\le\theta(g,v)=0$, so $v_c(g-\Delta)\ge v+c\Delta$; let $v\uparrow v_c(g)$. In each case $\mathcal K$ is a fixed rectangle around the relevant points, inside $(0,\infty)\times(0,1)$.
+\end{proof}
+
+\begin{lemma}[Exponential decay in time below the threshold]\label{lem:ac:subcritical}
+If $0<v<v_c(g)$, then $\chi(g,v)<\infty$, and there are $\kappa>0$ and $C<\infty$ with $A_t(g,v)\le Ce^{-\kappa\abs t}$ for all $t\in\Z$.
+\end{lemma}
+
+\begin{proof}
+Apply \cref{ext:ac:dct} on $\Z^2$ (nearest-neighbour graph, translations) with $J$ the hazards of $\mathsf M(g,v)$ and the parameter $\beta$. Here $\beta J$ is the hazard of $\mathsf M(\beta g,v_\beta)$ with $v_\beta=1-(1-v)^\beta\to v$ as $\beta\to1$. By \cref{cor:ac:vc}, with $\mathcal K$ a rectangle around $(g,v)$, $\theta(\beta g,v_\beta)\le\theta(g,v_\beta+C(\beta-1)g)=0$ for $\beta>1$ close to $1$. Hence $\beta_c>1$ and $\chi(g,v)<\infty$. For $H,k\ge0$, an open path from $0$ to row $H+1+k$ crosses some vertical bond $\{(z,H),(z,H+1)\}$. Cutting it there exhibits disjoint occurrence of $\{0\conn(z,H)\}$, of the bond being open, and of $\{(z,H+1)\conn(y,H+1+k)\}$. By \cref{ext:ac:classical}(b) in finite boxes and translation invariance, $A_{H+1+k}\le vA_HA_k$. Since $\sum_tA_t<\infty$, we can choose $H$ with $vA_H\le1/2$. Then $A_{n(H+1)+k}\le2^{-n}\chi$ for $0\le k\le H$. Reflection $t\mapsto-t$ is a symmetry.
+\end{proof}
+
+\begin{lemma}[From the ring to the plane]\label{lem:ac:cylinder}
+Let $0<g_+<g_1$ and $0<v_+<1$. Let $\mathsf Q$ be independent bond percolation on $\Z_L\times\Z$ in which pair $e$ on each row is open with probability $1-\exp(-g_+L\mu_L(e))$ and vertical bonds are open with probability $v_+$. For large $L$ (depending on $g_+,g_1,\alpha$), every $x\in\Z_L$ and every $t\ge0$,
+\[
+ \Pr_{\mathsf Q}\big((x,0)\conn\Z_L\times\{t\}\big)\le\Pr_{\mathsf M(g_1,v_+)}\big(0\conn\Z\times\{t\}\big)\le A_t(g_1,v_+).
+\]
+\end{lemma}
+
+\begin{proof}
+For a ring pair at distance $r<L/2$ the hazard is $g_+q_L(r)\le g_1w_r$ once $g_+\zeta(\alpha)\le g_1H_L(\alpha)$. At the antipode it is $2g_+q_L(L/2)$, which is at most the sum of the hazards $g_1w_{L/2}$ of the two plane bonds $\{\tilde a,\tilde a\pm L/2\}$. Explore the $\mathsf Q$-cluster of $(x,0)$ by examining, one at a time, bonds from reached to unreached vertices. Maintain a lift $\phi$ of reached vertices with $\phi(x,0)=0$ that preserves the time coordinate and is a section of the covering map. A ring bond $\{a,b\}$ is decided using the plane bond(s) from $\phi(a)$ with the corresponding displacement, at most $|r|\le L/2$, plus an independent thinning that matches the exact probability. If it is open, set $\phi(b)$ equal to the endpoint of an open lifted bond. Distinct ring bonds have disjoint sets of lifted bonds. Indeed, a coincidence $\{\phi(a),z\}=\{\phi(a'),z'\}$ forces $\{a,b\}=\{a',b'\}$, because $\phi$ is injective and a section. So each plane bond is examined at most once, and the coupling is valid. Every reached vertex has a lift in the plane cluster, along its discovery path. In particular the lift meets row $t$ if the ring cluster does. The last inequality is a union bound.
+\end{proof}
+
+\section{The full budget near the inverse square}\label{sec:ac:inverse-square}
+
+This subsection proves $0<v_c(1)<1$, equivalently $0<\pH(1)<1$, for every $\alpha>2-\delta_1$, with some $\delta_1\in(0,\frac12]$ (\cref{thm:ac:inverse-square}). For $\alpha>2$ this is \cref{lem:ac:interior}. At $\alpha=2$ the input is the discontinuity of the percolation density in one-dimensional $1/r^2$ percolation (\cref{ext:ac:dcgt}): it shows that the row of $\mathsf M(g,0)$ does not percolate for $g<\zeta(2)$, the sharpness theorem of Duminil-Copin and Tassion (\cref{ext:ac:dct}) turns this into finiteness of the row susceptibility, and \cref{lem:ac:row-to-plane} passes from the row to the plane. A finite-set criterion for the row extends the conclusion to a neighbourhood of $\alpha=2$, so the whole range $2-\delta_1<\alpha\le2$ rests on \cref{ext:ac:dcgt}. The consequences for the circuits are collected in \cref{cor:ac:inverse-square}.
+
+\paragraph{The row model.} At $v=0$ every vertical bond of $\mathsf M(g,v)$ is closed, so the open cluster of the origin in $\mathsf M(g,0)$ lies in row $0$; we call row $0$ of $\mathsf M(g,0)$ the \emph{row model}. In it the pair $\{x,y\}\subset\Z$ is open with probability $b_{\alpha,g}(y-x):=1-\exp(-gw_{\abs{y-x}})$, independently, where $w_r=r^{-\alpha}/\zeta(\alpha)$. We write $\psi^{\rm row}_{\alpha,g}(y)=\Pr(0\conn(y,0)\text{ by horizontal bonds})$, so that $\chi_{\rm row}(g)=\sum_{y\in\Z}\psi^{\rm row}_{\alpha,g}(y)$ (\cref{def:ac:local}); the dependence on $\alpha$ is shown only when $\alpha$ varies. For a finite $S\subset\Z$ with $0\in S$ and for $x\in S$ let $h^S_{\alpha,g}(x)$ be the probability that $0$ and $x$ are joined in the row model by an open path all of whose bonds have both endpoints in $S$ (so $h^S_{\alpha,g}(0)=1$), and put
+\[
+ \varphi^{\rm row}_{\alpha,g}(S)=\sum_{x\in S}h^S_{\alpha,g}(x)\sum_{y\in\Z\setminus S}b_{\alpha,g}(y-x).
+\]
+This is the quantity $\varphi_\beta(S)$ of Duminil-Copin and Tassion~\cite{duminil-copin-tassion-2016} for the row model.
+
+\begin{extresult}[Duminil-Copin--Garban--Tassion~{\cite[Theorem~1(ii)]{duminil-copin-garban-tassion-2024}}]\label{ext:ac:dcgt}
+Let $\beta,\lambda>0$. Consider independent bond percolation on $\Z$ in which the pair $\{i,j\}$ is open with probability $1-\exp(-\beta\abs{i-j}^{-2})$ if $\abs{i-j}\ge2$ and with probability $1-\exp(-\lambda)$ if $\abs{i-j}=1$. Let $\vartheta(\beta,\lambda)$ be the probability that $0$ is joined to infinity by a path of open edges. If $\vartheta(\beta,\lambda)>0$, then $\beta\,\vartheta(\beta,\lambda)^2\ge1$. Duminil-Copin, Garban and Tassion attribute this statement to Aizenman and Newman~\cite{aizenman-newman-1986}. The numbering is that of arXiv:2011.04642v2, Section~2.4.
+\end{extresult}
+
+\begin{lemma}[The row model at the inverse square]\label{lem:ac:alpha-two}
+Let $\alpha=2$ and $0<g<\zeta(2)$. Then $\theta(g,0)=0$ and $\chi_{\rm row}(g)<\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $0<g'<\zeta(2)$. At $\alpha=2$ the row model of $\mathsf M(g',0)$ opens a pair at distance $r\ge1$ with probability $1-\exp(-g'r^{-2}/\zeta(2))$. This is the model of \cref{ext:ac:dcgt} with $\beta=\lambda=g'/\zeta(2)\in(0,1)$, and its $\vartheta(\beta,\lambda)$ is $\theta(g',0)$, because the open cluster of the origin in $\mathsf M(g',0)$ lies in row $0$. If $\theta(g',0)>0$, then \cref{ext:ac:dcgt} gives $1\le\beta\theta(g',0)^2\le\beta<1$, which is impossible. So $\theta(g',0)=0$ for every $0<g'<\zeta(2)$.
+
+Apply \cref{ext:ac:dct} to the graph $\Z$ with its nearest-neighbour edges (locally finite, vertex-transitive and infinite), with $J_{x,y}=w_{\abs{x-y}}$ for $x\ne y$ and $J_{x,x}=0$. These couplings are invariant under the translations, which act transitively. With parameter $\beta'$ the model of \cref{ext:ac:dct} is the row model of $\mathsf M(\beta',0)$. By the first paragraph its critical value satisfies $\beta'_c\ge\zeta(2)>g$. Hence $\sum_{x}\Pr_{g}(0\conn x)=\chi_{\rm row}(g)<\infty$.
+\end{proof}
+
+\begin{lemma}[Finite-set criterion for the row]\label{lem:ac:finite-set-row}
+Let $\alpha>1$, $g>0$, and let $S\subset\Z$ be finite with $0\in S$ and $\varphi^{\rm row}_{\alpha,g}(S)<1$. Then $\chi_{\rm row}(g)\le\abs S/(1-\varphi^{\rm row}_{\alpha,g}(S))$.
+\end{lemma}
+
+\begin{proof}
+This is the argument of~\cite[Lemma~1.5 and the proof of Theorem~1.1, item~2]{duminil-copin-tassion-2016}; we write it out for the row model. Let $\Lambda_n=\{-n,\dots,n\}$. For $u,v\in\Lambda_n$ write $u\conn v$ in $A$ if $u$ and $v$ are joined by an open path all of whose bonds have both endpoints in $A$. Put $\chi_n(u)=\sum_{v\in\Lambda_n}\Pr(u\conn v\text{ in }\Lambda_n)$ and $X_n=\max_{u\in\Lambda_n}\chi_n(u)\le\abs{\Lambda_n}$. Fix $u\in\Lambda_n$, let $S_u=u+S$, and let $v\in\Lambda_n\setminus S_u$. If $u\conn v$ in $\Lambda_n$, take a self-avoiding open path $u=z_0,z_1,\dots,z_m=v$ in $\Lambda_n$. Since $z_0\in S_u$ and $z_m\notin S_u$, there is a least $i$ with $z_{i+1}\notin S_u$. Put $x=z_i$ and $y=z_{i+1}$. Then the bonds $\{z_j,z_{j+1}\}$, $j<i$, have both endpoints in $S_u\cap\Lambda_n$; the bond $\{x,y\}$ is open; and the bonds with $j>i$ join $y$ to $v$ in $\Lambda_n$. These three sets of bonds are disjoint, because the path is self-avoiding. So the increasing events $\{u\conn x\text{ in }S_u\cap\Lambda_n\}$, $\{\{x,y\}\text{ open}\}$ and $\{y\conn v\text{ in }\Lambda_n\}$ occur disjointly. All three depend only on the finitely many bonds with both endpoints in $\Lambda_n$. By \cref{ext:ac:classical}(b) in the form for several events (\cref{ext:fl:bk}),
+\[
+ \Pr(u\conn v\text{ in }\Lambda_n)\le\sum_{x\in S_u}\sum_{y\in\Lambda_n\setminus S_u}\Pr(u\conn x\text{ in }S_u)\,b_{\alpha,g}(y-x)\,\Pr(y\conn v\text{ in }\Lambda_n).
+\]
+Here we used $\Pr(u\conn x\text{ in }S_u\cap\Lambda_n)\le\Pr(u\conn x\text{ in }S_u)$, which equals $h^S_{\alpha,g}(x-u)$ by translation invariance. Sum over $v\in\Lambda_n\setminus S_u$, bound $\sum_v\Pr(y\conn v\text{ in }\Lambda_n)\le X_n$, and add the at most $\abs S$ terms with $v\in S_u$, each at most $1$:
+\[
+ \chi_n(u)\le\abs S+\sum_{x\in S_u}h^S_{\alpha,g}(x-u)\sum_{y\notin S_u}b_{\alpha,g}(y-x)\,X_n=\abs S+\varphi^{\rm row}_{\alpha,g}(S)\,X_n .
+\]
+Take the maximum over $u$: $X_n\le\abs S/(1-\varphi^{\rm row}_{\alpha,g}(S))$. Open paths are finite, so $\Pr(0\conn v\text{ in }\Lambda_n)\uparrow\psi^{\rm row}_{\alpha,g}(v)$ as $n\to\infty$. By monotone convergence $\chi_{\rm row}(g)=\lim_n\chi_n(0)\le\abs S/(1-\varphi^{\rm row}_{\alpha,g}(S))$.
+\end{proof}
+
+\begin{lemma}[A finite witness]\label{lem:ac:witness}
+Let $\alpha>1$ and $g>0$ with $\chi_{\rm row}(g)<\infty$, and let $S_M=\{-M,\dots,M\}$. Then $\varphi^{\rm row}_{\alpha,g}(S_M)\to0$ as $M\to\infty$.
+\end{lemma}
+
+\begin{proof}
+For $x\in S_M$ we have $h^{S_M}_{\alpha,g}(x)\le\psi^{\rm row}_{\alpha,g}(x)$, since a connection inside $S_M$ is a connection. Put $T_M(x)=\sum_{\abs y>M}b_{\alpha,g}(y-x)$ for $\abs x\le M$ and $T_M(x)=0$ otherwise. Then
+\[
+ \varphi^{\rm row}_{\alpha,g}(S_M)\le\sum_{x\in\Z}\psi^{\rm row}_{\alpha,g}(x)\,T_M(x).
+\]
+Since $b_{\alpha,g}(r)\le gw_{\abs r}$ and $\sum_{r\ge1}w_r=1$, we have $T_M(x)\le\sum_{r\ne0}b_{\alpha,g}(r)\le2g$. For fixed $x$ and $M\ge\abs x$, every $\abs y>M$ has $\abs{y-x}\ge M+1-\abs x$, so $T_M(x)\le\sum_{\abs r\ge M+1-\abs x}b_{\alpha,g}(r)\to0$ as $M\to\infty$. The terms are dominated by $2g\,\psi^{\rm row}_{\alpha,g}(x)$, which is summable because $\chi_{\rm row}(g)<\infty$. Dominated convergence gives the claim.
+\end{proof}
+
+\begin{lemma}[Continuity in the exponent]\label{lem:ac:phi-continuity}
+Let $g>0$ and let $S\subset\Z$ be finite with $0\in S$. Then $\alpha\mapsto\varphi^{\rm row}_{\alpha,g}(S)$ is continuous on $(1,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Let $B_S$ be the finite set of pairs with both endpoints in $S$. For $x\in S$, $h^S_{\alpha,g}(x)$ is the sum, over the configurations $\omega\in\{0,1\}^{B_S}$ in which $0$ and $x$ are joined, of $\prod_{e\in B_S}b_e^{\omega_e}(1-b_e)^{1-\omega_e}$, where $b_e=b_{\alpha,g}(r_e)$ and $r_e$ is the length of $e$. So it is a polynomial in finitely many functions $\alpha\mapsto1-\exp(-gr^{-\alpha}/\zeta(\alpha))$, each continuous on $(1,\infty)$ because $\zeta$ is. For fixed $x$ and $y\notin S$ the term $b_{\alpha,g}(y-x)$ is continuous in $\alpha$. On a compact interval $[a,a']\subset(1,\infty)$, $\zeta(\alpha)\ge\zeta(a')$, so $b_{\alpha,g}(y-x)\le g\abs{y-x}^{-a}/\zeta(a')$, which is summable over $y$. By the Weierstrass test, $\alpha\mapsto\sum_{y\notin S}b_{\alpha,g}(y-x)$ is continuous on $[a,a']$. Finite sums and products of continuous functions are continuous.
+\end{proof}
+
+\begin{theorem}[The full budget near $\alpha=2$]\label{thm:ac:inverse-square}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $\alpha=2$ and $0<g<\zeta(2)$. Then $\chi_{\rm row}(g)<\infty$ and
+\[
+ 0<\frac1{2\chi_{\rm row}(g)}\le v_c(g)\le e^{-g/\zeta(2)}<1 .
+\]
+In particular, at full budget, $0<v_c(1)<1$ and $0<\pH(1)<1$ at $\alpha=2$.
+\item For every $0<g<\zeta(2)$ there are $\delta=\delta(g)\in(0,\frac12]$ and a finite interval $S\ni0$ such that for every $\alpha\in(2-\delta,2+\delta)$
+\[
+ \chi_{\rm row}(g)\le\frac{\abs S}{1-\varphi^{\rm row}_{\alpha,g}(S)}<\infty,\qquad 0<v_c(g)<1 .
+\]
+In particular there is $\delta_1=\delta(1)\in(0,\frac12]$ such that $0<v_c(1)<1$, equivalently $0<\pH(1)<1$, for every $\alpha>2-\delta_1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) \Cref{lem:ac:alpha-two} gives $\chi_{\rm row}(g)<\infty$, and \cref{lem:ac:row-to-plane} gives the lower bound on $v_c(g)$. The upper bound is \cref{lem:ac:interior}(i), which holds for every $\alpha>1$. Take $g=1<\pi^2/6=\zeta(2)$.
+
+(b) By \cref{lem:ac:alpha-two,lem:ac:witness} at $\alpha=2$ there is $M$ with $\varphi^{\rm row}_{2,g}(S)\le\frac12$ for $S=\{-M,\dots,M\}$. By \cref{lem:ac:phi-continuity} there is $\delta\in(0,\frac12]$ with $\varphi^{\rm row}_{\alpha,g}(S)<1$ for $\abs{\alpha-2}<\delta$. For these $\alpha$, \cref{lem:ac:finite-set-row} gives the bound on $\chi_{\rm row}(g)$, \cref{lem:ac:row-to-plane} gives $v_c(g)>0$, and \cref{lem:ac:interior}(i) gives $v_c(g)<1$. For $g=1$ and $\alpha\ge2+\delta_1$ use \cref{lem:ac:interior}.
+\end{proof}
+
+\begin{remark}[A finite criterion]\label{rem:ac:finite-witness}
+The proof of \cref{thm:ac:inverse-square} gives a criterion that, at a fixed $\alpha\in(1,2]$, a finite computation with an explicit tail bound can check. The quantity $\varphi^{\rm row}_{\alpha,1}(S)$ is a finite sum over $x\in S$ of $h^S_{\alpha,1}(x)$, a polynomial in the finitely many $b_e$ with both endpoints in $S$, times the series $\sum_{y\notin S}b_{\alpha,1}(y-x)$, whose tails are bounded by those of the explicit series $\sum_{r\ne0}w_{\abs r}$, because $b_{\alpha,1}(r)\le w_{\abs r}$. If some finite $S\ni0$ has $\varphi^{\rm row}_{\alpha,1}(S)<1$, then $\chi_{\rm row}(1)\le\abs S/(1-\varphi^{\rm row}_{\alpha,1}(S))$ and $v_c(1)\ge(1-\varphi^{\rm row}_{\alpha,1}(S))/(2\abs S)$, by \cref{lem:ac:finite-set-row,lem:ac:row-to-plane}. Conversely, where the row percolates at $g=1$, as for $1<\alpha\le1+u_0$ (\cref{prop:ac:row}), $\chi_{\rm row}(1)=\infty$, so \cref{lem:ac:finite-set-row} forces $\varphi^{\rm row}_{\alpha,1}(S)\ge1$ for every finite $S\ni0$. The path count of \cref{lem:ac:half-budget} sums over horizontal paths and needs $D_h(g)<1$, while $D_h(1)\ge2-\sum_rw_r^2>1$ at full budget; \cref{lem:ac:row-to-plane} uses instead the row susceptibility, which accounts for all horizontal connections at once.
+\end{remark}
+
+\section{A BK inequality for the exact layers}\label{sec:ac:exact-bk}
+
+For a finite set $J$ and $\eta\in\{0,1\}^J$ we write $\eta_{J'}$ for the restriction to $J'\subset J$, $\abs{\eta_{J'}}=\sum_{i\in J'}\eta_i$, and $\bar\eta=\one-\eta$ for the configuration with all coordinates flipped; for $H\subset\{0,1\}^J$ let $\bar H=\{\bar\eta:\eta\in H\}$. Configurations are ordered coordinatewise, and an event is \emph{increasing} if it is closed under raising coordinates. As in \cref{ext:fl:bk}, an event $A\subset\{0,1\}^J$ \emph{occurs on} $K\subset J$ for $\eta$ if every configuration that agrees with $\eta$ on $K$ lies in $A$, and $A\circ B$ is the set of $\eta$ for which $A$ and $B$ occur on disjoint sets. This definition applies to arbitrary events, and $A\circ B\subset A\cap B$.
+
+\begin{extresult}[Reimer's inequality; van den Berg--Jonasson~{\cite[Theorem~1.1 and Proposition~1.3]{van-den-berg-jonasson-2012}}, Reimer~\cite{reimer-2000}]\label{ext:ac:reimer}
+Let $h\ge1$ and $A,B\subset\{0,1\}^h$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item (Counting form.) $\abs{A\circ B}\le\abs{A\cap\bar B}$.
+\item (Product form.) For every $p\in[0,1]$, $P_p(A\circ B)\le P_p(A)\,P_p(B)$, where $P_p$ is the product measure on $\{0,1\}^h$ under which each coordinate equals $1$ with probability $p$.
+\end{enumerate}
+\end{extresult}
+
+Van den Berg and Jonasson state (a) as their Proposition~1.3 and (b) as their Theorem~1.1, for all $A,B\subset\{0,1\}^n$, with the same definition of disjoint occurrence (their $A\,\square\,B$) and of $\bar B$. They attribute both to Reimer: they identify (a) with Reimer's Theorem~1.2 (equivalently Theorem~1.3), which is formulated in different terminology, and (b) is the conjecture of van den Berg and Kesten that Reimer proved~\cite{reimer-2000}. The main result of~\cite{van-den-berg-jonasson-2012}, the van den Berg--Kesten inequality for increasing events under the uniform measure on the subsets of a fixed size~\cite[Theorem~1.2]{van-den-berg-jonasson-2012}, is a different statement; \cref{thm:ac:product} below proves the weighted and product versions of it that we use. Part~(b) is used only with $p=\frac12$, in \cref{lem:retune-arms}(iv) and \cref{lem:bond:cap,lem:nc:growth}.
+
+\begin{lemma}[Witnesses on open coordinates]\label{lem:ac:support}
+Let $A\subset\{0,1\}^J$ be increasing and let $A$ occur on $K$ for $\eta$. Then $A$ occurs on $K_1=\{i\in K:\eta_i=1\}$ for $\eta$.
+\end{lemma}
+
+\begin{proof}
+Let $\zeta$ agree with $\eta$ on $K_1$. Let $\zeta'$ equal $0$ on $K\setminus K_1$ and $\zeta$ elsewhere. Then $\zeta'$ agrees with $\eta$ on $K$, because $\eta=0$ on $K\setminus K_1$; so $\zeta'\in A$. Since $\zeta\ge\zeta'$ and $A$ is increasing, $\zeta\in A$.
+\end{proof}
+
+\begin{definition}[Products of conditional Poisson measures]\label{def:ac:cp}
+Let $I$ be a finite set partitioned into blocks $I_1,\dots,I_b$, let $0\le k_j\le\abs{I_j}$ be integers and let $w_i>0$ for $i\in I$. The \emph{product of conditional Poisson measures} with these data is the probability measure on $\{0,1\}^I$
+\[
+ Q(\eta)=\prod_{j=1}^bZ_j^{-1}\,\one\{\abs{\eta_{I_j}}=k_j\}\prod_{i\in I_j}w_i^{\eta_i},\qquad Z_j=\sum_{S\subset I_j,\ \abs S=k_j}\ \prod_{i\in S}w_i .
+\]
+Under $Q$ the restrictions $\eta_{I_1},\dots,\eta_{I_b}$ are independent, and $\eta_{I_j}$ is the indicator of a random $k_j$-subset of $I_j$ chosen with probability proportional to the product of the weights of its elements. With $b=1$ and equal weights, $Q$ is the uniform measure on the configurations with exactly $k_1$ ones.
+\end{definition}
+
+\begin{theorem}[BK for products of conditional Poisson measures]\label{thm:ac:product}
+Let $Q$ be as in \cref{def:ac:cp}. For all increasing $A,B\subset\{0,1\}^I$,
+\[
+ Q(A\circ B)\le Q(A)\,Q(B).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\Omega_Q=\{\eta:\abs{\eta_{I_j}}=k_j\text{ for all }j\}$ be the support of $Q$. For $K\subset I$ put $M=I\setminus K$ and $M_j=I_j\cap M$. For $\beta\in\{0,1\}^K$ and $\gamma\in\{0,1\}^M$ write $(\beta,\gamma)$ for the configuration equal to $\beta$ on $K$ and to $\gamma$ on $M$.
+
+\emph{Step 1: cells.} For $K\subset I$ and $\beta\in\{0,1\}^K$ let
+\[
+ W(K,\beta)=\{(\eta,\eta')\in\Omega_Q\times\Omega_Q:\ \eta_K=\eta'_K=\beta,\ \eta_i+\eta'_i=1\text{ for }i\in M\}.
+\]
+Every pair $(\eta,\eta')\in\Omega_Q\times\Omega_Q$ lies in exactly one cell, namely the one with $K=\{i:\eta_i=\eta'_i\}$ and $\beta=\eta_K$. If $(\eta,\eta')\in W(K,\beta)$, each $i\in M$ has exactly one of $\eta_i,\eta'_i$ equal to $1$, so
+\[
+ Q(\eta)Q(\eta')=\prod_jZ_j^{-2}\prod_{i\in K}w_i^{2\beta_i}\prod_{i\in M}w_i=:c(K,\beta)
+\]
+depends only on the cell. The map $\gamma\mapsto((\beta,\gamma),(\beta,\bar\gamma))$ is a bijection onto $W(K,\beta)$ from
+\[
+ \Gamma(K,\beta)=\{\gamma\in\{0,1\}^M:\ (\beta,\gamma)\in\Omega_Q,\ (\beta,\bar\gamma)\in\Omega_Q\}.
+\]
+For $\gamma\in\{0,1\}^M$ the two conditions say that $\abs{\beta_{I_j\cap K}}+\abs{\gamma_{M_j}}=k_j$ and $\abs{\beta_{I_j\cap K}}+\abs{M_j}-\abs{\gamma_{M_j}}=k_j$ for every $j$. They force $\abs{\gamma_{M_j}}=\abs{M_j}/2$ and $\abs{\beta_{I_j\cap K}}=k_j-\abs{M_j}/2$ for every $j$. Hence $\Gamma(K,\beta)$ is empty unless every $\abs{M_j}$ is even and $\abs{\beta_{I_j\cap K}}=k_j-\abs{M_j}/2$ for every $j$, and in that case
+\[
+ \Gamma(K,\beta)=\Gamma_M:=\{\gamma\in\{0,1\}^M:\ \abs{\gamma_{M_j}}=\abs{M_j}/2\text{ for all }j\}.
+\]
+Since $Q(A\circ B)=\sum_{(\eta,\eta')\in\Omega_Q^2}Q(\eta)Q(\eta')\one\{\eta\in A\circ B\}$ and $Q(A)Q(B)=\sum_{(\eta,\eta')\in\Omega_Q^2}Q(\eta)Q(\eta')\one\{\eta\in A,\ \eta'\in B\}$, summing over the cells gives
+\begin{align*}
+ Q(A\circ B)&=\sum_{K,\beta}c(K,\beta)\,\#\{\gamma\in\Gamma(K,\beta):(\beta,\gamma)\in A\circ B\},\\
+ Q(A)Q(B)&=\sum_{K,\beta}c(K,\beta)\,\#\{\gamma\in\Gamma(K,\beta):(\beta,\gamma)\in A,\ (\beta,\bar\gamma)\in B\}.
+\end{align*}
+So it suffices to prove, for every $(K,\beta)$ with $\Gamma(K,\beta)=\Gamma_M\ne\emptyset$,
+\begin{equation}\label{eq:ac:cell}
+ \#\{\gamma\in\Gamma_M:(\beta,\gamma)\in A\circ B\}\le\#\{\gamma\in\Gamma_M:(\beta,\gamma)\in A,\ (\beta,\bar\gamma)\in B\}.
+\end{equation}
+
+\emph{Step 2: sections.} Fix such $(K,\beta)$, and let $A'=\{\gamma\in\{0,1\}^M:(\beta,\gamma)\in A\}$ and $B'=\{\gamma\in\{0,1\}^M:(\beta,\gamma)\in B\}$. They are increasing. Let $(\beta,\gamma)\in A\circ B$, with $A$ occurring on $K_A$ and $B$ on $K_B$, $K_A\cap K_B=\emptyset$. If $\delta\in\{0,1\}^M$ agrees with $\gamma$ on $K_A\cap M$, then $(\beta,\delta)$ agrees with $(\beta,\gamma)$ on $K\cup(K_A\cap M)\supset K_A$, so $(\beta,\delta)\in A$ and $\delta\in A'$. Thus $A'$ occurs on $K_A\cap M$ for $\gamma$, likewise $B'$ on $K_B\cap M$, and $\gamma\in A'\circ B'$ (disjoint occurrence in $\{0,1\}^M$). Moreover $(\beta,\bar\gamma)\in B$ if and only if $\gamma\in\overline{B'}$. Hence \eqref{eq:ac:cell} follows from
+\begin{equation}\label{eq:ac:balanced}
+ \#\big((A'\circ B')\cap\Gamma_M\big)\le\#\big(A'\cap\overline{B'}\cap\Gamma_M\big).
+\end{equation}
+
+\emph{Step 3: matchings.} A \emph{matching family} $\pi=(\pi_j)_j$ consists of a partition $\pi_j$ of $M_j$ into sets of two elements, for every $j$; since every $\abs{M_j}$ is even, the set $\mathcal P$ of matching families is nonempty (a block with $M_j=\emptyset$ has only the empty partition). For $\pi\in\mathcal P$ let
+\[
+ \Omega_\pi=\{\gamma\in\{0,1\}^M:\ \gamma_a+\gamma_{a'}=1\text{ for every pair }\{a,a'\}\text{ of }\pi\}.
+\]
+Each pair of $\pi_j$ carries exactly one coordinate equal to $1$, so $\Omega_\pi\subset\Gamma_M$. Conversely, for $\gamma\in\Gamma_M$, the matching families with $\gamma\in\Omega_\pi$ correspond to the choices, in every block $M_j$, of a bijection between the $\abs{M_j}/2$ coordinates where $\gamma=1$ and the $\abs{M_j}/2$ coordinates where $\gamma=0$. So every $\gamma\in\Gamma_M$ lies in exactly $N_M=\prod_j(\abs{M_j}/2)!$ of the sets $\Omega_\pi$, and for every $H\subset\{0,1\}^M$
+\[
+ \sum_{\pi\in\mathcal P}\#(H\cap\Omega_\pi)=N_M\,\#(H\cap\Gamma_M).
+\]
+Applying this to $H=A'\circ B'$ and to $H=A'\cap\overline{B'}$, \eqref{eq:ac:balanced} follows from
+\begin{equation}\label{eq:ac:matched}
+ \#\big((A'\circ B')\cap\Omega_\pi\big)\le\#\big(A'\cap\overline{B'}\cap\Omega_\pi\big)\qquad\text{for every }\pi\in\mathcal P.
+\end{equation}
+
+\emph{Step 4: encoding.} Fix $\pi\in\mathcal P$, let $h=\abs M/2$ and list the pairs of $\pi$ as $\{a_1,a'_1\},\dots,\{a_h,a'_h\}$. If $h=0$, then $M=\emptyset$, $\{0,1\}^M$ has one element, $A'\circ B'\subset A'\cap B'$ and $\overline{B'}=B'$, so \eqref{eq:ac:matched} holds. Let $h\ge1$ and define $T:\Omega_\pi\to\{0,1\}^h$ by $T(\gamma)_t=\gamma_{a_t}$. It is a bijection, since $\gamma_{a'_t}=1-\gamma_{a_t}$ on $\Omega_\pi$. Moreover $\bar\gamma\in\Omega_\pi$ and $T(\bar\gamma)=\overline{T(\gamma)}$ for $\gamma\in\Omega_\pi$. Put $A^T=T(A'\cap\Omega_\pi)$ and $B^T=T(B'\cap\Omega_\pi)$; they need not be increasing.
+
+(i) $T(A'\cap\overline{B'}\cap\Omega_\pi)=A^T\cap\overline{B^T}$. Indeed, let $u\in\{0,1\}^h$ and $\gamma=T^{-1}(u)$. Then $u\in A^T$ if and only if $\gamma\in A'$. Also $u\in\overline{B^T}$ if and only if $\bar u\in B^T$, if and only if $T^{-1}(\bar u)=\bar\gamma\in B'$, if and only if $\gamma\in\overline{B'}$.
+
+(ii) $T\big((A'\circ B')\cap\Omega_\pi\big)\subset A^T\circ B^T$. Let $\gamma\in(A'\circ B')\cap\Omega_\pi$. By \cref{lem:ac:support}, applied to the increasing events $A'$ and $B'$, they occur for $\gamma$ on disjoint sets $K_1,K_2\subset\{i\in M:\gamma_i=1\}$. For $r=1,2$ let $T_r=\{t:\{a_t,a'_t\}\cap K_r\ne\emptyset\}$. A pair $\{a_t,a'_t\}$ contains exactly one coordinate where $\gamma$ equals $1$, so it cannot meet both $K_1$ and $K_2$, and $T_1\cap T_2=\emptyset$. Let $u\in\{0,1\}^h$ agree with $T(\gamma)$ on $T_1$, and let $\delta=T^{-1}(u)$. For $t\in T_1$, $\delta_{a_t}=u_t=\gamma_{a_t}$ and $\delta_{a'_t}=1-\delta_{a_t}=\gamma_{a'_t}$. Every element of $K_1$ lies in a pair with index in $T_1$, so $\delta$ agrees with $\gamma$ on $K_1$, hence $\delta\in A'$ and $u=T(\delta)\in A^T$. So $A^T$ occurs on $T_1$ for $T(\gamma)$. Likewise $B^T$ occurs on $T_2$, and $T(\gamma)\in A^T\circ B^T$.
+
+Since $T$ is injective, (ii), \cref{ext:ac:reimer}(a) for $A^T,B^T\subset\{0,1\}^h$, and (i) give
+\[
+ \#\big((A'\circ B')\cap\Omega_\pi\big)\le\abs{A^T\circ B^T}\le\abs{A^T\cap\overline{B^T}}=\#\big(A'\cap\overline{B'}\cap\Omega_\pi\big),
+\]
+which is \eqref{eq:ac:matched}.
+\end{proof}
+
+We apply \cref{thm:ac:product} to the circuits of \cref{def:block-circuit}. Let $\mathcal S$ be a finite set of layers, let $\mathcal E$ be the set of unordered pairs of distinct sites of $\Z_L$, and let
+\[
+ E_{\mathcal S}=(\mathcal S\times\mathcal E)\cup(\mathcal S\times\Z_L).
+\]
+The \emph{bond configuration} of the schedule is $\omega\in\{0,1\}^{E_{\mathcal S}}$ with $\omega_{(s,e)}=1$ if and only if at least one gate of layer $s$ acts on $e$ (a \emph{horizontal bond}), and $\omega_{(s,x)}=1$ if and only if $x$ is not measured in layer $s$ (a \emph{vertical bond}). For $\mathcal S=\{1,\dots,t\}$ the row graph $\Gamma^{\rm row}_t$ of \cref{def:row-graph} has an edge between $(x,s)$ and $(y,s)$ (one for each gate of layer $s$ on $\{x,y\}$) exactly when $\omega_{(s,\{x,y\})}=1$, and the edge $\{(x,s),(x,s+1)\}$ exactly when $\omega_{(s,x)}=1$. So the connectivity of $\Gamma^{\rm row}_t$, and of its subgraphs obtained by deleting given bonds, is a function of $\omega$, and an event such as ``the cluster of $z$ has at least $k$ vertices'' is increasing in $\omega$. Each edge of $\Gamma^{\rm row}_t$ belongs to one bond, and a bond determines its two endpoints; hence vertex-disjoint paths of $\Gamma^{\rm row}_t$ use disjoint sets of bonds.
+
+The \emph{gate-level configuration} is $\eta\in\{0,1\}^{I_{\mathcal S}}$, $I_{\mathcal S}=(\mathcal S\times\{1,\dots,G\}\times\mathcal E)\cup(\mathcal S\times\Z_L)$, with $\eta_{(s,i,e)}=1$ if and only if the $i$-th gate of layer $s$ acts on $e$, and $\eta_{(s,x)}=\omega_{(s,x)}$.
+
+\begin{corollary}[BK for the exact layer law]\label{cor:ac:layer}
+Consider the schedule of \cref{def:block-circuit} on a finite set $\mathcal S$ of layers, with its exact law $\Pr$.
+\begin{enumerate}[label=(\alph*)]
+\item For all increasing $A,B\subset\{0,1\}^{E_{\mathcal S}}$, $\Pr(\omega\in A\circ B)\le\Pr(\omega\in A)\Pr(\omega\in B)$.
+\item For all increasing $A,B\subset\{0,1\}^{I_{\mathcal S}}$, $\Pr(\eta\in A\circ B)\le\Pr(\eta\in A)\Pr(\eta\in B)$.
+\end{enumerate}
+For increasing $A_1,\dots,A_j$ the same holds with $\Pr(A_1\circ\dots\circ A_j)\le\prod_i\Pr(A_i)$.
+\end{corollary}
+
+\begin{proof}
+Partition $I_{\mathcal S}$ into the blocks $I_{s,i}=\{s\}\times\{i\}\times\mathcal E$ ($s\in\mathcal S$, $1\le i\le G$), with $k=1$ and weights $w_{(s,i,e)}=\mu_L(e)$, and $I'_s=\{s\}\times\Z_L$ ($s\in\mathcal S$), with $k=L-m$ and weights $1$. Every pair $e$ at ring distance $r\le\lfloor L/2\rfloor$ has $\mu_L(e)\ge q_L(r)/L>0$, so the weights are positive. Let $Q$ be the measure of \cref{def:ac:cp}. Under $Q$ the blocks are independent; $\eta_{I_{s,i}}$ is the indicator of a single pair $X_{s,i}$ with $Q(X_{s,i}=e)=\mu_L(e)/\sum_{e'}\mu_L(e')=\mu_L(e)$; and $\eta_{I'_s}$ is the indicator of a uniform $(L-m)$-subset $U_s$ of $\Z_L$. Thus $(X_{s,1},\dots,X_{s,G})$ and $\Z_L\setminus U_s$, $s\in\mathcal S$, have the joint law of the gate pairs and the measured sets of the layers in \cref{def:block-circuit}, and $Q$ is the law of $\eta$. Part (b) is \cref{thm:ac:product}.
+
+(a) Define $\Psi:\{0,1\}^{I_{\mathcal S}}\to\{0,1\}^{E_{\mathcal S}}$ by $\Psi(\eta)_{(s,e)}=\max_{1\le i\le G}\eta_{(s,i,e)}$ and $\Psi(\eta)_{(s,x)}=\eta_{(s,x)}$. Then $\omega=\Psi(\eta)$, and $\Psi$ is nondecreasing, so $\Psi^{-1}(A)$ and $\Psi^{-1}(B)$ are increasing. We claim
+\[
+ \Psi^{-1}(A\circ B)\subset\Psi^{-1}(A)\circ\Psi^{-1}(B).
+\]
+Let $\Psi(\eta)\in A\circ B$. By \cref{lem:ac:support}, $A$ and $B$ occur for $\Psi(\eta)$ on disjoint sets $K,K'\subset\{b:\Psi(\eta)_b=1\}$. For each such bond $b$ choose $c(b)\in I_{\mathcal S}$ with $\eta_{c(b)}=1$: for $b=(s,e)$ some $(s,i,e)$, which exists because $\Psi(\eta)_b=1$, and for $b=(s,x)$ the coordinate $(s,x)$ itself. Distinct bonds receive distinct coordinates, because the sets $\{(s,i,e):1\le i\le G\}$ and $\{(s,x)\}$ are pairwise disjoint; so $c(K)\cap c(K')=\emptyset$. If $\zeta$ agrees with $\eta$ on $c(K)$, then $\Psi(\zeta)_b\ge\zeta_{c(b)}=1$ for $b\in K$, so $\Psi(\zeta)$ agrees with $\Psi(\eta)$ on $K$ and lies in $A$. Hence $\Psi^{-1}(A)$ occurs on $c(K)$ for $\eta$, likewise $\Psi^{-1}(B)$ on $c(K')$, and the claim follows. By the claim and \cref{thm:ac:product},
+\begin{align*}
+ \Pr(\omega\in A\circ B)=Q(\Psi^{-1}(A\circ B))&\le Q\big(\Psi^{-1}(A)\circ\Psi^{-1}(B)\big)\\
+ &\le Q(\Psi^{-1}(A))\,Q(\Psi^{-1}(B))=\Pr(\omega\in A)\Pr(\omega\in B).
+\end{align*}
+The statement for $j$ events follows from the case of two events by the induction given after \cref{ext:fl:bk}, which uses only that $A_2\circ\dots\circ A_j$ is increasing and that $A_1\circ(A_2\circ\dots\circ A_j)=A_1\circ\dots\circ A_j$; both are statements about events, not about the measure.
+\end{proof}
+
+The inclusion in the proof of (a) is strict in general: if two gates of a layer act on the same pair $e$, then $\Psi^{-1}(\{\omega_{(s,e)}=1\})$ occurs twice disjointly at the gate level, while $\{\omega_{(s,e)}=1\}\circ\{\omega_{(s,e)}=1\}$ is empty. Only the inclusion is used. Part (b) applies to events of the multigraph $\Gamma^{\rm row}_t$ regarded as a function of $\eta$, with one edge for each coordinate of $\eta$ equal to $1$; for increasing such events, disjoint occurrence in (b) means occurrence on disjoint sets of edges of the multigraph. Paths that are disjoint as sets of edges may share a bond, when two gates of a layer act on the same pair; (b) covers them and (a) does not.
+
+\section{Exponential memory of the Haar circuit}\label{sec:ac:haar-weak}
+
+For $n,t\ge1$ let $\Lambda_{n,t}=\{0,\dots,n-1\}\times\{0,\dots,t\}$. A \emph{crossing} of $\Lambda_{n,t}$ is an open path inside $\Lambda_{n,t}$ from row $0$ to row $t$.
+
+\begin{definition}[Crossing estimate]\label{def:ac:CE}
+A model $\mathsf M_R(g',v')$ satisfies the \emph{crossing estimate} if there are $c,C>0$ such that for all $n,t\ge1$,
+\[
+ \Pr_{\mathsf M_R(g',v')}\big(\Lambda_{n,t}\text{ has no crossing}\big)\le C(t+1)e^{-cn}.
+\]
+\end{definition}
+
+\begin{lemma}[Menger plus thinning]\label{lem:ac:menger}
+Let $\mathcal H$ be a finite graph of maximal degree $D$ with disjoint vertex sets $A,B$. Let $G_0$ be a random spanning subgraph of $\mathcal H$. Given $G_0$, let $G_1$ be obtained by deleting each edge of $G_0$ independently, with probability at least $\epsilon_0>0$. Let $k(G)$ be the maximal number of vertex-disjoint $A$--$B$ paths in $G$. Then for every $k\in\N$,
+\[
+\Pr(k(G_0)\le k)\le\epsilon_0^{-Dk}\Pr(k(G_1)=0).
+\]
+\end{lemma}
+
+\begin{proof}
+By \cref{ext:ac:classical}(d), $G_0$ has a vertex set $S$ with $\abs S=k(G_0)$ that meets every $A$--$B$ path. Every such path has at least one edge, and it uses an edge incident to its vertex in $S$. Deleting the at most $D\abs S$ edges incident to $S$ therefore destroys all $A$--$B$ paths. Given $G_0$, this happens in $G_1$ with probability at least $\epsilon_0^{Dk(G_0)}$.
+\end{proof}
+
+\begin{proposition}[Many disjoint crossings on the ring]\label{prop:ac:many-crossings}
+Let $\alpha>1$, $g\in\{1,\frac12\}$ and $0<p<1$. Suppose that for some $g'<g$, $v'<v$ and $R_0\in\N$ the model $\mathsf M_{R_0}(g',v')$ satisfies the crossing estimate. Then there are $a,b>0$ such that for large $L$
+\[
+ \Pr\big(C_\Gamma(s)\ge bL\ \text{for all }1\le s\le e^{aL}\big)\ge1-e^{-bL}.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose $g''\in(g',g)$ and $v''\in(v',v)$. Each of the finitely many bond types of $\mathsf M_{R_0}(g',v')$ is an independent thinning of the same type in $\mathsf M_{R_0}(g'',v'')$. The deletion probabilities are $1-\frac{1-e^{-g'w_r}}{1-e^{-g''w_r}}$ for $r\le R_0$ and $1-v'/v''$, all at least some $\epsilon_0>0$. Let $n=L-R_0$, $t=\lfloor e^{aL}\rfloor$ and $D=2R_0+2$. By \cref{lem:ac:menger}, applied to $\Lambda_{n,t}$ with $A,B$ its bottom and top rows,
+\[
+ \Pr_{\mathsf M_{R_0}(g'',v'')}\big(<bL\text{ vertex-disjoint crossings of }\Lambda_{n,t}\big)\le\epsilon_0^{-DbL}C(t+1)e^{-c(L-R_0)} .
+\]
+Place $\Lambda_{n,t}$ on the arc $\{0,\dots,n-1\}\subset\Z_L$, mapping row $j$ to row $j+1$ of $\Gamma^{\rm row}_t$. For $L>2R_0$ and $r\le R_0$, the hazard of a ring pair at distance $r$ in $\xi^-$ of \cref{lem:ac:coupling} with $(g_-,v_-)=(g'',v'')$ is $g''q_L(r)\ge g''w_r$. Hence, off the coupling error $4te^{-c_0L}$, $\Gamma^{\rm row}_t$ contains a copy of $\mathsf M_{R_0}(g'',v'')$ restricted to $\Lambda_{n,t}$. Vertex-disjoint crossings of $\Gamma^{\rm row}_t$, each stopped at its first arrival at row $s+1$, are vertex-disjoint crossings of $\Gamma^{\rm row}_s$. By \cref{lem:ac:lift}(i), $C_\Gamma(s)\ge bL$ for all $s\le t$ off an event of probability at most $4te^{-c_0L}+\epsilon_0^{-DbL}C(t+1)e^{-c(L-R_0)}$. Take $b\le\min(c_0,c)/4$ with $\epsilon_0^{-Db}\le e^{c/4}$, and $a\le\min(c_0,c)/4$.
+\end{proof}
+
+\begin{lemma}[Crossings below the nearest-neighbour threshold]\label{lem:ac:nn-crossing}
+If $p<p_{\rm nn}(g)$, there are $g'<g$ and $v'<v$ such that $\mathsf M_1(g',v')$ satisfies the crossing estimate.
+\end{lemma}
+
+\begin{proof}
+$p<p_{\rm nn}(g)$ means $(1-e^{-g/\zeta(\alpha)})+v>1$. Choose $g'<g$ and $v'<v$ with $u'+v'>1$, where $u'=1-e^{-g'/\zeta(\alpha)}$. The model $\mathsf M_1(g',v')$ is the model of \cref{ext:ac:gm} with $(p_h,p_v)=(u',v')$. If $\Lambda_{n,t}$ has no crossing, then by \cref{ext:ac:classical}(e) there is a closed left--right dual crossing. It starts at one of at most $t+2$ dual vertices on the left side, and its dual cluster has radius at least $n-1$. The dual model has open probabilities $1-v'$ on dual horizontal edges and $1-u'$ on dual vertical edges, so $\kappa=1-u'-v'<0$. The exponential radius tail of \cref{ext:ac:gm} gives the bound $(t+2)Ce^{-c(n-1)}$.
+\end{proof}
+
+The interval $p_{\rm nn}(g)\le p<\pH(g)$ requires a finite-range approximation of a supercritical $\mathsf M(g,v)$, which we construct now. We adapt the renormalization of B\"aumler~\cite[Section~2]{baumler-2023}, which follows Grimmett and Marstrand~\cite{grimmett-marstrand-1990}, with a rectangle that has two independent side lengths. When no slab of finite height percolates, the two side lengths are tuned against each other. When some slab percolates, which can happen only for $\alpha\le2$, the height is fixed and the width grows, and the thinnest percolating slab supplies the exits through the top and bottom faces.
+
+\begin{lemma}[Finite-range crossings throughout the supercritical phase]\label{lem:ac:truncation}
+Let $\alpha>1$, $g>0$ and $v_c(g)<v<1$. There are $g'<g$, $v'<v$ and $R_0\in\N$ such that $\mathsf M_{R_0}(g',v')$ satisfies the crossing estimate.
+\end{lemma}
+
+\begin{proof}[Proof of \cref{lem:ac:truncation}]
+\emph{Step 0: base point.} By \cref{cor:ac:vc}(a) there are $g^0<g$ and $v^0<v$ with $\theta(g^0,v^0)>0$. Fix $\lambda>0$ so small that $g':=(1+\lambda)g^0<g$ and $v':=1-(1-v^0)^{1+\lambda}<v$. Write $J^0$ for the hazards of $\mathsf M(g^0,v^0)$, $K_0=K(g^0,v^0)$ and $J_{\min}=\min(g^0w_1,\eta(v^0))$. We shall construct crossings that use only base bonds and independent \emph{extra} bonds of total hazard $\lambda J^0$, all of span at most $R_0$. Their union is dominated by $\mathsf M_{R_0}(g',v')$.
+
+\emph{Step 1: slabs.} For $m\ge1$, call the slab $\Z\times[j,j+m-1]$ \emph{percolating} if, with positive probability, the base bonds with both endpoints in it have an infinite open cluster. The base law is invariant under vertical translations, so this does not depend on $j$. Every vertex has total hazard $K_0<\infty$, so almost surely every vertex has finitely many open base bonds. One of two cases occurs.
+
+\emph{Case 1: no slab percolates.} Then, for every $h$, almost surely every cluster of the slab $\Z\times[-h,h]$ is finite.
+
+\emph{Case 2: some slab percolates.} Let $m_\ast\ge1$ be the least height of a percolating slab, and put $\mathbb T=\Z\times[j_0,j_1]$ with $j_0=-\lfloor(m_\ast-1)/2\rfloor$ and $j_1=j_0+m_\ast-1$, so that $\abs{j_0},\abs{j_1}\le m_\ast$. A \emph{cluster of $\mathbb T$} is a cluster of the open base bonds with both endpoints in $\mathbb T$. We claim that, almost surely, every infinite cluster $\mathcal K$ of $\mathbb T$ contains infinitely many vertices of its top row $\Z\times\{j_1\}$. If $m_\ast=1$ this is clear, since $\mathcal K$ lies in that row. Let $m_\ast\ge2$, and suppose that $F=\mathcal K\cap(\Z\times\{j_1\})$ is finite. If $F=\emptyset$, then $\mathcal K$ is an infinite connected set of open bonds inside $\Z\times[j_0,j_1-1]$. If $F\ne\emptyset$, consider the components of $\mathcal K\setminus F$, each with the open bonds of $\mathcal K$ joining its vertices. An open path in $\mathcal K$ from a vertex of such a component to $F$ stays in the component until its first visit to $F$. Hence every component contains a vertex with an open bond to $F$. There are finitely many such vertices, because $F$ is finite and its vertices have finitely many open bonds. So $\mathcal K\setminus F$ has finitely many components, and one of them is infinite. It lies in $\Z\times[j_0,j_1-1]$ and is connected by open bonds with both endpoints there. In both cases the slab $\Z\times[j_0,j_1-1]$, of height $m_\ast-1$, has an infinite cluster. By the minimality of $m_\ast$ this has probability zero, which proves the claim.
+
+If $\alpha>2$, only Case~1 occurs. Indeed, for every $h$, a column cut of the slab $\Z\times[-h,h]$ is crossed by bonds of total hazard $(2h+1)g^0\sum_rrw_r<\infty$. By ergodicity, almost surely infinitely many such cuts are closed on each side, so every cluster of every slab is finite.
+
+\emph{Step 2: geometry and exit hazard.} Fix $\rho=1/200$, $\gamma=\rho/20$, $q=19/20$ (so $8(1-q)<1$), $\epsilon_1=(1-q)/32$ and $\mathsf B=16^2\cdot4\cdot32$, and set $\lambda_1=\lambda/\mathsf B$. Choose in order: $M$ with $e^{-\lambda_1M}\le\epsilon_1/3$; then $a_0$ with $e^Ma_0\le\epsilon_1/3$; then $a\in(0,1/12)$ with $(3a)^{1/(2Y)}\le a_0$, where $Y=\lceil 24/\rho\rceil+4$ bounds the number of patches below; then a seed radius $\ell$ with $\Pr(S\conn\infty)>1-a$ for $S=[-\ell,\ell]^2$, which is possible by ergodicity since $\theta(J^0)>0$; then $k$ with $(1-s_\ell)^k\le\epsilon_1/3$, where $s_\ell=(1-e^{-\lambda_1J_{\min}})^{(2\ell+1)^2}$. In Case~2 of Step~1 we also require $\ell\ge m_\ast$ and $\Pr(A_{\mathbb T})\ge1-a$, where $A_{\mathbb T}$ is the event that some vertex of $[-\ell,\ell]\times[j_0,j_1]$ lies in an infinite cluster of $\mathbb T$. This is possible: the base bonds of $\mathbb T$ whose left (or lower) endpoint lies in column $x$ form independent identically distributed families indexed by $x$, so horizontal shifts act ergodically, and the shift-invariant event that $\mathbb T$ has an infinite cluster has positive probability, hence probability one; it is the increasing union of the events $A_{\mathbb T}$ as $\ell\to\infty$. For integers $W,H$ let $D=[-W,W]\times[-H,H]$. Its \emph{side strips} are $\pm\big((W,W+\lfloor\gamma W\rfloor]\big)\times[-H,H]$, and its \emph{top and bottom strips} are $[-W,W]\times\pm\big((H,H+\lfloor\gamma H\rfloor]\big)$. A \emph{target square} is a translate of $S$ that lies in a strip and is internally connected by base nearest-neighbour bonds. A target square is \emph{reached} if some vertex of it is joined to $S$ by a base path in $D$ followed by one base bond from $D$ into it.
+
+Let $\mathcal F_D$ be generated by the base bonds inside $D$, let $C_D$ be the set of vertices joined to $S$ inside $D$, and let $U_D=\sum_{z\in C_D,z'\notin D}J^0_{zz'}$. The bonds leaving $D$ are independent of $\mathcal F_D$, so $\Pr(S\conn\infty\mid\mathcal F_D)\le1-e^{-U_D}$. Approximate $\one\{S\conn\infty\}$ in $L^1$ by a function of finitely many bonds. This shows $\Pr(S\conn\infty\mid\mathcal F_D)\to\one\{S\conn\infty\}$ in $L^1$, uniformly as $\min(W,H)\to\infty$. Hence $\limsup\Pr(U_D\le M')\le a$ for every fixed $M'$.
+
+\emph{Step 3: many reached target squares.} Take $z\in C_D$ at distance $j\le2W$ from the right side of $D$. The part of its rightward exit hazard landing in the right side strip is $\sum_{j<r\le j+l}w_r$ with $l=\lfloor\gamma W\rfloor\ge\gamma(j+1)/3$. This is at least a fraction $c_{\alpha,\gamma}>0$ of $\sum_{r>j}w_r$, as one sees by keeping the first $\min(j+1,l)$ terms. Vertical exits land in the first row of a top or bottom strip. Given $\mathcal F_D$, the strip vertices hit by exit bonds from $C_D$ are independent. Each vertex has incident hazard at most $K_0$. So the number $N$ of hit vertices has conditional mean at least $c'U_D$ with $c'=c_{\alpha,\gamma}(1-e^{-K_0})/K_0$, and variance at most its mean. Select hit vertices greedily at mutual $\ell^\infty$-distance greater than $4\ell+4$; each selection excludes at most $(8\ell+9)^2$ others. Around each selected hit place a translate of $S$ that lies in its strip and contains the hit. These translates are disjoint. Their spanning trees of nearest-neighbour bonds are unexposed and independently open with probability at least $\min(1-e^{-g^0w_1},v^0)^{(2\ell+1)^2}>0$. Choosing $M'$ large, then $W,H$ large, we find, for any prescribed $N_\star$, that
+\[
+ \Pr(E_x(W,H)\cup E_t(W,H))\ge1-3a\qquad\text{when }\min(W,H)\ge N_0(N_\star).
+\]
+Here $E_x$ (resp.\ $E_t$) is the event that at least $N_\star$ disjoint target squares in the two side strips (resp.\ the top and bottom strips) are reached.
+
+\emph{Step 4: aspect ratio.} Throughout, $N_\star=Yk$ as in Step~5. Enlarging $N_0=N_0(N_\star)$, we assume that whenever $W,H\ge N_0$ the strips contain translates of $S$ (that is, $H\ge\ell$ and $\lfloor\gamma W\rfloor,\lfloor\gamma H\rfloor\ge2\ell+1$) and $W,H$ meet the size requirement of Step~5. We find $W$, $H_\ast$ and $H_0\in\{H_\ast-1,H_\ast\}$, all at least $N_0$, with $\Pr(E_x^c(W,H_\ast))\le\sqrt{3a}$ and $\Pr(E_t^c(W,H_0))\le\sqrt{3a}$.
+
+\emph{Case 1.} The events $E_x$ and $E_t$ are increasing and depend on finitely many bonds. For fixed $W$, $E_x(W,H)$ increases with $H$. Also $\Pr(E_t(W,H))\to0$ as $H\to\infty$, because each of the $2H$ row interfaces inside $D$ is entirely closed, independently, with probability $(1-v^0)^{2W+1}$. For fixed $H\ge N_0$, $\Pr(E_x(W,H))\to0$ as $W\to\infty$. Indeed, $S$ lies in the slab $\Z\times[-H,H]$, and on $E_x(W,H)$ the union of the clusters of the vertices of $S$ in this slab contains a vertex of a side strip, so it is not contained in $D$. By Step~1 this union is finite almost surely. For large $W$ let $H_\ast(W)$ be the least $H\ge N_0$ with $\Pr(E_x(W,H))\ge1-\sqrt{3a}$. It exists because $3a<\sqrt{3a}$, and $H_\ast(W)\to\infty$. Put $H_0=H_\ast-1\ge N_0$. Then $\Pr(E_x^c(W,H_0))>\sqrt{3a}$. Harris--FKG for the decreasing events $E_x^c$ and $E_t^c$ gives
+\[
+ \Pr(E_t^c(W,H_0))\le\frac{3a}{\sqrt{3a}}=\sqrt{3a}.
+\]
+From now on, lateral attempts use the rectangle $(W,H_\ast)$, temporal attempts use $(W,H_0)$, and we use normalized coordinates $(x/W,t/H_0)$.
+
+\emph{Case 2.} Here one rectangle serves both directions: we fix the height and let the width grow. Fix $H\ge\max(\ell,N_0)$. Write $D_W=[-W,W]\times[-H,H]$, $\mathbb S=\Z\times[-H,H]$ and $C_W=C_{D_W}$, and put $s_0=\min(1-e^{-g^0w_1},v^0)^{(2\ell+1)^2}$. Choose $N_1$ with $\Pr\big(\mathrm{Bin}(\lceil N_1/(8\ell+9)^2\rceil,s_0)<N_\star\big)\le a/2$. By the greedy selection and the spanning trees of Step~3, if at least $N_1$ vertices of the side strips (resp.\ of the top strip) are hit by open bonds from $C_W$, then, conditionally on $\mathcal F_{D_W}$ and on these bonds, $E_x(W,H)$ (resp.\ $E_t(W,H)$) fails with probability at most $a/2$.
+
+\emph{Lateral exits.} Let $\mathcal A$ be the event that $S$ is joined to infinity by open base bonds with both endpoints in $\mathbb S$. Since $\ell\ge m_\ast$ and $H\ge\ell$, we have $\mathbb T\subset\mathbb S$ and $[-\ell,\ell]\times[j_0,j_1]\subset S$. Hence $\mathcal A\supset A_{\mathbb T}$ and $\Pr(\mathcal A)\ge1-a$. Let $U^x_W$ be the total hazard of the bonds joining $C_W$ to $\mathbb S\setminus D_W$. These bonds are horizontal, because a vertical bond with an endpoint in $D_W$ has its other endpoint in $D_W$ or outside $\mathbb S$. They are independent of $\mathcal F_{D_W}$. On $\mathcal A$, an open path from $S$ to infinity inside $\mathbb S$ leaves $D_W$ for the first time through one of them. Hence $\Pr(\mathcal A\mid\mathcal F_{D_W})\le1-e^{-U^x_W}$. The $\sigma$-fields $\mathcal F_{D_W}$ increase with $W$ and together generate all bonds inside $\mathbb S$, so $\Pr(\mathcal A\mid\mathcal F_{D_W})\to\one_{\mathcal A}$ in $L^1$ by L\'evy's upward theorem. On $\mathcal A\cap\{U^x_W\le M'\}$ we have $\one_{\mathcal A}-\Pr(\mathcal A\mid\mathcal F_{D_W})\ge e^{-M'}$. Therefore $\limsup_{W\to\infty}\Pr(U^x_W\le M')\le\Pr(\mathcal A^c)\le a$ for every $M'$. A vertex of a side strip can be hit from $D_W$ only by a horizontal bond, and by Step~3 the hazard from each $z\in C_W$ into the side strips is at least $c_{\alpha,\gamma}$ times its hazard into $\mathbb S\setminus D_W$. So, given $\mathcal F_{D_W}$, the number of side-strip vertices hit is a sum of independent indicators with mean $\mu\ge c'U^x_W$. By Chebyshev's inequality it is below $\mu/2$ with probability at most $4/\mu$. Choose $M'$ with $c'M'\ge2N_1$ and $4/(c'M')\le a/2$. Then, for large $W$,
+\[
+ \Pr(E_x^c(W,H))\le\Pr(U^x_W\le M')+\tfrac a2+\tfrac a2\le3a.
+\]
+
+\emph{Temporal exits.} Let $C^{\mathbb T}_W$ be the set of vertices joined to $[-\ell,\ell]\times[j_0,j_1]$ by open base paths with all vertices in $[-W,W]\times[j_0,j_1]$. Then $C^{\mathbb T}_W\subset C_W$. As $W\to\infty$, $C^{\mathbb T}_W$ increases to the union of the clusters of $\mathbb T$ that meet $[-\ell,\ell]\times[j_0,j_1]$. On $A_{\mathbb T}$ this union contains an infinite cluster of $\mathbb T$, which by Step~1 has infinitely many vertices in row $j_1$, almost surely. Hence, for every $N_3$,
+\[
+ \Pr\big(A_{\mathbb T}\cap\{\abs{C^{\mathbb T}_W\cap(\Z\times\{j_1\})}<N_3\}\big)\to0\qquad(W\to\infty).
+\]
+Let $\mathcal G$ be generated by the base bonds of $\mathbb T$. For $(x,j_1)\in C^{\mathbb T}_W$, the vertical bonds $\{(x,s),(x,s+1)\}$ with $j_1\le s<H$ lie in $D_W$ and are not bonds of $\mathbb T$. Given $\mathcal G$, they are all open with probability $(v^0)^{H-j_1}\ge(v^0)^{2H}$, independently for distinct $x$, and then $(x,H)\in C_W$. Given $\mathcal F_{D_W}$, the bonds $\{(x,H),(x,H+1)\}$, $\abs x\le W$, are independent and open with probability $v^0$. Each open one with $(x,H)\in C_W$ hits a distinct vertex of the first row of the top strip. Choose $N_2$ with $\Pr(\mathrm{Bin}(N_2,v^0)<N_1)\le a/4$, and then $N_3$ with $\Pr(\mathrm{Bin}(N_3,(v^0)^{2H})<N_2)\le a/4$. Then, for large $W$,
+\[
+ \Pr(E_t^c(W,H))\le\Pr(A_{\mathbb T}^c)+\Pr\big(A_{\mathbb T}\cap\{\abs{C^{\mathbb T}_W\cap(\Z\times\{j_1\})}<N_3\}\big)+\tfrac a4+\tfrac a4+\tfrac a2\le3a .
+\]
+Fix such a $W\ge N_0$ and put $H_\ast=H_0=H$. Since $3a<\sqrt{3a}$, both bounds announced at the start of Step~4 hold. Lateral and temporal attempts both use the rectangle $(W,H)$, and normalized coordinates are $(x/W,t/H)$.
+
+\emph{Step 5: patches.} In both cases of Step~4, $\Pr(E_x^c(W,H_\ast))\le\sqrt{3a}$ and $\Pr(E_t^c(W,H_0))\le\sqrt{3a}$. Cover each face by patches: sets of strip vertices within normalized $\ell^\infty$-distance $\rho$ of a centre on the face, with centres at tangential spacing $\rho/3$. There are at most $Y$ patches. Each target square lies in one patch once $W$ and $H_0$ are much larger than $\ell/\gamma\rho$. With $N_\star=Yk$, $E_x$ (resp.\ $E_t$) is contained in the union of the increasing events ``$k$ disjoint reached target squares in patch $i$''. By Harris--FKG applied to the complements, some deterministic lateral patch and some deterministic temporal patch each succeed with probability at least $1-(3a)^{1/(2Y)}\ge1-a_0$. Their centres are $(1,u)$ and $(w,1)$, say. The model and $S$ are invariant under $x\mapsto-x$ and $t\mapsto-t$. Hence the reflected patches, centred at $(\pm1,\pm u)$ and $(\pm w,\pm1)$, also succeed with probability at least $1-a_0$.
+
+\emph{Step 6: one attempt after earlier explorations.} An exploration examines only bonds that have at least one \emph{reached} endpoint. Reached vertices stay reached. Consider an attempt from a translate $S'$ of $S$, all of whose vertices are reached, aimed at one of the patches of Step~5. Let $D'$ be the corresponding translate of $D$ together with its strips, and let $R$ be the set of reached vertices in $D'$. Bonds with both endpoints in $D'\setminus R$ are fresh: conditionally on the history they are independent with the base law. The attempt uses one colour of extra bonds of hazard $\lambda_1J^0$ that has never been examined. It explores, from $R$, the part of base and extra bonds inside $D'$ that can be reached, and it succeeds if some translate of $S$ inside the patch becomes entirely reached; that translate is the new seed. \emph{Case (i):} $k$ disjoint translates of $S$ in the patch meet $R$. Then the extra spanning tree of one of them is open, except with probability $(1-s_\ell)^k\le\epsilon_1/3$. \emph{Case (ii):} otherwise. Let $\mathcal U$ be the union of the fresh-base components in $D'\setminus R$ that contain an internally connected translate of $S$ in the patch. Couple a fresh base configuration $\hat\omega$ on $D'$ that agrees with the fresh bonds and uses independent copies elsewhere. On the success event of Step~5, $\hat\omega$ reaches $k$ disjoint target squares. One of them, $Q$, is disjoint from $R$, so $Q\subset\mathcal U$. The $\hat\omega$-path from $S'\subset R$ to $Q$ leaves $R$ for the last time through a bond from $R$ to $\mathcal U$. Given the fresh bonds, all bonds of $\hat\omega$ from $R$ to $\mathcal U$ are closed with probability $e^{-J^0(R,\mathcal U)}$. Hence $\E e^{-J^0(R,\mathcal U)}\le a_0$, and $\Pr(J^0(R,\mathcal U)\le M)\le e^Ma_0$. The extra colour therefore joins $R$ to $\mathcal U$, and through fresh base bonds to an internally connected translate of $S$ in the patch, except with probability at most $e^Ma_0+e^{-\lambda_1M}\le2\epsilon_1/3$. In both cases the conditional failure probability, given the history, is at most $\epsilon_1$. A success yields a new seed $S''$ whose centre lies within normalized distance $\rho$ of the aim.
+
+\emph{Step 7: coarse steps.} Two consecutive attempts aimed at $(1,u)$ and $(1,-u)$ move the seed by $(2,0)$ up to an error $2\rho$; similarly for $(0,\pm2)$ and $(-2,0)$. Use the coarse lattice $16\Z^2$ in normalized units. A coarse site $\zeta$ is \emph{occupied} when some reached seed has its centre within distance $3$ of $16\zeta$. To move to a neighbour $\zeta'$, round each component of the displacement from the current centre to $16\zeta'$ to the nearest even integer. These rounded components have absolute values at most $20$ and $4$, so at most $24\le32$ attempts suffice. The final centre is within $1+24\rho<2$ of $16\zeta'$. All domains of one coarse attempt lie within normalized distance $64$ of $16\zeta$. Give attempt number $i\le32$ from $\zeta$ towards direction $\delta$ the extra colour $(\zeta\bmod16,\delta,i)$, so there are $\mathsf B$ colours. Two coarse sites with the same residue are at normalized distance at least $256$, so their domains are disjoint, and every colour is examined at most once in every place. A coarse attempt succeeds with conditional probability at least $(1-\epsilon_1)^{32}\ge q$. All bonds examined have span at most $R_0:=\lceil(2+2\gamma)W\rceil+1$, and base plus extra bonds are dominated by $\mathsf M_{R_0}(g',v')$.
+
+\emph{Step 8: crossing.} Let $n,t\ge1$. Place $n_c=\lfloor(n-140W)/(16W)\rfloor$ coarse columns so that all domains stay in the columns $[0,n)$. Use coarse rows $0,\dots,T_c$ with $T_c=\lceil(t+140H_0)/(16H_0)\rceil+1$. All vertices of the seeds of row $0$ lie below time $0$ and are declared reached, and all seeds of row $T_c$ lie above time $t$. Explore by breadth-first search, attempting each untested coarse neighbour once. With independent uniforms $(U_\zeta)$, success can be coupled to contain $\{U_\zeta\le q\}$. Then the occupied set contains the cluster of row $0$ in i.i.d.\ site percolation of density $q$. If this percolation has no path from row $0$ to row $T_c$ in the coarse box of columns $0,\dots,n_c-1$ and rows $0,\dots,T_c$, then by \cref{ext:ac:classical}(f) the box has a closed $\ast$-connected left--right path, which has at least $n_c-1$ steps. It starts from one of at most $T_c$ sites, so the failure probability is at most $T_c\sum_{j\ge n_c-1}8^j(1-q)^{j+1}\le C(t+1)e^{-cn}$ for $n\ge n_1$. Increase $C$ to cover $n<n_1$. A coarse crossing gives an open path from below time $0$ to above time $t$ in the columns $[0,n)$. Since vertical bonds change time by one, its segment from its last visit of row $0$ before its first visit of row $t$, up to that first visit, is a crossing of $\Lambda_{n,t}$.
+\end{proof}
+
+\begin{corollary}[Truncation for the kernels of $\mathsf M(g,v)$]\label{cor:ac:truncation-problem}
+Let $\alpha>1$, $g>0$ and $0<v<1$, and let $J:\Z^2\to[0,\infty)$ be given by $J(\pm re_1)=gw_r$ for $r\ge1$, $J(\pm e_2)=\eta(v)$ and $J=0$ otherwise. For $\beta\ge0$ open each bond $\{x,y\}$ of $\Z^2$ independently with probability $1-e^{-\beta J(x-y)}$, and let $\beta_c(J)$ be the infimum of the $\beta$ for which an infinite cluster exists with positive probability. Then for every $\beta>\beta_c(J)$ there is $N$ such that the model with the truncated kernel $J(x)\one\{\norm x\le N\}$ has an infinite cluster with positive probability at $\beta$.
+\end{corollary}
+
+\begin{proof}
+The model with kernel $\beta J$ is $\mathsf M(\beta g,v_\beta)$ with $v_\beta=1-(1-v)^\beta$, and its truncation at $N$ is $\mathsf M_N(\beta g,v_\beta)$. Let $\beta>\beta_c(J)$ and pick $\beta'\in(\beta_c(J),\beta)$. Then $\theta(\beta'g,v_{\beta'})>0$, so $v_\beta>v_{\beta'}\ge v_c(\beta'g)\ge v_c(\beta g)$, because $\theta$ is nondecreasing in $g$. \Cref{lem:ac:truncation} at $(\beta g,v_\beta)$ gives $g'<\beta g$, $v'<v_\beta$ and $R_0$. Run the exploration of Step~8 of its proof breadth first over all of $16\Z^2$, from the single seed $S$ at the coarse origin, declared reached. The occupied coarse sites then contain the cluster of the origin in independent site percolation of density $q=19/20$ on $\Z^2$, with the origin declared open. That cluster is finite only if a closed $\ast$-connected circuit surrounds the origin (\cref{ext:ac:classical}(f)). There are at most $j8^j$ such circuits of length $j$, so this has probability at most $\sum_{j\ge4}j8^j(1-q)^j<1/4$. Every occupied site carries a seed joined to $S$ by open bonds, so with probability at least $3/4$ the union of the clusters of the vertices of $S$ in $\mathsf M_{R_0}(g',v')$ is infinite. This event and the event that a fixed spanning tree of nearest-neighbour bonds of $S$ is open are increasing. By Harris--FKG both occur with positive probability, and then $0\conn\infty$. So $\mathsf M_{R_0}(g',v')$ percolates, and so does the truncation $\mathsf M_{R_0}(\beta g,v_\beta)$, which dominates it.
+\end{proof}
+
+\begin{remark}[Where the difficulty lies]\label{rem:ac:truncation-difficulty}
+For $\alpha\le2$, Step~1 does not exclude that a slab of finite height percolates by using arbitrarily long bonds. A slab of a finite-range model never percolates, because closed column cuts recur, as in Step~1 for $\alpha>2$. Case~2 of Step~4 handles this: the height of the renormalization rectangle stays fixed, its width grows, and the thinnest percolating slab supplies the exits through the top and bottom faces.
+\end{remark}
+
+\begin{theorem}[Exponential memory of the Haar circuit]\label{thm:ac:haar-weak}
+Let $\alpha>1$, $g\in\{1,\frac12\}$, $d\ge2$, Haar gates and the Haar encoder of \cref{def:ref-entropy}. Assume one of:
+\begin{enumerate}[label=(\alph*)]
+\item $0<p<p_{\rm nn}(g)=1-e^{-g/\zeta(\alpha)}$;
+\item $0<p<\pH(g)$.
+\end{enumerate}
+Then there are $a,b,C>0$, independent of $d$, such that for large $L$:
+\begin{enumerate}[label=(\roman*)]
+\item with probability at least $1-e^{-bL}$, $C_\Gamma(s)\ge bL$ for all $1\le s\le e^{aL}$. On this event, almost surely, the mixed-input Hartley entropy of \cref{thm:generic-rank} is at least $bL\log d$ at all these times;
+\item $\Pr(\tau>e^{aL})\ge1-e^{-bL}$, and for every $q\in(0,1)$,
+\[
+ e^{aL}\le\tau^{(q)}\le e^{CL},\qquad (1-e^{-bL})e^{aL}\le\E\tau\le e^{CL}.
+\]
+\end{enumerate}
+In the bounds for $\tau^{(q)}$, $C$ and the threshold $L_0$ for ``large $L$'' also depend on $q$.
+\end{theorem}
+
+\begin{proof}
+In case (a), \cref{lem:ac:nn-crossing} supplies the hypothesis of \cref{prop:ac:many-crossings}. In case (b), with $v=1-p>v_c(g)$, \cref{lem:ac:truncation} supplies it. Case (a) is contained in case (b) by \cref{lem:ac:interior}(i); it is stated separately because its finite-range input is elementary. This gives (i), with the entropy statement from \cref{thm:generic-rank}. For (ii), $C_\Gamma(s)\ge1$ makes the reference mixed almost surely, by the encoder clause of \cref{thm:generic-rank}. The upper bounds are \cref{lem:ac:fatal}.
+\end{proof}
+
+\begin{corollary}[Large local dimension]\label{cor:ac:large-d}
+Let $\alpha>1$, $g\in\{1,\frac12\}$ and $0<p<\pH(g)$, with Haar gates and the Haar encoder. For large $L$ and $1\le s\le e^{aL}$, the reference entropy satisfies $\lim_{d\to\infty}\E\,S(R)\ge1-e^{-bL}$ after layer $s$, in the normalization of \cref{thm:large-d-entropy}. Here $a,b$ are the constants of \cref{thm:ac:haar-weak}.
+\end{corollary}
+
+\begin{proof}
+The schedule law does not depend on $d$. Average \cref{thm:large-d-entropy} over schedules by dominated convergence, using $0\le S(R)\le1$, and apply \cref{thm:ac:haar-weak}(i).
+\end{proof}
+
+\begin{remark}[Explicit values]\label{rem:ac:numbers}
+The threshold of case (a) of \cref{thm:ac:haar-weak} is explicit. For $\alpha=2.25$, $\zeta(\alpha)=1.4602118662$ gives $p_{\rm nn}=0.495825$ at full budget and $0.289947$ at half budget. For $\alpha=3.5$, $\zeta(\alpha)=1.1267338673$ gives $p_{\rm nn}=0.588325$ and $0.358381$. These are lower bounds on $\pH(g)$, by \cref{lem:ac:interior}. The constants $a,b$ in \cref{thm:ac:haar-weak} are not explicit in either case. These decimal values are a check that no proof uses (\cref{app:numerics}, item~(2)).
+\end{remark}
+
+\section{Logarithmic purification above the threshold and the Clifford comparison}\label{sec:ac:log}
+
+\begin{lemma}[Short blocks without crossings]\label{lem:ac:block}
+Let $0<p<1$. Let $\mathcal G'$ be a random subset of the gates of each layer such that, given the schedule, every gate is in $\mathcal G'$ independently with probability $\varrho\in(0,1]$. Suppose there are $g_0>\varrho g$, $v_+>v$ and $g_1>g_0$ with $v_+<v_c(g_1)$. Then for every $k>0$ there is $A<\infty$ such that, for large $L$, with $T=\lceil A\ln L\rceil$,
+\[
+ \Pr\big(\Gamma^{\rm row}_T[\mathcal G']\text{ has a crossing}\big)\le L^{-k}.
+\]
+\end{lemma}
+
+\begin{proof}
+Realize a layer as in the proof of \cref{lem:ac:coupling}, and mark each draw of the i.i.d.\ stream independently with probability $\varrho$; the kept gates of the layer are the marked draws among $X_1,\dots,X_G$. The marked draws among $X_1,\dots,X_{N(g_0/\varrho)}$ form a Poisson$(g_0L)$ i.i.d.\ sample, hence have independent pair indicators of hazard $g_0L\mu_L(e)$, and they contain the kept gates of the layer unless $N(g_0/\varrho)<G$, which has probability at most $e^{-c_0L}$ since $g_0/\varrho>g$. The unmeasured sites are dominated by $\xi^+_{\rm sites}$ at $v_+$ with the same error. By \cref{lem:ac:cylinder} and \cref{lem:ac:subcritical} for $\mathsf M(g_1,v_+)$, a union bound over the $L$ starting sites gives
+\[
+\Pr(\text{crossing})\le LA_T(g_1,v_+)+4Te^{-c_0L}\le CLe^{-\kappa T}+4Te^{-c_0L}.
+\]
+Take $A=(k+2)/\kappa$.
+\end{proof}
+
+\begin{theorem}[Logarithmic purification for $p>\pH$]\label{thm:ac:haar-strong}
+Let $\alpha>1$, $g\in\{1,\frac12\}$ and $\pH(g)<p<1$. This interval is nonempty if and only if $v_c(g)>0$, which holds for $\alpha>2$ by \cref{lem:ac:interior}, for $g=\frac12$ and every $\alpha>1$ by \cref{lem:ac:half-budget}, and for $g=1$ and $2-\delta_1<\alpha\le2$ by \cref{thm:ac:inverse-square}.
+\begin{enumerate}[label=(\roman*)]
+\item For arbitrary gate labels and encoder: for every $k$ there is $A$ such that, for large $L$, with probability at least $1-L^{-k}$, $\rk K_{\mathbf m}\le1$ on every record after $\lceil A\ln L\rceil$ layers. Moreover $\E\tau\le2\lceil A\ln L\rceil$ and $\tau^{(q)}\le\lceil A\ln L\rceil$ for $q<1-L^{-k}$.
+\item For Haar gates with the Haar encoder, and for Clifford gates with the uniform Clifford encoder: if $0<a<1/(2g-\ln(1-p))$, then $\Pr(\tau\le a\ln L)\le CL^{-c}$ for some $c,C>0$.
+\end{enumerate}
+Hence the mean and every fixed interior quantile of $\tau$ are $\Theta(\log L)$ in both models.
+\end{theorem}
+
+\begin{proof}
+(i) Since $v<v_c(g)$, \cref{cor:ac:vc}(b) gives $g_1>g$ with $v<v_c(g_1)$. Choose $g_0\in(g,g_1)$ and $v_+\in(v,v_c(g_1))$, and apply \cref{lem:ac:block} with $\varrho=1$. If the block has no crossing, then $K_{\mathbf m}$ has rank at most one by \cref{lem:ac:lift}(ii), and so does every later Kraus operator. Disjoint blocks of length $T$ are independent, and each fails with probability at most $L^{-k}\le\frac12$, so $\E\tau\le T\sum_{j\ge0}2^{-j}$. (ii) Let $t=\lfloor a\ln L\rfloor$. Haar: on $\{N_t\ge1\}$, $C_\Gamma(t)\ge1$ by \cref{lem:ac:untouched}, and the reference is mixed almost surely by \cref{thm:generic-rank}. Clifford: by \cref{lem:ac:untouched,lem:ac:clifford-encoder}, $\Pr(\tau\le t)\le\E2^{1-H_t}\le2^{1-\mu/2}+\Pr(N_t<\mu/2)$. In both cases \cref{lem:ac:untouched} gives the bound. The lower bounds on the mean and quantiles follow.
+\end{proof}
+
+\begin{lemma}[Product Cliffords]\label{lem:ac:clifford-product}
+A uniform two-qubit Clifford gate (modulo phases) is a tensor product $A\otimes B$ of single-qubit Cliffords with probability exactly $576/11520=1/20$.
+\end{lemma}
+
+\begin{proof}
+$|\mathcal C_2/U(1)|=|Sp(4,\F_2)|\cdot4^2=720\cdot16=11520$. If $A\otimes B$ is Clifford, conjugating $X\otimes I$ and $Z\otimes I$ shows that $A$ is Clifford; likewise for $B$. Distinct pairs of single-qubit Cliffords modulo phases give distinct products modulo phases, and $|\mathcal C_1/U(1)|=24$. So there are $576$ product elements. The ancillary program \texttt{clifford\_checks.py} (\cref{app:numerics}) confirms both counts by an exact enumeration of the group generated by $H$, $S$ and $\mathrm{CNOT}$.
+\end{proof}
+
+\begin{theorem}[Clifford circuits below the Haar threshold]\label{thm:ac:clifford}
+Let $\alpha>1$ and $g\in\{1,\frac12\}$ with $v_c(g)>0$; this holds for $\alpha>2$ (\cref{lem:ac:interior}), for $g=\frac12$ and every $\alpha>1$ (\cref{lem:ac:half-budget}), and for $g=1$ and $2-\delta_1<\alpha\le2$ (\cref{thm:ac:inverse-square}). Consider uniform two-qubit Clifford gates and the uniform Clifford encoder. There is $\delta>0$, depending on $\alpha$ and $g$, such that for every fixed $p\in[\pH(g)-\delta,1)\cap(0,1)$ the conclusions (i) and (ii) of \cref{thm:ac:haar-strong} hold. In particular, the mean and the interior quantiles of $\tau$ are $\Theta(\log L)$.
+\end{theorem}
+
+\begin{proof}
+Let $\varrho=19/20$, and let $\mathcal G'$ be the set of non-product gates. By \cref{lem:ac:clifford-product}, given the schedule, each gate is in $\mathcal G'$ independently with probability $\varrho$. By \cref{cor:ac:vc}(c) there are $g_1\in(\varrho g,g)$ and $\delta>0$ with $v_c(g_1)\ge v_c(g)+4\delta$. For $p\ge\pH(g)-\delta$ we have $v\le v_c(g)+\delta$. Put $v_+=v+\delta<v_c(g_1)$ and pick $g_0\in(\varrho g,g_1)$. \Cref{lem:ac:block} and \cref{lem:ac:lift}(ii) give (i), as in \cref{thm:ac:haar-strong}. Part (ii) is proved there for every $\alpha$. The hypothesis $v_c(g)>0$ enters only through \cref{cor:ac:vc}(c); \cref{lem:ac:clifford-product,lem:ac:block,lem:ac:lift} and \cref{cor:ac:vc} hold for every $\alpha>1$.
+\end{proof}
+
+\begin{corollary}[Same rates, different scales]\label{cor:ac:separation}
+Let $\alpha>1$ and $g\in\{1,\frac12\}$ with $v_c(g)>0$ (for instance $\alpha>2$, or $g=\frac12$, or $g=1$ and $2-\delta_1<\alpha\le2$), and let $\delta$ be as in \cref{thm:ac:clifford}. For every fixed $p\in[\pH(g)-\delta,\pH(g))\cap(0,1)$ and the same pair law, gate density and number of measurements per layer, the Haar circuit with Haar encoder has $\E\tau$ and all interior quantiles $e^{\Theta(L)}$. The Clifford circuit with uniform Clifford encoder has them $\Theta(\log L)$.
+\end{corollary}
+
+\begin{proof}
+Combine \cref{thm:ac:haar-weak}(b), which holds for every $\alpha>1$, with \cref{thm:ac:clifford}. The interval is nonempty, since $\pH(g)\ge p_{\rm nn}(g)>0$ by \cref{lem:ac:interior}(i).
+\end{proof}

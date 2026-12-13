@@ -1,0 +1,853 @@
+\chapter{Selecting an ordered direction with a field}\label{ch:ramp}\hypertarget{field-ramp}{}
+\section{A controlled preparation from aligned spins}\label{ramp:sec1}
+
+Spontaneous breaking of a continuous symmetry can make a
+magnetization persist in a vanishing field. For spin sensing one
+also needs a small fluctuation in a transverse spin. Comparin,
+Mezzacapo, Robert-de-Saint-Vincent and Roscilde \cite{comparin}
+proposed lowering the field adiabatically to realize both effects
+and studied the expected powers at fields of order $1/N$.
+Here we prove bounds for two interacting magnets, down to fields
+of order $1/N^2$. We give a finite time bound for the full
+preparation. This protocol uses an external control throughout
+the ramp. The question of squeezing by free evolution under the
+zero-field Hamiltonian alone \cite{block} is different.
+
+Write $x_i,y_i,z_i$ for spin-half operators with
+$[x_i,y_i]=\ii z_i$, and $(X,Y,Q)$ for their sums. On periodic
+cubes of even side $L$ let $N=L^d$ and
+\begin{equation}\label{ramp:eq:H}
+    H=-\sum_{i<j}J_{ij}(x_i x_j+y_i y_j),\qquad H_h=H-h X .
+\end{equation}
+We use the following interactions.
+\begin{itemize}[leftmargin=*]
+\item In $d=3$, $J_{ij}=1$ for nearest neighbors and zero
+otherwise.
+\item In $d=2$, $J_{ij}=\sum_{n\in\Z^2}|i-j+Ln|^{-3}$ for
+$i\ne j$, using Euclidean distance. In both cases $J_{ii}=0$.
+\end{itemize}
+In a state with mean spin along $x$, the squared Wineland
+parameter is
+\[
+      \xi_R^2=\frac{N}{\av X^2}
+            \min_{u^2+v^2=1}\Var(u Q+v Y),
+\]
+where $\av X^2$ denotes the square of the mean. The initial
+product $\Omega=|{+x}\rangle^{\otimes N}$ has $\xi_R^2=1$.
+
+\begin{thm}\label{ramp:thm:ramp}
+For all sufficiently large even $L$ and $N^{-2}\le h\le 1$ a ground state of $H_h$ has
+\begin{equation}\label{ramp:eq:result}
+    \av X\ge c N,\qquad
+    \frac{\av{Q^2}}N\le C(\log N)\sqrt h,\qquad
+    \xi_R^2\le C(\log N)\sqrt h .
+\end{equation}
+The same estimates hold for a pure state prepared from $\Omega$
+in time $O_\epsilon(N^{1+\epsilon}/h)$ for any fixed $\epsilon>0$.
+One may first increase the overall exchange coefficient from
+zero to one at field one, then lower the field monotonically to
+$h$ with the exchange fixed. The initial increase is equivalent
+to decreasing the ratio of field to exchange from infinity.
+No intermediate measurements are required.
+\end{thm}
+
+For $h=N^{-2}$ the upper bound in \eqref{ramp:eq:result} differs
+from the general Heisenberg lower bound $1/N$ by at most a power
+of a logarithm. Indeed the orthogonal transverse variance is at
+most $N^2/4$, so the uncertainty inequality gives that lower
+bound. We do not determine the optimal time of a field ramp or
+claim that the logarithms are intrinsic.
+
+\subsection{Why a second field is useful}
+
+The lower bound on the mean will come from the zero-field
+planar order and a trial state. To control the noise introduce
+an auxiliary \emph{axial} field $u$ and the ground energy
+\[
+             E_h(u)=\min\operatorname{spec}(H_h-u Q).
+\]
+Only the proof uses this additional field. Our main estimate is
+\begin{equation}\label{ramp:eq:pressure}
+        -\frac1N E_h''(0)\le C(\log N)^2,\qquad
+                       N^{-2}\le h\le 1 .
+\end{equation}
+Here the derivative is with respect to $u$.
+We first explain how this susceptibility estimate gives the
+desired noise bound. For $h>0$ the ground state $\psi$ of $H_h$
+is unique, for instance by irreducibility and nonpositive
+off-diagonal entries in the $z$ basis. It is an eigenvector of
+rotation by $\pi$ around $x$, so $\av Q_\psi=\av Y_\psi=0$.
+Write $E=E_h(0)$ and let $R$ be the inverse of $H_h-E$ on the
+orthogonal complement of $\psi$, extended by zero on $\psi$.
+Differentiating the simple eigenvalue twice gives
+$-E_h''(0)=2\av{Q R Q}_\psi$. By Cauchy--Schwarz,
+\[
+  \av{Q^2}_\psi^2\le\av{Q R Q}_\psi\,\av{Q(H_h-E)Q}_\psi
+                  =-\tfrac14 E_h''(0) h\av X_\psi ,
+\]
+since $[Q,[H_h,Q]]=h X$. This proves the second bound in
+\eqref{ramp:eq:result}, and the last follows using the $Q$ axis.
+
+The remainder of the proof has three parts. We verify that the
+mean survives and explain how to propagate an aligned product
+to the ground state with sufficient accuracy. We then prove
+\eqref{ramp:eq:pressure} by reflection through a bond plane, and give
+the details of the imaginary-time calculation.
+
+\section{Magnetization in a small field}\label{ramp:sec2}
+
+Let $\rho_0$ be the normalized zero-field ground projection.
+We use
+\begin{equation}\label{ramp:eq:LRO}
+               \Tr\rho_0 X^2\ge c_0 N^2 .
+\end{equation}
+For clarity we give the zero-temperature estimates, using the
+reflection and grid calculations in Section~\ref{motion:sec:models}.
+That section derives the needed infrared bound for arbitrary
+temperature before the product-energy substitution.
+Put $Z_L=\sum_j J_{0j}$ and
+$o=\sum_j J_{0j}\Tr\rho_0(x_0x_j+y_0y_j)$. The aligned product
+trial gives $o\ge Z_L/4$. Use the same notation
+\[
+ S(k)=N^{-1}\Tr\rho_0 Y_k^*Y_k,\quad
+ Y_k=\sum_j e^{\ii k\cdot j}y_j,
+\]
+\[
+ \gamma_L(k)=\widehat J(k)/Z_L,\quad
+ E(k)=o/2-\sum_j J_{0j}\cos(k\cdot j)\Tr\rho_0 z_0 z_j .
+\]
+The infrared estimate in Chapter~\ref{ch:motion}, by taking inverse
+temperature to infinity at each size, gives for $s>0$
+\[
+           S(k)\le\frac{1}{s Z_L(1-\gamma_L(k))}
+                          +\frac{s}{12} E(k),\qquad k\ne0.
+\]
+Also
+\begin{equation}\label{ramp:eq:localmoment}
+ o^2\le\frac{Z_L^2}{2N}\sum_k\gamma_L(k)^2 S(k)
+                 -\frac12\sum_j J_{0j}^2\Tr\rho_0 z_0z_j .
+\end{equation}
+This follows by squaring the local sum in the definition of $o$
+before taking its mean, using the two planar directions equally.
+
+On the cubic lattice $Z_L=6$ and
+$E(k)=o/2+z\gamma_L(k)$ with $z=-6\Tr\rho_0 z_0z_j$ on a
+nearest-neighbor bond. Since $E(k)\ge0$, $z\le o/2$.
+For any subsequential limit with $S(0)/N\to A$ and $o\to o_*$
+the grid calculation of Chapter~\ref{ch:motion} gives
+\[
+  o_*^2\le 18\left(A+\frac{0.55}{6s}+\frac{s o_*}{144}\right)
+                    +o_*/4 .
+\]
+Here the grid is symmetric under $\gamma_L\mapsto-\gamma_L$,
+the mean of $\gamma_L^2$ is $1/6$ and the limiting punctured
+mean of $\gamma_L^2/(1-\gamma_L)$ is less than $0.55$.
+Take $s=2$ and use $o_*\ge3/2$ to obtain $A>0$ uniformly.
+
+On the dipolar square $E(k)\le Z_L/2$ by the spin norm bound.
+Take $s=8/Z_L$ and use the bounds in Chapter~\ref{ch:motion} for the
+limiting mean $w<5/64$ of $\gamma_L^2$ and the limiting punctured
+mean $I<0.395$ of $\gamma_L^2/(1-\gamma_L)$.
+From \eqref{ramp:eq:localmoment} we get
+\[
+         A\ge 1/8-w/4-I/8-8w/24>0 .
+\]
+Rotation symmetry proves \eqref{ramp:eq:LRO} in both cases.
+
+Let $E_0=E_0(0)$. Use $(1+a X/N)\rho_0(1+a X/N)$, normalized
+to trace one, as a trial state for $H_{N^{-2}}$. Its excess
+energy above $E_0$ from $H$ is at most $C a^2/N$, since
+$\op{[X,[H,X]]}\le CN$ by expanding over incident bonds.
+Its mean of $X$ is
+\[
+        \frac{2a\,\Tr\rho_0 X^2/N}
+                    {1+a^2\Tr\rho_0 X^2/N^2}
+\]
+by the zero odd moments. A sufficiently small fixed $a>0$
+therefore gives $E_0-E_{N^{-2}}(0)\ge c/N$. By concavity of
+the ground energy in $h$, every $h\ge N^{-2}$ has ground
+magnetization at least $c N$. This proves the first estimate
+for the ground state.
+
+\section{Preparing the state}\label{ramp:sec3}
+
+We give the gap and adiabatic arguments to make the runtime and
+the precision of preparation explicit. The gap bound is the
+special case of Bravyi, Gosset, Liu and Wong \cite{gap} for the
+interactions here. We include a proof via traces of powers.
+
+\subsection{A zero-free trace and a gap}
+
+\begin{lem}\label{ramp:lem:gap}
+For any nonnegative $J_{ij}$ in \eqref{ramp:eq:H} and any $h>0$ the
+gap of $H_h$ above its unique ground state is at least $h$.
+\end{lem}
+\begin{proof}
+Choose the basis in which $2x$ is Pauli $Z$ and $2y$ is Pauli
+$X$. Encode the entries of a matrix $B$ in the polynomial
+\[
+          f_B(w,v)=\sum_{a,c\in\{0,1\}^N}
+                   B_{a c}\prod_i w_i^{a_i} v_i^{c_i}.
+\]
+We first check that for $B=e^{-s H}$, $s>0$, the polynomial has
+no zero when each variable has modulus less than one.
+Tensor products multiply polynomials. Matrix multiplication
+contracts pairs of variables, keeping only matching occupation
+bits and summing. For such a pair, writing the polynomial as
+$a+b x+c y+d xy$ with other variables fixed in the disk, replace
+it by $a+d z$. This preserves absence of zeros in the open unit
+disk since $a+(b+c)x+d x^2$ has no zero there, giving
+$|d|\le|a|$ and $a\ne0$. Taking $z=1$ can be done by a limit.
+Limits preserve the property unless the polynomial vanishes
+identically, by Hurwitz's theorem on a complex line through a
+putative zero and a point of nonzero value.
+
+On two spins the Pauli interaction satisfies
+\[
+      Z\otimes Z+X\otimes X
+           =2|\Phi\rangle\langle\Phi|+\mathsf{Swap}-I,\qquad
+        \Phi=(|00\rangle+|11\rangle)/\sqrt2 .
+\]
+These three terms commute. A positive multiple in the
+exponential thus gives, up to scalars, factors
+$I+c\,\mathsf{Swap}$ and $I+c'|\Phi\rangle\langle\Phi|$
+with $c,c'\ge0$. Their polynomials up to permutation of variables
+are
+\[
+       (1+w y)(1+x z)+\alpha(1+w z)(1+x y),
+                             \qquad\alpha\ge0 .
+\]
+They are zero-free since the fractional linear map
+$v\mapsto(1+v y)/(1+v z)$ takes the open unit disk to a disk
+avoiding zero, or to a point. Two values there cannot be
+negative real multiples of one another. The identity on any
+other spin also has the property. Applying the product formula
+for the exponential proves the assertion. In contractions and
+limits here the resulting polynomials are nonzero, as can be
+seen from the all-zero coefficient for the nonnegative real
+matrices in this construction. For a whole set of contractions
+one may first keep all matched variables strictly inside the disk
+and then take their simultaneous limit.
+
+Put $D(z)=\operatorname{diag}(1,z)^{\otimes N}$ and $K(z)=B D(z)$.
+For every integer $m\ge1$ the polynomial
+$p_m(z)=\Tr K(z)^m$ is zero-free for $|z|<1$, by closing the
+$m$ copies cyclically with the above contractions, using $z$
+on each matched pair. At zero its value is $B_{00}^m>0$.
+Take the analytic $m$th root with value $B_{00}$ there.
+These roots are uniformly bounded on compact disks by the
+matrix norm bound on the trace (at fixed $N$).
+They have a locally uniform subsequential limit $\lambda(z)$,
+which is zero-free. Near zero it is the simple leading
+eigenvalue of $K(z)$ since $K(0)$ has rank one with nonzero
+eigenvalue $B_{00}$. In fact there the remaining eigenvalues
+are uniformly smaller in modulus, so the trace divided by
+the $m$th power of the leading eigenvalue tends uniformly
+to one on a small disk. Analytic continuation gives
+$\det(\lambda(z)I-K(z))=0$ throughout the unit disk.
+
+For all $z$ in the disk every eigenvalue of $K(z)$ has modulus
+at most $|\lambda(z)|$. To see this without a choice of
+eigenvalue branches, locally uniform compactness and the
+identity near zero force the \emph{whole} sequence of roots
+to converge to $\lambda$. For any finite matrix the limsup of
+the $m$th roots of the absolute traces of powers is its spectral
+radius. This follows from the power series for the traces,
+whose poles are at the reciprocals of the nonzero eigenvalues
+with no cancellation of multiplicities. Now
+\[
+        g_m(z)=p_m(z)/\lambda(z)^m-1
+\]
+is bounded by $2^N$ and vanishes to order at least $m$ at zero.
+Indeed near zero subtract the simple spectral projection from
+$K(z)/\lambda(z)$. The remainder is analytic, vanishes at zero
+and its $m$th power has trace $g_m(z)$. Schwarz's lemma gives
+$|g_m(z)|\le 2^N|z|^m$. Applying the same spectral radius
+argument with one copy of $\lambda(z)$ removed shows that all
+remaining eigenvalues have modulus at most $|z\lambda(z)|$.
+
+Take $z=e^{-s h}$. Up to a scalar and similarity, $K(z)$ is
+$e^{s h X/2}e^{-s H}e^{s h X/2}$, here with $X$ again the
+physical total spin. Its second eigenvalue divided by its first
+is at most $e^{-s h}$. Expanding to first order as $s\downarrow0$
+at fixed size proves the claimed gap.
+\end{proof}
+
+\subsection{A finite-order adiabatic estimate}
+
+We give the elementary version we need. Let $K(s)$, $0\le s\le1$,
+be a smooth path of Hermitian matrices with simple lowest eigenvalue
+and gap at least one. For a fixed integer $l\ge1$ assume that its
+derivatives through order $l+1$ have norms at most $C_l N$
+and those of orders $1$ through $l$ vanish at the endpoints.
+Denote the ground projection by $P(s)$. For the propagator
+$\ii U'=T K U$, $U(0)=I$, we claim
+\begin{equation}\label{ramp:eq:adiabatic}
+        \op{U(1)P(0)U(1)^*-P(1)}
+                   \le C_l N^{l+1} T^{-l}.
+\end{equation}
+
+Here is a proof with constants independent of the matrix size
+and of the absolute energies. For $P$ and the reduced resolvent
+$R=(K-E)^{-1}(I-P)$ at ground energy $E$, derivatives of order
+$j\le l+1$ are bounded by $C_l N^j$. For $P$ use a contour of
+radius $1/2$ centered at the current ground energy, keeping it
+fixed for differentiation. The relation $E'=\Tr P K'$ and the
+rank at most $j+1$ of $P^{(j)}$, by local differentiation of a
+unit vector and its adjoint, yield $|E^{(j)}|\le C_l N^j$ for
+$j\ge1$. For $R$ differentiate $(K-E+P)^{-1}-P$.
+
+Construct Hermitian coefficients $P_0=P,P_1,\ldots,P_l$ so that
+for $F=\sum_{j=0}^l x^j P_j$ the coefficients through order $l$
+of $F^2-F$ and $[K,F]-\ii x F'$ vanish. Inductively let $F_-$
+be the sum through $j-1$ and let
+$D=\sum_{1\le a<j}P_a P_{j-a}$. Since
+$[F_-,F_-^2-F_-]=0$, $D$ commutes with $P$.
+The diagonal blocks of $P_j$ relative to $P,I-P$ are
+$-PDP$ and $(I-P)D(I-P)$, making the coefficient in
+$F^2-F$ vanish. For the off-diagonal part take
+$\ii R P_{j-1}'P-\ii P P_{j-1}'R$ to cancel the
+off-diagonal part in the second equation. Its diagonal
+part then vanishes automatically. Indeed the derivation
+$D_x=[K,\cdot]-\ii x\partial_s$ applied to $F^2-F$
+gives $(D_x F)F+F(D_x F)-D_x F$. At order $j$ the left
+side is zero, forcing both diagonal blocks on the right to
+vanish in $D_x F$.
+
+This recurrence gives $\op{P_j^{(k)}}\le C_l N^{j+k}$
+for $j+k\le l+1$ and $P_j=0$ at the endpoints for $j>0$.
+The latter follows since every term has at least one derivative
+of the path there. With $x=1/T$ differentiate $U^* F U$.
+Only the last term $T^{-l}U^*P_l' U$ remains, proving
+\eqref{ramp:eq:adiabatic}.
+
+For the exchange increase use any smooth monotone profile with
+$l$ derivatives zero at both endpoints, for example the normalized
+integral of $s^l(1-s)^l$. Use the same profile to lower the field
+in successive steps by a factor of two or less, ending at $h$.
+In a step ending at $h_j$, divide the Hamiltonian by $h_j$.
+Lemma~\ref{ramp:lem:gap} gives a unit gap and the derivatives obey the
+required bounds, since only a field change of at most $h_j$ is
+made. Use $h_j=1$ for the exchange increase. Run each step
+for physical time $N^{1+\epsilon}/h_j$. The sum of the
+$1/h_j$ is $O(1/h)$ since only the last step can be shorter
+in field ratio. Choose fixed $l$ with $l\epsilon>5$.
+By \eqref{ramp:eq:adiabatic} and telescoping, the final state differs
+up to phase from the ground vector by $O(N^{-3})$ in norm,
+including the $O(\log N)$ steps. This accuracy preserves
+\eqref{ramp:eq:result} since $\op Q,\op X\le N/2$. Rotation by $\pi$
+around $x$ is preserved along the path. It remains to prove
+the susceptibility estimate \eqref{ramp:eq:pressure}.
+
+\section{An axial field on a reflection plane}\label{ramp:sec4}
+
+The proof of \eqref{ramp:eq:pressure} distributes the axial field
+over nearest-neighbor bonds parallel to the first coordinate.
+Let $\cE$ denote these undirected bonds and use a real vector
+$a$ indexed by them. Write
+\[
+ Z(a)=\sum_{e=ij\in\cE}a_e(z_i+z_j),\qquad
+ E(u,a)=\min\operatorname{spec}(H_h-u Z(a)),\qquad
+ \chi(a)=-\partial_u^2 E(0,a).
+\]
+By the gap, $\chi$ is a finite positive semidefinite quadratic
+form. We will bound it by $C(\log N)^2\sum_e a_e^2$, uniformly
+in $N^{-2}\le h\le1$. Taking $a_e=1/2$ proves
+\eqref{ramp:eq:pressure}.
+
+Reflect a half-torus onto its complement through two opposite
+planes bisecting bonds of $\cE$. The antilinear reflection
+$\Theta$ identifies sites and conjugates matrices in a basis
+where $x,y$ are real, so $\Theta z=-z$ on the reflected site.
+Let $\cP$ be the set of crossing bonds in $\cE$ for this cut.
+Each such bond $e$ has endpoints denoted by $i_0,j_0$ and
+corresponding sites $i_l,j_l$ at depth $l$ in the two halves
+on the same coordinate line, $0\le l<L/2$. Write
+\begin{equation}\label{ramp:eq:shape}
+      B^x_e=\sum_l w_l x_{i_l},\quad
+      B^y_e=\sum_l w_l y_{i_l},\quad
+      Z^w_e=\sum_l w_l^2(z_{i_l}+z_{j_l}),
+\end{equation}
+with $i_l$ on the left. We use fixed weights with $w_0=1$ and
+$|w_l|\le(1/10)^l$. The choice for nearest neighbors has
+$w_l=0$ at positive depth. The other choice is given below.
+
+\subsection{Positive interactions across the plane}
+
+The interaction between halves has the form
+$-\sum_\alpha B_\alpha\otimes\Theta B_\alpha$ with Hermitian
+$B_\alpha$ on the left. Two distinct labels per crossing bond
+can be taken to have
+\begin{equation}\label{ramp:eq:channels}
+         B_{e,1}=\sqrt\delta\, B_e^x,\qquad
+         B_{e,2}=\sqrt\delta\, B_e^y
+\end{equation}
+for a fixed $\delta>0$ independent of size. For nearest
+neighbors this is immediate with $\delta=1$.
+
+For the dipolar square, identify reflected sites and diagonalize
+the crossing coupling matrix in the parallel coordinate. At
+tangential momentum $p\in[-\pi,\pi]$ on the grid, its depth
+matrix has entries
+\begin{equation}\label{ramp:eq:dip}
+ \sum_{n\in\Z}2\int_{|p+2\pi n|}^{\infty}
+ \sqrt{t^2-(p+2\pi n)^2}\,
+ \frac{e^{-t(l+j+1)}+e^{-t(L-l-j-1)}}{1-e^{-Lt}}\,\dd t .
+\end{equation}
+Indeed the Fourier transform of $(a^2+s^2)^{-3/2}$ in the
+parallel variable $s$ is
+$2\int_{|p|}^\infty e^{-at}\sqrt{t^2-p^2}\dd t$.
+Use Poisson summation in that variable and sum the geometric
+series of normal images, as in Chapter~\ref{ch:motion}. Each integrand
+matrix is positive semidefinite. Retain $n=0$ and
+$t\ge T_0>\pi+1$ for fixed $T_0$. With $a_0=e^{-T_0}$ and
+$v(x)_l=x^l$, the depth matrix is bounded below in positive
+order by
+\[
+  c\int_0^{a_0}\big(v(x)v(x)^\mathsf T+
+        \widetilde v(x)\widetilde v(x)^\mathsf T\big)\dd x ,
+\]
+where tilde reverses depth. This uses $x=e^{-t}$ and a positive
+lower bound on the square root. By Cauchy--Schwarz this
+dominates $\delta(w w^\mathsf T+
+\widetilde w\widetilde w^\mathsf T)$ with
+$w_l=a_0^l/(l+1)$ and $\delta=c a_0$.
+The same bound holds at every $p$, hence separately in each
+tangential column in position space. This gives exactly the
+two labels in \eqref{ramp:eq:channels} at each of the two ends of
+each column. Factor the real positive remainder into rank-one
+matrices, using their real linear combinations of spins separately
+for $x$ and $y$. No estimates on individual remaining factors
+will be needed.
+
+\subsection{Closing the reflection estimate}
+
+Write $\mathbf e_j$ for the coordinate vector of an edge, and
+$e+s$ for a translation along the first coordinate, numbering
+the crossing edge as $e$. We have $Z_e^w=Z(v_e)$ with
+\[
+  v_e=\sum_{l=0}^{L/2-1}w_l^2
+                    \sum_{s=-l}^l (-1)^{l-s}\mathbf e_{e+s}.
+\]
+Indeed the interior endpoints of the consecutive bonds cancel.
+The coefficient at $e$ is $c_0=\sum_l(-1)^l w_l^2>0.98$,
+and no other crossing edge occurs. On all of $\cE$ define the
+matrix $D$ by $D\mathbf e_e=v_e/c_0-\mathbf e_e$, using
+the same translated formula for every bond. Its row and column
+sums of absolute values are each at most
+$c_0^{-1}\sum_l 2l w_l^2<1/10$, so $\op D<1/10$.
+For each cut let $P$ project onto its crossing coordinates, and
+put
+\begin{equation}\label{ramp:eq:erase}
+   b=a-Pa-DPa,\qquad \alpha_e=a_e/c_0\quad(e\in\cP).
+\end{equation}
+Thus $b$ vanishes on the cut and
+$Z(a)=Z(b)+\sum_{e\in\cP}\alpha_e Z^w_e$.
+Let $b_L,b_R$ denote the two configurations obtained from $b$
+by retaining one half and copying it by reflection with reversed
+sign onto the other half, leaving crossing coefficients zero.
+
+For $|a|=1$, $k=\lceil K\log N\rceil$ with $K$ a sufficiently
+large constant, we will prove
+\begin{equation}\label{ramp:eq:reflection}
+  \chi(a)\le \tfrac12\chi(b_L)+\tfrac12\chi(b_R)
+                      +C k^2 |P a|^2+N^{-10}.
+\end{equation}
+This suffices even though $b$ includes small additional fields on
+nearby bonds. To see it, maximize $\chi(a)$ over unit vectors,
+writing $\lambda$ for its maximum. For each cut,
+$(|b_L|^2+|b_R|^2)/2=|b|^2$. The $L/2$ choices of cut
+partition $\cE$ into the sets of crossing coordinates.
+Since $PDP=0$, summing over cuts gives
+\[
+ \sum_P |b|^2
+   =L/2-1-2 a^\mathsf T D a+\sum_P|DPa|^2
+   \le L/2-1+2\op D+\op D^2\le L/2-1/2 .
+\]
+Thus summing \eqref{ramp:eq:reflection} at the maximizing $a$ yields
+$\lambda/2\le C k^2+(L/2)N^{-10}$ as claimed. This argument
+avoids having to represent a field on a single site by a single
+term of the dipolar reflection matrix.
+
+\subsection{The transfer matrix}
+
+Use as a reference between the insertions
+\begin{equation}\label{ramp:eq:cut}
+ H_*(u)=H_h-u Z(b)= H_L\otimes I+I\otimes\Theta H_R
+                         -\sum_\alpha B_\alpha\otimes\Theta B_\alpha ,
+\end{equation}
+where $H_L,H_R$ act on one copy of the left half.
+This splitting is possible because $b$ vanishes on the cut.
+The reflected Hamiltonians $H_{LL},H_{RR}$ are given by replacing
+both halves by copies of one side. They have ground energies
+$E(u,b_L),E(u,b_R)$. We often suppress $u$ in $H_*$.
+
+Fix a small positive constant $\tau$, independent of the size.
+An expansion of $e^{-\tau H_*}$ in the crossing terms gives an
+integral over histories $\omega$, finite sets of labeled times
+$0<t_1<\cdots<t_l<\tau$ with labels $\alpha_1,\ldots,\alpha_l$.
+The measure is Lebesgue on the ordered times and counting on
+the labels, with unit mass at the empty history. Equivalently
+the lists of times for distinct labels use product measure.
+Let $\hc$ be the resulting $L^2$ space. The left amplitude is
+\[
+ W_L(\omega)=
+   e^{-(\tau-t_l)H_L} B_{\alpha_l}e^{-(t_l-t_{l-1})H_L}
+       \cdots B_{\alpha_1} e^{-t_1 H_L},
+\]
+and $W_R$ is defined with $H_R$. The empty amplitude is just
+the exponential. All entries are square integrable at fixed
+size by the factorial in the ordered volume. For a bounded
+operator $M$ on $\hc$ denote by $T_u(M)$ the matrix with kernel
+contraction
+\begin{equation}\label{ramp:eq:transfer}
+   T_u(M)=\int W_L(\omega)\otimes\Theta W_R(\omega')
+                     M(\omega,\omega')\,\dd\omega\dd\omega'.
+\end{equation}
+This notation means contraction of the finitely many pairs of
+$L^2$ entries and allows an identity kernel.
+The Duhamel expansion gives $T_u(I)=e^{-\tau H_*}$.
+
+For every integer $l\ge1$, joining $l$ intervals cyclically and
+applying Cauchy--Schwarz gives
+\[
+   |\Tr T_u(M)^l|
+     \le \op M^l\,
+           (\Tr e^{-l\tau H_{LL}}\Tr e^{-l\tau H_{RR}})^{1/2}.
+\]
+Indeed the two vectors have entries equal to the traces of the
+ordered products of $l$ half amplitudes, and the squared norm
+of each vector is exactly the trace for that reflected system.
+The operator between them has norm $\op M^l$ by the tensor
+product. If $T_u(M)$ is Hermitian, taking even powers gives
+\begin{equation}\label{ramp:eq:norm}
+   \op{T_u(M)}\le \op M\,
+          \exp[-\tau(E(u,b_L)+E(u,b_R))/2]
+\end{equation}
+for the two reflected ground energies.
+
+\subsection{Inserting a pair of planar spins}
+
+On each crossing bond in $\cP$ we will mix a history with one containing
+two additional times. A kernel concentrated near equal times
+will represent the commutator of $x$ and $y$. We give the
+kernel, its norm and the truncation on the number of times
+explicitly.
+
+For $a>0$ let $\phi_{k,a}$ be the real polynomial on $[0,a]$
+reproducing evaluation at zero for polynomials of degree at most
+$k$ under Lebesgue integration. In terms of Legendre polynomials,
+\[
+   \phi_{k,a}(s)=a^{-1}\sum_{j=0}^k(2j+1)(-1)^j
+                                          P_j(2s/a-1).
+\]
+Orthogonality gives $\|\phi_{k,a}\|_2=(k+1)/\sqrt a$ and hence
+$\|\phi_{k,a}\|_1\le k+1$. Extend the polynomial by zero off
+the interval for integration. With $\phi=\phi_{k,\tau/2}$
+define a real function of an $x$ time $s$ and a $y$ time $t$,
+\[
+ f(s,t)=\phi(s-t)\big({\bf1}_{t\le\tau/2}
+                     +{\bf1}_{s\ge\tau/2}\big)\quad (s>t),
+       \qquad f(t,s)=-f(s,t).
+\]
+Thus $f(\tau-s,\tau-t)=-f(s,t)$, and both the $L^1$ and $L^2$
+norms are $O_\tau(k)$. For both terms in parentheses the lag
+$s-t$ runs over a full interval $[0,\tau/2]$ after fixing the
+earlier or the later time respectively.
+
+For the two labels in \eqref{ramp:eq:channels}, with time sets
+$\omega_x,\omega_y$, define
+\[
+   (C_e v)(\omega_x,\omega_y)
+      =\sum_{s\in\omega_x,\ t\in\omega_y}
+          f(s,t)\,v(\omega_x\setminus\{s\},\omega_y\setminus\{t\})
+\]
+on finite count sectors.
+Compress on both sides to total count
+$|\omega_x|+|\omega_y|\le R$, setting other entries to zero.
+Call the result $C_{e,R}$. All other labels are unchanged.
+On a sector of $l_x,l_y$ output times the norm bound for
+$C_e$ is $\sqrt{l_x l_y}\,\|f\|_2$. In fact Cauchy--Schwarz
+costs $l_x l_y$ for the squared norm. Integrating the sum of
+squares singles out two times with measure $\dd s\dd t$ and
+leaves the original ordered measure on all others.
+Distinct input counts go to orthogonal output counts.
+
+Set
+\begin{equation}\label{ramp:eq:mix}
+      D_{e,R}=-\frac{\ii}{\delta}(C_{e,R}+C_{e,R}^*),\qquad
+      M_R(u)=\prod_{e\in\cP}\exp(u\alpha_e D_{e,R}).
+\end{equation}
+These operators for distinct $e$ act on distinct history factors.
+For real $u$, $M_R(u)$ is unitary. Reversing all times about
+$\tau/2$ conjugates its entries because the kernel of $C_e$
+is real and reversal negates $f$. Since the reversed half
+amplitudes are adjoints, $T_u(M_R(u))$ is Hermitian.
+
+We will use only the first two derivatives at $u=0$ and take
+$R\to\infty$ \emph{after} differentiating. Define
+\[
+    F_R(u)=e^{\tau H_*/2}
+      \left(T_u(M_R(u))-e^{-\tau(H_h-u Z(a))}\right)e^{\tau H_*/2}.
+\]
+This congruence removes the large norm of the unperturbed
+transfer matrix. At $u=0$, $F_R=0$. The estimate needed below is
+\begin{equation}\label{ramp:eq:goalT}
+   \limsup_R\op{F_R'(0)}\le N^{-25},\qquad
+   \limsup_R\op{F_R''(0)}
+           \le C k^2 |Pa|^2+N^{-25}.
+\end{equation}
+We first verify how it finishes the reflection argument.
+For real $u$ near zero take the normalized ground vector
+$\psi(u)$ of $H_h-u Z(a)$, differentiable in a parallel phase
+convention. Put
+$\zeta(u)=e^{\tau E(u,a)/2}e^{-\tau H_*/2}\psi(u)$.
+Then $\zeta(0)=\psi(0)$ and $\op{\zeta'(0)}\le C N^{5/2}$.
+Indeed $\op{\psi'(0)}\le \op{Z(a)}/h$ by the gap,
+$\op{Z(a)}+\op{Z(b)}\le C\sqrt N$, and the shifted exponential
+of the unperturbed Hamiltonian is a contraction. Differentiating
+it by Duhamel's formula costs at most $C\sqrt N$ at zero.
+
+Testing \eqref{ramp:eq:norm} on $\psi(u)$ gives
+\[
+   1+\av{\zeta(u),F_R(u)\zeta(u)}
+     \le\exp\left\{\tau\left(E(u,a)
+            -\tfrac12 E(u,b_L)-\tfrac12 E(u,b_R)\right)\right\}.
+\]
+There is equality at zero and the energies are even in $u$ by
+spin flip. Comparing the second derivatives there and using
+\eqref{ramp:eq:goalT} gives \eqref{ramp:eq:reflection}. In particular
+no control of the exponentials of unbounded history operators
+is needed as $R$ increases.
+
+\section{Controlling the two insertions in imaginary time}\label{ramp:sec5}
+
+\subsection{Short times and ordering of factors}
+
+For a local operator $A$ write
+\[
+              A[t]=e^{(t-\tau/2)H_*}A e^{-(t-\tau/2)H_*}.
+\]
+Choose $\tau>0$ sufficiently small, independently of volume.
+Then $\op{A[t]}\le C\op A$ for operators on one or two sites
+and $|t-\tau/2|\le2\tau$, even at complex times and for the
+analytic extension $H_*(u)$ to $|u|\le1$. For a one-site test
+at $i$ and one at $j$,
+\begin{equation}\label{ramp:eq:sum}
+       \op{[A_i[s],A_j[t]]}\le l_{ij}\op{A_i}\op{A_j},
+                 \quad \sup_i\sum_j l_{ij}\le C,
+                         \qquad 0\le s,t\le\tau
+\end{equation}
+with symmetric nonnegative bounds $l_{ij}$.
+
+Here is a detailed count. Expand in nested commutators. At step
+$m+1$ a term must meet the current union of at most $m+2$ sites
+and adds at most one new site. The total absolute bound at order
+$m$ before the Taylor factor is at most
+$C^m(m+1)!\op A$ by the incident estimate. For a test of norm
+one initially at $i$, write $v_m(i,x)$ for the sum of these
+bounds restricted to histories whose union contains $x$,
+taking the norm of the initial test as one. These rows obey
+\[
+ v_{m+1}(i,\cdot)\le C(m+2)v_m(i,\cdot)+v_m(i,\cdot)B,\qquad
+ B_{xy}=2\sum_{Z\ni x,y}\sup_{|u|\le1}\op{\Phi_*(Z)} ,
+\]
+where $\Phi_*$ denotes the terms of $H_*$. The first term
+retains old sites and the second includes every possible new
+site. Both row and column sums of $B$ are bounded, using
+$|b|\le C$ in \eqref{ramp:eq:cut}. Since $v_0$ is the identity,
+the matrix obtained by summing $v_m$ with the weights
+$(2\tau)^m/m!$ has bounded row and column sums. Two nested
+histories commute unless their unions meet. Twice the scalar
+product of the corresponding rows is therefore a possible
+$l_{ij}$. This proves \eqref{ramp:eq:sum}.
+
+The same estimates apply to the profiles in \eqref{ramp:eq:shape}
+and their reflected copies. In fact the matrix of absolute
+coefficients from the profiles to the sites has bounded row
+and column sums, since a site belongs to at most two profiles
+in its column per half. Thus replacing $l$ by its multiplication
+on the two sides by these coefficient matrices gives bounds
+$l'_{ej}$ of bounded row sum for any two such profiles on
+crossing bonds $e,j$. One can use the same bound for profiles
+with weights $w_l^2$, summing the contributions of the two
+halves. Products of two such spins also have bounded short-time
+norm, either by multiplication or by expanding as two-site
+terms.
+
+We specify the notation for products of insertions. A list of
+operators at specified times is evaluated by putting the
+operators $A[t]$ in decreasing time order. Write $\cL_u$ for
+this linear evaluation, including integration when a list is
+weighted by a kernel. The empty list gives $I$. Before evaluation
+multiplication concatenates lists, and all times are then
+sorted together. Thus this product before evaluation is
+commutative. An exponential of a single integrated insertion
+denotes the series of concatenated lists with factors $1/m!$.
+For example set $Z_e=\int_0^\tau (Z^w_e)_t\dd t$, with a
+subscript $t$ indicating a formal insertion. Duhamel's formula
+gives
+\begin{equation}\label{ramp:eq:desired}
+   \cL_u\left(\exp\Big(u\sum_{e\in\cP}\alpha_e Z_e\Big)\right)
+        = e^{\tau H_*/2}e^{-\tau(H_h-u Z(a))} e^{\tau H_*/2}.
+\end{equation}
+This notation permits absolute estimates by integrating the
+absolute coefficients times the product of the short-time
+bounds. These estimates are multiplicative before evaluation
+and dominate the norm afterward.
+
+\subsection{What the history contractions insert}
+
+Write $B^x_{e,L}=B^x_e$, $B^x_{e,R}=\Theta B^x_e$ and similarly
+for $y$, as operators in the physical sample. Set
+\[
+   W_e=-\ii\int_0^\tau\int_0^\tau f(s,t)
+           \sum_{\sigma=L,R}(B^x_{e,\sigma})_s
+                            (B^y_{e,\sigma})_t\dd s\dd t .
+\]
+Each ordered pair is on a single side of the cut.
+Define $\mathcal T_u(A)=e^{\tau H_*/2}T_u(A)e^{\tau H_*/2}$.
+The expansion of \eqref{ramp:eq:mix} at zero uses the following
+coefficients, with the dependence of the reference Hamiltonian
+on $u$ retained:
+\begin{align}
+ \lim_{R\to\infty}\mathcal T_u(D_{e,R})&=\cL_u(W_e),\label{ramp:eq:insert}\\
+ \lim_{R\to\infty}\mathcal T_u(D_{e,R}D_{j,R})
+                    &=\cL_u(W_e W_j)\qquad(e\ne j),\nonumber\\
+ \sup_R\op{\mathcal T_0(D_{e,R}^2)}&\le C k^2.          \label{ramp:eq:self}
+\end{align}
+The first limit holds also after differentiating at $u=0$.
+
+For \eqref{ramp:eq:insert}, inserting the kernel of $C_{e,R}$
+in \eqref{ramp:eq:transfer} adds a pair on the left. Integrating the
+sum over the two removed times gives two freely integrated
+times with coefficient $f(s,t)$, leaving the original ordered
+measure for every other time. The two factors $\sqrt\delta$
+cancel the denominator in \eqref{ramp:eq:mix}. The adjoint adds
+the same pair on the right since $f$ is real and $x,y$ are
+fixed by the conjugation. Both terms have coefficient $-\ii$.
+All ordinary matching times on these labels are permitted up to
+count $R-2$, and the other labels are unrestricted. In the
+limit, summing the matching times reconstructs the reference
+evolution between the two insertions, exactly the ordered
+evaluation $\cL_u(W_e)$. For two distinct labels of bonds
+apply the same argument independently, sorting the times
+together. For each fixed system the series converge absolutely,
+including their first derivatives in $u$ near zero, by the
+factorial in the ordered volumes. Equivalently, for complex $u$
+in the analytic continuation one uses the same parameter $u$
+in both physical half evolutions, conjugating only the fixed
+matrix coefficients of the right half. Absolute convergence is
+uniform on compact sets at fixed size.
+
+We give the count for \eqref{ramp:eq:self} to avoid inadvertently
+using an operator norm that grows with the history cutoff.
+First sum every ordinary matching label except the two labels
+of $e$. This gives the evolution omitting the crossing terms
+of those two labels. Relative to the full evolution it is
+represented by the additional list factor
+\[
+   \exp\left(-\delta\int_0^\tau
+        (B^x_{e,L}B^x_{e,R}+B^y_{e,L}B^y_{e,R})_s\dd s\right)
+\]
+by Duhamel's formula, also when there are other insertions.
+Its absolute estimate is at most a constant by the profile
+bounds. Thus for $m,n$ external times on the two sides on the
+selected labels we may bound the norm after evaluation by
+$C^{1+m+n}$ times the absolute mass of the corresponding
+kernel of $D_{e,R}^2$. The kernel may contain matching delta
+functions, with their ordinary positive integration measure.
+It is dominated in absolute value by the square of
+$\delta^{-1}(C_{e,R}^{+}+(C_{e,R}^{+})^*)$, where the plus
+superscript replaces $f$ by $|f|$. The bound on each count
+sector proved in Section~\ref{ramp:sec4} gives for this square, between
+the two total counts $m,n$, the norm bound
+$C k^2(m+n+2)^2$ uniformly in $R$. Its mass is bounded by
+its norm times the $L^2$ norms of the two constant functions on
+those sectors. The latter are $( (2\tau)^m/m!)^{1/2}$ and
+$((2\tau)^n/n!)^{1/2}$ since there are two labels.
+Multiplying by $C^{1+m+n}$ and summing proves \eqref{ramp:eq:self}.
+
+\subsection{The equal-time commutator}
+
+Uniformly for $|u|\le1$ in the analytic continuation,
+\begin{equation}\label{ramp:eq:one}
+             \op{\cL_u(W_e)-\cL_u(Z_e)}\le C k\,2^{-k}.
+\end{equation}
+For the first half of the kernel with $s>t$ fix the earlier
+time $t\in[0,\tau/2]$ and write $s=t+v$. Antisymmetrizing
+the two assignments of labels gives on the left
+\[
+        -\ii\big(B_e^x[t+v]B_e^y[t]-B_e^y[t+v]B_e^x[t]\big).
+\]
+At $v=0$ this is $\sum_l w_l^2 z_{i_l}[t]$. The operator
+function is analytic and bounded by a constant for $|v|\le\tau$.
+Taylor expansion through degree $k$ therefore has remainder
+$O(2^{-k})$ on $0\le v\le\tau/2$. Integration against $\phi$
+evaluates the polynomial at zero and costs $O(k\,2^{-k})$
+on the remainder. For the other half fix the later time
+$s\in[\tau/2,\tau]$ and use $t=s-v$, giving the same axial
+operator at $s$ in the zero-lag limit. These terms together
+integrate over the whole interval, once. The physical right
+spins contribute $\sum_l w_l^2 z_{j_l}$ with the same sign,
+since the coefficient $-\ii$ is outside the reflection.
+This proves \eqref{ramp:eq:one}. Cauchy's estimate gives the same
+bound for the first derivative of the difference at $u=0$.
+
+For distinct bonds $e,j$, comparing the time order of four
+insertions with the product of the separate ordered averages
+requires at most four interchanges. By \eqref{ramp:eq:sum} for the
+profiles and the $L^1$ bound on $f$,
+\[
+ \op{\cL_0(W_e W_j)-\cL_0(W_e)\cL_0(W_j)}
+                 \le C k^2 l'_{ej}.
+\]
+For $Z_e,Z_j$ the corresponding bound is $C l'_{ej}$.
+Thus by \eqref{ramp:eq:one},
+\[
+  \op{\cL_0(W_e W_j)-\cL_0(Z_e Z_j)}
+      \le C k^2(l'_{ej}+2^{-k}).
+\]
+When summed with $|\alpha_e\alpha_j|$, the right side costs
+at most $C k^2(1+N2^{-k})|Pa|^2$ by the row and column bounds.
+
+Finally compare the first two derivatives of
+$\mathcal T_u(M_R(u))$ with \eqref{ramp:eq:desired}. The two
+constant terms, with $M_R$ replaced by the identity or the
+list exponential by one, are identically $I$ in $u$.
+The degree-one terms give \eqref{ramp:eq:one} and its first
+derivative, each summed with $\alpha_e$ and costing at most
+$C\sqrt N k 2^{-k}$ after taking $R\to\infty$.
+The degree-two terms for distinct bonds have just been
+estimated, and those for repeated bonds cost at most
+$C k^2 |Pa|^2$ by \eqref{ramp:eq:self} and the bounded norms of
+$\cL_0(Z_e^2)$. Taking $K$ large enough in
+$k=\lceil K\log N\rceil$ proves \eqref{ramp:eq:goalT}.
+This concludes the proof of Theorem~\ref{ramp:thm:ramp}.
+
+\section{What comes from the broken symmetry}\label{ramp:sec6}
+
+There are three separate ingredients. A large square of the
+zero-field order and a bounded double commutator per site make
+a field of order $N^{-2}$ sufficient to select a macroscopic
+spin. A bound on response to the charge field gives small
+fluctuations of the conserved generator in the selected state.
+Finally a gap along the path makes the preparation accessible
+from a product. The first two arguments are quite general.
+For example, on replacing $C(\log N)^2$ by a bound $B_N$
+in \eqref{ramp:eq:pressure}, they give a squared cost of order at most
+$\sqrt{B_N}/N$ at $h=N^{-2}$, with the same symmetry, order
+and nondegeneracy assumptions. They would not work for an isotropic
+ferromagnet in which every direction of the uniform spin is
+conserved and an infinitesimal field can align the charge itself.
+
+\subsection*{Assumptions and mathematical inputs}
+For the two named models the proof uses the spin-half operators
+and the explicit finite-volume couplings in \eqref{ramp:eq:H}.
+The infrared inequality and numerical grid bounds are derived
+in Chapter~\ref{ch:motion} by reflection and elementary estimates.
+Sections~\ref{ramp:sec3}--\ref{ramp:sec5} give the gap, adiabatic bound and axial field
+estimate used here. The complex analysis in the gap argument
+uses the standard normal family theorem, Hurwitz's theorem
+and Schwarz's lemma. No scaling law for a spin-wave approximation,
+finite-volume tower spectrum or thermalization time is assumed.

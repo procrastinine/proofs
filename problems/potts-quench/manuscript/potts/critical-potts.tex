@@ -1,0 +1,746 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\conn}{\longleftrightarrow}
+\newcommand{\sq}{\mathrm{sq}}
+\newcommand{\qu}{\mathrm{qu}}
+\newcommand{\wt}{\mathrm{w}}
+\newcommand{\fr}{\mathrm{f}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\avg}[2]{(#1,#2)_{\mathrm{col}}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sinhc}{\operatorname{sinhc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\spinselection}{\cref{thm:offsetnew}}
+
+\begin{abstract}
+We prove that the ground energy of the periodic three-state Potts chain
+is $N e_\infty-\pi\sqrt3/(5N)+o(N^{-1})$ and the first excitation
+costs $2\pi\sqrt3/(5N)+o(N^{-1})$. It is an exact doublet. In the
+usual finite-size normalization these coefficients give central
+charge $4/5$ and spin dimension $2/15$. We determine all limiting
+multiplicities at bounded scaled energy and derive the response of a
+local spin after a field is removed. Multiplying the inverse
+temperature by $\rho>0$ multiplies the static susceptibility
+asymptotically by $\rho^{26/15}$. For a source on a single
+site the convergence is uniform over the whole ring. The proof
+starts with the finite Hamiltonians. Fusion identities constrain
+each eigenvalue, even when the auxiliary functions have zeros.
+Computing a positive trace in two directions then bounds the number
+of states and determines the first multiplicity. With spin insertions
+the same exchange controls matrix elements whose sizes tend to zero.
+We also prove that the first excitation of every connected finite
+ferromagnetic Potts network with positive transverse fields has
+multiplicity exactly $q-1$.
+\end{abstract}
+
+\section{Energies on a ring}\label{sec:main}
+
+A ring of $N$ three-state spins has $3^N$ energy levels counted
+with multiplicity. How many stay within order $1/N$ of the lowest
+one, and which can a local spin excite? The first question asks for
+a spectrum, the second for matrix elements. We treat both in the
+same normalization, with lattice spacing and $\hbar$ equal to one.
+
+Use a basis of colour configurations $a\in\{0,1,2\}^{\Z/N\Z}$.
+Let $D_j$ be diagonal with entries $\mathbf1_{\{a_j=a_{j+1}\}}$
+and let $J_j$ be the three-by-three matrix of ones on site $j$
+tensored with the identity elsewhere. Equal exchange and transverse
+couplings of strength one give
+\begin{equation}\label{eq:ham}
+                  H_N=\sum_{j=0}^{N-1}(2I-3D_j-J_j).
+\end{equation}
+In clock notation $3D_j-I=Z_j Z_{j+1}^*+Z_j^* Z_{j+1}$ and
+$J_j-I=X_j+X_j^*$, where $X$ adds one to the colour and
+$Z|a\rangle=e^{2\pi i a/3}|a\rangle$. Write
+$E_{0,N}< E_{1,N}< E_{2,N}<\cdots$ for the distinct eigenvalues
+in increasing order whenever they exist.
+
+\begin{theorem}[Ground energy and first gap]\label{thm:chain}\leanmark{Lean}{thm:chain}
+The ground energy per site has a limit $e_\infty$. Through all
+positive integer lengths,
+\begin{equation}\label{eq:gap}
+ N(Ne_\infty-E_{0,N})\longrightarrow\frac{\pi\sqrt3}{5},
+ \qquad
+ N(E_{1,N}-E_{0,N})\longrightarrow\frac{2\pi\sqrt3}{5}.
+\end{equation}
+The ground state is simple. The first excited energy has multiplicity
+two for every $N\ge1$. Its two states have momentum zero
+and opposite nontrivial charges under simultaneous addition of a colour.
+\end{theorem}
+
+The asymptotic argument recovers this count once the lowest group is
+isolated. To obtain it at every size, we prove a result for arbitrary
+connected networks in \cref{thm:connected}. It applies even away
+from the critical ratio of couplings.
+
+For the velocity $v=3\sqrt3/2$ derived below, the two constants
+can be written as $\pi v c/6$ and $2\pi v x$ with
+\[
+                         c=4/5,\qquad x=2/15 .
+\]
+This is the finite-size meaning of central charge and spin dimension
+in this chapter. The spin dimension also appears in a correlation
+function and a real-time experiment. It is identified there from the
+matrix elements of the same Hamiltonian.
+
+\begin{corollary}[The next distinct level]\label{cor:second}\leanmark{Lean}{cor:second}
+For large enough $N$ the next energy $E_{2,N}$ is simple,
+neutral and of momentum zero, and
+\[
+   \frac{N(E_{2,N}-E_{0,N})}{2\pi v}\longrightarrow\frac45 .
+\]
+\end{corollary}
+
+Thus a frequency measurement that resolves the first two gaps from
+the ground state gives a limiting ratio of six. The full answer for
+fixed scaled energy and momentum is the character sum in
+\cref{thm:characters}. Its derivatives give a check on $c$
+independent of the ground-state subtraction. The heat capacity per
+site is asymptotic to $\pi c/(3v\beta)$ as the inverse temperature
+$\beta$ grows.
+
+\subsection{A spin experiment}\label{sec:experiment}
+
+Take a real function $F$ of one colour such that $\sum F=0$ and
+$\sum F^2=3$. Denote its value at site $j$ by the diagonal matrix
+$F_j$. In a field with wave number $p$, use the Gibbs state
+\[
+  D_p^{\rm field}=\sum_{j=0}^{L-1}\cos(pj)F_j,\qquad
+  \rho(h)=\frac{e^{-\beta(H_L-hD_p^{\rm field})}}
+                {\tr e^{-\beta(H_L-hD_p^{\rm field})}},\qquad
+  pL\in 2\pi\Z .
+\]
+Switch the field off at time zero. The response at the origin is
+\[
+ K_{\beta,L}(p,t)=\left.\frac{\dd}{\dd h}\right|_{h=0}
+       \tr\big[\rho(h)e^{itH_L}F_0 e^{-itH_L}\big].
+\]
+In particular $K_{\beta,L}(0,0)$ is the uniform static
+susceptibility per site. For $0<x<1$ write
+$B_x=\mathrm B(x/2,1-x)$ and define
+\begin{equation}\label{eq:reading}
+ F_x(\kappa,T)=\frac{2}{B_x^2}
+     \int_{|T|}^{\infty}\!\dd u\int_{-u}^{u}
+     \frac{\cos(\kappa r)\dd r}{[2(\cosh u-\cosh r)]^x} .
+\end{equation}
+
+\begin{theorem}[Spin response on rings and on the line]\label{thm:response}\leanmark{Lean}{thm:response}
+For $\beta>0$ and allowed $p$ the derivative exists and
+$K_{\beta,L}(p,0)>0$. Suppose that
+\[
+      \beta\to\infty,\quad \frac{L}{v\beta}\to\infty,\quad
+      \frac{p v\beta}{2\pi}\to\kappa,\quad
+      \frac{2\pi t}{\beta}\to T .
+\]
+Then
+\[
+        \frac{K_{\beta,L}(p,t)}{K_{\beta,L}(0,0)}
+                 \longrightarrow F_{2/15}(\kappa,T).
+\]
+At fixed $\beta>0$ the limit $K_{\beta,\infty}(p,t)$ exists as
+$L\to\infty$, independently of how the allowed wave numbers and
+times approach $p,t$. Its uniform static value is positive for all
+sufficiently large $\beta$. The same response limit holds with
+$L=\infty$ throughout.
+\end{theorem}
+
+There is no minimum rate of growth of $L/(v\beta)$. At any fixed
+$\kappa$, the loss of the limiting response at small positive $T$
+is asymptotic to a positive constant times $T^{26/15}$. At zero
+momentum the signal decreases from one to zero, with a tail
+proportional to $T e^{-2T/15}$. The corresponding exponential
+rate is $4\pi/(15\beta)$ in physical time. These last statements
+describe the function obtained after taking the scaling limit.
+A fixed finite ring can have recurrences.
+
+A second preparation acts on a single site. Its signal is smaller
+than the uniform response by a factor of order $1/(v\beta)$ near
+the source. We determine the entire scaled spatial profile, including
+coincident sites, in \cref{thm:point}. In particular the limit at
+a fixed scaled distance stays at its initial value until a signal
+travelling at speed $v$ can reach the detector.
+
+\paragraph{Scope.}
+We determine the static normalization in terms of a spin matrix
+element on a ring of circumference $\lfloor v\beta\rfloor$. We also prove that
+$\chi_{\rho\beta}/\chi_\beta\to\rho^{26/15}$ for each $\rho>0$
+in \cref{cor:susceptibility}.
+A separate question is an absolute law with a constant coefficient
+times $\beta^{26/15}$. We restrict the correlation calculation to a
+pair of spins. The four-spin function, higher correlations, and
+conformal invariance of the classical two-dimensional model would
+require further arguments. No continuum theory or result on
+planar critical exponents is assumed.
+
+\subsection{Relation to earlier calculations}
+
+\paragraph{Finite-size predictions.}
+For the ferromagnetic three-state ring, the spectrum predicted by
+Dasmahapatra, Kedem, McCoy and Melzer
+\cite[(1.5), (1.11)--(1.12)]{DKMM} contains a spin doublet with
+weights $(1/15,1/15)$ and a thermal field with weights $(2/5,2/5)$.
+Their velocity $3$ in (2.9) becomes $3\sqrt3/2$ after rescaling the
+Hamiltonian in (2.1). The passage from the dispersion at order one
+to gaps at order $1/N$ is essential. In the discussion following
+(2.12) they extend the dispersion to this order and use conformal
+dimensions from the transfer-matrix analysis of Kl\"umper and Pearce.
+The relation with the $D_4$ height model appears in Zhou and Pearce
+\cite[(5.40)--(5.43) and Section 6]{ZP}. With $h=6$ and fusion
+level $n=1$, their formulas give $c=4/5$ and, for $t=s=3$,
+weight $1/15$.
+
+The analytic questions behind such calculations are visible also
+in a related twisted six-vertex problem. Morin-Duchesne, Kl\"umper
+and Pearce \cite[Sections 2.1 and 2.3]{MDKP} specify the assumed
+strips of analyticity in Table~1 and take scaling limits of the
+auxiliary functions in (2.35)--(2.36). At $\lambda=\pi/6$ the
+principal-series formula (2.10) tends to $4/5$ as the twist angle
+$\gamma$ increases to $\lambda$. This endpoint lies outside the
+stated open twist interval. Here the control of zeros and of
+the spectrum at order $1/N$ is obtained directly on the periodic
+Potts ring.
+
+\paragraph{Rigorous estimates for related transfer matrices.}
+Duminil-Copin, Kozlowski, Krachun, Manolescu and Tikhonovskaia
+\cite[Theorems 1, 2 and 22]{DCKMT} determine the six-vertex bulk
+free energy and estimate the change in free energy per site as
+the arrow density approaches $1/2$. In the regime of their (66),
+writing $n=N/2-k$ gives a quadratic term of order $k^2/N^2$
+with an additive error $O(1/(kN))$ at fixed anisotropy.
+For a fixed admissible $k$ this error is larger than the
+$N^{-2}$ scale of the Casimir term per site. The first version of
+Duminil-Copin, Kozlowski, Krachun, Manolescu and Oulamara
+\cite[Proposition 2.5 and Theorem 2.7]{DCKMOone}
+relates cylinder events to ratios between arrow sectors.
+Their revised proof of rotational invariance uses the star--triangle
+transformation \cite[p.~3]{DCKMOtwo}. A different spectral limit,
+for the six-vertex height field, is developed by Duminil-Copin,
+Kozlowski, Lammers and Manolescu
+\cite[Remark 3.1 and Theorems 4.12 and 4.15]{DCKLM}.
+
+In the latter calculation the cylinder measure describes the
+contribution of a range of eigenvalues to a height correlation.
+Here the quantities to be resolved include the individual lowest
+levels and their spin matrix elements. The values of $c$ and $x$,
+the multiplicities in the character sum and the conformal shape
+are predictions with a long history. Our contribution is a
+derivation from the matrices in \eqref{eq:ham}, including control
+of the limits in which these quantities are measured.
+
+\subsection{Method and range of the results}
+
+Why should the coefficient of $N^{-1}$ be accessible without knowing
+the roots of the Bethe equations? The derivative of a row at one end
+of its angle interval is the Hamiltonian, while its value at the
+other end records a translation. Pulling out a scalar function of the
+angle leaves an almost contractive family in a strip. Its error on
+the edge has an explicit bound, small even after differentiation
+at the physical endpoint. A low energy at the endpoint then forces
+nonvanishing on an interior rectangle. As the energy decreases the
+region expands, and only one angular harmonic matters at leading
+order. This part, through \cref{thm:ring}, works for two, three
+and four colours.
+
+For three colours, the row relations close on a small number of
+auxiliary functions. There are two issues with treating logarithms
+of these functions as analytic on prescribed strips. A zero could
+contribute to the leading correction, and an omitted eigenvalue could
+be the lowest in its sector. We take all the eigenvalues from the
+outset. On bounded sets the transfer estimate gives compactness,
+and the fusion identities determine a finite set of possible limits.
+Between such a set and infinity we use a dilogarithm identity modulo
+a period. A change of branches is then harmless. The resulting
+congruences are strong enough to determine the vacuum coefficient
+and leave only isolated possibilities for the first gap
+(\cref{sec:charged}).
+
+To count the states we compute one trace with the two sides of a
+rectangle exchanged. A necessary preliminary is a gap estimate
+\emph{before} taking the trace. In \cref{sec:colour-gap} we prove
+that a spin sees the first excitation on any finite ferromagnetic
+network. Thus it suffices to exclude near-vacuum levels in a charged
+sector. With that exclusion the contributions of all excited states
+contract when the rectangle is lengthened. Alternating its directions
+gives a bound uniform in the size of the Hilbert space. In
+\cref{sec:twoshapes} we use just two aspect ratios to count the
+first group. Tilted rectangles yield the full spectrum in
+\cref{sec:partition}. Only the three-state calculation uses the
+specific offsets in \eqref{eq:twofamilies}. We have no general
+identification of those offsets for other representations of the
+fusion relations.
+
+Finally, knowing the energy of a doublet and that a spin has a
+nonzero matrix element to it at each size still permits the
+doublet to become invisible in a normalized response.
+In \cref{sec:spin-square,sec:spin-contact} we put two marks in
+a rectangle. Their positions can be varied even as the two
+marks approach one another. Comparing positive sums in the two
+directions now bounds the doublet weight from below relative to
+the mean spin pair. In \cref{sec:finite-quench} we use this
+relative bound to control a thermodynamic limit taken simultaneously
+with a low-temperature limit. The last passage from equilibrium
+harmonics to real time works for any positive spectral measure.
+
+\paragraph{Inputs.}
+The proof uses finite-dimensional spectral theory, elementary
+properties of ferromagnetic graph weights proved below, complex
+analysis and Fourier analysis. All the model-specific calculations
+are given here. The references describe related work. The independent
+Lean statements and the scope of the formal proofs are described in
+\cref{sec:formal}.
+
+\section{The transfer on a finite ring}\label{sec:row}
+
+\input{chain/transfer.tex}
+
+\input{chain/strip.tex}
+
+\input{chain/fusion.tex}
+
+\input{chain/network.tex}
+
+\input{chain/strict.tex}
+
+\input{chain/neutral.tex}
+
+\input{chain/planar.tex}
+
+\subsection{Notation for the two periods}
+
+For the three-state ring write
+\[
+ r_\chi=\frac{N(E_\chi-Ne_\infty)}{v},\quad P_\chi=Np,\qquad
+ Z_N^+(a,w)=\sum_\chi e^{-a(r_\chi\cosh(\pi w)+P_\chi\sinh(\pi w))}.
+\]
+The quantity $r_\chi$ can be negative since the bulk energy has
+been subtracted. The exchange in \eqref{eq:plusexchange} means that
+for some $Y>0$, whenever $M/N\to a>0$ and $|w|\le Y$, the
+difference $Z_N^+(a,w)-Z_M^+(1/a,-w)$ tends to zero.
+
+\input{chain/exchange.tex}
+
+\begin{proof}[Proof of \cref{thm:chain}]
+The ground coefficient is \eqref{eq:casimir}. By \cref{thm:threeheat}
+the lowest excited rate tends to $2\pi/15$, while the vacuum rate
+tends to $-2\pi/15$. Their difference times $v$ gives the second
+limit in \eqref{eq:gap}. The eventual multiplicity also follows
+from the two rectangles. For every length the positive bonds
+connect the ring, so \cref{thm:connected} gives the multiplicity
+and the two charges even at small sizes.
+\end{proof}
+
+\input{chain/spectrum.tex}
+
+\begin{proof}[Proof of \cref{cor:second}]
+By \cref{thm:threeheat} there are exactly two states in the first
+excited group. The next possible scaled energy in
+\eqref{eq:twofamilies} is $4/5$, below the first positive integer.
+It occurs once by \cref{cor:odd}. The two chiral offsets are
+both $2/5$, so $l_N=0$ eventually by integrality.
+\end{proof}
+
+\input{chain/spatial.tex}
+
+\input{chain/spin.tex}
+
+\input{chain/contact.tex}
+
+\input{chain/strength.tex}
+
+\section{Application to spin release}\label{sec:finite-quench}
+
+We return to the experiment in \cref{sec:experiment}, abbreviating
+$D_p^{\rm field}$ to $D_p$. We compare the response on a long
+ring with one matrix element on a shorter ring. Let $x=2/15$ and
+$I_x=\sin(\pi x) B_x^2$. On a ring of $M$ sites let $\Pi_{1,M}$
+be the projection onto the first excited space. Put
+\begin{equation}\label{eq:spin-doublet}
+ W_M=\|\Pi_{1,M}F_0\Omega_M\|^2,\qquad
+ {\cal S}_\beta=\beta M W_M\,I_x/(2\pi)^2,\qquad
+ M=\max(1,\lfloor v\beta\rfloor).
+\end{equation}
+
+\begin{theorem}[Normalization and time scales]\label{thm:joint-release}\leanmark{Lean}{thm:joint-release}
+In the limits of \cref{thm:response}, on finite rings and on the line,
+\begin{equation}\label{eq:joint-release}
+ \frac{K_{\beta,L}(0,0)}{{\cal S}_\beta}\longrightarrow 1,\qquad
+ \frac{K_{\beta,L}(p,t)}{K_{\beta,L}(0,0)}
+                          \longrightarrow F_x(\kappa,T).
+\end{equation}
+The second convergence is locally uniform in $\kappa,T$ with
+$p=2\pi\lfloor\kappa L/(v\beta)\rfloor/L$ on rings and
+$p=2\pi\kappa/(v\beta)$ on the line, and $t=\beta T/(2\pi)$.
+For every $0<d<1$ the first nonnegative scaled time when the
+uniform response reaches $1-d$ times its initial value exists
+eventually and tends to the unique positive root of $F_x(0,T)=1-d$.
+\end{theorem}
+
+\subsection{Observable time scales}\label{sec:fields}
+
+\input{chain/ages.tex}
+
+For example, for a sufficiently small but fixed nonzero
+$\kappa$, the late response changes sign even though at $\kappa=0$
+it never does. The crossover between the two behaviours is at
+scaled times of order $1/|\kappa|$.
+
+\input{chain/release.tex}
+
+\begin{proof}[Conclusion of the proof of \cref{thm:response}]
+To see strict positivity at release directly, the ordered
+spectral weights in \eqref{eq:physical-kubo} can vanish all at
+once only if $D_p=0$. But changing the colour at the origin
+changes its value by the difference of the spin values at the two
+colours. This difference can be chosen nonzero by the normalization
+of $F$. Positivity on the line at low temperature follows from
+\eqref{eq:joint-release} and $W_M>0$. The latter holds by
+\cref{thm:colour-gap} and translation invariance on the doublet.
+The limiting statements follow from the argument just given.
+\end{proof}
+
+\begin{corollary}[Comparison at different temperatures]\label{cor:susceptibility}\leanmark{Lean}{cor:susceptibility}
+Let $\beta\to\infty$, $b/\beta\to\rho>0$. Use the same spin
+normalization in both experiments. Take the line or a ring in each
+experiment independently, with $L/(vb)\to\infty$ and
+$L'/(v\beta)\to\infty$ whenever the corresponding ring is finite.
+If $p v b/(2\pi)\to\kappa$ and $2\pi t/b\to T$, with allowed
+momenta on a finite ring, then
+\[
+       \frac{K_{b,L}(p,t)}{K_{\beta,L'}(0,0)}
+             \longrightarrow \rho^{26/15}F_{2/15}(\kappa,T).
+\]
+In particular, for $\chi_\beta=K_{\beta,\infty}(0,0)$ one has
+$\chi_b/\chi_\beta\to\rho^{26/15}$.
+\end{corollary}
+\begin{proof}
+Let $m=\lfloor vb\rfloor$, $M=\lfloor v\beta\rfloor$.
+Then $m/M\to\rho$. By \cref{thm:mass-regular},
+\[
+ \frac{{\cal S}_b}{{\cal S}_\beta}
+     =\frac b\beta\frac mM\frac{W_m}{W_M}
+              \longrightarrow\rho^{2-4/15}.
+\]
+Now use \eqref{eq:joint-release} at both temperatures. The
+special case follows from $F_{2/15}(0,0)=1$.
+\end{proof}
+
+\input{chain/local.tex}
+
+\input{chain/weak.tex}
+
+\input{chain/line.tex}
+
+\input{chain/tilt.tex}
+
+\ifdefined\fullvolume
+\section{From a spin response to several measurements}
+
+The normalization in \eqref{eq:spin-doublet} separates two
+questions. First, how can we determine the products of
+matrix elements that occur when several spins are measured?
+An insertion between two excited states involves phases
+that are absent in the spectral weights of a pair. In
+\hyperref[chap:classical-potts]{Chapter~C} we use locality
+and the energy density to relate those products and
+determine the \hyperref[C:thm:full]{spin
+correlations on a cylinder}. In particular the ratio of
+the three-spin measurement to the square root of the product
+of its three pairs has an explicit limit.
+
+Second, the comparison at fixed ratios in
+\cref{cor:susceptibility} allows a slowly varying factor
+in $W_M$. The
+\hyperref[A:cor:magnetic-mass]{absolute
+limit of $M^{4/15}W_M$} in Chapter~A uses further information
+about the effect of a boundary and the accuracy of the
+ring offsets. With these additional inputs the susceptibility
+has a pure power equivalent. An open problem is to derive
+this equivalent using only homogeneous ring estimates.
+For the classical model it also remains to treat general
+domains with prescribed boundary conditions.
+
+\else
+\section{Which energies can a change of boundary condition measure?}
+
+A thermal experiment probes the spectrum through its spin weights.
+There is another way of isolating the lowest charged energy that
+requires no estimate of those weights. Change a single bond on
+the ring so that its two colours prefer to differ by one.
+The least energy with that boundary condition is exactly $E_1$
+for the periodic ring. The
+\hyperref[Y:cor:twisted]{comparison in Chapter Y} works for any
+integer $q\ge2$ and every positive size. It gives access to the
+four-colour energies, where the three-state fusion calculation
+does not apply. It also identifies the exponentially small
+frequency at which the ordered states mix with the disordered
+state above four colours.
+\fi
+
+\appendix
+
+\input{chain/selection.tex}
+
+\input{chain/dilation.tex}
+
+\section{Formal statements}\label{sec:formal}
+
+The files \texttt{Quench/Headline/Defs.lean} and
+\texttt{Quench/Headline/Main.lean} give the definitions and the
+theorems in terms of finite matrices, derivatives and limits.
+In the separate directory \texttt{ComparatorChallenges}, each
+question imports only Mathlib. A local check compares its definitions
+and theorem type with those of the proved version and collects
+the axioms of the solution. The proof library permits only
+propositional extensionality, classical choice and quotient soundness.
+
+% BEGIN LEAN TABLE
+In the margin, \textsf{Lean} links to a proof of the stated result
+and \textsf{(Lean)} to a partial result. For each partial result
+we specify what is checked. Names omit the prefix \texttt{Quench.}
+A dash indicates a statement for which this table gives no Lean proof.
+
+\begin{longtable}{@{}p{.22\textwidth}p{.12\textwidth}>{\raggedright\arraybackslash}p{.59\textwidth}@{}}
+\toprule
+Statement & Scope & Lean declarations\\
+\midrule
+\endfirsthead
+\toprule
+Statement & Scope & Lean declarations\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\hypertarget{lean:thm:chain}{\cref{thm:chain}} & Full & \ld{Headline.\allowbreak energy{\char95}\allowbreak levels} \\
+ &  & \ld{Headline.\allowbreak ground{\char95}\allowbreak energy} \\
+ &  & \ld{Headline.\allowbreak gap} \\
+ &  & \ld{Headline.\allowbreak multiplicity} \\
+ &  & \ld{FK.\allowbreak Network.\allowbreak Fourier.\allowbreak charged{\char95}\allowbreak symmetry} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak spin{\char95}\allowbreak gap} \\
+\addlinespace[3pt]
+\hypertarget{lean:cor:second}{\cref{cor:second}} & Full & \ld{Headline.\allowbreak second{\char95}\allowbreak energy} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Second.\allowbreak first{\char95}\allowbreak neutral} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Second.\allowbreak ratio} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:response}{\cref{thm:response}} & Full & \ld{Headline.\allowbreak linear{\char95}\allowbreak response} \\
+ &  & \ld{Headline.\allowbreak joint{\char95}\allowbreak quench} \\
+ &  & \ld{Headline.\allowbreak line{\char95}\allowbreak quench} \\
+ &  & \ld{Headline.\allowbreak curve{\char95}\allowbreak asymptotics} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:ring}{\cref{thm:ring}} & Full & \ld{Potts.\allowbreak ring{\char95}\allowbreak operator} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:invert}{\cref{lem:invert}} & Full & \ld{Potts.\allowbreak Inversion.\allowbreak strip{\char95}\allowbreak inversion} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:bulk}{\cref{lem:bulk}} & Full & \ld{Potts.\allowbreak Pressure.\allowbreak matches} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:charged}{\cref{thm:charged}} & Full & \ld{Potts.\allowbreak Three.\allowbreak ground{\char95}\allowbreak energy} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Spectral.\allowbreak tower} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Spectral.\allowbreak uniform{\char95}\allowbreak joint} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:fusion}{\cref{lem:fusion}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Spectral.\allowbreak Level.\allowbreak z{\char95}\allowbreak bound} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:plateau}{\cref{lem:plateau}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Spectral.\allowbreak plateau} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:constant}{\cref{lem:constant}} & Partial & \ld{Potts.\allowbreak Three.\allowbreak Spectral.\allowbreak Level.\allowbreak constant} \\
+\multicolumn{3}{@{}p{.98\textwidth}@{}}{\small The invariant of the physical equations has a constant value modulo the period using an endpoint primitive. Short segments without zeros are evaluated by ordinary integration. This formulation avoids the choice of arbitrary detours in the paper.}\\
+\addlinespace[3pt]
+\hypertarget{lean:thm:colour-gap}{\cref{thm:colour-gap}} & Full & \ld{FK.\allowbreak Network.\allowbreak Ground.\allowbreak first{\char95}\allowbreak exists} \\
+ &  & \ld{FK.\allowbreak Network.\allowbreak Fourier.\allowbreak collective{\char95}\allowbreak visible} \\
+ &  & \ld{FK.\allowbreak Network.\allowbreak Fourier.\allowbreak character{\char95}\allowbreak at{\char95}\allowbreak first} \\
+ &  & \ld{FK.\allowbreak Network.\allowbreak Fourier.\allowbreak multiplicity{\char95}\allowbreak lower} \\
+ &  & \ld{Potts.\allowbreak Vacuum.\allowbreak first{\char95}\allowbreak charge} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:block-mixing}{\cref{lem:block-mixing}} & Full & \ld{FK.\allowbreak Model.\allowbreak spin{\char95}\allowbreak mixing} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:connected}{\cref{thm:connected}} & Full & \ld{Headline.\allowbreak network{\char95}\allowbreak spectrum} \\
+ &  & \ld{FK.\allowbreak Network.\allowbreak Fourier.\allowbreak Lowest.\allowbreak level} \\
+ &  & \ld{FK.\allowbreak Network.\allowbreak Fourier.\allowbreak charge{\char95}\allowbreak line} \\
+ &  & \ld{FK.\allowbreak Network.\allowbreak Fourier.\allowbreak charged{\char95}\allowbreak symmetry} \\
+ &  & \ld{FK.\allowbreak Network.\allowbreak Fourier.\allowbreak Lowest.\allowbreak visible} \\
+ &  & \ld{FK.\allowbreak Network.\allowbreak Fourier.\allowbreak readout{\char95}\allowbreak bijective} \\
+\addlinespace[3pt]
+\hypertarget{lean:cor:neutral-rate}{\cref{cor:neutral-rate}} & Full & \ld{FK.\allowbreak Network.\allowbreak Ground.\allowbreak First.\allowbreak separation} \\
+ &  & \ld{FK.\allowbreak Network.\allowbreak Fourier.\allowbreak separation} \\
+ &  & \ld{Headline.\allowbreak network{\char95}\allowbreak spectrum} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:strict-block}{\cref{lem:strict-block}} & Full & \ld{FK.\allowbreak Slices.\allowbreak neutral{\char95}\allowbreak mixing} \\
+ &  & \ld{FK.\allowbreak Slices.\allowbreak strict{\char95}\allowbreak block} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:neutral-network}{\cref{thm:neutral-network}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:partition-rates}{\cref{lem:partition-rates}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:planar-gap}{\cref{thm:planar-gap}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:both-colours}{\cref{lem:both-colours}} & --- &  \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:threeheat}{\cref{thm:threeheat}} & Full & \ld{Potts.\allowbreak Three.\allowbreak thermal{\char95}\allowbreak bound} \\
+ &  & \ld{Potts.\allowbreak TorusBound.\allowbreak exchange{\char95}\allowbreak all} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak only{\char95}\allowbreak two} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak first{\char95}\allowbreak limit} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:characters}{\cref{thm:characters}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Modular.\allowbreak characters} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Modular.\allowbreak neutral{\char95}\allowbreak limit} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Modular.\allowbreak charge{\char95}\allowbreak limit} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Modular.\allowbreak partition{\char95}\allowbreak identity} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Modular.\allowbreak stable{\char95}\allowbreak descendants} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Modular.\allowbreak small{\char95}\allowbreak windows} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Modular.\allowbreak coefficient{\char95}\allowbreak label} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:algebra}{\cref{lem:algebra}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Modular.\allowbreak matrix{\char95}\allowbreak algebra} \\
+\addlinespace[3pt]
+\hypertarget{lean:cor:specific}{\cref{cor:specific}} & Partial & \ld{Potts.\allowbreak Three.\allowbreak pressure{\char95}\allowbreak scaled} \\
+\multicolumn{3}{@{}p{.98\textwidth}@{}}{\small The pressure coefficient in the case k = 0. Derivatives of the limiting pressure are separate.}\\
+\addlinespace[3pt]
+\hypertarget{lean:cor:odd}{\cref{cor:odd}} & Full & \ld{Potts.\allowbreak Three.\allowbreak scaled{\char95}\allowbreak gap} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak multiplicity} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Second.\allowbreak gap} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Second.\allowbreak first{\char95}\allowbreak neutral} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Second.\allowbreak neutral} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Second.\allowbreak identified} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak heat{\char95}\allowbreak lead} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:spatial-test}{\cref{thm:spatial-test}} & Full & \ld{Potts.\allowbreak Spatial.\allowbreak ratio{\char95}\allowbreak tendsto} \\
+ &  & \ld{Potts.\allowbreak Spatial.\allowbreak line{\char95}\allowbreak error} \\
+ &  & \ld{Potts.\allowbreak Spatial.\allowbreak line{\char95}\allowbreak decay} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:spin-scale}{\cref{thm:spin-scale}} & Partial & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak all{\char95}\allowbreak scales} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak HasTable.\allowbreak wave{\char95}\allowbreak limit} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak primary{\char95}\allowbreak lower} \\
+\multicolumn{3}{@{}p{.98\textwidth}@{}}{\small The scale comparison and the wave limit at positive separation. The lower estimate is relative to the square mean. The integrated sampling used in the response is proved harmonic by harmonic.}\\
+\addlinespace[3pt]
+\hypertarget{lean:thm:spin-slit}{\cref{thm:spin-slit}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Slit.\allowbreak Chart.\allowbreak weighted} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Slit.\allowbreak Chart.\allowbreak boundary} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:spin-seam}{\cref{lem:spin-seam}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Slit.\allowbreak Chart.\allowbreak horizontal{\char95}\allowbreak sum} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Slit.\allowbreak Chart.\allowbreak vertical{\char95}\allowbreak sum} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:spin-point}{\cref{lem:spin-point}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak point{\char95}\allowbreak decay} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:spin-window}{\cref{lem:spin-window}} & Partial & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak Reference.\allowbreak square{\char95}\allowbreak upper} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak block{\char95}\allowbreak table{\char95}\allowbreak lower} \\
+\multicolumn{3}{@{}p{.98\textwidth}@{}}{\small The spectral upper and lower estimates are used with a finite set of modes and a reference scale. The proof of the uniform comparison proceeds through those estimates.}\\
+\addlinespace[3pt]
+\hypertarget{lean:lem:spin-numbers}{\cref{lem:spin-numbers}} & Full & \ld{Potts.\allowbreak Contact.\allowbreak vacuum} \\
+ &  & \ld{Potts.\allowbreak Contact.\allowbreak first} \\
+ &  & \ld{Potts.\allowbreak Contact.\allowbreak high} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:mass-regular}{\cref{thm:mass-regular}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak doublet{\char95}\allowbreak regular} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak potter{\char95}\allowbreak upper} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak potter{\char95}\allowbreak lower} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:joint-release}{\cref{thm:joint-release}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak finite{\char95}\allowbreak static} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak susceptibility{\char95}\allowbreak limit} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak grid{\char95}\allowbreak curve} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak line{\char95}\allowbreak compact} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak joint{\char95}\allowbreak passage} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak line{\char95}\allowbreak passage} \\
+\addlinespace[3pt]
+\hypertarget{lean:prop:thermalages}{\cref{prop:thermalages}} & Full & \ld{Thermal.\allowbreak profile{\char95}\allowbreak onset} \\
+ &  & \ld{Thermal.\allowbreak profile{\char95}\allowbreak late{\char95}\allowbreak scale} \\
+ &  & \ld{Thermal.\allowbreak profile{\char95}\allowbreak early} \\
+\addlinespace[3pt]
+\hypertarget{lean:prop:thermalwaves}{\cref{prop:thermalwaves}} & Full & \ld{Thermal.\allowbreak profile{\char95}\allowbreak late{\char95}\allowbreak uniform} \\
+ &  & \ld{Thermal.\allowbreak oscillation{\char95}\allowbreak amplitude} \\
+ &  & \ld{Thermal.\allowbreak profile{\char95}\allowbreak oscillation} \\
+\addlinespace[3pt]
+\hypertarget{lean:prop:scaled-criterion}{\cref{prop:scaled-criterion}} & Full & \ld{Thermal.\allowbreak scaled{\char95}\allowbreak criterion} \\
+\addlinespace[3pt]
+\hypertarget{lean:cor:susceptibility}{\cref{cor:susceptibility}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak different{\char95}\allowbreak scales} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak joint{\char95}\allowbreak scale} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak line{\char95}\allowbreak scale} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak susceptibility{\char95}\allowbreak regular} \\
+ &  & \ld{Headline.\allowbreak susceptibility} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:point}{\cref{thm:point}} & Full & \ld{Headline.\allowbreak point{\char95}\allowbreak quench} \\
+ &  & \ld{Headline.\allowbreak point{\char95}\allowbreak uniform} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak ShortSquare.\allowbreak contact} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak spot{\char95}\allowbreak norm} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:square-tail}{\cref{lem:square-tail}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak square{\char95}\allowbreak exponential} \\
+ &  & \ld{Potts.\allowbreak SpinTorus.\allowbreak moment{\char95}\allowbreak improve} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:thermal-column}{\cref{lem:thermal-column}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak point{\char95}\allowbreak exponential} \\
+\addlinespace[3pt]
+\hypertarget{lean:prop:spot-ring}{\cref{prop:spot-ring}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak spatial{\char95}\allowbreak uniform} \\
+\addlinespace[3pt]
+\hypertarget{lean:prop:weak-ring}{\cref{prop:weak-ring}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak weak{\char95}\allowbreak control} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak weak{\char95}\allowbreak uniform} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak weak{\char95}\allowbreak vague{\char95}\allowbreak quench} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak weak{\char95}\allowbreak point{\char95}\allowbreak quench} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak weak{\char95}\allowbreak profile{\char95}\allowbreak quench} \\
+\addlinespace[3pt]
+\hypertarget{lean:prop:summable-line}{\cref{prop:summable-line}} & Full & \ld{Potts.\allowbreak Kubo.\allowbreak lineSpatial{\char95}\allowbreak limit} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak line{\char95}\allowbreak weak{\char95}\allowbreak vague} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak line{\char95}\allowbreak weak{\char95}\allowbreak profile} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak line{\char95}\allowbreak weak{\char95}\allowbreak point} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:weak-bulk}{\cref{thm:weak-bulk}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak bulk{\char95}\allowbreak cut} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak bulk{\char95}\allowbreak truncate} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak bulk{\char95}\allowbreak weak{\char95}\allowbreak uniform} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak bulk{\char95}\allowbreak line{\char95}\allowbreak uniform} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak bulk{\char95}\allowbreak limit} \\
+\addlinespace[3pt]
+\hypertarget{lean:thm:offsetnew}{\cref{thm:offsetnew}} & Full & \ld{Tower.\allowbreak locality{\char95}\allowbreak rigidity} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:offsetinter}{\cref{lem:offsetinter}} & Partial & \ld{Tower.\allowbreak Locality.\allowbreak compatible} \\
+\multicolumn{3}{@{}p{.98\textwidth}@{}}{\small The identities are obtained in tested form, sufficient for the rigidity theorem.}\\
+\addlinespace[3pt]
+\hypertarget{lean:lem:offsetmoment}{\cref{lem:offsetmoment}} & Partial & \ld{Tower.\allowbreak Offsets.\allowbreak bootstrap} \\
+\multicolumn{3}{@{}p{.98\textwidth}@{}}{\small The gain of a positive moment from the commutation relation and the finite weighted tests.}\\
+\addlinespace[3pt]
+\hypertarget{lean:thm:central}{\cref{thm:central}} & Full & \ld{Potts.\allowbreak FourPhase.\allowbreak Central.\allowbreak translation} \\
+\addlinespace[3pt]
+\hypertarget{lean:lem:const}{\cref{lem:const}} & Full & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak Dilation.\allowbreak Annuli.\allowbreak constant} \\
+ &  & \ld{Potts.\allowbreak Three.\allowbreak Magnetic.\allowbreak Dilation.\allowbreak real{\char95}\allowbreak rigid} \\
+\addlinespace[3pt]
+\end{longtable}
+% END LEAN TABLE
+
+\begin{thebibliography}{99}
+\bibitem{DKMM} S.~Dasmahapatra, R.~Kedem, B.~M.~McCoy and E.~Melzer,
+\emph{Virasoro characters from Bethe equations for the critical
+ferromagnetic three-state Potts model},
+\href{https://arxiv.org/abs/hep-th/9304150v1}{arXiv:hep-th/9304150v1}.
+
+\bibitem{ZP} Y.-K.~Zhou and P.~A.~Pearce,
+\emph{Fusion of $A$--$D$--$E$ lattice models},
+\href{https://arxiv.org/abs/hep-th/9405019v1}{arXiv:hep-th/9405019v1}.
+
+\bibitem{MDKP} A.~Morin-Duchesne, A.~Kl\"umper and P.~A.~Pearce,
+\emph{Groundstate finite-size corrections and dilogarithm identities
+for the twisted $A_1^{(1)}$, $A_2^{(1)}$ and $A_2^{(2)}$ models},
+\href{https://arxiv.org/abs/2006.08233v2}{arXiv:2006.08233v2}.
+
+\bibitem{DCKMT} H.~Duminil-Copin, K.~Kozlowski, D.~Krachun,
+I.~Manolescu and T.~Tikhonovskaia,
+\emph{On the six-vertex model's free energy},
+\href{https://arxiv.org/abs/2012.11675v2}{arXiv:2012.11675v2}.
+
+\bibitem{DCKMOone} H.~Duminil-Copin, K.~Kozlowski, D.~Krachun,
+I.~Manolescu and M.~Oulamara, \emph{Rotational invariance in critical
+planar lattice models},
+\href{https://arxiv.org/abs/2012.11672v1}{arXiv:2012.11672v1}.
+
+\bibitem{DCKMOtwo} H.~Duminil-Copin, K.~Kozlowski, D.~Krachun,
+I.~Manolescu and M.~Oulamara, \emph{Rotational invariance in critical
+planar lattice models},
+\href{https://arxiv.org/abs/2012.11672v2}{arXiv:2012.11672v2}.
+
+\bibitem{DCKLM} H.~Duminil-Copin, K.~Kozlowski, P.~Lammers
+and I.~Manolescu, \emph{Gaussian free field convergence of the
+six-vertex model with $-1\le\Delta\le-1/2$},
+\href{https://arxiv.org/abs/2603.06268v1}{arXiv:2603.06268v1}.
+
+\end{thebibliography}

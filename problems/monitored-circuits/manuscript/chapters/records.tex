@@ -1,0 +1,1776 @@
+\chapter{What can be learned from a few outcomes?}\label{sec:ce}
+
+The reference state depends on the whole record. How much can
+we infer from a smaller statistic, such as the number of paths
+or correlations among a few outcomes? We return to the ring of
+\cref{def:block-circuit} with the qubit of \cref{def:ref-entropy}.
+The following examples isolate four ways that partial information
+can be misleading.
+\begin{enumerate}[label=(\roman*)]
+\item (\cref{sec:ce:sqrtp}) For $\alpha>3$, $G\in[L/3,L]$ gates per layer and $L\ge L_0(p)$, at every depth, the input Paulis
+whose value can be read off from parities of at most $K$ recorded outcomes
+span, in expectation, a space of dimension at most $C_{\alpha,K}\sqrt p\,L$
+(\cref{thm:ce:sqrtp}); nevertheless the full record purifies the reference
+at every fixed $L$ (\cref{prop:ce:full-record}).
+\item (\cref{sec:ce:collision}) The two-copy (collision) proxy for the
+half-ring entanglement entropy, averaged over the labels of the gates that
+cross the cut at a fixed half-history (the geometry and the other labels),
+can exceed the Born-averaged von Neumann entropy by an amount proportional to
+the number of crossing gates, already at depth two (\cref{thm:ce:collision}).
+\item (\cref{sec:ce:crossings}) A spacetime geometry with the maximal number of
+disjoint input-to-output paths at every depth is compatible with every value
+of the purification time (\cref{thm:ce:crossings}); the absence of such paths forces purity
+(\cref{lem:ce:cut}).
+\item (\cref{sec:ce:joint}) Two recorded outcomes can each be exactly
+independent of the input and of the reference while their parity reveals a
+logical Pauli; this occurs at positive density at depth two
+(\cref{thm:ce:joint}).
+\end{enumerate}
+All four results concern the Clifford circuit, for which the record admits
+the exact linear-algebraic description of \cref{sec:ce:prelim}.
+
+\paragraph{Standing conventions.} Unless said otherwise the circuit is the
+Clifford circuit of \cref{def:block-circuit} on the ring $\Z_L=\{0,\dots,L-1\}$
+of $L\ge4$ qubits, with $G$ gates per layer and $m=\lfloor pL\rfloor$ measured
+sites per layer, $0<p<1$. Layer $\tau\ge1$ consists of its $G$ gates (in
+their order) followed by the measurement of its batch $M_\tau$; ``depth $t$''
+means just after the measurement of layer $t$. The \emph{geometry} of a
+realization is the list of ordered gate pairs and batches; its \emph{labels}
+are the Clifford unitaries of the gates. A uniform two-qubit Clifford is
+uniform on the two-qubit Clifford group modulo phases, which we denote
+$\mathcal C_2$ (a finite group); in particular every prescribed element of
+$\mathcal C_2$ occurs as the label of a given gate with probability
+$1/|\mathcal C_2|>0$. A pair $\{x,x+r\}$ has
+\emph{distance} $r\in\{1,\dots,\lfloor L/2\rfloor\}$ and $\pi_r:=\Pr(\text{a
+gate has distance }r)=r^{-\alpha}/Z_L$, $Z_L=\sum_{r\le L/2}r^{-\alpha}\ge1$.
+Entropies are in bits. Constants $C,c$ carry as subscripts every parameter they
+depend on; $C_0,c_0,C_1$ below depend only on $\alpha$.
+
+\section{Records of Clifford circuits}\label{sec:ce:prelim}
+
+\paragraph{Pauli labels.} A Hermitian Pauli operator
+$P=\pm P_0\otimes\cdots\otimes P_{L-1}$, $P_x\in\{I,X,Y,Z\}$, has the unsigned
+label $\ell(P)\in\F_2^{2L}=\bigoplus_{x\in\Z_L}\F_2^2$, where $I,X,Z,Y$ at site
+$x$ are labelled $(0,0),(1,0),(0,1),(1,1)$. For labels $u,v$ the symplectic form
+$[u,v]=\sum_x(u_x^{\mathrm X}v_x^{\mathrm Z}+u_x^{\mathrm Z}v_x^{\mathrm X})\in\F_2$
+vanishes iff the operators commute. Write $\mathbf x_x=\ell(X_x)$,
+$\mathbf z_x=\ell(Z_x)$ and $\operatorname{supp}u=\{x:u_x\ne0\}$; thus
+$[u,\mathbf z_x]=1$ iff $u_x\in\{\ell(X),\ell(Y)\}$. For a subspace $B$,
+$B^\perp=\{u:[u,b]=0\ \forall b\in B\}$, and $B$ is isotropic if
+$B\subseteq B^\perp$. A Clifford unitary $W$ induces a symplectic linear map
+$W_\sharp$ with $W_\sharp\ell(P)=\ell(WPW^\dagger)$, and $(WW')_\sharp=W_\sharp
+W'_\sharp$. ($W_\sharp$ is well defined and linear because $WPW^\dagger$ is
+again a Hermitian Pauli and $\ell(PQ)=\ell(P)+\ell(Q)$; it preserves
+$[\cdot,\cdot]$ because conjugation preserves commutation.) A
+\emph{symplectic basis} of $\F_2^{2n}$ is a list
+$(e_1,f_1,\dots,e_n,f_n)$ with $[e_i,f_i]=1$ and all other pairings $0$; the
+standard one is $(\mathbf x_0,\mathbf z_0,\dots,\mathbf x_{n-1},\mathbf
+z_{n-1})$. A linear map is in $\mathrm{Sp}(2n,\F_2)$ iff it maps the standard
+symplectic basis to a symplectic basis, and it is determined by that image;
+so $\mathrm{Sp}(2n,\F_2)$ is in bijection with the set of symplectic bases.
+
+\begin{lemma}[Symplectic action of Clifford gates]\label{lem:ce:clifford}
+Let $n\ge1$ and let $\mathcal C_n$ be the $n$-qubit Clifford group modulo
+phases.
+\begin{enumerate}[label=(\alph*)]
+\item $W\mapsto W_\sharp$ is a homomorphism from $\mathcal C_n$
+\emph{onto} $\mathrm{Sp}(2n,\F_2)$. If $W$ is uniform on $\mathcal C_n$, then
+$W_\sharp$ is uniform on $\mathrm{Sp}(2n,\F_2)$, and so is $(W^{-1})_\sharp$.
+\item $|\mathrm{Sp}(4,\F_2)|=15\cdot8\cdot3\cdot2=720$.
+\item For $W$ uniform on $\mathcal C_n$ and fixed $u\ne0$, $W_\sharp u$ is
+uniform on the $4^n-1$ nonzero labels; the same holds for $(W^{-1})_\sharp u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use the following Cliffords and their actions on labels (read off from
+the conjugation rules $HXH=Z$, $SXS^\dagger=Y$, and
+$\mathrm{CNOT}_{c\to t}$: $X_c\mapsto X_cX_t$, $Z_t\mapsto Z_cZ_t$, $X_t$ and
+$Z_c$ fixed). On one qubit, $H$ exchanges $X$ and $Z$, $S$ exchanges $X$ and
+$Y$, and $HSH$ (which fixes $X$ up to sign) exchanges $Z$ and $Y$; hence
+single-qubit Cliffords permute the three nonzero one-site labels
+transitively. The SWAP of two qubits exchanges their components.
+
+\emph{Step 1: transitivity on nonzero labels.} Let $u\ne0$. Applying on each
+site of $\operatorname{supp}u$ a single-qubit Clifford we may assume that
+every nonzero component of $u$ is $\ell(Z)$; applying a SWAP we may assume
+$0\in\operatorname{supp}u$. For each other $c\in\operatorname{supp}u$, the
+gate $\mathrm{CNOT}_{c\to0}$ maps $Z_cZ_0\mapsto Z_0$ and fixes the other
+components; after these gates $u=\mathbf z_0$, and $H_0$ maps it to $\mathbf
+x_0$. So for every $u\ne0$ there is $V\in\mathcal C_n$ with $V_\sharp
+u=\mathbf x_0$.
+
+\emph{Step 2: transitivity on symplectic bases.} We show by induction on $n$
+that for every symplectic basis $(e_1,f_1,\dots,e_n,f_n)$ there is
+$V\in\mathcal C_n$ with $V_\sharp e_i=\mathbf x_{i-1}$ and $V_\sharp
+f_i=\mathbf z_{i-1}$ for all $i$. By Step 1 we may assume $e_1=\mathbf x_0$.
+Then $[\mathbf x_0,f_1]=1$ means that the component of $f_1$ at site $0$ is
+$\ell(Z)$ or $\ell(Y)$; in the second case apply $HSH$ on site $0$, which fixes
+$\mathbf x_0$ and exchanges these two. For each $c\ne0$ with $(f_1)_c\ne0$,
+apply a single-qubit Clifford on $c$ making $(f_1)_c=\ell(Z)$ (this does not
+affect $\mathbf x_0$) and then $\mathrm{CNOT}_{c\to0}$, which fixes $X_0$ and
+maps $Z_0Z_c\mapsto Z_0$. Now $e_1=\mathbf x_0$ and $f_1=\mathbf z_0$, and the
+remaining vectors, being orthogonal to both, vanish at site $0$: they form a
+symplectic basis of the labels on sites $1,\dots,n-1$, and the induction
+hypothesis applied to Cliffords acting on those sites (which fix $\mathbf
+x_0,\mathbf z_0$) finishes the step. For $n=1$ the argument stops after the
+first part.
+
+\emph{(a)} The map is a homomorphism since $(WW')_\sharp=W_\sharp W'_\sharp$.
+Given $A\in\mathrm{Sp}(2n,\F_2)$, apply Step 2 to the symplectic basis
+$A^{-1}(\mathbf x_0,\mathbf z_0,\dots)$: the resulting $V$ satisfies
+$V_\sharp A^{-1}=\mathrm{id}$, i.e.\ $V_\sharp=A$. For a homomorphism of finite
+groups onto its image, the fibres are cosets of the kernel and all have the
+same size, so the image of the uniform law is uniform. $W^{-1}$ is uniform
+when $W$ is.
+
+\emph{(b)} Count symplectic bases $(e_1,f_1,e_2,f_2)$ of $\F_2^4$: $e_1\ne0$
+($15$ choices); $f_1$ with $[e_1,f_1]=1$ (half of the $16$ vectors, i.e.\ $8$);
+$e_2\ne0$ in the $2$-dimensional space $\{e_1,f_1\}^\perp$ ($3$); $f_2$ in that
+space with $[e_2,f_2]=1$ ($2$).
+
+\emph{(c)} By (a), $W_\sharp$ is uniform on $\mathrm{Sp}(2n,\F_2)$, which acts
+transitively on nonzero labels by Step 1 and (a). For a group acting
+transitively, the set of group elements mapping $u$ to a given $u'$ is a coset
+of the stabilizer of $u$; all these cosets have the same size.
+\end{proof}
+
+\begin{definition}[Record data]\label{def:ce:records}
+Fix a realization of the Clifford circuit up to depth $t$. Let $W_\tau$ be the
+product of the gates of layer $\tau$, $T_\tau=W_\tau\cdots W_1$, $T_0=I$. Index
+the $M=mt$ records $j=1,\dots,M$ chronologically (within a layer by site);
+record $j$ is the outcome $y_j\in\{0,1\}$ of $Z_{x_j}$ in layer $\tau_j$. Its
+\emph{input-frame axis} is the Hermitian Pauli
+$P_j=T_{\tau_j}^\dagger Z_{x_j}T_{\tau_j}$, with label
+$v_j=(T_{\tau_j})_\sharp^{-1}\mathbf z_{x_j}$, and
+$\Pi_{j,b}=(I+(-1)^bP_j)/2$. The record matrix $C\in\F_2^{M\times M}$ has
+$C_{ji}=[v_j,v_i]$ for $i<j$ and $C_{ji}=0$ otherwise (records of one layer
+have commuting axes, so $C_{ji}=0$ when $\tau_i=\tau_j$). Put
+\[
+\Lambda=\{\lambda\in\F_2^M:\ C^{\mathsf T}\lambda=0\},\qquad
+V\lambda=\sum_j\lambda_jv_j,\qquad \mathcal A=V\Lambda,\qquad h=\dim\mathcal A,
+\]
+and, for $K\ge1$, $U_K=\operatorname{span}\{V\lambda:\lambda\in\Lambda,\
+|\lambda|\le K\}$, where $|\lambda|$ is the Hamming weight. Thus
+$U_1=\operatorname{span}\{v_j: C_{ji}=0\ \forall i\}$ is spanned by the axes of
+the records that commute with all earlier axes (``individually unmasked''
+records). For $S\subseteq\{1,\dots,M\}$ put
+$\mathcal A_S=V(\Lambda\cap\F_2^S)\subseteq U_{|S|}$. We write $\Lambda(t)$,
+$\mathcal A(t)$, $h(t)$, $U_K(t)$ when the depth matters.
+\end{definition}
+
+Since $Z_{x_j}T_{\tau_j}=T_{\tau_j}P_j$ and the projectors of one batch commute,
+the Kraus operator of the record $y$ is
+$K_y=T_t\,\Pi_{M,y_M}\cdots\Pi_{1,y_1}$, and an input state $\rho$ produces $y$
+with probability $\tr(K_y\rho K_y^\dagger)$. The record $y$ is \emph{feasible} if
+$K_y\ne0$. Extending a realization by more layers embeds $\Lambda(t)$ into
+$\Lambda(t')$, $t'\ge t$, by zero padding (a new column $i$ only involves rows
+$j>i$, which are new), so $\mathcal A(t)\subseteq\mathcal A(t')$ and
+$U_K(t)\subseteq U_K(t')$.
+
+\begin{lemma}[Record calculus]\label{lem:ce:record}
+Fix a realization up to depth $t$ and put
+$O_\lambda=\sum_y(-1)^{\lambda\cdot y}K_y^\dagger K_y$ for $\lambda\in\F_2^M$.
+\begin{enumerate}[label=(\alph*)]
+\item $O_\lambda=0$ if $\lambda\notin\Lambda$. If $\lambda\in\Lambda$ then
+$O_\lambda=P_M^{\lambda_M}\cdots P_1^{\lambda_1}$ is $\pm$ a Pauli operator with
+label $V\lambda$, and $O_\lambda O_\mu=O_{\lambda+\mu}$ for
+$\lambda,\mu\in\Lambda$. In particular $\mathcal A$ is isotropic.
+\item For every state $\rho$ of the ring and an arbitrary attached system $R$,
+and every $\lambda$, the parity $\lambda\cdot y$ satisfies
+$\Pr(\lambda\cdot y=0)=\tfrac12(1+\tr[\rho\,(O_\lambda\otimes I_R)])$.
+\item For $S\subseteq\{1,\dots,M\}$, the marginal effect of $y_S$ is
+\[E_{y_S}:=\sum_{y_{S^c}}K_y^\dagger K_y
+=2^{-|S|}\sum_{\lambda\in\Lambda\cap\F_2^S}(-1)^{\lambda\cdot y}O_\lambda .\]
+Hence the joint state $\tr_{\rm ring}[(E_{y_S}\otimes I_R)\rho]$ of $y_S$ and $R$
+depends on $\rho$ only through the operators $\tr_{\rm ring}[(O\otimes I_R)\rho]$
+with $O$ a Pauli whose label lies in $\mathcal A_S\subseteq U_{|S|}$.
+\item For every feasible $y$, $K_y^\dagger K_y=2^{-M}|\Lambda|\,\Pi_y$ with
+$\Pi_y$ an orthogonal projector of rank $2^{L-h}$. Consequently the trajectory
+state $K_y(2^{-L}I)K_y^\dagger/\tr(\cdot)$ started from the maximally mixed
+input is proportional to a projector of rank $2^{L-h}$; its von Neumann
+(indeed every R\'enyi) entropy, the mixed-input Hartley entropy, equals $L-h$
+for every feasible $y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Throughout, $\Pi_{j,b}=(I+(-1)^bP_j)/2$ are the two spectral projectors of
+$P_j$; $\Pi_{j,0}+\Pi_{j,1}=I$ and $\Pi_{j,0}-\Pi_{j,1}=P_j$.
+
+(a) Since $T_t^\dagger T_t=I$ and $\Pi_{j,b}^2=\Pi_{j,b}$,
+\[
+K_y^\dagger K_y=\Pi_{1,y_1}\cdots\Pi_{M-1,y_{M-1}}\,\Pi_{M,y_M}\,
+\Pi_{M-1,y_{M-1}}\cdots\Pi_{1,y_1}.
+\]
+Define operators $O^{(j)}$, $j=M+1,M,\dots,1$, by $O^{(M+1)}=I$ and
+\[
+O^{(j)}=\sum_{b\in\{0,1\}}(-1)^{\lambda_jb}\,\Pi_{j,b}\,O^{(j+1)}\,\Pi_{j,b}.
+\]
+Carrying out the sum $\sum_y(-1)^{\lambda\cdot y}$ in the order
+$y_M,y_{M-1},\dots,y_1$ (innermost first) shows $O_\lambda=O^{(1)}$. We now
+use two elementary facts about a Hermitian Pauli $Q$ and the projectors
+$\Pi_b=(I+(-1)^bP)/2$ of another Hermitian Pauli $P$. If $QP=-PQ$, then
+$Q\Pi_b=\Pi_{1-b}Q$, so $\Pi_bQ\Pi_b=\Pi_b\Pi_{1-b}Q=0$. If $QP=PQ$, then
+$\Pi_bQ\Pi_b=Q\Pi_b$ and hence $\sum_b(-1)^{\lambda b}\Pi_bQ\Pi_b=QP^\lambda$.
+By downward induction on $j$ it follows that either $O^{(j)}=0$, or
+$O^{(j)}=P_M^{\lambda_M}\cdots P_j^{\lambda_j}$; the second alternative holds
+iff for every $i\ge j$ the operator $P_i$ commutes with
+$P_M^{\lambda_M}\cdots P_{i+1}^{\lambda_{i+1}}$. (Once a zero appears it
+propagates, since $\Pi_b0\Pi_b=0$.) The commutation condition at $i$ reads
+$\sum_{l>i}\lambda_l[v_l,v_i]=0$, i.e.\ $(C^{\mathsf T}\lambda)_i=0$. Taking
+$j=1$: $O_\lambda=0$ unless $C^{\mathsf T}\lambda=0$, and for $\lambda\in\Lambda$,
+$O_\lambda=P_M^{\lambda_M}\cdots P_1^{\lambda_1}$. This product of Pauli
+operators is a phase times a Pauli operator; it is Hermitian, being by
+definition a real combination of the Hermitian operators $K_y^\dagger K_y$, so
+the phase is $\pm1$. Its label is $\sum_j\lambda_jv_j=V\lambda$.
+
+For $\lambda,\mu\in\Lambda$ write $O_\lambda O_\mu=P_M^{\lambda_M}\cdots
+P_1^{\lambda_1}P_M^{\mu_M}\cdots P_1^{\mu_1}$ and bring the factors into
+decreasing order of the index by moving $P_M^{\mu_M}$, then
+$P_{M-1}^{\mu_{M-1}}$, and so on, to the left. The factor $P_i^{\mu_i}$ passes
+exactly the factors $P_l^{\lambda_l}$ with $l<i$, and each passage contributes
+the sign $(-1)^{\lambda_l\mu_i[v_l,v_i]}=(-1)^{\lambda_l\mu_iC_{il}}$. The total
+sign is $(-1)^{\sum_l\lambda_l\sum_{i>l}\mu_iC_{il}}=(-1)^{\lambda\cdot
+C^{\mathsf T}\mu}=1$. Using $P_i^2=I$ we get $O_\lambda O_\mu=O_{\lambda+\mu}$;
+by symmetry this also equals $O_\mu O_\lambda$. Two Pauli operators that
+commute have labels with $[V\lambda,V\mu]=0$, so $\mathcal A$ is isotropic.
+
+(b) The probability of $y$ is $\tr[(K_y^\dagger K_y\otimes I_R)\rho]$ (the
+record is produced by the ring alone). Hence $\Pr(\lambda\cdot y=0)=\sum_y
+\frac{1+(-1)^{\lambda\cdot y}}2\tr[(K_y^\dagger K_y\otimes I_R)\rho]$, and
+$\sum_yK_y^\dagger K_y=O_0=I$.
+
+(c) For every $y$, Fourier inversion on $\F_2^M$ gives
+$K_y^\dagger K_y=2^{-M}\sum_{\lambda\in\F_2^M}(-1)^{\lambda\cdot y}O_\lambda$
+(insert the definition of $O_\lambda$ and use
+$\sum_\lambda(-1)^{\lambda\cdot(y+y')}=2^M1_{y=y'}$). Summing over $y_{S^c}$
+gives $2^{|S^c|}$ times the terms with $\lambda_{S^c}=0$ and kills the others;
+by (a) only $\lambda\in\Lambda$ contribute. The joint state of $y_S$ and $R$ is
+$\sum_{y_S}\ket{y_S}\bra{y_S}\otimes\tr_{\rm ring}[(E_{y_S}\otimes I_R)\rho]$,
+and each $O_\lambda$ appearing is $\pm$ a Pauli with label $V\lambda\in
+\mathcal A_S$.
+
+(d) By (c) with $S=\{1,\dots,M\}$, $K_y^\dagger K_y=2^{-M}\sum_{\lambda\in\Lambda}
+\varphi_y(\lambda)$, where $\varphi_y(\lambda)=(-1)^{\lambda\cdot y}O_\lambda$ is,
+by (a), a homomorphism from the additive group $\Lambda$ into the
+multiplicative group of Hermitian Pauli operators. Let $\mathcal G_y$ be its
+image, an abelian group, so that
+$\sum_{\lambda\in\Lambda}\varphi_y(\lambda)=|\ker\varphi_y|\sum_{g\in\mathcal
+G_y}g$. If $-I\in\mathcal G_y$, multiplication by $-I$ permutes $\mathcal G_y$,
+so $\sum_gg=-\sum_gg=0$ and $K_y=0$. Hence if $y$ is feasible,
+$-I\notin\mathcal G_y$. Then two elements of $\mathcal G_y$ with the same label
+(which differ by a sign) coincide, so the label map is a bijection from
+$\mathcal G_y$ onto $V\Lambda=\mathcal A$ and $|\mathcal G_y|=2^h$, $|\ker
+\varphi_y|=|\Lambda|/2^h$. For a commuting group $\mathcal G$ of Hermitian
+Paulis not containing $-I$, $\Pi:=|\mathcal G|^{-1}\sum_{g\in\mathcal G}g$ is
+Hermitian and satisfies $g\Pi=\Pi$ for $g\in\mathcal G$, hence $\Pi^2=\Pi$; its
+rank is $\tr\Pi=2^L/|\mathcal G|$ because every $g\ne I$ is traceless. So
+$K_y^\dagger K_y=2^{-M}|\Lambda|\,\Pi_y$ with $\Pi_y$ a projector of rank
+$2^{L-h}$. Finally, the trajectory state from the maximally mixed input is
+proportional to $K_yK_y^\dagger$, which has the same nonzero spectrum as
+$K_y^\dagger K_y$: the eigenvalue $2^{-M}|\Lambda|$ with multiplicity
+$2^{L-h}$. A normalized flat spectrum on $2^{L-h}$ states has all R\'enyi
+entropies equal to $L-h$.
+\end{proof}
+
+\begin{lemma}[Reference qubit and accessible labels]\label{lem:ce:reference}
+Let $E$ be an $L$-qubit Clifford and $\ket\Psi=(I_R\otimes E)(\ket{\Phi^+}_{R,0}
+\otimes\ket0^{\otimes(L-1)})$ the encoded input of \cref{def:ref-entropy}, with
+code space labels $\mathcal S_E=E_\sharp\operatorname{span}\{\mathbf z_1,\dots,
+\mathbf z_{L-1}\}$, so $\mathcal S_E^\perp=E_\sharp\operatorname{span}\{\mathbf
+x_0,\mathbf z_0,\dots,\mathbf z_{L-1}\}$.
+\begin{enumerate}[label=(\alph*)]
+\item For a Hermitian Pauli $O$ on the ring with label $u$,
+$\tr_{\rm ring}[(I_R\otimes O)\Psi]$ is $0$ if $u\notin\mathcal S_E^\perp$, is
+$\pm I_R/2$ if $u\in\mathcal S_E$, and is $\pm Q/2$ for a non-identity Pauli $Q$
+on $R$ if $u\in\mathcal S_E^\perp\setminus\mathcal S_E$.
+\item If, for a realization and a set $S$ of its records,
+$\mathcal A_S\cap(\mathcal S_E^\perp\setminus\mathcal S_E)=\emptyset$, then the
+joint state of $R$ and $y_S$ is a product with $R$ maximally mixed.
+\item If $\rk K_y=1$, the conditional state of $R$ given the feasible record $y$
+is pure. This holds for every encoding isometry in place of $E$, and at every
+local dimension.
+\item If $E$ is uniform and independent of a random subspace $B$ of dimension
+$b$, then $\Pr(B\cap(\mathcal S_E^\perp\setminus\mathcal S_E)\ne\emptyset\mid
+B)\le(2^b-1)\,3\cdot2^{L-1}/(4^L-1)\le2^{b-L+1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $\mathcal Z=\operatorname{span}\{\mathbf z_1,\dots,\mathbf z_{L-1}\}$, so
+$\mathcal S_E=E_\sharp\mathcal Z$. A label is orthogonal to $\mathcal Z$ iff its
+components at the sites $1,\dots,L-1$ commute with $Z$, i.e.\ lie in
+$\{\ell(I),\ell(Z)\}$; thus $\mathcal Z^\perp=\operatorname{span}\{\mathbf
+x_0,\mathbf z_0,\dots,\mathbf z_{L-1}\}$, and since $E_\sharp$ preserves the
+form, $\mathcal S_E^\perp=E_\sharp\mathcal Z^\perp$, as stated.
+
+(a) Write $\Psi=\ket\Psi\bra\Psi$ and $\Psi_0=\Phi^+_{R,0}\otimes
+\ket0\bra0^{\otimes(L-1)}$, so $\Psi=(I_R\otimes E)\Psi_0(I_R\otimes
+E^\dagger)$. The partial trace over the ring is invariant under conjugating the
+ring factor, so $\tr_{\rm ring}[(I_R\otimes O)\Psi]=\tr_{\rm ring}[(I_R\otimes
+E^\dagger OE)\Psi_0]$. Write $E^\dagger OE=\pm Q_0\otimes\cdots\otimes
+Q_{L-1}$; its label is $E_\sharp^{-1}u$. Then
+\[
+\tr_{\rm ring}[(I_R\otimes E^\dagger OE)\Psi_0]=\pm\tr_0[(I_R\otimes
+Q_0)\Phi^+_{R,0}]\prod_{l\ge1}\bra0Q_l\ket0 .
+\]
+Here $\bra0Q_l\ket0=1$ for $Q_l\in\{I,Z\}$ and $=0$ for $Q_l\in\{X,Y\}$, so the
+product vanishes unless $E_\sharp^{-1}u\in\mathcal Z^\perp$, i.e.\ unless
+$u\in\mathcal S_E^\perp$. From $\Phi^+=\frac14(I\otimes I+X\otimes X-Y\otimes
+Y+Z\otimes Z)=\frac14\sum_PP^{\mathsf T}\otimes P$ and $\tr(Q_0P)=2\delta_{P,Q_0}$
+we get $\tr_0[(I_R\otimes Q_0)\Phi^+]=Q_0^{\mathsf T}/2$, which is $I_R/2$ if
+$Q_0=I$ and $\pm$ a non-identity Pauli over $2$ otherwise. Finally $Q_0=I$ iff
+$E_\sharp^{-1}u\in\mathcal Z$, i.e.\ iff $u\in\mathcal S_E$.
+
+(b) By \cref{lem:ce:record}(c) the joint state of $R$ and $y_S$ is
+\[
+\sum_{y_S}\ket{y_S}\bra{y_S}\otimes2^{-|S|}\sum_{\lambda\in\Lambda\cap\F_2^S}
+(-1)^{\lambda\cdot y}\tr_{\rm ring}[(I_R\otimes O_\lambda)\Psi].
+\]
+Each $O_\lambda$ here is $\pm$ a Pauli with label in $\mathcal A_S$, which by
+hypothesis is not in $\mathcal S_E^\perp\setminus\mathcal S_E$; by (a) each
+summand is a real multiple of $I_R$. So the joint state is
+$\sum_{y_S}q(y_S)\ket{y_S}\bra{y_S}\otimes I_R/2$ with $q$ the law of $y_S$.
+
+(c) If $K_y=\ket\phi\bra\chi$, then $(I_R\otimes K_y)\ket\Psi=\ket
+r\otimes\ket\phi$ with $\ket r=(I_R\otimes\bra\chi)\ket\Psi$; when $y$ is
+feasible, the normalized conditional state of $R$ is $\ket r\bra
+r/\langle r|r\rangle$.
+
+(d) Fix a nonzero $u\in B$. Since $E$ is independent of $B$ and uniform,
+$E_\sharp^{-1}u$ is uniform on the $4^L-1$ nonzero labels
+(\cref{lem:ce:clifford}(c)), and $u\in\mathcal S_E^\perp\setminus\mathcal S_E$
+iff $E_\sharp^{-1}u\in\mathcal Z^\perp\setminus\mathcal Z$, a set of
+$2^{L+1}-2^{L-1}=3\cdot2^{L-1}$ nonzero labels. A union bound over the $2^b-1$
+nonzero $u\in B$ gives the first inequality, and $4^L-1\ge\frac34 4^L$ gives
+$(2^b-1)\,3\cdot2^{L-1}/(4^L-1)\le2^b\cdot2^{L+1}/4^L=2^{b-L+1}$.
+\end{proof}
+
+\section{Bounded-order records at \texorpdfstring{$\alpha>3$}{alpha>3}}\label{sec:ce:sqrtp}
+
+\begin{definition}[Accessible rank; dilute regime]\label{def:ce:access}
+For $K\ge1$, $\dim U_K(t)$ is called the \emph{logical rank accessible through
+at most $K$ recorded measurements} at depth $t$. The \emph{dilute regime} is
+$0<p<1$ and $L\ge L_0(p):=4\exp(2\lceil p^{-1/2}\rceil)$; the statements below
+are of interest as $p\downarrow0$.
+\end{definition}
+
+\begin{remark}[Meaning of $U_K$]\label{rem:ce:access}
+Two properties justify the name. First, \emph{nothing outside $U_K(t)$ is
+seen by $K$ records}: for every set $S$ of at most $K$ records,
+$\mathcal A_S\subseteq U_K(t)$, so by \cref{lem:ce:record}(c) the joint law of
+$y_S$ and any system $R$ depends on the input $\rho$ only through the operators
+$\tr_{\rm ring}[(O\otimes I_R)\rho]$ with $O$ a Pauli with label in $U_K(t)$.
+This also covers adaptive decoders that choose the next record to read as a
+function of the values already read: each branch of such a decoder reads a
+set $S$ of at most $K$ records, and the probability of each branch is a
+marginal probability of $y_S$. Second, \emph{everything in $U_K(t)$ is
+built from exact $K$-record readouts}: $U_K(t)$ is spanned by labels
+$V\lambda$, $\lambda\in\Lambda$, $|\lambda|\le K$, and by
+\cref{lem:ce:record}(a),(b) the parity $\lambda\cdot y$ of at most $K$ records is
+distributed exactly as the outcome of measuring the input Pauli $O_\lambda$
+(with label $V\lambda$).
+\end{remark}
+
+\begin{theorem}[Bounded-order records are sparse]\label{thm:ce:sqrtp}
+Let $\alpha>3$ and $K\ge1$. There is $C_{\alpha,K}<\infty$, depending only on
+$\alpha$ and $K$, such that for the Clifford circuit with any $G\in[L/3,L]$
+gates per layer (in particular both budgets), every $p\in(0,1)$ and every
+$L\ge L_0(p)$,
+\[
+\sup_{t\ge0}\ \E\dim U_K(t)\ \le\ C_{\alpha,K}\sqrt p\,L .
+\]
+\end{theorem}
+
+\emph{Idea of the proof.} By \cref{lem:ce:minimal} below, $U_K(t)$ is
+spanned by the labels $V\lambda$ of \emph{minimal} cancelling masks $\lambda$
+with at most $K$ records. For such a mask with latest record in layer $j$,
+consider the Pauli obtained by propagating the masked axes backwards from
+layer $j$ to layer $0$ (the ``running Pauli''). Minimality forces it to be
+nonzero at every intermediate layer, while membership in $\Lambda$ forces it
+to commute with every $Z$ measured in every layer that contains no record of
+the mask. A nonzero Pauli propagated backwards through random Clifford gates
+spreads, and the measurements, which occupy a fraction $p$ of the sites,
+detect it with probability bounded below within every block of $T\approx
+p^{-1/2}$ layers (\cref{lem:ce:growth,lem:ce:block}); so a mask with a gap of
+$g$ layers without records costs a factor $e^{-c\sqrt p\,g}$
+(\cref{lem:ce:gaps}). Each of the $k$ records of the mask costs a factor $p$
+(it must be measured), and the records must be close to each other in
+spacetime (\cref{lem:ce:box,lem:ce:walks}). Summing $p^k\,j^{2k-2}e^{-c\sqrt
+p\,j}$ over the depth $j$ of the latest record gives
+$p^k(\sqrt p)^{-(2k-1)}=\sqrt p$ per site. The condition $\alpha>3$ makes the
+gate ranges have a finite moment of order $>1$ beyond the first, which is
+used to control the spatial spreading in \cref{lem:ce:arc,lem:ce:box}.
+
+The proof occupies \cref{lem:ce:cone,lem:ce:arc,lem:ce:growth,lem:ce:block,lem:ce:minimal,lem:ce:gaps,lem:ce:box,lem:ce:walks}.
+Throughout, gate \emph{slots} are iid: an ordered pair with the law of
+\cref{def:block-circuit} and an independent uniform label; the pairs of a layer
+in reverse order, with inverted labels, are again iid slots with this law.
+Fix $r:=(\alpha-1)/2\in(1,\alpha-2)$.
+
+\begin{lemma}[Light cones]\label{lem:ce:cone}
+For pairs $e_1,\dots,e_n$ and $X\subseteq\Z_L$ let $X_0=X$ and
+$X_k=X_{k-1}\cup e_k$ if $e_k\cap X_{k-1}\neq\emptyset$, $X_k=X_{k-1}$
+otherwise; put $\mathrm{Cone}(X;e_1,\dots,e_n)=X_n$. (a) $y\in
+\mathrm{Cone}(\{x\};e_1,\dots,e_n)$ iff there are sites $x=s_0,\dots,s_n=y$ with
+$s_k=s_{k-1}$ or $e_k=\{s_{k-1},s_k\}$ for each $k$. Hence $y\in
+\mathrm{Cone}(\{x\};e_1..e_n)$ iff $x\in\mathrm{Cone}(\{y\};e_n..e_1)$, and
+inserting further pairs into the sequence does not shrink cones. (b) If $W_k$
+is a Clifford supported on $e_k$ and $u'=(W_n\cdots W_1)_\sharp u$, then
+$\operatorname{supp}u'\subseteq\mathrm{Cone}(\operatorname{supp}u;e_1,\dots,e_n)$.
+\end{lemma}
+
+\begin{proof}
+(a) By induction, $X_k$ is the set of endpoints of such site sequences of length
+$k$ started in $X$; reversing a sequence gives one for the reversed pairs, and a
+sequence may stay put at inserted pairs. (b) $(W_k)_\sharp$ alters only the
+components on $e_k$, and none if $u$ vanishes on $e_k$.
+\end{proof}
+
+\begin{lemma}[Arc moments]\label{lem:ce:arc}
+Let $\alpha>3$, $s\in[1,\alpha-2)$, let $e_1,e_2,\dots$ be iid pairs and $J_0$ an
+arc of $w_0$ consecutive sites. If $e_k=\{a,a'\}$ with $a\in J_{k-1}\not\ni a'$,
+let $J_k=J_{k-1}\cup[a,a']$ with $[a,a']$ the shortest arc from $a$ to $a'$;
+otherwise $J_k=J_{k-1}$. Then $J_k$ is an arc (or $\Z_L$) containing
+$\mathrm{Cone}(J_0;e_1..e_k)$, and $\norm{|J_n|}_s\le w_0+C_{\alpha,s}n/L$ with
+$\norm Y_s=(\E Y^s)^{1/s}$ and $C_{\alpha,s}=2^{s+1}\zeta(\alpha-1-s)$.
+\end{lemma}
+
+\begin{proof}
+Two arcs sharing a site have an arc or $\Z_L$ as union, and $J_k\supseteq
+\mathrm{Cone}(J_0;e_1..e_k)$ by induction. The increment
+$\Delta_k=|J_k|-|J_{k-1}|$ is at most the distance $d$ of $e_k$, and is nonzero
+only if $e_k$ has exactly one endpoint in $J_{k-1}$; for fixed $d$ at most $2d$
+origins $x$ give such a pair $\{x,x+d\}$. Hence for $1\le q\le s$,
+$\E[\Delta_k^q\mid\text{past}]\le\sum_d\pi_d\frac{2d}Ld^q\le\frac2L
+\zeta(\alpha-1-q)\le\frac2L\zeta(\alpha-1-s)$. With $Y_k=|J_k|\ge1$,
+$\mu_k=\E Y_k^s$, the bound $(w+x)^s-w^s\le s2^{s-1}(w^{s-1}x+x^s)$ and
+$\E Y^{s-1}\le\mu^{1-1/s}$ give $\mu_k\le\mu_{k-1}+\frac{a}{L}\mu_{k-1}^{1-1/s}$,
+$a=s2^{s+1}\zeta(\alpha-1-s)$. Concavity of $x\mapsto x^{1/s}$ gives
+$\mu_k^{1/s}\le\mu_{k-1}^{1/s}+a/(sL)$.
+\end{proof}
+
+\begin{lemma}[Growth of one Pauli]\label{lem:ce:growth}
+Let $u_0\ne0$ and $u_k=(W_k)_\sharp u_{k-1}$ along iid slots $(e_k,W_k)$.
+\begin{enumerate}[label=(\alph*)]
+\item $(u_k)$ is Markov: given the past and $e_k$, if $u_{k-1}|_{e_k}\ne0$ then
+$u_k|_{e_k}$ is uniform on $\F_2^4\setminus\{0\}$; otherwise $u_k=u_{k-1}$; off
+$e_k$ nothing changes.
+\item Call $x\in\operatorname{supp}u_n$ \emph{touched} if $x\in e_k$ for some
+$k\le n$ with $u_{k-1}|_{e_k}\ne0$; untouched sites of $\operatorname{supp}u_n$
+lie in $\operatorname{supp}u_0$. Given the pairs and the supports
+$(\operatorname{supp}u_k)_{k\le n}$, the components of $u_n$ at touched sites
+are iid uniform on $\F_2^2\setminus\{0\}$. Hence
+$\E[\#\{x:[u_n,\mathbf z_x]=1\}\mid\text{pairs, supports}]\ge\frac23
+(|\operatorname{supp}u_n|-|\operatorname{supp}u_0|)$.
+\item If $\alpha>1$, $|\operatorname{supp}u_0|=1$, $T\ge1$ and $L\ge4e^{2T}$,
+then $\E|\operatorname{supp}u_n|\ge1+3n/(5\zeta(\alpha)L)$ for $0\le n\le TL$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $(W_k)_\sharp$ changes only the components on $e_k$, and if
+$u_{k-1}|_{e_k}=0$ it changes nothing. If $u_{k-1}|_{e_k}\ne0$, then
+$u_k|_{e_k}=(W_k)_\sharp(u_{k-1}|_{e_k})$, where $(W_k)_\sharp$ is regarded as
+acting on the four-dimensional space of labels on $e_k$; since $W_k$ is uniform
+and independent of the past and of $e_k$, \cref{lem:ce:clifford}(c) (with
+$n=2$) shows that this is uniform on $\F_2^4\setminus\{0\}$.
+
+(b) Identify the labels on $e_k=\{a,a'\}$ with $\F_2^2\oplus\F_2^2$ (component
+at $a$, component at $a'$). Of the $15$ nonzero elements, $9$ have both
+components nonzero and $3$ have only the component at $a$ (resp.\ $a'$)
+nonzero. Hence a uniform nonzero element has \emph{pattern} (the set of sites
+where it is nonzero) equal to $e_k$ with probability $9/15$ and to each
+singleton with probability $3/15$; conditionally on the pattern, its nonzero
+components are iid uniform on $\F_2^2\setminus\{0\}$. Realize each update of
+(a) by first drawing the pattern and then the components. The supports
+$(\operatorname{supp}u_k)_k$ are then functions of the pairs and the patterns
+alone. Let $x$ be a touched site of $\operatorname{supp}u_n$ and $k$ the last
+update touching $x$ (i.e.\ the last $k\le n$ with $x\in e_k$ and
+$u_{k-1}|_{e_k}\ne0$). After step $k$ the component at $x$ does not change, so
+$x$ lies in the pattern of step $k$ and the component of $u_n$ at $x$ is the
+one drawn at step $k$. Different touched sites have different (site, step)
+draws, and the component draws are independent of the pairs and patterns.
+Hence, given the pairs and the patterns, the components of $u_n$ at the touched
+sites are iid uniform on $\F_2^2\setminus\{0\}$; since the supports are
+functions of pairs and patterns, the same holds given the pairs and the
+supports. A one-site component anticommutes with $Z$ iff it is $\ell(X)$ or
+$\ell(Y)$, i.e.\ with probability $2/3$, and every site of
+$\operatorname{supp}u_n$ outside $\operatorname{supp}u_0$ is touched. This
+gives the bound.
+
+(c) \emph{Graphical construction.} For each $k$ draw the pair $e_k$ and a
+nonempty $B_k\subseteq e_k$ with the pattern law of (b), all independent, and
+define maps on subsets of $\Z_L$ by
+\[
+F_k(S)=\begin{cases}(S\setminus e_k)\cup B_k&\text{if }S\cap e_k\ne\emptyset,\\
+S&\text{otherwise,}\end{cases}\qquad
+F_k^*(D)=\begin{cases}D\cup e_k&\text{if }D\cap B_k\ne\emptyset,\\
+D\setminus e_k&\text{otherwise.}\end{cases}
+\]
+By (a) and (b), $S_k=F_k(S_{k-1})$, $S_0=\operatorname{supp}u_0$, has the law of
+the support process. A direct check gives the duality relation
+\[
+F_k(S)\cap D\ne\emptyset\iff S\cap F_k^*(D)\ne\emptyset\qquad(S,D\subseteq\Z_L):
+\]
+both sides are equivalent to ``$S\cap(D\setminus e_k)\ne\emptyset$, or
+($S\cap e_k\ne\emptyset$ and $D\cap B_k\ne\emptyset$)''. Applying it $n$
+times, $y\in F_n\circ\cdots\circ F_1(\{x\})$ iff $x\in F_1^*\circ\cdots\circ
+F_n^*(\{y\})$. Because the $(e_k,B_k)$ are iid, the random map
+$F_1^*\circ\cdots\circ F_n^*$ has the same law as $F_n^*\circ\cdots\circ
+F_1^*$; write $D_n^y=F_n^*\circ\cdots\circ F_1^*(\{y\})$. The law of the pairs
+is invariant under rotations of the ring, hence so is the law of the dual
+process, and $\Pr(x\in D_n^y)=\Pr(2x-y\in D_n^x)$ (rotate by $x-y$). With
+$S_0=\{x\}$,
+\[
+\E|S_n|=\sum_y\Pr(y\in S_n)=\sum_y\Pr(x\in D_n^y)=\sum_y\Pr(2x-y\in D_n^x)
+=\E|D_n^x| .
+\]
+
+\emph{The dual process.} Write $D_k=D_k^x$, so $D_0=\{x\}$. If $e_k$ is
+disjoint from $D_{k-1}$ or contained in it, then $|D_k|=|D_{k-1}|$ (in the
+second case $D_{k-1}\cap B_k\ne\emptyset$ because $B_k$ is a nonempty subset
+of $e_k$). If $e_k$ has exactly one site $a$ in $D_{k-1}$, then
+$|D_k|=|D_{k-1}|+1$ if $a\in B_k$, which has probability $9/15+3/15=4/5$, and
+$|D_k|=|D_{k-1}|-1$ otherwise. Three consequences follow.
+\begin{itemize}
+\item $4^{-|D_k|}$ is a martingale, since $\frac45\cdot\frac14+\frac15\cdot4=1$;
+hence $\Pr(|D_k|=0)\le\E4^{-|D_k|}=4^{-1}$.
+\item $|D_k|\le|D_{k-1}|+1$, with an increase only if $e_k$ meets
+$D_{k-1}$, which has conditional probability at most $2|D_{k-1}|/L$ (a fixed
+site lies in the pair with probability exactly $2/L$). Hence
+$\E|D_k|\le(1+2/L)\E|D_{k-1}|$, $\E|D_k|\le e^{2k/L}$, and by Markov's
+inequality $\Pr(|D_k|=L)\le e^{2k/L}/L\le e^{2T}/L\le\frac14$ for $k\le TL$.
+\item If $0<|D_{k-1}|<L$, there are at least two sites $a$ such that exactly
+one of $a,a+1$ lies in $D_{k-1}$ (a proper nonempty subset of a cycle has at
+least two boundary edges), and for each such $a$, $\Pr(e_k=\{a,a+1\})=
+\pi_1/L=1/(Z_LL)\ge1/(\zeta(\alpha)L)$, using $Z_L\le\zeta(\alpha)$.
+Therefore $\E[|D_k|-|D_{k-1}|\mid D_{k-1}]\ge(\frac45-\frac15)
+\frac{2}{\zeta(\alpha)L}1_{0<|D_{k-1}|<L}$, and the drift is never negative.
+\end{itemize}
+For $k\le TL$, $\Pr(0<|D_{k-1}|<L)\ge1-\frac14-\frac14=\frac12$, so
+$\E|D_k|-\E|D_{k-1}|\ge\frac35\cdot\frac2{\zeta(\alpha)L}\cdot\frac12=
+\frac3{5\zeta(\alpha)L}$. Summing over $k\le n$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Escape through a run of layers]\label{lem:ce:block}
+Let $\alpha>3$, $p\in(0,1)$, $T=\lceil p^{-1/2}\rceil$, $L\ge4e^{2T}$,
+$G\in[L/3,L]$. Consider $g\ge0$ consecutive layers, listed from the latest to
+the earliest as $1,\dots,g$, with independent gates and batches of the law of
+\cref{def:block-circuit}, and a fixed label $u\ne0$. Put $u^{(0)}=u$ and
+$u^{(i)}=(W^{(i)})_\sharp^{-1}u^{(i-1)}$, $W^{(i)}$ the gates of the $i$-th
+listed layer. Let $\mathrm{Esc}_g(u)$ be the event that for every $i<g$ no site
+$x$ of the batch of the $(i+1)$-th listed layer has $[u^{(i)},\mathbf z_x]=1$.
+Then $\sup_{u\ne0}\Pr(\mathrm{Esc}_g(u))\le C_0e^{-c_0\sqrt p\,g}$ with
+$C_0\ge1$, $c_0\in(0,\frac12]$ depending only on $\alpha$.
+\end{lemma}
+
+\begin{proof}
+\emph{One block of $T$ layers.} Note $T\ge2$, $T^2\ge1/p$ and
+$L\ge4e^{2T}\ge8/p$, so $m\ge pL-1\ge pL/2$. The labels
+$u^{(0)},u^{(1)},\dots$ are the chain of \cref{lem:ce:growth} along the
+reversed slots, observed every $G$ slots: the inverse of the product of the
+gates of a layer is the product of the inverse gates in reverse order, and the
+inverse of a uniform Clifford is uniform. Given the gates, the batches are
+independent uniform $m$-subsets, and the batch of listed layer $i+1$ avoids
+the $a_i:=\#\{x:[u^{(i)},\mathbf z_x]=1\}$ ``detecting'' sites with probability
+$\binom{L-a_i}m/\binom Lm=\prod_{l=0}^{m-1}\frac{L-a_i-l}{L-l}\le(1-a_i/L)^m\le
+e^{-a_im/L}$. Hence $\Pr(\mathrm{Esc}_T(u)\mid\text{gates})\le
+e^{-(m/L)\mathcal N}$ with $\mathcal N=\sum_{i<T}a_i$. Since this bound is a
+function of the label chain $(u^{(i)})_{i<T}$ only, $\Pr(\mathrm{Esc}_T(u))
+\le\E e^{-(m/L)\mathcal N}$ may be evaluated on any probability space carrying
+a process with the law of the chain of \cref{lem:ce:growth}. Pick $x_0\in\operatorname{supp}u$ and let
+$\tilde u_0$ be $u$ restricted to $x_0$. Couple slot by slot: if $\tilde
+u_{k-1}|_{e_k}\ne0$, draw $w$ uniform on $\F_2^4\setminus\{0\}$ and set
+$u_k|_{e_k}=\tilde u_k|_{e_k}=w$; if only $u_{k-1}|_{e_k}\ne0$, update $u$ alone
+with a fresh uniform $w$; otherwise change nothing. By induction $\tilde u_k$
+agrees with $u_k$ on $\operatorname{supp}\tilde u_k$, and by
+\cref{lem:ce:growth}(a) both marginals have the correct laws. Hence
+$\mathcal N\ge\tilde{\mathcal N}:=\sum_{i<T}\tilde a_i$, with $\tilde a_i$
+defined from $\tilde u^{(i)}$. By \cref{lem:ce:growth}(b),(c) with $n=iG\le TL$,
+$\E\tilde a_i\ge\frac23\cdot\frac{3iG}{5\zeta(\alpha)L}\ge\frac{2i}{15\zeta(\alpha)}$,
+so $\E\tilde{\mathcal N}\ge T(T-1)/(15\zeta(\alpha))\ge T^2/(30\zeta(\alpha))$.
+By \cref{lem:ce:cone}(b) and \cref{lem:ce:arc} (with $J_0=\{x_0\}$ and at most
+$TL$ slots), $\norm{\tilde{\mathcal N}}_r\le T\norm{|J_{TG}|}_r\le
+(1+C_{\alpha,r})T^2$. H\"older's inequality gives
+$\E\tilde{\mathcal N}\le\frac12\E\tilde{\mathcal N}+\norm{\tilde{\mathcal N}}_r
+\Pr(\tilde{\mathcal N}\ge\frac12\E\tilde{\mathcal N})^{1-1/r}$, so
+$\Pr(\tilde{\mathcal N}\ge\frac12\E\tilde{\mathcal N})\ge\delta_1:=
+(60\zeta(\alpha)(1+C_{\alpha,r}))^{-r/(r-1)}$. On that event
+$(m/L)\tilde{\mathcal N}\ge\frac p2\cdot\frac{T^2}{60\zeta(\alpha)}\ge
+\frac1{120\zeta(\alpha)}$. Therefore, using $\mathcal N\ge\tilde{\mathcal N}$,
+\[
+\Pr(\mathrm{Esc}_T(u))\le\E e^{-(m/L)\tilde{\mathcal N}}\le(1-\delta_1)+
+\delta_1e^{-1/(120\zeta(\alpha))}=1-\delta,\qquad
+\delta:=\delta_1\bigl(1-e^{-1/(120\zeta(\alpha))}\bigr)\in(0,1).
+\]
+\emph{Iteration.} Let $q=\lfloor g/T\rfloor$ and split the listed layers
+$1,\dots,qT$ into consecutive blocks $\beta_b=\{(b-1)T+1,\dots,bT\}$,
+$b=1,\dots,q$ (the remaining listed layers are ignored, which only enlarges
+the event). $\mathrm{Esc}_g(u)$ is contained in $\bigcap_{b\le q}\mathcal
+E_b$, where $\mathcal E_b$ is the event that for every $i\in\{(b-1)T,\dots,
+bT-1\}$ no site $x$ of the batch of listed layer $i+1$ has
+$[u^{(i)},\mathbf z_x]=1$. The event $\mathcal E_b$ is the event
+$\mathrm{Esc}_T(u^{((b-1)T)})$ computed with the gates and batches of block
+$\beta_b$ alone, with entering label $u^{((b-1)T)}$; this label is nonzero
+(symplectic maps are invertible) and is a function of the gates of blocks
+$\beta_1,\dots,\beta_{b-1}$. Let $\mathcal F_{b-1}$ be the $\sigma$-algebra
+generated by the gates and batches of blocks $\beta_1,\dots,\beta_{b-1}$. The
+gates and batches of $\beta_b$ are independent of $\mathcal F_{b-1}$, so
+$\Pr(\mathcal E_b\mid\mathcal F_{b-1})=\phi(u^{((b-1)T)})$ with
+$\phi(v)=\Pr(\mathrm{Esc}_T(v))\le1-\delta$ for every $v\ne0$ by the one-block
+bound. Since $\mathcal E_1,\dots,\mathcal E_{b-1}\in\mathcal F_{b-1}$,
+induction on $b$ gives $\Pr(\bigcap_{b\le q}\mathcal E_b)\le(1-\delta)^q$.
+Finally $(1-\delta)^q\le(1-\delta)^{g/T-1}\le(1-\delta)^{-1}e^{-\delta g/T}$
+and $T\le p^{-1/2}+1\le2p^{-1/2}$, so the lemma holds with
+$C_0=(1-\delta)^{-1}$ and $c_0=\delta/2$; both depend only on $\alpha$ (through
+$\zeta(\alpha)$, $r$ and $C_{\alpha,r}$), and $c_0\le\frac12$.
+\end{proof}
+
+\begin{lemma}[Minimal cancelling masks]\label{lem:ce:minimal}
+Fix a realization. Call $\lambda\in\Lambda\setminus\{0\}$ minimal if no
+$\mu\in\Lambda\setminus\{0\}$ has $\operatorname{supp}\mu\subsetneq
+\operatorname{supp}\lambda$. For $0\le s\le t$ let
+$R_s(\lambda)=\sum_{j:\lambda_j=1,\,\tau_j>s}(T_s)_\sharp v_j$ (the running
+Pauli just after the gates of layer $s$; $R_0(\lambda)=V\lambda$).
+\begin{enumerate}[label=(\alph*)]
+\item Every $\lambda\in\Lambda$ is a sum of minimal elements with disjoint
+supports inside $\operatorname{supp}\lambda$. Hence
+$U_K=\operatorname{span}\{V\lambda:\lambda\text{ minimal},\ |\lambda|\le K,\
+V\lambda\ne0\}$.
+\item $(C^{\mathsf T}\lambda)_i=[R_{\tau_i}(\lambda),\mathbf z_{x_i}]$ for every
+record $i$, and $R_{s-1}=(W_s)_\sharp^{-1}\bigl(R_s+\sum_{j:\lambda_j=1,
+\tau_j=s}\mathbf z_{x_j}\bigr)$.
+\item If $\lambda$ is minimal, $V\lambda\neq0$ and its latest record lies in
+layer $j$, then $R_s(\lambda)\ne0$ for all $0\le s<j$.
+\item If $\lambda$ is minimal and $|\lambda|\ge2$, the graph on
+$\operatorname{supp}\lambda$ joining $l\ne l'$ when $C_{li}=C_{l'i}=1$ for some
+record $i$ is connected.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\lambda\in\Lambda$ is not minimal, some nonzero $\mu\in\Lambda$ has
+smaller support, and $\lambda+\mu\in\Lambda$ has the complementary support;
+induct on $|\lambda|$. (b) $(C^{\mathsf T}\lambda)_i=\sum_{l:\tau_l>\tau_i}
+\lambda_l[v_l,v_i]$ (same-layer entries vanish), and $[\cdot,\cdot]$ is
+invariant under $(T_{\tau_i})_\sharp$, which maps $v_i$ to $\mathbf z_{x_i}$.
+The recursion follows from $T_s=W_sT_{s-1}$ and $(T_s)_\sharp v_j=\mathbf
+z_{x_j}$ for $\tau_j=s$. (c) Suppose $R_s(\lambda)=0$ with $s<j$ and let $\lambda'$
+be the restriction of $\lambda$ to layers $>s$ (nonempty). By (b),
+$R_{s'}(\lambda')=0$ for all $s'\le s$, so $(C^{\mathsf T}\lambda')_i=0$ for records
+$i$ in layers $\le s$; for $i$ in layers $>s$, $(C^{\mathsf T}\lambda')_i=
+(C^{\mathsf T}\lambda)_i=0$ since only $l>i$ enter. Thus $\lambda'\in\Lambda$; minimality
+forces $\lambda'=\lambda$, and then $V\lambda=R_0(\lambda)=0$ by (b), a
+contradiction. (d) Rows of $\operatorname{supp}\lambda$ with a $1$ in a common
+column form a clique, so for a connected component $\Gamma$ each column's
+nonzero entries in $\operatorname{supp}\lambda$ lie in $\Gamma$ or outside it;
+hence $C^{\mathsf T}1_\Gamma=0$ and $\Gamma=\operatorname{supp}\lambda$ by minimality.
+\end{proof}
+
+\begin{lemma}[Cancellations are rare]\label{lem:ce:gaps}
+Under the hypotheses of \cref{lem:ce:block}, let $\Theta$ be a set of $k$
+distinct space-time points $(\tau_l,x_l)$ with $\max_l\tau_l=j$, and let
+$\mathcal E_\Theta$ be the event that every $x_l\in M_{\tau_l}$ and that the
+indicator $\lambda_\Theta$ of these records is minimal in $\Lambda(j)$ with
+$V\lambda_\Theta\ne0$. Then $\Pr(\mathcal E_\Theta)\le p^kC_1^ke^{-c_0\sqrt p\,j}$,
+$C_1:=C_0e^{c_0}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Measurement of the points.} Let $\mathsf{Meas}$ be the event that
+$x_l\in M_{\tau_l}$ for all $l$. If $q$ of the points lie in one layer, they
+all belong to its batch with probability $\binom{L-q}{m-q}/\binom
+Lm=\prod_{i<q}\frac{m-i}{L-i}\le(m/L)^q$; batches of different layers are
+independent, so $\Pr(\mathsf{Meas})\le(m/L)^k\le p^k$. The event
+$\mathsf{Meas}$ depends only on the batches of the layers that contain points
+of $\Theta$; call the other layers \emph{free}. The gates of all layers and the
+batches of free layers are independent of $\mathsf{Meas}$, so conditioning on
+$\mathsf{Meas}$ does not change their joint law.
+
+\emph{Runs.} At most $k-1$ of the layers $1,\dots,j-1$ contain points of
+$\Theta$ (layer $j$ contains at least one), so at least $j-k$ of them are free,
+and the free layers among $1,\dots,j-1$ form $q\le k$ maximal runs of
+consecutive layers. List the runs from the latest to the earliest as
+$\rho_1,\dots,\rho_q$; let $\rho_i$ consist of $g_i$ layers, the latest being
+$s_i$ and the earliest $a_i=s_i-g_i+1$. Then $\sum_ig_i\ge j-k$.
+
+\emph{The event inside one run.} Write $\lambda=\lambda_\Theta$ and $R_s=R_s(
+\lambda)$, and put $u_i=R_{s_i}$. By \cref{lem:ce:minimal}(b), $u_i$ is a
+function of the gates of the layers $>s_i$ (and of the fixed points of
+$\Theta$), and inside $\rho_i$, where $\lambda$ has no records, the running
+Pauli evolves by $R_{s'-1}=(W_{s'})_\sharp^{-1}R_{s'}$. If
+$\lambda\in\Lambda(j)$, then for every record $i'$ in a layer $s'\in\rho_i$,
+$0=(C^{\mathsf T}\lambda)_{i'}=[R_{s'},\mathbf z_{x_{i'}}]$, i.e.\ no site of
+$M_{s'}$ detects $R_{s'}$. Listing the layers of $\rho_i$ as
+$s_i,s_i-1,\dots,a_i$, this is exactly the event $\mathrm{Esc}_{g_i}(u_i)$ of
+\cref{lem:ce:block}, computed with the gates and batches of $\rho_i$; it uses
+the batches of the layers of $\rho_i$ and the gates of the layers
+$s_i,\dots,a_i+1$. Let $\mathcal E_i'$ be the intersection of this event with
+$\{u_i\ne0\}$. By \cref{lem:ce:minimal}(c), $\mathcal E_\Theta\subseteq
+\mathsf{Meas}\cap\bigcap_{i\le q}\mathcal E'_i$.
+
+\emph{Conditioning.} For $i=0,\dots,q-1$ let $\mathcal H_i$ be the
+$\sigma$-algebra generated by the gates of all layers $>s_{i+1}$ and the
+batches of the free layers in $\rho_1,\dots,\rho_i$. Then
+$\mathcal E'_1,\dots,\mathcal E'_i\in\mathcal H_i$ (each $\mathcal E'_{i'}$ with
+$i'\le i$ uses gates of layers $\ge a_{i'}+1>s_{i+1}$ and batches of
+$\rho_{i'}$) and $u_{i+1}$ is $\mathcal H_i$-measurable, while the gates and
+batches of the layers of $\rho_{i+1}$ are independent of $\mathcal H_i$, also
+under $\Pr(\cdot\mid\mathsf{Meas})$. Hence, by \cref{lem:ce:block},
+\[
+\Pr(\mathcal E'_{i+1}\mid\mathcal H_i,\mathsf{Meas})=1_{u_{i+1}\ne0}\,
+\Pr(\mathrm{Esc}_{g_{i+1}}(v))\big|_{v=u_{i+1}}\le C_0e^{-c_0\sqrt p\,g_{i+1}} .
+\]
+Multiplying these bounds for $i=q-1,q-2,\dots,0$ (tower property),
+\[
+\Pr(\mathcal E_\Theta)\le\Pr(\mathsf{Meas})\prod_{i\le q}C_0e^{-c_0\sqrt
+p\,g_i}\le p^kC_0^ke^{-c_0\sqrt p\,(j-k)}\le p^k(C_0e^{c_0})^ke^{-c_0\sqrt p\,j},
+\]
+using $C_0\ge1$, $q\le k$ and $\sqrt p\le1$.
+\end{proof}
+
+\begin{lemma}[Box graph]\label{lem:ce:box}
+Let $\alpha>3$, $G\le L$, $j\ge1$, $b=j$. If $L\ge b$ partition $\Z_L$ into
+$n=\lfloor L/b\rfloor$ arcs (\emph{boxes}) of sizes in $[b,2b)$; if $L<b$ let
+$\Z_L$ be the only box. Let $\mathfrak G_j$ be the graph on boxes with $X\sim Y$
+iff $X=Y$, or $Y$ meets $\mathrm{Cone}(X;\text{slots of layers }1..j)$, or $X$
+meets $\mathrm{Cone}(Y;\text{same})$; let $d_X$ be the number of neighbours of
+$X$, itself included. Then (a) $\E d_X^q\le C_{\alpha,q}$ for every integer
+$q\ge1$, uniformly in $L,j,X$; (b) for $R>0$, $\Pr(X\text{ has a neighbour at
+cyclic box distance}>R)\le C_\alpha R^{-r}$.
+\end{lemma}
+
+\begin{proof}
+If $L<b$ there is one box and $d_X=1$; let $L\ge b$. The slots of layers
+$1,\dots,j$ are $n_s:=jG\le jL=bL$ iid pairs $e_1,\dots,e_{n_s}$ (labels play
+no role here).
+
+(a) \emph{A covering process.} We define, slot by slot, a list of $k'_i$
+arcs of total size $S_i$ whose union $\mathcal U_i$ contains
+$\mathrm{Cone}(X;e_1,\dots,e_i)$. Start with the single arc $X$, so $k'_0=1$,
+$S_0<2b$. At slot $i$: if $e_i$ has exactly one endpoint $a$ in
+$\mathcal U_{i-1}$ and the other endpoint $a'$ outside, and its distance $d$
+satisfies $d\le b$, replace an arc containing $a$ by its union with the
+shortest arc $[a,a']$ (an arc again, or the whole ring), which adds at most $d$
+sites; if $d>b$, add $\{a'\}$ as a new arc. In all other cases do nothing. By
+induction $\mathcal U_i\supseteq\mathrm{Cone}(X;e_1,\dots,e_i)$: if $e_i$ meets
+the cone it meets $\mathcal U_{i-1}$, and then either both endpoints are
+already in $\mathcal U_{i-1}$ or the outer one is added. Put
+$N_i=k'_i+S_i/b\ge1$; then $N_0<3$, and $0\le N_i-N_{i-1}\le2$ (at most
+$d/b\le1$ in the first case, $1+1/b\le2$ in the second).
+
+\emph{Drift.} Condition on the past. For a fixed distance $d$, a pair
+$\{x,x+d\}$ has exactly one endpoint in a union of $k'$ arcs for at most
+$2k'd$ origins $x$ (for one arc $J$, the origins with $x\in J\not\ni x+d$
+number $|J\setminus(J-d)|\le d$, and similarly for $x\notin J\ni x+d$), and it
+meets a set of $S$ sites for at most $2S$ origins. Hence, with
+$\Delta=N_i-N_{i-1}$, $k'=k'_{i-1}$, $S=S_{i-1}$, $N=N_{i-1}$,
+\[
+\E[\Delta\mid\text{past}]\le\sum_{d\le b}\pi_d\frac{2k'd}L\cdot\frac db
++2\sum_{d>b}\pi_d\frac{2S}L
+\le\frac{2\zeta(\alpha-2)\,k'}{Lb}+\frac{4S}{L}\cdot\frac{b^{1-\alpha}}{\alpha-1}
+\le\frac{c'_\alpha N}{Lb},
+\]
+with $c'_\alpha=2\zeta(\alpha-2)+4/(\alpha-1)$. Here we used $\pi_d\le
+d^{-\alpha}$, $\sum_dd^{2-\alpha}\le\zeta(\alpha-2)$ (as $\alpha>3$),
+$\sum_{d>b}d^{-\alpha}\le\int_b^\infty x^{-\alpha}\dd x=b^{1-\alpha}/(\alpha-1)$,
+$k'\le N$, and $S\,b^{1-\alpha}=(S/b)\,b^{2-\alpha}\le N b^{-1}$ (as $b\ge1$,
+$\alpha>3$).
+
+\emph{Moments.} For an integer $q\ge1$, the mean value theorem and
+$0\le\Delta\le2\le2N$ give $(N+\Delta)^q-N^q\le q(N+2)^{q-1}\Delta\le
+q3^{q-1}N^{q-1}\Delta$, so
+\[
+\E[N_i^q\mid\text{past}]\le N_{i-1}^q\Bigl(1+\frac{q3^{q-1}c'_\alpha}{Lb}\Bigr),
+\qquad
+\E N_{n_s}^q\le3^q\Bigl(1+\frac{q3^{q-1}c'_\alpha}{Lb}\Bigr)^{bL}\le
+3^qe^{q3^{q-1}c'_\alpha}.
+\]
+\emph{Degrees.} An arc of $s$ sites meets at most $s/b+2$ boxes (boxes have at
+least $b$ sites), so at most $S/b+2k'\le2N_{n_s}$ boxes meet
+$\mathrm{Cone}(X;e_1,\dots,e_{n_s})$. By \cref{lem:ce:cone}(a), $X$ meets
+$\mathrm{Cone}(Y;e_1,\dots,e_{n_s})$ iff $Y$ meets
+$\mathrm{Cone}(X;e_{n_s},\dots,e_1)$; the reversed sequence is again iid with
+the same law, so the number of such $Y$ is at most $2N'$, where $N'$ is the
+covering process along the reversed sequence and has the law of $N_{n_s}$.
+Hence $d_X\le1+2N_{n_s}+2N'\le5\max(N_{n_s},N')$ and
+$\E d_X^q\le5^q(\E N_{n_s}^q+\E N'^q)\le2\cdot15^qe^{q3^{q-1}c'_\alpha}=:
+C_{\alpha,q}$.
+
+(b) Let $R\ge1$ (for $R<1$ the bound holds with $C_\alpha\ge1$). Suppose $X$
+has a neighbour $Y$ at cyclic box distance $>R$. Then $Y$ meets
+$\mathrm{Cone}(X;e_1,\dots,e_{n_s})$ or (by \cref{lem:ce:cone}(a)) meets
+$\mathrm{Cone}(X;e_{n_s},\dots,e_1)$. Let $J$ be the arc of \cref{lem:ce:arc}
+started from $J_0=X$ along the corresponding sequence; it contains the cone, so
+it is an arc containing $X$ and a site of $Y$. Between $X$ and $Y$, in either
+direction around the ring, lie at least $\lfloor R\rfloor\ge R/2$ whole boxes,
+and $J$ contains all boxes on one side; hence $|J|\ge Rb/2$. By
+\cref{lem:ce:arc} with $s=r$, $\norm{|J|}_r\le|X|+C_{\alpha,r}n_s/L\le
+(2+C_{\alpha,r})b$, and by Markov's inequality applied to $|J|^r$ for each of
+the two sequences,
+\[
+\Pr(X\text{ has a neighbour at box distance}>R)\le2\Bigl(\frac{2(2+C_{\alpha,r})}
+{R}\Bigr)^r=:C_\alpha R^{-r}.
+\]
+\end{proof}
+
+\begin{lemma}[Walks]\label{lem:ce:walks}
+Let $\mathfrak G$ be a finite graph with a loop at each vertex, degrees $d_X$
+(loop counted once), $D=\sum_Xd_X$, and a set of \emph{long} edges; let $\ell$
+be the number of ordered pairs $(X,Y)$ joined by a long edge. For $M\ge1$ the
+number of walks $(X_0,\dots,X_M)$ is at most $\sum_Xd_X^M$, and the number using
+a long edge is at most $M(\ell\sum_Xd_X^{2M-1})^{1/2}$. Consequently, for
+$\mathfrak G_j$ of \cref{lem:ce:box} with long edges those of box distance
+$>R$, the expected number of long walks of length $M$ is at most $C_{\alpha,M}\,
+n\,R^{-r/4}$.
+\end{lemma}
+
+\begin{proof}
+Run the simple random walk from its stationary law $\pi(X)=d_X/D$. A walk
+$\omega$ has probability $D^{-1}\prod_{i=1}^{M-1}d_{X_i}^{-1}$, so a set
+$\mathcal W$ of walks has $|\mathcal W|=D\,\E_\pi[1_{\mathcal W}\prod_{i=1}^{M-1}
+d_{X_i}]$. Each $X_i$ has law $\pi$, so H\"older gives $\E_\pi\prod_{i=1}^{M-1}
+d_{X_i}^q\le\E_\pi d^{q(M-1)}=D^{-1}\sum_Xd_X^{q(M-1)+1}$. With $q=1$ this is
+the first bound. Step $i$ is long with probability $\ell/D$; Cauchy--Schwarz
+with $q=2$ and a union bound over $i$ give the second. For $\mathfrak G_j$,
+$\E\ell\le\sum_X(\E d_X^2)^{1/2}\Pr(X\text{ has a long edge})^{1/2}\le
+C_\alpha nR^{-r/2}$ by \cref{lem:ce:box}, and Cauchy--Schwarz in expectation
+gives the last claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:ce:sqrtp}]
+Let $N_{k,j}$ be the number of minimal $\lambda\in\Lambda(j)$ with
+$|\lambda|=k$, $V\lambda\ne0$ and latest record in layer $j$. For $t\ge j$
+these are exactly the minimal elements of $\Lambda(t)$ with these properties
+(zero padding, and minimality only concerns subsets of the support). By
+\cref{lem:ce:minimal}(a), $\dim U_K(t)\le\sum_{k\le K}\sum_{j\le t}N_{k,j}$, so
+it suffices to show $\sum_{j\ge1}\E N_{k,j}\le C_{\alpha,k}\sqrt p\,L$. We
+assume the hypotheses of \cref{lem:ce:block}, which hold for $L\ge L_0(p)$.
+
+Index each candidate set $\Theta$ by its \emph{root} (a point in layer $j$,
+$L$ choices of site), the layers $\tau_2,\dots,\tau_k\in\{1..j\}$ ($\le
+j^{k-1}$ choices) and the sites $x_2,\dots,x_k$. For $k=1$,
+\cref{lem:ce:gaps} gives $\E N_{1,j}\le LpC_1e^{-c_0\sqrt pj}$. Let $k\ge2$, use
+the boxes and $\mathfrak G_j$ of \cref{lem:ce:box} with $b=j$, and let
+$R=e^{a\sqrt pj}$ with $a=c_0/(2(k-1))$.
+
+\emph{Geometry of $\mathcal E_\Theta$.} If records $l,l'$ of $\lambda_\Theta$
+satisfy $C_{li}=C_{l'i}=1$, then $\tau_i<\tau_l,\tau_{l'}$ and
+$[(T_{\tau_i})_\sharp v_l,\mathbf z_{x_i}]=1$; the label $(T_{\tau_i})_\sharp
+v_l$ is $\mathbf z_{x_l}$ propagated back through layers $\tau_l,\dots,\tau_i+1$,
+so by \cref{lem:ce:cone} $x_l\in\mathrm{Cone}(\{x_i\};\text{slots of layers }
+1..j)$, and likewise $x_{l'}$. Hence the boxes of $x_l,x_{l'}$ are at
+$\mathfrak G_j$-distance $\le2$, and by \cref{lem:ce:minimal}(d) on $\mathcal
+E_\Theta$ every point of $\Theta$ lies in a box at $\mathfrak G_j$-distance
+$\le2(k-1)$ from the root box.
+
+\emph{Near sets:} all points of $\Theta$ in boxes at cyclic box distance $\le R$
+from the root box. There are at most $L\,j^{k-1}(2b(2R+1))^{k-1}$ of them, and
+\cref{lem:ce:gaps} bounds each $\Pr(\mathcal E_\Theta)$. \emph{Far sets:} the
+others; then $\mathcal E_\Theta$ requires the points to be measured and the
+gate event $\mathcal F_\Theta$ that all boxes are within $\mathfrak
+G_j$-distance $2(k-1)$ of the root box, so $\Pr(\mathcal E_\Theta)\le
+p^k\Pr(\mathcal F_\Theta)$ (gates are independent of batches). Encode an ordered
+tuple of boxes $(Y_2,\dots,Y_k)$ within distance $2(k-1)$ of $X$ by the walk of
+length $M=4(k-1)^2$ that, for each $i$, follows a canonical shortest path to
+$Y_i$, waits on the loop at $Y_i$ until $2(k-1)$ steps are used, and returns;
+$Y_i$ is read off at step $(i-2)4(k-1)+2(k-1)$, so the encoding is injective. If
+some $Y_i$ has box distance $>R$ from $X$, this walk uses an edge of box
+distance $>R/(2(k-1))$. Each box has $<2b$ sites, so by \cref{lem:ce:walks}
+\[
+\sum_{\Theta\ \rm far}\Pr(\mathcal E_\Theta)\le p^kj^{k-1}(2b)^k\,C_{\alpha,k}
+\,n\Bigl(\frac{R}{2(k-1)}\Bigr)^{-r/4}\le C'_{\alpha,k}\,p^kLj^{2k-2}R^{-r/4},
+\]
+using $nb\le L$ (if $L<b$ there are no far sets). Adding the near part and
+inserting $b=j$ and $R$,
+\[
+\E N_{k,j}\le C''_{\alpha,k}\,p^kLj^{2k-2}\bigl(R^{k-1}e^{-c_0\sqrt pj}+
+R^{-r/4}\bigr)\le 2C''_{\alpha,k}\,p^kLj^{2k-2}e^{-c_k\sqrt pj},
+\]
+$c_k=c_0\min(\frac12,\frac r{8(k-1)})\le\frac12$. Finally
+$\sum_{j\ge1}j^{n}e^{-\sigma j}\le\int_0^\infty(x+1)^ne^{-\sigma x}\dd x\le
+2^{n+1}n!\,\sigma^{-n-1}$ for $0<\sigma\le1$; with $n=2k-2$ and
+$\sigma=c_k\sqrt p$ this gives $\sum_j\E N_{k,j}\le C_{\alpha,k}p^kL\,
+p^{-(2k-1)/2}=C_{\alpha,k}\sqrt p\,L$, and the case $k=1$ is the same with
+$n=0$.
+\end{proof}
+
+\begin{corollary}[No bounded-order sub-record sees the reference]\label{cor:ce:sqrtp-ref}
+Under the hypotheses of \cref{thm:ce:sqrtp}, with the reference qubit and
+uniform Clifford encoder of \cref{def:ref-entropy}, and every $t\ge0$, the
+probability that some set $S$ of at most $K$ records up to depth $t$ has a
+joint state with $R$ that is not a product is at most
+$2C_{\alpha,K}\sqrt p+2^{1-L/2}$.
+\end{corollary}
+
+\begin{proof}
+Conditionally on the circuit, if $U_K(t)\cap(\mathcal S_E^\perp\setminus
+\mathcal S_E)=\emptyset$ then every $S$ with $|S|\le K$ has $\mathcal
+A_S\subseteq U_K(t)$ and \cref{lem:ce:reference}(b) applies. By
+\cref{lem:ce:reference}(d) with $B=U_K(t)$ the failure probability is at most
+$\Pr(\dim U_K(t)>L/2)+2^{L/2-L+1}$, and Markov's inequality with
+\cref{thm:ce:sqrtp} bounds the first term.
+\end{proof}
+
+\begin{proposition}[The full record eventually reveals everything]\label{prop:ce:full-record}
+For every $L\ge2$, $G\ge1$, $\alpha$ and $p$ with $m\ge1$, almost surely there is
+$t_*<\infty$ such that for all $t\ge t_*$ every feasible $K_y$ has rank one;
+then $h(t)=L$ and the reference qubit is pure. In particular
+$\E h(t)/L\to1$ as $t\to\infty$ at fixed $L$.
+\end{proposition}
+
+\begin{proof}
+Let $d=\lceil L/m\rceil$ and let $\mathcal B_q$ be the event that in layers
+$(q-1)d+1,\dots,qd$ every gate is the identity modulo phases and the batches are
+$\{(i-1)m,\dots,im-1\}\bmod L$, $i=1,\dots,d$, which cover $\Z_L$. The events
+$\mathcal B_q$ are independent with probability $|\mathcal C_2|^{-Gd}\binom Lm^{-d}>0$,
+so one occurs a.s. On $\mathcal B_q$ the Kraus operator of the block is a
+product of $Z$-projectors on all sites, of rank one, so every later $K_y$ has
+rank $\le1$; \cref{lem:ce:record}(d) gives $h=L$ and
+\cref{lem:ce:reference}(c) purity. Dominated convergence gives the limit.
+\end{proof}
+
+\begin{remark}[What it shows]\label{rem:ce:sqrtp-shows}
+At $\alpha>3$ and weak monitoring, at \emph{every} age only an $O_K(\sqrt p)$
+fraction of the input Pauli space is accessible through parities of at most $K$
+records, and with probability $1-O_K(\sqrt p)-2^{1-L/2}$ no set of at most $K$
+records is correlated with the reference at all (\cref{cor:ce:sqrtp-ref}). Yet
+at each finite $L$ the full record eventually reveals all $L$ input bits and
+purifies the reference (\cref{prop:ce:full-record}): for any fixed $K$,
+$\liminf_t\E[h(t)-\dim U_K(t)]\ge(1-C_{\alpha,K}\sqrt p)L$. So purification at
+weak monitoring is carried by record parities of unbounded order. Any argument
+that controls the information about the reference through records of bounded
+joint order (in particular through individual records) misses most of it in
+this limit and cannot bound the unrestricted record.
+\end{remark}
+
+\begin{remark}[Scope]\label{rem:ce:sqrtp-scope}
+The size condition $L\ge L_0(p)$ is exponentially large in $p^{-1/2}$; it
+enters through \cref{lem:ce:growth}(c) (to keep the dual process away from
+the full ring during $TL$ slots) and, more mildly, through $m\ge pL/2$ in
+\cref{lem:ce:block}. The constant $C_{\alpha,K}$ is
+not uniform in $K$ and degenerates as $\alpha\downarrow3$ (through
+$r=(\alpha-1)/2\downarrow1$ in \cref{lem:ce:block}).
+\end{remark}
+
+\section{The two-copy collision proxy}\label{sec:ce:collision}
+
+\begin{definition}[Half-ring entropy and collision proxy]\label{def:ce:collision}
+Let $L$ be even, $A=\{0,\dots,L/2-1\}$, and start the Clifford circuit from
+$\ket0^{\otimes L}$. A gate is \emph{crossing} if its pair meets both $A$ and
+$\bar A$. A \emph{half-history} $\xi$ of depth $t$ consists of the geometry of
+layers $1..t$ and the labels of all non-crossing gates; given $\xi$, the $k$
+crossing labels $U=(U_1,\dots,U_k)$ are iid uniform two-qubit Cliffords
+(labels are iid and independent of the geometry). For $(\xi,U)$ and a record
+$y$ of probability $p(y)>0$, let $\rho_{A,y}$ be the reduced state on $A$ of the
+post-measurement pure state and $S_A(y)$ its von Neumann entropy. Define the
+\emph{physical entropy} $\bar S(\xi)=\E_U\sum_yp(y)S_A(y)$, the \emph{record
+collision probability} $w=\sum_yp(y)^2$, $Z_2=\sum_yp(y)^2\tr\rho_{A,y}^2$, and
+the \emph{two-copy collision proxy}
+\[
+A_2(\xi)=-\log_2\frac{\E_UZ_2}{\E_Uw}.
+\]
+This is the conditional R\'enyi entropy of \cite[Eq.~(4)]{block-et-al-2022}
+(equation numbering of arXiv:2104.13372v1), with the realization average
+restricted to the crossing labels.
+\end{definition}
+
+\begin{lemma}[Stabilizer facts]\label{lem:ce:stab}
+Let $\psi$ be a pure stabilizer state of $n$ qubits with stabilizer group
+$\mathcal S$ and unsigned group $H=\ell(\mathcal S)$ (isotropic, $\dim H=n$, so
+$H=H^\perp$), and $P$ a Hermitian Pauli. (i) If $\ell(P)\in H$ the outcome of
+measuring $P$ is deterministic and $\psi$ is unchanged; otherwise both outcomes
+have probability $\frac12$ and each post-measurement state is a stabilizer
+state with unsigned group $(H\cap\ell(P)^\perp)+\langle\ell(P)\rangle$. (ii) Pure
+stabilizer states with the same unsigned group differ by a Pauli operator, hence
+have equal entanglement entropies; the reduced state on any $A$ is proportional
+to a projector, so $\tr\rho_A^2=2^{-S_A}$. (iii) Consequently, in a Clifford
+realization started from $\ket0^{\otimes L}$ the set of measurements with random
+outcome is the same on every branch; if there are $r$ of them, every feasible
+record has probability $2^{-r}$, $w=2^{-r}$, $S_A(y)$ does not depend on the
+feasible $y$, and $Z_2=w\,2^{-S_A}$. (iv) Let $m_1,\dots,m_c$ be linearly
+independent labels of pairwise commuting Hermitian Paulis, spanning $\mathcal
+M$, measured in this order on $\psi$. Then the number of random outcomes is
+$c-\dim(\mathcal M\cap H)$, the final state has unsigned group
+$(H\cap\mathcal M^\perp)+\mathcal M$, and a Pauli with label
+$t\in\mathcal M^\perp$ has a deterministic value in the final state iff
+$t\in H+\mathcal M$.
+\end{lemma}
+
+\begin{proof}
+(i) If $\ell(P)\in H$, then $\pm P\in\mathcal S$ (two Hermitian Paulis with the
+same label differ by a sign), so $\psi$ is an eigenvector of $P$, the outcome is
+deterministic and $\psi$ is unchanged. If $\ell(P)\notin H=H^\perp$, some
+$g\in\mathcal S$ anticommutes with $P$, so $\bra\psi P\ket\psi=\bra\psi
+Pg\ket\psi=-\bra\psi gP\ket\psi=-\bra\psi P\ket\psi=0$ and both outcomes have
+probability $\frac12$. The post-measurement state $(I\pm P)\ket\psi$
+(normalized) is stabilized by $\pm P$ and by every element of $\mathcal S$ that
+commutes with $P$. These elements have labels $H\cap\ell(P)^\perp$, a subspace
+of dimension $n-1$ (the functional $[\cdot,\ell(P)]$ is nonzero on $H$), not
+containing $\ell(P)$; together with $\pm P$ they generate a commuting group
+with $n$ independent generators, not containing $-I$ (it has a common
+eigenvector with eigenvalue $1$), whose label space is
+$(H\cap\ell(P)^\perp)+\langle\ell(P)\rangle$. Such a group stabilizes a unique
+state.
+
+(ii) If $\mathcal S,\mathcal S'$ have the same label space $H$, then for each
+$h\in H$ the elements of $\mathcal S,\mathcal S'$ with label $h$ differ by a
+sign $\chi(h)\in\{\pm1\}$, and $\chi$ is a character of $H$. Every character of
+$H$ extends to a linear functional on $\F_2^{2n}$, and by nondegeneracy of
+$[\cdot,\cdot]$ it has the form $h\mapsto(-1)^{[q,h]}$. Conjugation by a Pauli
+$Q_q$ with label $q$ multiplies the element with label $h$ by $(-1)^{[q,h]}$,
+so $Q_q$ maps the state of $\mathcal S$ to that of $\mathcal S'$; being a
+tensor product of one-site unitaries, it does not change entanglement
+entropies. For the second claim, $\psi=\ket\psi\bra\psi=2^{-n}\sum_{g\in\mathcal
+S}g$ (the right side is the projector onto the joint $+1$ eigenspace, which is
+one-dimensional). Taking the partial trace over $\bar A$ kills every $g$ that
+acts nontrivially on $\bar A$, so $\rho_A=2^{-|A|}\sum_{g\in\mathcal S_A}g|_A$,
+where $\mathcal S_A=\{g\in\mathcal S:\operatorname{supp}g\subseteq A\}$ is a
+group of order $2^{d_A}$. Thus $\rho_A=2^{d_A-|A|}\Pi_A$ with $\Pi_A$ the
+projector $2^{-d_A}\sum_{g\in\mathcal S_A}g|_A$ of rank $2^{|A|-d_A}$; the
+spectrum is flat, $S_A=|A|-d_A$, and $\tr\rho_A^2=2^{-S_A}$.
+
+(iii) By induction over the operations of the circuit. A gate $W$ maps the
+unsigned group $H$ to $W_\sharp H$ on every branch; by (i) a measurement is
+random or deterministic according to whether its label lies in the current
+unsigned group, and the new unsigned group depends only on the old one. So the
+unsigned groups, and the set of random measurements, are the same on all
+branches. A feasible record then has probability $2^{-r}$ (each random
+measurement contributes $\frac12$, each deterministic one $1$), so
+$w=\sum_y2^{-2r}=2^{-r}$; the post-measurement states of different feasible
+records have the same unsigned group, hence by (ii) the same $S_A$, and
+$Z_2=\sum_yp(y)^2\,2^{-S_A}=w\,2^{-S_A}$.
+
+(iv) Let $\mathcal M_i=\operatorname{span}\{m_1,\dots,m_i\}$ and $H_i$ the
+unsigned group after $i$ measurements. We show $H_i=(H\cap\mathcal
+M_i^\perp)+\mathcal M_i$ by induction. This space is isotropic and has
+dimension $n$: indeed $\dim(H\cap\mathcal M_i^\perp)=2n-\dim(H+\mathcal M_i)
+=n-i+\dim(H\cap\mathcal M_i)$, and its intersection with $\mathcal M_i$ is
+$H\cap\mathcal M_i$ (as $\mathcal M_i\subseteq\mathcal M_i^\perp$). Since
+$\mathcal M_i\subseteq m_{i+1}^\perp$, the modular law gives $H_i\cap
+m_{i+1}^\perp=(H\cap\mathcal M_{i+1}^\perp)+\mathcal M_i$. If the $(i+1)$-st
+outcome is random, (i) gives $H_{i+1}=(H_i\cap m_{i+1}^\perp)+\langle
+m_{i+1}\rangle=(H\cap\mathcal M_{i+1}^\perp)+\mathcal M_{i+1}$. If it is
+deterministic, $H_{i+1}=H_i$, which contains $m_{i+1}$ and lies in
+$m_{i+1}^\perp$; hence it contains $(H\cap\mathcal M_{i+1}^\perp)+\mathcal
+M_{i+1}$, and both have dimension $n$. Next, $m_{i+1}\in H_i$ iff
+$m_{i+1}=h+\mu$ with $h\in H\cap\mathcal M_i^\perp$, $\mu\in\mathcal M_i$, iff
+$H\cap\mathcal M_{i+1}\not\subseteq\mathcal M_i$ (the element $h=m_{i+1}+\mu$
+is automatically in $\mathcal M_i^\perp$), iff $\dim(H\cap\mathcal
+M_{i+1})=\dim(H\cap\mathcal M_i)+1$. Summing over $i$, the number of
+deterministic outcomes is $\dim(H\cap\mathcal M)$. Finally, for
+$t\in\mathcal M^\perp$, the value of $t$ is deterministic iff $t\in H_c$ by
+(i), and $t=h+\mu$ with $h\in H$, $\mu\in\mathcal M$ forces $h=t+\mu\in\mathcal
+M^\perp$; so $t\in H_c$ iff $t\in H+\mathcal M$.
+\end{proof}
+
+\emph{Idea.} For stabilizer circuits started from a product state, $S_A(y)$
+does not depend on the feasible record and $\tr\rho_{A,y}^2=2^{-S_A}$
+(\cref{lem:ce:stab}). So the difference between $A_2$ and $\bar S$ lies only
+in how the crossing labels are averaged: $\bar S=\E_US_A$, whereas
+$2^{-A_2}=\E_U[w\,2^{-S_A}]/\E_U[w]$ is an average of $2^{-S_A}$ in which each
+labelling is weighted by its record collision probability $w=2^{-r}$, $r$ the
+number of random outcomes. In the construction below, outside a rare event,
+$S_A\in\{0,1\}$ with $S_A=0$ exactly when four independent ``cells'' are
+``sharp''. A sharp cell has probability $2/9$ but carries only a share $1/5$ of
+the collision weight (\cref{lem:ce:cell}). Hence the weighted average sees the
+low-entropy event with probability $b=5^{-4}$ instead of $a=(2/9)^4$, and
+$A_2\approx1-\log_2(1+b)\approx1-b/\ln2$ exceeds $\bar S\approx1-a$ because
+$a>b/\ln2$. A qubit $z$ that is maximally entangled across the cut converts the
+parity of the four cells into one bit of entanglement, and independent copies
+make the excess extensive.
+
+\paragraph{Two gadgets.} Let $B$ denote the Clifford $\mathrm{CNOT}_{1\to2}(H\otimes
+I)$ (Bell preparation from $\ket{00}$). A \emph{cell} uses four qubits
+$i_1,o_1\in\bar A$ and $i_2,o_2\in A$, initially $\ket0$: apply $B$ on
+$(i_1,o_1)$ and on $(i_2,o_2)$, a crossing gate $U$ on $(o_1,o_2)$, then
+$H\otimes H$ on $(i_1,o_1)$ and $\mathrm{CNOT}_{i_2\to o_2}(H\otimes H)$ on
+$(i_2,o_2)$, and measure $Z$ on $i_1,o_1,o_2$. A \emph{resource} uses
+$z\in A$ and $s_l,s'_l\in\bar A$ ($l=1..8$), initially $\ket0$: apply $B$ on
+each $(s_l,s'_l)$, then crossing gates $U'_l$ on $(z,s_l)$ for $l=1,\dots,8$
+in this order.
+
+\begin{lemma}[Cell]\label{lem:ce:cell}
+For every label $U$, after the cell the four qubits are in a product state and
+$i_2$ is in a pure state that is either a $Z$-eigenstate (the cell is
+\emph{sharp}) or an $X$- or $Y$-eigenstate (\emph{unbiased}: a $Z$ measurement of
+$i_2$ has uniform outcome). Let $r_c\in\{0,1,2,3\}$ be the number of random
+outcomes among the three measurements and $w_c=2^{-r_c}$. For uniform $U$ the
+pair $(r_c,\text{sharp})$ has the law
+\[
+\begin{array}{c|ccccc}
+(r_c,\text{sharp})&(1,\text{no})&(2,\text{no})&(2,\text{yes})&(3,\text{no})&(3,\text{yes})\\\hline
+\text{probability}&16/720&160/720&32/720&384/720&128/720
+\end{array}
+\]
+In particular
+\[
+\Pr(\text{sharp})=\tfrac29,\qquad \E w_c=\tfrac16,\qquad
+\E[w_c1_{\rm sharp}]/\E w_c=\tfrac15 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction to a statement about labels.} Write $V=\mathrm{CNOT}_{i_2\to
+o_2}(H\otimes H)$. Measuring $Z_{o_2}$ after $V$ is the same as measuring
+$V^\dagger Z_{o_2}V=X_{i_2}X_{o_2}$ before $V$ and then applying $V$; likewise
+$Z_{i_1},Z_{o_1}$ after $H\otimes H$ correspond to $X_{i_1},X_{o_1}$ before it,
+and $Z_{i_2}$ after $V$ corresponds to $V^\dagger Z_{i_2}V=X_{i_2}$. (We used
+$HZH=X$, and that $\mathrm{CNOT}_{i_2\to o_2}$ maps $Z_{o_2}\mapsto
+Z_{i_2}Z_{o_2}$ and fixes $Z_{i_2}$.) So the cell is equivalent to: prepare the
+state $\phi_U$ obtained from the two Bell pairs by applying $U$ on
+$(o_1,o_2)$; measure the commuting Paulis $X_{i_1}$, $X_{o_1}$,
+$X_{i_2}X_{o_2}$; the cell is sharp iff $X_{i_2}$ then has a deterministic
+value. Write a label of the four qubits as $(a;b)$ with $a\in\F_2^4$ the part
+on $(i_1,i_2)$ and $b\in\F_2^4$ the part on $(o_1,o_2)$, both ordered as in
+\cref{sec:ce:prelim}. Each Bell pair $B\ket{00}$ is stabilized by $X_iX_o$ and
+$Z_iZ_o$, so the unsigned group of the two Bell pairs is $\{(a;a)\}$, and that
+of $\phi_U$ is $H=\{(a;Aa):a\in\F_2^4\}$ with $A=U_\sharp$, which is uniform on
+$\mathrm{Sp}(4,\F_2)$ by \cref{lem:ce:clifford}(a). Let $\mathcal X\subseteq
+\F_2^4$ be the two-dimensional space of $X$-type labels on two qubits, with
+coordinates $e=(e_1,e_2)\in\F_2^2$ ($e_s=1$ iff the component at the $s$-th
+qubit is $\ell(X)$). The measured labels span
+\[
+\mathcal M=\{((c_1,c_3);(c_2,c_3)):c\in\F_2^3\}\subseteq\mathcal X\oplus\mathcal X,
+\]
+and the target label is $t=((0,1);(0,0))\in\mathcal M^\perp$. By
+\cref{lem:ce:stab}(iv), $r_c=3-\dim(\mathcal M\cap H)$ and the cell is sharp
+iff $t\in H+\mathcal M$.
+
+\emph{The two quantities.} Let $\mathcal S=\mathcal X\cap A^{-1}\mathcal X$ and
+$\psi(a)=e_2(a)+e_2(Aa)$ for $a\in\mathcal S$, a linear functional on
+$\mathcal S$. An element $(a;Aa)$ of $H$ lies in $\mathcal M$ iff
+$a\in\mathcal X$, $Aa\in\mathcal X$ and $e_2(Aa)=e_2(a)$; hence $\mathcal
+M\cap H\cong\ker\psi$. Next, $t\in H+\mathcal M$ iff $t+\mu\in H$ for some
+$\mu\in\mathcal M$, i.e.\ iff some $((c_1,1+c_3);(c_2,c_3))$ lies in $H$, i.e.\
+iff some $a\in\mathcal S$ has $\psi(a)=1$. Therefore
+\[
+\text{sharp}\iff\psi\ne0,\qquad r_c=3-\dim\mathcal S+1_{\rm sharp}.
+\]
+\emph{Counting.} Use coordinates $(x,z)\in\F_2^2\times\F_2^2$ for two-qubit
+labels ($x$ the $X$-bits, $z$ the $Z$-bits), so that
+$[(x,z),(x',z')]=x\cdot z'+z\cdot x'$ and $\mathcal X=\{(x,0)\}$.
+\begin{itemize}
+\item \emph{The stabilizer $\mathcal P=\{A:A\mathcal X=\mathcal X\}$ has $48$
+elements, and $A\mapsto A|_{\mathcal X}$ maps it onto $\mathrm{GL}(\mathcal
+X)\cong\mathrm{GL}(2,\F_2)$ ($6$ elements) with fibres of size $8$.} A linear
+map preserving $\mathcal X$ has the form $A(x,z)=(Px+Qz,Rz)$. It is symplectic
+iff $[A(x,0),A(0,z')]=x\cdot z'$ and $[A(0,z),A(0,z')]=0$ for all $x,z,z'$,
+i.e.\ iff $P^{\mathsf T}R=I$ and $Q^{\mathsf T}R$ is symmetric. So $P\in
+\mathrm{GL}(2,\F_2)$ is arbitrary, $R=P^{-\mathsf T}$, and $Q=P\Sigma$ with
+$\Sigma$ one of the $8$ symmetric $2\times2$ matrices over $\F_2$; and
+$A|_{\mathcal X}=P$.
+\item \emph{For $a,b\in\mathcal X\setminus\{0\}$, exactly $48$ elements of
+$\mathrm{Sp}(4,\F_2)$ map $a$ to $b$, and exactly $16$ of them lie in
+$\mathcal P$.} The first number is $720/15$, by transitivity on the $15$
+nonzero labels (\cref{lem:ce:clifford}); the second is $8\cdot2$, since
+$\mathrm{GL}(2,\F_2)$ acts transitively on the $3$ nonzero vectors of
+$\F_2^2$, so $2$ of its $6$ elements map $a$ to $b$.
+\end{itemize}
+Now $\dim\mathcal S=2$ iff $A\in\mathcal P$ ($48$ elements). If $A\notin
+\mathcal P$ and $Aa=b$ with $a,b\in\mathcal X\setminus\{0\}$, then $\mathcal
+S=\langle a\rangle$; conversely every $A$ with $\dim\mathcal S=1$ arises in
+this way from exactly one pair $(a,b)$ (namely $\mathcal S=\langle a\rangle$,
+$b=Aa$). Hence $\dim\mathcal S=1$ for $9\cdot(48-16)=288$ elements, each pair
+$(a,b)$ contributing $32$, and $\dim\mathcal S=0$ for the remaining $384$.
+
+Sharpness: if $A\in\mathcal P$ with $A|_{\mathcal X}=P$, then
+$\psi(a)=e_2((I+P)a)$ vanishes identically iff the second row of $P$ is
+$(0,1)$, which holds for $2$ of the $6$ matrices in $\mathrm{GL}(2,\F_2)$ (the
+first row must then be $(1,0)$ or $(1,1)$). So $16$ elements of $\mathcal P$
+are not sharp and $32$ are sharp. If $\dim\mathcal S=1$ with $\mathcal
+S=\langle a\rangle$ and $b=Aa$, the cell is sharp iff $e_2(a)\ne e_2(b)$. On
+$\mathcal X\setminus\{0\}=\{(1,0),(0,1),(1,1)\}$, $e_2$ takes the values
+$0,1,1$, so $4$ of the $9$ pairs $(a,b)$ have $e_2(a)\ne e_2(b)$: $4\cdot32=128$
+elements are sharp and $5\cdot32=160$ are not. If $\dim\mathcal S=0$ the cell
+is never sharp. Combining with $r_c=3-\dim\mathcal S+1_{\rm sharp}$ gives the
+table. Then $\Pr(\text{sharp})=160/720=2/9$,
+$720\,\E w_c=16\cdot\frac12+192\cdot\frac14+512\cdot\frac18=120$, and
+$720\,\E[w_c1_{\rm sharp}]=32\cdot\frac14+128\cdot\frac18=24$.
+
+\emph{Final state.} After the three measurements of the original cell, the
+stabilizer group contains $\pm Z_{i_1}$, $\pm Z_{o_1}$, $\pm Z_{o_2}$ (a measured
+Pauli stays in the group under later commuting measurements,
+\cref{lem:ce:stab}(i)). A fourth independent generator commutes with these, so
+after multiplying by them it acts on $i_2$ alone. Hence the state is a product
+of $Z$-eigenstates of $i_1,o_1,o_2$ and a stabilizer state of $i_2$, which is an
+eigenstate of $\pm X$, $\pm Y$ or $\pm Z$; a $Z$ measurement of an $X$- or
+$Y$-eigenstate has uniform outcome.
+\end{proof}
+
+\begin{lemma}[Resource]\label{lem:ce:resource}
+Let $F$ be the event that $z$ is pure after the resource. Then
+$\Pr(F)=\varepsilon:=5^{-8}$. On $F^c$ the resource qubits are in a pure state
+with $z$ maximally mixed, i.e.\ $(\ket0_z\ket{\phi_0}+\ket1_z\ket{\phi_1})/\sqrt2$
+with orthonormal $\phi_0,\phi_1$ on the qubits $s_l,s'_l$ (all in $\bar A$). On
+$F$, $z$ is in a pure state whose axis is, conditionally on $F$, uniform on
+$\{X,Y,Z\}$.
+\end{lemma}
+
+\begin{proof}
+The resource qubits start in a pure state and evolve unitarily, so they remain
+in a pure state; in a stabilizer state the reduced state of one qubit is either
+pure, $(I\pm Q)/2$ with $Q\in\{X,Y,Z\}$ (the \emph{axis}), or $I/2$. Consider
+the gate $U'_l$. Just before it, $s_l$ has only interacted with $s'_l$, so the
+pair $(s_l,s'_l)$ is in a Bell state, in tensor product with all other qubits;
+hence the state of $(z,s_l)$ is $\rho_z\otimes I/2$. If $\rho_z=I/2$, this is
+$I/4$, which $U'_l$ leaves invariant, and $z$ stays maximally mixed. If $z$ is
+pure with axis $Q$, the state of $(z,s_l)$ is $\frac14(I\pm Q_z)$, and after
+$U'_l$ it is $\frac14(I\pm Q')$ with $Q'=U'_lQ_zU_l'^\dagger$. By
+\cref{lem:ce:clifford}(c), $\ell(Q')$ is uniform on the $15$ nonzero labels of
+$(z,s_l)$, independently of the past. The reduced state of $z$ is
+$\frac12(I\pm Q'_z)$ if $Q'=Q'_z\otimes I_{s_l}$ acts on $z$ alone (probability
+$3/15=1/5$; then the new axis is uniform on the three one-qubit Paulis), and
+$I/2$ otherwise (the partial trace of a Pauli acting nontrivially on $s_l$
+vanishes). Since $z$ starts pure (axis $Z$), it is pure at the end iff all
+eight steps keep it pure, which has probability $5^{-8}$, and on this event
+the last step makes its axis uniform. On $F^c$ the pure state of the resource
+qubits has $z$ maximally mixed, and its Schmidt decomposition across $z$ and
+the remaining qubits has the stated form.
+\end{proof}
+
+\begin{theorem}[Extensive excess of the collision proxy]\label{thm:ce:collision}
+Let $p=1/16$, $\alpha\ge0$, and $G\in\{L,L/2\}$. For every $N\ge1$ and
+$L=256N$ there is a half-history $\xi_N$ of depth $2$ with $\Pr(\xi_N)>0$ and
+exactly $k=12N$ crossing gates such that
+\[
+A_2(\xi_N)-\bar S(\xi_N)=N\delta_*,\qquad
+\delta_*=\log_2\frac{g/2+x}{g(1+b)/4+x}-g(1-a)>10^{-4},
+\]
+where $a=(2/9)^4$, $b=5^{-4}$, $g=1-\varepsilon$, $\varepsilon=5^{-8}$,
+$x=\varepsilon(1+b/3)/2$. Numerically $\delta_*=1.3105556\ldots\times10^{-4}$,
+$\bar S(\xi_N)=g(1-a)N\approx0.99756\,N$, and the excess is at least
+$k/120000=L/2560000$.
+\end{theorem}
+
+\begin{proof}
+\emph{Construction.} For each copy $c\le N$ choose distinct sites: in $A$, $z^c$
+and four pairs $(i_2,o_2)$; in $\bar A$, four pairs $(i_1,o_1)$ and the
+resource sites $s_l,s'_l$ ($9N\le|A|$, $24N\le|\bar A|$); the other sites are
+idle. Within a layer the gates are applied in the order listed. Layer 1: the
+four cells of every copy, each cell contributing its five gates $B$, $B$, $U$,
+$H\otimes H$, $\mathrm{CNOT}_{i_2\to o_2}(H\otimes H)$ in this order ($20N$
+gates, of which the $4N$ gates $U$ are crossing), then $G-20N\ge108N$
+identity gates on pairs of idle sites of $A$; batch $M_1$: the sites
+$i_1,o_1,o_2$ of all cells ($12N$) and $4N$ idle sites. Layer 2: for each
+copy the resource ($8$ preparations and $8$ crossing gates), then
+$\mathrm{CNOT}_{i_2\to z^c}$ for the four cells ($20N$ gates, $8N$ crossing),
+then identity gates on idle pairs of $A$; batch $M_2$: all $z^c$ and $15N$
+idle sites. Both batches have $16N=\lfloor L/16\rfloor$ sites. $\xi_N$ is this
+geometry with the stated non-crossing labels. Every ordered pair has positive
+probability, every prescribed label has probability $1/|\mathcal C_2|$
+(a prescribed Clifford on the unordered pair $\{x,y\}$ is a prescribed element
+of $\mathcal C_2$ for either orientation of the ordered pair), and each batch
+has probability $\binom L{16N}^{-1}$, so
+$\Pr(\xi_N)>0$; the crossing labels remain iid uniform.
+
+\emph{Factorization.} Given $(\xi_N,U)$, no gate acts on two different
+copies or on a copy and an idle site, so the state at every time is a tensor
+product over the copies and the idle sites. Idle sites stay in $\ket0$ (only
+identity gates act on them) and their measurements are deterministic. Hence the
+record of a copy is produced by that copy alone: $p(y)=\prod_cp_c(y^c)$, the
+post-measurement state is a product of the copies' states, and, as $A$ is a
+union of the copies' parts in $A$ and of idle sites,
+$\tr\rho_{A,y}^2=\prod_c\tr(\rho^c_{A,y^c})^2$ and $S_A(y)=\sum_cS^c_A(y^c)$.
+Therefore $w=\prod_cw^c$ and $Z_2=\prod_cZ_2^c$, where $w^c,Z^c_2$ are the
+one-copy quantities, which depend only on the copy's $12$ crossing labels.
+These label sets are disjoint and independent, so $\E_Uw=\prod_c\E w^c$,
+$\E_UZ_2=\prod_c\E Z_2^c$ and $\E_U\sum_yp(y)S_A(y)=\sum_c\E\sum_{y^c}
+p_c(y^c)S^c_A(y^c)$. All copies are identical, so
+$A_2(\xi_N)=N A_2^{(1)}$ and $\bar S(\xi_N)=N\bar S^{(1)}$, where
+$A_2^{(1)}=-\log_2(\E Z_2^c/\E w^c)$ and $\bar S^{(1)}$ is the
+Born-averaged one-copy entropy; by \cref{lem:ce:stab}(iii), $S^c_A(y^c)$ does
+not depend on the feasible $y^c$, so $\bar S^{(1)}=\E S_A^c$.
+
+\emph{One copy.} Fix a copy and drop the superscript $c$. After layer 1 the
+copy is in a product state: the four cells are as in \cref{lem:ce:cell}, with
+independent crossing labels, sharpness indicators $\sigma_1,\dots,\sigma_4$
+and weights $w_1,\dots,w_4$, and $z$ and the resource sites are still in
+$\ket0$. In layer 2 the resource is built first (\cref{lem:ce:resource}); its
+labels $U'_1,\dots,U'_8$ are independent of the cells. Let
+$\ket\gamma=\sum_{\mathbf s\in\{0,1\}^4}\gamma_{\mathbf s}\ket{\mathbf s}$ be the
+(product) state of the four qubits $i_2$. Their $Z$-values are independent,
+deterministic for sharp cells and uniform for unbiased ones, so the parity
+$|\mathbf s|=\sum_qs_q\bmod2$ is deterministic if all four cells are sharp and
+uniform otherwise. Let $\ket e$ and $\ket o$ be the projections of
+$\ket\gamma$ onto even and odd parity; $\norm e^2$ and $\norm o^2$ are the
+parity probabilities. The four gates $\mathrm{CNOT}_{i_2\to z}$ together map
+$\ket{\mathbf s}\ket c_z\mapsto\ket{\mathbf s}\ket{c\oplus|\mathbf s|}_z$.
+
+\emph{Case $F^c$.} The resource is $(\ket0_z\ket{\phi_0}+\ket1_z\ket{\phi_1})
+/\sqrt2$. After the CNOTs the state of $i_2$'s, $z$ and resource is
+$2^{-1/2}\sum_{\mathbf s,c}\gamma_{\mathbf s}\ket{\mathbf s}\ket{c\oplus|\mathbf
+s|}_z\ket{\phi_c}$, and projecting on the outcome $y_z$ of $Z_z$ keeps the
+terms with $c=y_z\oplus|\mathbf s|$:
+\[
+2^{-1/2}\,\ket{y_z}_z\otimes\bigl(\ket e\ket{\phi_{y_z}}+\ket o\ket{\phi_{1-y_z}}\bigr).
+\]
+Its squared norm is $\frac12(\norm e^2+\norm o^2)=\frac12$, so $y_z$ is random.
+Since $\ket e\perp\ket o$ (on $A$) and $\phi_0\perp\phi_1$ (on $\bar A$), this
+is a Schmidt decomposition across $A|\bar A$ with Schmidt weights $\norm
+e^2,\norm o^2$; the other qubits of the copy are in product states. Hence
+$S_A$ is the entropy of the parity, $S_A=1-\prod_q\sigma_q$, and
+$2^{-S_A}=\frac12(1+\prod_q\sigma_q)$.
+
+\emph{Case $F$.} Now $z$ is in a pure state with axis $Q\in\{X,Y,Z\}$ and the
+whole copy is in a product state across $A|\bar A$. The CNOTs and the
+measurement of $Z_z$ act inside $A$, so the copy stays a product across the
+cut and $S_A=0$. To decide whether $y_z$ is random, note that measuring $Z_z$
+after the CNOTs is equivalent to measuring
+$\bigl(\prod_q\mathrm{CNOT}_{i_2^q\to z}\bigr)^\dagger
+Z_z\bigl(\prod_q\mathrm{CNOT}_{i_2^q\to z}\bigr)=Z_z\prod_qZ_{i_2^q}$ before
+them, on a product state of $z$ and the $i_2$'s. The expectation of a product
+of one-site Paulis in a product state is the product of the one-site
+expectations, each of which is $\pm1$ or $0$; so the outcome is deterministic
+iff $Q=Z$ and all four cells are sharp, and uniform otherwise.
+
+\emph{Weights and averages.} By \cref{lem:ce:stab}(iii), $w=w_1w_2w_3w_4\,w_z$,
+where $w_z=1$ if $y_z$ is deterministic and $w_z=\frac12$ otherwise. Put
+$\mathsf B=\E\prod_qw_q=6^{-4}$ and note
+$\E[\prod_qw_q\sigma_q]=\prod_q\E[w_q\sigma_q]=(\frac15\cdot\frac16)^4=b\mathsf
+B$, by \cref{lem:ce:cell} and independence of the cells. The cells, the event
+$F$ and the axis of $z$ are independent, $\Pr(F)=\varepsilon$, and given $F$
+the axis is $Z$ with probability $\frac13$. Therefore
+\begin{align*}
+\E S_A&=\Pr(F^c)\,\E\Bigl[1-\prod_q\sigma_q\Bigr]=g(1-a),\\
+\E w&=g\cdot\frac{\mathsf B}2+\varepsilon\Bigl[\frac13\Bigl(b\mathsf B+
+\frac{\mathsf B-b\mathsf B}2\Bigr)+\frac23\cdot\frac{\mathsf B}2\Bigr]
+=\mathsf B\Bigl[\frac g2+\varepsilon\Bigl(\frac{1+b}6+\frac13\Bigr)\Bigr]
+=\mathsf B\Bigl(\frac g2+x\Bigr),\\
+\E Z_2&=\E[w\,2^{-S_A}]=g\cdot\frac12\,\E\Bigl[\prod_qw_q\,
+\frac{1+\prod_q\sigma_q}2\Bigr]+\E[w;F]
+=\mathsf B\,\frac{g(1+b)}4+\mathsf Bx,
+\end{align*}
+where $\E[w;F]=\varepsilon\mathsf B(\frac{1+b}6+\frac13)=\mathsf Bx$ is the
+$F$-part of the computation of $\E w$. Hence $A_2^{(1)}=-\log_2(\E Z_2/\E
+w)=\log_2\frac{g/2+x}{g(1+b)/4+x}$ and $\delta_*=A_2^{(1)}-\E S_A$, which
+together with the factorization proves the identity
+$A_2(\xi_N)-\bar S(\xi_N)=N\delta_*$.
+
+\emph{The bound.} The function $y\mapsto(g(1+b)/4+y)/(g/2+y)$ is increasing
+(its derivative has the sign of $g/2-g(1+b)/4=g(1-b)/4>0$), and $x\le
+\varepsilon$; hence
+\[
+A_2^{(1)}\ge-\log_2\frac{g(1+b)/4+\varepsilon}{g/2+\varepsilon}
+=1-\log_2\Bigl(1+\frac{gb+2\varepsilon}{g+2\varepsilon}\Bigr)\ge
+1-\log_2(1+b+2\varepsilon),
+\]
+using $g+2\varepsilon=1+\varepsilon\ge1$ and $g\le1$. With
+$\log_2(1+u)\le u/\ln2$ and $g\le1$, $\delta_*\ge1-(b+2\varepsilon)/\ln2-(1-a)
+=a-(b+2\varepsilon)/\ln2$. Since $\ln2=2\operatorname{artanh}\frac13
+=2(\frac13+\frac1{81}+\frac1{1215}+\cdots)>\frac23+\frac2{81}>\frac{69}{100}$,
+and $a=16/6561$, $b+2\varepsilon=627/390625$,
+\[
+\delta_*\ge\frac{16}{6561}-\frac{627}{390625}\cdot\frac{100}{69}
+=\frac{265004}{2357859375}>10^{-4}.
+\]
+The value $\delta_*=1.3105556\ldots\times10^{-4}$ follows by evaluating the
+closed formula.
+\end{proof}
+
+\begin{remark}[What it shows]\label{rem:ce:collision-shows}
+The annealed two-copy quantity $A_2$ of \cref{def:ce:collision} is not a lower bound for the
+Born-averaged von Neumann entropy, and its excess can be extensive already at
+depth two: $A_2-\bar S\ge k/120000$ with $k$ crossing gates. Consequently, any correction term $\Delta(k)$ such that $\bar
+S(\xi)\ge A_2(\xi)-\Delta(k)$ for all half-histories $\xi$ with $k$ crossing
+gates must satisfy $\Delta(12N)\ge N/10^4$ for all $N$: the correction must
+grow at least linearly in the number of crossing gates. The witness is a single half-history of positive probability;
+this probability decays faster than exponentially in $N$.
+\end{remark}
+
+\section{Many crossings do not determine the purification time}\label{sec:ce:crossings}
+
+\begin{definition}[Spacetime graph and crossings]\label{def:ce:rowgraph}
+For a geometry up to depth $t\ge1$ the \emph{spacetime graph} $\Gamma_t$ has
+vertices $(x,s)$, $x\in\Z_L$, $s\in\{0,\dots,t+1\}$ (row $0$: input, row $t+1$:
+output); horizontal edges $\{(x,s),(y,s)\}$ for every gate of layer $s$ on
+$\{x,y\}$; vertical edges $\{(x,0),(x,1)\}$ for all $x$ and
+$\{(x,s),(x,s+1)\}$ for $1\le s\le t$ and $x\notin M_s$. A \emph{crossing} is a
+path from row $0$ to row $t+1$; $\mathcal N_t$ is the maximal number of
+vertex-disjoint crossings, and the geometry is \emph{disconnected} at depth $t$
+if $\mathcal N_t=0$. Since every crossing uses one of the $L-m$ vertical edges
+between rows $1$ and $2$, $\mathcal N_t\le L-m$.
+\end{definition}
+
+The vertex $(x,s)$, $1\le s\le t$, stands for the wire of qubit $x$ during
+layer $s$; a horizontal edge records that a gate of that layer couples two
+wires, and the vertical edge from $(x,s)$ to $(x,s+1)$ is removed when the
+wire is measured at the end of layer $s$. The following lemma links this graph
+to purification.
+
+\begin{lemma}[Disconnection forces purity]\label{lem:ce:cut}
+Fix a realization up to depth $t\ge1$ (Haar or Clifford gates) and let
+$\mathcal R\subseteq\Z_L$ be the set of $x$ such that $(x,t+1)$ is joined to
+row $0$ in $\Gamma_t$. Then every Kraus operator $K_y$ of the record has rank
+at most $d^{|\mathcal R|}$ for local dimension $d$ ($2^{|\mathcal R|}$ for qubits;
+the proof below is written for qubits and applies verbatim with $\C^d$ in place of $\C^2$). In particular, if $\mathcal N_t=0$ then every
+$K_y$ has rank at most one and the conditional state of the reference qubit
+of \cref{def:ref-entropy} is pure for every feasible record.
+\end{lemma}
+
+\begin{proof}
+For $1\le s\le t$ let $R_s=\{x:(x,s)\text{ is joined to row }0\}$, and put
+$R_0=\Z_L$, $M_0=\emptyset$. Every $(x,1)$ is joined to $(x,0)$, so
+$R_1=\Z_L$. Two facts follow from the definition of $\Gamma_t$: a gate of layer
+$s$ has either both or neither of its sites in $R_s$; and for $x\notin M_s$
+the vertical edge between $(x,s)$ and $(x,s+1)$ is present, so $x\in R_s$ iff
+$x\in R_{s+1}$ ($1\le s<t$). Also $\mathcal R=R_t\setminus M_t$, since row
+$t+1$ is reached only through these vertical edges.
+
+Let $K^{(s)}_y$ be the operator of the first $s$ layers with outcomes $y$ (so
+$K^{(t)}_y=K_y$). We show by induction on $s\in\{0,\dots,t\}$ that there are a
+linear map $\mathsf A_s$ from the input space to the space of the qubits in
+$R_s\setminus M_s$ and a vector $\ket{\eta_s}$ of the qubits in $R_s^c\setminus
+M_s$, both depending on the realization and on $y$, such that for every input
+vector $\ket\psi$,
+\[
+K^{(s)}_y\ket\psi=\bigl(\mathsf A_s\ket\psi\bigr)_{R_s\setminus M_s}\otimes
+\ket{y_{M_s}}_{M_s}\otimes\ket{\eta_s}_{R_s^c\setminus M_s},
+\]
+where $\ket{y_{M_s}}$ is the computational basis state given by the outcomes of
+layer $s$. For $s=0$ take $\mathsf A_0=I$. Assume the claim for $s<t$. Every
+site of $R_s\setminus M_s$ lies in $R_{s+1}$, and every site of
+$R_s^c\setminus M_s$ lies in $R_{s+1}^c$. Splitting $M_s$ into $M_s\cap
+R_{s+1}$ and $M_s\setminus R_{s+1}$, we can write $K^{(s)}_y\ket\psi=\ket{\Phi_{\rm
+in}}_{R_{s+1}}\otimes\ket{\Phi_{\rm out}}_{R_{s+1}^c}$ with
+$\ket{\Phi_{\rm in}}=(\mathsf A_s\ket\psi)\otimes\ket{y_{M_s\cap R_{s+1}}}$,
+linear in $\ket\psi$, and $\ket{\Phi_{\rm out}}=\ket{y_{M_s\setminus
+R_{s+1}}}\otimes\ket{\eta_s}$, independent of $\ket\psi$. Each gate of layer
+$s+1$ acts inside $R_{s+1}$ or inside $R_{s+1}^c$, so the product of the gates
+is $W_{\rm in}\otimes W_{\rm out}$. The measurement of layer $s+1$ applies
+$\ket{y_x}\bra{y_x}$ on each $x\in M_{s+1}$; applied to a vector of
+$R_{s+1}$ (resp.\ $R_{s+1}^c$) it produces $\ket{y_{M_{s+1}\cap R_{s+1}}}$
+tensored with a vector of $R_{s+1}\setminus M_{s+1}$ (resp.\ of
+$R_{s+1}^c\setminus M_{s+1}$). Thus the claim holds for $s+1$ with $\mathsf
+A_{s+1}\ket\psi=(\bra{y_{M_{s+1}\cap R_{s+1}}}\otimes I)W_{\rm
+in}\ket{\Phi_{\rm in}}$, which is linear in $\ket\psi$, and $\ket{\eta_{s+1}}$
+obtained in the same way from $W_{\rm out}\ket{\Phi_{\rm out}}$.
+
+For $s=t$, the range of $K_y$ is contained in the space of vectors
+$\ket\chi_{\mathcal R}\otimes\ket{y_{M_t}}\otimes\ket{\eta_t}$, of dimension
+$2^{|\mathcal R|}$. If $\mathcal N_t=0$, no vertex of row $t+1$ is joined to row
+$0$, so $\mathcal R=\emptyset$ and $K_y=\ket{\eta'}\bra{\chi}$ for some
+vectors; \cref{lem:ce:reference}(c) gives purity.
+\end{proof}
+
+\begin{theorem}[Crossings do not determine the lifetime]\label{thm:ce:crossings}
+Let $L\ge4$, $1\le m\le L/2$, $\alpha\ge0$, $G\ge m$ (both $G=L$ and
+$G=\lfloor L/2\rfloor$ qualify), and $d=\lceil L/m\rceil$. There is a geometry
+$\mathfrak g$ for all layers, each finite part of which has positive
+probability, with $\mathcal N_t(\mathfrak g)=L-m$ for every $t\ge1$, and for
+every $T\in\{0,1,2,\dots\}\cup\{\infty\}$ a Clifford labelling $\mathfrak
+u^{(T)}$ of $\mathfrak g$, each finite part of which has positive conditional
+probability, such that for the circuit $(\mathfrak g,\mathfrak u^{(T)})$:
+\begin{enumerate}[label=(\alph*)]
+\item the mixed-input Hartley entropy is $L-m$ at every depth $1\le t\le T$ and
+$0$ at every depth $t\ge T+d$, for every feasible record;
+\item for the reference qubit of \cref{def:ref-entropy} with an independent
+uniform Clifford encoder, the exact purification time $\tau$ satisfies
+$\tau\le T+d$ surely and $\Pr(\tau>T)\ge1-2^{m-L+1}$.
+\end{enumerate}
+In particular, if $L-m\ge3$, then for every finite $T$ every median of $\tau$
+(the lifetime of \cref{def:ref-entropy}) lies in $[T+1,T+d]$, and for
+$T=\infty$ the median is $\infty$. Thus for every function $T(L)$ (e.g.\ $0$,
+$\lceil L^z\rceil$, $\lceil e^L\rceil$) there are labellings of the same
+maximally crossed geometries with lifetime in $[T(L)+1,T(L)+d]$.
+\end{theorem}
+
+\emph{Idea.} Measure a window of $m$ consecutive sites in each layer and let
+the window rotate. At each layer, SWAP gates move the qubits that are about to
+be measured into the sites that have just been measured; the $L-m$ unmeasured
+logical wires are thereby routed around the measurements forever, giving $L-m$
+disjoint crossings. Whether these crossings carry information is decided by
+the labels: with SWAPs the $L-m$ wires keep their quantum information; with
+identities on the same pairs, the rotating window measures every qubit within
+$d$ layers.
+
+\begin{proof}
+\emph{Geometry.} Let $M_s=\{(s-1)m,\dots,sm-1\}\bmod L$ and
+$I_s=\Z_L\setminus M_s$. Layer $1$ has $G$ gates on arbitrary fixed pairs. For
+$s\ge2$, the sets $M_s\setminus M_{s-1}$ and $M_{s-1}\setminus M_s$ have the
+same size (both batches have $m$ elements) and are disjoint; fix a bijection
+$\beta_s:M_s\setminus M_{s-1}\to M_{s-1}\setminus M_s$, and let layer $s$
+consist of gates on the pairwise disjoint pairs $\{x,\beta_s(x)\}$ followed by
+$G-|M_s\setminus M_{s-1}|\ge0$ gates on fixed pairs. (Any two distinct sites
+form an admissible pair, of distance at most $\lfloor L/2\rfloor$.) Let
+$\theta_s$ be the permutation of $\Z_L$ transposing each pair
+$\{x,\beta_s(x)\}$, and define $\sigma_1=\mathrm{id}$,
+$\sigma_s=\theta_s\circ\sigma_{s-1}$. We claim $\sigma_s(I_1)=I_s$. If
+$\sigma_{s-1}(I_1)=I_{s-1}$, then $\theta_s$ fixes $I_{s-1}\setminus M_s$
+(these sites belong to no pair) and maps $I_{s-1}\cap M_s=M_s\setminus
+M_{s-1}$ onto $M_{s-1}\setminus M_s$, so
+$\theta_s(I_{s-1})=(I_{s-1}\setminus M_s)\cup(M_{s-1}\setminus
+M_s)=(I_{s-1}\cup M_{s-1})\setminus M_s=I_s$.
+
+\emph{Crossings.} Fix $t\ge1$ and $x\in I_1$. Consider the path in $\Gamma_t$ that
+\begin{itemize}
+\item starts at $(x,0)$ and moves to $(x,1)$;
+\item for $s=1,\dots,t-1$, moves from $(\sigma_s(x),s)$ up to
+$(\sigma_s(x),s+1)$ and then, if $\sigma_{s+1}(x)\ne\sigma_s(x)$, sideways to
+$(\sigma_{s+1}(x),s+1)$;
+\item finally moves from $(\sigma_t(x),t)$ up to $(\sigma_t(x),t+1)$.
+\end{itemize}
+It is a crossing: the step from $(\sigma_s(x),s)$ to $(\sigma_s(x),s+1)$ uses a
+vertical edge, present because $\sigma_s(x)\in I_s$; the step from
+$(\sigma_s(x),s+1)$ to $(\sigma_{s+1}(x),s+1)$ uses the horizontal edge of the
+gate of layer $s+1$ on the pair $\{\sigma_s(x),\theta_{s+1}(\sigma_s(x))\}$;
+and the last step uses the vertical edge above $(\sigma_t(x),t)$, present
+because $\sigma_t(x)\in I_t$. In row $s\in\{1,\dots,t\}$ the path of $x$ visits
+only $\sigma_{s-1}(x)$ and $\sigma_s(x)$ (with $\sigma_0:=\mathrm{id}$; for
+$s=1$ both equal $x$). Let $x\ne x'$ in $I_1$ and $s\ge2$. Then
+$\sigma_{s-1}(x)\ne\sigma_{s-1}(x')$ and $\sigma_s(x)\ne\sigma_s(x')$, since
+these maps are permutations. Suppose $\sigma_{s-1}(x)=\sigma_s(x')$. If
+$\sigma_s(x')=\sigma_{s-1}(x')$, this contradicts injectivity of
+$\sigma_{s-1}$; otherwise $\theta_s$ moved $\sigma_{s-1}(x')\in I_{s-1}$, so
+$\sigma_{s-1}(x')\in M_s\setminus M_{s-1}$ and $\sigma_s(x')\in M_{s-1}$,
+whereas $\sigma_{s-1}(x)\in I_{s-1}$, a contradiction. By symmetry
+$\sigma_s(x)\ne\sigma_{s-1}(x')$. Rows $0$ and $t+1$ are visited at $x$ and
+$\sigma_t(x)$ only. So the $L-m$ paths are vertex-disjoint, and
+$\mathcal N_t\ge L-m$; the reverse inequality was noted in
+\cref{def:ce:rowgraph}.
+
+\emph{Labels.} $\mathfrak u^{(T)}$ puts SWAP on the pairs $\{x,\beta_s(x)\}$ of
+the layers $2\le s\le T$ and the identity on all other gates. Let $t\le T$. The
+SWAPs of layer $s$ implement the permutation unitary $\Theta_s$ with
+$\Theta_sZ_x\Theta_s^\dagger=Z_{\theta_s(x)}$, so the cumulative unitary
+$T_t=\Theta_t\cdots\Theta_2$ satisfies $T_tZ_xT_t^\dagger=Z_{\sigma_t(x)}$, and
+the input-frame axis of the record at $x\in M_s$ is $T_s^\dagger Z_xT_s=
+Z_{\sigma_s^{-1}(x)}$. All axes are $Z$-type, so $C=0$, $\Lambda=\F_2^M$, and
+$\mathcal A(t)$ is spanned by the $\mathbf z_{\sigma_s^{-1}(x)}$, $x\in M_s$,
+$s\le t$. Since $\sigma_s^{-1}(M_s)=\Z_L\setminus\sigma_s^{-1}(I_s)=
+\Z_L\setminus I_1=M_1$, we get $\mathcal A(t)=\operatorname{span}\{\mathbf
+z_x:x\in M_1\}$ and $h(t)=m$, and \cref{lem:ce:record}(d) gives (a) for $t\le
+T$. Now let $t\ge T+d$ (with $T<\infty$). The layers $T+1,\dots,T+d$ have only
+identity gates, and their batches $M_{T+1},\dots,M_{T+d}$ are $d$ consecutive
+windows of $m$ sites, which cover $\Z_L$ as $dm\ge L$. The operator of these
+layers with given outcomes is a product of commuting projectors
+$\ket{y_x}\bra{y_x}$ including at least one for each site, hence of rank at
+most one, and so is every $K_y$, which contains it as a factor. Then
+\cref{lem:ce:record}(d) gives $h=L$, i.e.\ (a) for $t\ge T+d$, and
+\cref{lem:ce:reference}(c) gives $\tau\le T+d$.
+
+For (b) it remains to bound $\Pr(\tau>T)$. For every $t\le T$,
+$\mathcal A(t)=\mathcal A(1)=\operatorname{span}\{\mathbf z_x:x\in M_1\}$, a
+fixed space of dimension $m$. If $\mathcal A(1)\cap(\mathcal S_E^\perp
+\setminus\mathcal S_E)=\emptyset$, then by \cref{lem:ce:reference}(b) (with
+$S$ the set of all records up to depth $t$, so $\mathcal A_S=\mathcal A(t)$)
+the reference is maximally mixed given every feasible record at every depth
+$t\le T$, so $\tau>T$. By \cref{lem:ce:reference}(d) with $B=\mathcal A(1)$,
+this event has probability at least $1-2^{m-L+1}$.
+
+\emph{Positivity and medians.} Every prescribed pair, batch and label (SWAP and
+the identity are elements of $\mathcal C_2$) has positive probability. If
+$L-m\ge3$, then $\Pr(\tau>T)\ge\frac34$ and $\Pr(\tau\le T+d)=1$, so every
+median lies in $[T+1,T+d]$; for $T=\infty$, $\Pr(\tau=\infty)\ge\frac34$.
+\end{proof}
+
+\begin{remark}[What it shows]\label{rem:ce:crossings-shows}
+\Cref{lem:ce:cut} shows that disconnection of the spacetime graph forces
+purity. The converse fails as badly as possible: on one geometry with the
+maximal number $L-m$ of disjoint crossings at every depth, the lifetime can be
+made any prescribed $T(L)$, up to an additive $d=\lceil L/m\rceil\approx1/p$,
+by the choice of labels. Hence no implication from a property of the spacetime
+geometry alone (numbers of crossings, absence of disconnection, or any other
+function of gate positions and batches) to the purification time or its growth
+exponent in $L$ can hold for every labelling of positive probability. What such a hypothesis misses is whether the
+gates actually route recoverable quantum information along the crossings:
+under identity labels the crossings exist but carry nothing that survives the
+measurements. \Cref{thm:ce:crossings} is a statement about the support of the
+law of the Clifford circuit.
+\end{remark}
+
+\section{Joint parities of records}\label{sec:ce:joint}
+
+\begin{theorem}[Joint parities reveal what single records hide]\label{thm:ce:joint}
+Consider the Clifford circuit with any $\alpha$, $G$ and $p$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Two-layer motif.} Suppose that in a realization $a\in M_1$,
+$b\notin M_1$, exactly one gate of layer $2$ meets $\{a,b\}$, it acts on
+$\{a,b\}$ with the symplectic action of $\mathrm{CNOT}_{a\to b}(H_a\otimes I)$,
+and $a,b\in M_2$. Let $y_1,y_2,y_3$ be the records of $Z_a$ (layer $1$), $Z_a$
+and $Z_b$ (layer $2$). Then for every input state of the ring and any attached
+system $R$, each of $y_2$ and $y_3$ is uniform and independent of $R$, while
+$y_2\oplus y_3$ is distributed as the outcome of measuring $\pm W_1^\dagger
+Z_bW_1$ on the input. If $R$ is maximally entangled with an encoded qubit
+(\cref{lem:ce:reference}) for which $(W_1)_\sharp^{-1}\mathbf z_b\in\mathcal
+S_E^\perp\setminus\mathcal S_E$, then $I(R:y_2)=I(R:y_3)=0$ and
+$I(R:y_2\oplus y_3)=1$.
+\item \emph{Positive density at depth two.} With $G$ gates per layer,
+\[
+\E[h(2)-\dim U_1(2)]\ \ge\ \frac{2}{720}\,G\Bigl(1-\frac4L\Bigr)^{G-1}
+\frac{m(L-m)}{L(L-1)}\cdot\frac{m(m-1)}{L(L-1)};
+\]
+for $G=L$ and $m/L\to p$, $\liminf_L\E[h(2)-\dim U_1(2)]/L\ge e^{-4}p^3(1-p)/360$.
+\item \emph{Maximal separation.} If $G=L$ and $1\le m\le(L+1)/2$, there is a
+realization of depth $t_0=1+\lceil(L-m+1)/m\rceil$ with positive probability
+such that $\dim U_1(t_0)=m$ while $U_2(t_0)=\mathcal A(t_0)$ has dimension $L$.
+\end{enumerate}
+\end{theorem}
+
+\emph{Idea.} The second-layer gate rotates the first-layer measurement axis
+$Z_a$ out of the way: the two later measurements have axes $X_a$ and
+$X_aZ_b$ (in the frame after layer $1$), each anticommuting with the
+already-measured $Z_a$, so each outcome is a fresh fair coin. Their product
+$Z_b$ commutes with $Z_a$, and the parity of the two coins is an honest
+measurement of $Z_b$.
+
+\begin{proof}
+(a) \emph{Labels.} The gates of layer $2$ are applied in some order; the gate
+$G_{ab}$ on $\{a,b\}$ has support disjoint from all the others, so it commutes
+with them and $W_2=G_{ab}W'$, where $W'$ is the ordered product of the other
+gates, supported off $\{a,b\}$. Only the symplectic action of $G_{ab}$ matters
+for labels; it is that of $\mathrm{CNOT}_{a\to b}H_a$. Under conjugation by
+$(\mathrm{CNOT}_{a\to b}H_a)^\dagger$, $Z_a\mapsto H_aZ_aH_a=X_a$ (the CNOT fixes
+$Z_a$) and $Z_b\mapsto H_a(Z_aZ_b)H_a=X_aZ_b$ (the CNOT maps $Z_b\mapsto
+Z_aZ_b$). $W'$ does not act on $\{a,b\}$. Hence, with
+$\omega=(W_1)_\sharp^{-1}$, the input-frame labels of the three records are
+\[
+v_1=\omega(\mathbf z_a),\qquad v_2=\omega(\mathbf x_a),\qquad
+v_3=\omega(\mathbf x_a+\mathbf z_b).
+\]
+The other records of layer $1$ have labels $\omega(\mathbf z_x)$, $x\in
+M_1\setminus\{a\}$, and $b\notin M_1$.
+
+\emph{Single records.} Let $e_2,e_3\in\F_2^M$ be the indicators of the records
+$y_2,y_3$. Since $[v_2,v_1]=[\mathbf x_a,\mathbf z_a]=1$, the entry of
+$C^{\mathsf T}e_2$ at the record $y_1$ is $1$, so $e_2\notin\Lambda$; likewise
+$[v_3,v_1]=[\mathbf x_a+\mathbf z_b,\mathbf z_a]=1$ gives $e_3\notin\Lambda$.
+By \cref{lem:ce:record}(c) with $S=\{y_2\}$, the only $\lambda\in\Lambda\cap
+\F_2^S$ is $0$, so $E_{y_2}=\frac12I$; thus the joint state of $y_2$ and $R$ is
+$\frac12\sum_{y_2}\ket{y_2}\bra{y_2}\otimes\rho_R$: $y_2$ is uniform and
+independent of $R$. The same holds for $y_3$.
+
+\emph{The parity.} Let $\lambda=e_2+e_3$. Its only possibly nonzero entries of
+$C^{\mathsf T}\lambda$ are at records earlier than $y_2,y_3$ in other layers,
+i.e.\ at the records of layer $1$ (records of the same layer have zero
+entries). At $y_1$ the entry is $[v_2,v_1]+[v_3,v_1]=1+1=0$; at a record
+$\omega(\mathbf z_x)$ with $x\in M_1\setminus\{a\}$ it is $[\mathbf x_a,\mathbf
+z_x]+[\mathbf x_a+\mathbf z_b,\mathbf z_x]=0$, since $x\ne a$. So
+$\lambda\in\Lambda$, and by \cref{lem:ce:record}(a) $O_\lambda=\pm$ the Pauli
+with label $v_2+v_3=\omega(\mathbf z_b)$, i.e.\ $O_\lambda=\pm
+W_1^\dagger Z_bW_1$. By \cref{lem:ce:record}(b), $\Pr(y_2\oplus
+y_3=0)=\frac12(1+\tr[\rho O_\lambda])$, which is the law of the outcome of
+measuring $O_\lambda$ on the input. (Records after depth $2$ do not affect the
+law of $y_1,y_2,y_3$, since $\sum_{y'}K_{y'}^\dagger K_{y'}=I$ for any later
+layers.)
+
+\emph{The reference.} Summing $K_y^\dagger K_y$ over the records with $\lambda
+\cdot y=\pi$ gives $\frac12\sum_y(1+(-1)^{\pi+\lambda\cdot y})K_y^\dagger K_y=
+\frac12(I+(-1)^\pi O_\lambda)$. If $\omega(\mathbf z_b)\in\mathcal
+S_E^\perp\setminus\mathcal S_E$, \cref{lem:ce:reference}(a) gives
+$\tr_{\rm ring}[(I_R\otimes O_\lambda)\Psi]=\pm Q/2$ with $Q$ a non-identity
+Pauli on $R$, so the joint state of $R$ and the parity $\pi$ is
+$\sum_\pi\ket\pi\bra\pi\otimes\frac14(I\pm(-1)^\pi Q)$: each value of $\pi$ has
+probability $\frac12$ and leaves $R$ in a pure state, while $R$ alone is
+maximally mixed. Hence $I(R:y_2\oplus y_3)=S(R)-\sum_\pi\frac12S(R\mid\pi)=1$.
+By the previous paragraph, $I(R:y_2)=I(R:y_3)=0$.
+
+(b) \emph{Motifs.} Call an unordered pair $e=\{a,b\}$ a \emph{motif} if the
+hypotheses of (a) hold for the ordered pair $(a,b)$ or for $(b,a)$; the two
+cases are exclusive (exactly one of $a,b$ is in $M_1$), and we call the site
+not in $M_1$ the \emph{target} of the motif. Distinct motifs are disjoint: if
+$e\ne e'$ were motifs sharing a site, the unique layer-$2$ gate meeting $e$
+acts on $e$ and also meets $e'$, so it would have to act on $e'$, forcing
+$e=e'$.
+
+\emph{Each motif adds one dimension.} Work in the frame after layer $1$, i.e.\
+apply $(W_1)_\sharp$ to all labels; this is an invertible linear map and
+preserves $[\cdot,\cdot]$, so it preserves all dimensions in question. In this
+frame the layer-$1$ records have labels $\mathbf z_x$, $x\in M_1$. A layer-$2$
+record at a site $x$ has label $(W_2)^{-1}_\sharp\mathbf z_x$; if $x$ lies in a
+motif $\{a,b\}$ (with $a\in M_1$), this label is $\mathbf x_a$ or $\mathbf
+x_a+\mathbf z_b$ by (a), and otherwise its support lies in
+$\mathrm{Cone}(\{x\};\text{reversed gates of layer }2)$, which avoids every
+motif, because the only gate of layer $2$ meeting a motif acts inside it.
+The space $U_1(2)$ is spanned by the labels of the records that commute with
+all earlier records. These are: the layer-$1$ records, with labels $\mathbf
+z_x$, $x\in M_1$, none of which acts on a target (targets are not in $M_1$);
+and some layer-$2$ records at sites outside the motifs, whose labels avoid the
+motifs. (The layer-$2$ records inside a motif $\{a,b\}$ anticommute with the
+earlier $\mathbf z_a$ and are excluded.) Hence every element of $U_1(2)$ acts
+trivially on every target. On the other hand, by (a) $\mathbf z_b\in\mathcal
+A(2)$ for every motif with target $b$. If a sum of the $\mathbf z_b$ over a
+nonempty set of targets lay in $U_1(2)$, it would act trivially on those
+targets, which is false; so these vectors are linearly independent modulo
+$U_1(2)$, and since $U_1(2)\subseteq\mathcal A(2)$,
+\[
+h(2)-\dim U_1(2)\ \ge\ \#\{\text{motifs}\}.
+\]
+\emph{Expected number of motifs.} Fix an unordered pair $e=\{a,b\}$ and the
+roles $(a,b)$. The batch of layer $1$ contains $a$ and not $b$ with probability
+$\frac mL\cdot\frac{L-m}{L-1}$; the batch of layer $2$ contains both with
+probability $\frac mL\cdot\frac{m-1}{L-1}$. For the gates of layer $2$, let
+$g_e$ be the probability that one gate acts on the pair $e$ and $q_e$ the
+probability that it meets $e$; a fixed site lies in a gate's pair with
+probability $2/L$, so $q_e=\frac4L-g_e$. The event that exactly one of the $G$
+iid gates meets $e$, that it acts on $e$, and that its symplectic action on
+$e$ (with $a$ as first qubit) equals that of $\mathrm{CNOT}_{a\to b}H_a$ has
+probability
+\[
+G\,g_e\,\frac1{720}\,(1-q_e)^{G-1}\ \ge\ \frac{G\,g_e}{720}\Bigl(1-\frac4L\Bigr)^{G-1},
+\]
+because the symplectic action of a uniform label is uniform on the $720$
+elements of $\mathrm{Sp}(4,\F_2)$ (\cref{lem:ce:clifford}(a),(b)), whichever
+orientation the gate has. Batches of different layers and the gates are
+independent. Summing over the two roles and over all unordered pairs $e$,
+using $\sum_eg_e=1$,
+\[
+\E\#\{\text{motifs}\}\ \ge\ \frac2{720}\,G\Bigl(1-\frac4L\Bigr)^{G-1}
+\frac{m(L-m)}{L(L-1)}\cdot\frac{m(m-1)}{L(L-1)} .
+\]
+For $G=L$, $(1-4/L)^{L-1}\to e^{-4}$, and the remaining factor divided by
+$L$ tends to $p(1-p)\cdot p^2$ when $m/L\to p$.
+
+(c) \emph{Construction.} Let layer $1$ and all layers $\ge3$ consist of $L$
+identity gates (on arbitrary pairs), and $M_1=\{0,\dots,m-1\}$. Layer $2$
+consists of $\mathrm{CNOT}_{0\to m}(H\otimes I)$ on $(0,m)$, followed by
+$\mathrm{CNOT}_{0\to y}$ on $(0,y)$ for $y=m+1,\dots,L-1$, and $m$ identity
+gates; this is $L$ gates in total. The set $Y=\{0\}\cup\{m,\dots,L-1\}$ has
+$L-m+1\ge m$ elements (as $m\le(L+1)/2$), so it is covered by
+$\lceil(L-m+1)/m\rceil=t_0-1$ subsets of size $m$; let
+$M_2,\dots,M_{t_0}$ be such subsets.
+
+\emph{Labels.} The cumulative unitary after layer $s\ge2$ is the layer-$2$
+unitary
+\[
+W_2=\Bigl(\prod_{y=m+1}^{L-1}\mathrm{CNOT}_{0\to y}\Bigr)\,
+\mathrm{CNOT}_{0\to m}\,H_0 .
+\] The CNOTs all have control $0$, so they fix
+$Z_0$ and map $Z_y\mapsto Z_0Z_y$; hence $W_2^\dagger Z_0W_2=H_0Z_0H_0=X_0$ and
+$W_2^\dagger Z_yW_2=H_0Z_0Z_yH_0=X_0Z_y$ for $y\ge m$. So the axes are
+$\mathbf z_0,\dots,\mathbf z_{m-1}$ in layer $1$ and $\mathbf x_0$ (records at
+$0$) or $\mathbf x_0+\mathbf z_y$ (records at $y\ge m$) in layers $\ge2$. The
+later axes commute among themselves ($[\mathbf x_0+\mathbf z_y,\mathbf
+x_0+\mathbf z_{y'}]=0$ for $y,y'\ne0$) and each anticommutes with $\mathbf z_0$
+and commutes with $\mathbf z_1,\dots,\mathbf z_{m-1}$.
+
+\emph{Ranks.} The individually unmasked records are exactly those of layer
+$1$, so $U_1$ is spanned by $\mathbf z_0,\dots,\mathbf z_{m-1}$ and has
+dimension $m$. For $y\ge m$, let $\lambda$ be the indicator of one record at
+$0$ and one record at $y$ in layers $\ge2$ (both exist because the batches
+cover $Y$). The entry of $C^{\mathsf T}\lambda$ at the layer-$1$ record at $0$
+is $1+1=0$, at the other layer-$1$ records it is $0$, and at records of layers
+$\ge2$ it is $0$ because the later axes commute. So $\lambda\in\Lambda$,
+$|\lambda|=2$ and $V\lambda=\mathbf z_y$. Hence $U_2\supseteq
+\operatorname{span}\{\mathbf z_x:x\in\Z_L\}$, a space of dimension $L$. Since
+$U_2\subseteq\mathcal A$ and $\mathcal A$ is isotropic
+(\cref{lem:ce:record}(a)), hence of dimension at most $L$, we get
+$U_2=\mathcal A=\operatorname{span}\{\mathbf z_x:x\in\Z_L\}$. All prescribed
+pairs, labels and batches have positive probability.
+\end{proof}
+
+\begin{remark}[What it shows]\label{rem:ce:joint-shows}
+Leakage bounds for individual records cannot be added as if all leakage were
+carried by single records. In (a) two records are each exactly independent of
+the input and of the reference, yet their parity reveals an input Pauli (a
+logical one when the encoding places it there). By (b) this happens at
+positive density in the random circuit already at depth two, and by (c) the
+individually unmasked records can reveal only $m$ of the $L$ input bits while
+weight-two parities reveal all of them. For $\alpha>3$, $G\in[L/3,L]$ and $L\ge L_0(p)$,
+\cref{thm:ce:sqrtp} with $K=1$ shows that individual records do have small
+leakage, $\E\dim U_1(t)\le C_\alpha\sqrt p\,L$, and by
+\cref{prop:ce:full-record} the full record still purifies; so any bound on
+purification must control joint parities, not single records.
+\end{remark}

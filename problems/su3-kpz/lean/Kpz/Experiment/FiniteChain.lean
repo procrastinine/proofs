@@ -1,4 +1,5 @@
-import Kpz.Transport.MomentumPropagator
+import Kpz.Setting.SwapDefinition
+import Kpz.Fibre.ChargeWave
 import Kpz.Setting.OpenChain
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
@@ -66,7 +67,7 @@ def siteCharge (q : Matrix (Fin d) (Fin d) ℂ) (b : ℤ) (L : ℕ) (x : ℤ) : 
 
 lemma emb_siteCharge (q : Matrix (Fin d) (Fin d) ℂ) (b : ℤ) (L : ℕ) (x : ℤ) (h : b ≤ x ∧ x < b+L) :
     emb b L (siteCharge q b L x) = qv q x := by
-  rw [siteCharge,dif_pos h,←toMat_qv h.1 h.2]
+  rw [siteCharge,dite_eq_left h,←toMat_qv h.1 h.2]
   exact emb_eq_of_mem (HL_mono (Iv_one_subset x b L h.1 h.2) (qv_mem x))
 
 /-- Finite, susceptibility-normalized spin correlation on the `2N+1` sites `[-N,N]`.
@@ -79,7 +80,7 @@ def finiteSpinCorrelation (q : Matrix (Fin d) (Fin d) ℂ) (N : ℕ) (t : ℝ) (
 time and separation. The complex-valued trace converges to the real correlation. -/
 theorem tendsto_finiteSpinCorrelation {q : Matrix (Fin d) (Fin d) ℂ} (hH : qᴴ = q) (t : ℝ) (x : ℤ) :
     Tendsto (fun N : ℕ => finiteSpinCorrelation q N t x) atTop (𝓝 (ct q t x : ℂ)) := by
-  rw [ct_eq hH]
+  rw [(swapBond d).ct_eq hH]
   have h := (tendsto_const_nhds (x:=qv q x)).inner (𝕜:=ℂ) ((swapBond d).tendsto_UΛ t (qv q 0))
   apply (h.div_const (chi q:ℂ)).congr'
   filter_upwards [eventually_ge_atTop x.natAbs] with N hN

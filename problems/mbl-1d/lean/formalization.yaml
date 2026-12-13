@@ -1,0 +1,3881 @@
+version: "v0.4"
+
+project:
+  name: "Spin memory and many-body localization in one dimension"
+  description: |
+    Lean proofs of subdiffusion in the random-field Heisenberg chain,
+    relations between charge transfer, spin memory and spectral response,
+    and bounds for a growing quantum bath.
+    See STATEMENT.md for assumptions and normalization.
+
+sources:
+  - title: "Spin memory and many-body localization in one dimension"
+    id: ../manuscript/mbl.tex
+    type: book
+    relationship: formalizes
+  - title: "Spectral questions and special cases"
+    id: ../manuscript/supplement/supplement.tex
+    type: book
+    relationship: formalizes
+
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+    note: "Pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842."
+
+status:
+  scope: |
+    Theorem 1.1 is proved from the open-chain Hamiltonian and field law.
+    The index also describes the extent of the proofs for each numbered
+    statement in the main paper and its supplement. STATEMENT.md and
+    SUPPLEMENT.md explain estimates without separate numbers.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Mbl.Heisenberg.heisenberg_subdiffusion
+      file: Mbl/Heisenberg/Theorem.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Theorem 1.1 for unit exchange and independent uniform fields. All three experiments, their thermodynamic limits and the common exponent are specified in Mbl/Heisenberg/Statement.lean."
+    - declaration: Mbl.Heisenberg.heisenberg_explicit
+      file: Mbl/Heisenberg/Theorem.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "With W > 1 and log log W at least 1000 one may take c = 1/262144. The domain-wall tail is bounded by exp(−u)."
+    - declaration: Mbl.Heisenberg.heisenberg_any_power
+      file: Mbl/Heisenberg/Corollaries.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For each a > 0 and every sufficiently large fixed W, the mean second moment is o(t^a). At each fixed finite inverse temperature the real connected spin autocorrelation is almost surely not O(t^(−a))."
+    - declaration: Mbl.Heisenberg.heisenberg_diffusion_limit
+      file: Mbl/Heisenberg/Corollaries.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Under the explicit sufficient disorder bound, the signed second spatial moment divided by time tends to zero."
+    - declaration: Mbl.Heisenberg.heisenberg_wall_polynomial
+      file: Mbl/Heisenberg/Corollaries.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "In almost every sample the wall bound holds at each time through L^4, on the line and in every interval through the cut, for all sufficiently large L."
+    - declaration: Mbl.Heisenberg.heisenberg_slow_relaxation
+      file: Mbl/Heisenberg/Corollaries.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At the same disorder threshold the real connected autocorrelation has no absolutely integrable time tail and no power upper bound with exponent greater than the memory exponent."
+    - declaration: Mbl.Heisenberg.physical_limits
+      file: Mbl/Heisenberg/Interpretation/Limits.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Convergence of the normalized profile, the Born laws uniformly over events and the connected Gibbs correlations locally uniformly in time, at arbitrary disorder strength."
+    - declaration: Mbl.Heisenberg.thermal_plateau
+      file: Mbl/Heisenberg/Interpretation/TimeLimit.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For any W and almost every sample the connected triangular average at every finite inverse temperature converges to its infimum over positive times."
+    - declaration: Mbl.Heisenberg.spinMemory_eq_mean_square
+      file: Mbl/Heisenberg/Interpretation/SpinMemory.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At positive T, the thermal triangular average at infinite temperature, averaged over disorder, equals the disorder mean of the thermodynamic limit of the squared normalized Hilbert–Schmidt norm in (1.2)."
+    - declaration: Mbl.Heisenberg.spinMemory_limit
+      file: Mbl/Heisenberg/Interpretation/SpinMemory.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At every W, the memory in (1.2) converges to the infimum over all positive averaging windows."
+    - declaration: Mbl.Heisenberg.spinMemory_infimum
+      file: Mbl/Heisenberg/Interpretation/SpinMemory.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The infimum of the disorder average equals the disorder average of the sample infima."
+    - declaration: Mbl.Heisenberg.heisenberg_spin_memory
+      file: Mbl/Heisenberg/Interpretation/SpinMemory.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At the explicit disorder threshold the lower bound for the memory in (1.2) has a deterministic positive prefactor. The limiting memory may still vanish."
+    - declaration: Mbl.Heisenberg.Transfer.uniform
+      file: Mbl/Heisenberg/Transfer/Line.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For arbitrary fields the signed transfer laws converge uniformly in the event, the compatible initial state and time on compact intervals."
+    - declaration: Mbl.Heisenberg.Transfer.wall_line
+      file: Mbl/Heisenberg/Transfer/Line.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For the wall state the signed transfer is minus the overturned count, including in the infinite-volume limit."
+    - declaration: Mbl.Heisenberg.heisenberg_transfer
+      file: Mbl/Heisenberg/Transfer/Theorem.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For each fixed cut at strong disorder, a single random prefactor gives the two-sided tail at all times for every state on finite intervals and on the line. Finite-volume operator bounds between separated count sectors also hold without an initial measurement."
+    - declaration: Mbl.Heisenberg.Experiment.bond_eq_pauli
+      file: Mbl/Heisenberg/Interpretation/Exchange.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The swap formula for each bond equals the sum of the three Pauli products divided by four."
+    - declaration: Mbl.Heisenberg.Rotation.insulating_intervals
+      file: Mbl/Heisenberg/Theorem.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For the microscopic Heisenberg Hamiltonian, long intervals with an exponentially accurate local correction to the left charge occur with the probability required for the common exponent."
+    - declaration: Mbl.Heisenberg.Rotation.rotation_interval_explicit
+      file: Mbl/Heisenberg/Rotation/Theorem.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "From the specified initial interaction and field estimates, a single local event supplies the commutator bound in every surrounding volume."
+    - declaration: Mbl.Heisenberg.Rotation.diagonalization
+      file: Mbl/Heisenberg/Rotation/Diagonalization.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A charge-preserving unitary makes the rescaled Hamiltonian diagonal up to an exponentially small error, with bounds at both ends of the interval."
+    - declaration: Mbl.Heisenberg.Rotation.Windows.System.prepared
+      file: Mbl/Heisenberg/Preparation/Strong.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The choice of cuts and the local diagonalizations give the initial interaction, dependence on the fields and bounds on local failures for the rotation argument."
+    - declaration: Mbl.Heisenberg.Rotation.core_estimate
+      file: Mbl/Heisenberg/Preparation/Atlas.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Outside a local exceptional event, each controlled core has a measurable charge-preserving diagonalization with a quantitative separation estimate under field changes."
+    - declaration: Mbl.Heisenberg.Collar.clean_reduction
+      file: Mbl/Heisenberg/Collar/Reduction.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Local rotations near a selected cut separate the two sides with a controlled error."
+    - declaration: Mbl.Heisenberg.Thermal.cutOverlap_ae
+      file: Mbl/Heisenberg/Thermal/AlmostSure.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "At each fixed finite inverse temperature and each nonzero W, almost surely the spin has a positive absolute overlap with the charge between sufficiently distant corrected cuts."
+    - declaration: Mbl.Counting.joint_normalized
+      file: Mbl/Counting/Law.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Two projective measurements separated by unitary evolution give a normalized joint law."
+    - declaration: Mbl.Counting.moment_le
+      file: Mbl/Counting/Moment.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The exponential moment of the charge difference is bounded by the squared norm of the conjugated propagator."
+    - declaration: Mbl.Transport.exp_tilted_propagator
+      file: Mbl/Transport/Tilt.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The cost of replacing the measured charge by a nearby charge is separated from the growth due to the noncommuting error."
+    - declaration: Mbl.Counting.Cut.tail_bound
+      file: Mbl/Counting/Cut.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An approximate conserved charge with a localized error gives a two-sided exponential tail for every initial state."
+    - declaration: Mbl.Limits.CutScale.grid
+      file: Mbl/Limits/CutGrid.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A bound on consecutive failures controls the search distances simultaneously at all lengths."
+    - declaration: Mbl.Limits.CutScale.select
+      file: Mbl/Limits/CutScale.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The choice of interval length balances the distance to a success with the growth of the time-dependent error."
+    - declaration: Mbl.Counting.uniform
+      file: Mbl/Counting/Uniform.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The prefactor has a finite exponential moment and can be chosen independently of the measurement time or initial state."
+    - declaration: Mbl.Counting.transfer
+      file: Mbl/Counting/Intervals.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The field and local test bounds give the uniform estimate for every Hamiltonian for which success supplies the stated approximation to the measured charge."
+    - declaration: Mbl.Retention.sum_moments
+      file: Mbl/Retention/Fourth.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The fourth moment of the sum of independent standardized charges is determined by the site fourth moments and the cardinality."
+    - declaration: Mbl.Retention.bound_of_block_laws
+      file: Mbl/Retention/Moments.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Product marginals at the level of blocks and continuity of the transfer give the bound at a specified scale."
+    - declaration: Mbl.Retention.bound_of_site_laws
+      file: Mbl/Retention/Sites.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Independent marginals at the two times and positivity for differences imply the required block estimate."
+    - declaration: Mbl.Counting.Retention.linear_memory
+      file: Mbl/Counting/Retention.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Selecting a length among finitely many scales gives an inverse square lower bound on the memory without a moment bound on transfer."
+    - declaration: Mbl.Retention.spin_memory
+      file: Mbl/Retention/Spin.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "When a fixed range contains more than half the transfer probability by a fixed margin, the measured single-site correlation has a positive lower bound."
+    - declaration: Mbl.Counting.Retention.record
+      file: Mbl/Counting/Record.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A uniform excess over half along arbitrarily late windows implies positive limiting spin memory."
+    - declaration: Mbl.Counting.Retention.escape
+      file: Mbl/Counting/Record.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "If the limiting spin memory vanishes, at least half of the probability escapes every fixed range up to any positive tolerance."
+    - declaration: Mbl.Counting.Block.Measurements.retention
+      file: Mbl/Counting/BlockRetention.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "On a finite array, retaining a positive fraction of the transfer probability forces connected memory of a sine or cosine of a block charge."
+    - declaration: Mbl.Counting.Block.TracialLaw.memory
+      file: Mbl/Counting/BlockTrace.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For a given joint tracial measurement law the connected correlation equals the disorder average of the triangular tracial autocorrelation of the centered matrix."
+    - declaration: Mbl.Counting.Block.tracial_retention
+      file: Mbl/Counting/BlockTrace.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "In a finite volume the tracial measurement gives a sine or cosine with large connected autocorrelation after a triangular time average."
+    - declaration: Mbl.Counting.Block.triangular_mean
+      file: Mbl/Counting/BlockWindow.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A triangularly weighted autocorrelation is exactly the squared norm of an orbit average for a strongly continuous unitary group."
+    - declaration: Mbl.Counting.Block.triangular_corr
+      file: Mbl/Counting/BlockWindow.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The same identity holds in normalized trace for finite Hermitian Hamiltonians and observables."
+    - declaration: Mbl.Counting.Block.window_eq
+      file: Mbl/Counting/BlockWindow.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The averaged connected memory of a function of the measured charge is the expected squared norm of the time average after centering."
+    - declaration: Mbl.Counting.Block.retention
+      file: Mbl/Counting/BlockRetention.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Passing the finite collection of tests to a volume limit gives the block length and memory estimates with the stated powers of the probability."
+    - declaration: Mbl.Counting.Block.escape
+      file: Mbl/Counting/BlockRetention.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Vanishing connected memories of fixed trigonometric block observables force the transfer probability in each fixed range to tend to zero."
+    - declaration: Mbl.Counting.tracial_marginals
+      file: Mbl/Counting/CorrectionLaw.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "In the tracial experiment both marginals have the projection weights."
+    - declaration: Mbl.Counting.correction_minimum
+      file: Mbl/Counting/CorrectionCost.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Projecting onto the commutant minimizes the distance to an exactly conserved charge even for degenerate levels."
+    - declaration: Mbl.Counting.correction
+      file: Mbl/Counting/Correction.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The variance is bounded at every time by four times the squared distance to the commutant. Its triangular average tends to twice that squared distance."
+    - declaration: Mbl.Counting.correction_tail
+      file: Mbl/Counting/CorrectionCost.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A bounded correction cost gives a uniform bound on the probability of large transfer in one sample."
+    - declaration: Mbl.Counting.Retention.fixed_range
+      file: Mbl/Counting/Record.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The limit at fixed observation windows retains a positive transfer probability when the finite-volume correction estimate holds on enough samples."
+    - declaration: Mbl.Counting.Retention.one_cut
+      file: Mbl/Counting/Record.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The finite-volume probability bound and the volume limits of individual transfers imply a positive limiting spin record when the fraction of samples exceeds one half."
+    - declaration: Mbl.Counting.CostLaw.lower
+      file: Mbl/Counting/OneCut.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Integrating over times and disorder yields a lower bound on the probability of a bounded transfer from the probability of a small correction."
+    - declaration: Mbl.Counting.spin_of_correction
+      file: Mbl/Counting/OneCut.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A family of finite quantum measurements, the fixed-window volume limits and the block laws imply positive limiting spin memory when a bounded correction succeeds with probability above half along a subsequence."
+    - declaration: Mbl.Transport.current_integral
+      file: Mbl/Transport/Profile.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The difference of a weighted charge profile is obtained by integrating the corresponding bond currents."
+    - declaration: Mbl.Transport.msd
+      file: Mbl/Transport/Displacement.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The change of the signed second spatial moment is a squared Hilbert space norm by conservation."
+    - declaration: Mbl.Transport.current_correlation
+      file: Mbl/Transport/Dynamics.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The law of the derivative of an observable is weighted by squared frequency."
+    - declaration: Mbl.Transport.SmallFlow.current
+      file: Mbl/Transport/Transport.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A bound on motion of the density controls the spectral mass of the associated current at low frequencies."
+    - declaration: Mbl.Transport.SmallFlow.wave
+      file: Mbl/Transport/Transport.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Quantitative control of the motion bounds the mass of a density wave outside a frequency window."
+    - declaration: Mbl.Transport.SmallFlow.laplace
+      file: Mbl/Transport/Transport.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The regularized response has a power bound at small positive regulator."
+    - declaration: Mbl.Transport.SmallFlow.transport
+      file: Mbl/Transport/Transport.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A single estimate on motion controls the regularized response and the two spectral tails."
+    - declaration: Mbl.Transport.bulk
+      file: Mbl/Transport/Bulk.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The position profile gives joint bounds on the second spatial moment and the response of the full current per site."
+    - declaration: Mbl.Transport.volume_first
+      file: Mbl/Transport/Transport.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Uniform motion bounds and convergence at fixed positive regulator give zero response in the volume-first limit."
+    - declaration: Mbl.Limits.Dynamics.SlowTime.not_integrable
+      file: Mbl/Limits/LocalSpectrumLine.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A power lower bound on the squared time average excludes absolute integrability of the autocorrelation."
+    - declaration: Mbl.Limits.Dynamics.SlowWindows.off_energy
+      file: Mbl/Limits/LocalSpectrumProjection.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "One can remove the component along an exactly conserved energy with the specified overlap and norm bounds."
+    - declaration: Mbl.Limits.Slow.local_spectrum
+      file: Mbl/Limits/LocalSpectrumRandom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Two-sided interval trials and the lower tail of the overlap yield simultaneous time and frequency window bounds with an integrable negative moment of the random coefficient."
+    - declaration: Mbl.Intervals.Pivots.Dominance.inverse
+      file: Mbl/Intervals/Inverse.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A weighted comparison of changes in field coordinates and denominators gives an inverse bound for distinct selected coordinates."
+    - declaration: Mbl.Intervals.Pivots.Covered.joint
+      file: Mbl/Intervals/Joint.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The conditional one-site law and a cover by sets with inverse bounds give a joint estimate for a list of energy differences."
+    - declaration: Mbl.Intervals.Lists.Joint.tail
+      file: Mbl/Intervals/LossTail.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The small denominator estimates give a tail bound on the total loss through a list."
+    - declaration: Mbl.Intervals.Pivots.Tests.localprob
+      file: Mbl/Intervals/Search.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Counting admissible lists and summing their losses controls the probability of a local failure."
+    - declaration: Mbl.Intervals.Pivots.System.success
+      file: Mbl/Intervals/Search.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A system of local tests has a lower bound on the probability of simultaneous success conditional on exterior fields."
+    - declaration: Mbl.Intervals.Pivots.search
+      file: Mbl/Intervals/Search.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Testing disjoint regions at each length gives a common random upper bound for the distances to successful intervals."
+    - declaration: Mbl.Sun.Avalanche.Process.Controls.shell_increment
+      file: Mbl/Sun/AvalancheBound.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A conditional draw of the new field bounds the cost of retaining previous spin outcomes by the square root of bath dimension times the effective shell strength."
+    - declaration: Mbl.Sun.Avalanche.Process.Controls.word
+      file: Mbl/Sun/Avalanche.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The probability of changing any spin beyond the chosen radius is bounded in disorder mean after taking the supremum over sizes and times."
+    - declaration: Mbl.Sun.Avalanche.Process.Controls.volume
+      file: Mbl/Sun/AvalancheVolume.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Finite sets of measured spins have a locally uniform volume limit. Increasing the measured set gives a limit with the same bound."
+    - declaration: Mbl.Sun.Avalanche.Process.Controls.atom
+      file: Mbl/Sun/AvalancheAtom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For bounded fields every added spin has a common positive lower bound on its time-averaged correlation, including after the volume limit."
+    - declaration: Mbl.Sun.Avalanche.Process.Controls.radius
+      file: Mbl/Sun/AvalancheRadius.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An explicit radius in terms of bath size, decay length and tolerance bounds the mean probability of a change in the exterior."
+    - declaration: Mbl.Counting.Twist.near_pair
+      file: Mbl/Counting/TwistAngles.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Positive measure of the angles with persistent weight provides pairs of nearby angles."
+    - declaration: Mbl.Counting.Twist.Translates.uniform
+      file: Mbl/Counting/Twist.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A spatial comparison of translated operators controls the small rotation uniformly in time."
+    - declaration: Mbl.Counting.Twist.Rotation.permanent
+      file: Mbl/Counting/TwistLaw.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A positive retained fraction along late triangular windows implies tightness and positive limiting spin memory from the rotation and measurement hypotheses."
+    - declaration: Mbl.Counting.Twist.Rotation.quenched
+      file: Mbl/Counting/TwistLaw.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The sample alternative follows from the rotation comparison, a measurable mixture and the sample characteristic functions."
+    - declaration: Mbl.Counting.Twist.Rotation.of_correction
+      file: Mbl/Counting/TwistLaw.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A bounded charge correction on any fixed positive fraction of samples suffices under the volume and correlation hypotheses."
+    - declaration: Mbl.Counting.Escape.mixture_dichotomy
+      file: Mbl/Counting/Escape/Quenched.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The real transfer laws of almost all samples are tight or escape on sliding windows under the stated hypotheses on their mixture."
+    - declaration: Mbl.Counting.Escape.slides_of_no_angles
+      file: Mbl/Counting/Escape/SlidingReal.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Zero projection at almost every angle implies escape uniform in the starting time."
+    - declaration: Mbl.Counting.Retention.cost_diverges
+      file: Mbl/Counting/Tight.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Under the stated limiting alternative, vanishing spin memory excludes a bounded correction on a positive fraction of samples."
+    - declaration: Mbl.Counting.LocalRecord.packing
+      file: Mbl/Counting/LocalRecord.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Packing disjoint local spaces controls the inaccessible part of an extensive conserved fluctuation."
+    - declaration: Mbl.Counting.LocalRecord.ae_missing
+      file: Mbl/Counting/LocalRecord.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A vanishing normalized loss of a block gives zero missing component for almost every sample under the stationarity and integrability assumptions."
+    - declaration: Mbl.Counting.LocalRecord.lift
+      file: Mbl/Counting/LocalRecord.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "When the missing component is zero, an invariant vector has the prescribed local projection."
+    - declaration: Mbl.Counting.LocalRecord.positive
+      file: Mbl/Counting/LocalRecord.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Local overlap with the projected vector gives strictly positive memory."
+    - declaration: Mbl.Counting.eigenstate_fraction
+      file: Mbl/Counting/Eigenstate.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Eigenvectors carrying a large count probability give a lower bound on return."
+    - declaration: Mbl.Counting.purity_return
+      file: Mbl/Counting/EigenstatePurity.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The mean purity of a reduced state bounds return under the charge-sector assumptions."
+    - declaration: Mbl.Counting.quasimode_forward
+      file: Mbl/Counting/QuasimodeForward.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The upper bound for concentration on a charge interval uses the energy uncertainty of a basis and the triangular transfer probability."
+    - declaration: Mbl.Counting.quasimode_reverse
+      file: Mbl/Counting/QuasimodeReverse.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Averaging the offsets of the energy and charge bins gives the reverse estimate for approximate eigenstates."
+    - declaration: Mbl.Counting.quasimode_reverse_zero
+      file: Mbl/Counting/QuasimodeReverse.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For a discrete reading the reverse comparison also controls a single outcome."
+    - declaration: Mbl.Counting.quasimode_schmidt
+      file: Mbl/Counting/QuasimodeSchmidt.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The largest Schmidt weight in a definite charge sector controls the probability of a bounded change at the cut."
+    - declaration: Mbl.Counting.QuasimodeBox.Weak.tight
+      file: Mbl/Counting/QuasimodeLimits.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Tightness forces an interval of high probability in the ordered volume and energy limits."
+    - declaration: Mbl.Counting.QuasimodeBox.Weak.escape
+      file: Mbl/Counting/QuasimodeLimits.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "When transfer escapes, every fixed interval loses its weight as the uncertainty vanishes."
+    - declaration: Mbl.Counting.QuasimodeBox.Weak.tight_iff_single
+      file: Mbl/Counting/QuasimodeLattice.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For separated readings the tightness alternative is equivalent to persistent weight at one reading, given the limiting transfer laws and dichotomy."
+    - declaration: Mbl.Counting.EnergySchmidt.quasimode
+      file: Mbl/Counting/EnergySchmidt.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The spectral strip for the separated Hamiltonian bounds the largest Schmidt weight using a left energy interval."
+    - declaration: Mbl.Counting.EnergySchmidt.charFun_twisted
+      file: Mbl/Counting/EnergySchmidtCharacteristic.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The finite characteristic function of the transfer equals the trace of the twisted evolution."
+    - declaration: Mbl.Counting.EnergySchmidt.mean_bound
+      file: Mbl/Counting/EnergySchmidtFamily.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The mean largest squared Schmidt coefficient is bounded by a transfer probability and the energy uncertainties."
+    - declaration: Mbl.Counting.EnergySchmidt.tight_of_frequent
+      file: Mbl/Counting/EnergySchmidtLimit.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Frequent families with large Schmidt weights imply tightness under the weak convergence and sample assumptions."
+    - declaration: Mbl.Counting.EnergySchmidt.SchmidtDecay.mean_tendsto
+      file: Mbl/Counting/EnergySchmidtWeak.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Escape forces the mean largest Schmidt weight to tend to zero for the stated sequences of bases."
+    - declaration: Mbl.Counting.SchmidtFilter.contractive
+      file: Mbl/Counting/SchmidtFilter.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Multiplying coefficient matrices by the energy resolvent is contractive in the largest Schmidt amplitude."
+    - declaration: Mbl.Counting.SchmidtFilter.witness
+      file: Mbl/Counting/SchmidtWitness.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The local estimate follows from the residual bound and pointwise comparison of the characteristic function with a positive observation."
+    - declaration: Mbl.Counting.Round.harmonic
+      file: Mbl/Counting/Round/Harmonic.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The accumulated loss in the rounding procedure is bounded by the logarithmic expression including the case of zero leakage."
+    - declaration: Mbl.Counting.Round.Sample.rounding
+      file: Mbl/Counting/Round/Sample.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The abstract conditional averages give the simultaneous rounding estimate given the drift and error bounds."
+    - declaration: Mbl.Counting.Ballistic.Swaps.telescoping
+      file: Mbl/Counting/BallisticSwaps.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The bulk terms cancel in the commutator of the exchange Hamiltonian with the sum of current triples under the swap relations."
+    - declaration: Mbl.Counting.Ballistic.Swaps.cut
+      file: Mbl/Counting/BallisticExchange.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The energy current at the selected cut is expressed in terms of the local exchange current."
+    - declaration: Mbl.Counting.Ballistic.line_motion
+      file: Mbl/Counting/BallisticMotion.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Current overlap and the stated moment and boundary estimates imply motion of a cut phase."
+    - declaration: Mbl.Counting.PowerDrop.step
+      file: Mbl/Counting/PowerDrop.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The loss on doubling the averaging time is one quarter of the integrated squared difference of consecutive averages."
+    - declaration: Mbl.Counting.PowerDrop.pair
+      file: Mbl/Counting/PowerDrop.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The changes of the two short averages at slightly different angles are controlled by the same loss."
+    - declaration: Mbl.Counting.Power.slope_rest
+      file: Mbl/Counting/PowerShort.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The angular derivative of the finite average splits into the separated energy and a remainder involving its motion."
+    - declaration: Mbl.Counting.Power.short_angle
+      file: Mbl/Counting/PowerShort.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Local comparisons and derivative control bound the compensated change of angle."
+    - declaration: Mbl.Counting.Power.remote_taylor
+      file: Mbl/Counting/PowerTaylor.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Fourth moments bound the second-order error in the phase at the remote cut."
+    - declaration: Mbl.Counting.Power.spatial_approx
+      file: Mbl/Counting/PowerSeparation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The product trace splits the two distant regions with errors controlled by the local approximations."
+    - declaration: Mbl.Counting.Power.overlap_of_ends
+      file: Mbl/Counting/PowerOverlap.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A nonzero initial pairing and a localized end correction control the later current overlap."
+    - declaration: Mbl.Counting.Power.square_approx
+      file: Mbl/Counting/PowerSquare.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A localized centered end error controls the change of the second current moment tested in the interior."
+    - declaration: Mbl.Counting.Power.total_growth
+      file: Mbl/Counting/PowerGrowth.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The angular and current costs on the enlarged interval satisfy a doubling bound with explicit approximation errors."
+    - declaration: Mbl.Counting.Power.short_bounds
+      file: Mbl/Counting/PowerRealization.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The finite short averages satisfy the input bounds of the current comparison under explicit spatial and norm estimates."
+    - declaration: Mbl.Counting.Power.assemble
+      file: Mbl/Counting/PowerScale.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The uniform remote comparison follows from the finite tests at large dyadic scales."
+    - declaration: Mbl.Counting.PowerCosts.uniform
+      file: Mbl/Counting/PowerCosts.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Tuning the phase and time multiplier gives a power bound uniform over the given family of recursions."
+    - declaration: Mbl.Counting.PowerDecay.all_times
+      file: Mbl/Counting/PowerDecayUniform.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A dyadic comparison and cost bound imply power decay of the transfer probability at every time scale for the supplied characteristic functions."
+    - declaration: Mbl.Counting.PowerDecay.patch_schmidt
+      file: Mbl/Counting/PowerDecayUniform.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A homogeneous bound and the specified approximation near the cut control the mean Schmidt weight of a basis in a finite box."
+    - declaration: Mbl.Counting.RarePattern.iid
+      file: Mbl/Counting/RarePattern.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Independent identically distributed bounded fields give many disjoint nearly constant intervals simultaneously for every allowed exponent."
+    - declaration: Mbl.Counting.RarePattern.vanishing
+      file: Mbl/Counting/RarePatternEntropy.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Cutwise bounds on mean weights give the corresponding limits for the two exceptional fractions."
+    - declaration: Mbl.Counting.MultipleCuts.product_moment
+      file: Mbl/Counting/MultipleCutsMoment.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The exponential moment follows by Jensen and product factorization from the joint spectral probabilities of disjoint observations."
+    - declaration: Mbl.Counting.MultipleCuts.Selected.families
+      file: Mbl/Counting/MultipleCuts.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Given the local observations, their exponential moment and the weight of each vector, the exceptional count is stretched exponentially small relative to the stated dimension."
+    - declaration: Mbl.Counting.MultipleCuts.best_overlap
+      file: Mbl/Counting/MultipleCutsOverlap.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A cut of small Schmidt weight gives a common upper bound on squared overlap with every approximation of a given Schmidt rank."
+    - declaration: Mbl.Memory.corr_deficit_le_hsSq
+      file: Mbl/Memory/Trace.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Comparison of the time-dependent spin autocorrelation with a conserved matrix."
+    - declaration: Mbl.Memory.meanCorr_tendsto_plateau
+      file: Mbl/Memory/Plateau.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Infinite-time limit retaining the entire block at each energy."
+    - declaration: Mbl.Memory.plateau_best_approximation
+      file: Mbl/Memory/Plateau.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Best approximation by a conserved matrix."
+    - declaration: Mbl.Memory.Ising.Control.memory
+      file: Mbl/Memory/IsingMemory.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Local classical gap tests imply a finite-time Ising autocorrelation bound."
+    - declaration: Mbl.Memory.Ising.gap_failure_measure
+      file: Mbl/Memory/ClassicalGaps.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Conditional interval probabilities control simultaneous local classical gaps."
+    - declaration: Mbl.Probability.Pencil.exceptional_cover
+      file: Mbl/Probability/Pencil.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "One-parameter cover for pairs of levels of two matrix families."
+    - declaration: Mbl.Probability.Ensemble.captured_measure
+      file: Mbl/Probability/Spacing.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Small gaps detected by a measurement with outcome-dependent exterior lines."
+    - declaration: Mbl.Probability.Ensemble.smallGap_measure
+      file: Mbl/Probability/Spacing.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Small-gap probability when rank-one measurements have bounded expansion cost."
+    - declaration: Mbl.Probability.Walsh.limited_attraction
+      file: Mbl/Probability/Walsh.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Every nonempty longitudinal product has a random coefficient."
+    - declaration: Mbl.Probability.Walsh.eigenvalue_gaps_pi
+      file: Mbl/Probability/Walsh.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Full eigenvalue list under product laws, with an exponential lower bound on coefficients."
+    - declaration: Mbl.Probability.joint_resonance_measure
+      file: Mbl/Probability/Joint.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Ordered section bounds for several resonances."
+    - declaration: Mbl.Sun.resolvent_average
+      file: Mbl/Sun/Resolvent.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Spectral averaging for a positive matrix coefficient, including a singular one."
+    - declaration: Mbl.Sun.field_average
+      file: Mbl/Sun/Field.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Displacement of spectral weight for a spin coupled to a finite system."
+    - declaration: Mbl.Memory.Ising.Chain.memory_dyadic
+      file: Mbl/Memory/Timescale.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A time window uniform over the choice of the weak field, for general conditional interval bounds."
+    - declaration: Mbl.Memory.Ising.Chain.memory_density
+      file: Mbl/Memory/Timescale.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The finite-range version for bounded conditional densities."
+    - declaration: Mbl.Memory.Ising.Chain.ising_memory
+      file: Mbl/Memory/Timescale.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The nearest-neighbor Ising chain under independent longitudinal disorder."
+    - declaration: Mbl.Probability.affine_tangent_measure
+      file: Mbl/Probability/Tangent.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Sublevel bound for linearized eigenvector equations."
+    - declaration: Mbl.Probability.Response.derivative_measure
+      file: Mbl/Probability/Response.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Probability of a small first derivative with a detectable mixed response."
+    - declaration: Mbl.Memory.Ising.Island.exact_sign
+      file: Mbl/Memory/Exact.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Localized conserved traceless sign on a bounded active region."
+    - declaration: Mbl.Memory.Ising.Island.commuting_signs
+      file: Mbl/Memory/Family.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Simultaneously commuting signs in an active region with frozen boundary."
+    - declaration: Mbl.Memory.log_light_cone
+      file: Mbl/Memory/LightCone.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Commuting interactions with exponential weights imply a logarithmic light cone."
+    - declaration: Mbl.Memory.ProductSystem.Recursion.residual_diag
+      file: Mbl/Memory/Cancellation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Diagonal cancellation in the commutator recursion for complex perturbations."
+    - declaration: Mbl.Jacobi.Green.weighted_edge
+      file: Mbl/Jacobi/Moments.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Recover a weighted off-diagonal entry using two moments and nested intervals."
+    - declaration: Mbl.Jacobi.Modes.jet_bound
+      file: Mbl/Jacobi/Jets.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Deterministic gradient or Hessian bound for signed energies from a tridiagonal eigenbasis."
+    - declaration: Mbl.Sun.Step.change
+      file: Mbl/Sun/Step.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A common integral upper bound for the change of a regular spin observable."
+    - declaration: Mbl.Sun.Path.memory
+      file: Mbl/Sun/Path.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Expected supremum of the autocorrelation deficit over all times and volumes through a finite horizon."
+    - declaration: Mbl.Sun.Path.quantum_sun_memory
+      file: Mbl/Sun/Threshold.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Geometric decay at the predicted threshold, with no hypothesis on the bath spectrum."
+    - declaration: Mbl.Memory.ProductSystem.fast_memory
+      file: Mbl/Memory/LocalMemory.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Local energy tests give a common event for arbitrary complex Hermitian perturbations, with a Hermitian approximate integral and an explicit motion bound."
+    - declaration: Mbl.Sun.Sequence.Chain.infinite_memory
+      file: Mbl/Sun/Infinite.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An infinite product of fields with no restriction on the seed spectrum. The expectation is taken after the supremum over all finite volumes and all times."
+    - declaration: Mbl.Sun.Sequence.Chain.memory_sum
+      file: Mbl/Sun/Infinite.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A version for general summable costs."
+    - declaration: Mbl.Sun.corr_stability
+      file: Mbl/Sun/Stability.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Dimension-independent stability in normalized Hilbert\u2013Schmidt norm."
+    - declaration: Mbl.Sun.Sequence.Chain.limiting_memory
+      file: Mbl/Sun/Limit.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Convergence uniformly on compact time intervals, with the same global random deficit bound at every time, including in the thermodynamic limit."
+    - declaration: Mbl.Memory.Ising.Chain.diluted_memory_density
+      file: Mbl/Memory/Dilution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Strictly supported conserved sign, all-time autocorrelation and infinite-time plateau in a diluted Ising chain."
+    - declaration: Mbl.Memory.ProductSystem.zero_velocity
+      file: Mbl/Memory/ZeroVelocity.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An inactive site gives an exact barrier for a class of nearest-neighbor interactions, uniformly over all strengths."
+    - declaration: Mbl.Sun.Average.time_average
+      file: Mbl/Sun/Cesaro.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Continuous-time convergence and a variational formula using signed combinations of times."
+    - declaration: Mbl.Sun.Sequence.Chain.inherit_memory
+      file: Mbl/Sun/Inheritance.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A uniform lower bound on finite-volume plateaus passes to the time average of the infinite-volume correlation."
+    - declaration: Mbl.Sun.Sequence.Chain.tailLoss_summable
+      file: Mbl/Sun/Tail.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Summability over sites of the square roots of maximal deficits for all later volumes."
+    - declaration: Mbl.Sun.Sequence.Chain.positive_memory
+      file: Mbl/Sun/Positive.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A deterministic positivity criterion from the fields and the tail of the bulk spin estimates."
+    - declaration: Mbl.Sun.Sequence.Chain.persistence
+      file: Mbl/Sun/Persistence.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Almost sure positive common lower bound on finite-volume plateaus and the thermodynamic plateau, allowing unbounded fields."
+    - declaration: Mbl.Sun.Sequence.Chain.bounded_persistence
+      file: Mbl/Sun/Persistence.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The positive memory statement with uniformly bounded fields."
+    - declaration: Mbl.Jacobi.goodPaths_measure
+      file: Mbl/Jacobi/Nested.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Conditional concentration controls products of diagonal differences along nested intervals."
+    - declaration: Mbl.Jacobi.smallProduct_exponential
+      file: Mbl/Jacobi/Product.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Power bound for the product of all spacings from any one eigenvalue of a symmetric matrix with random diagonal."
+    - declaration: Mbl.Jacobi.ae_simple
+      file: Mbl/Jacobi/Product.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Almost sure simple spectrum under conditional power bounds, without any support assumption."
+    - declaration: Mbl.Localization.pair_resonance
+      file: Mbl/Localization/Resonance.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Simultaneous small determinants at a common real energy on two disjoint sets."
+    - declaration: Mbl.Sun.Sequence.Chain.adaptive_memory
+      file: Mbl/Sun/Adaptive.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Arbitrary summable cost profile and conditional uniform-on-compacts convergence."
+    - declaration: Mbl.Sun.Sequence.Chain.critical_factor
+      file: Mbl/Sun/Adaptive.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Critical exponential coupling scale with a nonincreasing extra factor whose square root is summable."
+    - declaration: Mbl.Jacobi.badJet_measure
+      file: Mbl/Jacobi/Random.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Simultaneous gradient and Hessian estimate for arbitrary real coefficients."
+    - declaration: Mbl.Localization.anderson
+      file: Mbl/Localization/Anderson.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Eigenfunction correlators throughout a finite path, at a specified center with an exceptional probability independent of length."
+    - declaration: Mbl.Localization.pair_failure
+      file: Mbl/Localization/Anderson.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Exponential bound for the probability of a large eigenfunction correlator at specified sites."
+    - declaration: Mbl.Jacobi.Frame.energy_measure
+      file: Mbl/Jacobi/FrameMeasure.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Weighted energy tests with a first derivative threshold."
+    - declaration: Mbl.Jacobi.Frame.rate_measure
+      file: Mbl/Jacobi/FrameMeasure.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Weighted first response tests with a mixed response threshold."
+    - declaration: Mbl.Jacobi.failure_scaled
+      file: Mbl/Jacobi/Scales.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Simultaneous energy and first response bound for exponentially many tests of a random Jacobi matrix."
+    - declaration: Mbl.Localization.Spin.exchange_memory
+      file: Mbl/Localization/SpinMemory.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A family of commuting spin observables gives uniform-in-volume memory at a specified site of a random-field XX chain."
+    - declaration: Mbl.Localization.Spin.exchange_localization
+      file: Mbl/Localization/QuasiLocal.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The same conserved spin admits local approximations with exponential operator-norm accuracy."
+    - declaration: Mbl.Sun.jump_average
+      file: Mbl/Sun/Jump.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The expected increase above the mean squared errors for two different old Hamiltonians. The estimate applies to the positive part after scaling."
+    - declaration: Mbl.Sun.Sequence.Branches.memory
+      file: Mbl/Sun/Row.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For each length the all-time memory estimate permits arbitrary branch sets and arbitrary spin-diagonal interactions."
+    - declaration: Mbl.Jacobi.jacobi_spacing_scaled
+      file: Mbl/Jacobi/Spacing.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Repeated spectrum and shifted, weighted sums with ordinary field derivatives at two scales."
+    - declaration: Mbl.Jacobi.jacobi_signed
+      file: Mbl/Jacobi/Spacing.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "All nonzero integer combinations of given bounded height, with arbitrary fixed shifts."
+    - declaration: Mbl.Jacobi.jacobi_flatness
+      file: Mbl/Jacobi/Spacing.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Stronger power for the gradient test alone."
+    - declaration: Mbl.Jacobi.Chain.hasDerivAt_gradient
+      file: Mbl/Jacobi/Spacing.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Mixed second derivatives at every simple spectrum."
+    - declaration: Mbl.Localization.Spin.exists_diagonalizer
+      file: Mbl/Localization/Diagonalizer.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Common diagonalization of the spin exchange Hamiltonian and the full family of conserved signs."
+    - declaration: Mbl.Jacobi.spin_physical_spacing
+      file: Mbl/Jacobi/Spin.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Many-body gaps and ordinary derivative tests in the physical random-field spin exchange chain."
+    - declaration: Mbl.Jacobi.spin_ae
+      file: Mbl/Jacobi/AlmostSure.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Almost sure simple spectrum with distinct first responses on the entire spin chain."
+    - declaration: Mbl.Jacobi.Sectors.physical_measure
+      file: Mbl/Jacobi/Sectors.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Spacing for a direct sum with separated field expectations, from estimates in each block."
+    - declaration: Mbl.Probability.SpectralBlock.crossing_measure
+      file: Mbl/Probability/Crossing.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Small spacings between two affine Hermitian families distinguished by their field expectation vectors."
+    - declaration: Mbl.Localization.Spin.exchange_polarization
+      file: Mbl/Localization/Polarization.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Individual eigenstate probabilities in the common eigenbasis at a specified spin."
+    - declaration: Mbl.Localization.Sector.physical_localization
+      file: Mbl/Localization/Physical.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Tracial and operator norm memory, polarization and exponential locality including the controls on the full spin and label space."
+    - declaration: Mbl.Grain.vacuum_prefix
+      file: Mbl/Grain/Vacuum.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Lower bound on the largest vacuum component through a prefix of a chain from leakage of the lowering operators."
+    - declaration: Mbl.Grain.pure_point_filter
+      file: Mbl/Grain/PurePoint.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Dimension independent inverse commutator bound above a frequency cutoff in a complete eigenbasis, allowing unbounded energies."
+    - declaration: Mbl.Grain.Arm.decay
+      file: Mbl/Grain/Arm.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The free recurrence transfers low frequency invariance from the contact to every site with geometric leakage."
+    - declaration: Mbl.Grain.contact
+      file: Mbl/Grain/Contact.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Lower bound on empty interval weight from the two contact frequency tests and the initial bath weight."
+    - declaration: Mbl.Jacobi.Mobile.physical_spacing_uniform
+      file: Mbl/Jacobi/MobileUniform.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Uniform exponential-in-size bound on level and gradient coincidences for separated mobile sectors with affine disorder."
+    - declaration: Mbl.Jacobi.Mobile.physical_ae
+      file: Mbl/Jacobi/MobileAlmostSure.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Simplicity and distinct derivatives for separated mobile sectors with no support bound."
+    - declaration: Mbl.Jacobi.Mobile.path_hamiltonian
+      file: Mbl/Jacobi/ComplexBonds.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Identification with the physical spin exchange Hamiltonian with complex path hopping, including zero bonds."
+    - declaration: Mbl.Jacobi.Mobile.conditioned_spacing
+      file: Mbl/Jacobi/MobileConditioning.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The physical spacing theorem after conditioning on arbitrary auxiliary data unaffected by varying each selected field."
+    - declaration: Mbl.Jacobi.Mobile.random_spacing
+      file: Mbl/Jacobi/MobileRandom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Spacing and gradient control for measurable families of mobile sectors with random interactions."
+    - declaration: Mbl.Jacobi.Mobile.random_ae
+      file: Mbl/Jacobi/MobileRandom.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Simplicity with distinct first derivatives for measurable families, without the support bound."
+    - declaration: Mbl.Localization.Bridge.random_barrier
+      file: Mbl/Localization/SharpBarrier.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Split into two energies with exponentially small commutator and prescribed support restrictions in an exchange segment."
+    - declaration: Mbl.Localization.Bridge.HasSplit.physical
+      file: Mbl/Localization/Baths.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Simultaneous energy and signal estimates for two arbitrary systems on opposite sides of the segment."
+    - declaration: Mbl.Probability.affine_jet_cover
+      file: Mbl/Probability/JetState.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An interval cover for the differentiated eigenvalue equations, including at a multiple level."
+    - declaration: Mbl.Probability.SpectralBlock.weighted_order_measure
+      file: Mbl/Probability/JetPhysical.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "All mixed derivatives at simple selected levels, for weighted sums of energies of possibly different systems."
+    - declaration: Mbl.Probability.affine_quasi_cross_cover
+      file: Mbl/Probability/QuasiCover.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Comparison of unit vectors with a common approximate energy in two arbitrary dimensions."
+    - declaration: Mbl.Probability.ConditionalBound.quasi_measure
+      file: Mbl/Probability/QuasiCover.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The probability of a detectable pair of approximate eigenvectors given a conditional concentration bound."
+    - declaration: Mbl.Localization.Extension.all_intervals_exponent
+      file: Mbl/Localization/SharpIntervals.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Near-optimal exponential rate on all intervals containing a given pair of sites, on a common event."
+    - declaration: Mbl.Localization.Extension.Good.enlargement
+      file: Mbl/Localization/ProtectedPair.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A local certificate controls all Hermitian enlargements with specified changes to distant rows."
+    - declaration: Mbl.Localization.Extension.all_volume_spin
+      file: Mbl/Localization/SharpSpin.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "All intervals through a fixed site admit localized signs on the same event."
+    - declaration: Mbl.Localization.Extension.volume_consistency
+      file: Mbl/Localization/VolumeConsistency.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An exponential comparison of the localized modes on nested intervals."
+    - declaration: Mbl.Localization.Extension.Consistent.spin_compare
+      file: Mbl/Localization/SpinConsistency.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Comparison of the same conserved signs in the physical spin spaces of nested intervals."
+    - declaration: Mbl.Localization.Bridge.sharp_barrier_inter
+      file: Mbl/Localization/BarrierRate.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A barrier with exponentially small failure probability for two separated contact regions."
+    - declaration: Mbl.Grain.pair_filter
+      file: Mbl/Grain/Filter.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For two different Hamiltonians, the norm bound in terms of the energy difference operator for matrices supported on energies apart."
+    - declaration: Mbl.Barrier.separated
+      file: Mbl/Barrier/RoundBasis.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The rounding signs coincide on all pairs of energies within the test width."
+    - declaration: Mbl.Barrier.round_sign
+      file: Mbl/Barrier/Rounding.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A signed function of the Hamiltonian within 33 times the commutator norm divided by the test width."
+    - declaration: Mbl.Barrier.affine_rounding
+      file: Mbl/Barrier/Probability.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The probability of failure for an arbitrary field law with a concentration bound, with the commutator rank as prefactor."
+    - declaration: Mbl.Barrier.conditional_rounding
+      file: Mbl/Barrier/Probability.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A conditional field suffices for all eligible trial signs simultaneously."
+    - declaration: Mbl.Barrier.renew
+      file: Mbl/Barrier/Renewal.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Extension through a segment into an arbitrary unital complex C*-algebra, controlled by the commutator of the two energies and the norm of the omitted terms."
+    - declaration: Mbl.TraceBasis.Measurement.round
+      file: Mbl/TraceBasis/Rounding.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A unitary realizes the rounded projection partition for any outcome space. Its loss is at most twice the initial defect."
+    - declaration: Mbl.TraceBasis.Projective.matchBasis
+      file: Mbl/TraceBasis/Matching.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Relabel and match the columns of a unitary to an exact projection partition even when the ranks proposed by the old labels differ."
+    - declaration: Mbl.TraceBasis.integrated_update
+      file: Mbl/TraceBasis/Integration.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Measurable improvement of a labeled basis with integrated movement bounded by the old error and the new defect."
+    - declaration: Mbl.TraceBasis.Tower.criterion
+      file: Mbl/TraceBasis/Criterion.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A measurable tower of block compressions has an exact basis in its trace completion iff the defects vanish, with both constants. The passage from arbitrary spin dynamics to this representation is analytic."
+    - declaration: Mbl.TraceBasis.Tower.simultaneous
+      file: Mbl/TraceBasis/Criterion.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "One limit basis has approximants within 17 times the square root of the defect at every scale."
+    - declaration: Mbl.TraceBasis.Tower.lower
+      file: Mbl/TraceBasis/Criterion.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Every exact basis incurs at least the square root of half the defect when approximated by a basis at the given scale."
+    - declaration: Mbl.TraceBasis.Tower.tests_criterion
+      file: Mbl/TraceBasis/Tests.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Finite observations of block transitions characterize the existence of an exact basis in the trace completion."
+    - declaration: Mbl.Sun.Sequence.Branches.simultaneous_moments
+      file: Mbl/Sun/Maximum.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Arbitrary finite boundary sets with a common product law of independent scalar fields, two signs per site and adaptive couplings. The simultaneous bound includes every finite length and all real times."
+    - declaration: Mbl.Localization.Extension.all_volume_eigenstates
+      file: Mbl/Localization/AllStates.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Control of the chosen spin in all eigenstates at all finite volumes on a common event for random-field exchange."
+    - declaration: Mbl.Localization.Extension.eigenstate_clustering
+      file: Mbl/Localization/EigenCorrelation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A simultaneous bound on connected spin correlations for all eigenstates and all intervals containing the two sites."
+    - declaration: Mbl.Localization.Spin.interacting_separation
+      file: Mbl/Localization/GenericSpin.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "With a conditionally atomless field law and any interaction fixed by exterior data, almost surely the spectrum is simple and a fixed weighted spin probe with distinct classical values separates every pair of eigenvectors."
+    - declaration: Mbl.Localization.Spin.interacting_marked
+      file: Mbl/Localization/GenericSpin.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "On one full-probability event, each pair of distinct eigenstates differs in its expectation of some physical occupation."
+    - declaration: Mbl.Probability.Occupied.signed_orders_measure
+      file: Mbl/Probability/Signed.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "An estimate on small values of signed sums of occupied eigenvalues with a detected derivative of bounded order."
+    - declaration: Mbl.Jacobi.signed_frequency_measure
+      file: Mbl/Jacobi/Frequency.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The estimate for signed frequencies on the event with visible sites, product separation and a gap between the two restricted spectra."
+    - declaration: Mbl.Limits.Dynamics.mean_ergodic
+      file: Mbl/Limits/Mean.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "In a strongly continuous unitary group, moving time windows of increasing length converge strongly to the projection onto the invariant subspace."
+    - declaration: Mbl.Limits.Signs.conserved_sign
+      file: Mbl/Limits/ConservedSign.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Exact minimum of the squared distance to a conserved sign in finite dimension."
+    - declaration: Mbl.Limits.Dynamics.HasLaw.frequency_band
+      file: Mbl/Limits/FrequencyBand.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The generator residual and norm error control the high-frequency weight in an arbitrary unitary group."
+    - declaration: Mbl.Limits.Edge.geometric_memory
+      file: Mbl/Limits/EdgeGeometric.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Half-line autocorrelation plateau and all-time bound from the ratios of the fields to the bonds."
+    - declaration: Mbl.Nonresonance.holomorphic_identity
+      file: Mbl/Nonresonance/RealSection.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For finite conditionally atomless real fields an analytic zero extends almost surely to the entire connected complex chart."
+    - declaration: Mbl.Nonresonance.TraceRelations.nonresonant
+      file: Mbl/Nonresonance/TraceRelations.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A simple spectrum and the trace restriction imply distinct ordered gaps when nonsingleton sectors have at least three levels and there are at most two singleton sectors."
+    - declaration: Mbl.LateTime.otoc_local
+      file: Mbl/LateTime/LocalBound.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A lower bound on late-time influence using two commutators with the Hamiltonian and no matrix elements of eigenvectors."
+    - declaration: Mbl.LateTime.commutator_two
+      file: Mbl/LateTime/Commutator.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Averaging the positive squared commutator of two zero-diagonal signs gives twice the identity."
+    - declaration: Mbl.LateTime.ising_yy
+      file: Mbl/LateTime/Pauli.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "In the real spin-flip system the Y spin gives the zero-diagonal sign. The nonresonant spectrum is an input."
+    - declaration: Mbl.LateTime.ising_density_average
+      file: Mbl/LateTime/Disorder.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Disorder average of the longitudinal squared commutator under bounded transverse densities and almost sure spectral nonresonance."
+    - declaration: Mbl.Limits.Dynamics.Converges.memory_limits
+      file: Mbl/Limits/MemoryOrder.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Strong convergence on the given orbit at each time and scalar probability laws for the correlations give the loss identity, the limiting upper and lower bounds and the uniform criterion."
+    - declaration: Mbl.Limits.Edge.edge_memory
+      file: Mbl/Limits/EdgeMemory.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Actual Pauli trace autocorrelations. Edge.all_time, Edge.geometric_memory and Edge.geometric_finite give the additional time bounds. The sum in Lean is zero in the nonsummable case, in which its field inverse is also zero."
+    - declaration: Mbl.Localization.Generic.randomField_separated
+      file: Mbl/Localization/GenericFields.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A separating real linear field, arbitrary Hermitian interaction fixed by exterior data and a probe with injective diagonal, for any conditional interval modulus vanishing at zero."
+    - declaration: Mbl.LateTime.independent_bounded
+      file: Mbl/LateTime/ContinuitySets.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For the spectral conclusion of the permutation theorem, TraceRelations.relative gives the required condition on integer coefficients. Independent phases for bounded measurable functions continuous almost everywhere, invariant under scalar phases in the sectors."
+    - declaration: Mbl.LateTime.commutator_trace
+      file: Mbl/LateTime/Trace.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The general Hermitian identity uses the normalized trace. The operator identity and local lower bound are commutator_two and otoc_local. The stronger denominator is obtained in joint_lower."
+    - declaration: Mbl.Localization.Entanglement.Moment.Orthogonal.largest_phase
+      file: Mbl/Localization/Entanglement/LargestPhase.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Arbitrary rectangular phase sums with orthogonal coefficients, both variance bounds and one omitted weight in each sector. The torus moment estimate and the tail transfer use the actual phase evolution."
+    - declaration: Mbl.Localization.Entanglement.choi_all_sites
+      file: Mbl/Localization/Entanglement/AllSites.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Under TraceRelations and the stated bound on the number of sectors, a single set of times works for every partition of an arbitrary finite product. The entropy and rank consequences are Spread.entropy and Spread.approximation."
+    - declaration: Mbl.Front.Scales.quench
+      file: Mbl/Front/Quench.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For a sequence of resolved interiors, the time fraction of low min-entropy is bounded for all sufficiently large times, simultaneously on every specified volume and on the line under convergence up to separate isometries."
+    - declaration: Mbl.LateTime.frame_fronttime
+      file: Mbl/LateTime/Frame.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "For nearby exact eigenbases with sector-dependent energy corrections, a dimension-independent estimate of the mean squared commutator uses pair-sum separation only within each sector."
+    - declaration: Mbl.Localization.Heavy.Block.dynamics
+      file: Mbl/Localization/Heavy/Block.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Locality and error in the dynamical comparison after removing transitions at a separated field block."
+    - declaration: Mbl.Front.trials
+      file: Mbl/Front/Trials.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A gap of at most the square root of the trial index up to rounding and a fixed additive term suffices to choose intervals on the logarithmic scale."
+    - declaration: Mbl.LateTime.exchange_spreading
+      file: Mbl/LateTime/SpinCharge.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The concentration bound for both one space and exchange spins follows from the spectral hypothesis. The physical proof checks the support and charge restrictions. The final simultaneous lower bounds still require a separate argument."
+    - declaration: Mbl.Localization.Entanglement.limit_fraction
+      file: Mbl/Localization/Entanglement/InfiniteCut.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Cauchy convergence in vector norm up to separate isometries gives a nonzero limiting largest Schmidt coefficient for unit vectors, and passes the finite-volume density bound to the limit."
+    - declaration: Mbl.Localization.Heavy.match_unitary
+      file: Mbl/Localization/Heavy/Matching.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The eigenbasis changes by a unitary at distance at most 4\u03b7/(\u03b4\u2212\u03b7) for a perturbation of norm \u03b7<\u03b4/2 without any dimension dependence. Heavy.divided_norm supplies division by separated energies in operator norm with arbitrary multiplicities."
+    - declaration: Mbl.Probability.Front.frontrecords
+      file: Mbl/Probability/Front/Sequence.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "Two sites above the upper threshold with controlled intervening fields, at scales dense on a logarithmic axis, for independent nonidentically distributed fields."
+    - declaration: Mbl.Probability.Front.frontsequence
+      file: Mbl/Probability/Front/Sequence.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "The random selection of nested intervals with the required field bounds and pair-gap tests, given the probability estimate of Lemma frontpoly. That estimate for the spin Hamiltonian is not included."
+    - declaration: Mbl.Probability.Front.TrialLaw.nested
+      file: Mbl/Probability/Front/Selection.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A conditional one-site probability bound suffices to select the annuli, with an arbitrary additional summable test."
+    - declaration: Mbl.Localization.Heavy.Block.diagonalize
+      file: Mbl/Localization/Heavy/Diagonalize.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A split Hamiltonian with a given eigenbasis and gap yields an exact diagonalization of one block with an explicit error."
+    - declaration: Mbl.Localization.Heavy.Hierarchy.two_sided
+      file: Mbl/Localization/Heavy/Locality.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A local unitary simultaneously approximates both adjoint actions of a finite hierarchical circuit."
+    - declaration: Mbl.Localization.Heavy.Hierarchy.truncation
+      file: Mbl/Localization/Heavy/Truncation.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+      note: "A single unitary gives low-rank approximants across a cut for every column, with the estimate controlled by the gates discarded near the cut."
+
+fidelity:
+  divergences: |
+    The notes distinguish complete statements, restricted forms and
+    individual estimates used in longer proofs. For Theorem 1.1 the Lean
+    proof constructs local rotations with exponentially small residuals
+    and uses the conserved spin for the thermal overlap. The more general
+    exact spectral claims of Theorem 4.1 and the Poisson limits are separate.
+
+alignment:
+  namespace: Mbl
+  statements:
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/question.tex
+      source: "th:heisenberg"
+      line: 30
+      number: "1.1"
+      kind: theorem
+      title: "Random-field Heisenberg chain"
+      status: proved
+      lean: "Mbl.Heisenberg.heisenberg_subdiffusion"
+      module: "Mbl.Heisenberg.Theorem"
+      note: "The Mathlib statement specifies the Hamiltonian, disorder and thermodynamic limits. The proof gives the absolutely convergent second moment, the domain-wall bound for all volumes and times and the connected Gibbs memory bound at each fixed finite inverse temperature, with a common exponent exp(−c log W log log W)."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/question.tex
+      source: "th:seed"
+      line: 74
+      number: "1.2"
+      kind: theorem
+      title: "A test for permanent spin memory"
+      status: partial
+      lean: "Mbl.Counting.Twist.Rotation.permanent"
+      module: "Mbl.Counting.TwistLaw"
+      note: "The measurement and angle laws imply positive limiting memory from a positive retained fraction. The finite charge-sector Schmidt comparison is separate. Infinite-chain realization of the laws and the microscopic limit are outside Lean."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/question.tex
+      source: "th:rare"
+      line: 100
+      number: "1.3"
+      kind: theorem
+      title: "Rare cuts in the random-field XXZ chain"
+      status: partial
+      lean: "Mbl.Counting.RarePattern.iid"
+      module: "Mbl.Counting.RarePattern"
+      note: "The number and location of independent nearly uniform intervals are formalized. Local transfer bounds give entropy estimates under explicit hypotheses. The remaining dynamical inputs and central-window comparisons are in the paper."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/transfer.tex
+      source: "th:counting"
+      line: 14
+      number: "2.1"
+      kind: theorem
+      title: "Charge transported through a cut"
+      status: partial
+      lean: "Mbl.Counting.transfer"
+      module: "Mbl.Counting.Intervals"
+      note: "The general finite-volume result assumes local tests and charge approximations. For unit exchange and independent uniform fields, Mbl.Heisenberg.heisenberg_transfer proves the two-sided tail for all states from the Hamiltonian, and Transfer.uniform gives total variation convergence on compact time intervals. The full class and the averaged exponential estimate are separate."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/transfer.tex
+      source: "th:retention"
+      line: 146
+      number: "2.2"
+      kind: theorem
+      title: "From a transfer probability to local memory"
+      status: partial
+      lean: "Mbl.Retention.spin_memory"
+      module: "Mbl.Retention.Spin"
+      note: "Part (i) follows from the joint measurement laws, continuity and positivity for differences. Counting.Block.retention gives part (ii) from the finite measurement laws and convergence of the individual observables. The quantum construction of these laws and the general thermodynamic limit are separate."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/transfer.tex
+      source: "th:dichotomy"
+      line: 225
+      number: "2.3"
+      kind: theorem
+      title: "Transfer at a fixed bond"
+      status: partial
+      lean: "Mbl.Counting.Twist.Rotation.quenched"
+      module: "Mbl.Counting.TwistLaw"
+      note: "Lean derives the sample alternative given the rotation comparison data and mixture characteristic functions. The spin-chain construction and the passage to a conserved block fluctuation are separate."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/transfer.tex
+      source: "cor:local-record"
+      line: 336
+      number: "2.4"
+      kind: corollary
+      title: "Local observables in the tight case"
+      status: partial
+      lean: "Mbl.Counting.LocalRecord.ae_missing"
+      module: "Mbl.Counting.LocalRecord"
+      note: "The packing estimate, the vanishing of the missing local component and its invariant lift are Hilbert space results conditional on the block and stationarity assumptions. Bounded realization in the infinite algebra is separate."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/transfer.tex
+      source: "th:quasimodes"
+      line: 376
+      number: "2.5"
+      kind: theorem
+      title: "An equivalent test in energy windows"
+      status: partial
+      lean: "Mbl.Counting.QuasimodeBox.Weak.tight_iff_single"
+      module: "Mbl.Counting.QuasimodeLattice"
+      note: "The finite inequalities and the two ordered limits are proved for the specified matrix measurements and limiting laws. The physical convergence and dichotomy are inputs to the lattice equivalence."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/transfer.tex
+      source: "cor:two-copies"
+      line: 484
+      number: "2.6"
+      kind: corollary
+      title: "Transfer in two copies"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/transfer.tex
+      source: "cor:one-cut"
+      line: 529
+      number: "2.7"
+      kind: corollary
+      title: "A sufficient test at one cut"
+      status: partial
+      lean: "Mbl.Counting.Twist.Rotation.of_correction"
+      module: "Mbl.Counting.TwistLaw"
+      note: "A bounded correction on any positive fraction suffices given the volume limits, rotation data and joint measurement windows. The finite minimum correction and its second moment are formalized separately."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/transfer.tex
+      source: "th:strip"
+      line: 561
+      number: "2.8"
+      kind: theorem
+      title: "Weight outside a fixed charge window"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/transfer.tex
+      source: "th:width"
+      line: 651
+      number: "2.9"
+      kind: theorem
+      title: "Probability of one count at strong disorder"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "th:energy-transfer"
+      line: 23
+      number: "3.1"
+      kind: theorem
+      title: "Energy through a fixed bond"
+      status: partial
+      lean: "Mbl.Counting.Escape.mixture_dichotomy"
+      module: "Mbl.Counting.Escape.Quenched"
+      note: "The characteristic-function alternative and the finite matrix formula for the transfer are formalized. The construction of the energy twist on the infinite line and the noncommuting block comparison are outside Lean."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "th:schmidt-energy"
+      line: 109
+      number: "3.2"
+      kind: theorem
+      title: "From one Schmidt weight to local memory"
+      status: partial
+      lean: "Mbl.Counting.EnergySchmidt.tight_of_frequent"
+      module: "Mbl.Counting.EnergySchmidtLimit"
+      note: "The finite spectral strip bound and the passage to tightness use the stated weak limits and the mixture hypotheses. The infinite-chain construction and local energy projections require additional arguments."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "th:entropy-rate"
+      line: 146
+      number: "3.3"
+      kind: theorem
+      title: "The number of states with small entanglement"
+      status: partial
+      lean: "Mbl.Counting.MultipleCuts.product_moment"
+      module: "Mbl.Counting.MultipleCutsMoment"
+      note: "Jensen and product factorization give the exponential moment from joint spectral probabilities. The scalar tail bound is formalized. Implementing the local operator approximations and the spatial ergodic argument remains outside Lean."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "lem:witness"
+      line: 175
+      number: "3.4"
+      kind: lemma
+      title: "Local estimate for a Schmidt coefficient"
+      status: partial
+      lean: "Mbl.Counting.SchmidtFilter.witness"
+      module: "Mbl.Counting.SchmidtWitness"
+      note: "The resolvent bound and the Fourier estimate are proved in half-energy bases. Lean assumes the residual inequality and the amplitude estimate by the positive observation, and uses a less sharp constant depending on the width."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "th:simultaneous"
+      line: 265
+      number: "3.5"
+      kind: theorem
+      title: "A simultaneous test for tight charge transfer"
+      status: partial
+      lean: "Mbl.Counting.Round.Sample.rounding"
+      module: "Mbl.Counting.Round.Sample"
+      note: "The conditional averaging and the harmonic estimate check the scalar rounding argument. The finite projector construction, relabeling and application to the limiting chain are outside Lean."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "th:sim-rate"
+      line: 470
+      number: "3.6"
+      kind: theorem
+      title: "Number fluctuations of approximate eigenstates"
+      status: partial
+      lean: "Mbl.Counting.Round.harmonic"
+      module: "Mbl.Counting.Round.Harmonic"
+      note: "The sum over residual dimensions used to bound phase leakage is formalized. The basis construction, energy cutoff estimate and moment conclusion are in the paper."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "prop:shell"
+      line: 613
+      number: "3.7"
+      kind: proposition
+      title: "Local comparison at the center of the spectrum"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "th:shell"
+      line: 708
+      number: "3.8"
+      kind: theorem
+      title: "A central window at one prescribed bond"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "slow:thm:transport"
+      line: 777
+      number: "3.9"
+      kind: theorem
+      title: "Equilibrium transport"
+      status: partial
+      lean: "Mbl.Transport.SmallFlow.transport"
+      module: "Mbl.Transport.Transport"
+      note: "The response and spectral estimates are proved for a given bound on the change of a density profile. Deriving the bound for the Gibbs state from the interval construction is outside these results."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "slow:lem:delete"
+      line: 808
+      number: "3.10"
+      kind: lemma
+      title: "Deleting local terms"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "slow:lem:cluster"
+      line: 821
+      number: "3.11"
+      kind: lemma
+      title: "Clustering"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "slow:lem:dual"
+      line: 873
+      number: "3.12"
+      kind: lemma
+      title: "Local probes for the variance"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "slow:cor:quenched"
+      line: 948
+      number: "3.13"
+      kind: corollary
+      title: "Simultaneous spectral bounds"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "slow:thm:local"
+      line: 995
+      number: "3.14"
+      kind: theorem
+      title: "Local spectrum"
+      status: partial
+      lean: "Mbl.Limits.Slow.local_spectrum"
+      module: "Mbl.Limits.LocalSpectrumRandom"
+      note: "A two-sided search and a quantitative lower tail for a local overlap give the time and spectral bounds in finite and infinite volume, assuming the trial observables, the spectral laws and convergence of the correlations. The Heisenberg proof gives the time bound directly using charge conservation. The general energy overlap and its quantitative lower tail still require the written proof."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "slow:lem:nonzero"
+      line: 1027
+      number: "3.15"
+      kind: lemma
+      title: "Nonvanishing at a fixed site"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "slow:cor:transverse"
+      line: 1098
+      number: "3.16"
+      kind: corollary
+      title: "Transverse spin"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/insulators.tex
+      source: "th:bulk"
+      line: 1122
+      number: "3.17"
+      kind: theorem
+      title: "Bulk response and spreading of a fluctuation"
+      status: partial
+      lean: "Mbl.Transport.bulk"
+      module: "Mbl.Transport.Bulk"
+      note: "The finite-volume identity and bounds are proved for a conserved density profile with a given flow estimate and spectral law. Transport.volume_first proves vanishing response given convergence for each positive regulator. For the Heisenberg spin at infinite temperature, Mbl.Heisenberg.heisenberg_subdiffusion proves the second moment bound on the line. The other bulk limits and the general Gibbs estimates are separate."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/rotation.tex
+      source: "th:main"
+      line: 14
+      number: "4.1"
+      kind: theorem
+      status: partial
+      lean: "Mbl.Intervals.Pivots.System.success"
+      module: "Mbl.Intervals.Search"
+      note: "Lean derives the conditional probability of simultaneous success from the one-site field laws, preliminary bounds and a covering of first failures by admissible local tests. For Theorem 1.1 the Heisenberg construction gives an approximate diagonalization with an exponentially small residual. The exact spectral, eigenstate and general interaction assertions here are stronger."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/rotation.tex
+      source: "cor:memory"
+      line: 62
+      number: "4.2"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/rotation.tex
+      source: "th:conduct"
+      line: 73
+      number: "4.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/rotation.tex
+      source: "lem:core"
+      line: 222
+      number: "4.4"
+      kind: lemma
+      status: partial
+      lean: "Mbl.Heisenberg.Rotation.core_estimate"
+      module: "Mbl.Heisenberg.Preparation.Atlas"
+      note: "The Heisenberg construction proves a local exceptional probability bound and separation under finite field changes for a spin-half core. The full gap and derivative statement for general field laws and interactions is separate."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/boundary.tex
+      source: "th:clean"
+      line: 15
+      number: "6.1"
+      kind: theorem
+      title: "An interval with almost constant field"
+      status: partial
+      lean: "Mbl.Counting.PowerDecay.patch_schmidt"
+      module: "Mbl.Counting.PowerDecayUniform"
+      note: "Lean proves the passage from a power bound on the homogeneous line and a finite characteristic comparison to a mean Schmidt bound. The local Hamiltonian estimates have not all been verified in Lean."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/boundary.tex
+      source: "prop:power"
+      line: 67
+      number: "6.2"
+      kind: proposition
+      title: "Escape at a power rate"
+      status: partial
+      lean: "Mbl.Counting.PowerDecay.all_times"
+      module: "Mbl.Counting.PowerDecayUniform"
+      note: "The time, angle, current and recurrence estimates give the power bound under explicit comparison and growth hypotheses. Their microscopic verification, including locality and initial tracial overlap, is not complete in Lean."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/boundary.tex
+      source: "cor:power-current"
+      line: 426
+      number: "6.3"
+      kind: corollary
+      title: "A conserved observable overlapping the current"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/boundary.tex
+      source: "th:clean-sector"
+      line: 556
+      number: "6.4"
+      kind: theorem
+      title: "An interval with almost constant field in every interior sector"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/boundary.tex
+      source: "th:multiple"
+      line: 688
+      number: "6.5"
+      kind: theorem
+      title: "Simultaneous cuts in the bulk of the spectrum"
+      status: partial
+      lean: "Mbl.Counting.MultipleCuts.Selected.families"
+      module: "Mbl.Counting.MultipleCuts"
+      note: "The exponential exception count, entropy and overlap conclusions require local estimates and a weight bound. The product moment is proved from joint probabilities. The comparison with sectors and narrow windows is separate."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/boundary.tex
+      source: "th:edge-entropy"
+      line: 791
+      number: "6.6"
+      kind: theorem
+      title: "Many entangled cuts at the spectral edge"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/boundary.tex
+      source: "th:boundary"
+      line: 971
+      number: "6.7"
+      kind: theorem
+      title: "Boundary relaxation spectrum"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/boundary.tex
+      source: "th:storage"
+      line: 1027
+      number: "6.8"
+      kind: theorem
+      title: "Information retained at polynomial times"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/avalanche.tex
+      source: "th:avalanche"
+      line: 31
+      number: "7.1"
+      kind: theorem
+      title: "Memory beyond a finite bath"
+      status: proved
+      lean: "Mbl.Sun.Avalanche.Process.Controls.word"
+      module: "Mbl.Sun.Avalanche"
+      note: "The exterior spin measurement is controlled uniformly in time and in volume, with the stated prefactor for every positive number of spins per shell. Controls.volume gives the iterated limits and Controls.atom the common positive lower bound on time averages under the extra bound on the fields. The conditional field law is represented by a probability kernel."
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/windows.tex
+      source: "th:choi-shell"
+      line: 35
+      number: "A.1"
+      kind: theorem
+      title: "A comparison down to inverse time"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/windows.tex
+      source: "lem:choi-test"
+      line: 186
+      number: "A.2"
+      kind: lemma
+      title: "Local tests on a purification"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/windows.tex
+      source: "cor:choi-xxz"
+      line: 230
+      number: "A.3"
+      kind: corollary
+      title: "Logarithmic time without randomness"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/windows.tex
+      source: "th:phase-shell"
+      line: 312
+      number: "A.4"
+      kind: theorem
+      title: "Energy resolution in a random field"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/mbl.tex
+      source_file: ../manuscript/chapters/windows.tex
+      source: "cor:phase-rate"
+      line: 387
+      number: "A.5"
+      kind: corollary
+      title: "Number fluctuations within a central window"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/memory.tex
+      source: "prop:sign-memory"
+      line: 11
+      number: "9.1"
+      kind: proposition
+      title: "Memory and a conserved sign"
+      status: partial
+      lean: "Mbl.Limits.Signs.matched_sign"
+      module: "Mbl.Limits.ConservedSign"
+      note: "The two multiplicities may be arbitrary in finite dimension. Signs.conserved_sign also gives the unconstrained optimum. The Hilbert space band estimate is in Dynamics.HasLaw.frequency_band. The general von Neumann algebra rounding statement remains outside Lean."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/memory.tex
+      source: "th:escape"
+      line: 42
+      number: "9.2"
+      kind: theorem
+      title: "Trace memory and the order of limits"
+      status: proved
+      lean: "Mbl.Limits.Dynamics.Converges.memory_limits"
+      module: "Mbl.Limits.MemoryOrder"
+      note: "Strong convergence on the given orbit at each time and scalar probability laws for the correlations give the loss identity, the limiting upper and lower bounds and the uniform criterion."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/memory.tex
+      source: "prop:edge-memory"
+      line: 75
+      number: "9.3"
+      kind: proposition
+      title: "The edge spin"
+      status: proved
+      lean: "Mbl.Limits.Edge.edge_memory"
+      module: "Mbl.Limits.EdgeMemory"
+      note: "Actual Pauli trace autocorrelations. Edge.all_time, Edge.geometric_memory and Edge.geometric_finite give the additional time bounds. The sum in Lean is zero in the nonsummable case, in which its field inverse is also zero."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/memory.tex
+      source: "trace:th:criterion"
+      line: 155
+      number: "9.4"
+      kind: theorem
+      title: "A joint memory criterion"
+      status: partial
+      lean: "Mbl.TraceBasis.Tower.criterion"
+      module: "Mbl.TraceBasis.Criterion"
+      note: "A measurable tower of block compressions has an exact basis in its trace completion iff the defects vanish, with both constants. The passage from arbitrary spin dynamics to this representation is analytic."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/memory.tex
+      source: "trace:lem:round"
+      line: 327
+      number: "9.5"
+      kind: lemma
+      title: "Rounding a positive partition"
+      status: proved
+      lean: "Mbl.TraceBasis.Measurement.round"
+      module: "Mbl.TraceBasis.Rounding"
+      note: "A unitary realizes the rounded projection partition for any outcome space. Its loss is at most twice the initial defect."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/memory.tex
+      source: "trace:lem:match"
+      line: 353
+      number: "9.6"
+      kind: lemma
+      title: "Choosing a nearby basis"
+      status: proved
+      lean: "Mbl.TraceBasis.Projective.matchBasis"
+      module: "Mbl.TraceBasis.Matching"
+      note: "Relabel and match the columns of a unitary to an exact projection partition even when the ranks proposed by the old labels differ."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "gap:thm:A"
+      line: 7
+      number: "10.1"
+      kind: theorem
+      title: "pair-Wegner bound"
+      status: partial
+      lean: "Mbl.Probability.affine_pair_cover"
+      module: "Mbl.Probability.Pencil"
+      note: "The interval cover yields the same scaling with a larger numerical constant and allows transitions and degeneracies. The sharp factor two is outside this result."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "gap:lem:A0"
+      line: 16
+      number: "10.2"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "gap:lem:P"
+      line: 48
+      number: "10.3"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "gap:thm:F"
+      line: 62
+      number: "10.4"
+      kind: theorem
+      title: "Field tests with pinned ends"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "th:fast"
+      line: 106
+      number: "10.5"
+      kind: theorem
+      status: proved
+      lean: "Mbl.Memory.ProductSystem.fast_memory"
+      module: "Mbl.Memory.LocalMemory"
+      note: "The same event gives the stated local approximation and memory bounds for all choices of complex Hermitian perturbations and initial diagonal observables. The proof includes the diagonal cancellation."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "cor:exdy"
+      line: 170
+      number: "10.6"
+      kind: corollary
+      status: proved
+      lean: "Mbl.Memory.Ising.Chain.memory_dyadic"
+      module: "Mbl.Memory.Timescale"
+      note: "The radius, time, error and conditional interval bound hold as stated. The density specialization is memory_density and the product-law Ising case is ising_memory."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "prop:pcol"
+      line: 216
+      number: "10.7"
+      kind: proposition
+      status: proved
+      lean: "Mbl.Probability.Pencil.exceptional_cover"
+      module: "Mbl.Probability.Pencil"
+      note: "Two families and a shared finite expansion of divided differences. The cover also applies to transitions and equal energies."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "th:mcomp"
+      line: 269
+      number: "10.8"
+      kind: theorem
+      status: proved
+      lean: "Mbl.Probability.Ensemble.captured_measure"
+      module: "Mbl.Probability.Spacing"
+      note: "The maps can be Hilbert-valued. The condition depends on their norms and inner products. The theorem gives the outer probability."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "prop:resjet"
+      line: 332
+      number: "10.9"
+      kind: proposition
+      status: proved
+      lean: "Mbl.Probability.affine_jet_cover"
+      module: "Mbl.Probability.JetState"
+      note: "The proof uses only the differentiated normalized equations at each point. The cost is 2 k! 4^k D^(k+1)."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "th:probestability"
+      line: 412
+      number: "10.10"
+      kind: theorem
+      title: "Simultaneous stability for one field"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "prop:markseparation"
+      line: 465
+      number: "10.11"
+      kind: proposition
+      title: "A separating diagonal field"
+      status: proved
+      lean: "Mbl.Localization.Generic.randomField_separated"
+      module: "Mbl.Localization.GenericFields"
+      note: "A separating real linear field, arbitrary Hermitian interaction fixed by exterior data and a probe with injective diagonal, for any conditional interval modulus vanishing at zero."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/probes.tex
+      source: "lem:eigenmatch"
+      line: 483
+      number: "10.12"
+      kind: lemma
+      title: "Division by separated energies"
+      status: proved
+      lean: "Mbl.Localization.Heavy.match_unitary"
+      module: "Mbl.Localization.Heavy.Matching"
+      note: "The eigenbasis changes by a unitary at distance at most 4\u03b7/(\u03b4\u2212\u03b7) for a perturbation of norm \u03b7<\u03b4/2 without any dimension dependence. Heavy.divided_norm supplies division by separated energies in operator norm with arbitrary multiplicities."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/isolation.tex
+      source: "slow:thm:signal"
+      line: 43
+      number: "11.1"
+      kind: theorem
+      title: "Propagation and entanglement"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/isolation.tex
+      source: "slow:thm:memory"
+      line: 64
+      number: "11.2"
+      kind: theorem
+      title: "Near-unit spin memory"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/isolation.tex
+      source: "slow:lem:mixed"
+      line: 91
+      number: "11.3"
+      kind: lemma
+      title: "Dependence on two spins"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/isolation.tex
+      source: "slow:lem:copy"
+      line: 125
+      number: "11.4"
+      kind: lemma
+      title: "An exact representation"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sign.tex
+      source: "slow:prop:round"
+      line: 9
+      number: "12.1"
+      kind: proposition
+      title: "Spectral averaging for a sign"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sign.tex
+      source: "slow:cor:longer"
+      line: 147
+      number: "12.2"
+      kind: corollary
+      title: "A longer range with weaker probability"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sign.tex
+      source: "slow:prop:localprice"
+      line: 161
+      number: "12.3"
+      kind: proposition
+      title: "A sign from an isolated system"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sign.tex
+      source: "slow:cor:localbath"
+      line: 275
+      number: "12.4"
+      kind: corollary
+      title: "How large a bath can be attached?"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sign.tex
+      source: "slow:prop:bathscale"
+      line: 330
+      number: "12.5"
+      kind: proposition
+      title: "A fixed spin coupled to a bath"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sign.tex
+      source: "slow:thm:law"
+      line: 420
+      number: "12.6"
+      kind: theorem
+      title: "Changing the field law"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sign.tex
+      source: "slow:cor:dep-sign"
+      line: 451
+      number: "12.7"
+      kind: corollary
+      title: "Memory under dependent disorder"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/common.tex
+      source: "slow:thm:many"
+      line: 17
+      number: "13.1"
+      kind: theorem
+      title: "Simultaneous spin labels"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/common.tex
+      source: "slow:cor:line"
+      line: 153
+      number: "13.2"
+      kind: corollary
+      title: "A common family on the line"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/common.tex
+      source: "slow:thm:complete"
+      line: 181
+      number: "13.3"
+      kind: theorem
+      title: "Complete diagonalization in a growing interval"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/common.tex
+      source: "slow:thm:direct"
+      line: 284
+      number: "13.4"
+      kind: theorem
+      title: "Full spectrum for fields with conditional concentration"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/common.tex
+      source: "slow:lem:directinverse"
+      line: 314
+      number: "13.5"
+      kind: lemma
+      title: "Cost of the inverse"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/common.tex
+      source: "slow:cor:directline"
+      line: 401
+      number: "13.6"
+      kind: corollary
+      title: "A common family for general local dimension"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/common.tex
+      source: "slow:thm:directbath"
+      line: 428
+      number: "13.7"
+      kind: theorem
+      title: "Local spectrum and transmission between arbitrary ends"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fields.tex
+      source: "th:law"
+      line: 19
+      number: "14.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fields.tex
+      source: "th:full"
+      line: 67
+      number: "14.2"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fields.tex
+      source: "prop:bad"
+      line: 102
+      number: "14.3"
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/poisson.tex
+      source: "th:pois"
+      line: 19
+      number: "15.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/poisson.tex
+      source: "lem:except"
+      line: 161
+      number: "15.2"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/poisson.tex
+      source: "lem:llt"
+      line: 298
+      number: "15.3"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sectors.tex
+      source: "th:iid"
+      line: 41
+      number: "16.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sectors.tex
+      source: "th:sector"
+      line: 80
+      number: "16.2"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sectors.tex
+      source: "cor:gaps"
+      line: 103
+      number: "16.3"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sectors.tex
+      source: "lem:binllt"
+      line: 302
+      number: "16.4"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/gluing.tex
+      source: "th:indlong"
+      line: 39
+      number: "17.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/spacing.tex
+      source: "th:fixedextra"
+      line: 490
+      number: "18.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/spacing.tex
+      source: "th:transfer"
+      line: 620
+      number: "18.2"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/spacing.tex
+      source: "th:diagprobe"
+      line: 927
+      number: "18.3"
+      kind: theorem
+      status: partial
+      lean: "Mbl.Probability.Walsh.eigenvalue_gaps_pi"
+      module: "Mbl.Probability.Walsh"
+      note: "The fixed-strength finite-volume spacing bound for the random longitudinal products in the Ising example is proved, including multiplicities. No full multiscale diagonalization or deterministic choice of additions is asserted in Lean."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/independent.tex
+      source: "th:fixedindpois"
+      line: 41
+      number: "19.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/translation.tex
+      source: "th:translates"
+      line: 39
+      number: "20.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/translation.tex
+      source: "prop:manypencil"
+      line: 438
+      number: "20.2"
+      kind: proposition
+      status: partial
+      lean: "Mbl.Probability.affine_pair_cover"
+      module: "Mbl.Probability.Pencil"
+      note: "A single coordinate is covered. The simultaneous two- and three-parameter estimates are outside this result."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/translation.tex
+      source: "th:generic"
+      line: 570
+      number: "20.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/longitudinal.tex
+      source: "th:fieldonly"
+      line: 33
+      number: "21.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/heavy.tex
+      source: "th:heavy"
+      line: 68
+      number: "22.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/heavy.tex
+      source: "cor:heavyflux"
+      line: 101
+      number: "22.2"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/heavy.tex
+      source: "th:heavyfull"
+      line: 112
+      number: "22.3"
+      kind: theorem
+      status: partial
+      lean: "Mbl.Localization.Heavy.Hierarchy.two_sided"
+      module: "Mbl.Localization.Heavy.Locality"
+      note: "Given a finite hierarchy of controlled gates, both directions of locality and simultaneous low-rank approximations are proved. Block.diagonalize handles a single split, given the split spectrum and its separation. Constructing the entire random hierarchy and the infinite-chain assertions remain outside these results."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/heavy.tex
+      source: "lem:heavygap"
+      line: 341
+      number: "22.4"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/heavy.tex
+      source: "th:heavycone"
+      line: 518
+      number: "22.5"
+      kind: theorem
+      title: "Upper bounds on propagation and entanglement"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/heavy.tex
+      source: "prop:heavyrate"
+      line: 547
+      number: "22.6"
+      kind: proposition
+      title: "A rate for the field observable"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/heavy.tex
+      source: "th:heavyinverse"
+      line: 567
+      number: "22.7"
+      kind: theorem
+      title: "All inverse powers on local observables"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/heavy.tex
+      source: "cor:heavyenergy"
+      line: 612
+      number: "22.8"
+      kind: corollary
+      title: "Energy transfer at all times"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/heavy.tex
+      source: "th:weakcuts"
+      line: 638
+      number: "22.9"
+      kind: theorem
+      title: "Three ways to separate two intervals"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/heavy.tex
+      source: "th:heavytail"
+      line: 668
+      number: "22.10"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/spreading.tex
+      source: "th:ent"
+      line: 32
+      number: "23.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/spreading.tex
+      source: "th:speed"
+      line: 75
+      number: "23.2"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/spreading.tex
+      source: "th:fract"
+      line: 613
+      number: "23.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/comparison.tex
+      source: "th:unmodified"
+      line: 20
+      number: "24.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/comparison.tex
+      source: "th:flat"
+      line: 343
+      number: "24.2"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/comparison.tex
+      source: "th:flatdiag"
+      line: 885
+      number: "24.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/inclusion.tex
+      source: "th:inclusion"
+      line: 40
+      number: "25.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/inclusion.tex
+      source: "cor:sweep"
+      line: 95
+      number: "25.2"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/inclusion.tex
+      source: "cor:decay"
+      line: 102
+      number: "25.3"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/inclusion.tex
+      source: "prop:remain"
+      line: 372
+      number: "25.4"
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/quench.tex
+      source: "th:bath"
+      line: 49
+      number: "26.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/quench.tex
+      source: "cor:bath"
+      line: 83
+      number: "26.2"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/quench.tex
+      source: "th:bathquench"
+      line: 286
+      number: "26.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/quench.tex
+      source: "th:island"
+      line: 381
+      number: "26.4"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/quench.tex
+      source: "th:avmatch"
+      line: 508
+      number: "26.5"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/rank.tex
+      source: "th:macro"
+      line: 60
+      number: "27.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/rank.tex
+      source: "th:adorder"
+      line: 405
+      number: "27.2"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/rank.tex
+      source: "th:adscale"
+      line: 612
+      number: "27.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/rank.tex
+      source: "th:adtime"
+      line: 834
+      number: "27.4"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/reservoir.tex
+      source: "th:reservoir"
+      line: 63
+      number: "28.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/reservoir.tex
+      source: "th:reservprop"
+      line: 109
+      number: "28.2"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/reservoir.tex
+      source: "cor:reservstate"
+      line: 441
+      number: "28.3"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/reservoir.tex
+      source: "prop:reservsharp"
+      line: 476
+      number: "28.4"
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/temperature.tex
+      source: "th:thermal"
+      line: 80
+      number: "29.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/temperature.tex
+      source: "cor:thermequiv"
+      line: 101
+      number: "29.2"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/temperature.tex
+      source: "th:edgeexp"
+      line: 658
+      number: "29.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/temperature.tex
+      source: "cor:thermrank"
+      line: 704
+      number: "29.4"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/temperature.tex
+      source: "th:thermmacro"
+      line: 765
+      number: "29.5"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sweep.tex
+      source: "th:sweep"
+      line: 31
+      number: "30.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sweep.tex
+      source: "th:sweepgap"
+      line: 432
+      number: "30.2"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sweep.tex
+      source: "prop:rankshift"
+      line: 592
+      number: "30.3"
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sweep.tex
+      source: "th:nearest"
+      line: 720
+      number: "30.4"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/sweep.tex
+      source: "cor:nearest"
+      line: 770
+      number: "30.5"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/resonances.tex
+      source: "th:permutations"
+      line: 50
+      number: "31.1"
+      kind: theorem
+      title: "Permutations and exact nonresonance"
+      status: partial
+      lean: "Mbl.Nonresonance.Branches.traceRelations_of_local"
+      module: "Mbl.Nonresonance.Continuation"
+      note: "The random-field argument is proved given local analytic labelings and paths realizing a suitable permutation action. Flexibility follows from transitivity on ordered pairs. Constructing those paths in the microscopic Hamiltonians and the full affine extension remain outside Lean."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/resonances.tex
+      source: "cor:pathclass"
+      line: 71
+      number: "31.2"
+      kind: corollary
+      title: "Classification on a path"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/resonances.tex
+      source: "lem:swap"
+      line: 109
+      number: "31.3"
+      kind: lemma
+      title: "A selected swap"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/resonances.tex
+      source: "cor:phases"
+      line: 174
+      number: "31.4"
+      kind: corollary
+      title: "Independent phases"
+      status: proved
+      lean: "Mbl.LateTime.independent_bounded"
+      module: "Mbl.LateTime.ContinuitySets"
+      note: "For the spectral conclusion of the permutation theorem, TraceRelations.relative gives the required condition on integer coefficients. Independent phases for bounded measurable functions continuous almost everywhere, invariant under scalar phases in the sectors."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/resonances.tex
+      source: "cor:allpairs"
+      line: 188
+      number: "31.5"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/resonances.tex
+      source: "th:fullpermutations"
+      line: 210
+      number: "31.6"
+      kind: theorem
+      title: "Full permutations"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/resonances.tex
+      source: "lem:branchresponse"
+      line: 247
+      number: "31.7"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/late.tex
+      source: "th:otoc"
+      line: 21
+      number: "32.1"
+      kind: theorem
+      title: "A commutator identity"
+      status: proved
+      lean: "Mbl.LateTime.commutator_trace"
+      module: "Mbl.LateTime.Trace"
+      note: "The general Hermitian identity uses the normalized trace. The operator identity and local lower bound are commutator_two and otoc_local. The stronger denominator is obtained in joint_lower."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/late.tex
+      source: "cor:spinotoc"
+      line: 68
+      number: "32.2"
+      kind: corollary
+      title: "The physical spins"
+      status: partial
+      lean: "Mbl.LateTime.ising_bonds_zz"
+      module: "Mbl.LateTime.Ising"
+      note: "Pauli Y and Z results for real single-site flips with arbitrary diagonal interactions, given distinct gaps. Also an averaged density estimate. This leaves the exchange lower bound and the microscopic gap step."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/late.tex
+      source: "lem:phaseconc"
+      line: 116
+      number: "32.3"
+      kind: lemma
+      title: "Concentration of the phases"
+      status: partial
+      lean: "Mbl.LateTime.PhaseGradient.phase_concentration"
+      module: "Mbl.LateTime.Chord"
+      note: "Both tails are derived for smooth functions with a directional gradient bound from the phase metric. The mean hypothesis is expressed via averaging differences along a sector-preserving permutation."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/late.tex
+      source: "th:latetime"
+      line: 138
+      number: "32.4"
+      kind: theorem
+      title: "Simultaneous spreading"
+      status: partial
+      lean: "Mbl.LateTime.exchange_spreading"
+      module: "Mbl.LateTime.SpinCharge"
+      note: "The concentration bound for both one space and exchange spins follows from the spectral hypothesis. The physical proof checks the support and charge restrictions. The final simultaneous lower bounds still require a separate argument."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/entropy.tex
+      source: "lem:largestphase"
+      line: 21
+      number: "33.1"
+      kind: lemma
+      title: "Largest Schmidt coefficient"
+      status: proved
+      lean: "Mbl.Localization.Entanglement.Moment.Orthogonal.largest_phase"
+      module: "Mbl.Localization.Entanglement.LargestPhase"
+      note: "Arbitrary rectangular phase sums with orthogonal coefficients, both variance bounds and one omitted weight in each sector. The torus moment estimate and the tail transfer use the actual phase evolution."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/entropy.tex
+      source: "th:choispread"
+      line: 65
+      number: "33.2"
+      kind: theorem
+      title: "A common set of times for all partitions"
+      status: proved
+      lean: "Mbl.Localization.Entanglement.choi_all_sites"
+      module: "Mbl.Localization.Entanglement.AllSites"
+      note: "Under TraceRelations and the stated bound on the number of sectors, a single set of times works for every partition of an arbitrary finite product. The entropy and rank consequences are Spread.entropy and Spread.approximation."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/entropy.tex
+      source: "th:quenchentropy"
+      line: 103
+      number: "33.3"
+      kind: theorem
+      title: "Uniform entanglement after a quench"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fronts.tex
+      source: "th:front"
+      line: 32
+      number: "34.1"
+      kind: theorem
+      title: "Localization and spreading in the same chain"
+      status: partial
+      lean: "Mbl.Front.Scales.quench"
+      module: "Mbl.Front.Quench"
+      note: "For a sequence of resolved interiors, the time fraction of low min-entropy is bounded for all sufficiently large times, simultaneously on every specified volume and on the line under convergence up to separate isometries. LateTime.frame_fronttime also proves the average squared commutator estimate in one spectral expansion. The microscopic construction of those expansions and the assertions on full localization and upper bounds are not included."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fronts.tex
+      source: "lem:frontpoly"
+      line: 74
+      number: "34.2"
+      kind: lemma
+      title: "A quantitative test in a large field window"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fronts.tex
+      source: "prop:frontwitness"
+      line: 111
+      number: "34.3"
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fronts.tex
+      source: "lem:frontsequence"
+      line: 408
+      number: "34.4"
+      kind: lemma
+      title: "Nested intervals"
+      status: partial
+      lean: "Mbl.Probability.Front.frontsequence"
+      module: "Mbl.Probability.Front.Sequence"
+      note: "The random selection of nested intervals with the required field bounds and pair-gap tests, given the probability estimate of Lemma frontpoly. That estimate for the spin Hamiltonian is not included."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fronts.tex
+      source: "lem:frontframe"
+      line: 431
+      number: "34.5"
+      kind: lemma
+      title: "An eigenbasis with a resolved interior"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fronts.tex
+      source: "lem:timeseparation"
+      line: 481
+      number: "34.6"
+      kind: lemma
+      status: partial
+      lean: "Mbl.LateTime.vector_dephasing"
+      module: "Mbl.LateTime.VectorDephasing"
+      note: "Vector estimate in complex coordinate spaces with constant 18. The constant 17 for the upper bound on nonnegative signals suffices for finite_purity."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fronts.tex
+      source: "th:weakfront"
+      line: 582
+      number: "34.7"
+      kind: theorem
+      title: "A common exponent for three sources of slow motion"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fronts.tex
+      source: "th:fronttight"
+      line: 624
+      number: "34.8"
+      kind: theorem
+      title: "The scale at a prescribed time horizon"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/fronts.tex
+      source: "th:frontborder"
+      line: 689
+      number: "34.9"
+      kind: theorem
+      title: "The limiting power of the double logarithm"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/hierarchy.tex
+      source: "trace:th:hier"
+      line: 68
+      number: "35.1"
+      kind: theorem
+      title: "Diagonalization for spin additions"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/hierarchy.tex
+      source: "trace:lem:field"
+      line: 96
+      number: "35.2"
+      kind: lemma
+      status: partial
+      lean: "Mbl.Sun.field_average"
+      module: "Mbl.Sun.Field"
+      note: "Two blocks with shifts of opposite sign and an absolutely continuous field, including the constant \u03c0\u03c1/(2w)."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/hierarchy.tex
+      source: "trace:th:branches"
+      line: 245
+      number: "35.3"
+      kind: theorem
+      title: "Boundary conditions"
+      status: partial
+      lean: "Mbl.Sun.Sequence.Branches.simultaneous_moments"
+      module: "Mbl.Sun.Maximum"
+      note: "Arbitrary finite boundary sets with a common product law of independent scalar fields, two signs per site and adaptive couplings. The simultaneous bound includes every finite length and all real times."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/hierarchy.tex
+      source: "trace:th:positive"
+      line: 321
+      number: "35.4"
+      kind: theorem
+      title: "Uniform positive memory on finite sets"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/hierarchy.tex
+      source: "trace:th:frequency"
+      line: 444
+      number: "35.5"
+      kind: theorem
+      title: "Propagation and spectral type"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/bath.tex
+      source: "sun:th:local"
+      line: 52
+      number: "36.1"
+      kind: theorem
+      title: "Eigenvectors and spin memory"
+      status: partial
+      lean: "Mbl.Sun.Sequence.Chain.bounded_persistence"
+      module: "Mbl.Sun.Persistence"
+      note: "The memory parts of (ii) and (iii) are proved. See Sequence.Chain.limiting_memory for the autocorrelation bound at all times including the thermodynamic limit. A variational argument yields a positive common lower bound on time averages. Coupling amplitudes and earlier sites are fixed as part of the seed. The assignment of eigenvectors, limiting unitary, conserved algebra and frequency dimensions are outside these declarations."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/bath.tex
+      source: "sun:lem:integral"
+      line: 100
+      number: "36.2"
+      kind: lemma
+      status: proved
+      lean: "Mbl.Sun.field_average"
+      module: "Mbl.Sun.Field"
+      note: "Any Hermitian involution gives the two blocks. The integral is continuous across crossings and has the coefficient pi times rho divided by twice the resolution."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/bath.tex
+      source: "sun:th:adaptive"
+      line: 215
+      number: "36.3"
+      kind: theorem
+      title: "Memory under successive additions"
+      status: proved
+      lean: "Mbl.Sun.Sequence.Chain.adaptive_memory"
+      module: "Mbl.Sun.Adaptive"
+      note: "The general estimates use adaptive_memory. Sequence.Chain.limiting_memory gives the stated geometric constant. The maximum over all times in all finite volumes bounds the limiting deficit almost surely."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/bath.tex
+      source: "sun:th:persist"
+      line: 268
+      number: "36.4"
+      kind: theorem
+      title: "Persistence at a specified spin"
+      status: proved
+      lean: "Mbl.Sun.Sequence.Chain.persistence"
+      module: "Mbl.Sun.Persistence"
+      note: "The specified spin has a common strictly positive lower bound in finite and infinite volume. The hypothesis on the field tails is explicit. Finite-volume averages converge by Memory.meanCorr_tendsto_plateau."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/bath.tex
+      source: "sun:prop:sep"
+      line: 365
+      number: "36.5"
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/bath.tex
+      source: "sun:lem:radial"
+      line: 477
+      number: "36.6"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/marks.tex
+      source: "sun:th:poisson"
+      line: 9
+      number: "37.1"
+      kind: theorem
+      title: "Poisson statistics"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/marks.tex
+      source: "sun:cor:empirical"
+      line: 28
+      number: "37.2"
+      kind: corollary
+      title: "Statistics across one spectrum"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/uniform.tex
+      source: "sun:th:all"
+      line: 12
+      number: "38.1"
+      kind: theorem
+      title: "Minimum gap and uniform localization"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/uniform.tex
+      source: "sun:lem:rough"
+      line: 68
+      number: "38.2"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:lem:Hsmall"
+      line: 112
+      number: "39.1"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:lem:conseq"
+      line: 122
+      number: "39.2"
+      kind: lemma
+      title: "elementary consequences"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:lem:width"
+      line: 137
+      number: "39.3"
+      kind: lemma
+      title: "the width bound in logarithmic form"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:lem:lineage"
+      line: 149
+      number: "39.4"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:thm:B"
+      line: 165
+      number: "39.5"
+      kind: theorem
+      title: "all patches are eventually singletons"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:thm:C"
+      line: 178
+      number: "39.6"
+      kind: theorem
+      title: "a rate"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:thm:D"
+      line: 189
+      number: "39.7"
+      kind: theorem
+      title: "small gaps"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:thm:E"
+      line: 202
+      number: "39.8"
+      kind: theorem
+      title: "eigenvectors"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:cor:QSpair"
+      line: 214
+      number: "39.9"
+      kind: corollary
+      title: "pair-Wegner bound for the Quantum Sun"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:cor:noncore"
+      line: 222
+      number: "39.10"
+      kind: corollary
+      title: "exponent one for pairs that differ beyond the localization scale"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:prop:C"
+      line: 239
+      number: "39.11"
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:prop:R"
+      line: 316
+      number: "39.12"
+      kind: proposition
+      title: "discriminant tail"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:cor:R2"
+      line: 356
+      number: "39.13"
+      kind: corollary
+      title: "interior gaps"
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:prop:Q"
+      line: 375
+      number: "39.14"
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/patches.tex
+      source: "gap:prop:E"
+      line: 402
+      number: "39.15"
+      kind: proposition
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/paths.tex
+      source: "th:jacobi"
+      line: 24
+      number: "40.1"
+      kind: theorem
+      status: proved
+      lean: "Mbl.Jacobi.jacobi_spacing_scaled"
+      module: "Mbl.Jacobi.Spacing"
+      note: "The joint value and field-derivative estimate has the exponents in the statement. See jacobi_signed, jacobi_alphabet and jacobi_flatness for the specializations, and ae_simple for simplicity."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/paths.tex
+      source: "th:jacmob"
+      line: 272
+      number: "40.2"
+      kind: theorem
+      status: partial
+      lean: "Mbl.Localization.Sector.physical_localization"
+      module: "Mbl.Localization.Physical"
+      note: "All-time memory, polarization and exponential locality for a path with finite-radius dependence on the conserved labels. Jacobi.Mobile.physical_spacing_uniform gives the spectral bound for separated affine mobile sectors. The full list of localization conclusions and infinite-volume statement require further work."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/paths.tex
+      source: "th:jacpois"
+      line: 379
+      number: "40.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/paths.tex
+      source: "th:jacpair"
+      line: 470
+      number: "40.4"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/exchange.tex
+      source: "th:jacdyn"
+      line: 49
+      number: "41.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/exchange.tex
+      source: "lem:jacfreq"
+      line: 75
+      number: "41.2"
+      kind: lemma
+      status: partial
+      lean: "Mbl.Jacobi.signed_frequency_measure"
+      module: "Mbl.Jacobi.Frequency"
+      note: "The estimate for signed frequencies on the event with visible sites, product separation and a gap between the two restricted spectra."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/exchange.tex
+      source: "th:jacconst"
+      line: 423
+      number: "41.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/exchange.tex
+      source: "th:jaccell"
+      line: 855
+      number: "41.4"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/exchange.tex
+      source: "cor:jaccube"
+      line: 918
+      number: "41.5"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/exchange.tex
+      source: "cor:jaccubepois"
+      line: 957
+      number: "41.6"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/collisions.tex
+      source: "th:impurity"
+      line: 27
+      number: "42.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/edge.tex
+      source: "th:lead"
+      line: 20
+      number: "43.1"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/edge.tex
+      source: "th:grain"
+      line: 115
+      number: "43.2"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/edge.tex
+      source: "th:impconst"
+      line: 241
+      number: "43.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/edge.tex
+      source: "th:grainband"
+      line: 725
+      number: "43.4"
+      kind: theorem
+      status: partial
+      lean: "Mbl.Grain.contact"
+      module: "Mbl.Grain.Contact"
+      note: "From a cutoff for two contact operators in a complete eigenbasis the arm recurrence and vacuum estimate follow for any number of sites. The production of this cutoff, the initial bath weight and the almost sure diagonalization require additional arguments."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/junction.tex
+      source: "lem:starall"
+      line: 28
+      number: "44.1"
+      kind: lemma
+      status: partial
+      lean: "Mbl.Localization.Extension.all_intervals_exponent"
+      module: "Mbl.Localization.SharpIntervals"
+      note: "The interval bound and the deterministic arbitrary enlargement estimate are proved separately. The specialization to the prescribed growth of row errors and the expectation bound require further steps."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/junction.tex
+      source: "th:star"
+      line: 128
+      number: "44.2"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/junction.tex
+      source: "th:starflow"
+      line: 260
+      number: "44.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/junction.tex
+      source: "cor:starweak"
+      line: 346
+      number: "44.4"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/junction.tex
+      source: "lem:starim"
+      line: 381
+      number: "44.5"
+      kind: lemma
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/junction.tex
+      source: "th:infstar"
+      line: 440
+      number: "44.6"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/junction.tex
+      source: "th:starspec"
+      line: 548
+      number: "44.7"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/junction.tex
+      source: "cor:starlow"
+      line: 641
+      number: "44.8"
+      kind: corollary
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/density.tex
+      source: "th:positive"
+      line: 43
+      number: "45.1"
+      kind: theorem
+      status: partial
+      lean: "Mbl.Barrier.renew"
+      module: "Mbl.Barrier.Renewal"
+      note: "The deterministic propagation step, random field test, estimates on the exchange segment and comparison on nested intervals are proved. The infinite iteration and the density assertion remain outside the formalization."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/density.tex
+      source: "lem:posround"
+      line: 86
+      number: "45.2"
+      kind: lemma
+      status: other-route
+      lean: "Mbl.Barrier.round_sign"
+      module: "Mbl.Barrier.Rounding"
+      note: "For trial signs near the measured observable a test on approximate eigenvectors suffices. The estimates, hypotheses and constants differ from those for general charge and energy thresholds."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/density.tex
+      source: "th:flux"
+      line: 313
+      number: "45.3"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/density.tex
+      source: "th:fluxenergy"
+      line: 340
+      number: "45.4"
+      kind: theorem
+      status: not-formalized
+      lean: ""
+      module: ""
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/density.tex
+      source: "prop:roundprobe"
+      line: 523
+      number: "45.5"
+      kind: proposition
+      status: proved
+      lean: "Mbl.Probability.affine_quasi_cross_cover"
+      module: "Mbl.Probability.QuasiCover"
+      note: "The cover is by at most twice the rank of the difference operator on rectangular matrices, with interval length 8r/z."
+    - manuscript: ../manuscript/supplement/supplement.tex
+      source_file: ../manuscript/supplement/chapters/density.tex
+      source: "th:round"
+      line: 549
+      number: "45.6"
+      kind: theorem
+      status: proved
+      lean: "Mbl.Barrier.round_sign"
+      module: "Mbl.Barrier.Rounding"
+      note: "Together with separated, affine_rounding and conditional_rounding. The spectral function and its exact behavior under an embedding are made explicit in spectral_commute and renew."

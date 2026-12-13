@@ -1,0 +1,246 @@
+\chapter{A second clock for a fixed circuit depth}\label{sec:rescheduling}
+
+Return to the critical ring of \cref{sec:ring}. The next experiment
+uses two time variables. The depth $T$ determines how many steps
+a qubit must survive. Independently, we let the schedule evolve
+for time $s$. We want to know how large $s$ has to be before
+a previously known survival answer becomes difficult to predict.
+
+\section{How much of a schedule predicts survival?}\label{sec:noise}
+
+Consider two circuits that share every gate and differ only in
+where some of the measurements are made. Even if the measurement
+counts agree in each layer, could a small change in the schedule
+reverse the answer to whether a qubit survives? We can also keep
+every measurement fixed and move only gates.
+
+Use the nearest-neighbour model of \cref{thm:nn-window} with
+$|p-h|\le C_0 w(N)$. Fix a depth $aN\le T\le bN$ with
+$0<a<b<\infty$, and write
+\[
+ F=\one_{\{\tau>T\}},\qquad H(N)=N^2 A(N)=1/w(N).
+\]
+Thus $F$ has variance bounded away from zero. We vary a schedule
+using a second clock $s$, independent of the circuit. It measures
+the amount of rearrangement of a sample at fixed depth.
+
+Choose to move measurements, gates or both. In a measurement
+row the bits say which locations are unmeasured. In a gate row
+a location is a nearest-neighbour bond, and the bit says whether
+it is used at least once. Exchange two bits by interchanging the
+locations. For gates, move \emph{all} occurrences, preserving
+their order in the word. In each chosen row one may use any
+of the following changes, with independent clocks.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Exchange locations with symmetric rates, with total rate
+at each location between two fixed positive constants. This
+includes exchanges within the pairs of any fixed pairing.
+\item For a directed version, an arrow $i\to j$ moves a one
+from $i$ to $j$ if $j$ is empty. Its rate is $a_{ij}$.
+The total incoming and outgoing rates agree at each location
+and lie in the same fixed bounds. A one-way current round
+the ring is allowed.
+\end{enumerate}
+Every row of a chosen type is updated. The rates are deterministic,
+may depend on the row and on $N$, and have no restriction on
+their range. Start at the exact schedule law. Write $F_s$ for
+survival after rearrangement, $X_0$ for the original schedule
+and
+\[
+ V(s)=\Var(\E[F_s\mid X_0]),\qquad
+ C(s)=\E[(F_0-\E F)(F_s-\E F)].
+\]
+The largest squared correlation of $F_s$ with any function of
+the original schedule is $V(s)/\Var F$, by orthogonal projection.
+All statements apply with the original Haar matrices kept at
+their positions in the word. Indeed at every fixed $N,T$
+the crossing test gives $F$ simultaneously for all choices of
+the schedule and all records almost surely, by
+\cref{thm:generic-rank,lem:row-graph}.
+
+\begin{theorem}[A sharp scale for changes of schedule]\label{thm:noise}
+For the exchanges above there are positive constants $c,C,\delta$
+independent of $N,T$ and the rates within their stated bounds,
+such that for $0\le s\le1$,
+\begin{align}
+ \Pr(F_s\ne F_0)&\asymp\min\{1,s H(N)\},\label{eq:noise:change}\\
+ c e^{-CsH(N)}\le V(s)&\le C(1+sH(N))^{-\delta}.\label{eq:noise:predict}
+\end{align}
+For symmetric exchanges $C(s)=V(s/2)$. The same estimates and
+identity hold if, in place of exchanging gate locations, one
+moves each individual gate independently, at rate one to a
+uniform location or by a symmetric nearest-neighbour random
+walk of rate one on the locations, with any simultaneous
+measurement exchanges symmetric. For $s\ge1$ the upper bound
+for $V$ at $s=1$ continues to hold.
+
+For directed arrows let $C_{\rm sym}$ use the symmetric rates
+$(a_{ij}+a_{ji})/2$. For $s$ sufficiently small the whole
+prediction curve satisfies
+\[
+ C_{\rm sym}(2s(1+Cs))\le V(s)\le C_{\rm sym}(2s(1-Cs)).
+\]
+In particular
+\begin{equation}\label{eq:noise:directed}
+ |V(s)-C_{\rm sym}(2s)|\le C s\Var F\qquad (0\le s\le1).
+\end{equation}
+Thus reversing the preferred direction or removing the current
+at fixed symmetric rates leaves the optimal prediction curve
+unchanged up to $o(1)$ on the entire scale $s=O(w(N))$.
+\end{theorem}
+
+The amount of rearrangement required for loss of predictability
+is of the same order as the width of the transition in the
+\emph{number} of measurements expressed as a fraction of $N$.
+The original and changed samples in \cref{thm:noise} have
+identical counts. At $s=O(w(N))$ only a vanishing fraction of
+the locations are even touched.
+
+\begin{corollary}[What can be revealed in advance]\label{cor:noise:reveal}
+Suppose $N$ is even. Fix any deterministic pairing in every row
+of one type, allowing different pairings in different rows.
+Reveal the other type of schedule completely. For measurements
+reveal the number in each pair. For gates reveal the two lists
+of gate indices in each pair, withholding only which list
+belongs to which location. Let $\mathcal G$ denote all this
+information. Then
+\[
+ \Var(\Pr(\tau>T\mid\mathcal G))\le C N^{-\delta}
+\]
+uniformly on the depth interval above. The whole conditional
+time distribution satisfies
+\[
+ \E\sup_{T\ge0}
+  \abs{\Pr(\tau>T\mid\mathcal G)-\Pr(\tau>T)}=o(1).
+\]
+For each fixed $q>0$,
+$\E[(\tau/N)^q\mid\mathcal G]-\E[(\tau/N)^q]$
+converges to zero in $L^1$. One can include all the independent
+Haar matrices in $\mathcal G$.
+\end{corollary}
+
+\begin{proof}
+Run symmetric exchanges of rate one in the pairs of the partially
+revealed rows. Conditionally on the revealed information all
+nontrivial orientations are independent and fair, by invariance
+under every pair interchange. At large $s$ the orientations in
+a fixed finite set of rows forget their starting values. Thus
+the variance in the first claim is the limit of $C(s)$, proving
+the bound. This argument also works if just the two individual
+gate counts in each pair are revealed as an unordered pair,
+since that gives less information.
+
+For the assertion about distribution functions first restrict
+to $[aN,bN]$. For each $N$ cut the depth interval at the
+quantiles of the unconditional law in steps of $\epsilon$,
+including the adjacent integers on either side of a jump and
+both endpoints. The expected maximum discrepancy at these
+$O(1/\epsilon)$ depths tends to zero by the first claim.
+Between consecutive such depths monotonicity costs at most
+$\epsilon$. The marginal tails outside the interval can be
+made arbitrarily small by \cref{thm:nn-window} and its proof,
+first choosing $a$ small and $b$ large. Their conditional
+expectations have the same means. This gives the second claim.
+The uniform exponential upper tail in that proof also gives
+the assertion for moments by truncation.
+\end{proof}
+
+We prove \cref{thm:noise} in \cref{app:noise}. One ingredient
+is a proof of noise sensitivity for independent bonds which
+allows us to refresh just one orientation on a subset of
+positive density in every sufficiently large square. Another
+is a way to make an exchange decisive while preserving all
+budgets. Conditioning on those budgets removes independence
+even in a small region. We use other locations in the same
+rows whose values cannot affect the crossing, so that the
+required local changes can still be made.
+
+\section{The law of survival during a change of schedule}\label{sec:noise:paths}
+
+The estimates above determine how much rearrangement is needed.
+We can also identify the law of the changes, including their
+times, in terms of a process that updates individual bonds
+independently. A factor in the rates accounts for the possibility
+that a gate or a measurement exchanged with its neighbour would
+be equally effective at either location.
+
+For two locations $i,j$ in one row take the critical independent
+lattice with parameters $(h,1-h)$. In a square of radius $R$
+about $i$ consider the partition of the boundary vertices
+into open connected components. A bit is pivotal if changing
+it changes the partition. Use the limit
+\[
+ \rho(i,j)=\lim_{R\to\infty}\Pr\big(i\text{ remains pivotal after flipping }j
+                          \mid i\text{ is pivotal}\big).
+\]
+Use a shortest lift of the displacement around the ring.
+By \cref{thm:clock} the limit exists, is bounded away from
+zero and tends to one as the displacement grows.
+
+Consider the symmetric or directed exchanges of
+\cref{thm:noise}, with symmetric exchange rate $a$ represented
+by an arrow of rate $a$ in each direction. Here we need only
+an upper rate bound and balance. Define
+\begin{equation}\label{eq:noise:clock}
+        r_i=\sum_{j\ne i}\tfrac12(a_{ij}+a_{ji})\rho(i,j).
+\end{equation}
+For the comparison, refresh each bit $i$ independently at
+rate $r_i$, with a fresh value of its exact one-bond marginal.
+We compare paths on $[0,K/H(N)]$ for any fixed $K$. Let $F$
+collect any fixed number of the survival tests in
+\cref{thm:noise}, allowing different depths in $[aN,bN]$.
+One may also include a fixed number of rectangular crossings
+as in \cref{thm:nn:joint} with side lengths comparable to $N$.
+For initial bits $x$ let $\mathcal P_{\rm ex}(x)$ and
+$\mathcal P_{\rm ref}(x)$ be the two laws of the path of $F$
+under exchanges and independent refreshes respectively.
+Use $P_*$ for the exact schedule law on the bits and $P'$
+for the independent law at the same marginals.
+
+\begin{theorem}[Conditional law during rearrangement]\label{thm:noise:paths}
+Uniformly under the above bounds,
+\begin{align}
+ \E_{P_*}d_{\rm TV}(\mathcal P_{\rm ex}(x),\mathcal P_{\rm ref}(x))
+       &\longrightarrow 0,\label{eq:noise:quenched}\\
+ d_{\rm TV}\big(\E_{P_*}\mathcal P_{\rm ex}(x),
+                    \E_{P'}\mathcal P_{\rm ref}(x)\big)
+       &\longrightarrow 0.\label{eq:noise:path}
+\end{align}
+The first comparison starts the independent updates at the
+actual sample. The second also replaces the initial schedule.
+
+For the same exchanges started at $P_*$ and $P'$, without
+changing the motion, the path laws on $[0,t]$, $0\le t\le1$,
+differ in total variation by at most
+\begin{equation}\label{eq:noise:full}
+     C\left(H(N)/N\right)^{1/3}(1+tH(N))^{4/3}.
+\end{equation}
+At any $m$ specified times in $[0,1]$ this last comparison
+costs at most $C m^2 H(N)/N$.
+\end{theorem}
+
+In particular, even a one-way current gives the same conditional
+law to vanishing error as its reversely directed counterpart,
+or as symmetric rates with the same averages, on the indicated
+time scale. For a single survival event write $D_r(s)$ for
+the covariance under stationary independent refreshes at
+\eqref{eq:noise:clock}. Then uniformly on this scale
+\[
+               C(s)=D_r(s)+o(1),\qquad
+               V(s)=D_r(2s)+o(1).
+\]
+For the second identity use two independent continuations from
+the same start, as in the proof of \cref{thm:noise:paths}.
+The two motions in the comparison need not conserve the same
+quantities. In particular, under independent refreshes the
+numbers of gates present and of unmeasured sites can change
+separately in every layer.
+
+Here is one more consequence for the critical exact purification
+time itself. The number of changes of a fixed survival indicator
+has mean bounded by $C K$ on the entire interval. By
+\cref{thm:noise:paths} its distribution, as well as the law of
+the ordered list of all its change times, is within $o(1)$ in
+total variation of the independent experiment. All these
+claims concern exact purification. A threshold on the von
+Neumann entropy at fixed local dimension need not have this law.

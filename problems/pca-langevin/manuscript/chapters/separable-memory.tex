@@ -1,0 +1,760 @@
+\begingroup
+\newcommand{\mi}{\mathbf 1}
+\renewcommand{\dd}{\mathrm d}
+\section{Classical memory after all entanglement is lost}\label{sec:eb}
+
+\subsection{Two times in the same material}\label{eb:sec:two}
+
+Consider a large array of spins. One experiment encodes half of a
+maximally entangled pair in the array. A second encodes a classical
+message. How long can the two experiments succeed? The following are
+examples of the separation one can prove, even allowing weak
+Hamiltonians that act throughout the evolution.
+\begin{itemize}
+\item A fixed periodic Lindblad drive on a chain can preserve a
+positive number of bits per cell for a time growing faster than
+every power of the ring size. On the infinite chain the error of a
+local read of any one bit stays small forever. A single stage of
+the drive breaks entanglement with every reference, for every
+initial state.
+\item A time-independent generator on a square lattice can have
+distinct stationary phases, with exponential relaxation from
+their respective ordered preparations. All states reached after
+a fixed time, including all stationary states, are fully separable.
+This property holds on an open set of local generators.
+\end{itemize}
+The local dimension and the required strengths may be quite different
+in the two examples. In particular the chain uses a large alphabet
+and an encoded initial condition.
+
+Both follow from a property of the full channel in finite volume.
+In the Schr\"odinger picture we prove an identity
+\begin{equation}\label{eb:eq:MP}
+  \Phi(H)=\sum_{\alpha,\beta}
+      \Tr\big[(\bigotimes_x M^x_{\alpha_x}) H\big]\,
+      P(\beta\mid\alpha)\,\bigotimes_x R^x_{\beta_x},
+\end{equation}
+where each $M^x$ is a positive operator valued measure, the $R^x_b$
+are density matrices and $P$ is stochastic. An arbitrary reference
+is allowed because conditioning it on the product measurement gives
+a positive subnormalized state for each $\alpha$. Thus the output,
+including the reference as one party, is a convex combination of
+product states. No decoding operation on the spins can restore an
+entangled pair. For a reference of dimension $k$, the overlap with
+a maximally entangled state after any local decoding is at most
+$1/k$, by Cauchy--Schwarz on pure products and convexity. Equation
+\eqref{eb:eq:MP} describes the channel without making any additional
+physical measurements.
+
+For independent single-site dissipation, Gong and Ashida~\cite{ga}
+proved a size-independent time to full separability by local state
+reconstruction. They also pointed out a problem with replacing
+independence by a damping gap. Another perspective is eventual
+entanglement breaking for a single finite system~\cite{hrf}.
+Here we allow interacting dynamics and we will not need convergence
+of the whole system to a unique stationary state. Our starting point
+is a pair of local bases for reconstruction. The issue is positivity
+after perturbation. The smallest unperturbed entries in a global
+transition matrix can be exponentially small in the volume. We will
+compare sums that differ at only one spin.
+
+\paragraph{Inputs to the applications.}
+The finite-volume channel result, its extension to weak interactions
+around independent local relaxation and the obstruction for large
+supports are proved below. For classical reliability on a chain
+we use G\'acs's two-trajectory theorem~\cite[Theorem 1]{gacs86}, and,
+for arbitrary messages, his deterministic long-string theorem
+\cite[Theorem 3.3 in the revised text]{gacs01}. We state the particular
+estimates when using them. The square-lattice application uses
+the relaxation theorem proved in \cref{sec:pr}.
+We need no assumption on the stability of a quantum phase.
+
+\subsection{A sign estimate for local expansions}\label{eb:sec:sign}
+
+Suppose a finite expansion is indexed by sets of marks. Each mark
+$i$ has a nonempty set $F_i$ of spins on which it acts. Write
+$F(A)=\bigcup_{i\in A}F_i$. Let $w(A)$ be real, with
+\begin{equation}\label{eb:eq:adm}
+ w(\varnothing)=1,\qquad |w(A)|\le\prod_{i\in A}b_i,\qquad
+ w(A\cup B)=w(A)w(B)\quad\text{if } F(A)\cap F(B)=\varnothing .
+\end{equation}
+Here $b_i\ge0$. Set
+\[
+   r_i=2^{|F_i|} b_i,\qquad
+   Z_w(L)=\sum_{A\subseteq L}w(A),\qquad
+   \delta=\max_x\sum_{i:\,x\in F_i} r_i .
+\]
+
+\begin{lemma}[Deleting one mark]\label{eb:lem:delete}
+If $\delta\le1/8$, then $Z_w(L)>0$ for all $L$ and
+\begin{equation}\label{eb:eq:ratio}
+  1-r_j\le\frac{Z_w(L\cup\{j\})}{Z_w(L)}\le1+r_j
+                       \qquad (j\notin L).
+\end{equation}
+If $v$ satisfies the same hypotheses and $w(A)=v(A)$ whenever
+$x\notin F(A)$ for one specified spin $x$, then
+\begin{equation}\label{eb:eq:compare}
+   e^{-4\delta}\le Z_w(L)/Z_v(L)\le e^{4\delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Charge the interaction of two marks by
+$c_{ij}=\exp(4r_j|F_i\cap F_j|)$. Then
+\[
+ b_i\prod_{j\in L}c_{ij}\le b_i e^{4\delta|F_i|}\le r_i,\qquad
+ 1+r_j\le c_{ij}(1-r_j)\quad(F_i\cap F_j\ne\varnothing).
+\]
+The last inequality follows from $e^{4r}\ge1+4r$ for $0\le r\le1/8$.
+
+In addition to positivity prove for $A\cap L=\varnothing$
+\begin{equation}\label{eb:eq:force}
+ \left|\sum_{B\subseteq L}w(A\cup B)\right|
+ \le K(A,L)Z_w(L),\qquad
+ K(A,L)=\prod_{i\in A}\left(b_i\prod_{j\in L}c_{ij}\right).
+\end{equation}
+Use induction on $|L|$, starting from \eqref{eb:eq:adm}.
+For $j\in L$ put $L'=L\setminus\{j\}$. Forcing $j$ on $L'$
+bounds the change in $Z_w$ by $r_j Z_w(L')$, giving
+\eqref{eb:eq:ratio} and positivity on $L$. If $F(A)$ is disjoint
+from $F(L)$, \eqref{eb:eq:force} follows by factoring out $w(A)$.
+Otherwise choose $j\in L$ meeting $F(A)$. Split according as it
+is absent or present. The two bounds by induction add to at most
+\[
+   (1+r_j)K(A,L')Z_w(L')
+     \le (1-r_j)K(A,L)Z_w(L')\le K(A,L)Z_w(L).
+\]
+Finally delete all marks involving $x$ in both sums. The remaining
+sums agree, and each deletion costs at most
+$(1+r_j)/(1-r_j)\le e^{4r_j}$ in the comparison.
+\end{proof}
+
+The estimates \eqref{eb:eq:force}--\eqref{eb:eq:compare} can also be
+checked in Lean~\cite{lean}. See
+\texttt{Gacs.LocalWeights} and \texttt{Gacs.Footprints}.
+For fixed volume, even if the number of marks tends to infinity,
+$Z_w$ has a uniform positive lower bound. Indeed
+$\prod_i(1-r_i)\ge\exp(-2\sum_i r_i)\ge\exp(-2\delta n)$
+for $n$ spins.
+
+\subsection{A channel criterion without a volume factor}\label{eb:sec:criterion}
+
+Consider finitely many spins over a time interval $[0,\tau]$.
+Local Hilbert spaces are finite dimensional. First prescribe a
+schedule of finitely many gates. Each gate reads some spins by a
+product of local measurements and replaces them by a product of
+states chosen using the results. The choice can involve a stochastic
+classical rule, joint over the gate. A discarded input may be
+read by the one-outcome measurement $\{\mi\}$. The gates can
+correlate as many spins as desired. Between gates there is a
+product propagator of local quantum channels, denoted on a spin
+$x$ by $U^x(t,s)$, generated by bounded piecewise continuous
+one-site Lindblad generators. There can be no gates at all.
+
+For each spin choose a basis $M_a$ of Hermitian operators forming a
+positive operator valued measure, with trace-dual basis $T_a$.
+Also choose a basis $R_b$ of density matrices, with trace-dual
+basis $Q_b$. Thus
+\[
+ H=\sum_a\Tr(M_a H)T_a=\sum_b\Tr(Q_b H)R_b,\qquad
+ \Tr T_a=1,\qquad \sum_b Q_b=\mi .
+\]
+The duals can be indefinite. These identities also hold in the
+complex linear extension.
+
+A fixed record of the gate labels splits the history of each spin
+into intervals. At the start of such an interval the matrix $A$ is
+an input $T_a$ or a state prepared by a gate. At the end the effect
+$B$ is the local measurement effect of the next gate, or $Q_b$ at
+the output. Allow also $B=\mi$ when stopping at any intermediate
+time. We require that for every such segment on every spin,
+including the entire time interval on a spin touched by no gate,
+\begin{equation}\label{eb:eq:margin}
+ p=\Tr[B U^x(t,s)(A)]\ge p_*>0,\qquad
+ \norm A_1\le K,\qquad \norm B_\infty\le K .
+\end{equation}
+Include every choice of indices at both ends. We take $K\ge1$
+and $p_*\le1$. In particular there is no floor required on the
+probability of choosing a particular classical rule or a particular
+preparation given a gate reading. Those probabilities are separate
+nonnegative factors.
+
+We perturb the evolution between gates by a sum of Hermiticity
+preserving, trace annihilating maps $\mathcal D_X(t)$ on nonempty
+sets $X$ of spins. They are piecewise continuous. Write
+\begin{equation}\label{eb:eq:norm}
+  C=2K^2/p_*,\qquad
+  \delta=\sup_x\sum_{X\ni x} C^{|X|}
+        \int_0^\tau\norm{\mathcal D_X(t)}_\diamond\,\dd t .
+\end{equation}
+This permits time-dependent Hamiltonians, with
+$\norm{\mathcal D_X}_\diamond\le 2\norm{H_X}_\infty$ for a
+commutator. We can also include at fixed positions perturbation
+gates $\id+D_X$, charging $\norm{D_X}_\diamond$ like an integral
+in \eqref{eb:eq:norm}. Trace annihilation refers to the difference
+$D_X$.
+
+\begin{theorem}[Local comparison of histories]\label{eb:thm:channel}
+Suppose \eqref{eb:eq:margin} holds and $\delta\le1/8$. The perturbed
+map has the representation \eqref{eb:eq:MP}. Given the input labels
+$\alpha$, there is a joint classical law on the gate records,
+preparations and output labels $\beta$ with that terminal kernel.
+Read the gate results in chronological order, one spin at a time,
+and the output labels last, also one spin at a time. At each read,
+conditional on the entire earlier record, the probability of a
+particular label lies in
+\begin{equation}\label{eb:eq:one}
+                [\,e^{-4\delta}p,\,e^{4\delta}p\,],
+\end{equation}
+where $p$ is the single-segment probability in \eqref{eb:eq:margin}.
+Given the gate results, the stochastic choice of preparation has
+its original conditional law at that step.
+\end{theorem}
+
+The evolution between gates need not even be positive for this
+algebraic conclusion. In physical applications we require the full
+dynamics to be quantum mechanical. The additional freedom allows
+a difference between two Lindblad generators, for example when
+changing the strength of one of the gates below.
+
+\begin{proof}
+Start with $\bigotimes_x T_{\alpha_x}$. For a complete record,
+use the indicated operation at each gate, retaining the scalar
+probabilities of classical choices, and take the trace against the
+specified $\bigotimes_x Q_{\beta_x}$ at the end. For a prefix use
+trace on all unrecorded ends. A gate whose reading is incomplete
+requires only the effects already read and trace on the remaining
+spins. In either construction one can sum over the last result
+to get the previous prefix weight, since the effects sum to the
+identity, all preparations have trace one and all unobserved
+evolutions preserve trace. The empty prefix has weight one.
+It remains to prove that these real numbers are probabilities.
+
+First take finitely many perturbation gates, with no other
+perturbations. For a prefix with nonzero classical choice factors,
+its weight without perturbations is the product of these factors
+and of the $p$'s in \eqref{eb:eq:margin}. Divide by this product.
+Expand each perturbation as $\id+D_i$. In the resulting sum write
+$w(A)$ for the normalized contribution using exactly the differences
+in $A$. This contribution is real by Hermiticity preservation.
+Take $F_i$ to be the spin support of $D_i$.
+
+With the record fixed, a gate has a separate effect and a separate
+prepared state on each of its spins. They give two independent
+ends of intervals for the contraction. More explicitly, a branch
+acts on its support by $H\mapsto\Tr[(\bigotimes_x B_x)H]
+\bigotimes_x A'_x$, apart from the classical factor. We can use a
+fresh tensor factor for each new interval and evaluate the old
+effect at its end. Consequently every interval containing no
+difference gives exactly its unperturbed scalar. It cancels the
+corresponding denominator, even if its label was used to choose
+other labels. On disjoint collections of spins the remaining
+contractions factor. This proves the factorization in
+\eqref{eb:eq:adm}.
+
+At most $\sum_{i\in A}|F_i|$ intervals contain a difference.
+On those intervals use the trace norm of the initial tensor
+product, the diamond norms of the differences, norm one for
+propagation, and the operator norm of the final tensor of effects.
+One can start all the interval factors at the outset and leave
+them idle outside their time ranges. Dividing by the corresponding
+$p$'s proves \eqref{eb:eq:adm} with
+\begin{equation}\label{eb:eq:b}
+ b_i=(K^2/p_*)^{|F_i|}\norm{D_i}_\diamond .
+\end{equation}
+Thus the normalized prefix weight is strictly positive by
+\cref{eb:lem:delete}. An impossible classical choice still has weight
+zero.
+
+For a new read on spin $x$, compare different possible labels
+at the end of its current interval. No preparation depending on
+this label is yet included. With no difference on $x$ the
+corresponding normalized contributions are equal. By
+\eqref{eb:eq:compare} the correction factors for any two labels differ
+by a ratio in $[e^{-4\delta},e^{4\delta}]$. The unperturbed
+probabilities sum to one. Dividing each corrected probability by
+their corrected sum proves \eqref{eb:eq:one}. At a preparation the
+new ends are traced, giving one regardless of the choice. Finally,
+summing all internal records and using the two dual-basis identities
+gives exactly \eqref{eb:eq:MP}.
+
+For a continuous perturbation, subdivide the intervals between
+gates and alternate the product propagator with the factors
+$\id+\int_I\mathcal D_X(t)\,\dd t$ for each subinterval $I$,
+in any fixed order of the supports. The budget does not increase.
+In fixed finite volume each such step has the correct first-order
+integral and an error $O(|I|^2)$ in diamond norm, by the ordered
+series and boundedness. The total norms of products are bounded
+by the exponential of the integrated perturbation norm, so the
+error tends to zero with the mesh, also for every fixed prefix.
+The probability bounds pass to the limit in the form of inequalities
+between prefix weights. Induction on the reads gives strict
+positivity along every classically possible branch.
+\end{proof}
+
+\begin{corollary}[Random schedules]\label{eb:cor:poisson}
+The theorem holds conditionally on a random schedule independent of
+the input if \eqref{eb:eq:margin} and \eqref{eb:eq:norm} hold uniformly.
+In particular the gates $E_j$ can occur at independent Poisson times
+of rates $\gamma_j$, giving the additional generator
+$\sum_j\gamma_j(E_j-\id)$.
+\end{corollary}
+\begin{proof}
+Each conditional map has unit column sums in \eqref{eb:eq:MP}, so
+mix with the original law of the schedule. For the Poisson
+representation, on a short interval of length $u$ the probabilities
+of a single gate of type $j$ and of two or more gates are respectively
+$\gamma_j u+O(u^2)$ and $O(u^2)$ at fixed volume. Expanding gives
+the stated generator, or equivalently one can condition on the
+first ring in the integral equation. All the averages converge since
+the gates have norm one and the intervening propagators have the
+integrated norm bound in the proof.
+\end{proof}
+
+\subsubsection{A finite circuit calculation}\label{eb:sec:circuit}
+
+Here is another way to evaluate the expansion. It also describes
+what can be checked by the Lean formalization. For a fixed
+prefix, use separate factors for the intervals as in the proof.
+Suppose on product vectors each step is a product map plus $a_i$
+times a product map differing only on $F_i$. Take the one-factor
+maps to be contractions. Let $u_x(A)$ be the result of running
+interval $x$ alone, using the second term just at steps in $A$,
+and taking the specified final functional. Then the exact scalar is
+\[
+ \sum_{A\subseteq L}
+      \left(\prod_{i\in A}a_i\right)\prod_x u_x(A)
+  =\left(\prod_x u_x(\varnothing)\right) Z_w(L),\qquad
+ w(A)=\prod_{i\in A} a_i\,\prod_x\frac{u_x(A)}{u_x(\varnothing)} .
+\]
+If $u_x(\varnothing)\ge p_*$ and $|u_x(A)|\le M p_*$,
+$M\ge1$, one may take $b_i=|a_i|M^{|F_i|}$. In particular,
+when one final functional changes at $x$, the full scalar divided
+by its value in the reference circuit changes by a ratio between
+$e^{-4\delta}$ and $e^{4\delta}$, with $\delta$ as in
+\cref{eb:sec:sign}. A bound per spin suffices for the sums per
+interval.
+
+In \texttt{Gacs.SiteCircuit} the linear step on the array is
+specified by its action on products, and the reference margin and
+local bounds are hypotheses. The equality, positivity and
+one-coordinate comparison are \texttt{Read.value},
+\texttt{Read.positive} and \texttt{Read.change\_one} inside
+\texttt{Gacs.LocalWeights.ArrayCircuit}. In that namespace \texttt{Read.compare} proves the bound for a
+normalized reading. In \texttt{Gacs.LocalWeights.Frame.Branches},
+\texttt{stochastic} and \texttt{separable} give the probability
+kernel and the result with a reference. The hypotheses include
+the reconstruction identities and that the conditional states
+of the reference after the input measurement are positive.
+For continuous perturbations this discrete version could be used by expanding
+a local generator on a real basis of tensor products of linear
+maps on Hermitian matrices and taking a time subdivision. Indeed,
+take a fixed basis of Hermitian matrices $V_i$ of trace norm one
+and trace dual $W_i$. The one-site maps
+$H\mapsto V_i\Tr(W_jH)$ have trace norm as maps at most
+$\max_j\norm{W_j}_\infty$. For $k$ sites each coefficient in
+this expansion is bounded by that same constant to power $k$
+times the diamond norm, by testing on products of $V_i$. There
+are $d^{4k}$ coefficients at local dimension $d$. Rescaling
+the factors to contractions therefore costs at most another
+fixed exponential in $k$. The direct argument in
+\cref{eb:thm:channel} avoids this loss. The quantum norm
+estimates and the passage to continuous time use the analytic
+argument above.
+
+\subsection{Two ways to obtain a positive margin}\label{eb:sec:two-margins}
+
+\subsubsection{Relaxation of independent spins}
+
+Consider on-site Lindblad evolution converging on each spin to
+a full-rank state $\sigma_x$. For an array of identical relaxing
+spins one can use the same time everywhere. More generally
+suppose dimensions are bounded, $\sigma_x\ge\lambda\mi$,
+$\lambda>0$, and the local propagators on intervals of length
+$\tau$ converge to $H\mapsto\sigma_x\Tr H$ in diamond norm
+uniformly in $x$ and in the starting time as $\tau\to\infty$.
+The states can also be allowed to depend on the interval.
+
+\begin{corollary}[Weak interactions around local relaxation]\label{eb:cor:primitive}
+There are $\tau<\infty$, $C<\infty$ and $\eps>0$ independent
+of volume such that if
+\[
+ \sup_{s,x}\sum_{X\ni x} C^{|X|}
+       \int_s^{s+\tau}\norm{\mathcal D_X(t)}_\diamond\,\dd t
+       \le\eps,
+\]
+then every evolution of duration at least $\tau$ breaks entanglement
+with all references and has fully separable output on the spins.
+For an interval of length $\tau$ it has \eqref{eb:eq:MP}.
+\end{corollary}
+\begin{proof}
+In the real space of traceless Hermitian matrices choose $d^2$
+vertices of a centred simplex spanning it, scaled to operator norm
+less than $\lambda/2$ and $1/(2d)$. Adding them to $\mi/d$ and
+dividing by $d$ gives the measurement basis. Adding the original
+vertices to $\sigma_x$ gives the preparation basis. Its mean is
+$\sigma_x$, so the dual coordinates of $\sigma_x$ are all
+$1/d^2$. The duals are uniformly bounded, by compactness since
+differences always span the traceless subspace and all the states
+have trace one. Take $\tau$ large enough that the coordinate
+errors from every input $T_a$ are at most $1/(2d^2)$. Apply
+\cref{eb:thm:channel} with no gates. For a longer evolution apply
+this result to the last interval.
+\end{proof}
+
+This applies in particular to independent on-site depolarization.
+There is a limitation to the allowed interactions even in this
+case. \Cref{sec:et} proves that for every
+weight $w(k)\ge1$ with $\log w(k)=o(k)$ and every fixed time
+one can make $\sup_x\sum_{X\ni x}w(|X|)\norm{H_X}_\infty$
+arbitrarily small while a reference remains entangled with
+the output. These Hamiltonians are time independent. Thus an
+exponential dependence on the number of spins cannot in general
+be replaced by a subexponential one. For a fixed bound on the
+number of spins per term, \cref{eb:cor:primitive} simply asks for
+sufficiently weak interaction per spin.
+
+\subsubsection{A channel that keeps a symbol}\label{eb:sec:spin}
+
+To keep classical data we want very little relaxation of the
+diagonal in one stage. For $d$ symbols let $\mathcal Z$ be
+dephasing in the symbol basis, $\mathcal U(H)=\Tr(H)\mi/d$ and
+\[
+     \Delta_s^h=(1-h)\ket s\bra s+h\mi/d \quad(0<h<1).
+\]
+The single-spin generator and its time-$v$ channel are
+\begin{align}
+ \mathcal B&=a(\mathcal Z-\id)+\nu(\mathcal U-\id),\label{eb:eq:deph}\\
+ U(v)&=\mathcal U+e^{-\nu v}(\mathcal Z-\mathcal U)
+                    +e^{-(a+\nu)v}(\id-\mathcal Z).\label{eb:eq:prop}
+\end{align}
+The formula follows from the three commuting complementary
+projections in the second line.
+
+At each gate, a spin is read with effects $\{\Delta_s^h\}_s$,
+or discarded using $\{\mi\}$. A gate returns a product of
+$\Delta^h$ states with whatever symbols are prescribed by the rule.
+To specify the stage boundary, for $0<b<1$ let $R^b_{s,j}$,
+$1\le j\le d$, be density matrices with diagonal $\Delta_s^b$
+and mean $\Delta_s^b$ over $j$, forming a real basis. For
+completeness, decompose the space of zero-diagonal Hermitian matrices
+as the sum of $d$ complementary spaces of dimension $d-1$.
+In the space for $s$ take the $d$ vertices of a centred simplex
+of operator norm less than $b/d$ and add them to $\Delta_s^b$.
+Differences and means span the desired spaces~\cref{rc:sec:buffer}.
+Use two such bases, setting
+\[
+   M_{s,j}=R^\xi_{s,j}/d,\qquad R_{s,j}=R^\zeta_{s,j}.
+\]
+The diagonal of $T_{s,j}$ is
+$(\ket s\bra s-\xi\mi/d)/(1-\xi)$, by testing against the
+sums of the measurement effects within each group. The $Q_{s,j}$
+coordinate of a diagonal matrix of trace one and diagonal $q$ is
+$(q_s-\zeta/d)/(d(1-\zeta))$, by expanding in the group means.
+
+\begin{lemma}[A margin for all schedules]\label{eb:lem:margin}
+Fix a stage duration $\tau>0$, $0<h<1/2$ and $\nu>0$. One can
+take $\xi,\zeta>0$ arbitrarily small and then $a$ sufficiently
+large that \eqref{eb:eq:margin} holds for every schedule. If
+$\nu\tau$ is sufficiently large given $h,\xi,\zeta$ with
+$\xi,\zeta<h/2$, one may also set $a=0$.
+\end{lemma}
+\begin{proof}
+For a segment ending at a gate, the smallest possible probability
+from $T_{s,j}$ is at least $(h-\xi)/(d(1-\xi))$. For one starting
+with a gate preparation every diagonal entry stays at least $h/d$,
+so gate readings and terminal dual coordinates have a positive
+margin when $\zeta<h$. A segment with neither endpoint at a gate
+runs for the entire $\tau$. Its diagonal output probabilities
+are at least $(1-e^{-\nu\tau}/(1-\xi))/d$. Take
+$(1-\xi)(1-\zeta)>e^{-\nu\tau}$ so the diagonal part gives strictly
+positive terminal coordinates. There are only finitely many input
+and output duals. The off-diagonal contribution tends uniformly
+to zero as $(a+\nu)\tau$ grows. The one-outcome and trace
+conditions follow from trace preservation.
+\end{proof}
+
+\subsection{A Lindblad drive for any local rule}\label{eb:sec:ca}
+
+Consider any deterministic rule of finite alphabet size $d$,
+with at most $D$ inputs to an output and at most $D$ readers of
+one input. We include the central cell among its inputs. The
+rule $f_{s,x}$ and the input sets $N_s(x)$ may depend on the
+stage $s$ and the cell $x$. Use two spins per cell and alternate
+which bank is current. Within a stage of length one there is an
+independent Poisson clock of rate $\gamma$ at each output $x$.
+At a ring read the current spins in $N_s(x)$ as in
+\cref{eb:sec:spin}. Return their read symbols and write the rule
+applied to those symbols on the opposite spin at $x$, discarding
+its previous value. All returns and writes prepare $\Delta^h$.
+In addition use \eqref{eb:eq:deph} on each spin and the perturbations
+\eqref{eb:eq:norm} throughout the stage. In the averaged dynamics
+these are bounded local generator terms for bounded supports
+and bounded rates. The equation of motion involves no observed
+classical record.
+
+\begin{theorem}[Simulation with conditional error control]\label{eb:thm:ca}
+For every $\rho>0$ one can choose fixed parameters
+$\gamma,h,\nu,\xi,\zeta,a$ and $C<\infty$ depending only on
+$d,D,\rho$ such that the following holds for every perturbation
+with \eqref{eb:eq:norm} at most $1/8$ in each stage. Every stage
+has \eqref{eb:eq:MP}. Start with a prescribed basis configuration
+$\eta_0$ on the current spins and a fixed product of basis states
+on the others. For any final stage there is a history $\eta$
+with the exact terminal law of simultaneous basis measurement on
+the then current spins, satisfying
+\begin{equation}\label{eb:eq:G}
+ \PP\big\{\eta_s(x)\ne f_{s,x}(\eta_{s-1}|_{N_s(x)})
+          \text{ for all }x\in I\mid \eta_0,\ldots,\eta_{s-1}\big\}
+                   \le \rho^{|I|}
+\end{equation}
+for all finite $I$. The same holds for a version with physical
+basis measurements of the current spins after every stage, with
+their actual record as the history.
+\end{theorem}
+
+\begin{proof}
+Compose the classical kernels in \eqref{eb:eq:MP} by sampling each
+next input label locally from the corresponding prepared state.
+For intermediate stages let $\eta_s$ be the first indices on the
+new current spins of the next input label. At the terminal stage
+draw instead the actual basis reading of each such spin. In the
+measured version use the latter choice at every stage, then
+draw the next input labels on the measured spins from their
+basis states. This is exact by linearity and the product form
+in \eqref{eb:eq:MP}.
+
+We detail the stochastic comparison within a stage. Give the
+history up to its start, including the input labels if these
+define its current symbols. When starting from a basis state,
+the first index of the input measurement differs from its symbol
+with probability at most $\xi$, independently over spins.
+Given the input labels and the schedule, read in the order of
+\cref{eb:thm:channel}. With $0<\xi,\zeta<h/2$, the following bounds
+hold conditionally on everything previously read.
+\begin{enumerate}
+\item For a read of a current spin, compare the result with
+its initial first index or its most recently returned symbol.
+The reference error is at most $2(h+\nu)$, by
+\eqref{eb:eq:prop} and the diagonal formulas for $T$ and
+$\Delta^h$. Thus the conditional error is at most $4(h+\nu)$
+by \eqref{eb:eq:one}.
+\item On an output spin written at least once, the reference
+first index at the end differs from its last write with
+probability at most $(h+\nu)/(1-\zeta)$. This follows by
+summing the $Q$ coordinates. The same conditional bound
+$4(h+\nu)$ therefore holds. From its prepared state $R^\zeta$
+the additional error on drawing the next first index or the
+physical basis measurement is at most $\xi+\zeta$.
+\end{enumerate}
+
+One can sample each conditional law with a fresh uniform number,
+using the initial part of the unit interval for an error and
+splitting the error and success sets according to the desired
+probabilities. Thus independent uniforms can be reserved for
+all clock readings and all input and output draws, with the
+thresholds just given. This coupling works even if the conditional
+probability itself depends on the complete schedule.
+
+An output $x$ is guaranteed correct if it rings, all its inputs
+start correctly and avoid all exceptional readings by all their
+readers, and both terminal tests at $x$ succeed. Consequently
+the probability of its exceptional event, conditional on the
+past before the fresh draws, is at most
+\[
+ q=e^{-\gamma}+D\xi+
+         4(D^2\gamma+1)(h+\nu)+\xi+\zeta .
+\]
+The exceptional event uses only initial draws on its inputs,
+clock processes and uniforms at their readers, and the output
+draws at $x$. The number of such groups and the number of
+events using each are bounded solely in terms of $D$.
+Among $|I|$ events a greedy selection therefore has at least
+$|I|/B(D)$ with disjoint groups. These exceptions are independent
+conditional on the past. This proves \eqref{eb:eq:G} if
+$q^{1/B(D)}\le\rho$, on conditioning back to the symbol history.
+
+First take $\gamma$ large and then $h,\nu>0$ small. Choose
+$\xi,\zeta$ sufficiently small, then $a$ sufficiently large by
+\cref{eb:lem:margin}, and finally $C$ by \eqref{eb:eq:norm}. These
+choices give the desired bound and the asserted representation.
+\end{proof}
+
+\paragraph{Infinite volume.}
+For the applications on a lattice take bounded range, bounded
+numbers of terms per site and uniformly bounded piecewise
+continuous generator norms. Assume the truncations, with local
+boundary conditions, are Lindblad evolutions. Local expectation
+values converge from finite boxes. Indeed in the adjoint expansion
+a new generator disjoint from the current support vanishes.
+Starting on $\ell$ spins, the absolute bound of order $j$ over
+time $v$, relative to the observable norm, is
+\[
+   \frac{(Bv)^j}{j!}\prod_{k=0}^{j-1}(\ell+bk),
+\]
+where $B$ bounds the total norm through a spin and $b$ the
+support size. The series is summable on sufficiently short
+intervals, every coefficient is eventually local to the box,
+and one can concatenate using contractivity and local
+approximation. The same reasoning applies with any fixed
+finite reference. Thus the output on every finite set, with
+the reference, is fully separable by compactness of the convex
+hull of product states. One may also take a subsequential
+limit of the laws of the product-state labels in the compact
+product space. For \eqref{eb:eq:G}, take a limit of finite-horizon
+histories. The inequality integrated over any cylinder of the
+earlier history passes to the limit and extends to the past
+sigma algebra by the monotone class theorem.
+
+\subsubsection{Storage and oscillation in one dimension}\label{eb:sec:one}
+
+For the first application use G\'acs's two trajectories
+$y_0,y_1$ on $\Z$, differing at every point in space and
+time~\cite{gacs86}. The input here is that from their prescribed
+initial configurations the single-symbol error is bounded by
+$d_*(\rho)\to0$ uniformly in time and position if any $k$
+specified space-time violations have probability at most
+$\rho^k$. This follows as a noise condition from \eqref{eb:eq:G}
+by conditioning at the latest time successively. A finite
+horizon can be extended by ideal evolution.
+
+\begin{corollary}[A clock]\label{eb:cor:clock}
+There are periodically driven entanglement-breaking stages
+on a chain which reproduce at a single cell any fixed word of
+period $p$ with error at most $2d_*(\rho)$ at each period,
+uniformly for small perturbations as in \cref{eb:thm:ca}.
+One uses $2p$ registers per symbol, with a structured initial
+condition. For a response to a periodic drive the perturbation
+is taken periodic with that drive.
+\end{corollary}
+\begin{proof}
+As in~\cref{rc:sec:registers}, update each register by the same
+rule and shift by one register every stage. At the start pair
+$j$ has the two initial configurations for $y_0,y_{w_j}$.
+Following any register through the permutation gives a violation
+only when the vector update is wrong. After $n$ periods of two
+stages, comparison for inequality in pair $j$ therefore reads
+$w_{j-n}$ except if at least one of the two symbols is wrong.
+\end{proof}
+
+For the second application we use the deterministic rule and
+encoder of~\cite[Theorem 3.3]{gacs01}. The classical input is a
+fixed finite alphabet with a field which, at cell $x$ after
+$s$ steps on a ring of $N$ cells, reads the encoded data bit
+$u_x$ with error at most
+\begin{equation}\label{eb:eq:string}
+              A\rho+s\rho^{c^{\sqrt{\log N}}},\qquad c>1,
+\end{equation}
+under \eqref{eb:eq:G} for sufficiently small $\rho$, with the
+second term zero on $\Z$. Conditioning on less of the past
+gives the finite-window version of the error condition. This
+uses the prepared encoding theorem. It requires no stability
+claim for a probabilistic rule started in a homogeneous state.
+
+\begin{corollary}[Two memory experiments]\label{eb:cor:string}
+For every $\epsilon_0>0$ there is a fixed two-stage drive on a
+chain and $b>1$ such that the following hold for every sufficiently
+large ring and for a fixed neighbourhood of perturbations.
+A local read of any one of $N$ encoded bits at any requested
+period through $\exp(b^{\sqrt{\log N}})$ has error at most
+$\epsilon_0$. For independent fair bits, the mutual information
+with a simultaneous final readout is at least
+$N(1-H_2(\epsilon_0))$ bits if $\epsilon_0<1/2$.
+On the infinite line the error bound holds for all times at
+period ends. Yet no initial entanglement with a reference survives
+even the first stage.
+\end{corollary}
+\begin{proof}
+Use \cref{eb:thm:ca} with $A\rho<\epsilon_0/2$, $s$ twice the
+number of periods and $1<b<c$. The second term in
+\eqref{eb:eq:string} is uniformly small on the stated horizon.
+Given the readout, the message is determined by its error
+vector, of entropy at most $NH_2(\epsilon_0)$ by subadditivity
+and the individual bounds. Here $H_2$ denotes binary entropy.
+The last assertion follows from \eqref{eb:eq:MP}.
+\end{proof}
+
+The same joint condition \eqref{eb:eq:G} also allows the coding
+argument of~\cref{rc:sec:coding}. In particular, using the
+layout there of short folded rings of lengths of order $N^\beta$,
+$0<\beta<1$, the error for a whole message of positive rate
+is at most $\exp(-c_0N^{1-\beta})$ at each chosen time up to
+$\exp(b_0^{\sqrt{\log N}})$ for some $b_0>1$. In the version
+with measurements throughout, a union bound over these times
+also works, with a smaller $c_0$. The statement for a final
+read in an unmeasured evolution concerns a separate experiment
+for each requested time.
+
+\subsection{Stationary order with separable states}\label{eb:sec:stationary}
+
+In two dimensions the same separation occurs without a drive.
+At each site of the square lattice use a qubit. At unit rate read
+the central, north and east spins, writing their majority at the
+centre and returning the two other symbols as read. Use the
+noisy effects and preparations of \cref{eb:sec:spin} with the same
+$h>0$ throughout. Write $E_x^h$ for the channel. Take
+\begin{equation}\label{eb:eq:auto}
+ \mathcal L_0=\sum_x(E_x^h-\id)+\nu\sum_x(\mathcal U_x-\id),
+               \qquad \nu>0 .
+\end{equation}
+Allow each displayed local generator to change in diamond norm
+on a fixed bounded support containing its original support, with
+a bounded number of terms through each site. Additional local
+generators of small norm are allowed. Keep the individual generators
+Lindbladian and time independent. There is no need for translation
+invariance of the changes.
+
+\begin{theorem}[A time-independent example]\label{eb:thm:auto}
+For sufficiently small fixed $h,\nu>0$ there is a neighbourhood
+of \eqref{eb:eq:auto} and a time $\tau<\infty$, both independent
+of volume, with the following properties.
+\begin{enumerate}
+\item For every initial state, at every $t\ge\tau$, the spins
+and any fixed external reference are fully separable, the
+reference counted as one party.
+\item On $\Z^2$ there are two distinct extremal stationary
+states reached with exponential local convergence from the
+two uniform basis preparations. Within either branch there
+is exponential clustering in space and time. In fact every
+stationary state is a mixture of product states.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the second assertion use the uniform relaxation theorem
+of~\cref{pr:sec:models}. Its hypotheses for the asynchronous
+model are a fixed finite local architecture, termwise small
+Lindblad changes from the sharp read-and-write generator and
+sufficient sets satisfying the stated linear-form condition.
+The sufficient offsets are the three pairs among $0,e_1,e_2$,
+for either prescribed symbol. For $\{0,e_2\},\{0,e_1\}$ and
+$\{e_1,e_2\}$ respectively the forms
+$-2x_1+x_2,x_1-2x_2,x_1+x_2$ sum to zero and take values
+at least one on the corresponding nonzero offsets. The last
+pair omits zero. As $h\downarrow0$, $E_x^h$ tends to the sharp
+channel in diamond norm by finite dimensionality. The additional
+terms cost at most $2\nu$ apiece. Thus the hypotheses hold upon
+choosing $h,\nu$ sufficiently small and restricting the changes.
+This proves the assertions about the two branches.
+
+Now keep $h,\nu$ fixed. By \cref{eb:lem:margin} with $a=0$ one can
+choose a sufficiently long but fixed $\tau$ and suitable
+measurement and preparation bases. Use \cref{eb:cor:poisson}
+on the last interval of length $\tau$, treating the changes to
+\eqref{eb:eq:auto} as the $\mathcal D_X$. The support sizes and
+multiplicities are bounded, so shrinking the neighbourhood
+ensures \eqref{eb:eq:norm} with $\delta\le1/8$. This gives the first
+assertion, including on the infinite lattice by the local limit
+above. The mixture conclusion for every stationary state follows
+by applying the result to that state. For an infinite array the
+mixture can use a single probability measure on all the output
+labels, by compactness as above.
+\end{proof}
+
+The two experiments test different information in a single
+evolution. At finite volume the propagator of a bounded generator
+is invertible as a linear map at every finite time, by uniqueness
+of the linear equation also backwards. There is no finite instant
+at which it must erase every off-diagonal matrix. Entanglement
+breaking is a restriction on the states the channel can produce.
+An ordered classical field can remain visible in precisely those
+states.
+\endgroup

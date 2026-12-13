@@ -1,0 +1,983 @@
+\begingroup
+\newcommand{\mi}{\mathbf1}
+\renewcommand{\cD}{\mathcal D}
+\renewcommand{\cU}{\mathcal U}
+\renewcommand{\cH}{\mathcal H}
+\newcommand{\op}[1]{\lVert #1\rVert_\infty}
+\renewcommand{\dd}{\,\mathrm d}
+\newcommand{\tz}{T_0}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\trn}{^{\mathsf T}}
+\section{A sharp time scale near the loss of qubit entanglement}\label{sec:cd}
+
+\subsection{Time to lose a reference}\label{cd:sec:questions}
+
+We ask how long a collection of interacting spins can remain
+entangled with an external system that does not evolve. If
+the answer were controlled by the least noisy individual
+spin, an arbitrarily weak interaction would make little
+difference. A different possibility is that weak interactions
+with many spins could preserve entanglement for a long time
+in a large array. In \cref{sec:et} we give
+a condition on interactions of unbounded size for the time to
+stay bounded as the array grows. Here we determine the scale
+of the delay for bounded interaction size as the coupling
+goes to zero.
+
+Take a finite set $V$ of qubits. On qubit $x$ let $\cU_x$
+replace the spin by $\mi/2$, independently of all others.
+For piecewise continuous Hermitian matrices $H_X$ supported
+on nonempty subsets $X\subseteq V$ of size at most $k$, use
+\begin{equation}\label{cd:model}
+  \dot\rho=\sum_{x\in V}(\cU_x-\id)\rho-i[H(t),\rho],
+  \qquad H(t)=\sum_X H_X(t).
+\end{equation}
+Locality here concerns the number of spins in a term. Their
+spatial positions may be arbitrary. The strength of the given
+interaction is bounded by
+\begin{equation}\label{cd:cost}
+        \sup_{x,s\ge0}\sum_{X\ni x}
+           \int_s^{s+1}\op{H_X(t)}\dd t\le\eps ,
+\end{equation}
+where $x$ ranges over $V$.
+A channel $\Phi$ is entanglement breaking if
+$(\Phi\otimes\id)(\rho)$ is separable between the output and
+the reference for every initial joint state, with any finite
+reference. Write $t_{\rm EB}$ for the first such time for the
+channel starting at zero. Entanglement breaking persists
+under every subsequent evolution on the spins.
+
+\begin{theorem}[Sharp weak-coupling delay]\label{cd:thm:time}
+Let $\tz=\log 3$. For every fixed $k\ge2$ there are constants
+$c_k,C_k,\eps_k>0$ such that for $0<\eps<\eps_k$
+\begin{equation}\label{cd:delay}
+      c_k\eps^{2/k}\le
+        \sup_{V,H}\, t_{\rm EB}-\tz\le C_k\eps^{2/k}
+\end{equation}
+under \eqref{cd:model}--\eqref{cd:cost}. The upper bound holds
+also for the time after which the channel admits a representation
+\begin{equation}\label{cd:product}
+ \Phi(\rho)=\sum_j\Tr\left[\rho\bigotimes_x F_{jx}\right]
+                          \bigotimes_x R_{jx},\qquad
+ F_{jx}\ge0,\quad R_{jx}\ge0,\quad\Tr R_{jx}=1,\qquad
+ \sum_j\bigotimes_x F_{jx}=\mi .
+\end{equation}
+The lower bound holds on every sufficiently long periodic
+chain with
+\begin{equation}\label{cd:chain}
+         H=\frac{\eps}{k}\sum_j Z_j Z_{j+1}\cdots Z_{j+k-1},
+\end{equation}
+where $Z_j$ is Pauli $Z$ at $j$. For $k=1$ there is no delay.
+\end{theorem}
+
+The input in the lower bound can consist of independent Bell
+pairs, one spin and one reference qubit per site. The reduced
+state of the visible chain alone is maximally mixed throughout
+that experiment. Thus the lower bound tests the channel's
+ability to preserve entanglement with a reference. It makes
+no claim of entanglement among the visible spins alone, or
+of useful quantum capacity.
+
+\subsubsection{The single-qubit threshold}
+
+Use the normalized Choi matrix of a channel, formed by
+applying it to the first member of each Bell pair
+$(\ket{00}+\ket{11})/\sqrt2$. Write $J(\Phi)$ for this
+state with the reference indices transposed. A negative
+eigenvalue of $J(\Phi)$ proves that the channel is not
+entanglement breaking, because transposition preserves
+positivity of the reference factor of every product state.
+Conversely a positive combination of product states on the
+individual $2|V|$ qubits of $J$ gives \eqref{cd:product}.
+Indeed for input $\rho$, contraction of $J$ with $\rho$
+on the reference indices gives $2^{-|V|}\Phi(\rho)$ by
+the matrix entries. Trace preservation gives the normalization.
+
+For a single qubit $\cD_t=\cU+e^{-t}(\id-\cU)$, let $F$
+exchange the two factors. With $r=e^{-t}$,
+\begin{equation}\label{cd:single}
+ J(\cD_t)=\frac{1-r}{4}\mi+\frac r2 F
+       =\frac14\left(\mi+\sum_{m=1}^3 r\,\sigma_m\otimes\sigma_m\right).
+\end{equation}
+Here $\sigma_m$ are the three Pauli matrices.
+The eigenvalue on the antisymmetric subspace is
+$(1-3r)/4$, so the channel keeps some entanglement for
+$t<\tz$. At $t=\tz$ the right side is the average of
+$P\otimes P$ over the six Pauli eigenprojections $P$.
+This proves the threshold and, by composition, the claim for
+one-site Hamiltonians because $\cD_t$ commutes with all
+unitary conjugations. It also indicates a difficulty at the
+threshold. The channel is on the boundary of the relevant
+convex set, and the smallest eigenvalue on an array vanishes
+as a high power of $t-\tz$.
+
+
+\subsection{A finite set of products near the threshold}\label{cd:sec:frame}
+
+Fix a time $T>\tz$ with
+\[
+          h^2=1-3e^{-T}\le 3/4,\qquad h>0,
+          \qquad t=1-2h^2.
+\]
+For a Hermitian two-qubit operator write $z=(w,u,v,K)$
+for its Pauli coefficients, so the operator is
+\[
+ \frac14\left(w\mi+\sum_i u_i\sigma_i\otimes\mi+
+ \sum_i v_i\mi\otimes\sigma_i+\sum_{ij} K_{ij}\sigma_i\otimes\sigma_j\right).
+\]
+For $a\in\R^3$ with $|a|\le1$ write
+$P(a)=(\mi+a\cdot\sigma)/2$, which has eigenvalues
+$(1\pm |a|)/2$.
+
+Choose $i,j\in\{1,2,3\}$, signs $p,q=\pm1$ and a binary
+choice $b=0,1$ uniformly and independently. Label by $l$
+the resulting 72 possibilities. In each take the product
+state $A_l=P(a)\otimes P(a')$ where
+\[
+   a=p e_i,\qquad
+   a'=\begin{cases}
+       p e_i& b=0,\\
+       t p e_i+h q\,\ind_{\{i\ne j\}}e_j& b=1.
+   \end{cases}
+\]
+The second length is at most one since $t^2+h^2\le1$.
+Some products are repeated.
+
+\begin{lemma}[One pair of qubits]\label{cd:lem:frame}
+Let $d=(w-\Tr K)/h^2$. Define linear coefficients
+\begin{equation}\label{cd:coordinates}
+ c_l(z)=
+ \begin{cases}
+  6K_{ii}-t d+6p u_i,&b=0,\\
+  d+\ind_{\{i\ne j\}}\dfrac{9q}{h}(v_j-u_j+2p K_{ij}),&b=1 .
+ \end{cases}
+\end{equation}
+Then $\E_l c_l(z) A_l$ is the original operator.
+All $c_l$ equal one on $J(\cD_T)$. If all Pauli coefficients
+have absolute value at most one, then
+\begin{equation}\label{cd:coeffbound}
+  |c_l(z)|\le (40/h)^2,\qquad
+  |c_l(z)|\le 40/h\ \text{ if } w-\Tr K=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The coefficient vector of $A_l$ is $(1,a,a',a(a')\trn)$.
+For fixed $i,j$ average over $p,q$ and sum over $b$. In
+the four entries we obtain respectively
+\begin{align*}
+  &6K_{ii}+(1-t)d,\qquad 6u_i e_i,\\
+  &6u_i e_i+9\ind_{\{i\ne j\}}(v_j-u_j)e_j,\qquad
+  6K_{ii} e_i e_i\trn+18\ind_{\{i\ne j\}}K_{ij}e_i e_j\trn .
+\end{align*}
+Summing over $i,j$ and dividing by 18 gives $z$.
+In \eqref{cd:single} we have $d=1$ and $6K_{ii}-t=1$.
+The maximum absolute coefficient in \eqref{cd:coordinates}
+is bounded by $|d|+36/h$, which proves \eqref{cd:coeffbound}.
+\end{proof}
+
+The combination $w-\Tr K$ is four times the expectation on
+the singlet. The distinction in \eqref{cd:coeffbound} will allow
+us to pay only $40/h$ for each interaction incident on a spin.
+A single interaction makes the normal component vanish. With
+two or more, the general bound suffices.
+
+\subsection{An estimate independent of volume}\label{cd:sec:upper}
+
+We first recall a finite positivity argument and include the
+proof to specify its constants. Each possible insertion $i$
+has a nonempty set $F_i$ of affected spins. For a set $A$
+of insertions let $F(A)$ be the union of their supports.
+
+For real weights with the factorization and bounds of
+\eqref{eb:eq:adm}, the positivity of their sum follows directly
+from \cref{eb:lem:delete} when
+$\max_x\sum_{i:x\in F_i}2^{|F_i|} b_i\le1/8$.
+Here the marks in that lemma will be Hamiltonian insertions.
+
+\begin{theorem}[A criterion at a given time]\label{cd:thm:upper}
+For $0<h=\sqrt{1-3e^{-T}}\le\sqrt{3}/2$ the channel
+at time $T$ has the form \eqref{cd:product} provided that
+\begin{equation}\label{cd:criterion}
+    \max_x\sum_{X\ni x}(640/h)^{|X|}
+             \int_0^T \op{H_X(s)}\dd s\le 1/8.
+\end{equation}
+One-site Hamiltonians can be omitted from this condition.
+\end{theorem}
+\begin{proof}
+Use the interaction picture of the one-site terms. This changes
+neither the depolarization nor the remaining supports and norms.
+On each support $X$, expand $H_X$ in Pauli strings. There are
+at most $4^{|X|}$ coefficients each bounded by $\op{H_X}$ by
+normalized trace against a unitary. Drop identities from the
+support of each string and omit the scalar string. For a single
+Pauli matrix $P$, denote left and right multiplication by $L_P$
+and $R_P$. Use the two Hermiticity-preserving maps
+\[
+          A_P=(L_P+R_P)/2,\qquad B_P=(L_P-R_P)/(2i).
+\]
+Each takes the Pauli basis including the identity into a
+partial signed permutation with zero diagonal. Indeed $A_P$
+interchanges $\mi,P$ and kills the other two matrices, whereas
+$B_P$ interchanges the other two up to signs and kills $\mi,P$.
+A commutator times $-i$ on $m$ nonidentity factors expands as
+a sum of products of these maps with an odd number of $B$'s,
+each with coefficient $\pm2$. Their absolute sum is $2^m$.
+
+Subdivide time into short intervals. In each first apply the exact
+independent depolarization for the length of the interval. Next
+apply in succession $\id+a_i M_i$ for all the product terms
+just described, where $a_i$ is the integral of the corresponding
+signed coefficient over the interval and $M_i$ the product map.
+There is a separate insertion label for each such factor.
+This approximation need not give a channel at intermediate steps.
+For a fixed finite system it converges to the exact evolution.
+Indeed on an interval the approximation and the integral
+equation agree through first order. If $b$ bounds the sum
+of the integrated norms in that interval, terms of order two
+and higher in either have norm at most $b^2 e^b$ by the
+power series and the ordered integrals. Take $b$ to include
+the depolarizing terms. The sum of the $b$'s is bounded and
+the maximum tends to zero. Telescoping products, bounded in
+norm by the exponential of the sum, proves convergence.
+
+Start each line at $F/2$ and apply all maps to its first
+qubit. This computes the transposed Choi matrix. In the
+expansion by sets of insertions $A$, the contribution is
+$\prod_{i\in A} a_i$ times a product of local two-qubit
+operators $z_x(A)$ expressed in Pauli coordinates. The
+identity coordinate and the three matching Pauli coordinates
+of $F/2$ equal one, with all other entries zero. Depolarization
+scales nonidentity output rows, and each insertion is a
+partial signed permutation of those four rows including
+the identity. All entries therefore have absolute value
+at most one. If no insertion meets spin $x$, the final
+operator there is $J(\cD_T)$. If exactly one meets $x$,
+the four matching coordinates are zero, including the mass.
+Applying \cref{cd:lem:frame}, for any choice of labels $l_x$,
+the contribution
+\[
+ w(A)=\left(\prod_{i\in A}a_i\right)
+                 \prod_x c_{l_x}(z_x(A))
+\]
+has the factorization of \eqref{eb:eq:adm}, with
+$b_i=|a_i|(40/h)^{|F_i|}$. Its empty term equals one.
+For a term on $X$, summing the inflated costs
+$2^{|F_i|}b_i$ is bounded by
+$4^{|X|}2^{|X|}(80/h)^{|X|}\int_0^T\op{H_X(s)}\dd s$.
+Thus \eqref{cd:criterion} suffices for positivity of every
+coefficient after summing. The uniform average of these
+coefficients against $\bigotimes_x A_{l_x}$ gives the full
+matrix. The coefficients sum to one with these averaging
+weights by trace preservation, since each inserted product
+contains a $B_P$. A finite convex hull is closed, giving
+the conclusion also in the limit.
+\end{proof}
+
+Take $T=\tz+\tau$ with $\tau>0$ small. We have
+$h^2=1-e^{-\tau}\ge\tau/2$, and $2T\le3$. On every interval of
+length between $T$ and $2T$, the squared parameter is at least
+$\tau/2$ and at most $3/4$ for small $\tau$, since
+$1-3e^{-2\tz}=2/3$. The integrated cost on that interval is
+at most $3\eps$ per spin before the exponential weight.
+Thus \eqref{cd:criterion} holds for $\tau=C_k\eps^{2/k}$ with
+$C_k$ sufficiently large and $\eps$ sufficiently small.
+Every time greater than or equal to $T$ can be partitioned
+into intervals of lengths in $[T,2T]$. Composing two channels
+of the form \eqref{cd:product} preserves that form, with input
+effects from the first and prepared states from the second,
+and the conditional transition probabilities absorbed in the
+weights. This proves both upper bounds in \cref{cd:thm:time}.
+
+\subsection{Two overlapping interactions on a chain}\label{cd:sec:lower}
+
+Set $\lambda=\eps/k$, let $l=k-1\ge1$, and consider the
+interval $I=[-l,l]$ of $2k-1$ sites in \eqref{cd:chain}.
+Take the ring length at least $6k$. Prepare a Bell pair
+at each site as in \cref{cd:sec:questions}. Let $J_I(T,\lambda)$
+be the partial transpose on the reference side of the reduced
+state on these $2k-1$ pairs.
+
+This matrix is independent of the remaining length of the
+ring. In fact
+\[
+  \cU-\id=\tfrac14\sum_{P=X,Y,Z}(P\,\cdot\,P-\id)
+\]
+can be implemented by independent Poisson jumps. For fixed
+times and Pauli labels move all jumps to the end of the
+evolution. Between jumps the Hamiltonian terms only change
+sign. Since all $Z$ strings commute, the resulting unitary
+is a product of rotations about those same strings followed
+by the Pauli jumps. All rotations missing $I$ disappear
+under the partial trace, as do final jumps outside $I$.
+Thus one can simply use the finite union of all interaction
+supports meeting $I$. Moreover the reduced states for intervals
+at mutual distance greater than $2(k-1)$ are independent
+products, since the required sites and Poisson processes are
+then disjoint. This argument applies before transposing any
+indices. It establishes the locality of the calculation
+without assuming an exact light cone for general Hamiltonians.
+
+\subsubsection{The relevant matrix entries}
+
+On one pair use the two orthogonal vectors
+\[
+       S=(\ket{01}-\ket{10})/\sqrt2,\qquad
+       D=(\ket{01}+\ket{10})/\sqrt2.
+\]
+On $I$ take $U=S^{\otimes(2l+1)}$ and let $V$ have $S$ at
+zero and $D$ elsewhere. We will test the matrix on just
+these two vectors. Denote its three entries by
+$J_{UU},J_{UV},J_{VV}$.
+
+Consider the ordered expansion of $J_I$ in $\lambda$ around
+independent depolarization. Each commutator acts by either
+left or right multiplication by its string, with coefficient
+$-i$ or $i$, respectively. In either case the remaining
+matrix element is a product of local entries, one for each
+site. For times in a compact interval the expansion has
+uniformly bounded remainder after any fixed number of terms,
+by the exponential series on the finite set just identified.
+
+For a single insertion at $s\in[0,T]$ put
+$u=e^{-s}$, $v=e^{-(T-s)}$, $r=uv$. With $L,R$ denoting
+left and right multiplication by $Z$ on the output,
+the $S,D$ entries, in this order, are
+\begin{equation}\label{cd:outer}
+     L_{SD}(s)=\frac{v-u+2r}{4},\qquad
+     R_{SD}(s)=\frac{v-u-2r}{4}.
+\end{equation}
+The two diagonal entries in both cases are zero.
+Indeed the operator for $L$ is
+\[
+ \frac14\big(v Z\otimes\mi+u\mi\otimes Z
+                +ir(Y\otimes X-X\otimes Y)\big),
+\]
+and the one for $R$ is its adjoint. For two insertions
+separated by time $d$ put $g=e^{-d}$. The $S,S$ entries are
+\begin{equation}\label{cd:middle}
+       M_{LL}=M_{RR}=\frac{g-r/g-2r}{4},\qquad
+       M_{LR}=M_{RL}=\frac{g-r/g+2r}{4}.
+\end{equation}
+For instance the coefficients of
+$\mi\otimes\mi,Z\otimes Z,X\otimes X,Y\otimes Y$ are
+$g,r/g,r,r$ for $LL$ and $g,r/g,-r,-r$ for $LR$.
+In the singlet all three correlations are $-1$.
+Without insertions the $S,S$ entry is $(1-3r)/4$ and
+the $S,D$ entry is zero.
+
+\begin{lemma}[A nonzero second-order matrix element]\label{cd:lem:nonzero}
+At time $T=\tz$ the coefficient $B_k$ of $\lambda^2$ in
+$J_{UV}$ has sign $(-1)^{k-1}$ and is nonzero.
+\end{lemma}
+\begin{proof}
+The $2l$ exterior sites of $I$ each need at least one insertion
+for a nonzero $S,D$ entry. The central site needs at least
+two, since its $S,S$ entry vanishes both with no insertion
+and with one. Thus the two interactions of size $k$ must
+use all their incidences in $I$. Both contain zero. To
+reach the two extreme sites they must be exactly $[-l,0]$
+and $[0,l]$. Assign them insertion times $s,t$, respectively.
+Both temporal orders occur, so we integrate over the whole
+square $[0,\tz]^2$, with no factor of two.
+
+At $T=\tz$ use
+\[
+        f(s)=\frac{e^{-s}-e^{-(T-s)}+2/3}{4}.
+\]
+This function is strictly decreasing from $1/3$ to zero.
+By \eqref{cd:outer}, $L_{SD}(s)=f(T-s)$ and
+$R_{SD}(s)=-f(s)$. With $d=|s-t|$, \eqref{cd:middle} gives
+$M_{LL}=-f(T-d)$ and $M_{LR}=f(d)$.
+The commutator signs give an additional minus for $LL,RR$
+and a plus for $LR,RL$. Reflecting both times in the $LL$
+term and the time belonging to $L$ in each mixed term gives
+\begin{equation}\label{cd:integral}
+  B_k=2\int_0^T\int_0^T f(s)^l f(t)^l
+       \left[f(T-|s-t|)+(-1)^l f(|s+t-T|)\right]\dd s\dd t .
+\end{equation}
+For interior points of the square,
+$T-|s-t|>|s+t-T|$. Hence when $l$ is odd the bracket is
+strictly negative, and when $l$ is even it is strictly
+positive. This proves the claim.
+\end{proof}
+
+\subsubsection{The scale of the delay}
+
+Write $z=\lambda^{1/k}$ and let $T=\tz+c z^2$,
+with $c\ge0$. Put $m=2k-1$. The following limit exists
+entrywise and is continuous in $c$ near zero,
+\begin{equation}\label{cd:rescale}
+    M(c)=\lim_{z\downarrow0}
+      \begin{pmatrix}
+       z^{-2m} J_{UU}&z^{-(m+1)} J_{UV}\\
+       z^{-(m+1)} J_{VU}&z^{-2} J_{VV}
+      \end{pmatrix}.
+\end{equation}
+To see this, count $a$ singlets in the row vector and $b$
+in the column vector. An unhit $S,D$ entry vanishes and
+an unhit $S,S$ entry supplies
+$(1-e^{-c z^2})/4$. If there are $p$ unhit $S,S$ sites,
+a nonzero term with $j$ insertions must satisfy
+\begin{equation}\label{cd:inc}
+               kj+2p\ge a+b .
+\end{equation}
+Indeed a hit $S,S$ site needs at least two incidences.
+The factor $z^{kj}$ comes from the interaction and $z^{2p}$
+from the unhit pairs. After division by $z^{a+b}$ all
+powers are nonnegative. The ordered integrals of the remaining
+entries are continuous in $T$ by scaling their times to the
+unit interval. The unhit factors divided by $z^2$ converge to
+$c/4$. It is enough to keep terms through order four, since
+$5k>2m$. This proves \eqref{cd:rescale}.
+
+At $c=0$ the lower right entry of $M$ is zero. Its unperturbed
+singlet factor vanishes, one insertion cannot contribute, and
+two or more cost $z^{2k}=o(z^2)$. In the upper right entry
+$m+1=2k$ and \cref{cd:lem:nonzero} gives $M_{UV}(0)=B_k$.
+Therefore $\det M(0)=-B_k^2<0$. Fix a small $c>0$ for which
+the determinant is still strictly negative. The finite-$z$
+matrices have negative determinant for all sufficiently
+small $z$. This test is a congruence on a two-dimensional
+compression, so $J_I$ has a negative eigenvalue. In particular
+the lower bound in \cref{cd:thm:time} holds with a constant
+$c k^{-2/k}$. All these constants are independent of the
+ring length.
+
+
+\subsection{How much entanglement remains?}\label{cd:sec:amount}
+
+A negative eigenvalue proves that some entanglement survives,
+but it may be very small. We next quantify the largest amount
+that can remain per spin. Use the logarithmic negativity
+\cite{vw}, with natural logarithms. For a bipartite state $\rho$
+this is $\log\norm{\rho^\Gamma}_1$, with transposition on
+either side. The trace norm is unchanged by a full transpose.
+Let $\Theta$ denote transposition on the output and $\Phi_T$
+the evolution up to $T$. Define
+\[
+    \mathcal N_k(\eps,T)=\sup_{V,H,\rho}
+     \frac{1}{|V|}\log
+      \norm{\big((\Theta\circ\Phi_T)\otimes\id\big)(\rho)}_1,
+\]
+with \eqref{cd:model}--\eqref{cd:cost}, nonempty $V$, and arbitrary
+initial states of the array and a finite reference. We can
+also take the supremum over Bell inputs only, or take the
+larger quantity with the diamond norm of $\Theta\circ\Phi_T$.
+In the latter the trace-norm test on the input can use
+an arbitrary matrix of trace norm one, including a reference.
+
+\begin{theorem}[Entanglement per spin]\label{cd:thm:amount}
+For fixed $k\ge2$ write $j_k=\lfloor(k-1)/2\rfloor$.
+Uniformly for sufficiently small $\eps>0$ and
+$0\le\tau\le b_k\eps^{2/k}$ with a sufficiently small
+constant $b_k>0$, all three quantities just defined satisfy
+\begin{equation}\label{cd:amount}
+ \mathcal N_k(\eps,\tz+\tau)\asymp_k
+ \begin{cases}
+   \displaystyle\frac{\eps^4}{\eps^2+\tau}, &k=2,\\[6pt]
+   \displaystyle\frac{\eps^2}{\eps+\tau^{j_k}}, &k\ge3 .
+ \end{cases}
+\end{equation}
+Here $\asymp_k$ means upper and lower bounds by positive
+constant multiples depending only on $k$. For $k=2$ the lower
+bound holds on the chain \eqref{cd:chain}. For $k\ge3$ it can be
+obtained on disjoint sets of $k$ sites with a single pulse
+in each set.
+\end{theorem}
+
+In particular at time $\tz$ the two orders are $\eps^2$ and
+$\eps$, respectively. At a small fixed positive fraction of
+the delay scale they become $\eps^3$ for $k=2$,
+$\eps^{1+1/k}$ for odd $k\ge3$, and $\eps^{1+2/k}$ for even
+$k\ge4$. The two-body case will require a separate argument.
+It depends on a correlation of two interaction times, even
+if all the Hamiltonian terms commute.
+
+\subsubsection{Lower bounds}
+
+Write $\alpha=(1+e^{-T})/4$ and $\beta=(1-3e^{-T})/4$,
+the respective triplet and singlet eigenvalues in
+\eqref{cd:single}. We take $T=\tz+\tau$, so $\alpha$ stays
+bounded below and $\beta\asymp\tau$ for $\tau>0$ small.
+If a two-dimensional compression has negative determinant
+of magnitude $u$ and operator norm at most $v$, the full
+matrix has an eigenvalue at most $-u/v$, by the product
+of the two eigenvalues and the variational principle. For
+a Hermitian trace-one matrix this gives trace norm at least
+$1+2u/v$.
+
+For nearest-neighbour Ising interactions take $I$ of length
+three as above. Its outer sites are not neighbours, so one
+term cannot change all the required entries for $J_{UV}$.
+The coefficient of order two stays bounded away from zero
+by \cref{cd:lem:nonzero} and continuity. Since a single
+insertion has zero diagonal and two insertions can hit all
+three singlets twice only with at least six incidences, we
+obtain
+\[
+ |J_{UV}|\asymp\eps^2,\quad
+ |J_{UU}|=O(\tau^3+\eps^2\tau+\eps^3),\quad
+ |J_{VV}|=O(\tau+\eps^2).
+\]
+Thus for $\tau\le b_2\eps$ the determinant is at most
+$-c\eps^4$ for some $c>0$, after reducing $b_2$ and the
+allowed $\eps$. The norm is $O(\tau+\eps^2)$. Use a positive
+density of these intervals with the separation specified in
+\cref{cd:sec:lower}. The logarithmic negativity adds on products
+and cannot increase on taking a partial trace, since the
+partial trace is contractive on Hermitian matrices and
+commutes with the indicated transposition.
+
+For $k\ge3$ put $b=j_k\ge1$ and $a=k-b>b$. On a set of
+$k$ sites use complementary vectors with $a,b$ singlets,
+respectively, and $D$ at all remaining sites. Take
+$H(s)=\eps Z^{\otimes k}$ on a fixed nonempty interval
+inside $(0,\tz/2)$ and zero elsewhere. The first-order
+off-diagonal term is the integral times $-i\eps$ of
+\[
+           L_{SD}(s)^a R_{SD}(s)^b-
+           R_{SD}(s)^a L_{SD}(s)^b .
+\]
+At $T=\tz$ it is of constant nonzero sign inside this
+interval before multiplication by $-i\eps$, since the two
+absolute values in \eqref{cd:outer} are unequal. The resulting
+entry has magnitude of order $\eps$. The diagonal entries
+are $\beta^a\alpha^b+O(\eps^2)$ and
+$\alpha^a\beta^b+O(\eps^2)$. For $\tau\le b_k\eps^{2/k}$
+the determinant is at most $-c_k'\eps^2$ for some $c_k'>0$
+if $b_k$ is sufficiently small. The norm is
+$O_k(\eps+\tau^b)$, which gives the other lower bound.
+
+\subsection{Controlling the norm on large arrays}\label{cd:sec:norm}
+
+For the upper bounds write $\sigma=J(\cD_T)$, and
+$\sigma_A=\bigotimes_{x\in A}\sigma$. All products of
+operators on disjoint sets below mean tensor products.
+Constants denoted by $C$ may increase and depend on $k$.
+We work at $\tz\le T\le\tz+1/4$.
+
+\subsubsection{A positive comparison}
+
+Consider a family of matrices on subsets $U\subseteq V$,
+with the following representation by matrices $W_j(A)$
+on nonempty subsets, indexed also by an order $j\ge1$.
+\begin{equation}\label{cd:partition}
+ J_U = \sum_{\mathcal L}
+       \sigma_{U\setminus \cup_{\mathcal L} A}
+              \bigotimes_{(A,j)\in\mathcal L} W_j(A).
+\end{equation}
+The sum includes the empty family and all unordered
+families with disjoint sets $A\subseteq U$. Here and
+below the notation $\cup_{\mathcal L} A$ means the
+union over the family. Assume absolute convergence.
+For the evolution take $J_U$ from the terms whose supports
+are contained in $U$. This restriction of the Hamiltonian
+differs in general from taking a reduced state of the
+evolved array as in \cref{cd:sec:lower}.
+
+\begin{lemma}[Comparison in diamond norm]\label{cd:lem:diamond}
+Suppose $\Tr_{\rm out} W_j(A)=0$. Suppose also that a
+second family $P_U$ of the form \eqref{cd:partition} with
+weights $\widetilde W_j(A)$ is positive semidefinite on
+every subset. Let $R_j(A)=W_j(A)-\widetilde W_j(A)$ and
+\[
+           \eta=\max_x\sum_{A\ni x,j}2^{|A|}\norm{R_j(A)}_1.
+\]
+If $J_V=J(\Phi)$, then
+$\norm{\Theta\circ\Phi}_\diamond\le e^{2|V|\eta}$.
+\end{lemma}
+\begin{proof}
+A matrix $B$ on $m$ pairs specifies a map by using
+its full transpose as ordinary normalized Choi matrix.
+Its diamond norm is at most $2^m\norm{B}_1$. Indeed a
+rank-one Choi term gives a map $X\mapsto L X R^*$, where
+the two vectors of that term reshape into $L,R$ with a
+factor $2^{m/2}$. Bound the operator norms by the
+Hilbert--Schmidt norms and sum a singular value decomposition.
+If $B\ge0$ the stronger bound
+$2^m\op{\Tr_{\rm out} B}$ holds, since the map is completely
+positive and the norm squared of the dilation operator is
+this quantity. Explicitly, use the eigenvectors to obtain
+Kraus matrices $L_j$, stack them into one operator, and
+take a partial trace after applying it on both sides. The
+partial trace is contractive in trace norm by duality with
+insertion of the identity. Both proofs allow arbitrary
+ancillas. Diamond norms are submultiplicative for products
+by applying the maps one at a time.
+
+In the output trace of $P_U$, every nonempty factor
+$\widetilde W_j(A)$ has the trace of $-R_j(A)$ over the
+output, while $\Tr_{\rm out}\sigma=\mi/2$. Consequently
+\[
+  2^{|U|}\op{\Tr_{\rm out} P_U}\le
+  \prod_{A\subseteq U,j}\left(1+2^{|A|}\norm{R_j(A)}_1\right)
+                                \le e^{|U|\eta},
+\]
+where products over $A$ use nonempty sets. For $J_V$,
+expand $W=\widetilde W+R$ and first fix the disjoint
+family of residual factors. Summing the other factors
+gives $P$ on the complement. Apply the positive bound on
+that complement, the general bound to the residual factors
+and repeat the same product estimate. The full transpose
+of $J_V$ is the ordinary Choi matrix of $\Theta\circ\Phi$,
+which proves the result.
+\end{proof}
+
+\subsubsection{The connected terms of the evolution}
+
+Expand in nonidentity Pauli products as above, collecting
+one-site terms into an interaction picture before expanding
+the remaining terms again. This preserves tracelessness
+on each spin of a Pauli product. Write $e$ for a support
+with assigned Pauli directions, $h_e$ for the corresponding
+real coefficient, and set $a_e=\int_0^T |h_e(s)|\dd s$.
+The support, also denoted by $e$ when unambiguous, has size
+from 2 through $k$ and
+$\max_x\sum_{e\ni x}a_e\le C\eps$.
+Unitary factors on individual outputs have no effect on
+the norm being estimated.
+
+In the expansion in time-ordered commutators, connect two
+insertions if their supports meet. Group by the connected
+components of this graph. A single component with $j$
+insertions and union $A$ supplies $W_j(A)$. Components on
+disjoint sets factor, since summation over temporal
+interleavings gives the product of the integrals, which
+proves \eqref{cd:partition}. Each $W_j(A)$ has zero partial
+trace over the outputs by the last commutator. We have
+\begin{equation}\label{cd:tree}
+       \max_x\sum_{A\ni x}2^{|A|}\norm{W_j(A)}_1
+                                          \le (C\eps)^j .
+\end{equation}
+Indeed, for a fixed list of $j$ insertions the matrix part
+has trace norm at most $C^j$. One may start with the product
+of $F/2$ on at most $kj$ pairs, of trace norm $2^{|A|}$,
+and charge two for each commutator. Sum over lists and
+integrate over the time cube divided by $j!$, ordering the
+chosen insertions inside the integrand. To bound connected
+lists whose union contains $x$, select a root containing
+$x$ and a spanning tree toward it. There are at most $j^j$
+choices by specifying a root and a parent for each other
+index. Successively summing each child costs at most
+$k\max_y\sum_{e\ni y}a_e$, and the root costs at most the
+same. Since $j^j/j!\le e^j$, this proves \eqref{cd:tree}.
+
+Taking $P_U=\sigma_U$ in \cref{cd:lem:diamond} already gives a
+bound $C\eps$ on the logarithm per spin. To go further we
+retain some interactions in the positive comparison.
+
+
+\subsubsection{A sum of amplitudes}
+
+Choose matrices $Y_d(A)$ on sets of bounded size, of degree
+$d=1$ or 2. They may depend on independent random variables
+attached to the sites of $A$. With a sum over disjoint
+families as in \eqref{cd:partition}, set
+\begin{equation}\label{cd:amplitude}
+     L_U=\sum_{\mathcal L}
+       \mi_{U\setminus \cup_{\mathcal L} A}
+                   \bigotimes_{(A,d)\in\mathcal L}Y_d(A),
+       \qquad P_U=\E L_U\sigma_U L_U^* .
+\end{equation}
+Expand the two copies of $L_U$ and draw edges between
+intersecting supports. Only opposite sides can intersect.
+Group each connected component by the union of its sets
+and the sum of its degrees. Since disjoint sets use independent
+variables, this gives precisely a family $\widetilde W$ as
+in \eqref{cd:partition}.
+
+Let $p_d(A)$ bound $\norm{Y_d(A)\sigma_A^{1/2}}_2$ for
+every realization, with $\norm{\cdot}_2$ the Hilbert--Schmidt
+norm. Before taking the expectation the trace norm of a
+component is at most the product of these bounds. Indeed
+split $\sigma$ into two square roots, use Cauchy--Schwarz
+for the product in trace norm, and factor each side on
+its disjoint sets. Thus if
+$\max_x\sum_{d,A\ni x} p_d(A)\le p$, the sum of the
+$2^{|A|}$-weighted norms through any site from connected
+components with $N$ matrices is at most $(Cp)^N$. This is
+the tree count of \eqref{cd:tree} with two choices of side.
+Here a family with sides distinguished can be ordered in
+$N!$ ways, so the same factorial division applies. In this
+estimate $N$ counts matrices, which may be fewer than the
+total degree.
+
+\subsubsection{A first-order comparison}
+
+Use the orthonormal basis consisting of $S$ and the three
+triplets $D_P=(P\otimes\mi)S$ for $P=X,Y,Z$. In particular
+$D_Z=D$. A matrix block is specified by the singlet sites
+of the row and of the column. For a first-order term on
+$e$ these sets are disjoint in every nonzero block by the
+one-insertion calculation. On the triplet space the
+triplet-to-triplet parts of $L$ and $R$ agree. Indeed
+their difference before the last depolarization is a
+commutator with $F$ and has only off-diagonal blocks
+between the two eigenspaces of $F$. Its partial trace over
+the output is zero, so the last depolarization only
+multiplies the difference by a scalar. At the other sites
+\eqref{cd:outer} holds with $D_P$ in place of $D$, with
+$L,R$ exchanged for the reverse entry. The other two
+triplet directions give zero, by
+$\langle S|(P Q\otimes\mi)|S\rangle=\Tr(PQ)/2$.
+In particular a block with \emph{equal} numbers of row
+and column singlets cancels between the two commutator
+terms. This uses the equal depolarization rates.
+
+Consequently the smaller singlet count is at most $j_k$.
+Split $W_1(A)=B+B^*$ by retaining in $B$ the blocks with
+fewer singlets in the column. Choose $Y_1(A)$ so that
+$Y_1(A)\sigma_A=B$, dividing each such column by its
+eigenvalue and setting other columns to zero. With
+$a(A)=\sum_{e:\,\supp e=A} a_e$, for $\tau>0$ small,
+\begin{equation}\label{cd:firstcost}
+       \norm{Y_1(A)\sigma_A^{1/2}}_2\le
+                  C a(A) \tau^{-j_k/2}.
+\end{equation}
+In fact $\sigma_A$ has eigenvalue
+$\beta^b\alpha^{|A|-b}$ in a column with $b$ singlets
+and the dimension is bounded in terms of $k$. For $k=2$
+the column has no singlets. In this case even
+$\op{Y_1(A)}\le C a(A)$, including at $\tau=0$.
+
+Use just these deterministic matrices in \eqref{cd:amplitude}.
+They match $W_1$ exactly. For $k\ge3$ with
+$\tau^{j_k}\ge\eps$, \eqref{cd:firstcost} gives
+$p\le C\eps\tau^{-j_k/2}\le C\sqrt\eps$. Thus the
+sum of components with at least two matrices is bounded
+through each site by $C\eps^2/\tau^{j_k}$. For the target,
+\eqref{cd:tree} gives a bound $C\eps^2$ from order two up.
+Apply \cref{cd:lem:diamond}, using the elementary $C\eps$
+estimate when $\tau^{j_k}<\eps$. This proves the upper
+bound of \cref{cd:thm:amount} for $k\ge3$.
+
+For $k=2$ this reasoning gives a bound $C\eps^2$ at all
+the times in question. It proves the desired result when
+$\tau\le\eps^2$. For larger $\tau$ we need to match parts
+of the second-order term.
+
+\subsection{Why the two-body case has a second scale}\label{cd:sec:pairs}
+
+Assume $k=2$, $\eps^2\le\tau\le\eps$, and use the
+first-order matrices just constructed. Their rows with two
+singlets can only come from columns with two triplets.
+We will add a mean-zero random matrix to these rows, and
+check its second moment. The purpose is to reproduce the
+blocks of $W_2$ with at least two singlets on \emph{both}
+sides. Call these the high blocks. All remaining blocks
+can be treated by dividing columns with at most one
+singlet, at a smaller cost.
+
+For this calculation put $t_*=\tz$ and $r_*=1/3$. Relabel
+all interaction times by $s\in[0,t_*]$ via the linear
+map to $[0,T]$, absorbing its Jacobian in the functions
+$h_e(s)$, so the $a_e$ do not change. In comparisons with
+the threshold use these same functions on $[0,t_*]$.
+Replacing free depolarization factors at actual times by
+their values at threshold changes the matrix per unit of
+first- or second-order integrand by $O(\tau)$. This follows
+directly from the exponential on the bounded time interval
+and needs no regularity of the rescaled functions. The
+same assertion holds for $Y_1$ because the only inverse
+uses $\alpha^2$, bounded away from zero.
+
+\subsubsection{A covariance of two times}
+
+Define the real function
+\[
+         g(s)=\frac{e^{-s}-e^{-(t_*-s)}}{2r_*},
+         \qquad 0\le s\le t_* .
+\]
+Take a process $X(s)=(-1)^{N(s)}$ where $N$ is Poisson of
+rate $1/2$, starting at zero, conditioned on $N(t_*)$ odd.
+Then
+\begin{equation}\label{cd:telegraph}
+  \E X(s)=g(s),\qquad \E X(s)X(t)=g(|s-t|).
+\end{equation}
+Indeed the unconditioned sign on any interval of length
+$u$ has mean $e^{-u}$ by the Poisson series. Multiply
+that sign by the indicator $(1-X(t_*))/2$ and use
+independent increments on the complement. Division by
+$(1-e^{-t_*})/2=r_*$ gives both identities.
+
+Take an independent copy for each site and Pauli direction.
+For an edge $e=(xP,yQ)$ put
+\[
+ Z_e(s)=g(s)+
+       \frac{X_{xP}(s)-g(s)+X_{yQ}(s)-g(s)}{\sqrt{2}} .
+\]
+These variables are uniformly bounded. With $d=|s-t|$ they
+have product mean $g(d)$ for an identical edge and directions,
+and $[g(d)+g(s)g(t)]/2$ for two edges sharing exactly one
+site with the same direction there.
+
+To the deterministic $Y_1(\{x,y\})$ add, for each assignment
+of directions, the integral
+\begin{equation}\label{cd:randomamp}
+       \int_0^{t_*} i h_e(s)(Z_e(s)-g(s))
+                      \ket{SS}\bra{D_P D_Q}\dd s .
+\end{equation}
+Its mean is zero and the bound $\op{Y_1(A)}\le C a(A)$
+still holds. At threshold this replaces the coefficient
+$i g(s)$ in the first-order amplitude by $i Z_e(s)$
+per unit of $h_e(s)\dd s$. Indeed in \eqref{cd:outer}
+$L_{SD}=a_s=r_*(1-g(s))/2$ and
+$R_{SD}=-b_s=-r_*(1+g(s))/2$.
+The $SS,D_P D_Q$ matrix element of the commutator is
+$-i(a_s^2-b_s^2)=i r_*^2 g(s)$ and its column eigenvalue
+is $r_*^2$.
+
+\begin{lemma}[Second-order matching]\label{cd:lem:match}
+With just these random first-order matrices in
+\eqref{cd:amplitude}, the high blocks of
+$W_2(A)-\widetilde W_2(A)$ have trace norm at most
+$C\tau b(A)$, where
+\[
+         b(A)=\sum_{\substack{e\cap e'\ne\varnothing\\
+                     e\cup e'=A}}a_e a_{e'} .
+\]
+\end{lemma}
+\begin{proof}
+By the time comparison it suffices to prove equality at
+threshold. Two intersecting edges have union of size two
+or three. At second order every exterior site touched only
+once cannot be a singlet on both sides. In a high block all
+four incidences must supply the four required singlet
+indices. Thus any site hit twice is a singlet on both
+sides. If the directions there differ its contribution
+vanishes. Indeed the singlet matrix element of the two
+insertions is a rotationally invariant bilinear form on the
+two Pauli directions, hence proportional to their dot product.
+Equivalently conjugate both qubits by the first Pauli,
+which preserves the singlet projector and reverses the sign
+of the orthogonal second Pauli. For the amplitudes, a
+nonzero high block from $Y_1(e)\sigma_A Y_1(e')^*$ also
+requires equality of directions on the shared site by
+orthogonality of the triplets.
+
+For two copies of the same edge with identical directions
+take the $SS,SS$ block. At $d=|s-t|$, with $f$ from
+\cref{cd:lem:nonzero}, the ordered pair of commutators gives
+\[
+       2\big(f(d)^2-f(t_*-d)^2\big)=2r_*^2 g(d)
+\]
+by \eqref{cd:middle}. The integrand with its two identical
+coefficient functions is symmetric, so integration on
+the ordered triangle is half integration on the square.
+The amplitude product on the square gives
+$r_*^2\E Z_e(s)Z_e(t)=r_*^2 g(d)$ as required.
+
+For distinct edges sharing a site the only possible high
+block has the two singlets of one edge in the row and those
+of the other in the column, or is its adjoint. For the
+triplets on the exterior sites use the directions of their
+edges. For times $s,t$ on the row and column edges the two
+orders give the square once. Equations \eqref{cd:outer} and
+\eqref{cd:middle} yield
+\begin{align}
+  &-f(t_*-d)(a_s b_t+b_s a_t)+ f(d)(a_s a_t+b_s b_t)
+       \nonumber\\
+  &\hspace{30mm}=\tfrac12 r_*^3\left(g(d)+g(s)g(t)\right).
+                                                  \label{cd:shared}
+\end{align}
+This is $r_*^3\E Z_e(s)Z_{e'}(t)$, including the
+eigenvalue on the three triplets. The equality for all
+high blocks follows. The time comparison gives the stated
+norm bound since the dimension on at most three pairs is
+fixed.
+\end{proof}
+
+
+\subsubsection{Completing the norm bound}
+
+Let $R$ be the difference of the second-order matrices for a
+connected support $A$ after the random first-order choice
+\eqref{cd:randomamp}. Its trace norm is at most $C b(A)$ by the
+integrated estimates for two commutators and for two first-order
+amplitudes. Remove its high blocks, leaving a Hermitian matrix
+$B+B^*$. Choose $B$ by retaining blocks with fewer column
+singlets than row singlets and half the blocks with equal
+counts. Every column used has at most one singlet. Define
+the deterministic amplitude $Y_2(A)$ by
+$Y_2(A)\sigma_A=B$. Then
+\[
+  \norm{Y_2(A)\sigma_A}_1\le C b(A),\qquad
+  \norm{Y_2(A)\sigma_A^{1/2}}_2\le C b(A)/\sqrt\tau .
+\]
+This changes the second-order matrix by exactly $B+B^*$.
+Since $\max_x\sum_{A\ni x} b(A)\le C\eps^2$, the residual
+weights of degree two through any site now cost at most
+$C\tau\eps^2$ by \cref{cd:lem:match}.
+
+For the new family in \eqref{cd:amplitude} the sum $p$ of the
+Hilbert--Schmidt bounds through a site is at most
+$C(\eps+\eps^2/\sqrt\tau)\le C'\eps$. Thus all components
+with at least three matrices cost $O(\eps^3)$ through a site,
+including the factor $2^{|A|}$ of \cref{cd:lem:diamond}. With
+two matrices and degree greater than two, they must be on
+opposite sides and have intersecting supports. For degrees
+one and two use the operator norm of the first-order amplitude
+and the trace norm of the second applied to $\sigma$.
+This costs $O(\eps^3)$ through a site by summing over
+neighbours. With both degrees two use the two
+Hilbert--Schmidt estimates for a cost $O(\eps^4/\tau)$.
+The target terms of order three or higher are bounded by
+\eqref{cd:tree}. Altogether
+\[
+       \eta\le C(\tau\eps^2+\eps^3+\eps^4/\tau)
+             \le C'\eps^4/\tau ,
+\]
+because $\eps^2\le\tau\le\eps$. This completes the proof
+of \cref{cd:thm:amount}.
+
+\subsubsection{A test at fixed accuracy}
+
+There is also an operational distinction between the two
+sides of the delay. At $T=\tz+b_k\eps^{2/k}$ with fixed
+sufficiently small $\eps>0$ the channel of \eqref{cd:chain}
+can be arbitrarily far from all entanglement-breaking
+channels in half diamond norm as the chain grows.
+Here $b_k$ is taken small enough for the negative determinant
+in \eqref{cd:rescale}.
+
+To see this, on each separated interval use as a witness
+the partial transpose of a unit-vector projector with negative
+expectation in the transposed state. Its expectation in the
+ordinary state is $-\delta<0$ and on a separable state it is
+nonnegative. Expand the witness in Pauli products across the
+interval and reference. Choose a term with probability proportional
+to the absolute coefficient and measure the two factors locally
+on the two parties. The product of the answers times the sum
+of absolute coefficients and the sign of the chosen term
+is an unbiased bounded estimator. With $N$ disjoint intervals
+the mean of the estimates on the chain is below $-\delta/2$
+with probability tending to one by independence. On a state
+separable across the full reference cut, the conditional mean
+of each next estimate is nonnegative. Indeed, each earlier
+test used only local measurements and a classical message, so
+the unmeasured state remains separable after conditioning.
+Subtracting the conditional means gives orthogonal centered
+increments with bounded second moments. Chebyshev's inequality
+therefore makes the same acceptance probability $O(1/N)$
+for fixed $\delta$. The gap between the two probabilities
+bounds trace distance from below, and hence half diamond
+distance using the Bell input.
+
+\subsubsection{Scope of the formal calculation}
+
+In Lean, \texttt{Gacs.Critical.reconstruct} gives the identity
+for the 72 products in Pauli coordinates.
+\texttt{Drive.Small.separable} constructs a probability
+distribution on physical Bloch vectors for the entire finite
+array, given the attenuation factors, signed changes of Pauli
+indices, support costs and trace condition of the proof of
+\cref{cd:thm:upper}. Starting from the local singlet matrix entries,
+\texttt{Witness.pair\_integral} and \texttt{Witness.pair\_sign}
+verify the reflection and strict sign of \eqref{cd:integral}.
+The determinant test for continuously varying entries and
+the polynomial identities for repeated and overlapping pairs
+in \cref{cd:lem:match} are also formalized.
+The identification of the entries with the physical evolution,
+the limit to the continuous generator and
+the norm comparison in \cref{cd:thm:amount} are analytic.
+\endgroup

@@ -1,7 +1,9 @@
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
+module
+
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
 /-! The finite SU(d) permutation chain in elementary terms.
 
@@ -9,6 +11,8 @@ This file imports only Mathlib. It defines the open chain of `2N+1` sites with `
 site, its Hamiltonian (the sum of the nearest-neighbour permutation operators) and the
 infinite-temperature correlation of a one-site charge, and states the main transport theorem as
 the proposition `ThreeHalvesTransport`. `Kpz.Headline.Main` proves it. -/
+
+@[expose] public section
 
 noncomputable section
 open Matrix Filter Real

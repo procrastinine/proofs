@@ -1,0 +1,195 @@
+\subsection{Exact degeneracy on a connected network}
+
+There is a distinction between seeing the first excitation with a
+spin and exhausting its eigenspace. We show that connectivity suffices
+for the second conclusion. The size of the gap can vary arbitrarily
+with the couplings.
+
+\begin{theorem}[Finite networks]\label{thm:connected}\leanmark{Lean}{thm:connected}
+Suppose the bonds with $J_{ij}>0$ connect $V$ and every $h_i$ is
+strictly positive. For every integer $q\ge2$ the first excited
+eigenspace of $H$ has dimension exactly $q-1$. It contains one
+line of each nontrivial cyclic colour charge and no neutral line.
+Each of these lines is fixed pointwise by the spatial symmetries.
+At every vertex, multiplication by a single-site character of that
+charge has a nonzero matrix element from the ground state to the
+line. In fact, with $\chi_s(a)=\exp(2\pi i s a/q)$, at any
+fixed $j$ the map
+\[
+   \psi\longmapsto
+     \left(\sum_a \Omega(a)\chi_s(a_j)\psi(a)\right)_{s=1}^{q-1}
+\]
+is an isomorphism from the first eigenspace onto $\mathbb C^{q-1}$.
+\end{theorem}
+
+\begin{corollary}[Separation of the neutral levels]\label{cor:neutral-rate}\leanmark{Lean}{cor:neutral-rate}
+Under the same hypotheses, a nonzero eigenvector invariant under
+global colour addition at energy $E>E_0$ satisfies
+\[
+ e^{E_1-E}\le 1-
+   \prod_{i\in V} e^{-qh_i}
+   \prod_{e:J_e>0}(1-e^{-J_e}).
+\]
+The estimate is for fixed couplings and a fixed finite graph.
+Its right hand side can tend to one as the size increases.
+\end{corollary}
+
+For the charged part take the Fourier basis on
+$(\mathbb Z/q\mathbb Z)^V$. The transverse terms are diagonal.
+An exchange term in $-H$ transports each possible nonzero residue
+from one endpoint to the other with coefficient $J_{ij}$, by the
+character expansion of $q\mathbf1_{\{a_i=a_j\}}-1$. Self-loops
+contribute only a scalar. The total residue labels the charge up
+to a choice of sign, and within each such sector the transports
+connect all configurations. Indeed one can collect all residues at
+a root of a spanning tree, processing leaves first. Adding a scalar
+makes the matrix nonnegative, so each sector has a simple lowest
+energy, with strictly positive Fourier coordinates. The vacuum is
+in the sector of total residue zero. Multiplying by a character at
+any vertex translates the Fourier coordinates to the desired sector
+and thus gives strictly positive overlap with its lowest vector.
+A spatial symmetry fixes the configuration of all zeros. Since
+the positive choice in Fourier space gives a nonzero value there,
+the scalar by which this symmetry acts on a lowest line is one.
+By \cref{thm:colour-gap} each nonzero charge occurs at the first
+level. The matrix elements displayed in \cref{thm:connected} pair
+opposite charges, so on these lines the map is diagonal after
+reordering, with no zero diagonal entry.
+
+It remains to separate the neutral sector. For that purpose consider
+a finite ferromagnetic spin system with free ends on rows
+$0,\ldots,mK$, where $m,K\ge1$. Each unit interval consists of $K$
+steps. A slab consists of the vertical edges between its two end
+rows and the horizontal edges in its rows other than the first.
+Here $K_d(b,a)$ propagates from $b$ to $a$.
+The slabs have disjoint edge sets. Call their common end rows
+interfaces. Let $X,Y$ be the two end rows of the whole graph.
+In addition to the random-cluster law $\phi$, consider independent
+bonds with probabilities
+\[
+                        b_e=\frac{w_e}{q+w_e}.
+\]
+Suppose the probability in this independent law that all vertices
+of a slab are connected within it is at least $\delta$ for each
+slab.
+
+\begin{lemma}\label{lem:strict-block}\leanmark{Lean}{lem:strict-block}
+If $f$ is invariant under simultaneous addition of a colour on
+the initial row and $g$ is any real observable on the final row,
+then
+\[
+ |\operatorname{Cov}(f,g)|
+ \le (2+2|X||Y|)\|f\|_\infty\|g\|_\infty
+              (1-\delta)^m\sum_{a\in X,u\in Y}p_{ua}.
+\]
+\end{lemma}
+\begin{proof}
+First we strengthen \eqref{eq:wire-cross} for $a,b\in X$ and
+$u,v\in Y$. As in that proof, wire $a$ to $b$ in the upper law.
+Explore one edge at a time, choosing among unrevealed edges
+incident to the upper component of $a$ and always taking one in
+the earliest available slab. Write $t,s$ for its conditional
+opening probabilities in the upper and lower records and
+$b_e$ for the corresponding independent probability. Then
+$t\ge s\ge b_e$. Branch to the records with both edges open,
+only the upper open, or neither open, with respective weights
+$s,t-s,1-t$. As in \cref{lem:block-mixing} all discrepancies
+stay within the upper component of $a$.
+
+At a partial record let $\Delta$ be the difference of the two
+conditional probabilities of $C_{uv}$ and $P$ the upper conditional
+probability of $u\leftrightarrow a$. Complete the \emph{lower}
+record on the remaining edges by independent bonds of probabilities
+$b_e$. Write $D$ for the probability in this completion that no
+slab is connected throughout. We claim $\Delta\le DP$.
+
+Stop if the lower record connects all vertices of a right interface
+before the exploration has revealed anything farther to the right.
+The remaining law there is identical for both records, since this
+wired interface separates the two parts of the graph. Hence
+$\Delta=0$. Otherwise continue until no incident edge remains.
+If $u$ is outside the upper component, $\Delta=0$ by the exploration
+argument of \cref{lem:block-mixing}. If $u$ is inside it, $P=1$
+and also $D=1$. In fact if a slab were fully connected in some
+completion of the lower record, the first upper visit to its left
+interface would force exploration of the entire slab before any
+edge farther right was considered. To see this, follow a connecting
+tree in the purported completion from the vertex visited. Each
+successive edge is either already open in both records or available
+to the upper exploration. An edge closed in the lower record cannot
+be part of the tree. Thus the slab would have been exhausted and
+the lower record would have wired its right interface, activating
+the stopping rule. The argument includes the last slab, since we
+continue exploring after the first visit to $u$.
+
+For the induction step use subscripts $1,0$ for open and closed,
+with upper index first for $\Delta$. We have $P_1\ge P$ by
+monotonicity and $D_1\le D_0$ by the definition of $D$. Thus
+\begin{align*}
+ \Delta&=s\Delta_{11}+(t-s)\Delta_{10}+(1-t)\Delta_{00}\\
+ &\le sD_1P_1+(t-s)D_0P_1+(1-t)D_0P_0\\
+ &=D_0P-s(D_0-D_1)P_1\\
+ &\le D_0P-b_e(D_0-D_1)P=DP.
+\end{align*}
+This proves the claim by induction on the number of remaining edges.
+At the start the slabs have disjoint edge sets in the independent
+law, so $D\le(1-\delta)^m$. Consequently
+\[
+             p'_{uv}-p_{uv}\le (1-\delta)^m p'_{ua}.
+\]
+The change of density and the partition comparisons in
+\cref{lem:block-mixing} now give the extra factor $(1-\delta)^m$
+for the covariance of the two conditional means.
+
+For the conditional covariance itself, if just one component joins
+the two ends, the conditional mean of $f$ given its colour is
+independent of that colour by the assumed symmetry. All other
+colours at the two ends are independent. The two readings are
+therefore uncorrelated even if $g$ has no colour symmetry. A
+nonzero contribution requires at least two distinct components
+crossing. This rules out a fully
+connected slab in the actual configuration. By positive association
+the probability of a particular connection $u\leftrightarrow a$
+together with the absence of such slabs is at most $p_{ua}$ times
+the probability of that absence. Domination of the independent
+bonds bounds the second factor by $(1-\delta)^m$. The union bound
+over pairs proves the result.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:neutral-rate} and completion of \cref{thm:connected}]
+Take the mesh $K_d$ of the preceding argument with $d=1/K$.
+The independent probability of full connection in one slab is
+bounded below by
+\[
+ \prod_{i\in V}(1+qd(h_i+d))^{-K}
+      \prod_{e:J_e>0}\big[1-(1+dJ_e)^{-K}\big],
+\]
+by keeping every vertical edge and at least one occurrence of
+each positive bond. These bonds connect the entire graph. Write
+$\delta$ for the strictly positive limit of this product. It is
+the subtracted term in \cref{cor:neutral-rate}.
+
+Now use free ends and take $K\to\infty$ with $m$ fixed.
+Writing $\mathbf e$ for the vector of ones in configuration space,
+the limiting two-end averages have numerator
+$\langle f,U(m)g\rangle$ and denominator
+$\langle\mathbf e,U(m)\mathbf e\rangle$. Here the diagonal
+observables are identified with their vectors of values and
+$U(m)=e^{-m(H-E_0)}$. The denominator is bounded above and
+bounded away from zero by positivity of the ground vector.
+The sum of the cross probabilities is the average of the product
+of the two uniform spins of unit variance. Its numerator is bounded
+by $\|M_\sigma\mathbf e\|^2 e^{-m(E_1-E_0)}$ because
+$M_\sigma\mathbf e$ is orthogonal to the ground state.
+
+Take $f=g=\psi$ where $\psi$ is a real unit neutral eigenvector
+of energy $E>E_0$. For a complex vector take a nonzero real or
+imaginary part and normalize it. The covariance has leading term
+$e^{-m(E-E_0)}/\langle\mathbf e,U(m)\mathbf e\rangle$, since
+both single-end means are $O(e^{-m(E-E_0)})$. Taking $m$th roots
+of the bound in \cref{lem:strict-block}, after the mesh limit,
+gives $e^{E_1-E}\le1-\delta$ as $m\to\infty$. This excludes any
+neutral vector at $E_1$. Together with the charged lines already
+identified it proves the dimension and the assertion about a
+single vertex.
+\end{proof}

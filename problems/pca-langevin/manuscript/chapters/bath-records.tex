@@ -1,0 +1,1023 @@
+\begingroup
+\newcommand{\mi}{\mathbf 1}
+\renewcommand{\dd}{\,\mathrm d}
+\renewcommand{\bad}{\mathrm{bad}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diam}{\diamond}
+\section{What a shared bath can learn and return}\label{sec:br}
+
+\subsection{Which history can be trusted?}\label{br:sec:why}
+
+Suppose a physical system has just written a row of symbols.
+The next update uses physical spins, whereas the prediction for
+that update uses the recorded symbols. These two inputs need not
+agree. Even a very small probability of disagreement on each
+spin leaves a problem. If the bath remembers mistakes, conditioning
+on a long list of outcomes might reveal where the next mistake
+will occur.
+
+We consider the following requirement on a history $\eta$ of
+a noisy implementation of local rules $f_{s,x}$. With $N_s(x)$
+the set of input cells for output $x$ at stage $s$, write
+\[
+ E_{s,x}=\{\eta_s(x)\ne f_{s,x}(\eta_{s-1}|_{N_s(x)})\}.
+\]
+We ask that for every finite set $H$ of cells
+\begin{equation}\label{br:G}
+ \PP\left(\bigcap_{x\in H} E_{s,x}\ \middle|\
+              \eta_0,\ldots,\eta_{s-1}\right)\le \rho^{|H|}
+ \qquad\text{almost surely}.
+\end{equation}
+This implies the product bound for prescribed sets in space and
+time by successive conditioning. It is stronger. Two faults can,
+for example, occur together with probability $\rho^2$ and never
+separately. The product bound holds but the second fault is
+certain given the first.
+
+One way to enforce \eqref{br:G} is to project onto a basis after
+every stage. Another, for evolution on the spins alone, uses a
+positive representation of each stage on classical labels
+\cref{sec:rc,sec:eb}. We consider dynamics on spins coupled to a persistent
+environment. There are no projective measurements at the stage
+boundaries, and the reduced dynamics on the spins need have no
+composition law. A record will refer to the outcome of a local
+channel in a representation of the dynamics by quantum instruments.
+One can read its isolated output or trace it out. Summing over
+the results gives the stated evolution on spins and bath in either
+case. One can also read the visible spins directly at a chosen
+final time.
+
+The distinction between two restrictions on a bath is important.
+We allow arbitrary initial correlations and memory time.
+While a row is being recorded, the sum of the strengths of the
+weak interactions on \emph{each} bath component will be small.
+A component may have arbitrary finite dimension. In particular
+one may use the entire bath as one component if its total coupling
+in this interval is small. The restriction is local for a bath made
+of many components. During the writing part of a stage there
+will be no such restriction on the bath side.
+
+Our only input about the existence of one-dimensional classical
+memories is the deterministic long-string theorem of
+G\'acs~\cite[Theorem 3.3 in the revised text]{gacs01}, used in
+\cref{br:sec:chain}. The comparison, implementation and limitations
+on readout are independent of that result. We give the operator
+argument in detail because a scalar factorization for an
+uncorrelated input need not survive evaluation on a bath state.
+
+\subsection{An order comparison for local changes}\label{br:sec:order}
+
+Let $i$ run through a finite set of possible insertions, with
+nonempty supports $F_i$ in a set of tensor factors. Write
+$F(A)=\bigcup_{i\in A}F_i$. In the application an insertion is a
+local term in an expansion of a propagator. Suppose $w(A)$ are
+self-adjoint operators with
+\begin{equation}\label{br:data}
+ w(\varnothing)=\mi,\qquad \norm{w(A)}_\infty\le\prod_{i\in A}b_i,
+ \qquad w(A\cup B)=w(A)w(B)\quad\text{if }F(A)\cap F(B)=\varnothing .
+\end{equation}
+The last condition implies commutation in that case. It imposes
+no commutation condition within an overlapping family.
+Use the notation
+\[
+  Z_w(L)=\sum_{B\subseteq L}w(B),\qquad r_i=2^{|F_i|} b_i,\qquad
+  \delta=\sup_x\sum_{i:\,x\in F_i}r_i.
+\]
+Here $b_i\ge0$ and all operator inequalities are in the order of
+positive semidefinite operators.
+
+\begin{lemma}[Deleting an insertion]\label{br:lem:order}
+If $\delta\le1/8$, then
+\begin{align}
+ Z_w(L)&\ge\Big(\prod_{i\in L}(1-r_i)\Big)\mi,\\
+ (1-r_j)Z_w(L)&\le Z_w(L\cup\{j\})\le(1+r_j)Z_w(L)
+                         \qquad (j\notin L).\label{br:delete}
+\end{align}
+For $v$ satisfying \eqref{br:data} with the same bounds, suppose
+$w(A)=v(A)$ whenever $F(A)$ misses a given set $J$. Then
+\begin{equation}\label{br:compare}
+        Z_w(L)\le e^{4\delta |J|} Z_v(L).
+\end{equation}
+These conclusions apply in a unital $C^*$-algebra.
+\end{lemma}
+
+\begin{proof}
+We adapt a scalar estimate in \cref{sec:eb}. Put
+$c_{ij}=\exp(4r_j |F_i\cap F_j|)$ and
+\[
+ K(A,L)=\prod_{i\in A}\Big(b_i\prod_{j\in L}c_{ij}\Big).
+\]
+Each parenthesis is at most $b_i\exp(4\delta|F_i|)\le r_i$.
+For $F_i\cap F_j\ne\varnothing$ we have
+$1+r_j\le c_{ij}(1-r_j)$, by $e^{4r}\ge1+4r$ for $0\le r\le1/8$.
+Induct on $|L|$, proving positivity and, for $A$ disjoint from $L$,
+both inequalities
+\begin{equation}\label{br:forced}
+ \pm\sum_{B\subseteq L} w(A\cup B)\le K(A,L)Z_w(L).
+\end{equation}
+The empty case follows from \eqref{br:data}. The estimate for a
+singleton $A=\{j\}$ gives \eqref{br:delete}, so at the next size we
+already have the lower bound on $Z$. If $F(A)$ misses $F(L)$,
+the sum in \eqref{br:forced} is $w(A)Z_w(L)$. The factors commute
+and $Z_w(L)\ge0$, proving the two bounds. Otherwise take $j\in L$
+touching $F(A)$ and write $L'=L\setminus\{j\}$. Split the sum
+according to absence or presence of $j$. The two bounds by
+induction, with the same choice of sign, add to at most
+\[
+ (1+r_j)K(A,L')Z_w(L')
+ \le (1-r_j)K(A,L)Z_w(L')\le K(A,L)Z_w(L).
+\]
+This proves the induction. For \eqref{br:compare} delete all insertions
+meeting $J$ from the two sums. What remains is identical, and
+the comparison costs at most
+$\prod_{i:F_i\cap J\ne\varnothing}(1+r_i)/(1-r_i)\le e^{4\delta|J|}$.
+\end{proof}
+
+The conclusion is stronger than comparison of the traces.
+In particular, for any common matrix $B$ the same comparison holds
+between the traces after applying $A\mapsto B^* A B$. These
+numbers can be probabilities of records on entangled inputs.
+Using this map only at the end avoids assuming any factorization
+of the input state.
+
+
+\subsection{Uncertain spins after a readout}\label{br:sec:posterior}
+
+Consider a bounded interval in finite volume. Its reference
+evolution is a product over sites $x$, which may include bath
+components. At a visible site it produces a physical output and
+a classical label $\ell_x$. Any local auxiliary registers start
+in prescribed independent states. A record can be stored locally
+during the interval, with the final label read at the end.
+For the reference channel let $\Gamma_{x,s}$ be the
+trace-nonincreasing map on label $s$, and let $P_{x,s}$ be
+an output projection testing disagreement with $s$. At an
+unrecorded site take one label and zero projection. Suppose, for
+all labels in use, with $0<p_*\le1$,
+\begin{equation}\label{br:ref}
+  F_{x,s}=\Gamma_{x,s}^*(\mi)\ge p_*\mi,\qquad
+  \Gamma_{x,s}^*(P_{x,s})\le e_* F_{x,s}.
+\end{equation}
+This is a one-site calculation. For example, the first inequality
+says that the reference device has positive probability to produce
+each label on any input, and the second says that it usually
+prepares a spin consistent with the label even in this case.
+
+Between the ends of the interval add bounded piecewise continuous
+Lindblad generators $\mathcal D_A(v)$ on nonempty sets $A$ of
+sites. They may act on retained quantum degrees of freedom. They
+do not act on the isolated records. Allow also gates $\id+D_A$
+that are channels, at fixed times. Let
+\[
+      d_A=\int\norm{\mathcal D_A(v)}_\diam\dd v+
+             \sum_{\text{gates on }A}\norm{D_A}_\diam .
+\]
+Here $\norm{\cdot}_\diam$ is the completely bounded trace norm.
+Unperturbed local evolutions, on the enlarged spaces when necessary,
+are channels between all times. We can take them to be generated
+by bounded piecewise continuous one-site terms with finitely many
+additional local operations, using a classical register as
+part of a site. The same product evolution may act on many
+bath components of unrelated sizes.
+
+\begin{theorem}[Conditional errors on a row]\label{br:thm:post}
+For $z>1$ suppose
+\begin{equation}\label{br:delta}
+ \delta=2(z-1)e_*+
+         \sup_x\sum_{A\ni x} (2z/p_*)^{|A|}d_A\ \le\ 1/8 .
+\end{equation}
+Condition on the entire vector $\ell$ of labels.
+For every joint input on the spins and bath, and every set $J$
+of visible sites, the output state on this branch satisfies
+\begin{equation}\label{br:post}
+  \Tr\left[\rho_{\ell}\prod_{x\in J}P_{x,\ell_x}\right]
+               \le (e^{4\delta}/z)^{|J|}.
+\end{equation}
+Here $\rho_\ell$ is normalized. Each complete label vector has
+strictly positive probability. The result is uniform under any
+conditioning before the interval that leaves a quantum input state.
+\end{theorem}
+
+\begin{proof}
+Fix $\ell$ and suppress it from the notation. Let $E_J$ be the
+effect on the entire input obtained by selecting this record and
+testing the positive operator
+\[
+       \prod_{x\in J}(\mi+(z-1)P_x)
+\]
+on the output. In particular $E_\varnothing$ is the record effect.
+We claim
+\begin{equation}\label{br:orderclaim}
+ E_J\le e^{4\delta |J|} E_\varnothing .
+\end{equation}
+To see this, put $F=\bigotimes_x F_x$ and normalize both sides by
+congruence with $F^{-1/2}$. On an untouched site the normalized
+contribution is $\mi$ except at $x\in J$, where it is
+\[
+ \mi+U_x,\quad
+ U_x=(z-1)F_x^{-1/2}\Gamma_x^*(P_x)F_x^{-1/2},\quad
+ 0\le U_x\le(z-1)e_*\mi .
+\]
+
+Begin with finitely many differences $D_i$ from the identity
+inserted among the product channels. With insertion $i$ use
+support $F_i$ and bound
+$b_i=(z/p_*)^{|F_i|}\norm{D_i}_\diam$. For clarity the letter
+$F$ with a site subscript denotes an effect, while a subscript
+indexing an insertion denotes its support.
+Expand the product of the factors $\id+D_i$. On the sites touched
+by a selected family, retain the full ending test. On each untouched
+site expand $\mi+U_x$ by a separate possible insertion with support
+$\{x\}$ and bound $(z-1)e_*$. Give this extra insertion weight
+zero if its site is touched, or if it is outside $J$.
+The result is a sum $Z_w$ with empty contribution $\mi$.
+
+Each term is self-adjoint. Its norm on the touched sites is bounded
+by the product of the diamond norms there, times at most
+$(z/p_*)$ per touched site. Indeed the final test with the
+record restriction has norm at most $z$ per site, all propagation
+outside differences is contractive in trace norm, and each end
+normalization costs at most $p_*^{-1}$ per site. The same argument
+works for entangling differences on a group. Multiplying by
+the norms of the extra insertions gives \eqref{br:data}.
+Disjoint groups act on disjoint tensor factors throughout,
+including the initial local auxiliary states and final record
+selection, so they factor as operators. These observations also
+apply to $E_\varnothing$ with the same possible insertions.
+The two normalized expansions agree on every family missing $J$.
+Now \cref{br:lem:order} proves \eqref{br:orderclaim}.
+
+For continuous interactions divide the interval into pieces $I$
+and intersperse the product propagation with
+$\id+\int_I\mathcal D_A(v)\dd v$ for each support in any fixed
+order. The inserted maps need only preserve Hermiticity in this
+calculation. The sum of the bounds does not increase. In fixed
+finite volume the local error on $I$ is $O(|I|^2)$ by the ordered
+series, and the product of the norm bounds is bounded by the
+exponential of the integral of the total generator norm.
+Thus the effects converge as the mesh tends to zero, proving
+\eqref{br:orderclaim} for the continuous evolution. The lower bound
+in \cref{br:lem:order} is uniform in the mesh, since
+$\prod_i(1-r_i)\ge\exp(-2\sum_i r_i)\ge\exp(-2\delta n)$ for
+$n$ tensor factors. Undoing the normalization gives
+$E_\varnothing\ge e^{-2\delta n} F$.
+
+Finally, the output projections commute and the tilted operator
+is at least $z^{|J|}\prod_{x\in J}P_x$. Apply \eqref{br:orderclaim}
+to the given input and divide by the probability of the record.
+\end{proof}
+
+The factor $p_*^{-1}$ in \eqref{br:delta} is charged only on
+touched sites. If some sites are never recorded, one can replace
+$(2z/p_*)^{|A|}$ by $2^{|A|}(z/p_*)^{|A\cap V|}$, where $V$
+is the set of recorded sites. The set $A$ in the sum through a
+site still includes all bath components on which the interaction
+acts.
+
+\subsubsection{An entanglement test on the same interval}
+
+Tracing out the bath gives a channel from the whole input to the
+visible spins. We give an additional sufficient condition for this
+channel to break entanglement with every untouched external system,
+including after selection of the record. Correlations with the
+retained bath are allowed.
+
+\begin{proposition}[Separable visible states]\label{br:prop:eb}
+At each visible site suppose there is a basis of density matrices
+$R_b$ on the visible output, with Hermitian trace duals $Q_b$.
+Allow different bases at different sites. Suppose for all labels
+and basis indices that
+\begin{equation}\label{br:dual}
+       \Gamma_{x,s}^*(Q_b)\ge p_1\mi,\qquad
+       \norm{Q_b}_\infty\le K,\qquad 0<p_1\le1\le K.
+\end{equation}
+Here the effect on any unobserved part of the site is the identity.
+If
+\[
+        \sup_x\sum_{A\ni x} (2K/p_1)^{|A|}d_A\le1/8 ,
+\]
+the map to visible spins on record $\ell$ has the form
+\begin{equation}\label{br:MP}
+      H\longmapsto\sum_{\mathbf b}\Tr(M_{\ell,\mathbf b}H)
+                   \bigotimes_{x\in V}R_{b_x},
+    \qquad M_{\ell,\mathbf b}\ge0,\qquad
+              \sum_{\ell,\mathbf b}M_{\ell,\mathbf b}=\mi .
+\end{equation}
+The effects include the bath input. For arbitrary initial
+entanglement with a reference, after tracing out the bath the
+visible spins and that reference are fully separable, with the
+reference treated as one party.
+\end{proposition}
+
+\begin{proof}
+Testing the output of the record branch against
+$\bigotimes_x Q_{b_x}$ gives the only possible coefficient
+$M_{\ell,\mathbf b}$ by duality. Normalize by the tensor of
+the strictly positive reference effects in \eqref{br:dual}. There
+are no extra insertions in this expansion. The very same proof
+as for \eqref{br:orderclaim}, with $K$ in place of $z$, gives
+\eqref{br:data} and hence positivity of the coefficients.
+Hermiticity of the duals suffices. Summation gives the identity
+by trace preservation and the unit trace of the $R_b$.
+With a reference, each coefficient becomes the unnormalized
+conditional state on the reference obtained using
+$M_{\ell,\mathbf b}^{1/2}$ and tracing out the input,
+so every summand is a positive product.
+\end{proof}
+
+
+\subsection{A drive with no bath resets}\label{br:sec:implementation}
+
+We now implement any fixed local rules on symbols in a $d$-letter
+alphabet, $d\ge2$. Bound the number of inputs of a rule and the
+number of readers of any one input by $D\ge1$. Each cell has
+two visible spins of dimension $d$ with a designated basis.
+One bank is current and the other will be written. A stage
+has two intervals of length one.
+
+\paragraph{Writing.}
+At an output cell $x$ use independent Poisson updates of rate
+$\lambda$. Read the current inputs in $N_s(x)$ in the designated
+basis, return their read values and replace the other spin
+at $x$ by the rule value in its basis. These updates are channels
+$E_{s,x}$, so their contribution to the generator is
+$\lambda\sum_x(E_{s,x}-\id)$. All these internal readings are
+discarded. The new bank becomes current.
+
+\paragraph{Recording.}
+For $0<h<1$ write
+\[
+       \Delta_s^h=(1-h)\ket s\bra s+h\mi/d .
+\]
+Use on each visible spin independent Poisson updates of rate
+$\gamma$ with channel
+\begin{equation}\label{br:channel}
+     C(H)=\sum_s\Tr(\Delta_s^\nu H)\Delta_s^\xi ,
+           \quad 0<\nu<1,\quad 0\le\xi<1.
+\end{equation}
+The symbol is the result $s$ of the last update in the interval.
+If there was none, use a fresh uniform symbol. We keep only
+the labels on the current bank as $\eta_s$.
+A local register with an empty value, overwritten at every ring,
+implements the instrument. When the register is ignored the
+contribution to the generator is simply $\gamma(C-\id)$ on
+each visible spin. No bath component has to be reinitialized.
+The use of the other bank in the recording interval is only
+needed for the separability conclusion on both banks.
+
+\paragraph{Perturbations.}
+During writing allow arbitrary dynamics on the bath alone.
+During recording allow arbitrary independent local evolution
+of its components. Besides these reference terms, in both intervals
+allow the local perturbations of \cref{br:sec:posterior}, including
+Hamiltonian terms, also on joint sets of spins and bath components.
+For a finite system all generators are bounded and piecewise
+continuous. One may let the prescribed generators and operations
+vary with time. We first give the result for fixed maximum support
+size $k$ in the recording interval. During writing, no limit is
+needed on the number of bath components touched by a term, only
+on the number of visible spins it touches.
+
+\begin{theorem}[Uniform conditional simulation]\label{br:thm:drive}
+Given $d,D,k$ and $0<\rho<1$, one can fix the two rates, the
+parameters $\nu,\xi>0$ and a positive perturbation strength,
+independently of the number of cells, time and dimensions of
+the bath components. Suppose that in each interval the sum of
+the integrated diamond norms through each visible spin is below
+that strength, and the same holds through each bath component
+in the recording interval. During writing at most $k$ visible
+spins occur in one perturbation. Then the following conclusions
+hold.
+\begin{enumerate}
+\item Start the current bank in an arbitrary prescribed basis
+configuration $\eta_0$, with the rest in an arbitrary state.
+The label history obeys \eqref{br:G}.
+\item One can replace the label row at any chosen final stage
+by actual simultaneous basis measurements of the current bank.
+The resulting history still obeys \eqref{br:G}. Any earlier whole
+rows may also be measured in this way if the corresponding
+projections are made in the dynamics.
+\item At every end of a recording interval the visible spins
+are fully separable after the bath is traced out, also on
+individual record branches and with an arbitrary untouched
+reference as in \cref{br:prop:eb}. This last conclusion holds
+from any joint initial state.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first check \eqref{br:ref}. Write $\kappa=e^{-\gamma}$.
+At the first ring the measurement has floor $\nu/d$. On later
+rings every conditional label has probability at least $\nu/d$.
+A missing record is uniform. Thus $F_{x,s}\ge p_*\mi$ with
+$p_*=\nu/d$. On a branch with a ring the final state of the
+spin is $\Delta_s^\xi$, and the missing branch contributes
+$\kappa\mi/d$ to the effect. For the projection orthogonal to
+$\ket s$, \eqref{br:ref} holds with
+\begin{equation}\label{br:estar}
+                   e_*=\xi+\kappa/\nu .
+\end{equation}
+Treat the discarded labels on the old bank as unrecorded,
+or keep them and sum them out. By \cref{br:thm:post}, given the
+entire earlier record including the current labels, the next
+writing interval starts with
+\begin{equation}\label{br:q}
+   \Tr\left(\sigma\prod_{y\in B}
+       (\mi-\ket{\eta_{s-1}(y)}\bra{\eta_{s-1}(y)})_y\right)
+       \le q^{|B|},\qquad q=e^{4\delta}/z .
+\end{equation}
+Here $\sigma$ is the conditional input state including the bath.
+At the initial time and after a measured row the left side is
+zero for nonempty $B$. Previous conditioning causes no change
+to the proof, since \cref{br:thm:post} applies to every input.
+
+We derive a quantitative one-stage estimate. For $u\ge1$ define
+\[
+ L(u)=\sup_y \sum_{A\ni y}u^{(D+1)|A\cap V|}d_A,\qquad
+ p_0=e^{-\lambda}+\kappa+\gamma(\nu+\xi),
+\]
+where $y$ ranges over visible spins, $V$ is their set, and here
+$d_A$ includes both intervals of one stage. We claim the bound
+\eqref{br:G} with
+\begin{equation}\label{br:drive}
+ \rho'=\frac{1+(u-1)p_0}{u}
+          (1+\sqrt q\,u^D)^{2D} \exp((D+1)L(u)).
+\end{equation}
+To check it, fix the history at the beginning of the stage.
+For $n=|H|$ let $S$ be the union of the current input spins
+needed by the tests in $H$, with $|S|\le Dn$. Resolve the
+identity on $S$ into the commuting projections $\Pi_B$ that
+the exact set of disagreements is $B\subseteq S$. Expand
+$\sigma=\sum_{B,B'}\Pi_B\sigma\Pi_{B'}$. This is an algebraic
+identity even if the input is coherent. By Cauchy--Schwarz
+for the two Hilbert--Schmidt factors through $\sqrt\sigma$,
+\begin{equation}\label{br:block}
+    \norm{\Pi_B\sigma\Pi_{B'}}_1
+              \le q^{(|B|+|B'|)/2}.
+\end{equation}
+
+Condition on the ideal Poisson schedules. At each recording
+ring realize \eqref{br:channel} by reading the basis, using an
+independent coin of probability $\nu$ to replace the reported
+symbol by a uniform one, and another of probability $\xi$ to
+replace the prepared symbol by a uniform one. Condition on the
+coins as well. Declare a test exceptional if its output has no
+writing ring, no recording ring or either replacement coin on
+that output comes up during recording. These events are
+independent over tests given the past, with probability at
+most $p_0$. Each remaining ideal operation, retaining any needed
+outcome as a classical register, is a channel.
+
+Expand the perturbations touching $S$ or the tested output spins.
+All other perturbations remain in the evolution. In continuous
+time this is Duhamel's ordered series between the ideal rings.
+Each unexpanded propagator is a channel. The norm cost of an
+insertion is its diamond norm. Suppose one test is nonexceptional,
+none of its inputs is in $B\cup B'$, and there is no insertion
+touching those inputs or its output. That test cannot fail in
+this term. Indeed the input projectors fix the same basis values
+on both sides, ideal readings leave them unchanged during writing,
+and each write returns the prescribed result. Recording on that
+output leaves it in place. This argument is an identity of
+linear maps and permits arbitrary operators elsewhere.
+It applies both to the label and to the final basis test.
+
+Consequently in every nonzero term the $n$ tests are covered
+by exceptions, by the two sets of input errors or by insertions.
+Each input accounts for at most $D$ tests, and an insertion on
+$A$ for at most $(D+1)|A\cap V|$. If $m$ tests are exceptional,
+charge $u^m$ for them, $u^{D(|B|+|B'|)}$ for the input errors
+and the corresponding power in $L(u)$ for every insertion.
+The product of these factors is at least $u^n$. Selecting
+the event and tracing costs at most one in trace norm. The
+sum over $B,B'$ using \eqref{br:block} is at most
+$(1+\sqrt q\,u^D)^{2Dn}$. The ordered integrals sum to at most
+$\exp((D+1)n L(u))$ by absolute convergence, counting each
+relevant insertion at an incident input or output. Discrete
+differences obey the same estimate by $1+a\le e^a$.
+Finally $\E u^m\le(1+(u-1)p_0)^n$, giving \eqref{br:drive}.
+
+To obtain separability, take a basis $R_{s,j}^a$ of states
+with common diagonal $\Delta_s^a$ within each group of $d$
+and mean $\Delta_s^a$ over $j$. For a construction split the
+space of zero-diagonal Hermitian matrices into $d$ complementary
+spaces of dimension $d-1$. In each take a centred simplex of
+radius less than $a/d$ in operator norm and add its vertices
+to $\Delta_s^a$. Differences span the zero-diagonal space and
+the group means span the diagonal. For $a=\xi/2$ the dual
+coordinate of $\Delta_s^\xi$ at $(b,j)$ is
+\[
+     \frac{(1-\xi)\ind_{\{b=s\}}+(\xi-a)/d}{d(1-a)}
+            \ \ge\ \frac{\xi}{2d^2}.
+\]
+The dual norms are at most $C_d/\xi$ for $\xi\le1/2$, by using
+fixed simplices scaled linearly in $a$ and inverting the mean
+coordinates, whose inverse norm stays bounded. For a branch
+with a last ring each coefficient is thus at least
+$\xi(1-\kappa)\nu/(2d^3)$ times the identity as an input
+effect. A missing ring can subtract at most $\kappa C_d/(d\xi)$.
+This proves \eqref{br:dual} for positive $p_1$ once
+$\kappa/(\nu\xi^2)$ is small enough. Now apply \cref{br:prop:eb}.
+
+For example first choose $u$ with $1/u<\rho/4$ and then $z$
+large enough that $(1+\sqrt{e^{1/2}/z}\,u^D)^{2D}< 3/2$.
+Take $\lambda$ large and take $\gamma$ large with
+$\nu=\xi=e^{-\gamma/4}$. This makes $p_0$ arbitrarily small,
+ensures $2(z-1)e_*<1/16$ and gives the required positive
+$p_1$. With all these choices fixed a sufficiently small
+positive strength meets both operator criteria and makes
+$\rho'<\rho$ in \eqref{br:drive}.
+\end{proof}
+
+
+\paragraph{An open set of local generators.}
+The additive perturbations in the theorem include arbitrary
+sufficiently small local Hamiltonians and dissipators.
+For a fixed finite-range geometry of uniformly bounded dimensions
+one can also give an interior example allowing small changes
+of the prescribed channels and generators. Include a small
+positive rate of complete replacement by the maximally mixed
+state on each allowed support, with bounded incidence. The sum
+can have arbitrarily small strength. A Hermiticity preserving
+trace annihilating change $\mathcal D$ on such a support can be
+combined with its replacement term as
+\[
+ \alpha(\mathcal U-\id)+\mathcal D
+     =\alpha\big((\mathcal U+\alpha^{-1}\mathcal D)-\id\big).
+\]
+The Choi matrix of $\mathcal U$ is positive definite, so for
+sufficiently small $\norm{\mathcal D}_\diam/\alpha$ the
+parenthesis contains the difference of a channel and the
+identity. The allowed strength is uniform on the finitely many
+dimensions. Changes to a local update channel are treated as
+differences on the visible system and bath, leaving the reference
+instrument in the decomposition. In this case the claim about
+the labels concerns that instrument representation. No record
+is needed to use the final physical measurement bound.
+
+\paragraph{Infinite systems.}
+For a lattice take finitely many bath components of bounded
+dimension per cell and uniformly bounded finite-range generators,
+including the bath dynamics during writing. The estimates pass
+to the infinite system for arbitrary initial states. Here are
+details of the limit. On a local observable supported on $l$
+sites, in the time-ordered expansion in the adjoint picture
+each new generator must meet the previous support, because it
+annihilates the identity. If the norm sum through one site is
+at most $a$ and the support size at most $k'$, the norm at
+order $j$ on a time interval of length $v$ is bounded by the
+observable norm times
+\[
+       \frac{(av)^j}{j!}\prod_{i=0}^{j-1}(l+ik').
+\]
+This is summable for $avk'<1$, and each coefficient stabilizes
+as volumes grow. Iterating by contractivity gives convergence
+of the local evolutions at every finite time. One may retain
+any finite list of record registers as local auxiliaries.
+The joint cylinder probabilities converge and determine the
+record law. Multiply \eqref{br:G} by a past cylinder indicator
+and take expectations before passing to the limit. A monotone
+class argument gives \eqref{br:G} for the full past. The same
+argument applies to a final measured row. The separability
+assertion on finite groups of visible spins and a finite
+reference passes by closedness of the separable cone, including
+conditioning on finite records. For conditioning on the whole
+record, conditional density matrices converge almost surely
+along increasing finite lists by bounded martingale convergence.
+
+\subsection{Storage at positive information density}\label{br:sec:chain}
+
+We use the following published result, with logarithm bases
+absorbed into the constant. For binary data there is a fixed
+deterministic chain rule, a field $F$ and encodings of arbitrary
+strings on a ring or the line such that, under \eqref{br:G} at
+sufficiently small $\rho$ and from the encoded preparation,
+\begin{equation}\label{br:gacs}
+  \PP\{F(\eta_t(x))\ne u_x\}
+     \le C\rho+t\rho^{h(N)},\qquad h(N)=c^{\sqrt{\log N}},\quad c>1 .
+\end{equation}
+Here $N$ is the ring size, and the second term is zero on the
+line \cite[Theorem 3.3]{gacs01}. We use the theorem for the
+encoded start, without invoking a theorem about self-organization.
+Condition \eqref{br:G} given the whole past implies the required
+conditional inequalities on input windows. A history stopped
+at a final measurement can be continued with the ideal rule.
+
+\begin{corollary}[One-dimensional memory]\label{br:cor:chain}
+There is a two-stage drive as in \cref{br:thm:drive} for which
+a fixed local measurement at every cell $x$ after $n$ periods
+reads $u_{x-\ell n}$ with error at most
+\[
+                       C\rho+2n\rho^{h(N)} .
+\]
+One can choose $\ell=0$ for storage or $\ell=1$ for transport.
+The bound holds for arbitrary initial bath states and under
+the interactions in \cref{br:thm:drive}. The visible spins at
+these observation times after at least one stage are mixtures
+of product states. For uniform independent input bits and
+an error bound $b<1/2$ the simultaneous output on the ring
+has mutual information at least $N(1-H_2(b))$ bits with the
+input, where $H_2$ is binary entropy in bits.
+\end{corollary}
+\begin{proof}
+Use the rule of \eqref{br:gacs} on the two alternating banks.
+At every second stage compose the update with a shift by
+$\ell$, changing only the input neighbourhood. In the coordinates
+translated back by $\ell\lfloor t/2\rfloor$, the prescribed
+rule is again the original one. This relabels the past bijectively
+and preserves \eqref{br:G}. Apply \cref{br:thm:drive} with a final
+basis measurement, then \eqref{br:gacs}. For the information bound
+undo the shift and write the input as the estimated string plus
+the error string modulo two. Its conditional entropy given the
+readout is at most the sum of the individual error entropies.
+\end{proof}
+
+In particular a single transport drive on the line can give a
+locally readable word of any prescribed period. A periodic
+perturbation is appropriate if the response is to a periodic
+evolution. The time-uniform estimate itself allows changing
+perturbations. Both the structured preparation and the choice
+of a classical message matter. \Cref{br:prop:eb} excludes storage of
+a qubit retrievable from the visible spins alone at the indicated
+times. It places no such restriction on a joint decoding using
+the bath.
+
+One can also recover entire messages at positive rate with
+vanishing block error. For $0<\beta<1$, use blocks of even
+length $m\sim N^\beta$, arranged as rings folded onto a line
+with two cells per position. Encode across the
+$\lfloor N/m\rfloor$ rings at each position using a positive
+distance code. In the proof of the coding theorem in \cref{sec:rc},
+the only assumption on the joint histories of the rings is
+\eqref{br:G} for all their labels given the joint past. In particular
+their worst-case simultaneous error probability at a specified
+position for $j$ prescribed rings is at most $b^j$, where $b$
+bounds the individual worst cases. The product statement is
+proved there by completing weighted subprobability laws at the
+ideal outcome and performing backwards induction. It applies
+here even for correlated baths and interactions crossing the
+boundaries between rings. Thus \cref{rc:sec:coding}
+gives any rate below one bit per logical cell, with sufficiently
+small fixed noise, block failure at most $\exp(-c_1 N^{1-\beta})$
+at any $n\le\exp(c_2^{\sqrt{\log N}})$ for some $c_1>0,c_2>1$.
+The layouts have bounded range but need not be translation invariant.
+
+\subsection{What a shared bath qubit can reveal}\label{br:sec:attack}
+
+The estimate through each bath component in the recording
+interval is essential to a general guarantee for this record.
+For a power $p>1$ one might try instead to keep small
+\[
+     \sup_{t,b}
+       \left(\sum_{A\ni b}\norm{H_A(t)}_\infty^p\right)^{1/p}
+\]
+on bath components $b$, while still bounding the sum on each
+visible spin. The failure already occurs with constant local
+dimension. We take one term per pair of sites.
+
+\begin{theorem}[Sharp summation power for the record]\label{br:thm:sharp}
+Fix any recording parameters $\gamma>0$, $0<\nu<1$ and
+$0\le\xi<1$ for qubits in \eqref{br:channel}. For every finite
+$p>1$ and every $\epsilon>0$ one shared bath qubit and two-body
+Hamiltonians suffice to make the conditional probability of
+an output disagreement at one site exceed $1-\epsilon$
+on a positive-probability full record. The pointwise norm sum
+on each visible spin and the pointwise $\ell^p$ norm at the
+bath qubit can both be at most $\epsilon$. The input is a
+product and the Hamiltonians are deterministic, with no access
+to any records or clock times. The same conclusion holds for
+a bound on the maximum individual coupling.
+\end{theorem}
+
+\begin{proof}
+Call the distinguished visible spin the first spin. Start it
+and the bath qubit in state $0$. Start $m$ other spins, the
+probes, in $\ket+=(\ket0+\ket1)/\sqrt2$. Throughout the
+interval all visible spins undergo the specified independent
+recording dynamics. The bath has no internal evolution.
+Set $0<a\le\min(\epsilon,1)$. For $r>0$ small, during
+$[1-2r,1-r]$ use the Hamiltonian
+\[
+       a(\ket{11}\bra{00}+\ket{00}\bra{11})
+\]
+on the first spin and bath. In the final interval $[1-r,1]$
+the bath acts only as a control in its computational basis.
+Thus one may split the final record probabilities into the
+two diagonal branches of the bath at $1-r$, called flag
+zero and flag one.
+
+On flag one and first record zero, the first spin has final
+value one with probability tending to one as $r\downarrow0$.
+To prove this, restrict first to histories with no ring
+on that spin in the last $2r$. Before that time the event
+of record zero and physical spin zero has a probability bounded
+below independently of small $r$, for example by using no
+earlier ring and the uniform fallback. The flag-one probability
+from this part is at least $e^{-\gamma}\sin^2(ar)/2$.
+With no ring in the last $2r$ every flag-one branch has first
+spin one. For any fixed schedule on this spin, the total
+probability of flag one is at most $(ar)^2$. Indeed dilate
+all the channels keeping their outcomes. The final vector
+with the pulse differs from the vector without it by at most
+$ar$, by telescoping between the rings, and the latter has
+zero projection on flag one. The bound holds after averaging
+all internal readings for this schedule. The contribution with
+a ring on the first spin in the last $2r$ and flag one is
+therefore at most $2\gamma r(ar)^2$. This proves the assertion.
+
+In the last interval couple the bath to each probe with
+Hamiltonian
+\[
+        \ket1\bra1_{\rm bath}\otimes bY,\qquad
+               b=a m^{-1/p},
+\]
+where $Y$ is the Pauli matrix with sign chosen so that a positive
+rotation from $\ket+$ favours value one. The norms obey both
+bounds of the theorem. On a fixed flag the probes evolve
+independently. On flag zero each reports one with probability
+$1/2$. On flag one denote that probability by $p(b)$. It is
+differentiable at zero and $p'(0)>0$. Here is a direct
+calculation. Insert one infinitesimal rotation at $v\in[1-r,1]$
+in the unperturbed evolution. The transverse polarization is
+$e^{-\gamma v}$, since a ring erases it. An infinitesimal angle
+in the exponent changes the population of one at rate
+$e^{-\gamma v}$. With no later ring the record is unchanged.
+With $k\ge1$ later rings, the change at the last report has
+the positive multiplier
+$(1-\nu)^k(1-\xi)^{k-1}$. Consequently
+\[
+ p'(0)=\int_{1-r}^1 e^{-\gamma v}
+    \sum_{k\ge1} e^{-\gamma(1-v)}
+    \frac{(\gamma(1-v))^k}{k!}(1-\nu)^k(1-\xi)^{k-1}\dd v>0 .
+\]
+Differentiation under the average follows from the same norm
+bound on an inserted pulse, or the finite-dimensional forward
+equation including the last record. Earlier records need not
+be independent of the spin, since any later ring overwrites them.
+
+Now condition on first record zero and every probe reporting
+one. For fixed small $r$ this multiplies the prior odds of
+flag one given first record zero by
+\[
+              (2p(b))^m\ge(1+c_r a m^{-1/p})^m
+                    \longrightarrow\infty .
+\]
+Conditionally on the flag, observing the probes has no further
+effect on the first spin. First choose $r$ small and then $m$
+large. This proves the theorem, and the same construction
+satisfies a bound on the maximum coupling.
+\end{proof}
+
+The record used here can be extremely rare. The theorem
+concerns a uniform conditional assertion. It does not show
+that an unobserved classical memory has been erased. If a
+perfect copy of the first spin is read just afterwards, the
+same example does violate a small conditional error bound for
+that copy relative to the recorded value. For $\ell^1$ control,
+\cref{br:thm:post} gives the complementary guarantee with the
+reference error small enough for the desired accuracy.
+
+
+\subsection{Can a bath return entanglement to the visible spins?}\label{br:sec:return}
+
+We now discard all the records, trace out the bath, and ask
+whether the resulting channel on the visible spins breaks
+entanglement with a reference. To exclude an effect due to
+prior correlations, fix the initial bath in a pure state
+independent of everything else. We show that the same sum
+of interaction strengths is essential even in this experiment.
+
+Consider two-body interactions between visible qubits and bath
+components. For $m$ qubits permit a list $x$ of $m$ relative
+strengths from a set $\mathcal B_m\subset[0,1]^m$. At strength
+$\epsilon$, in each time slice and through each bath component,
+allow pair Hamiltonians of norms bounded entrywise by
+$\epsilon x$. Require that the sum of the norms through each
+visible qubit be at most $\epsilon$. Assume that one can use
+one pair at the full strength, with the other entries zero.
+The lists need not have any permutation symmetry. We can
+include zero couplings to extra qubits. Write
+\[
+         D=\sup_{m,x\in\mathcal B_m}\sum_{j=1}^m x_j .
+\]
+For example, $D=1$ under an $\ell^1$ unit bound and $D=\infty$
+for every $\ell^p$ unit bound with $1<p\le\infty$.
+
+\begin{theorem}[A criterion for a shared environment]\label{br:thm:return}
+Use the independent qubit channels \eqref{br:channel} for unit
+time, or use independent depolarization with generator
+$\gamma(\Tr(\cdot)\mi/2-\id)$ on each qubit.
+\begin{enumerate}
+\item If $D<\infty$, the error estimate of \cref{br:thm:post}
+for \eqref{br:channel} holds at sufficiently weak coupling
+whenever the unperturbed parameters leave a strict margin in
+its hypothesis. If the strict dual condition \eqref{br:dual}
+holds on the single-spin channels, an interval at sufficiently
+weak coupling breaks entanglement and gives separable visible
+outputs. For depolarization this applies for every $\gamma>\log 3$.
+\item If $D=\infty$, for every $\epsilon,\gamma>0$ and every
+$0<\eta<1$ there is an allowed evolution for which a visible
+qubit and an untouched reference have Bell fidelity greater
+than $1-\eta$ after selection on a positive-probability outcome
+of measurements of the other visible qubits. This holds
+without using any record of the dynamics. One bath of dimension
+four is enough. With a bath of dimension nine, product input
+on the visible spins, and no reference, two visible qubits can
+likewise have Bell fidelity greater than $1-\eta$ after selection.
+\end{enumerate}
+Consequently in the second case the unselected channel itself
+can fail to break entanglement, and its unselected output on a
+product state can fail to be fully separable. For
+\eqref{br:channel}, \cref{br:thm:sharp} also extends to every such
+family with $D=\infty$.
+\end{theorem}
+
+\begin{proof}
+When $D<\infty$ the integrated strengths through the bath and
+visible sites are at most $D\epsilon$ and $\epsilon$ in operator
+norm, respectively. The diamond norm of a commutator costs at
+most twice this. Apply \cref{br:thm:post,br:prop:eb}. For the
+depolarizing channel take the four pure states with Bloch
+vectors $u_j$ at the vertices of a regular tetrahedron. Their
+trace duals are $(\mi+3u_j\cdot\sigma)/4$ because distinct
+vertices have dot product $-1/3$. The adjoint of the channel
+on each dual has least eigenvalue $(1-3e^{-\gamma})/4$.
+
+Hereafter suppose that $D=\infty$. We first record a consequence
+of the probe calculation. If conditional on a flag the
+likelihood ratio for a particular outcome of probe $j$ is
+$L(b_j)\ge1+c b_j$ at strengths $0\le b_j\le a$, $c>0$, then
+\begin{equation}\label{br:boost}
+        \prod_j L(a x_j)\ge 1+ca\sum_j x_j .
+\end{equation}
+Choosing any fixed $a>0$ sufficiently small and then a permitted
+list makes this ratio arbitrarily large. Thus if the flag had
+any positive prior probability, the selected probes give
+posterior flag probability arbitrarily close to one. This
+already extends \cref{br:thm:sharp} by using a separate coupling
+$b_j=a x_j$ for each probe.
+
+For the present experiment, measure the probes in the designated
+basis \emph{at the end}. Use the same input $\ket+$ and the
+same controlled rotation for the final time interval of length
+$r$, with sign chosen as before. Without the flag the
+probability of one is $1/2$. The derivative on the flag branch
+is now
+\[
+      \int_{1-r}^1 e^{-\gamma v}e^{-h(1-v)}\,\dd v>0,
+\]
+where $h=\gamma[1-(1-\nu)(1-\xi)]$ for \eqref{br:channel} and
+$h=\gamma$ for depolarization. Indeed the transverse polarization
+at $v$ and the retention of a population difference thereafter
+are the two exponential factors, respectively. This proves
+the required lower bound on $L$ for the terminal measurements.
+
+We next construct the flag. Denote the four bath states by
+$e,0,1,f$. Start the bath in $e$ and a visible qubit $A$ in
+a Bell pair with a reference $R$. For $0<r<1/3$, in $[0,r]$
+and $[1-2r,1-r]$ use the respective Hamiltonians
+\[
+ a\sum_{j=0,1}\ket{0,j}\bra{j,e}+\text{h.c.},\qquad
+ a\sum_{j=0,1}\ket{j,f}\bra{0,j}+\text{h.c.}
+\]
+in the order $A$, bath. Each has norm $a$, which can be
+any fixed number in $(0,\min(1,\epsilon)]$. A later reduction
+of the probe strength imposes no change on these pulses.
+Only the final bath state $f$ activates the probes.
+
+Both local dynamics can be represented by rate-$\gamma$
+Poisson channels. If there is no ring on $A$ in the first $r$
+and last $2r$, projection onto $f$ gives exactly the Bell pair
+on $AR$, whenever this projection succeeds. In fact the
+first transfer leaves $A$ in zero and puts its previous qubit
+in the two-dimensional bath subspace. The middle evolution
+can affect only $A$. The second transfer selects $A$ in zero
+and restores the pair. Other branches have no component in
+$f$. The probability from schedules with no ring on $A$ at
+all is $e^{-\gamma}\sin^4(ar)$.
+
+For every fixed ring schedule the probability of $f$ is at
+most $(ar)^4$. In an isometric dilation, passage out of $e$
+in the first pulse has amplitude norm at most $ar$ by
+comparison with no pulse. Only this part can reach $f$, and
+the same comparison in the second pulse contributes a further
+factor at most $ar$. The contribution of schedules with a ring
+on $A$ in the first $r$ or last $2r$ is therefore at most
+$3\gamma r(ar)^4$. It follows that given $f$ the Bell
+fidelity tends to one as $r\downarrow0$. During the final
+probe interval the bath is only a control, so its diagonal
+blocks suffice after it is traced out. On $f$ the probes
+are independent of the pair. Apply \eqref{br:boost} after fixing
+$r$ to obtain the desired fidelity using only a visible
+measurement.
+
+For two visible outputs, take a bath consisting of two
+three-level registers $0,1,f$ in a Bell pair on their $0,1$
+subspaces. Start the two visible qubits in zero. On each qubit
+use the second transfer above with its own register, in two
+consecutive intervals of length $r$ just before the final
+probe interval. Use $f,f$ as the control. The two transfers
+are sequential so that the Hamiltonians obey the specified
+one-pair bound. No rings on either qubit contribute probability
+$e^{-2\gamma}\sin^4(ar)$. With no ring on either in the last
+$3r$ the selected pair is perfect. With a ring there the
+probability of joint success is at most $6\gamma r(ar)^4$,
+by the same two amplitude estimates. This proves the assertion
+after \eqref{br:boost}. A product vector has squared overlap at
+most $1/2$ with a Bell pair by Cauchy--Schwarz. Local selection
+on the probes preserves separability across the reference
+cut and preserves full separability, respectively. Thus for
+$\eta<1/2$ the conclusions concern the state before selection
+as well.
+\end{proof}
+
+\begin{corollary}[Distance from separability]\label{br:cor:distance}
+In the second case of \cref{br:thm:return}, when independent
+disjoint copies of the apparatus are allowed, the trace
+distance of the unselected output from the indicated separable
+set can approach one. The channel in the reference experiment
+can have half diamond distance arbitrarily close to one from
+every entanglement-breaking channel.
+\end{corollary}
+\begin{proof}
+For a positive integer $l$ use $\eta=l^{-3}$, $l\ge2$.
+In each of $l$ groups use sufficiently many copies that at
+least one selection succeeds with probability $1-l^{-3}$
+or more. Identify the first such copy in each group, retaining
+only its pair. This uses only local measurements on probes and
+a classical message, including to the holder of the reference
+when present. Declare failure if a group has no pair. Test the
+remaining pairs against $l$ Bell pairs. Independence implies
+overall acceptance at least $(1-l^{-3})^{2l}$. From a separable
+input to this test the conditional state of these pairs remains
+separable across the two sides, so acceptance is at most
+$2^{-l}$ by the Schmidt coefficients. The difference bounds
+trace distance from below. In the reference experiment use
+the same joint input on the channel being compared. No
+entanglement-breaking channel can produce a nonseparable
+state across that cut.
+\end{proof}
+
+\subsection{Finite statements in Lean}\label{br:sec:lean}
+
+We specify the connection to the formal results in \cite{lean}
+to distinguish the algebraic comparison from its dynamical
+application. In \texttt{Gacs.LocalWeights} the results
+\texttt{Control.Operator.controlled}, \texttt{deletion} and
+\texttt{lower} prove \eqref{br:forced}, \eqref{br:delete} and the
+lower bound in a unital $C^*$-algebra. The one-site comparison
+and its iteration over a region are
+\texttt{Footprints.compare\_operator} and
+\texttt{Footprints.compare\_region}. The finite statement
+\texttt{Tilt.posterior} starts with the normalized positive
+effects of the possible error sets and a local expansion of
+their tilted sums. It gives the order inequality for any
+specified set of errors. The matrix version
+\texttt{Tilt.conditioned} evaluates on a purification.
+In \texttt{Tilt.input} this supplies the input projection
+bounds for a coherent circuit.
+
+For a way to obtain such expansions in a finite array,
+\texttt{ArrayCircuit.OperatorRead.tilt} uses an array of
+linear maps on real vector spaces. A step on a product is the
+sum of the reference product and a signed multiple of another
+product, equal to the reference outside its support. An
+endpoint reading is a product of self-adjoint one-site
+operators, commuting at distinct sites. Its normalized
+reference factor is the identity. This model can be used
+directly when the ideal recording operation always returns
+a consistent spin. A general finite-dimensional difference
+can be expanded on a product basis of local linear maps and
+charged by the sum of the absolute coefficients with local
+norm factors. This change of norm can cost dimension-dependent
+constants. The operator proof in \cref{br:sec:posterior} uses the
+diamond norm directly, including for arbitrarily large bath
+components.
+
+For the following update, \texttt{Gacs.Hybrid.Circuit.from\_record}
+proves a finite amplitude estimate. In that statement give one
+weight $z_u\ge1$ to each tested output $u$. Count as possible
+causes both the input disagreements required to be absent
+and the gates required to be ideal for that output.
+Write $C_u$ for this list. Give an input cost equal to the
+square root of its conditional error parameter, and give a
+gate the operator norm cost of its difference. If
+\[
+   \sum_{i\in C_u}\mathrm{cost}(i)
+         \prod_{v:\,i\in C_v}z_v\le1
+        \quad\text{at every test},
+\]
+and a nonzero path of basis entries cannot yield a failure
+when the listed inputs are correct and listed gates ideal,
+the squared norm projected onto joint failure is at most
+$\norm{v}^2\prod_u z_u^{-2}$ for branch vector $v$.
+This is a circuit alternative to the continuous calculation
+\eqref{br:drive}. The identification of the generator and
+instrument, the continuous estimates, the infinite-volume
+limit, the application of \eqref{br:gacs} and the construction
+with a shared qubit are analytic arguments. For the converse,
+\texttt{Gacs.Bath.Profiles.posterior} proves amplification
+from \eqref{br:boost} for arbitrary permitted lists and
+\texttt{Gacs.Bath.lp\_unbounded} verifies the obstruction for
+every finite real $p>1$.
+\endgroup
