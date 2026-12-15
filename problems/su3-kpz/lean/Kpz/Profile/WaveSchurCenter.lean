@@ -48,7 +48,7 @@ lemma Mesh.scaled_second (M : Mesh) {y C : ℝ} (h : Tail.Bound (M.sample y) C) 
 private lemma fine_sequence : ∃ M : ℕ → Mesh, Tendsto (fun i => (M i).h) atTop (𝓝 0) := by
   let : Rectangle.toward.IsCountablyGenerated := by unfold Rectangle.toward; infer_instance
   obtain ⟨v,hv⟩ := exists_seq_tendsto Rectangle.toward
-  have hx : (0:ℝ) ∈ Icc (0:ℝ) 1.8 := by norm_num
+  have hx : (0:ℝ) ∈ Icc (0:ℝ) 5 := by norm_num
   exact ⟨Rectangle.grid hx ∘ v,(Rectangle.step_limit hx).comp hv⟩
 
 variable (T : Tilt)

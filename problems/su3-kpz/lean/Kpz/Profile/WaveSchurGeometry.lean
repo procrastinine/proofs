@@ -35,11 +35,11 @@ instance : NeBot toward :=
 lemma shrinking : Tendsto (fun v : Steps => (v:ℝ)) toward (𝓝 0) :=
   tendsto_comap.mono_right nhdsWithin_le_nhds
 
-variable (hx : x ∈ Icc (0:ℝ) 1.8)
+variable (hx : x ∈ Icc (0:ℝ) 5)
 
 include hx in
 lemma valid (v : Steps) : Geometry (v:ℝ) x :=
-  ⟨hx.1,by linarith only [hx.2],v.property.1,v.property.2⟩
+  ⟨hx.1,hx.2,v.property.1,v.property.2⟩
 
 lemma step_scale (h : Geometry u x) : side u x * step u x ^ 3 = 1 := by
   rw [step,← rpow_mul_natCast h.side_positive.le]

@@ -63,10 +63,28 @@ import Kpz.Profile.WaveSchurMixedLimit
 import Kpz.Profile.WaveSchurCaps
 import Kpz.Profile.WavePainleveFlux
 import Kpz.Profile.WavePainlevePosWeight
+import Kpz.Profile.WavePainleveEvolution
+import Kpz.Profile.WavePainleveEvolutionVariation
+import Kpz.Profile.WaveAdjacentSpinFinite
+import Kpz.Profile.WaveProjectionSum
+import Kpz.Profile.WaveFrequencyFinitePart
+import Kpz.Profile.WaveQuartic
 import Lean.Util.CollectAxioms
 
 /-! Dependency and axiom checks for the standalone comparison. -/
 
+#print axioms Kpz.Profile.Quartic.response_expansion
+#print axioms Kpz.Profile.Quartic.response_moments
+#print axioms Kpz.Profile.Quartic.correction_integral
+#print axioms Kpz.Profile.Quartic.corrected_pairing
+#print axioms Kpz.Profile.Quartic.test_rate
+#print axioms Kpz.Profile.Quartic.cutoff_rate
+#print axioms Kpz.Profile.Frequency.FinitePart.test_rate
+#print axioms Kpz.Profile.Frequency.FinitePart.cosine_rate
+#print axioms Kpz.Profile.Frequency.FinitePart.cutoff_rate
+#print axioms Kpz.Profile.Frequency.FinitePart.cutoff_limit
+#print axioms Kpz.Profile.Frequency.FinitePart.shape_fourth
+#print axioms Kpz.Profile.Frequency.FinitePart.law_fourth
 #print axioms Kpz.Profile.UniformColour.Certificate.Effective.reference_gap
 #print axioms Kpz.Profile.UniformColour.Certificate.Reference.KpzLaw.four
 
@@ -85,6 +103,51 @@ import Lean.Util.CollectAxioms
 #print axioms Kpz.Headline.measured_separation
 #print axioms Kpz.Headline.finite_measurements
 #print axioms Kpz.Headline.green_separation
+#print axioms Kpz.Profile.Painleve.Evolution.exists_evolution
+#print axioms Kpz.Profile.Painleve.Evolution.modified_KdV
+#print axioms Kpz.Profile.Painleve.Evolution.potential_shift
+#print axioms Kpz.Profile.Painleve.Evolution.airy
+#print axioms Kpz.Profile.Painleve.Evolution.pair_evolution
+#print axioms Kpz.Profile.Painleve.Evolution.pair_square
+#print axioms Kpz.Profile.Painleve.Evolution.linearized
+#print axioms Kpz.Profile.Painleve.Evolution.heat
+#print axioms Kpz.Profile.Painleve.Evolution.spatial_equation
+#print axioms Kpz.Profile.Painleve.Evolution.rho_mass
+#print axioms Kpz.Profile.Painleve.Evolution.variance_height
+#print axioms Kpz.Profile.Painleve.Evolution.spin_readout
+#print axioms Kpz.Profile.Painleve.Evolution.smooth_U
+#print axioms Kpz.Profile.Painleve.Evolution.smooth_rho
+#print axioms Kpz.Profile.Painleve.Evolution.kp_equation
+#print axioms Kpz.Profile.Painleve.Evolution.linear_KP
+#print axioms Kpz.Profile.Painleve.Evolution.potential_equation
+#print axioms Kpz.Profile.Painleve.Evolution.phi_tangent
+#print axioms Kpz.Profile.Painleve.Evolution.spin_tangent
+#print axioms Kpz.Profile.Painleve.Evolution.tangent_integral
+#print axioms Kpz.Profile.Painleve.Evolution.stationary_derivative
+#print axioms Kpz.Profile.Adjacent.Grid.table
+#print axioms Kpz.Profile.Adjacent.Grid.bound
+#print axioms Kpz.Profile.Adjacent.stationary_ceiling
+#print axioms Kpz.Profile.Adjacent.product_law_le
+#print axioms Kpz.Profile.Painleve.AdjacentInner.height
+#print axioms Kpz.Profile.Painleve.AdjacentOuter.height
+#print axioms Kpz.Profile.Schur.Rectangle.colour_integral_wide
+#print axioms Kpz.Profile.Schur.Rectangle.colour_law
+#print axioms Kpz.Profile.Adjacent.Spin.canonical_ratio
+#print axioms Kpz.Profile.Adjacent.Spin.narrow_bounds
+#print axioms Kpz.Profile.Adjacent.Spin.wide_bounds
+#print axioms Kpz.Profile.Adjacent.Spin.Transfer.paired
+#print axioms Kpz.Profile.Adjacent.Spin.Comparison.lower_of_nodes
+#print axioms Kpz.Profile.Adjacent.Spin.Comparison.spin_lower
+#print axioms Kpz.Profile.Adjacent.Spin.Comparison.width_gap
+#print axioms Kpz.Profile.Adjacent.Spin.Comparison.mixture_gap
+#print axioms Kpz.Profile.Adjacent.Spin.finiteWindow_eq
+#print axioms Kpz.Profile.Adjacent.Spin.Comparison.finite_gap
+#print axioms Kpz.Profile.UniformColour.Certificate.Square.ProjectionSum.lieb
+#print axioms Kpz.Profile.UniformColour.Certificate.Square.ProjectionSum.adapted_jensen
+#print axioms Kpz.Profile.UniformColour.Certificate.Square.ProjectionSum.potential_step
+#print axioms Kpz.Profile.UniformColour.Certificate.Square.ProjectionSum.Observed.tower
+#print axioms Kpz.Profile.UniformColour.Certificate.Square.ProjectionSum.Observed.trace_bound
+#print axioms Kpz.Profile.UniformColour.Certificate.Square.ProjectionSum.Observed.moment
 #print axioms Kpz.Profile.Painleve.curve_verified
 #print axioms Kpz.Profile.Painleve.uniform_enclosure
 #print axioms Kpz.Profile.Painleve.Approximation.right

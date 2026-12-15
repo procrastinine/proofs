@@ -492,6 +492,7 @@ import Kpz.Headline.TraceFour
 import Kpz.Headline.TracePhysical
 import Kpz.Headline.TracePositive
 import Kpz.Headline.TraceStationary
+import Kpz.Headline.StationaryMixtures
 import Kpz.Profile.ScatterCdfProfile
 import Kpz.Profile.ScatterChargeVariance
 import Kpz.Profile.ScatterClassicalRates
@@ -504,6 +505,7 @@ import Kpz.Profile.WaveContactChannel
 import Kpz.Profile.WaveFieldDomain
 import Kpz.Profile.WaveFirstTest
 import Kpz.Profile.WaveFrequencyExchange
+import Kpz.Profile.WaveFrequencyFinitePart
 import Kpz.Profile.WaveHaarTurn
 import Kpz.Profile.WaveMomentumCauchy
 import Kpz.Profile.WaveMomentumComparison
@@ -515,7 +517,12 @@ import Kpz.Profile.WaveMomentumWeak
 import Kpz.Profile.WaveNonlinear
 import Kpz.Profile.WavePainleveFlux
 import Kpz.Profile.WavePainlevePosWeight
+import Kpz.Profile.WavePainleveEvolution
+import Kpz.Profile.WavePainleveEvolutionVariation
+import Kpz.Profile.WaveAdjacentSpinFinite
 import Kpz.Profile.WavePhaseDistance
+import Kpz.Profile.WaveProjectionSum
+import Kpz.Profile.WaveQuartic
 import Kpz.Profile.WaveReferenceBand
 import Kpz.Profile.WaveReferenceTest
 import Kpz.Profile.WaveReferenceValues

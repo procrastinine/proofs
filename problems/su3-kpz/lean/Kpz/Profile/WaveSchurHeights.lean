@@ -27,28 +27,41 @@ open UniformColour ComplexKernel
 /-- The reference height is the long-rectangle variance in spatial units. -/
 def colour (x : ℝ) := limUnder (𝓝[>] (0:ℝ)) (fun u => measurement u x)
 
+private lemma in_range (hx : x ∈ Icc (0:ℝ) 1.8) : x ∈ Icc (0:ℝ) 5 :=
+  ⟨hx.1,hx.2.trans (by norm_num)⟩
+
 theorem colour_limit (hx : x ∈ Icc (0:ℝ) 1.8) :
     Tendsto (fun u => measurement u x) (𝓝[>] 0) (𝓝 (colour x)) := by
-  obtain ⟨_,_,h⟩ := integral_limit hx
+  obtain ⟨_,_,h⟩ := integral_limit (in_range hx)
   rwa [colour,h.limUnder_eq]
 
 theorem colour_nonneg (hx : x ∈ Icc (0:ℝ) 1.8) : 0 ≤ colour x := by
-  let R := ray hx (Ultrafilter.of toward) (Ultrafilter.of_le toward)
+  let R := ray (in_range hx) (Ultrafilter.of toward) (Ultrafilter.of_le toward)
   have hm : map (fun v : Steps => (v:ℝ)) toward = 𝓝[>] (0:ℝ) :=
     map_comap_of_mem step_range
   have hc := colour_limit hx
   rw [← hm,tendsto_map'_iff] at hc
   have h : colour x = 2*R.a :=
     tendsto_nhds_unique (hc.mono_left (Ultrafilter.of_le toward))
-      (limit_ray hx _ (Ultrafilter.of_le toward))
+      (limit_ray (in_range hx) _ (Ultrafilter.of_le toward))
   rw [h]
   exact mul_nonneg (by norm_num) (ge_of_tendsto R.area_limit
     (.of_forall fun _ => Ray.area_nonneg _ _))
 
-theorem colour_integral (hx : x ∈ Icc (0:ℝ) 1.8) :
+theorem colour_integral_wide (hx : x ∈ Icc (0:ℝ) 5) :
     Painleve.ReferenceIntegral 0 (x/2) (colour x/2) := by
   obtain ⟨a,h,h'⟩ := integral_limit hx
   rwa [colour,h'.limUnder_eq,mul_div_cancel_left₀ a (by norm_num : (2:ℝ) ≠ 0)]
+
+theorem colour_integral (hx : x ∈ Icc (0:ℝ) 1.8) :
+    Painleve.ReferenceIntegral 0 (x/2) (colour x/2) :=
+  colour_integral_wide (in_range hx)
+
+theorem colour_law : Reference.ColourLaw colour := by
+  intro y hy
+  have hx : 2*y ∈ Icc (0:ℝ) 5 :=
+    ⟨mul_nonneg (by norm_num) hy.1,by linarith only [hy.2]⟩
+  simpa only [mul_div_cancel_left₀ _ (by norm_num : (2:ℝ) ≠ 0)] using colour_integral_wide hx
 
 theorem origin : 1.2447709384626 ≤ colour 0 ∧ colour 0 ≤ 1.2447709384632 := by
   have h := colour_integral (x:=0) (by norm_num)

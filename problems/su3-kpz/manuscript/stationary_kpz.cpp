@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <array>
 #include <iostream>
+#include <iterator>
 #include <fstream>
 #include <string>
 #include <stdexcept>
@@ -279,11 +280,54 @@ L integral_square(const Series& p) {
                 if (p[j].mag()!=0) r+=3*p[i]*p[j]/(i+j+1);
     return r;
 }
+// For adjacent intervals interpolate B(2y) by its chord. A lower
+// bound for B(y) is the smaller of the two extended central chords.
+// It suffices to test both outer endpoints of each interval.
+void adjacent(const Weights& w, const Weights& w0) {
+    constexpr int knots[] = {0,2335,5541,7048,7668,7909,8001,8037,
+                             8058,8079,8123,8238,8552,9446,12000};
+    const L b=half_height(w,0), u=L(2335)/10000;
+    L bound=(half_height(w,2*u)-b)*(2*u).inv();
+    const L h=L(1)/10000;
+    for (size_t j=2;j<std::size(knots);++j) {
+        L a=L(knots[j-1])/10000, z=L(knots[j])/10000;
+        L c=(a+z)/2, m=half_height(w,c);
+        L left=(m-half_height(w,c-h))*10000;
+        L right=(half_height(w,c+h)-m)*10000;
+        for (int side=0;side<2;++side) {
+            L y=side?z:a, slope=side?left:right;
+            L value=(half_height(w,2*y)+b-2*(m+(y-c)*slope))*(2*y).inv();
+            bound=L(std::max(value.l,bound.l),std::max(value.h,bound.h));
+        }
+    }
+    bound.report("adjacent stationary upper test",1000000000L);
+    check(bound.h*1000000000L<245726596L*L::unit(),"adjacent upper bound");
+    L y=L(1611)/2000;
+    L point=(half_height(w,2*y)-2*half_height(w,y)+b)*(2*y).inv();
+    point.report("adjacent stationary lower test",1000000000L);
+    check(point.l*1000000000L>245726154L*L::unit(),"adjacent lower bound");
+    y=L(7)/8;
+    L s=half_height(w0,y,true), t=half_height(w0,2*y,true);
+    L colour=(t-2*s+half_height(w0,0,true))*(2*y).inv();
+    colour.report("adjacent colour",1000000000L);
+    check(colour.l*10000000L>2472063L*L::unit() &&
+          colour.h*10000000L<2472064L*L::unit(),"adjacent colour value");
+    check(2*s.h*100<L::unit()*195 && 2*t.h*100<L::unit()*352,
+          "adjacent colour heights");
+}
+
 void global_lower(const Weights& w) {
     Series p(order+1);
     for (int j=0;j<=order/2;++j) p[2*j]=w[j];
     p=derivative(p);
     L mass=at_three(p);
+    // The derivative at the point used for the two-height comparison.
+    const L y=L(805276134781629L)/1000000000000000L;
+    L slope;
+    for (auto it=p.rbegin();it!=p.rend();++it) slope=slope*y/3+*it;
+    slope.report("stationary slope polynomial",10000000000L);
+    check(slope.l*10000000000L>7329351472L*L::unit() &&
+          slope.h*10000000000L<7329351475L*L::unit(), "stationary slope");
     mass.report("truncated mass polynomial",1000000000L);
     check(mass.l*1000000000L>999997764L*L::unit(),"truncated mass");
     p=derivative(p);
@@ -373,6 +417,7 @@ int main(int argc,char** argv) {
 
     Weights w=integrate(false);
     global_lower(w);
+    adjacent(w,w0);
     L a=half_height(w,L(0)), endpoint=half_height(w,L(3));
     L y=7*a/5;
     check(y.l>0 && y.h<3*L::unit(), "height argument");

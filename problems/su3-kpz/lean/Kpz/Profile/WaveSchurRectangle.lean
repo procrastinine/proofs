@@ -40,7 +40,7 @@ lemma derivative (x : ℝ) : HasDerivAt (offsetLog x) (x/2) 0 := by
     ((hd.const_sub 1).log (by norm_num))).div_const 2).congr_deriv ?_
   norm_num
 
-variable (hx : x ∈ Icc (0:ℝ) 1.8) (U : Ultrafilter Steps)
+variable (hx : x ∈ Icc (0:ℝ) 5) (U : Ultrafilter Steps)
     (hu : (U : Filter Steps) ≤ toward)
 
 include hx in
