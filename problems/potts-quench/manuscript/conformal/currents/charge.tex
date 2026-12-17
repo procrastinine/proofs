@@ -1,0 +1,266 @@
+\section{The central charge of the energy field}\label{Cur:central}
+
+We finish the stress identification and give the conclusion that
+continues to hold when $m>3$.
+
+\begin{proposition}[Energy at arbitrary spin]\label{Cur:allstress}
+For every spin $S=m/2$ the joint products including
+\eqref{Cur:energy} converge. The two stresses obey
+\eqref{Cur:TJ}--\eqref{Cur:TT} with a common central charge
+$c$ in a bounded vacuum distribution determined by $\omega$.
+Writing $c_J=3m/(m+2)$, its support satisfies
+\[
+ c=c_J \quad\text{or}\quad c\ge c_J+\tfrac12 .
+\]
+The products at a given $c$ are those of the level-$m$ currents
+with their quadratic stress and an independent vacuum stress of
+charge $c-c_J$ in each direction.
+\end{proposition}
+
+\subsection{The two central operators agree}
+
+Choose real smooth $f,g$ of zero integral in a bounded positive
+interval with $\int f'g=0$ and $\int f'''g\ne0$. For instance
+take any nonzero such $f$ and subtract from $f'''$ its orthogonal
+projection onto $f'$ to get $g$. The derivatives are independent
+by uniqueness for a constant-coefficient ordinary differential
+equation. Since $fg'-f'g$ has zero integral,
+\eqref{Cur:TT} expresses $\Curc_\epsilon$ entirely by derivatives
+of one wave of the energy in that interval. Thus
+\eqref{Cur:realize} applies to $\psi=P(\Curc_\epsilon)\Omega$
+for any polynomial $P$. In particular its norm and all the
+vacuum moments of either central operator are independent of
+subsequence.
+
+For the corresponding lattice ground vector $\xi$, the two
+coefficients in \eqref{Cur:scaling} are the same. Indeed both
+come from \eqref{Cur:coef} on the same set of boost orbits.
+Test \eqref{Cur:cA} on either branch using the spacetime
+derivative \eqref{Cur:deriv} on $\psi$, which agrees in the
+limit with the measurement on $\xi$ by \eqref{Cur:realize}.
+It follows that
+\begin{equation}\label{Cur:equal}
+ \frac{\gamma^2}{24\pi}
+  \langle\psi,\Curc_+\psi\rangle
+ =\frac{\gamma^2}{24\pi}
+  \langle\psi,\Curc_-\psi\rangle=A_{h^\circ,\xi}.
+\end{equation}
+Polarizing first among polynomials in $\Curc_+$ and then among
+those in $\Curc_-$ gives
+$\|(\Curc_+-\Curc_-)\Omega\|^2=0$. By centrality they agree on
+the joint cyclic space. Denote the common operator by $\Curc$.
+Its bounded vacuum law is determined by the moments just computed.
+
+\subsection{An upper bound by local spin matrices}
+
+With $A=([h_1,[h_0,h_1]]-[h_0,[h_0,h_1]])/2$ as in
+\eqref{Cur:A}, equations \eqref{Cur:coef} and \eqref{Cur:equal}
+give
+\begin{equation}\label{Cur:centrallocal}
+ \langle\psi,\Curc\psi\rangle
+ \le\frac{4}{\pi^2}\langle\xi,A\xi\rangle .
+\end{equation}
+Indeed $C_{h^\circ,\xi}=\langle\xi,A\xi\rangle/6$ and
+$\gamma=\pi$. By translation invariance we may replace $A$ on
+the right by the mean $\overline A$ over the $r-2$ consecutive
+triples in $r$ sites. The following strict upper bounds $b_m$
+for its largest eigenvalue will suffice.
+\[
+\begin{array}{c|ccc}
+ m&1&2&3\\ \hline
+ r&3&3&5\\
+ b_m&13/4&49/10&28/5
+\end{array}
+\]
+
+We describe the exact arithmetic for this finite inequality.
+A reproducible calculation is included in
+\texttt{spin\_bound.py}. In the weight basis $j=0,\ldots,m$ take
+$S^z=j-m/2$, raising coefficient $m-j$, lowering coefficient $j$
+and Gram entry $\binom mj^{-1}$. On two sites form the total
+Casimir $X=(\mathbf S_1+\mathbf S_2)^2$ and the bond
+\[
+ h=\sum_{s=0}^{m-1}2(H_s-H_m)
+       \prod_{\substack{0\le l\le m\\l\ne s}}
+       \frac{X-l(l+1)}{s(s+1)-l(l+1)} .
+\]
+Every eigenvalue of $\overline A$ occurs at total magnetic
+weight $0$ or $1/2$ according to parity, by spin invariance.
+Use the lexicographic basis there and the tensor Gram matrix $G$.
+Clear a common positive denominator in the symmetric matrix
+$G(b_m I-\overline A)$ to obtain $a$. At each step $k$ record
+$a_{kk}$ and replace each remaining upper-triangular entry by
+$(a_{kk}a_{ij}-a_{ki}a_{kj})/p$ with $p$ the preceding recorded
+value, initially one. These are the successive bordered minors
+by the determinant identity for a Schur complement. In the three
+cases the numbers of leading minors are $3$, $7$ and $155$ respectively,
+and every minor in these lists is positive.
+Sylvester's criterion gives the stated bounds.
+
+Since $\|\xi\|=\|\psi\|$, testing \eqref{Cur:centrallocal} on
+all $P$ shows that on the support of the central charge
+\begin{equation}\label{Cur:strict}
+ c\le4b_m/\pi^2<c_J+1/2\qquad (m=1,2,3).
+\end{equation}
+
+\subsection{Building the comparison products}
+
+We include the normalization and positivity argument on the line,
+since an identification just from the pressure coefficient would
+not exclude a commuting field. Use $z=\gamma\tau+i\epsilon x$,
+$\Curj^a=2\pi J_\epsilon^a$ and $\CurT=2\pi T_\epsilon/\gamma$.
+In one chiral free-fermion realization of level $m$, the current
+product has singular part
+\[
+ \Curj^a(z)\Curj^b(w)\ \sim\
+   \frac{m\delta_{ab}}{2(z-w)^2}
+       +\frac{i f^{ab}_c\Curj^c(w)}{z-w}
+\]
+by the double and single contractions. Subtract the double pole
+for equal colours, take the coincident limit and sum with coefficient
+$(m+2)^{-1}$ to obtain the quadratic stress $\CurT_J$.
+
+Here is a mode verification of its commutators. Modes are Laurent
+coefficients with powers $z^{-n-1}$ for a current and $z^{-n-2}$
+for a stress, integrated on nested circles. The residue of the
+current singular part gives
+\[
+ [J_n^a,J_l^b]=i f^{ab}_c J_{n+l}^c+
+        (m/2)n\delta_{ab}\delta_{n+l,0}.
+\]
+Regular products in the point split give the stress modes
+\[
+ L_n=(m+2)^{-1}\sum_{a,p}:J_p^a J_{n-p}^a: ,
+\]
+where a first index $p\ge0$ is placed on the right. This follows
+by taking the two contours on either side of the second mark
+in the regular Laurent coefficient. Sums truncate on the vacuum
+and its fixed descendants. In the commutator of the numerator
+with $J_j^b$ the two central terms give $-mjJ_{n+j}^b$.
+After shifting $p$ by $j$ the Lie terms cancel except when the
+ordering changes. For $j>0$ the remainder is
+\[
+ -i\sum_{0\le p<j}\sum_{a,c} f^{ab}_c
+            [J_p^a,J_{n+j-p}^c]=-2jJ_{n+j}^b ,
+\]
+using the $\mathfrak{su}(2)$ structure constants. For $j<0$
+take the reversed interval with opposite sign. Hence
+$[L_n,J_j^b]=-jJ_{n+j}^b$. Applying this to $L_l$ and shifting
+the index again gives $(n-l)L_{n+l}$ plus the ordering correction,
+for $n>0$,
+\[
+ \frac{3m}{2(m+2)}\sum_{p=0}^{n-1}(n-p)p\,
+        \delta_{n+l,0}=\frac{c_J}{12}(n^3-n)\delta_{n+l,0}.
+\]
+This is the Sugawara construction in the present normalization.
+
+For each integer $r\ge0$ add the stresses of $r$ independent
+abelian Gaussian currents in each chirality, independent also
+of the original currents. A Gaussian current $j$ with pair
+$(z-w)^{-2}$ gives $:j^2:/2$ of central charge one by the same
+calculation or by Wick contraction. The total stress therefore
+has charge $c_J+r$. Its rational vacuum functions have exactly
+the line commutators \eqref{Cur:affine}, \eqref{Cur:TJ},
+\eqref{Cur:TT} after undoing the normalization. To check the
+passage, the modes above give the singular parts
+\[
+ \CurT(z)W(w)\sim
+  \frac{p W(w)}{(z-w)^2}+\frac{\partial_w W(w)}{z-w}
+       +\Curone_{\{W=\CurT\}}\frac{c_J+r}{2(z-w)^4}
+\]
+for $W=\Curj^a,\CurT$ of weight $p=1,2$. These follow by taking
+the residues against all Laurent monomials, which determine
+the principal parts. Across $\operatorname{Re} z=0$ the jump
+of $1/z$ as a function of $x$ is $2\pi\delta_0(x)$. Higher
+poles follow by differentiation in $x$. This gives precisely
+the factors of $\epsilon,\gamma$ in the line brackets.
+Ordered boundary values are tempered with the positive-energy
+condition. Indeed each Wick product after the point limits is
+a finite sum of products of powers of Cauchy kernels between
+distinct marks. The Laplace representation of each ordered
+kernel uses nonnegative energies with polynomial density. At
+bounded cumulative energies every edge energy is bounded since
+it crosses at least one gap. This gives polynomial bounds for
+the ordered transforms and justifies the boundary values.
+A first insertion has no zero-energy atom, since it has at
+least one contraction with another mark.
+
+At fixed order these comparison products are polynomials in $r$
+by expanding the copies. Evaluate them at $r=\Curc-c_J$ in the
+vacuum law of $\psi=P(\Curc)\Omega$. This gives the actual joint
+products on $\psi$. Indeed the induction for \eqref{Cur:poly}
+uses only the commutator recursions, polarization in $P$, the
+positive-energy condition and absence of a vacuum atom, all
+valid here by \eqref{Cur:scaled}, \eqref{Cur:spinco} and centrality.
+For the spin atom more explicitly, $J_\epsilon(g)$ commutes
+with $P(\Curc)$ and has no atom on $\Omega$. The polynomial
+identity determines the products uniquely from the common
+central law. This proves convergence without passing to a
+subsequence. The same identities hold with positive Euclidean
+gaps by the spectral theorem.
+\subsection{The smallest possible additional charge}
+
+The residual stress $\CurT-\CurT_J$ has the vacuum products of
+the additional copies, interpolated to $r=c-c_J$. We explain
+why they satisfy the necessary positivity inequalities at every
+point of the support. For distinct Euclidean times, approximate
+spatial point insertions by smooth approximate identities. The
+comparison kernels are analytic away from collisions and all
+Gram forms of the actual products with their time-reflected
+adjoints are positive. Inside these forms we may also subtract
+the current double pole before taking the coincident limit to
+form $\CurT_J$. At each fixed order there is a common finite
+degree bound for the polynomials in $r$ before the limit. Thus
+convergence at finitely many integer values proves convergence
+of every coefficient. In the comparison examples the difference
+is exactly the independent additional stress. Its mixed products
+factor from the current theory, separately for each chirality.
+These identities persist at the interpolated parameter. Positivity
+of the resulting Gram forms after integration against
+$|P(c)|^2$ times the vacuum law implies positivity at every
+point of its support by polynomial approximation. The same
+argument applies directly to spacetime tests for the joint
+currents and total stress.
+
+For the residual functions map the half-plane of ket insertions
+to the disk by a fractional linear map so reflection becomes
+inversion in the unit circle with complex conjugation.
+The residual stress transforms with weight two. This is true
+at integer $r$ by the Gaussian contraction rule and the fact
+that the subtracted current pole transforms exactly under a
+fractional linear map. It therefore holds coefficient by
+coefficient. Thus the adjoint rule for the residual modes $L_n'$
+is $(L_n')^*=L_{-n}'$. For clarity, the reflected point contributes
+$\bar z^{-4}\CurT_{\rm res}(1/\bar z)$ in disk coordinates,
+which gives this adjoint by Laurent integration. One may take
+tied times by approaching with distinct times at distinct points.
+On nested circles of distinct radii the Gram matrices of the
+ordered contour integrals are limits of positive matrices by
+Riemann sums, since all remaining kernels are rational without
+collisions there. Hence the usual vacuum Gram matrices of these
+modes are positive. Their entries are computed by
+\[
+ [L_n',L_l']=(n-l)L_{n+l}'+\frac{r}{12}(n^3-n)\delta_{n+l,0},
+ \qquad L_n'\Omega=0\quad(n\ge-1),
+\]
+again by polynomial identities from the integer examples.
+
+The squared norm at grade two is $r/2$. At grade six take
+creation modes in the orders $(6),(4,2),(3,3),(2,2,2)$, with
+the displayed indices negated. Commuting positive modes to
+the right gives the Gram matrix
+\[
+ r\begin{pmatrix}
+ 35/2&5&18&24\\
+ 5&8+5r/2&14&24+9r/2\\
+ 18&14&36+8r&30\\
+ 24&24+9r/2&30&96+18r+3r^2/4
+ \end{pmatrix}.
+\]
+Its determinant is
+$\tfrac34 r^4(2r-1)(5r+22)^2(7r+68)$.
+It is negative throughout $0<r<1/2$. Thus either $r=0$ or
+$r\ge1/2$, proving \cref{Cur:allstress}. For $m=1,2,3$,
+\eqref{Cur:strict} forces $r=0$. The products then agree at
+every order with those of the currents and their quadratic
+stresses alone. This proves \cref{Cur:stress}.

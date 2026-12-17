@@ -1,0 +1,333 @@
+\section{Two commuting rows on the binary chain}\label{Path:sec:rows}
+
+For a square with lower letters $a,A$ and upper letters $b,B$,
+in that order from left to right, give weight zero unless the four
+sides are allowed. Otherwise put
+\begin{equation}\label{Path:eq:tile}
+ W_z(a,A;b,B)=D(1-z)\PathOne_{A=b}
+       +D(z)\PathOne_{a=B}\sqrt{\frac{\psi_A\psi_b}{\psi_a\psi_B}},
+                   \qquad D(z)=\frac{\sin(\lambda z)}{\sin\lambda}.
+\end{equation}
+Multiplying these weights along a periodic row gives a matrix
+$V(z)$ with lower row as input. The square lattice in the theorem
+uses $z=1/2$. For now take $m=4$ and use the binary letter
+$a=1-n$, so the only forbidden pair is $00$ and $\psi=(1,d)$.
+Write $u=\sqrt d$. We allow odd lengths too in this calculation.
+
+Multiplying each tile by $(\psi_a\psi_B/(\psi_A\psi_b))^{1/4}$
+has no effect on the periodic product. In this gauge interchanging
+the axes preserves the weight, and reversing the vertical direction
+changes $z$ to $1-z$. Hence
+\begin{equation}\label{Path:eq:Row}
+       V(0)=S,\qquad V(1-\bar z)=V(z)^*,\qquad
+       S^{-1}V'(0)=-N\lambda\cot\lambda-hH.
+\end{equation}
+Indeed one differentiated second summand permits a change of the
+centre letter only for equal neighbours, with the matrix
+\eqref{Path:eq:ham}.
+
+To see commutation and a second relation, fix external letters
+$a,c$ in two successive tiles. With common neighbours $b$ of $a,c$
+and $B$ of the next pair $A,C$ define
+\[
+       M_{ac,AC}(z,w)_{bB}=W_z(a,A;b,B)W_w(b,B;c,C),
+       \qquad R_{ac}(z)=D(1-z)I+D(z)e ,
+\]
+where $e$ is the centre block in \eqref{Path:eq:ham}. Then
+\begin{equation}\label{Path:eq:exchange}
+       M(z,w)R_{AC}(z-w)=R_{ac}(z-w)M(w,z).
+\end{equation}
+One verification valid for every path is to insert the centre
+blocks in
+\[
+ R_i(z)R_{i+1}(z+w)R_i(w)=R_{i+1}(w)R_i(z+w)R_{i+1}(z).
+\]
+Indeed $e_i^2=d e_i$ and $e_i e_{i\pm1}e_i=e_i$ by summing the
+centre entry with fixed neighbours. The remaining scalar identity
+for $r(z)=D(z)/D(1-z)$ is
+$r(z+w)=(r(z)+r(w)+d r(z)r(w))/(1-r(z)r(w))$.
+Reading the three updates with the outer letters fixed gives
+\eqref{Path:eq:exchange}. Taking a cyclic product and trace cancels
+the generically invertible $R$'s. Continuation proves commutation
+for all parameters and hence simultaneous unitary diagonalization
+by \eqref{Path:eq:Row}. For $0<z<1$ every allowed tile has positive
+weight. In the binary case the all-one row mediates between any
+two rows, so the simple Perron vector is $\Omega$.
+
+\begin{corollary}[Interacting hard squares]\label{Path:cor:squares}
+On the periodic square lattice forbid nearest-neighbour
+occupations. Give each occupied site weight $1/(16d)$ and
+each occupied pair across a diagonal of a unit square weight
+$2d^2$. Then the checkerboard occupation
+$(-1)^{i+j}(\sqrt5\,n_{i,j}-d^{-1})$ has the plane limit of
+\cref{Path:thm:first}, with the same normalization.
+\end{corollary}
+
+\begin{proof}
+This is the tricritical interacting hard-square model
+\cite{Path:Huse,Path:KPh,Path:FSS}. To verify the parameters,
+divide the symmetric face weight at $z=1/2$ by $2D(1/2)$.
+With zero, one or two occupied corners it is respectively
+\[
+                  1,\qquad (2d^{1/4})^{-1},\qquad d^{3/2}/2 .
+\]
+Two occupations must be across a diagonal. After assigning
+the one-corner factor to each of them the remaining factor
+is $2d^2$. Each site belongs to four squares. Multiplication
+over the lattice gives the stated weight, so the face
+assertion of \cref{Path:thm:first} applies. The identity also
+holds on the infinite cylinder by taking the limit of periodic
+lengths in the other direction.
+\end{proof}
+
+For $w=z+1$ introduce a column $j$ and a row $k$ in the common
+neighbour spaces in increasing order,
+\[
+ \begin{array}{c|ccc}
+       ac &00&01,\ 10&11\\ \hline
+       j&0&u&(1,-u^{-1})^{\mathsf T}\\
+       k&1&0&(u^{-2},u^{-1}).
+ \end{array}
+\]
+The column spans the kernel of the row, including the cases where
+one of them is zero. The two local identities are
+\[
+ \begin{split}
+         M j_{AC}&=-D(z)W_{z+3}(a,A;c,C)j_{ac},\\
+         k_{ac} M&=D(1-z)D(1+z)\PathOne_{a=c}\PathOne_{A=C}k_{AC}.
+ \end{split}
+\]
+For a direct check divide the coefficients of the two tile
+summands at $z$ by $D(1-z)$, leaving $(1,r)$. At $z+1,z+3$
+the divided pairs are $(-r,1+dr)$ and $(-d(1+r),d+r)$.
+Substitution of the three columns of the table gives the displayed
+constant, linear and quadratic coefficients using $u^4=u^2+1$.
+Taking traces on the line and the quotient gives
+\begin{equation}\label{Path:eq:fuse}
+ V(z)V(z+1)=[D(1-z)D(1+z)]^N I+[-D(z)]^N V(z+3).
+\end{equation}
+
+\subsection{Normalizations and a uniform estimate}
+
+Write the scalar eigenvalues in place of matrices on any common
+line, retaining the letter $S$ for its translation. Put
+\[
+ \begin{split}
+ P(t)&=\frac{\cos(\lambda(t-1))\cos(\lambda(t+1))}
+                   {\sin\lambda\cos(\lambda t)},\qquad
+ J(t)=\frac{D(1-t)D(1+t)\tan(\pi t/2)}{D(t)},\\
+ B(t)&=\frac{V(t+1/2)}{P(t)^N},\quad
+ C(t)=\frac{(-\Pathim)^N V(t+3)}{J(t)^N},\quad
+ U(t)=(-\Pathim\tan(\pi t/2))^N .
+ \end{split}
+\]
+Fill the removable values at $0,\pm1$ in $J$. The even functions
+$P,J$ are holomorphic and nonzero on $|\Re t|<3/2,2$ respectively
+and their sizes grow as $e^{\lambda|\Im t|}$ at the ends.
+With $F^\pm(t)=F(t\pm1/2)$, elementary trigonometry gives
+\[
+ \begin{gathered}
+ P^-P^+=D(1-t)D(1+t),\qquad
+ \frac{P(t-5/2)}{J(t)}=\tan\frac{\pi(t-1)}2 ,\\
+ J^-J^+=D(t+3/2)D(t+7/2)=P(t)D(t+5/2).
+ \end{gathered}
+\]
+Use $V(z+5)=(-1)^N V(z)$ and \eqref{Path:eq:fuse} to get
+\begin{align}
+   B^-B^+&=1+UC,\qquad C^-C^+=1+(-1)^N B ,
+                                               \label{Path:eq:BC}\\
+ C(t)&=U(t-1)B(t-5/2),\qquad
+ C(t)B(t-3/2)=C(t-2)+U(t-1)\quad(2\mid N).
+                                               \label{Path:eq:off}
+\end{align}
+Both rows are real on the imaginary axis by \eqref{Path:eq:Row}.
+On the strip $|\Re t|\le1/2$ they are bounded at each fixed $N$
+by their growth. At either edge the squared modulus of $B$ is at
+most $1+\sup|C|$, and conversely. Taking suprema and using the
+maximum principle gives
+\begin{equation}\label{Path:eq:edge}
+      |B|,|C|\le d,\qquad
+      |B^- B^+-1|\le d|\tan(\pi t/2)|^N,\qquad |\Re t|\le1/2 .
+\end{equation}
+
+Write $\PathB(z)=B(z-1/2)$,
+$e_\infty=-((\log P)'(-1/2)+\lambda\cot\lambda)/h$ and
+\[
+  R_N(z)=\frac d2\frac{\sin\pi z}{N+\sin\pi z},\quad
+  f(z)=e^{-R_N(z)}S^{-1}\PathB(z),\qquad
+  \Delta=-f'(0)=h(E-Ne_\infty)+\frac{d\pi}{2N}.
+\]
+On $0\le\Re z\le1$ the function $f$ is a contraction. For
+$t=|\tanh(\pi y/2)|$ one has
+$N t^{N/2}\le|\sinh\pi y|(1-t^N)$ for $N\ge2$ by monotonicity
+of $\sinh(Nr/2)/N$ with $r=-\log t$. Thus
+$t^N\le\sinh^2(\pi y)/(N^2+\sinh^2(\pi y))$. Apply
+\eqref{Path:eq:edge} at both edges and the maximum principle.
+We have $f(0)=1,\ f(1)=S^{-2}$ and
+$f(1-\bar z)=S^{-2}\overline{f(z)}$.
+Write $S=\sigma e^{\Pathim P_0}$ with
+$-\pi/2<P_0\le\pi/2,\ \sigma=\pm1$, using $P_0$ for an angle
+only in the spectral argument. The Schwarz--Pick kernel
+$(1-f(w)\overline{f(w')})/(w+\bar w')$ in the right half-plane
+coordinate $w=e^{\Pathim\pi(z-1/2)}$ is positive on every pair.
+Taking the pair to $-\Pathim,\Pathim$ along inward normals gives
+diagonal limits $\Delta/\pi$ and off-diagonal modulus
+$|\sin P_0|$. In particular
+\begin{equation}\label{Path:eq:speed}
+                 \Delta\ge\pi|\sin P_0| .
+\end{equation}
+
+\begin{lemma}[First harmonic]\label{Path:lem:strip}
+Set $\mu=N^{-1}+\min(2\Delta/\pi,1-|f(1/2)|^2)$. For small $\mu$
+on any fixed bounded height range of $0\le\Re z\le1$,
+\begin{equation}\label{Path:eq:strip}
+ \PathB(z)=\sigma\exp\left\{-\frac{E-Ne_\infty}{v}\sin\pi z
+                      +\Pathim P_0\cos\pi z+O(\mu^3)\right\},\quad
+        |P_0|+|E-Ne_\infty|=O(\mu).
+\end{equation}
+The error allows every fixed number of logarithmic derivatives.
+The proof needs only the endpoint formulas, the contraction and
+\eqref{Path:eq:edge} for the product $\PathB(z)\PathB(1+z)$.
+The same conclusions hold with any fixed constant replacing $d$
+in the product and in $R_N$.
+\end{lemma}
+
+\begin{proof}
+Put $G=\PathB^2$ and $D_y=e^{\pi|y|}$, where $z=x+\Pathim y$.
+The same two-point inequality with the other point at $0$ or $1/2$
+gives
+\[
+ |1-f(z)|\le4\Delta D_y/(\pi\sin(\pi x)),\quad
+ |1-\overline{f(1/2)}f(z)|
+                \le2(1-|f(1/2)|^2)D_y/\sin(\pi x).
+\]
+Use $1-|b|^2\le2|1-\bar a b|$ for $|a|,|b|\le1$ in the
+determinant. Reflect the point in the middle line and use
+$|1-b\bar c|\le|1-\bar a b|+|1-\bar a c|$ in the unit disk.
+Thus $G$ differs from one by $O(\mu D_y)$ in the middle half
+when this error is small, since $|R_N|\le C D_y/N$.
+Choose $T$ by $e^{\pi(T+1)}=\epsilon/\mu$ with small fixed
+$\epsilon$. For $|x|\le1/4,\ |y|\le T+1$ we have
+\[
+       |\PathB(z)\PathB(1+z)-1|
+                      \le C(D_y/N)^4
+\]
+by \eqref{Path:eq:edge}, since $|\tan(\pi z/2)|^2\le e^{-1/(2D_y)}$.
+This makes both factors nonzero there. Together these bounds give
+a logarithm $g=\log G$ on the enlarged rectangle
+$-1/4<x<5/4,\ |y|<T+1$, principal in the middle half.
+Reflection gives $g(1-\bar z)=\overline{g(z)}$, so $g(0)+g(1)=0$.
+Continuation therefore gives $g(z)+g(z+1)=O((D_y/N)^4)$ on
+the left collar.
+
+Here are details of the approximation at cubic order. On the
+horizontal segments at $\pm T$ one has
+$|g|\min(x,1-x)\le C$ for $0<x<1$. Indeed $\Re g$ is bounded
+above there and in the disks of radius $1/2$ about $1/2\pm\Pathim T$
+by the contraction. Apply Schwarz--Pick to $C_0-g$ for a large
+constant $C_0$, using the middle estimate at the centres.
+Multiply $g$ by the periodic weight
+\[
+       (1-e^{2\pi\Pathim z-2\pi T})(1-e^{-2\pi\Pathim z-2\pi T})
+\]
+to obtain $g_1$ bounded on both segments, including the extensions
+to $[-1/8,9/8]$ by the collar identity. This weight is bounded
+throughout the rectangle and is $O(|\sin\pi x|)$ on these sides.
+
+Let $L$ interpolate $g_1$ at $u_1=1/4,u_2=3/4$ by a linear
+combination of $\cos\pi z,\sin\pi z$. Both coefficients are
+$O(e^{-\pi T})$. Divide $g_1-L$ by
+$\sin\pi(z-u_1)\sin\pi(z-u_2)$ to obtain $D_0(z)$.
+On each rectangle $[a,a+1]+\Pathim[-T,T]$, $a=\pm1/8$,
+the poles are removable, the horizontal bounds are
+$O(e^{-2\pi T})$ and on the left edge
+$D_0(z)+D_0(z+1)=O(e^{-4\pi T}D_y^2)$.
+For a point $\zeta$ of bounded height at distance at least $1/16$
+from both vertical sides integrate
+\[
+        \frac{D_0(z)-D_0(\zeta)\cos\pi(z-\zeta)}{\sin\pi(z-\zeta)}
+\]
+around the rectangle. This is holomorphic inside. The paired
+vertical integrals cost $O(e^{-4\pi T}\int_{-T}^T D_y\Pathdd y)
+=O(e^{-3\pi T})$. On top and bottom the integrand is respectively
+$\pm\Pathim D_0(\zeta)+O(e^{-3\pi T}+e^{-2\pi T}|D_0(\zeta)|)$.
+The leading terms add under the orientation, giving
+$D_0(\zeta)=O(e^{-3\pi T})$. The two rectangles together include
+a collar of the desired compact set. Removing the weight and using
+Cauchy's formula gives
+\[
+  g(z)=g(0)\cos\pi z+g'(0)\sin(\pi z)/\pi+O(\mu^3).
+\]
+Here $g(0)=2\Pathim P_0$ since it is small and exponentiates to
+$S^2$, and $g'(0)=-2h(E-Ne_\infty)$. Take the square root with
+value $S$ at zero.
+\end{proof}
+
+\subsection{The vacuum at the centre}
+
+We prove $1\le B_\Omega(0)\le e^{d/(2N)}$ on even rings. The
+upper bound follows from the contraction. For the lower bound
+first show $N^{-1}\log B_\Omega(0)\to0$. In the row of
+$V(z)$ with all-one output, an input with $k$ zeros contributes
+\[
+       [D(1-z)D(z)/u]^k[D(1-z)+D(z)]^{N-2k}.
+\]
+Both factors are strictly positive on $\Re z=1/2$. The Perron
+equation therefore writes $\PathB_\Omega$ as a positive combination
+of these products divided by $P(z-1/2)^N$, with no cancellation
+on this line.
+
+Fix $\eta>0$, $H_1(z)=1+z-z^2/2$, and
+$F(z)=\PathB_\Omega(z)e^{N\eta H_1(z)}$. On $0\le x\le1/2-\rho$
+at bounded heights, \eqref{Path:eq:edge} gives
+$|\PathB_\Omega(z)|\ge e^{-CN}$ eventually, for each fixed
+$\rho>0$. Indeed $\PathB_\Omega(1+z)$ is bounded by $C_1^N$
+uniformly up to $x=1/2$ at all heights by the explicit weights
+and growth of $P$. At $x=0$ we have the sharper lower bound
+$1/\sqrt2$ by reflection. Fix $T$ large so $|F|\ge1$ at
+$y=\pm T$ in the shortened rectangle and on the left edge
+eventually. This is possible with $T$ independent of $\rho$
+by the growth of $\Re H_1$.
+
+We use the following disk fact. If $f$ is holomorphic on $|z|\le2$,
+$0<|f(0)|$, $|f|\le e^A|f(0)|$ there, $A>0$, and $f$ has no
+zeros for $|z+1|<1/2$, then $|f(-1)|>e^{-K A}|f(0)|$ for an
+absolute $K$. In fact take $k$ rotations of the arc $|z|=1$,
+$|z+1|<1/8$ covering the circle. For $J_0=e^{-2A}f/f(0)$,
+a violation at $K=3(2k+1)$ forces $-\log|J_0|\ge(2k+1)A$
+on that arc by Harnack. The product of the $k$ rotated functions
+then contradicts the maximum principle at zero.
+
+At $w$ on the centre segment of heights $[-T,T]$ the two functions
+\[
+ \frac{e^{\eta\Re H_1(z)}}{|P(z-1/2)|}
+      |D(1-z)D(z)/u|^{1/2},\qquad
+ \frac{e^{\eta\Re H_1(z)}}{|P(z-1/2)|}
+      |D(1-z)+D(z)|
+\]
+have logarithmic $x$-derivative $\eta/2$ by reflection. Thus
+at each $w$ a shift to $w-r$, $0<r<1/2$, decreases both by a
+factor at most $e^{-Kt}$ for some $t>0$. On $|z-w|\le2\rho$
+each increases by at most $e^t$ for small enough $\rho<r$.
+By a finite cover choose $\rho$ uniform. The positive combination
+and the disk fact at $F(w+\rho z)$ with $A=Nt$ give
+$|F(w-r)|<\min(|F(w)|,|F(w-\rho)|)$, since the required zero-free
+disk is in $x\le1/2-\rho/2$. The minimum principle on
+$[0,1/2-\rho]+\Pathim[-T,T]$ excludes the right edge, so $|F|\ge1$
+there and on the centre segment by the same comparison. Letting
+$\eta\downarrow0$ proves the intensive statement.
+
+In the symmetric gauge transpose of the whole array gives
+\begin{equation}\label{Path:eq:rotate}
+      D_N(L,y)=\Pathtr B_N(\Pathim y)^L=D_L(N,y)=D_L(N,-y)
+\end{equation}
+at both parities of the lengths. The scalar normalization depends
+only on area and the tilted rows are Hermitian. For $N$ even,
+rotate and compare the positive power sums to get
+$D_{kN}(L,0)\le D_N(L,0)^k$. Take $L$-th roots through even $L$
+tending to infinity. Thus $B_{\Omega,kN}(0)\le B_{\Omega,N}(0)^k$.
+Sending $k\to\infty$ proves the asserted lower bound. Consequently
+\cref{Path:lem:strip} applies to the vacuum with $\mu=O(1/N)$ and
+\begin{equation}\label{Path:eq:vacwin}
+  -O(N^{-3})\le\kappa_N=(Ne_\infty-E_0)/v\le d/(2N).
+\end{equation}

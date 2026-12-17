@@ -1,0 +1,201 @@
+\section{Averaging at a changing mesh}\label{Ds:compare}
+
+Use $M$ odd and at least 201. We first extend the Gaussian of
+\eqref{Ds:scaled} smoothly in the discrete coordinates and then
+compare the changes of weights. When time is continuous we use
+only the finite regularity stated below in that variable. Only the Gaussian variables of an individual step
+have to be extended. The interaction may be evaluated on all
+smooth fields, just as in Chapter~LR.
+
+\subsection{Interpolation and the terminal field}
+
+Take a smooth even nonnegative partition of unity by integer
+translates of a function supported in $(-1,1)$ on each discrete
+axis. Such a function is obtained by dividing a bump positive
+on $[-1/2,1/2]$ by the sum of its translates. In the patch
+about integer $n$ interpolate the values at $n-9,\ldots,n+9$
+by the polynomial of degree at most 18 through them, then
+multiply by the partition function and sum. Use the tensor
+product in the discrete coordinates and scale by the mesh.
+Denote this extension at step $j$ by $I_j$. It is exact at
+every sample, commutes with grid translations and inversion,
+and represents the constant function exactly. Each of its basis
+functions has integral $h_j^d$ in the discrete directions by
+translation and the constant identity. Thus on a torus the
+extension preserves the integral with its respective measures.
+
+Here is a convenient bound for the extended plane waves
+$e_k(X)=e^{ik\cdot X}$. For $0\le l\le11$,
+\begin{equation}\label{Ds:cardinal}
+  \|I_j e_k\|_{C^l}\le C(1+|k|)^l,\qquad
+  \|(I_j-1)e_k\|_{C^l}\le C h_j^2(1+|k|)^{l+2}.
+\end{equation}
+For $h_j|k|\le1$, subtract the Taylor polynomial at the point
+of evaluation in the discrete coordinates through degree
+$l+1$. All functions on the stencil are a bounded distance away
+in mesh units. A derivative of order $i$ in these coordinates
+costs $C h_j^{-i}$ on the interpolant and is multiplied by
+the Taylor remainder of order $i+2$ if the polynomial is taken
+through degree $i+1$. Time derivatives are ordinary derivatives
+and contribute just powers of frequency. For $h_j|k|>1$ use
+the stencil bound on the wave itself.
+
+Let $G_j(X,Y)$ be the covariance of the extended field.
+It can be written as the integral of
+$A_j(k)I_j e_k(X)\overline{I_j e_k(Y)}$ with the inverse Fourier
+measure. By \eqref{Ds:fourier} and \eqref{Ds:cardinal},
+\begin{equation}\label{Ds:close}
+       \|G_j(X,Y)-\Gamma(X-Y)\|_{C^{11,11}}\le C_h L^{-2j}.
+\end{equation}
+Here we take up to eleven derivatives in each variable separately,
+uniformly on all space. The range is less than $L/2$ after
+decreasing $h$ for the fixed support of the interpolation.
+In particular, distinct groups of cubes at distance at least
+$L$ use independent variables. The noise has uniform local
+$C^3$ exponential square bounds by the order-six Sobolev
+estimate of Chapter~LR, \cref{LR:average}. It is invariant in
+law under integer translations since $1/h_j$ is integral.
+Periodizing the sampled covariance first and extending the
+field periodically gives the periodized kernel. In this
+statement one sums the translates of one argument by periods
+of the grid.
+
+We check the decomposition at finite volume, including the
+modes remaining at the last step. Under a change of lengths
+by $L^j$ and of field values by $L^{jD}$ the factor on the
+multiplier is $L^{j(2D-3)}=L^{-sj}$, giving \eqref{Ds:scaled}.
+At step $j$ every sample of $L^{-D}f(X/L)$ on $\DsX_{h_j}$
+uses an exact sample of $f$ on $\DsX_{h_{j+1}}$. On the
+original torus of side $M L^N$ we may thus generate the samples
+recursively, starting at the terminal torus of side $M$.
+In its coordinates use the constant with Lebesgue measure
+and, on nonzero frequencies $k$ in the cell for $h_N$, the
+remaining multiplier without $a^2$ is
+\[
+                   \sum_{i\ge0} L^{si} A_{N+i}(L^i k).
+\]
+This is bounded by $C_{h,M}(1+|k|)^{-50}$ by \eqref{Ds:fourier}
+and $|k|\ge2\pi/M$. Extend this terminal field by $I_N$.
+It still has zero mean apart from the Lebesgue constant, and
+has the uniform Sobolev and exponential square bounds needed
+in Chapter~LR, \cref{LR:local}. For real Fourier fields our
+odd periods avoid an unpaired endpoint of a momentum cell.
+All removed pieces have zero constant mode, and the sum on each
+nonzero mode is exact by \eqref{Ds:pieces}. No approximation
+of a Gibbs weight is involved in the extension.
+
+\subsection{Dependence of one average on the covariance}
+
+Let $\mathcal R$ be the map of homogeneous normalized
+interactions in Chapter~LR and $\mathcal R_j$ the same
+operation with the extended covariance $G_j$. Use the norms
+of that chapter, including its stronger output bounds where
+they were used before extraction. On the chosen small balls
+\begin{equation}\label{Ds:map}
+        \|\mathcal R_j-\mathcal R\|_{C^1}
+                   \le C_h a^2 L^{-2j}.
+\end{equation}
+Here $C^1$ includes the first derivative in the interaction.
+The same estimate holds for the local change of a weight in
+Chapter~LR, \cref{LR:local}, at the same inputs, with the
+activity difference measured in total norm and the scalar in
+absolute value. In the latter case the right side can be
+multiplied by the sum of the sizes of the local activity change
+and the smooth shift. The estimates hold with the stated
+spatial weights.
+
+To prove this use the convex combination of $G_j$ and $\Gamma$
+with coefficient $v\in[0,1]$ on $G_j$. It has the same range
+and local bounds. In one component of the averaging formula
+of Chapter~LR, \cref{LR:average}, introduce a smooth additive
+field $b'$ in the noise argument $S\phi+a\zeta$. The pieces
+already separated as $I_Q(S\phi)$ are kept fixed. Write $F(b')$
+for the resulting integrand. Differentiating the Gaussian
+average in $v$ gives
+\begin{equation}\label{Ds:ibp}
+           \tfrac12 a^2 (G_j-\Gamma):\DsE_v F''(0).
+\end{equation}
+This identity follows in finite dimensions by integration by
+parts on the two independent noises with amplitudes $\sqrt v$
+and $\sqrt{1-v}$. For the limit one can work on a torus large
+enough to realize the given bounded component without winding,
+or on the actual torus. Finite Fourier sums of the noises,
+with the same interpolation for the sampled field, converge
+in the local Sobolev norm in mean square by \eqref{Ds:fourier}.
+Their covariance kernels converge in the mixed derivative norm
+of \eqref{Ds:close}. The Gaussian square bounds and the strip
+estimates allow passage to the limit in the integrated identity
+for $0\le v\le1$. For this passage with a fixed component one
+can use the Gaussian exponential square bound on the direct
+sum of its cell Sobolev spaces. Its covariance operator norm
+is bounded by a constant depending on the range, since there
+are only boundedly many nonzero blocks in each row. At fixed
+component size the truncated operators converge in norm, so
+the same bound with an arbitrarily small slack suffices.
+
+For clarity, localize the contraction in \eqref{Ds:ibp} with
+a smooth partition on enlarged unit cubes. On each pair of
+patches extend the localized kernel periodically to fixed
+larger cubes. Integration by parts through ten derivatives in
+each variable bounds the Fourier coefficients by
+\[
+        C_h L^{-2j}(1+|n|)^{-10}(1+|n'|)^{-10},
+                         \qquad n,n'\in\DsZ^3 .
+\]
+Restore a fixed smooth cutoff on each factor, equal to one
+on the patch. The sum of the products of their $C^3$ norms
+times the absolute coefficients is at most $C'_h L^{-2j}$.
+This also proves convergence of the contractions from the
+finite sums. There is at most a quadratic cost in the total
+fine size for the pairs of patches. The two field derivatives
+are bounded by Cauchy on the remaining strip after rescaling.
+They can remove at most two factors of $|a|$ from selected
+differences. The estimate therefore sums by the geometric
+count of Chapter~LR even with the polynomial cost, leaving
+the explicit $a^2$ of \eqref{Ds:ibp}. The same count with
+one marked input proves the total-norm estimate. Its spatial
+weight is paid for as in Chapter~LR, \cref{LR:diff}. The
+extraction and its bounded derivatives preserve these estimates
+by the implicit equations of Chapter~LR, \cref{LR:extract}.
+Cauchy on smaller balls now gives first and higher fixed
+interaction derivatives. The local change vanishes with both
+of its marked inputs, giving the additional factor claimed
+after \eqref{Ds:map}.
+
+\subsection{Two parameters for a sequence of different maps}
+
+The constant triple $P_*$ of Chapter~LR, \cref{LR:fixed},
+solves the limiting equation. Use the splitting of its
+neighbourhood in the proof of Chapter~LR, \cref{LR:tune}.
+In that proof replace the nonlinear part $\mathcal N(x_i)$
+at step $i$ by
+\[
+ \mathcal N(x_i)+(\mathcal R_i-\mathcal R)(P_*+x_i).
+\]
+In the sequence norm $\sup_i 2^i\|x_i\|$ the added term has
+size $O_h(a^2)$ and Lipschitz constant $O_h(a^2)$ by
+\eqref{Ds:map}. The two convolutions in \eqref{LR:graph}
+are still bounded in this norm. Thus the same equations give
+a contraction, with a graph of allowed entering parameters
+over small $K_0$ and
+\begin{equation}\label{Ds:path}
+                \|P_j-P_*\|\le C_h 2^{-j}.
+\end{equation}
+The graph is $C^1$ in $K_0$ and tends with this derivative
+to the zero-noise graph as $a\to0$, by differentiated contraction.
+The two-parameter intersection in Chapter~LR therefore works
+also for these maps.
+
+On a torus the homogeneous parameters are still obtained from
+the same small sets until the last average. For a set of
+relative span at most $1/3$ the sampled periodic kernel on
+its fine preimage agrees with its lift because the range is
+less than $L/2$ and the fine period at least $LM$. The same
+argument applies to the initial covariance of range $<1/4$.
+The normalized activity map is a contraction on the small ball
+at each step, including on winding sets, by Chapter~LR,
+\cref{LR:diff}, and \eqref{Ds:map}. Its value at zero activity
+is $O_h(a^2)$. This gives the uniform bound also for the sets
+that do not lift. Together with the terminal estimate it gives
+the two infinite-volume prescriptions in Chapter~LR,
+\cref{LR:local}.

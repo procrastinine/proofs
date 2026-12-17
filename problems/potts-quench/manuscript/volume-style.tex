@@ -30,6 +30,8 @@
 \hypersetup{linkcolor=ink,urlcolor=pine,pdfpagemode=UseOutlines,pdfdisplaydoctitle=true}
 \bookmarksetup{open,openlevel=1}
 \newcommand{\bookname}{}
+\newcommand{\volumecontentsfont}{\small}
+\newcommand{\volumetitlefont}{\fontsize{31}{35}\selectfont}
 \newcommand{\currentcode}{}
 \newcounter{division}
 \newcounter{study}
@@ -70,17 +72,17 @@
   \hypersetup{pdftitle={#1},pdfsubject={#2}}%
   \thispagestyle{empty}\hypertarget{contents}{}\pdfbookmark[0]{Contents}{book.start}%
   \noindent{\color{pine}\rule{\linewidth}{1.7pt}}\par
-  \vspace{9pt}{\sffamily\bfseries\color{ink}\fontsize{31}{35}\selectfont\noindent #1\par}
+  \vspace{9pt}{\sffamily\bfseries\color{ink}\volumetitlefont\noindent #1\par}
   \vspace{5pt}{\large\itshape\noindent #2\par}
   \vspace{9pt}\noindent #3\par
   \bigskip{\sffamily\bfseries\large\color{pine}\noindent Contents\quad\hrulefill\par}\smallskip
-  \begingroup\small
+  \begingroup\volumecontentsfont
     \parindent=0pt
     \let\savedcontentsline\contentsline
     \let\contentsline\memorize
     \@starttoc{toc}%
   \endgroup
-  \vfill\noindent{\small\itshape Select a chapter for its section list. The page headings return to the contents or the chapter.}\par
+  \vfill\noindent{\small\itshape Select a title for its section list. The page headings return to the contents or the section list.}\par
   \clearpage}
 \makeatother
 \newcommand{\overview}[2]{%
@@ -95,10 +97,16 @@
   \vspace{9pt}{\sffamily\bfseries\color{ink}\huge\noindent #1\par}
   \vspace{3pt}\noindent{\color{pine}\rule{\linewidth}{.55pt}}\par\bigskip
   \input{#2}\clearpage}
+\newcommand{\studyname}{Chapter}
+\newcommand{\supplements}{%
+  \clearpage
+  \setcounter{division}{0}%
+  \renewcommand{\studyname}{Appendix}%
+  \phantomsection\addcontentsline{toc}{part}{Appendices}}
 \newcommand{\study}[4]{%
   \clearpage\begingroup
   \def\studycode{#2}%
-  \renewcommand{\currentcode}{\hyperref[chap:#1]{\ifnum\value{division}>0 Part \Roman{division}\quad\fi{\color{pine}Chapter #2}}}%
+  \renewcommand{\currentcode}{\hyperref[chap:#1]{\ifnum\value{division}>0 Part \Roman{division}\quad\fi{\color{pine}\studyname\ #2}}}%
   \def\theHstudy{#1}%
   \refstepcounter{study}\label{chap:#1}%
   \addcontentsline{toc}{study}{\protect\numberline{#2}#3}%
@@ -108,7 +116,7 @@
   \renewcommand{\theHfigure}{#2.\arabic{figure}}%
   \renewcommand{\appendix}{\setcounter{section}{0}\renewcommand{\thesection}{\Alph{section}}\renewcommand{\theHsection}{#2.App.\arabic{section}}}%
   \renewenvironment{abstract}{\par\bigskip\noindent\ignorespaces}{\par\sectionlist}%
-  \noindent{\sffamily\bfseries\large\color{pine}CHAPTER #2\par}
+  \noindent{\sffamily\bfseries\large\color{pine}\MakeUppercase{\studyname}\ #2\par}
   \vspace{6pt}{\sffamily\bfseries\color{ink}\huge\raggedright\noindent #3\par}
   \noindent{\color{pine}\rule{\linewidth}{.55pt}}\par
   \InputIfFileExists{\volumedirectory/bridge-#2.tex}{}{}%

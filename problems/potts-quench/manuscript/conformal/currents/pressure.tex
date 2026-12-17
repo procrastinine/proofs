@@ -1,0 +1,364 @@
+\section{Pressure in a colour field}\label{Cur:press}
+
+We will need the pressure at fields of order $1/\beta$ and a comparison
+for a small change of the Hamiltonian. We derive both using the same
+auxiliary spins that will later resolve the excitation spectrum.
+
+\subsection{Commuting Hamiltonians and kernels}
+
+The bond generates a commuting family of finite-range interactions
+$Q_{j+1}$, with $Q_2=H$. For commutators on local inputs they satisfy
+\begin{equation}\label{Cur:recursion}
+ B=\sum_x x h_x,\qquad i[B,Q_{j+1}]=-Q_{j+2},\qquad
+ Q_3=\sum_x i[h_x,h_{x+1}] .
+\end{equation}
+For now $B$ is only a formal sum. We recall the construction
+\cite[(7.8) and \S63]{Cur:transport}. For a long open interval
+with first site $o$, followed by $1,\ldots,n$, form
+\[
+ U(z)=R_{o,n}(z)\cdots R_{o,1}(z),\qquad
+ h(z)=iU(z)^{-1}U'(z).
+\]
+Use $h^{(j-1)}(0)$ up to end terms. Each differentiated factor
+in a logarithmic derivative involves only a bounded number of
+neighbours since an undifferentiated swap removes $o$. The
+Yang--Baxter identity gives commutation on long rings and the
+position-weighted commutator with $U$ gives $-U'$ up to the last
+factor, proving \eqref{Cur:recursion}. Scalar choices in the bulk
+will always be the same in the pressure and minimum energy.
+
+For a finite real family of coefficients $c_j$ let
+$F=\sum_{j\ge1} c_j Q_{j+1}$ and $P_c(t)=\sum_{j\ge1}c_j t^{j-1}$.
+The rapidity variable is $u\in\mathbb R$. Use the kernels
+\begin{align}
+ \sigma_j(u)&=\frac{\sin(\pi j/d)}
+ {d(\cosh(\gamma u)-\cos(\pi j/d))},\qquad 1\le j<d,\nonumber\\
+ \sigma_{ar}&=\sum_{l=1}^{\min(a,r,d-a,d-r)}
+        \sigma_{|a-r|+2l-1},\qquad
+ e_{ar}=2\pi\sigma_{ar},\qquad E_a=P_c(-\partial_u)e_{ab}.
+ \label{Cur:kernels}
+\end{align}
+Here $a,r$ are row counts between $1$ and $d-1$. With $V$ summing
+over neighbouring row counts, zero at the endpoints $0,d$, one has
+\[
+ \widehat\sigma(\xi)=(2\cosh(\xi/2)-V)^{-1},\qquad
+ \kappa(u)=\frac{1}{2\cosh\pi u},\quad
+ \widehat\kappa(\xi)=\frac{1}{2\cosh(\xi/2)} .
+\]
+Indeed the transform of $\sigma_j$ is
+$\sinh((d-j)\xi/2)/\sinh(d\xi/2)$ by integration around a period
+strip of height $d$, and the finite sum solves the stated recurrence.
+
+Let $M$ be a traceless Hermitian $d$-by-$d$ matrix, with total
+generator $M_{[1,n]}$ in the chain. Put
+\[
+ p_F(\beta,M)=\lim_{n\to\infty}\frac1n\log
+    \CurTr e^{-\beta F_{[1,n]}+M_{[1,n]}},\qquad
+ e_F=\lim_{n\to\infty}\frac1n\min\operatorname{spec}F_{[1,n]}.
+\]
+Both limits exist by almost additivity, as cutting a finite-range
+interaction costs a bounded norm.
+
+\begin{proposition}[Low-temperature pressure]\label{Cur:pressure}
+Suppose $E_b>0$ on the line and $P_c(\gamma),P_c(-\gamma)>0$.
+Write $v_\pm=\gamma P_c(\pm\gamma)$ and $c_*=m(d^2-1)/(m+d)$.
+In this open cone $e_F$ is linear and
+\begin{equation}\label{Cur:pressureform}
+ \lim_{\beta\to\infty}\beta\big(p_F(\beta,M)+\beta e_F\big)=
+  \left(\frac1{v_+}+\frac1{v_-}\right)
+  \left(\frac{\pi c_*}{12}+\frac{m}{4\pi}\Curtr M^2\right).
+\end{equation}
+Convergence is locally uniform in each finite coefficient space
+and in $M$.
+\end{proposition}
+
+The cone contains $H$. Openness follows because all derivative ratios
+of $e_{bb}$ to $e_{bb}$ have finite limits at both ends. Away from
+$b$, $E_a=\kappa*(VE)_a$. Iterating up to hitting $b$ or the
+boundary proves positivity at every height, since $2\kappa$ has mass
+one and a symmetric walk in a finite interval is absorbed.
+
+\subsection{An auxiliary spin in the partition function}
+
+We detail how the fixed-temperature identities of
+\cite[\S63, Lemmas 63.4, 63.8 and 63.9]{Cur:transport} apply in the
+presence of $M$. A rectangle $i=(a,s)$, with $s$ columns, specifies
+an auxiliary space called a register. Write $D_i$ for its dimension,
+$M_i$ for its generator and $\chi_i=\CurTr e^{M_i}$.
+Boundary registers at $a=0,d$ or $s=0$ are trivial. Let $\Curhw$
+sum over $s-1,s+1$ and $V$ over $a-1,a+1$.
+
+An auxiliary gate $V_o(u)=R_{i,\Curb}(u)$ couples a register to $o$.
+For a list of registers it is their ordered product. To insert the
+register at the incoming end, replace $U(z)$ by
+\[
+ U(z) V_o(u-z)^{-1} V_o(u)
+\]
+in the logarithmic derivatives. Add the resulting change of $F$
+to the open-chain interaction, subtracting its \emph{ordinary
+normalized trace} on the sites and registers. Denote by $z_i(u)$
+the thermodynamic ratio of this modified partition function to
+the original one, including $M_i$ in the exponent and dividing
+also by $D_i$. At $\beta=0$ it is $\chi_i/D_i$. At the physical
+register $i=\Curb$ and $u=0$, the extra factor is $R(z)P$, by
+unitarity. Relabel $o$ as the new first site and the register as
+the following site. This gives precisely one more site, with the
+constant swap conjugating the logarithmic derivatives. The change
+in ordinary trace mean per added site, denoted $\bar F$, is constant
+once the interval exceeds the fixed interaction range. The ratio
+of successive partition functions therefore gives, by averaging
+the logarithms,
+\begin{equation}\label{Cur:extra}
+ p_F=\log D_{\Curb}+\log z_{\Curb}(0)-\beta\bar F .
+\end{equation}
+
+We recall the ingredients of fusion, which combines two registers
+with complex conjugate parameters. With the relative phases fixed
+as in \cite[Lemma 63.4]{Cur:transport}, let $m_i(u)$ be the normalized
+trace of $iV_o^{-1}\partial_u V_o$ (here $i$ before $V_o^{-1}$
+is the imaginary unit). Set
+\[
+ p_i=\frac{a(d-a)}{(s+a)(s+d-a)},\quad
+ 2\pi G_i=((\Curhw-V)m)_i,\qquad
+ B_i=2\pi\beta P_c(-\partial_u)G_i .
+\]
+The trace difference uses the phases also on boundary registers.
+For interior $i$ the identity is
+\begin{equation}\label{Cur:fuse}
+ z_i(u+i/2)z_i(u-i/2)
+ =(1-p_i)e^{-p_i B_i}\!\!\prod_{j\in\Curhw(i)}z_j(u)
+   +p_i e^{(1-p_i)B_i}\!\!\prod_{j\in V(i)}z_j(u).
+\end{equation}
+The two terms correspond respectively to the adjacent widths and
+the adjacent heights. We call their subspaces horizontal and vertical.
+Here and below $z=1$ on trivial registers.
+
+For clarity, the following facts explain why no new field-dependent
+normalization appears in \eqref{Cur:fuse}.
+\begin{enumerate}[leftmargin=*]
+\item The change of interaction is local at the incoming end.
+It can be moved through any segment by conjugating with the
+successive gates, by \cite[(63.18)--(63.20)]{Cur:transport}.
+Two registers can thus be separated by a distance tending to
+infinity. Their ratios multiply by the local expansion of relative
+Gibbs densities and exponential clustering at each fixed temperature
+\cite[(2.2), Lemma 2.3]{Cur:transport}. The total generator of $M$
+commutes with the gates and perturbations. The field cancels out
+of the relative densities, and clustering applies to the homogeneous
+interaction including the field.
+\item With rapidities $u\pm iy$, $0\le y<1/2$, a similarity on the
+two registers independent of $u$ makes their product a unitary gate.
+Its derivatives have finite limits at $y=1/2$. This similarity
+commutes with total colour. Hence $|z_i(u+iy)|^2$ is a partition
+ratio with a bounded Hermitian perturbation, bounded away from
+zero at fixed $i,\beta,M$ up to the edge. The relative density
+expansion gives holomorphy of the ratios there, since the individual
+gates and inverses are regular on the closed half-strip in the
+top normalization. Conjugacy follows from reality on the line.
+At the edge the product splits as the two indicated pairs with
+dimension fractions $1-p_i,p_i$. Since the register fields remain
+inside the traces, the fractions and the relative scalar shifts
+from ordinary trace centring are unchanged. This gives
+\eqref{Cur:fuse} by separation.
+\item On the real axis $\log z_i-\log(\chi_i/D_i)$ tends to zero
+as $s+|u|\to\infty$. Its modulus is bounded by $\beta$ times
+the norm of the centred perturbation by differentiation of log
+trace. The norm tends to zero by the rational derivative estimates
+in \cite[Lemma 63.4]{Cur:transport}, as each term has at least
+one derivative of the added factor. For fixed $i$ the convergence
+as $|\operatorname{Re}u|\to\infty$ extends through the closed strip by
+the local expansion. We use the single-valued logarithm real on the
+line.
+\end{enumerate}
+
+To write the resulting equation with a source at just one width, set
+\[
+ v^0=-\sigma*((1-p)B),\qquad W_i=\log D_i+\log z_i+v_i^0,
+ \qquad r_{a,s}=\beta E_a\Curone_{\{s=m\}} .
+\]
+Convolution by $\sigma$ acts at fixed width. For $C=2\cosh(\xi/2)$
+in Fourier variables the source identity
+\cite[(63.23)]{Cur:transport} reads
+\[
+ C\widehat B=\widehat{\Curhw((1-p)B)+V(pB)}
+   +2\pi\beta P_c(i\xi)\Curone_{\{i=\Curb\}} .
+\]
+Consequently $B-(V-\Curhw)v^0=r$. Add
+$C\widehat v^0=V\widehat v^0-\widehat{(1-p)B}$ to the
+logarithm of \eqref{Cur:fuse}, shifting the contours first on compact
+Fourier tests. The dimension fractions cancel against $\log D$.
+As $v^0$ decays by \cite[(63.24)]{Cur:transport}, we obtain
+\begin{equation}\label{Cur:W}
+ W=\kappa*\log\left(e^{\Curhw W-r}+e^{VW}\right),\qquad
+ W_i-\log\chi_i\longrightarrow0\quad(s+|u|\to\infty).
+\end{equation}
+All boundary values of $W$ are zero. By \eqref{Cur:extra} the
+pressure is $W_{\Curb}(0)-\beta\bar F-v^0_{\Curb}(0)$.
+\subsection{The two rapidity tails}
+
+First take eigenvalues $\mu_1>\cdots>\mu_d$ of $M$, or $M=0$.
+Write $\Lambda_a=\sum_{l\le a}\mu_l$ and
+$[j]=\sin(\pi j/(d+m))$. The following two constant solutions
+bound \eqref{Cur:W}:
+\[
+ W_{a,s}^+=\log\chi_{a,s},\qquad
+ W_{a,s}^-=
+ \begin{cases}
+ \displaystyle\sum_{i\le a<j}\log \frac{[s+j-i]}{[j-i]},&s\le m,\\[3pt]
+ \log\chi_{a,s-m},&s\ge m .
+ \end{cases}
+\]
+In $W^+$ the source is zero. In $W^-$ the horizontal exponential at
+width $m$ is suppressed entirely. Indeed the character determinant
+identity
+$\chi_{a,s}^2=\chi_{a,s-1}\chi_{a,s+1}+\chi_{a-1,s}\chi_{a+1,s}$
+follows from complementary minors of the Jacobi--Trudi matrix.
+The sine product gives one at $m$ by reversing the two index ranges.
+Below $m$ the two fractions are
+$[s][s+d]/([s+a][s+d-a])$ and $[a][d-a]/([s+a][s+d-a])$,
+which sum to one. At $M=0$ the corresponding fractions for $W^+$
+are $1-p_i,p_i$. For distinct eigenvalues the Weyl determinant gives
+\begin{equation}\label{Cur:character}
+ \log\chi_{a,s}=s\Lambda_a+c_a+O(e^{-\delta s}),\qquad\delta>0,
+\end{equation}
+since the leading set of $a$ eigenvalues is unique. In particular the
+barriers differ by a bounded amount, also at zero field by the
+dimension formula.
+
+Increasing the source decreases any solution a bounded distance
+from these barriers. Indeed the positive part of a difference
+in the wrong direction is bounded by an average of its neighbours.
+First shift $u$ by a variable of density $2\kappa$. Choose the width
+or height direction with probabilities given by the integrated
+partial derivatives of log sum exp, then move one step either way
+with equal probabilities. Kill on the boundary. The sum of height
+and width is a simple symmetric walk up to killing, and cannot
+reach one while still alive. Hence survival tends to zero. Iteration
+proves comparison and uniqueness, allowing also the suppressed term
+by first comparing the right sides at a common source. It follows
+that $W^-\le W\le W^+$.
+
+Set
+\[
+ Y=r+(V-\Curhw)W,\qquad A=\log(1+e^{-Y}).
+\]
+Factoring out the vertical exponential in \eqref{Cur:W} and
+inverting at each width gives
+\begin{equation}\label{Cur:YA}
+ W=\sigma*A,\qquad Y=r+(V-\Curhw)\sigma*A,\qquad
+ 0\le A_{a,m}\le C e^{-\beta E_a}.
+\end{equation}
+The inverse follows by iterating $\kappa*V$, with geometric killing
+in the finite height interval. The estimate follows from the two
+barriers at fixed widths. Thus $W_{\Curb}(0)\to0$ and
+$e_F=\bar F+v_{\Curb}^0(0)/\beta$ by the elementary minimum-energy
+bounds on log trace. This proves linearity. The horizontal fraction
+in \eqref{Cur:fuse} is $(1+e^Y)^{-1}$.
+
+At each end $\varepsilon=\pm1$ put
+$u=\varepsilon(\gamma^{-1}\log\beta+x)$. The source at width $m$
+converges locally uniformly to
+\begin{equation}\label{Cur:end}
+ r_a^\varepsilon(x)=2\pi P_c(\varepsilon\gamma)
+ \frac{2\sin(\pi a/d)\sin(\pi b/d)}{d\sin(\pi/d)} e^{-\gamma x}
+\end{equation}
+by expanding \eqref{Cur:kernels}. The translated $W$ converges
+locally uniformly at each width to the solution with this source.
+In fact at each fixed width the input to convolution in \eqref{Cur:W}
+is bounded independently of $\beta$, using the vertical term for
+a lower bound. Translation continuity of $\kappa$ in $L^1$ gives
+compactness. Pass to the equation by domination and use uniqueness.
+Comparison makes this limiting solution increasing in $x$, with
+limits $W^-$ and $W^+$, by the same compactness argument on its
+translates. Since $E_a$ and $\sigma_{ba}$ are comparable to
+$e^{-\gamma|u|}$, the integrand for $\beta W_{\Curb}(0)$ at
+$\varepsilon u\ge0$ is bounded by
+$C e^{-\gamma x}\exp(-c e^{-\gamma x})$. Therefore
+\begin{equation}\label{Cur:tails}
+ \lim_{\beta\to\infty}\beta W_{\Curb}(0)
+ =\sum_{\varepsilon=\pm1}\frac{1}{2\pi P_c(\varepsilon\gamma)}
+  \sum_a\int_{\mathbb R} r^\varepsilon_a A^\varepsilon_{a,m}\,dx .
+\end{equation}
+
+\subsection{The boundary at large widths}
+
+Fix one end and drop the superscript. A dot denotes $d/dx$.
+Monotonicity gives $\|\dot W_i\|_1=W_i^+-W_i^-$. Each $\dot A_i$
+is integrable by \eqref{Cur:YA}, since the only unbounded source
+derivative is multiplied by at most $C e^{-r}$. At large widths
+$\|\dot A_{a,s}\|_1$ is $O(1/s)$ for $M=0$ and $O(1)$ for distinct
+eigenvalues, by adding the bounds for the neighbouring $\dot W$'s.
+In the first case $A_{a,s}=O(\log(2+s))$. In the second put
+$\alpha_a=2\Lambda_a-\Lambda_{a-1}-\Lambda_{a+1}>0$. Then
+\begin{equation}\label{Cur:large}
+ Y_{a,s}=-s\alpha_a+O(1),\qquad
+ A_{a,s+1}-A_{a,s}\longrightarrow\alpha_a
+ \quad\text{uniformly in }x .
+\end{equation}
+For the second claim, $D_{a,s}=W_{a,s}-s\Lambda_a$ is bounded and
+at $s>m$ satisfies
+\[
+ D_{a,s}=\kappa*(D_{a,s-1}+D_{a,s+1}+\log(1+e^{Y_{a,s}})).
+\]
+The last summand is exponentially small. Local limits after
+translating the width to infinity and $x$ arbitrarily solve the
+bounded harmonic equation on $\mathbb Z\times\mathbb R$. They are
+constant, since their Fourier distributions are supported where
+$\cos t/\cosh(\xi/2)=1$, only the origin. Compactness as above gives
+$D_{a,s+1}-D_{a,s}\to0$ uniformly. This proves \eqref{Cur:large}.
+
+With $q=(1+e^Y)^{-1}$ the Rogers dilogarithm satisfies
+$2\,d\mathcal L(q)=Y\,dA-A\,dY$, with $\mathcal L(0)=0$,
+$\mathcal L(1)=\pi^2/6$. Integrate and sum over $s\le n$, $n>m$,
+and every height. By \eqref{Cur:YA} the internal convolutions cancel
+pairwise, since $(V-\Curhw)\sigma$ is even and symmetric and the
+derivatives are integrable. The source gives
+$2\gamma\sum_a\int r_a A_{a,m}$ by integration by parts. The only
+other contribution, from widths $n,n+1$, is
+\[
+ \mathcal B_n=\int
+ ( A_n^{\mathsf T}(\sigma*\dot A_{n+1})-
+     \dot A_n^{\mathsf T}(\sigma*A_{n+1}) )\,dx .
+\]
+At zero field this tends to zero by the preceding estimates.
+Otherwise replace $A_{n+1}$ by $U_n=A_{n+1}-A_n$, which leaves the
+expression unchanged, and integrate by parts to obtain
+\[
+ \mathcal B_n=[A_n^{\mathsf T}(\sigma*U_n)]_{-\infty}^{+\infty}
+             -2\int\dot A_n^{\mathsf T}(\sigma*U_n)\,dx .
+\]
+Write $C_A=2I-V$, so $\int\sigma=C_A^{-1}$. At the two ends
+$A_n$ equals $n\alpha+c'$ and $(n-m)\alpha+c'$, respectively,
+up to exponentially small errors by \eqref{Cur:character}. Hence
+the bracket tends to $m\alpha^{\mathsf T}C_A^{-1}\alpha$. By
+\eqref{Cur:large} and the uniform variation bound the integral tends
+to the same number. Since $C_A\Lambda=\alpha$, summation by parts
+gives
+$\lim_n\mathcal B_n=-m\Curtr M^2$.
+
+Finally the endpoint values of $q$ at $-\infty$ for widths $s>m$
+equal those at $+\infty$ for widths $s-m$. At width $m$ the lower
+value is zero, and the upper values tend to one at large widths.
+Telescoping and $\mathcal L(1-q)=\pi^2/6-\mathcal L(q)$ give
+\begin{align*}
+ \gamma\sum_a\int r_a A_{a,m}-\tfrac m2\Curtr M^2
+ &=\frac{(d-1)\pi^2}{6}
+    +\sum_{a=1}^{d-1}\sum_{s=1}^{m-1}
+        \mathcal L\left(\frac{[a][d-a]}{[s+a][s+d-a]}\right)
+ =\frac{\pi^2 c_*}{6}.
+\end{align*}
+For $m\ge2$ the last equality is the type $A_{d-1}$ identity at
+level $m$ \cite[(1.6), Corollary 1.9]{Cur:Nakanishi}. Its positive
+variables $[a][d-a]/([s][s+d])$ satisfy the constant system by the
+sine identity above. For $m=1$ the sum is empty.
+
+Now \eqref{Cur:tails} gives \eqref{Cur:pressureform}. To extend from
+distinct eigenvalues, the left side before taking the limit is
+jointly convex in $c,M$ since the ground term is linear. A sequence
+of finite convex functions converging on a dense set to a continuous
+function converges locally uniformly in the open domain. Indeed
+small simplices with vertices in the dense set give upper bounds,
+a fixed interior value gives lower bounds on smaller balls, and
+convexity bounds the interior slopes. This proves
+\cref{Cur:pressure}. The argument supplies no convergence of second
+derivatives.
