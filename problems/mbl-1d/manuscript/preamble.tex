@@ -1,0 +1,173 @@
+\usepackage[letterpaper,hmargin=1.01in,top=1.01in,bottom=1.04in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage{enumitem,booktabs,xcolor,fancyhdr,array}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{19354F}
+\definecolor{water}{HTML}{11645F}
+\definecolor{iron}{HTML}{415969}
+\definecolor{mist}{HTML}{CEDDE0}
+\definecolor{rust}{HTML}{A24A2D}
+\usepackage{xr-hyper}
+\usepackage[unicode=true,colorlinks=true,linkcolor=ink,citecolor=water,urlcolor=water,
+            bookmarksnumbered=true,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\@makechapterhead}[1]{%
+  \vspace*{2pt}%
+  {\parindent\z@\raggedright\normalfont\sffamily
+   \small\bfseries\color{water}\MakeUppercase{\chaptername}\enspace\thechapter\par
+   \vspace{8pt}\color{ink}\LARGE\bfseries #1\par
+   \vspace{6pt}{\color{mist}\rule{\linewidth}{0.8pt}}\par\nobreak\vspace{12pt}}}
+\renewcommand{\@makeschapterhead}[1]{%
+  {\parindent\z@\raggedright\normalfont\sffamily
+   \color{ink}\LARGE\bfseries #1\par
+   \vspace{6pt}{\color{mist}\rule{\linewidth}{0.8pt}}\par\nobreak\vspace{12pt}}}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3ex \@plus -1ex \@minus -.2ex}{1.7ex \@plus .2ex}%
+  {\normalfont\sffamily\Large\bfseries\color{ink}\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.75ex\@plus -.85ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\color{ink}\raggedright}}
+\makeatother
+\newcommand{\bookpart}[2]{%
+  \clearpage\refstepcounter{part}\label{part:#1}%
+  \addcontentsline{toc}{part}{\protect\numberline{\thepart}#2}%
+  \thispagestyle{plain}\markboth{}{}\vspace*{12pt}
+  {\parindent0pt\raggedright\sffamily\bfseries\color{water}PART\enspace\thepart\par
+   \vspace{10pt}\huge\color{ink}#2\par
+   \vspace{8pt}{\color{mist}\rule{\linewidth}{0.9pt}}\par}\vspace{16pt}}
+\newcommand{\tracerow}[2]{%
+  \noindent\hyperref[#1]{\makebox[2.5em][l]{\bfseries\ref*{#1}}#2}\kern0.45em
+  {\color{mist}\leaders\hrule height 0.55ex depth -0.48ex\hfill}\kern0.55em\pageref{#1}\par}
+\newcommand{\tocpart}[2]{\par\vspace{11pt}{\sffamily\large\bfseries\tracerow{part:#1}{#2}}\nobreak\vspace{4pt}}
+\newcommand{\tocchapter}[2]{{\sffamily\tracerow{ch:#1}{#2}}\nobreak\vspace{2.4pt}}
+\newcommand{\guide}[3]{\par\vspace{10pt}{\sffamily\bfseries\tracerow{ch:#1}{#2}}%
+  \nobreak\vspace{2pt}{\leftskip2.5em\rightskip1.5em\parindent0pt\small\color{iron}#3\par}}
+\newcommand{\guidehead}[2]{%
+  \clearpage\thispagestyle{plain}\pdfbookmark[0]{#1}{#2}%
+  \noindent{\sffamily\LARGE\bfseries\color{ink}#1}\par\vspace{5pt}}
+\newcommand{\standalonefront}[3]{%
+  \thispagestyle{empty}\markboth{}{}%
+  \vspace*{14pt}
+  {\parindent0pt\raggedright\sffamily
+   {\small\bfseries\color{water}SPIN MEMORY AND MANY-BODY LOCALIZATION IN ONE DIMENSION}\par
+   \vspace{10pt}{\color{ink}\fontsize{24}{28}\selectfont\bfseries #1}\par
+   \vspace{8pt}{\color{iron}\large #2}\par
+   \vspace{10pt}{\color{mist}\rule{\linewidth}{0.9pt}}\par}
+  \vspace{14pt}
+  \noindent #3\par
+  \vspace{10pt}
+  \noindent{\small\color{iron}This standalone edition preserves the chapter, equation and theorem numbers of the collected paper \href{mbl.pdf}{\emph{Spin memory and many-body localization in one dimension}} (\texttt{mbl.pdf}). Cross-references to other chapters link to \texttt{mbl.pdf} when kept in the same folder.}\par
+  \vspace{14pt}
+  \tableofcontents
+  \clearpage}
+\pagestyle{fancy}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{iron}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\sffamily\bfseries\color{water}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\small\sffamily\bfseries\color{water}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{mist}\hrule height \headrulewidth width\headwidth}}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength{\emergencystretch}{2.0em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=3000
+\clubpenalty=3000
+
+\newcommand{\tailrow}[2]{%
+  \noindent\hyperref[#1]{#2}\kern0.5em
+  {\color{mist}\leaders\hrule height 0.55ex depth -0.48ex\hfill}\kern0.55em\pageref{#1}\par}
+
+\newcommand{\readpath}[2]{%
+  \vfill\par
+  \noindent{\color{mist}\rule{\linewidth}{0.9pt}}\par
+  \vspace{9pt}
+  \noindent{\sffamily\bfseries\large\color{water}#1}\par
+  \vspace{6pt}\noindent #2\par
+  \vspace*{10pt}}
+
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\bd}{\partial}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\U}{\mathcal U}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\T}{\mathcal T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\W}{\mathcal W}
+\newcommand{\K}{\mathcal K}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\sg}{\{-1,1\}}
+\newcommand{\g}{\gamma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\Oh}{\mathcal O}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\signs}{\{ -1,1\}}
+\newcommand{\bnu}{\boldsymbol\nu}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Naturals}{\mathbb N}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ta}{\tilde\alpha}
+\newcommand{\Conv}{\operatorname{Conv}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\inp}[1]{\textup{[#1]}}

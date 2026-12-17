@@ -72,13 +72,13 @@ For actual mixed derivatives of order \(k\ge1\), [JetPhysical.lean](Mbl/Probabil
 
 Other levels may be degenerate, as may the tensor sum realizing the weighted frequency.
 
-There is a second test in which the vectors need only be approximate eigenvectors. Given two pencils \(H+sT,G+sB\), take two unit vectors at a common trial energy with the sum of the residual norms at most \(r\). If their expectations of \(T,B\) differ by at least \(z\), [QuasiCover.lean](Mbl/Probability/QuasiCover.lean) covers the possible fields by at most \(2\operatorname{rank}(X\mapsto TX-XB)\) intervals of length \(8r/z\). This is [Proposition 45.5](../manuscript/supplement/supplement.pdf#page=497). The dimensions can differ.
+There is a second test in which the vectors need only be approximate eigenvectors. Given two pencils \(H+sT,G+sB\), take two unit vectors at a common trial energy with the sum of the residual norms at most \(r\). If their expectations of \(T,B\) differ by at least \(z\), [QuasiCover.lean](Mbl/Probability/QuasiCover.lean) covers the possible fields by at most \(2\operatorname{rank}(X\mapsto TX-XB)\) intervals of length \(8r/z\). This is [Proposition 45.5](../manuscript/supplement/supplement.pdf#page=535). The dimensions can differ.
 
 ## Random tridiagonal matrices
 
 For a real symmetric tridiagonal matrix let \(\lambda_a\) be its ordered eigenvalues and \(F_d=\sum_a d_a\lambda_a\). The hopping entries are fixed and can vanish. Assume all entries have modulus at most \(M\ge1\), and each diagonal entry, conditionally on all others, has mass at most \(\rho r^\beta\) on every interval of length \(r\), with \(0<\beta\le1\).
 
-[Spacing.lean](Mbl/Jacobi/Spacing.lean) proves the joint estimate of [Theorem 40.1](../manuscript/supplement/supplement.pdf#page=419). Take at most \(C_0^n\) tests \((d,c)\). Each vector \(d\) is a sum of at most \(L\) real multiples of indicators of sets of indices. The sets may overlap and the coefficients and shifts can differ between tests. Require \(\max_a|d_a|\ge\sigma>0\). For \(0<s<\beta\) and \(z>0\), the probability of a repeated eigenvalue or of even one test with
+[Spacing.lean](Mbl/Jacobi/Spacing.lean) proves the joint estimate of [Theorem 40.1](../manuscript/supplement/supplement.pdf#page=457). Take at most \(C_0^n\) tests \((d,c)\). Each vector \(d\) is a sum of at most \(L\) real multiples of indicators of sets of indices. The sets may overlap and the coefficients and shifts can differ between tests. Require \(\max_a|d_a|\ge\sigma>0\). For \(0<s<\beta\) and \(z>0\), the probability of a repeated eigenvalue or of even one test with
 
 \[
   |F_d-c|\le\sigma z^{1+\beta+2s}
@@ -121,7 +121,7 @@ If \(d<1/17\) and \(b<1\), [QuasiLocal.lean](Mbl/Localization/QuasiLocal.lean) g
 * The operator norm of \(Q_i-Z_i\) is at most \(\epsilon\). At every time the motion of \(Z_i\) is at most \(2\epsilon\) in operator norm. Its normalized trace autocorrelation is at least \(1-2\epsilon^2\), with time average at least \(1-\epsilon^2\).
 * For every integer \(R\ge0\) there is a traceless Hermitian sign on the physical interval of radius \(2R\) about \(i\) within \(128d^{R+1}/(1-d)\) of \(Q_i\) in operator norm. This bounds the commutator of \(Q_i\) with any exterior contraction by twice the same error.
 
-This gives the memory and locality conclusions for the single mobile pair example of [Theorem 40.2](../manuscript/supplement/supplement.pdf#page=423). Particles move at fixed hopping strength, and there is no density interaction between them.
+This gives the memory and locality conclusions for the single mobile pair example of [Theorem 40.2](../manuscript/supplement/supplement.pdf#page=461). Particles move at fixed hopping strength, and there is no density interaction between them.
 
 ### Uniformity over intervals and over conserved labels
 
@@ -145,7 +145,7 @@ Consider \(n\) sites with off-diagonal absolute row sums bounded by \(g\), and l
 \[
        J=8(M+1)^2 u,\qquad C=(M+1)(n+4u).
 \]
-The commutator of the two energies has norm at most \(J\). For arbitrary external systems and couplings satisfying the two contact restrictions, [Baths.lean](Mbl/Localization/Baths.lean) bounds the change in either external energy by \(2C+|t|J\), and the commutator of initially commuting contractions at opposite contacts after evolving one of them by \(4t^2J\). These estimates are simultaneous for the allowed couplings. They give one part of the construction in [Theorem 45.1](../manuscript/supplement/supplement.pdf#page=488).
+The commutator of the two energies has norm at most \(J\). For arbitrary external systems and couplings satisfying the two contact restrictions, [Baths.lean](Mbl/Localization/Baths.lean) bounds the change in either external energy by \(2C+|t|J\), and the commutator of initially commuting contractions at opposite contacts after evolving one of them by \(4t^2J\). These estimates are simultaneous for the allowed couplings. They give one part of the construction in [Theorem 45.1](../manuscript/supplement/supplement.pdf#page=526).
 
 ## Replacing an approximate conserved spin by an exact one
 
@@ -155,7 +155,7 @@ Given a Hermitian Hamiltonian \(H\), a Hermitian observable \(T\) and \(w>0\), c
   \|I-Q\|\le (33/w)\|[H,Q]\|,\qquad
   \|[I,X]\|\le (33/w)\|[H,X]\|
 \]
-for every \(X\). [Rounding.lean](Mbl/Barrier/Rounding.lean) and [Probability.lean](Mbl/Barrier/Probability.lean) prove [Theorem 45.6](../manuscript/supplement/supplement.pdf#page=497), including a failure probability at most \(2D^2 Q_0(64w)\) for a \(D\)-dimensional affine family with slope \(T\) and conditional interval bound \(Q_0\).
+for every \(X\). [Rounding.lean](Mbl/Barrier/Rounding.lean) and [Probability.lean](Mbl/Barrier/Probability.lean) prove [Theorem 45.6](../manuscript/supplement/supplement.pdf#page=535), including a failure probability at most \(2D^2 Q_0(64w)\) for a \(D\)-dimensional affine family with slope \(T\) and conditional interval bound \(Q_0\).
 
 For a unital embedding \(\phi\) into a larger complex \(C^*\)-algebra, [Renewal.lean](Mbl/Barrier/Renewal.lean) gives
 \[
@@ -167,7 +167,7 @@ In particular, the error is independent of the norm of \(X\).
 
 ### A spectral estimate at an arbitrary finite contact
 
-Suppose \(Y,C\) are bounded operators in a complete orthonormal basis with energies \(E_i\), such that \(C_{ij}=(E_i-E_j)Y_{ij}\) and \(Y_{ij}=0\) for \(|E_i-E_j|<R\), \(R>0\). Then [PurePoint.lean](Mbl/Grain/PurePoint.lean) proves \(2R\|Y\|\le33\|C\|\), even with unbounded energies. [Arm.lean](Mbl/Grain/Arm.lean) propagates the restriction on entries along a tridiagonal commutator recursion. [Contact.lean](Mbl/Grain/Contact.lean) uses the resulting decay to control the weight of a string of empty sites. This proves a part of the argument in [Theorem 43.4](../manuscript/supplement/supplement.pdf#page=472). Production of the initial restriction at the contact and the full diagonalization are additional steps.
+Suppose \(Y,C\) are bounded operators in a complete orthonormal basis with energies \(E_i\), such that \(C_{ij}=(E_i-E_j)Y_{ij}\) and \(Y_{ij}=0\) for \(|E_i-E_j|<R\), \(R>0\). Then [PurePoint.lean](Mbl/Grain/PurePoint.lean) proves \(2R\|Y\|\le33\|C\|\), even with unbounded energies. [Arm.lean](Mbl/Grain/Arm.lean) propagates the restriction on entries along a tridiagonal commutator recursion. [Contact.lean](Mbl/Grain/Contact.lean) uses the resulting decay to control the weight of a string of empty sites. This proves a part of the argument in [Theorem 43.4](../manuscript/supplement/supplement.pdf#page=510). Production of the initial restriction at the contact and the full diagonalization are additional steps.
 
 ## Coupling a spin
 
@@ -180,7 +180,7 @@ For a Hermitian involution \(S\), take \(H(h)=H+hS\) with \(H=H^*\), and fix \(S
  \le\frac{\pi\rho}{2w}\|v\|^2 .
 \]
 
-This is the field integral in the [Quantum Sun analysis](../manuscript/supplement/supplement.pdf#page=377). The sum is continuous even if the bases are chosen discontinuously. The proof in [Resolvent.lean](Mbl/Sun/Resolvent.lean) works first with an arbitrary positive semidefinite coefficient in a matrix pencil, with no invertibility requirement on that coefficient.
+This is the field integral in the [Quantum Sun analysis](../manuscript/supplement/supplement.pdf#page=415). The sum is continuous even if the bases are chosen discontinuously. The proof in [Resolvent.lean](Mbl/Sun/Resolvent.lean) works first with an arbitrary positive semidefinite coefficient in a matrix pencil, with no invertibility requirement on that coefficient.
 
 ### Memory in a growing system
 
@@ -207,9 +207,9 @@ If \(R_j\le K v_j^2\) and \(v_j>0\) is summable, the expected maximum deficit ov
 
 ### Positive time averages
 
-For the geometric assumptions of [Theorem 36.4](../manuscript/supplement/supplement.pdf#page=381) put \(q=\sqrt{2}\alpha\). Suppose there are \(a_j\ge0\) with \(\sum_j a_j q^{j/2}<\infty\) and \(\sum_j\Pr(|x_{j+1}|>a_j)<\infty\). Uniformly bounded fields suffice. [Persistence.lean](Mbl/Sun/Persistence.lean) proves that almost surely the time averages of the specified spin have a common strictly positive, sample-dependent lower bound in all finite volumes and in the limit. This also applies to a spin close to the seed, where the quantitative deficit bound alone can be larger than one.
+For the geometric assumptions of [Theorem 36.4](../manuscript/supplement/supplement.pdf#page=419) put \(q=\sqrt{2}\alpha\). Suppose there are \(a_j\ge0\) with \(\sum_j a_j q^{j/2}<\infty\) and \(\sum_j\Pr(|x_{j+1}|>a_j)<\infty\). Uniformly bounded fields suffice. [Persistence.lean](Mbl/Sun/Persistence.lean) proves that almost surely the time averages of the specified spin have a common strictly positive, sample-dependent lower bound in all finite volumes and in the limit. This also applies to a spin close to the seed, where the quantitative deficit bound alone can be larger than one.
 
-[Adaptive.lean](Mbl/Sun/Adaptive.lean) includes [Theorem 36.3](../manuscript/supplement/supplement.pdf#page=381) and the case \(B_j=G\,2^{-(b+j+1)}u_j^2\) with \(u_j>0\) nonincreasing and \(\sum_j\sqrt{u_j}<\infty\). The expected maximal deficit is then at most \(8\rho(\pi G+1)(\sum_j\sqrt{u_j})^2\). The extra decay of \(u_j\) matters at this exponential rate.
+[Adaptive.lean](Mbl/Sun/Adaptive.lean) includes [Theorem 36.3](../manuscript/supplement/supplement.pdf#page=419) and the case \(B_j=G\,2^{-(b+j+1)}u_j^2\) with \(u_j>0\) nonincreasing and \(\sum_j\sqrt{u_j}<\infty\). The expected maximal deficit is then at most \(8\rho(\pi G+1)(\sum_j\sqrt{u_j})^2\). The extra decay of \(u_j\) matters at this exponential rate.
 
 ## From one spin to an entire basis
 
@@ -223,10 +223,10 @@ Testing many spins involves a measurement with many outcomes. [Rounding.lean](Mb
 
 ## Spreading and entanglement
 
-For a list of energies \(E_i\) and sector labels \(s_i\), the condition `TraceRelations` says that every integer relation \(\sum_i c_i E_i=0\) has \(c_i=c_j\) when \(s_i=s_j\). [Continuation.lean](Mbl/Nonresonance/Continuation.lean) proves the implication from analytic continuation to this spectral condition for conditionally atomless fields, given analytic local branches and the prescribed permutation action. Constructing the paths from the terms of the Hamiltonian in [Theorem 31.1](../manuscript/supplement/supplement.pdf#page=326) remains a separate step.
+For a list of energies \(E_i\) and sector labels \(s_i\), the condition `TraceRelations` says that every integer relation \(\sum_i c_i E_i=0\) has \(c_i=c_j\) when \(s_i=s_j\). [Continuation.lean](Mbl/Nonresonance/Continuation.lean) proves the implication from analytic continuation to this spectral condition for conditionally atomless fields, given analytic local branches and the prescribed permutation action. Constructing the paths from the terms of the Hamiltonian in [Theorem 31.1](../manuscript/supplement/supplement.pdf#page=347) remains a separate step.
 
-* From the spectral condition one obtains the time averages of functions invariant under sector phases in [Corollary 31.4](../manuscript/supplement/supplement.pdf#page=331). The [matrix identity for the trace](Mbl/LateTime/Trace.lean) needs only distinct gaps. [SpinCharge.lean](Mbl/LateTime/SpinCharge.lean) gives the mixed-state estimate in [Theorem 32.4](../manuscript/supplement/supplement.pdf#page=340) for local probes of an exchange system with a particle-number preserving eigenbasis.
-* For the state obtained by vectorizing the propagator, [AllSites.lean](Mbl/Localization/Entanglement/AllSites.lean) gives one set of times for all choices of a subset of sites. Outside an exceptional set of upper density at most \(e^{-u}\), the squared largest Schmidt coefficient at each cut is bounded by \(C(n+u)/d\), where \(d\) is the smaller subsystem dimension before adding the copies. The spectral hypothesis and the bound on the number of sectors are the ones in [Theorem 33.2](../manuscript/supplement/supplement.pdf#page=343).
+* From the spectral condition one obtains the time averages of functions invariant under sector phases in [Corollary 31.4](../manuscript/supplement/supplement.pdf#page=352). The [matrix identity for the trace](Mbl/LateTime/Trace.lean) needs only distinct gaps. [SpinCharge.lean](Mbl/LateTime/SpinCharge.lean) gives the mixed-state estimate in [Theorem 32.4](../manuscript/supplement/supplement.pdf#page=361) for local probes of an exchange system with a particle-number preserving eigenbasis.
+* For the state obtained by vectorizing the propagator, [AllSites.lean](Mbl/Localization/Entanglement/AllSites.lean) gives one set of times for all choices of a subset of sites. Outside an exceptional set of upper density at most \(e^{-u}\), the squared largest Schmidt coefficient at each cut is bounded by \(C(n+u)/d\), where \(d\) is the smaller subsystem dimension before adding the copies. The spectral hypothesis and the bound on the number of sectors are the ones in [Theorem 33.2](../manuscript/supplement/supplement.pdf#page=367).
 
 ### Choosing the observation time
 
@@ -238,10 +238,10 @@ Here an extra unitary at distance at most \(\eta\) from the identity takes a blo
 
 For entanglement, [Entropy.lean](Mbl/Front/Entropy.lean) makes the required input explicit. In an interval of radius \(r\), the approximation by conditional interior evolutions has vector error at most \(e^{-cr}\). The two reduced diagonal purities in each exterior configuration sum to at most \(e^{-cr}\), and the corrected pair sums there have separation at least \(\exp[-\exp(Cr^{1/p})]\). The exterior dimensions may be arbitrarily large. Suppose these expansions are available uniformly at lengths \(r_j\to\infty\) with \(\log r_{j+1}/\log r_j\to1\), in every volume of width at least \(3r_j\).
 
-[Quench.lean](Mbl/Front/Quench.lean) proves the lower entropy estimate in [Theorem 34.1](../manuscript/supplement/supplement.pdf#page=347) from those inputs. For \(0<a<p<1\) and \(u=\log\log T\), in every volume of width at least \(u^p\) the fraction of times in \([0,T]\) with \(S_\infty<u^a\) is at most \(e^{-u^a}\) for all sufficiently large \(T\). This also holds for the limiting entropy if the states converge at each fixed time up to separate isometries on the two sides. The proof does not require a common set of exceptional times for all volumes. Constructing these spectral expansions with the stated probabilities from the disorder law remains outside this theorem.
+[Quench.lean](Mbl/Front/Quench.lean) proves the lower entropy estimate in [Theorem 34.1](../manuscript/supplement/supplement.pdf#page=372) from those inputs. For \(0<a<p<1\) and \(u=\log\log T\), in every volume of width at least \(u^p\) the fraction of times in \([0,T]\) with \(S_\infty<u^a\) is at most \(e^{-u^a}\) for all sufficiently large \(T\). This also holds for the limiting entropy if the states converge at each fixed time up to separate isometries on the two sides. The proof does not require a common set of exceptional times for all volumes. Constructing these spectral expansions with the stated probabilities from the disorder law remains outside this theorem.
 
 ### Which steps construct the intervals?
 
-[Sequence.lean](Mbl/Probability/Front/Sequence.lean) selects nested intervals with two large boundary fields and controlled interior fields. The additional conclusion on separation of pair sums assumes the fixed-interval probability bound in [Lemma 34.2](../manuscript/supplement/supplement.pdf#page=349). The conditional selection argument also works with the more general one-site bounds in [Selection.lean](Mbl/Probability/Front/Selection.lean).
+[Sequence.lean](Mbl/Probability/Front/Sequence.lean) selects nested intervals with two large boundary fields and controlled interior fields. The additional conclusion on separation of pair sums assumes the fixed-interval probability bound in [Lemma 34.2](../manuscript/supplement/supplement.pdf#page=374). The conditional selection argument also works with the more general one-site bounds in [Selection.lean](Mbl/Probability/Front/Selection.lean).
 
 [Matching.lean](Mbl/Localization/Heavy/Matching.lean) gives the eigenbasis estimate in [Lemma 10.12](../manuscript/supplement/supplement.pdf#page=25). For separated levels with minimum gap \(\delta\), a Hermitian perturbation of norm \(\eta<\delta/2\) moves the eigenbasis by a unitary at distance at most \(4\eta/(\delta-\eta)\) from the identity. [Diagonalize.lean](Mbl/Localization/Heavy/Diagonalize.lean) applies this to one region with a given separated spectrum after splitting. Given a finite hierarchy of the indicated controlled gates, [Locality.lean](Mbl/Localization/Heavy/Locality.lean) gives locality in both directions and [Truncation.lean](Mbl/Localization/Heavy/Truncation.lean) bounds the rank needed to approximate every column across a cut. The recursive construction of this entire hierarchy for the random Hamiltonian in [Theorem 22.3](../manuscript/supplement/supplement.pdf#page=187) remains a manuscript argument.

@@ -1,5 +1,7 @@
 \chapter{Local relaxation and current response}\label{ch:insulators}
 
+We first use the product trace to relate energy transfer to the entanglement of approximate eigenstates. We will then need bounds on thermal correlations uniform in the fields to study a physical current. Those same bounds permit a return to the two measurements at the cut in Section~\ref{sec:gibbs-cut}, this time at positive temperature. Exchanging two copies at the cut gives a test for the entanglement of time evolution in Section~\ref{sec:operator-cut}. Finally we return to approximate eigenstates and ask how well one basis can resolve all the half-chain energies at once.
+
 \section{An energy test without spin conservation}\label{sec:energy-transfer}
 
 In a chain without a conserved spin component we can still ask how much energy has passed through a bond. The energy of a half-chain need not have a discrete set of possible changes on the line. There is a second difficulty. The energies to the left of two different bonds generally do not commute, so we cannot use a joint measurement of them to recover the change of energy in a block.
@@ -1168,3 +1170,581 @@ The left side converges to the middle of \eqref{eq:msd} by the summable estimate
 \end{proof}
 
 In the Pauli example, preparing the origin up and all other spins at infinite temperature gives a profile of mean magnetizations $C_q(r,t)$ after disorder averaging. Its integral over space equals one by conservation, obtained by taking $k=0$ in \eqref{bulk:correlation}. The second moment in \eqref{eq:msd} has a sign because of the finite-volume identity. An individual entry of the spatial profile need not have one. The frequency estimate \eqref{bulk:wave} gives an independent way of testing diffusion which requires no sign assumption on that profile.
+
+\section{Reading the same cut in a Gibbs state}\label{sec:gibbs-cut}
+
+In the trace the first count in \eqref{count:law} does not disturb the state if the result is ignored. At positive temperature this is no longer so. There is nevertheless an alternative between confinement at all times and loss from every bounded interval, even if the interval follows the transfer.
+
+Take a spatially ergodic stationary ensemble of uniformly bounded finite-range interactions on a line of spins of fixed finite dimension. This includes a fixed translation-invariant interaction. Fix finite $\beta\ge0$ and use the exponent $-\beta H+\mu N$, where $N=\sum n_i$ is a sum of copies of an integer-valued one-site charge conserved by each term. Omit $N$ and put $\mu=0$ if no charge is required. Write $\rho$ for the sample Gibbs state and $\rho_0$ for the state obtained by removing the interactions across the cut. Let $H_L,N_L$ denote the sums wholly on the left. Measure
+\[
+                     M=uH_L+vN_L
+\]
+before and after evolution with all bonds present, retaining the second reading minus the first. The coefficients are fixed real numbers. For $u=0$ we allow the coupled Gibbs preparation, including a sharp initial count. For the general measurement use $\rho_0$, so that the two readings concern a pair of halves initially at the same temperature.
+
+\begin{theorem}[Thermal transfer through one cut]\label{th:thermal-transfer}
+At each fixed time the open-box laws converge weakly as both ends recede. Almost surely exactly one of the following holds, with the same choice at every cut.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The limiting laws $\nu_t$ are tight uniformly over $t\in\R$. The sample average is also uniformly tight.
+\item For each $R<\infty$ the finite-volume laws satisfy
+\begin{equation}\label{cut:moving}
+ \lim_{\Lambda\uparrow\Z,\ T\to\infty}\ \sup_s
+ \frac1T\int_s^{s+T}\sup_{x\in\R}\nu_{\Lambda,t}([x-R,x+R])\,\dif t=0 .
+\end{equation}
+The same statement holds on the line and in disorder mean.
+\end{enumerate}
+The tight directions $(u,v)$ form a deterministic linear subspace. No hypothesis on the strength of disorder enters.
+\end{theorem}
+
+We prove this by examining the group of evolutions in which a rotation has been made on just one side of the cut. We will also use the same argument with two copies and an exchange of their left halves.
+
+\subsection{The initial state and the rotation}
+
+In every box Lemma~\ref{slow:lem:delete} gives
+\begin{equation}\label{cut:compare}
+            C^{-1}\rho_0\le\rho\le C\rho_0 .
+\end{equation}
+Indeed bound the two relative exponentials at half imaginary time and compare the normalizations. This also applies to $\rho$ dephased in the initial measurement since $\rho_0$ commutes with $M$. In particular probabilities of \emph{all} events in the two experiments are comparable, by positivity of the measurement effects. This transfers \eqref{cut:moving} also to initially coupled energy measurements in boxes. We need no assertion that dephasing the coupled state in an exact half-energy basis has a unique local limit.
+
+Put $\theta_a=\operatorname{Ad}e^{iaM}$, $\alpha_t=\operatorname{Ad}e^{itH}$. If $\sigma$ denotes the initial state after the first reading is forgotten, the characteristic function with negative sign is $\sigma(C_t(a))$, where
+\begin{equation}\label{cut:cocycle}
+ C_t(a)=e^{iaM}\alpha_t(e^{-iaM})=e^{it\theta_a(H)}e^{-itH},
+ \qquad C_{t+s}(a)=C_t(a)\alpha_t(C_s(a)).
+\end{equation}
+Expand the first measurement in spectral projections to see the first assertion. On the line $\theta_a$ exists on the local algebra by half-line dynamics and the commuting charge rotation. In the last product factor through the decoupled Hamiltonian $H_0$,
+\[
+ C_z(a)=\theta_a(D_z)D_z^{-1},\qquad D_z=e^{izH}e^{-izH_0}.
+\]
+The relative exponentials and their inverses converge in norm on compact complex time sets by the factorial expansion in Lemma~\ref{slow:lem:delete}, with constants depending on the compact set. Thus $C_t(a)$ has a norm limit locally uniform in $a,t$. The decoupled expectations converge by the endpoint argument of Section~\ref{slow:sec:local}. Dephasing the coupled state for a nonzero multiple of the count is averaging a rotation over a period, so it too has a limit. Continuity at zero proves weak convergence, with the zero direction immediate.
+
+Use the Hilbert space with norm $\|X\|_\rho^2=\rho(X^*X)$, sometimes including the disorder as a classical coordinate, denoting that state by $\bar\rho$. Let $\mathcal A$ be the von Neumann algebra generated by the observables in this representation. We give the details about the right action that replace cyclicity of the trace. Right multiplication by a fixed local $Y$ is bounded since $\rho^{-1/2}Y\sqrt\rho$ has uniformly bounded norm in boxes by the same imaginary-time expansion. This places the cyclic vector $1$ in a dense orbit of the commutant, so it is separating. A bounded sequence converging on this vector converges strongly by approximation on that orbit. The same arguments apply to bounded local functions of the fields. The rotations extend normally to $\mathcal A$ since $\rho^a=\rho\circ\theta_{-a}$ and $\rho$ are comparable by \eqref{cut:compare} and invariance of $\rho_0$. Indeed the bounded invertible map $X\mapsto\theta_a(X)$ on vectors intertwines the two left actions.
+
+Call an operator neutral if it is unchanged under the simultaneous charge rotation when a chemical potential is used. Otherwise no restriction is needed. The following identity holds as well for finitely many copies with identical fields and product Gibbs state, rotating the halves separately or permuting the copies on the left. Write $\theta$ for the chosen operation, $C_t$ for its cocycle and $\rho^\theta=\rho\circ\theta^{-1}$. These operations preserve the decoupled exponent and the total charge. If a bounded neutral $B$ satisfies $C_t\alpha_t(B)=B$, then
+\begin{equation}\label{cut:kms}
+                 \rho(B^*YB)=\rho^\theta(YBB^*)\qquad (Y\in\mathcal A).
+\end{equation}
+In fact $\alpha_t(B^*)=B^* C_t$. Moving $B^*$ through the Gibbs state by the equilibrium boundary identity gives $\rho(YBB^*C_{i\beta})$. Here neutrality removes the chemical potential. For clarity, the boundary identity for the dynamics generated by $\beta H-\mu N$ at imaginary time $i$ follows for local tests by finite-volume cyclicity and the factorial expansion. To pass to a bounded analytic element, first convolve the real orbit of bounded local approximants with a Gaussian. Translation of that Gaussian by $i$ is integrable, so bounded strong-star approximation and normality pass the two real integrals to the limit. For the orbit $B^*C_t$ move the contour to height $\beta$ in physical time, using $C_{t+is}=C_t\alpha_t(C_{is})$ for the uniform strip bound, then shrink the Gaussian. At $\beta=0$ the neutral orbit under the exponent is constant. Finally $\rho(Z C_{i\beta})=\rho^\theta(Z)$ follows directly in boxes and passes first to local tests and then by normality. This proves \eqref{cut:kms}. In particular neutral time invariants are in the centralizer, meaning $\rho(XY)=\rho(YX)$ for every $Y$.
+
+\subsection{Moving an endpoint}
+
+The operators $\mathcal U_t X=C_t\alpha_t(X)$ form a strongly continuous unitary group. Translate both the spins and fields by $S$. Its invariant vectors are constants since, by Lemma~\ref{slow:lem:cluster}, sample-centered local functions have vanishing correlations with their distant translates, and on field functions the shift is ergodic. With $\theta_k=S^k\theta S^{-k}$ write $\theta_k=\operatorname{Ad}(u_k)\theta$. For a rotation, $u_k=e^{iaM_k}e^{-iaM_0}$ has a norm limit by integration in the angle since $M_k-M_0$ is local. For a permutation use the permutation on the intervening sites or its inverse. We have
+\begin{equation}\label{cut:move}
+ S^k C_t=u_k C_t\alpha_t(u_k^*),\qquad B_k=u_k^* S^k V,\qquad
+ C_t\alpha_t(B_k)=B_k
+\end{equation}
+whenever $V$ is a bounded invariant of $\mathcal U$. Write $b=\bar\rho(V^*V)$ for a neutral such $V$. Since
+\[
+ B_k^*B_k=S^k(V^*V),\qquad B_kB_k^*=\theta S^k\theta^{-1}(VV^*),
+\]
+the Ces\`aro averages of both products in either spatial direction converge strongly to $b1$, by \eqref{cut:kms} and the spatial mean ergodic theorem.
+
+For a one-parameter family of rotations, including opposite rotations on two copies, take $V_a$ to be the time projection of a fixed bounded neutral contraction $F$. The mean ergodic theorem gives a measurable family of contractions by bounded strong convergence. Put $b(a)=\bar\rho(V_a^*V_a)$, $B_{a,k}=u_k(a)^* S^k V_a$ and $D_{a,n}=n^{-1}\sum_{k=1}^n B_{a,k} B_{a,k}^*$. With $X=\theta_a(C_t(h))-1$, the identity $C_t(a+h)=\theta_a(C_t(h))C_t(a)$ and invariance give
+$\|X B_{a,k}\|_{\bar\rho}\le 2\|B_{a+h,k}-B_{a,k}\|_{\bar\rho}$.
+Applying \eqref{cut:kms} to $X^*X$ yields
+\begin{equation}\label{cut:continuity}
+ \begin{split}
+ b(a)\|C_t(h)-1\|_{\bar\rho}^2
+ &\le \frac4n\sum_{k=1}^n\|B_{a+h,k}-B_{a,k}\|_{\bar\rho}^2\\
+ &\quad+4\|D_{a,n}-b(a)1\|_{\bar\rho^a}.
+ \end{split}
+\end{equation}
+If $b$ is positive on a set of positive Lebesgue measure, integrate against a strictly positive Gaussian density in $a$. At fixed $n$ the first term tends to zero with $h$ by translation continuity in local $L^2$ and bounded tails. Then let $n$ grow for the second term. Thus $\|C_t(h)-1\|_{\bar\rho}\to0$ uniformly in $t$.
+
+This implies uniform tightness even within almost every sample. Write $g_\omega(h)$ for the squared norm of the time projection of $1$ in the sample at angle $h$. Then $\E g_\omega(h)\to1$ and $\|C_t(h)-1\|_\rho^2\le4(1-g_\omega(h))$ for every $t$. In the decoupled experiment
+\[
+  2\int(1-\cos(hy))\,\dif\nu_t(y)=\|C_t(h)-1\|_{\rho_0}^2.
+\]
+Use \eqref{cut:compare} and average over $|h|\le\epsilon$ to bound $\sup_t\nu_t(|y|\ge 2/\epsilon)$ by a constant times the average of $1-g_\omega(h)$. Its expectation tends to zero, so monotonicity of the tail gives the assertion. The supremum can equally be tested using open tails and rational times.
+
+\subsection{When a rotation can be removed}\label{cut:unitary}
+
+Suppose a fixed twist has a nonzero neutral invariant vector in the disorder integral. Then there is a neutral unitary $W$ in $\mathcal A$ with
+\begin{equation}\label{cut:intertwine}
+       C_t\alpha_t(W)=W,\qquad \bar\rho(W^*YW)=\bar\rho^\theta(Y).
+\end{equation}
+Here a twist can also be a permutation. Left multiplication by $W$ identifies the entire twisted group with ordinary time evolution, almost surely in the separate samples.
+
+To prove this, let $\mathcal N$ be the algebra of ordinary neutral invariants, and $\mathcal X$ the ultraweakly closed space of bounded neutral twisted invariants. It is nonzero by projecting a dense family of bounded neutral tests. For $X,Y\in\mathcal X$,
+\[
+ X^*Y\in\mathcal N,\qquad XY^*\in\theta(\mathcal N),\qquad
+ \theta(\mathcal N)\mathcal X\mathcal N\subset\mathcal X .
+\]
+This follows from $\operatorname{Ad}(C_t)\alpha_t=\theta\alpha_t\theta^{-1}$. Thus polar partial isometries remain in $\mathcal X$. Right multiplication by contractions $X\in\mathcal X$ and by their adjoints is uniformly bounded in second norm by \eqref{cut:kms}, centrality of the state on $\theta(\mathcal N)$ and comparison of the states. For the adjoint use the same identity for $\theta^{-1}(X^*)$ and the inverse twist.
+
+We claim that $Xz=\theta(z)X$ for every $z$ in the center of $\mathcal N$. Choose a nonzero contraction $V\in\mathcal X$ and use \eqref{cut:move} with $k\to-\infty$. Then
+\[
+ B_k z-\theta(z)B_k=u_k^*((S^k V)z-\theta_k(z)S^k V)\longrightarrow0
+\]
+strongly. Indeed $\theta_k(z)\to z$ in second norm by local approximation and uniform comparability. For the commutator approximate $z$ first, using the uniform bound for right multiplication by $S^k V$. Then approximate $V$ for a fixed local test, using bounded right multiplication by that test. The local approximants commute eventually. Now $B_kX^*$ commutes with $\theta(z)$, whence
+$B_k(zX^*-X^*\theta(z))=(B_k z-\theta(z)B_k)X^*$.
+Multiply by $B_k^*$ on the left and average, using the strong limit $b1$ with $b>0$. Taking adjoints proves the claim.
+
+Extend the polar part of $V$ by orthogonal additions to a maximal partial isometry $W\in\mathcal X$, using strong limits on increasing chains. Write $e=1-W^*W$, $f=1-WW^*$. For each central projection $z$ the claim and \eqref{cut:kms} imply
+$\bar\rho(ze)=\bar\rho^\theta(\theta(z)f)$.
+If $c$ is the central support of $e$ in $\mathcal N$, then $f=f\theta(c)$. By maximality $f\mathcal X e=0$. The ultraweakly closed ideal generated by $e$ is $\mathcal N c$ (its support is the join of the unitary conjugates of $e$). Hence $f\mathcal X c=0$, which by the claim gives $f\mathcal X=0$. Averaging $B_k B_k^*$ gives $f=0$ and the state identity gives $e=0$. This proves \eqref{cut:intertwine}.
+
+For a tight rotation the time projection $V_a$ of $1$ tends to $1$ in second norm as $a\to0$, by the characteristic function and comparison of states. We can choose $W_a$ extending its polar part, with
+$\|W_a-V_a\|_{\bar\rho}^2=1+b(a)-2\bar\rho(|V_a|)\le1-b(a)$.
+For two angles use $\theta_a(W_b)W_a$ at $a+b$. Subdivision therefore gives \eqref{cut:intertwine} for every fixed angle, with no need to choose a joint representation of the angles.
+
+\subsection{Atoms at arbitrary frequencies and moving intervals}
+
+Let $\Gamma$ be the set of angles for which the twisted group has an eigenvalue, possibly sample dependent, on a set of samples of positive probability. We prove that $\Gamma$ is a measurable subgroup. In the tight case it is all of $\R$, and otherwise it has measure zero.
+
+In one sample an eigenvalue gives a nonzero bounded eigenoperator $X$, by averaging a bounded test against its frequency. Take a nonzero charge component if needed. Its partner $\theta^{-1}(X^*)$ has opposite frequency for the inverse twist, by \eqref{cut:cocycle}. Thus the product twist on two copies with common fields and angles $a,-a$ has a neutral invariant vector. Conversely an invariant vector in that product implies point spectrum in both factors. Indeed the zero-sum line for the two frequencies has zero product measure if either factor is continuous, and simple tensors span. Time and charge projection of a countable dense family of local tests makes this criterion measurable in sample and angle. At a fixed $a\in\Gamma$ one of the projections is nonzero in the disorder integral. Hence \eqref{cut:intertwine} applies to the product and the event has probability one. Composition and interchange of the two copies prove the subgroup assertion.
+
+If $\Gamma$ has positive measure, the same countable family gives a fixed test with positive $b(a)$ on a positive-measure set for the product twist. Equation~\eqref{cut:continuity} proves uniform tightness of the difference of two conditionally independent decoupled transfers $Y_t,Y_t'$ in almost every sample. We must still exclude motion of their common center. For a median $m_t$,
+\[
+ \Pr(|Y_t-m_t|>r)\le2\Pr(|Y_t-Y'_t|>r),\qquad
+ \lim_{a\to0}\sup_t\|C_t(a)-e^{-iam_t}\|_\rho=0 .
+\]
+The second relation follows from the first by the decoupled characteristic function and state comparison. By \eqref{cut:cocycle} the scalar $e^{-ia(m_{t+s}-m_t-m_s)}$ then lies within distance one of $1$ for all $|a|$ below a common threshold. Thus $|m_{t+s}-m_t-m_s|\le B$ uniformly. The limit $\lim_j2^{-j}m_{2^j t}$ exists by a geometric series, is additive and differs from $m_t$ by at most $B$. It is locally bounded by weak continuity of the laws, hence equals $ct$.
+
+In a box the equilibrium expectation of $\partial_a C_t(0)$ is zero by stationarity. The first two angle derivatives of $\theta_a(H)-H$ are bounded uniformly in the box, since only the crossing terms change and their first two commutators with $M$ have bounded support before rotation. Duhamel's formula therefore gives
+$|\rho(C_t(a))-1|\le C(|t|+t^2)a^2$
+also on the line. Taking $a=x/t$ gives $|e^{-icx}-1|\le Cx^2$, forcing $c=0$. Thus the original laws are tight in almost every sample and in mean. Conversely tightness gives every angle by Section~\ref{cut:unitary}.
+
+For the remaining case we record a useful joint limit. For a fixed vector represented by a bounded local test, let $\mu_\Lambda$ be its spectral measure for the twisted group in a box. Its Fourier transform converges at fixed times by the local limits above, so $\mu_\Lambda$ converges weakly. The squared norm of the group average of that vector on \emph{any} window of length $T$ is bounded by
+\begin{equation}\label{cut:shrink}
+              \mu_\Lambda([-\delta,\delta])
+                 +4\mu_\Lambda(\R)/(T^2\delta^2).
+\end{equation}
+If the limiting measure has no atom at zero, take the joint upper limit and then let $\delta\downarrow0$. This proves decay uniformly in the starting time, also directly on the line.
+
+Almost surely for almost every angle the doubled group has no invariant vector. Apply \eqref{cut:shrink} to $1$ for that group and use the uniformly bounded decoupled functional. Integrating the angle against a centered Gaussian of variance two shows that the mean of $\E(e^{-(Y_t-Y_t')^2}\mid\text{fields})$ tends to zero in the joint limit. Indeed the integrand is bounded, and one may take any sequence of boxes and windows. The square of the largest interval probability of radius $R$ is at most this last conditional expectation times $e^{4R^2}$. Cauchy--Schwarz and \eqref{cut:compare} prove \eqref{cut:moving}. The alternatives are exclusive. Finally $H_L$ and $N_L$ commute and $\rho_0$ commutes with both. The joint projective experiment in that state gives all linear combinations as marginals, since refining the initial measurement leaves the state unchanged within each eigenspace. A union bound gives linearity of the deterministic set of tight directions. This completes the proof of Theorem~\ref{th:thermal-transfer}.
+
+At each atom-free angle the same reasoning gives
+\[
+ \lim_{\Lambda\uparrow\Z,\ T\to\infty}\sup_s\frac1T
+ \int_s^{s+T}|\rho_\Lambda(A^* C_t(a)\alpha_t(B))|^2\,\dif t=0
+\]
+for fixed local $A,B$. Apply \eqref{cut:shrink} to $B\otimes\overline B$ for the group tensored with its complex conjugate. The limiting spectral measure is the convolution of an atom-free measure with its reflection and gives zero mass to zero. In particular a frequency chosen separately for each window cannot produce a nonvanishing mean amplitude.
+
+\section{How many Schmidt weights can the evolution retain?}\label{sec:operator-cut}
+
+Take the Hilbert--Schmidt unit vector $\Psi_t=e^{-itH}\sqrt\sigma$ with $\sigma=\rho$ or $\rho_0$. Group the input and output spins on each side of the cut together. Write $p_1(t)\ge p_2(t)\ge\cdots$ for the squared Schmidt coefficients. At infinite temperature and zero chemical potential this is the operator entanglement of the evolution itself. At positive temperature it describes the evolution of one copy of a thermal purification.
+
+\begin{theorem}[Operator entanglement and recurrence]\label{th:operator-cut}
+In the setting of Theorem~\ref{th:thermal-transfer}, the weights have an $\ell^1$ limit at every fixed time as the endpoints recede. Almost surely one of the following holds at every cut, for both preparations.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $\epsilon>0$ a finite $K$ suffices to have $\sum_{j\le K}p_j(t)>1-\epsilon$ for all $t$ on the line. Time evolution in the sample Gibbs Hilbert space has pure point spectrum, and energy and every specified conserved count have tight transfer.
+\item The largest squared weight satisfies
+\[
+ \lim_{\Lambda\uparrow\Z,\ T\to\infty}
+ \sup_s\frac1T\int_s^{s+T}p_{1,\Lambda}(t)\,\dif t=0
+\]
+and the same holds directly on the line.
+\end{enumerate}
+In the first case $K$ can depend on the sample and cut. The same approximation holds in large boxes for $|t|\le c\,\dist(\text{cut},\partial\Lambda)$ with $c>0$ sufficiently small.
+\end{theorem}
+
+A continuous component in a local spectrum \emph{within} a positive measure of samples thus forces the second alternative. A continuous average over samples could arise just from changes of atomic frequencies. The first alternative controls the tail of the weights in probability and gives no uniform bound on their entropy.
+
+\begin{proof}
+Discard the output product unitary $e^{-itH_0}$. The vector is then
+$D_t^{-1}\sqrt{\sigma}\sqrt{\rho_0}^{\,-1}\sqrt{\rho_0}$ with $D_t$ as in Section~\ref{sec:gibbs-cut}. Both multipliers before $\sqrt{\rho_0}$ have norm-local limits by the deletion estimates, including convergence of the scalar normalization by evaluating the relative exponential in $\rho_0$. A fixed local approximant is a finite sum of left and right products with converging Gram matrices on the two halves. A vector error $\epsilon$ changes the reduced density by $O(\epsilon)$ in trace norm and hence changes its ordered eigenvalues by $O(\epsilon)$ in $\ell^1$. This proves existence.
+
+Now use two copies, $r=\rho\otimes\rho$, $r_0=\rho_0\otimes\rho_0$, and the left swap $S_L$. The twist $\theta=\operatorname{Ad}S_L$ has $C_t=S_L\alpha_t(S_L)$ for the sum Hamiltonian. The purities $P_\sigma=\sum p_j^2$ satisfy
+\begin{equation}\label{cut:swap}
+ P_{\rho_0}(t)=\Tr(r_0 C_t),\qquad
+ P_\rho(t)=\Tr(\sqrt r\sqrt{\theta(r)}\,C_t).
+\end{equation}
+Indeed swapping the two left outputs and the two left inputs gives $\Tr(\sqrt r\,\alpha_t(S_L)\sqrt r\,S_L)$ in the second case. Use cyclicity and $S_L^2=1$. In the first case $S_L$ commutes with $r_0$. Both functionals of $C_t$ are bounded in the second norm of $r$ by comparison or Hilbert--Schmidt Cauchy--Schwarz. If the time projection of $1$ for the swap vanishes almost surely, \eqref{cut:shrink} and $p_1^2\le P_\sigma$ give the second alternative. For line averages one may also pass first to the limit on each fixed window in these uniform bounds.
+
+Otherwise \eqref{cut:intertwine} gives a neutral unitary $W$ removing the swap. Translate it to endpoints $i>j$, writing $W_i,W_j$, and denote by $S_{(j,i]}$ the swap on the intervening sites. By \eqref{cut:move},
+\[
+ B_{i,j}=W_i^* S_{(j,i]} W_j
+\]
+is an ordinary neutral invariant unitary. For fixed local $F$ the norm in the disorder integral satisfies
+\[
+             \|B_{i,j}F^{(1)}B_{i,j}^*-F^{(2)}\|_{\bar r}\to0
+               \qquad (i\to\infty,\ j\to-\infty),
+\]
+where superscripts distinguish the copies. The commutator of a distant $W_i$ or $W_j$ with a local test tends to zero by local approximation and bounded right multiplication. Conjugation by these unitaries and their inverses is uniformly bounded by \eqref{cut:intertwine} and comparison. For the interval swap delete both endpoint interactions. The interval swap itself carries $F^{(1)}$ exactly to $F^{(2)}$.
+
+Take a subsequence giving sample convergence for a countable dense set of local tests. On the two-copy Hilbert space each simultaneous invariant vector has precompact orbit under time acting on the second copy alone. Indeed the spectral projection onto the zero-sum line vanishes on the continuous spectral subspace of that copy by the product measure argument above. A pure point vector has precompact orbit by finite spectral approximation. Conversely, for a nonzero continuous component the squared modulus of its autocorrelation tends to zero in time mean by \eqref{cut:shrink} on the difference frequencies. One can then choose successive times with all pairwise autocorrelations small, contradicting precompactness.
+
+Apply this criterion to $B_{i,j}$ and its adjoint. Under time on copy two they remain simultaneous neutral invariants and therefore in the centralizer of $r$. The orbit of $B_{i,j}F^{(1)}B_{i,j}^*$ under that time is also precompact. For the difference of two such products, vary the left factor using bounded right multiplication by $F^{(1)}$ and isometry on the right by the last unitary, then vary the last factor using the operator norms of the first two. Passing to the limit puts $F^{(2)}$ in the closed pure point subspace. Hence the entire single-copy space, and then its tensor square, have pure point spectrum. By \eqref{cut:intertwine} so does the swap group.
+
+Consequently $C_t$ has precompact orbit in the second norm of $r$. Take a finite $\delta$-net at times $s_j$ on that orbit. For each $t$ choose $j$ with
+\[
+                 \|C_{t-s_j}-1\|_r=\|C_t-C_{s_j}\|_r<\delta .
+\]
+Thus $P_{\rho_0}(t-s_j)\ge 1-C\delta$ by \eqref{cut:swap}. This estimate persists with vanishing extra error throughout the stated time cone in large boxes. The cocycle for the changed crossing terms is localized to radius $v|t-s_j|+a$ with error $Ce^{-ca}$ by integration of the finite-range propagation bound, enlarging $v$ if necessary. Take $a$ a small fixed fraction of the distance to the ends and use the endpoint estimate of Section~\ref{slow:sec:local} for the expectation there.
+
+Since $p_1\ge P_{\rho_0}$ the vector at $t-s_j$ is within $O(\sqrt\delta)$ of a product. Each of the finitely many output unitaries $e^{-is_jH}$ has a uniform approximation by a sum of boundedly many products, by discarding the product evolution and using locality at fixed time. Multiplying by it gives a bounded Schmidt rank approximation at time $t$. Right multiplication by $\sqrt{\rho_0}^{\,-1}\sqrt\rho$ has the same approximation property and bounded norm by deletion. Schmidt truncation proves the first assertion for both preparations. The use of differences of times is essential for control of the whole tail.
+
+Finally for the decoupled preparation the changes of $M_L=uH_L+vN_L$ and its right counterpart are the measurements of the left and right commutators on the Hilbert--Schmidt vector. Their sum has second moment at most $4u^2\|H-H_0\|^2$ by conservation of $H$ and $N$. Use bins of width $R$ on each side. Discarding the part with absolute sum above $R$ costs at most $2|u|\|H-H_0\|/R$ in vector norm. On the retained part each bin meets boundedly many opposite bins, and each block of the coefficient matrix has Hilbert--Schmidt norm at most $\sqrt b$ for $b$ the largest left-bin probability. The row and column bound gives
+$\sqrt{p_1}\le C\sqrt b+2|u|\|H-H_0\|/R$.
+If \eqref{cut:moving} held, choose $R$ large first and pass to the line on each fixed window, then to long windows. This contradicts the uniform lower bound on $p_1$ from the first alternative.
+\end{proof}
+
+\subsection{From tight transfer to the static response}\label{sec:cut-response}
+
+The first alternative of Theorem~\ref{th:thermal-transfer} controls each local test that responds to the measured density. Assign every energy term to its rightmost site for the next calculation, so $M_n-M_0=\sum_{j=1}^n q_j$. Write $A^\circ=A-\rho(A)1$. For a local Hermitian $F$ define
+\[
+                 \mathcal R(F)=\sum_{j\in\Z}\Re\rho(F^\circ q_j^\circ).
+\]
+By clustering this is absolutely convergent. It is the derivative of $\rho(F)$ when the exponent changes by $s(uH+vN)$ at $s=0$. Indeed the total observables commute with the exponent, and clustering and the endpoint estimate give local uniform convergence of the finite-volume derivatives.
+
+\begin{corollary}[Thermal records at individual sites]\label{cor:thermal-record}
+For a tight direction almost surely on each finite interval $I$ there is a bounded centered invariant Hermitian $Y_I$ in the centralizer such that
+\[
+ \rho(FY_I)=\mathcal R(F),\qquad
+ \lim_{T\to\infty}\frac1T\int_0^T\rho(F^\circ\alpha_t(F^\circ))\,\dif t
+       \ \ge\ \frac{|\mathcal R(F)|^2}{\rho(Y_I^2)}
+\]
+for all Hermitian $F$ on $I$, using the inequality when $Y_I\ne0$. In \eqref{eq:heisenberg} at any fixed $W>0$, tightness of one fixed nonzero spin and energy combination implies positive connected memory of $Z_i$ almost surely at every site.
+\end{corollary}
+
+\begin{proof}
+Put $B_n=\sum_{j=1}^n q_j^\circ$. We first show
+\begin{equation}\label{cut:fluctuation}
+      \sup_t\|\alpha_t(B_n)-B_n\|_{\bar\rho}=o(\sqrt n).
+\end{equation}
+By \eqref{cut:cocycle} and \eqref{cut:compare}, the change of $e^{iaM_n}e^{-iaM_0}$ in second norm after taking the volume limit is $o_{a\to0}(1)$ uniformly in $n,t$. Indeed apply the bound at each of the two cuts separately in boxes and then pass to the line. Right multiplication by a half rotation has bounded cost by comparison with the decoupled state and left multiplication is isometric. Since $\|[M_n-M_0,M_0]\|\le C$ by locality and conservation, differentiating in $a$ bounds the operator norm error of replacing this product by $e^{ia(M_n-M_0)}$ by $Ca^2$. Centering costs only a scalar phase.
+
+Uniformly $\rho(B_n^4)\le Cn^2$. Sort the four sites by position. When the larger of the two exterior gaps exceeds the range, the isolated outer term commutes past the others and clustering gives exponential decay in that gap. Summing both gaps costs a constant, leaving $O(n^2)$ choices of the middle sites. Thus the error in replacing $e^{iaB_n}$ by $1+iaB_n$ in second norm is at most $Ca^2 n$. Take $a=z/\sqrt n$, send $n\to\infty$ and then $z\downarrow0$ to prove \eqref{cut:fluctuation}.
+
+Let $P_0$ be the projection onto time invariants, imposing neutrality as well when needed. It takes bounded observables to bounded elements of the centralizer by averaging and the equilibrium boundary identity above. Since the densities are neutral,
+$\E\|(1-P_0)B_n\|_\rho^2=o(n)$.
+On the real space of centered Hermitian matrices on $I$ with inner product $\Re\rho(AB)$, let $K_I$ be the compression of $P_0$. Write $G_I$ for the Riesz representative of $\mathcal R$. Project it onto $\ker K_I$ and normalize to get $F_I$, setting it to zero if that projection vanishes. This is a measurable choice by time averaging and finite-dimensional spectral calculus. Positivity gives $P_0 F_I=0$.
+
+For fixed length the operator norms of the translates $F_J$ are uniformly bounded, by deleting the terms meeting $J$ and comparing with the normalized trace there. Hence the Gram matrix has bounded absolute row sums by clustering. For translates $J$ in $[1,n]$,
+\[
+ \sum_J|\Re\rho(F_J B_n)|^2\le C_I\|(1-P_0)B_n\|_\rho^2 .
+\]
+At distance $r$ from the ends the pairing differs from $\mathcal R(F_J)$ by at most $C_I e^{-cr}$. Divide by $n$ and take expectations. Stationarity gives $\E|\mathcal R(F_I)|^2=0$, so $G_I$ lies in the range of $K_I$. Solve $K_I A=G_I$ and use $Y_I=P_0 A$. A countable intersection covers all intervals. Projection onto the time invariants and Cauchy--Schwarz give the bound, also for the Kubo--Mori pairing since $Y_I$ is in the centralizer.
+
+For the last assertion apply the nonvanishing argument of Lemma~\ref{slow:lem:nonzero}. At $\beta=0$ the response is affine in the local field with nonzero slope if $u\ne0$, and for $u=0$ it is $v\operatorname{Var}_\rho(Z_i)/2$. At positive $\beta$ the same convergent insertion expansion around a decoupled neighborhood gives analyticity in its fields. The extra charge sum has bounded terms and the same summable covariance tails. Pin the neighbors as in that lemma by fields of size $M$ in the exponent. The error involving a pinned $1-Z_j$ is $O(M^{-2})$ by the two adjacent simplex integrations, absorbing the field factor $O(M)$. The remaining free site has Hamiltonian $hZ_i$ up to a scalar, with $h$ freely variable. Its limiting response is $(uh+v/2)\operatorname{Var}(Z_i)$, nonzero for some finite $h$. Thus the analytic function is nontrivial, and the joint density on this neighborhood excludes its zeros. This only tests analyticity outside the field range. No large fields are required in the sample. The argument works for a prescribed nonzero finite real combination of spins by pinning all but one site with nonzero coefficient, except that for $u=0$ at $\beta=0$ the coefficients must sum to a nonzero number.
+\end{proof}
+
+\section{Testing thermal transfer with approximate eigenstates}\label{sec:thermal-seeds}
+
+The tests in Sections~\ref{sec:static} and~\ref{sec:witness} used a count of states at infinite temperature. At positive temperature relative entropy replaces that count. To make the converse work for energy we will have to choose one basis for a family of measurements which need not commute at different cuts.
+
+Use an open box $\Lambda$ of length $n$. Write $\eta_\psi$ for the standard deviation of the full Hamiltonian in a unit vector $\psi$. For each interior cut $x$ and a measured half-chain observable $M_x$ from Section~\ref{sec:gibbs-cut}, put
+\[
+h_r^x(\psi)=\sup_b\langle\psi,1_{[b,b+r]}(M_x)\psi\rangle ,
+   \qquad
+   w_\psi=\frac{\exp\langle\psi,(-\beta H+\mu N)\psi\rangle}
+                       {\operatorname{Tr}\exp(-\beta H+\mu N)} .
+\]
+Omit $\mu N$ without the symmetry. On an orthonormal family the weights sum to at most one by Jensen. For joint eigenvectors they are exactly the Gibbs probabilities. They use the coupled Hamiltonian in all cases.
+
+\begin{theorem}[The thermal weight of quasimodes in the escape case]\label{th:thermal-seed}
+Assume the escape alternative of Theorem~\ref{th:thermal-transfer} for $M$. Fix $0<a,\delta\le1$ and $0\le r<\infty$.
+
+\begin{enumerate}
+\item At any prescribed cut, almost surely as boxes exhaust the line and $\eta\to0$, the total weight of any orthonormal family with $\eta_\psi\le\eta$ and $h_r^x(\psi)\ge a$ tends to zero.
+\item There are deterministic $c,\eta_*>0$ such that almost surely in all sufficiently large boxes containing the origin, every orthonormal family with $\eta_\psi\le\eta_*$ and $h_r^x(\psi)\ge a$ on at least $\delta(n-1)$ cuts per vector has total weight at most $e^{-cn}$. The cuts may depend on the vector.
+\end{enumerate}
+
+For $M_x=H_{\le x}$ one can replace the condition on $h_r^x$ by the condition that the largest squared Schmidt coefficient $\lambda_x$ is at least $a$. No symmetry or choice of basis in degenerate levels is required. With fixed total spin the same replacement works for the spin count.
+\end{theorem}
+
+Thus a family with vanishing uncertainty and the specified property of weight bounded below at one fixed cut, or of weight $e^{-o(n)}$ on a positive density of cuts, forces tight transfer if it occurs along arbitrarily large boxes with positive probability. By Corollary~\ref{cor:thermal-record}, in the random-field Heisenberg chain it forces positive connected longitudinal spin memory at the same temperature. For energy alone the nonvanishing argument in Corollary~\ref{cor:thermal-record} also allows fixed bounded transverse terms as in Lemma~\ref{slow:lem:nonzero}.
+
+The estimates have a basis-independent formulation. For any mixture $\sigma$ of vectors satisfying the tests, its relative entropy with respect to the coupled open Gibbs state $\rho_\Lambda$ diverges in the first case and is at least $cn$ in the second, with no orthogonality requirement. For an orthogonal family of weight $p>0$ take the mixture with probabilities $w_\psi/p$. Then exactly
+\begin{equation}\label{seed:1}
+D(\sigma\Vert\rho_\Lambda)=\log(1/p).
+\end{equation}
+This identity follows by evaluating the two logarithms separately. It avoids any approximation of the exponentially varying Gibbs weights by a level count.
+
+\subsection{A local test for one vector}
+
+At cut $x$ form the positive contraction
+\[
+\Omega_{x,T}=\tfrac12\int_{\mathbb R}e^{-|a'|}V_{a',T}^*V_{a',T}\,da',
+ \qquad V_{a',T}=\frac1T\int_0^T e^{ia'M_x}\alpha_t(e^{-ia'M_x})\,dt .
+\]
+For fixed $T$ the same formula in a radius $l$ about the cut has operator norm error tending to zero uniformly as $l\to\infty$, provided the neighborhood is in the box. Indeed truncate the angle integral and use the interaction picture at the cut and finite-range propagation on compact parameter sets, as for Section~\ref{sec:witness}. It also has a norm limit on the line. In escape, almost surely and in mean,
+\begin{equation}\label{seed:2}
+\rho(\Omega_{x,T})\longrightarrow0
+\end{equation}
+on the line as $T\to\infty$. This follows directly from the zero invariant projection for almost every angle in \hyperref[cut:unitary]{the proof of escape}. In particular, no cyclic permutation of the two measurements in a Gibbs trace is needed.
+
+If $h_r^x(\psi)\ge a$, then
+\begin{equation}\label{seed:3}
+\langle\psi,\Omega_{x,T}\psi\rangle^{1/2}
+                   \ \ge\ a/\sqrt{1+r^2}-T\eta_\psi .
+\end{equation}
+In fact $\langle\psi,\alpha_t(e^{-ia'M_x})\psi\rangle$ differs from its value at zero by at most $2t\eta_\psi$ by removing the mean energy phase. Average in time and use the triangle inequality in the angular second norm. The squared initial norm is the integral of $1/(1+(y-y')^2)$ against two independent copies of the $M_x$ spectral distribution of $\psi$, giving \eqref{seed:3}.
+
+For energy one may use Theorem~\ref{th:schmidt-energy}
+\[
+h_{2R}^x(\psi)\ge
+       \big(\sqrt{\lambda_x}-(\eta_\psi+\|V_x\|)/R\big)_+^2 ,
+\]
+where $V_x$ is the interaction crossing the cut. This follows by discarding entries of the Schmidt coefficient matrix outside the width $2R$ band in the sum of the two half energies, then applying Cauchy--Schwarz in each remaining row. Choose $R$ fixed and large for $\eta_\psi\le1$. At fixed total charge the coefficient matrix is block diagonal with matched opposite charges, so $h_0^x\ge\lambda_x$ for spin.
+
+\subsection{Entropy cost of passing the test}
+
+Choose $b=a^2/(4(1+r^2))$. For any fixed $T$ and $\eta_\psi\le a/(2T\sqrt{1+r^2})$, \eqref{seed:3} gives a mean at least $b$ at a good cut. For the first statement use the two-outcome test with effect $\Omega_{x,T}$. By data processing,
+\[
+D(\sigma\Vert\rho_\Lambda)\ge b\log(1/\rho_\Lambda(\Omega_{x,T}))-\log 2 .
+\]
+Take the volume limit and then use \eqref{seed:2} through integer $T$. This proves divergence.
+
+For the second statement choose a deterministic $T$ with $\mathbb E\rho(\Omega_{0,T})<b\delta/8$, then a fixed radius $l$ giving error at most $b\delta/16$. Write $A_x$ for the local version, zero if the radius reaches outside, and $A=\sum_x A_x$. For all sufficiently large boxes,
+\[
+(\sigma-\rho_\Lambda)(A)\ge b\delta n/2
+\]
+almost surely. Indeed the lower bound for $\sigma$ follows by adding \eqref{seed:3}, losing the end strips and truncation. The average for $\rho_\Lambda$ converges to the mean of the local version on the line by the endpoint bound and spatial ergodicity. This is uniform over boxes of a given size through the origin by splitting at zero and applying the two one-sided ergodic theorems.
+
+Apply the Gibbs variational inequality with perturbation $s A$, $0\le s\le1$. The log partition function has second derivative at most $C_l n$ on this segment. The derivative is a Kubo--Mori variance, bounded by the ordinary variance as in \hyperref[slow:thermal]{the thermal estimates}. The latter is bounded by clustering, since the perturbed interactions have fixed range and uniformly bounded local strength for this $l$. Hence
+\[
+D(\sigma\Vert\rho_\Lambda)\ge n(s b\delta/2-C_l s^2/2).
+\]
+Fix any sufficiently small positive $s$. Together with \eqref{seed:1} this proves the exponential bound.
+
+\subsection{Simultaneous resolution of half-chain measurements}\label{basis:statement}
+
+Use the setting of Theorem~\ref{th:thermal-transfer} at fixed $\beta$ and, where appropriate, fixed $\mu$. Let $M_x^d$, $d=1,\ldots,k$, be a fixed finite list of measured observables $u_d H_{\le x}+v_d N_{\le x}$, taking $v_d=0$ without spin conservation. They commute \emph{at the same cut}. Suppose each has tight transfer. One may in particular take a basis of the subspace of tight directions.
+
+\begin{theorem}[A single basis resolving the whole family of cuts]\label{th:thermal-basis}
+Fix $c_0>0$. Almost surely in boxes $\Lambda$ through the origin of length $n$ there are orthonormal bases of vectors $\psi$ and real centers $z_{\psi x d}$ with these properties.
+
+\begin{itemize}
+\item Every vector is supported in an energy interval of width $2c_0/n$, so its standard deviation is at most $c_0/n$. In a conserving model it has definite total charge. Its weight $w_\psi$ is as in Theorem~\ref{th:thermal-seed}, and the weights sum to $1+o(1)$.
+\item There are deterministic radii $R_j<\infty$ such that for each $j\ge1$ in all sufficiently large boxes the same bases and centers satisfy
+\begin{equation}\label{basis:1}
+\frac1{n-1}\sum_{x,\psi}w_\psi
+     \Pr_\psi\{\max_{d\le k}|M_x^d-z_{\psi x d}|>R_j\}\ \le\ 2^{-j}.
+\end{equation}
+   The probability is for the simultaneous projective measurement at the indicated cut. The centers need not be eigenvalues. No global joint measurement at different cuts, and no localization within one bin of the measured quantities, is asserted.
+\end{itemize}
+
+The construction works also at one prescribed cut, averaging only over the vectors, with radii allowed to depend on the sample and energy tolerance $c_0$ divided by the smaller distance to an end (counting the sites on each side).
+\end{theorem}
+
+Thus a positive thermal weight on one fixed-width band per vector in quasimodes of vanishing uncertainty at a fixed cut is equivalent to tightness in the sense of Theorem~\ref{th:thermal-seed}. At many cuts one can reduce the total weight to $e^{-o(n)}$ for that implication. For the reverse implications from \eqref{basis:1} use Markov's inequality at any sufficiently large fixed $j$.
+
+\subsection{The two errors to control}
+
+In finite volume abbreviate $B=B_{xd}(a)=e^{ia M_x^d}$. We will control the mean of
+$\|(B-e^{ia z_{\psi x d}})\psi\|^2$ over $x,d$ and $a$ uniform on $[-h,h]$, $0<h\le1$. Denote this averaging by brackets. By integration, each spectral value at distance greater than $2/h$ contributes at least one, since $2(1-\operatorname{sinc} t)\ge1$ for $|t|\ge2$. A union bound therefore costs at most $k$ times the bracketed error.
+
+We need a family $v_z$ with $\int |v_z\rangle\langle v_z|\,dz=1$, including discrete multiplicities in $z$ if needed. Each label specifies one real $z_{xd}$ for every test. Put $b_z=e^{ia z_{xd}}$, and choose energy intervals of width $2\eta$ with a common uniform offset, refining by total charge if present. Write $Q_b$ for the resulting nonzero projections (the subscript $b$ is a bin index). Define
+\begin{equation}\label{basis:2}
+\begin{aligned}
+ A_b &=\big[\,\|(1-Q_b) B Q_b\|_{\rm HS}^2\,\big],\\
+ E_b &=\Big[\,\int\|Q_b(B-b_z)v_z\|^2\,dz\,\Big],\qquad D_b=\operatorname{rank}Q_b .
+ \end{aligned}
+\end{equation}
+Here $\rm HS$ is the unnormalized Hilbert--Schmidt norm. The first error measures leakage between energy intervals. The second measures whether the labels predict the responses to the phases before the energy selection. Both are needed.
+
+Let $p_b=\operatorname{Tr}(\rho_\Lambda Q_b)$ with the coupled Gibbs state, and $\eta\le1$. The eigenvalues of $\rho_\Lambda$ in this subspace and all $w_\psi$ for vectors there are within a multiplicative $e^{2\beta\eta}$ of $p_b/D_b$. In particular the weights sum to $1+o(1)$ when $\eta\to0$. It suffices to make
+\begin{equation}\label{basis:3}
+\mathbb E_{\rm offset}\sum_b p_b(A_b+E_b)/D_b
+\end{equation}
+small, as follows from the next argument.
+
+\subsection{Choosing an orthogonal basis from the family}\label{basis:choose}
+
+Inside one bin start at $R=Q_b$. At residual rank $m>0$ draw $z$ with density $\|R v_z\|^2/m$, keep the labeled unit vector $\psi=R v_z/\|R v_z\|$, and subtract its rank-one projection from $R$. This algorithm does not depend on the averaging parameter $h$. Put $A(R)=[\|(1-R)BR\|_{\rm HS}^2]$. Conditional on $R$, the mean bracketed phase error is at most
+\begin{equation}\label{basis:4}
+\frac1m\left(\sqrt{2A(R)}+\sqrt{E_b}\right)^2 .
+\end{equation}
+Indeed write $(B-b_z)R=[B,R]+R(B-b_z)$, use the identity resolution and $\|[B,R]\|_{\rm HS}^2=2\|(1-R)BR\|_{\rm HS}^2$ for unitary $B$.
+
+For $R'=R-|\psi\rangle\langle\psi|$, expansion gives
+\[
+A(R')-A(R)=
+ \Big[1-|\langle\psi,B\psi\rangle|^2
+     -\|(1-R)B\psi\|^2-\|(1-R)B^*\psi\|^2\Big].
+\]
+The first difference is at most the phase error. Each negative term has conditional mean $-A(R)/m$ after including its sign. Thus with $a_m=\mathbb E A(R)$ at rank $m$,
+\[
+a_{m-1}\le a_m+(2\sqrt{2a_m E_b}+E_b)/m .
+\]
+Taking square roots after adding $E_b$ gives
+\[
+a_m\le C(A_b+E_b)(1+\log(D_b/m))^2 .
+\]
+Use \eqref{basis:4} down to rank $\epsilon D_b$ and the trivial bound four thereafter. The expected mean error in the bin is at most
+\begin{equation}\label{basis:5}
+C\epsilon+C(1+|\log\epsilon|)^3(A_b+E_b)/D_b,
+                       \qquad 0<\epsilon\le1 .
+\end{equation}
+The harmonic sum estimate is uniform also when $\epsilon D_b<1$. This proves the claimed implication from \eqref{basis:3} and preserves every choice of $h$ in the same random construction.
+
+
+\subsection{A family from measuring in descending order}
+
+Use one real variable $s_{yd}$ per label coordinate. For a real normalized amplitude $f\in L^2(ds)$ define
+\[
+U_y(s)=\exp(i\sum_d s_{yd} M_y^d),\qquad
+ W(s)=U_{n-1}(s)\cdots U_1(s),\qquad
+ V(z)=\widehat{fW}(z) ,
+\]
+numbering cuts from the left, with unitary Fourier transform of negative sign. Take the columns of $V(z)$ as $v_z$. Plancherel gives the resolution of the identity. For a product amplitude, $V$ is a product of smooth functions of the measured quantities, in decreasing cut order from left to right. The associated effects $V V^*$ describe measuring the largest prefix first.
+
+For the moment take $f$ a product of identical smooth, real, even factors of second norm one supported in $[-1,1]$. Then
+\[
+\sum_b p_b E_b/D_b\le
+ e^{2\beta\eta}\Big[\int\|\sqrt{\rho_\Lambda}(B-b_z)V(z)\|_{\rm HS}^2\,dz\Big].
+\]
+By Plancherel the integrand before taking the norm on the Fourier side uses
+\begin{equation}\label{basis:6}
+f(s) B W(s)-f(s+a e_{xd}) W(s+a e_{xd}),\qquad
+ W(s+a e_{xd})W(s)^*=\operatorname{Ad}(U_{n-1}\cdots U_{x+1}) B .
+\end{equation}
+The amplitude shift costs at most $Ca^2$ in squared norm. For the rest multiply on the right by $W(s)^*$ and use the symmetric average in $a$ to turn the left Gibbs weight into the usual second norm, by taking adjoints. We need to compare the conjugation in \eqref{basis:6} with
+$\alpha_{S_x}$, where $S_x=\sum_{y>x}\sum_d u_d s_{yd}$.
+
+Here is the relevant finite propagation estimate. Write $t_y=\sum_d u_d s_{yd}$, $l_y=\sum_d v_d s_{yd}$ and $T_y=\sum_{x<j<y} t_j$. For constants independent of volume,
+\begin{equation}\label{basis:7}
+\big\|\operatorname{Ad}(U_{n-1}\cdots U_{x+1})B-\alpha_{S_x}B\big\|
+ \le C |a|\sum_{y>x} (|t_y|+|l_y|)
+              e^{-\kappa(y-x)+C(|T_y|+|t_y|)} .
+\end{equation}
+Replace the factors successively starting next to $B$. At step $y$ compare the generator $t_y H_{\le y}+l_y N_{\le y}$ with $t_y H+l_y N$ on $\alpha_{T_y}B$. The full spin rotation acts trivially. Duhamel's formula reduces the error to commutators with terms of right endpoint $j>y$ at elapsed full times $T_y+\lambda t_y$, $0\le\lambda\le1$. For each term $D_j$ use
+\[
+\|[B,\alpha_{-T}D_j]\|
+ \le |a|\sum_{i\le x}\|[q_i^d,\alpha_{-T}D_j]\|
+ \le C |a| e^{-\kappa(j-x)+C|T|}.
+\]
+Here $q_i^d$ is the bounded local density of $M^d$. The second inequality is the finite-range commutator bound summed over $i$. This proves \eqref{basis:7}. In the product case the factors may be chosen supported sufficiently close to zero that the sum is bounded deterministically. More generally, only its second moment under $|f|^2$ will be needed.
+
+In particular in the product case
+\begin{equation}\label{basis:8}
+\sum_b p_b E_b/D_b
+ \le C h^2+C\big[\mathbb E_s\|\alpha_{S_x}(B)-B\|_{2,\rho_\Lambda}^2\big].
+\end{equation}
+The variance of $S_x$ is $O(n)$ uniformly. This is where the direction of the measurement matters. It permits reduction to one ordinary time on the test and a summable error, even though arbitrarily many of the other measurements fail to commute with it.
+
+\subsection{Leakage between energy bins}
+
+In a common eigenbasis of energy and total charge give frequency $E_i-E_j$ mass $[\rho_j|B_{ij}|^2]$ summed over $i,j$, where $\rho_j$ is the Gibbs probability. Call this probability measure $\lambda_h$. All $B$ preserve total charge. The offset makes the probability of separating the pair $\min(1,|\omega|/(2\eta))$, so
+\begin{equation}\label{basis:9}
+\mathbb E_{\rm offset}\sum_b p_b A_b/D_b
+  \le e^{2\beta\eta}\int\min(1,|\omega|/(2\eta))\,d\lambda_h(\omega).
+\end{equation}
+For every $T>0$ the integral is at most
+\begin{equation}\label{basis:10}
+C(1+1/(\eta T))
+   \left(\frac1T\int_0^T [\|\alpha_t B-B\|_{2,\rho_\Lambda}^2]\,dt\right)^{1/2}.
+\end{equation}
+Indeed the squared integrand on the right before averaging over frequencies has multiplier $2(1-\operatorname{sinc}(T\omega))\ge c\min(1,T^2\omega^2)$. Apply Cauchy--Schwarz. There is also the more precise integral in \eqref{basis:9}, useful for rates.
+
+\subsection{Taking the limit}
+
+For a cut on the line the squared norm of the phase difference is understood via the cut cocycle with the appropriate sign of $a$. Write $g_x(h)$ for its supremum over $d$, $|a|\le h$ and all times. It is measurable by continuity. By tightness and \eqref{cut:compare}, $g_x(h)\to0$ almost surely and in mean. At each fixed $h$ in a countable sequence decreasing to zero, its mean over cuts in boxes through zero tends to $\mathbb E g_0(h)$ by ergodicity.
+
+We use the following local comparison for the finite-volume squared norm. At distance at least $m$ from the ends, it is at most $g_x(h)+Ce^{-c m}$ for $|t|\le c_1 m$, with $c_1>0$ sufficiently small and $h\le1$. In fact the cocycle is generated in the interaction picture by the difference of a crossing term and its half-chain rotation through bounded angle. This perturbation admits exponentially accurate local approximants by finite propagation. For $|t|\le c_1m$ truncate its evolution to distance $m/2$, making exponentially small error after time integration by the same bound. Compare Gibbs expectations on the remaining support by \eqref{slow:endpoint}, whose constants are independent of the size of a test separated from the ends.
+
+Set $\eta=c_0/n$. To bound \eqref{basis:8} omit a fraction at most $2\epsilon+O(1/n)$ of the cuts next to the ends using the trivial bound there. At the other cuts the probability of $|S_x|>c_1\epsilon n$ tends uniformly to zero by the variance estimate. Thus \eqref{basis:8} tends to zero as $n\to\infty$, $h\downarrow0$ and $\epsilon\downarrow0$, in this order using upper limits. For \eqref{basis:9} omit the ends \textbf{before} applying \eqref{basis:10} to the remaining normalized average, bounding the end contribution by $C\epsilon$. Use $T=c_1\epsilon n$ and then the same limits. The factor $1/(\eta T)$ is bounded for fixed $\epsilon$. Consequently \eqref{basis:3} has upper limit tending to zero as $h\downarrow0$, with deterministic bounds. For a single cut take only that measurement in the construction. There is then no time $S_x$ to control. Use $T=c_1 m$ and $\eta=c_0/m$ in \eqref{basis:10}.
+
+Finally choose a sequence $h_j$ so the upper limits of the expected errors in \eqref{basis:1}, with $R_j=2/h_j$, are less than $2^{-3j-2}$ by \eqref{basis:5}. For any fixed finite initial segment all its target inequalities hold with positive probability eventually, by Markov's inequality and a union bound. In each box use the longest feasible initial segment capped at $n$. Its length tends to infinity, proving \eqref{basis:1}. For a single cut the same argument uses sample-dependent bounds. The randomness proved existence of a basis. It is not part of the measurement in \eqref{basis:1}.
+
+\section{How precisely does the basis resolve an interval?}\label{sec:thermal-resolution}
+
+We now return to arbitrary transport, including the strong-disorder regime of Section~\ref{sec:interval-input}. The previous construction used independent disturbances of the different measurements. Correlating those disturbances gives a useful scale even when the transfer distribution spreads.
+
+Take an open chain of $n\ge2$ sites with uniformly bounded finite-range interactions in one dimension and fixed finite site dimension. Measure the energy $M_x^1=H_{\le x}$ of the sites left of a cut, including only terms wholly inside. If there is a termwise conserved bounded on-site charge, also set $M_x^2=N_{\le x}$. These observables commute at each individual cut. Use the coupled Gibbs state at fixed $\beta,\mu$ and the weights $w_\psi$ of Theorem~\ref{th:thermal-seed}. Constants may depend on these parameters and the interaction bounds.
+
+\begin{theorem}[Resolution at a prescribed energy uncertainty]\label{th:thermal-resolution}
+For each $0<\eta\le1$ there is an orthonormal basis of vectors $\psi$, each supported in an energy interval of width $2\eta$ and with definite charge when present, and one set of real centers $z_{\psi x d}$ such that simultaneously for every $0<p<2$,
+\begin{equation}\label{basis:q1}
+\frac1{n-1}\sum_{\psi,x,d} w_\psi
+         \langle\psi,|M_x^d-z_{\psi x d}|^p\psi\rangle\le C_p R^p.
+\end{equation}
+The weights sum to between $e^{-2\beta\eta}$ and one. The following choices of $R$ suffice.
+
+\begin{enumerate}
+\item For every chain one can take
+\begin{equation}\label{basis:q2}
+R=\eta^{-1/2}+(1+\log n)^{1/3}.
+\end{equation}
+\item If for $0<\xi<1/2$ there is a bound
+\begin{equation}\label{basis:q3}
+\frac1{n-1}\sum_x\sup_{|s|\le t}
+    \|\alpha_s(M_x^d)-M_x^d\|_{2,\rho_\Lambda}^2
+       \le C(1+t)^{2\xi} \quad(t\ge0) ,
+\end{equation}
+  for each density, one can take
+\begin{equation}\label{basis:q4}
+R=\eta^{-\xi}+(1+\log n)^{\xi/(1+\xi)}.
+\end{equation}
+\item Under the stationary ergodic assumptions of Section~\ref{sec:interval-input}, almost surely in all sufficiently large boxes through the origin these bounds hold with \eqref{basis:q4} for any fixed $\vartheta/(g+\vartheta)<\xi<1/2$ in the notation of \eqref{slow:rates}. This applies to the random-field Heisenberg chain, and for energy alone to models without spin conservation satisfying the same hypotheses. The tolerance may be chosen after seeing the sample and volume. At $\eta=n^{-a}$, $a>0$ fixed, the bound is $O(n^{a\xi})$ with $\xi$ arbitrarily small at sufficiently large fixed disorder.
+\end{enumerate}
+
+Any interval sum is the difference of two prefixes up to a bounded boundary term. The same moment bounds apply to the energies and charges of subintervals after averaging over all endpoint pairs, using the corresponding differences of centers.
+\end{theorem}
+
+There is no estimate of the entropy of entanglement inside the energy and charge bands, or of any individual exact eigenstate.
+
+\subsection{The transport inputs}
+
+The analogue of \eqref{basis:q3} with $\xi=1/2$ holds for every chain in the statement. Write $M_x=\sum_{i\le x} q_i$ with terms assigned to their rightmost site. Put $j_i=\mathrm i[H,M_i]$. The $j_i$ are uniformly bounded near their cuts since the density is conserved, and have zero Gibbs mean. Replace the step coefficient of $M_x$ by a ramp declining from one to zero over $m=\lceil1+t\rceil$ sites. Use the restriction of the ramp on the line to the box. The centered difference has squared norm at most $C m$ by clustering, whereas the time derivative of the ramp sum has squared norm at most $C/m$ by summation by parts and clustering of the currents. Thus the squared change is at most $C(m+t^2/m)$, even at a single cut. No lower bound on the distance to the ends is required.
+
+For the strong-disorder input, use a successful test of length $2l$ wholly to the right of $x$ and the corrected observable $\widetilde F$ at its middle from Section~\ref{slow:sec:waves}. There $F$ assigns each term to its leftmost site, a difference of bounded norm at a cut. The correction costs $Cl$ in operator norm and
+$\|[H,\widetilde F]\|\le C l^2 e^{-g l}$. The distance $D_l$ to the end of the first successful interval satisfies
+\[
+D_l\le Y_x l^2 e^{2\vartheta l}
+\]
+with a stationary $Y_x$ of finite mean. Indeed the probability of $m$ successive failures on disjoint intervals is at most $\exp(-m e^{-2\vartheta l})$ by conditioning, so this follows by summing over $l$ as in Section~\ref{sec:count-proof}. When that interval is not wholly in the volume take the total conserved quantity, giving zero commutator. The squared centered norm of $M_x-\widetilde F$ is bounded by $C(D_l+l^2)$ by thermal clustering. Hence
+\[
+\sup_{|s|\le t}\|\alpha_s(M_x)-M_x\|_{2,\rho_\Lambda}^2
+       \le C\big((1+Y_x)l^2e^{2\vartheta l}+t^2 l^4 e^{-2g l}\big).
+\]
+Use $l$ just above $\log(2+t)/(g+\vartheta)$ and the fixed minimum scale, average $Y_x$ by ergodicity and absorb logarithms with the strict margin in $\xi$. This proves \eqref{basis:q3} uniformly.
+
+\subsection{Energy selection at the requested precision}
+
+Use \eqref{basis:2}, with phases $B=e^{iaM_x^d}$ averaged over $|a|\le h\le1$ and the cuts and densities. It suffices to estimate \eqref{basis:3}. Write $\lambda_h$ for the probability measure in its \hyperref[basis:9]{leakage estimate}. For $0<v\le2$,
+\[
+\lambda_h(|\omega|\ge v)\le\min(1,C h^2 v^{-2\xi}).
+\]
+Indeed average the phase change over $0\le t\le2/v$. Its squared norm has multiplier $2(1-\operatorname{sinc}(2\omega/v))\ge1$ in the indicated region. By differentiating between the two exponentials,
+\[
+\|\alpha_t(B)-B\|_{2,\rho_\Lambda}
+        \le C |a|\|\alpha_t(M_x^d)-M_x^d\|_{2,\rho_\Lambda}.
+\]
+In Duhamel's formula the right multiplier is a half rotation, bounded on the second norm by \eqref{cut:compare}, and the left multiplier is unitary. Apply \eqref{basis:q3} or its universal version. The energy selection error is therefore at most
+\begin{equation}\label{basis:q5}
+\frac{C}{2\eta}\int_0^{2\eta}\min(1,C h^2 v^{-2\xi})\,dv
+    \ \le\ C (h\eta^{-\xi})^2(1+\log_+(1/(h\eta^{-\xi})))
+\end{equation}
+where the logarithm is needed only at $\xi=1/2$. Here $\log_+ x=\max(0,\log x)$.
+
+
+\subsection{Correlating the disturbances}
+
+Let $L=1+\log n$, $m=n-1$. We use \hyperref[basis:6]{the same Fourier construction}, with one time variable per cut for energy and a separate one for spin when present. Let $f$ be the positive square root of the density of independent centered Gaussian vectors, one for each density, with the following covariance on $\mathbb R^m$,
+\begin{equation}\label{basis:q6}
+\Sigma=\epsilon_0^2\min(I,a_0^2\sqrt{-\Delta_D}),\qquad
+              a_0=L^{(1-\xi)/(2(1+\xi))} .
+\end{equation}
+Here $-\Delta_D$ has diagonal two, adjacent entries minus one and Dirichlet ends. The minimum is by spectral calculus and $\epsilon_0>0$ is a sufficiently small fixed constant. The two estimates we need are
+\begin{equation}\label{basis:q7}
+(\Sigma^{-1})_{xx}\le C(1+L/a_0^2),\qquad
+   \operatorname{Var}\sum_{y\in J}s_{yd}\le C a_0^2 L
+\end{equation}
+for every interval $J$. To check them, the eigenvectors are $\sqrt{2/n}\sin(\pi j x/n)$, $1\le j<n$, and the eigenvalues of the square root are $2\sin(\pi j/(2n))\asymp j/n$. Sum the reciprocals times $2/n$ for the first inequality. For the second the sum of an eigenvector over $J$ is at most $C\sqrt n/j$ in absolute value by the geometric series. Use the upper bound $C a_0^2 j/n$ for the corresponding covariance eigenvalue.
+
+The first estimate controls the translation of the amplitude in \eqref{basis:6}, since $\|\partial_{s_{xd}} f\|_2^2=(\Sigma^{-1})_{xx}/4$. The second controls the duration $S_x$ of the effective full evolution. Crucially, the error in replacing the ordered product by that evolution in \eqref{basis:7} has second moment at most $C |a|^2$ even for these unbounded correlated times. Indeed $t_y$ is the energy time and $l_y$ the spin angle. Their fourth moments are bounded. The partial sum $T_y$ is Gaussian of variance at most $\epsilon_0^2(y-x)$ since $\Sigma\le\epsilon_0^2 I$. Thus Cauchy--Schwarz and the Gaussian exponential moment bound the second norm of the $y$th summand including the exponential by
+$C e^{-\kappa(y-x)+C'\epsilon_0^2(y-x)}$ before the common phase factor. Choose $\epsilon_0$ small and sum.
+
+For the remaining time evolution use the Duhamel bound as for \eqref{basis:q5}. Although $S_x$ has a different variance at each cut, its absolute value is dominated in distribution by $C a_0\sqrt L\,|G|$ for a standard normal $G$. Apply \eqref{basis:q3} under this common bound, using the supremum over the corresponding time interval before averaging the cuts. We obtain for the label error in \eqref{basis:2}
+\begin{equation}\label{basis:q8}
+\sum_b p_b E_b/D_b\le
+       C h^2(1+L/a_0^2+(a_0\sqrt L)^{2\xi})
+       \le C h^2 L^{2\xi/(1+\xi)} .
+\end{equation}
+The choice \eqref{basis:q6} balances the error of the readings against the growth of the transported quantity under the disturbances of other readings. Independent perturbations of constant size would give an effective time of order $\sqrt n$ here.
+
+\subsection{One choice for all moments and all subintervals}
+
+Apply \eqref{basis:q5} and \eqref{basis:q8} with $h_j=2^{-j}/R$, $j\ge0$. The weighted mean of the two errors is at most $C(1+j)4^{-j}$ in expectation, since $s^2(1+\log(1/s))$ increases on $0<s\le1$. In \eqref{basis:5} use $\epsilon=4^{-j}$. The expected weighted mean tail $P_j$ beyond $2^{j+1}R$ in \eqref{basis:q1}, replacing the power by the indicator of this tail, is at most $C(1+j)^4 4^{-j}$. The basis construction and the centers have not depended on $j$. Thus some realization satisfies
+\[
+\sum_{j\ge0}4^j P_j/(1+j)^6\le C .
+\]
+Dyadic summation gives \eqref{basis:q1}.
+
+Finally let $I=(x,y]$ and subtract $z_{\psi y d}-z_{\psi x d}$ from the isolated observable of $I$ to form $D$. Write $D_x=M_x^d-z_{\psi x d}$, likewise $D_y$. Then $D=D_y-D_x+V$ with $\|V\|\le C$ and $\|[D_y,D_x]\|\le C$. End cuts use the empty observable or the total, with the midpoint of the energy bin or exact charge as center. For $|a|\le1$,
+\[
+\|(e^{iaD}-1)\psi\|
+       \le\|(e^{iaD_y}-1)\psi\|+\|(e^{-iaD_x}-1)\psi\|+C |a|.
+\]
+Use Duhamel for $V$ and the bounded commutator to split the two exponentials at cost $C a^2$. Integrate the squared inequality against $|a|^{-1-p}\,da$, using the trivial bound at $|a|>1$. The identity $\int_{\mathbb R}|e^{ia z}-1|^2|a|^{-1-p}da=c_p|z|^p$ has $0<c_p<\infty$ exactly in this range. Averaging over all intervals costs a constant times the mean over endpoints, proving the same bound for the isolated energies and charges of subintervals.

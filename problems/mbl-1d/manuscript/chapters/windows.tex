@@ -521,3 +521,509 @@ on this sector has logarithm $o(N)$. In the full space the weight
 is at least a constant times $N^{-1/2}$. Dividing the exponential
 bound by these weights proves the same exclusion relative to the
 window.
+
+\section{Local tests at a prescribed temperature}\label{sec:gibbs-tests}
+
+The product purification in Lemma~\ref{lem:choi-test} allowed us to
+test a phase on many disjoint intervals. At a prescribed energy density we
+need a Gibbs reference that already couples those intervals. We first
+control the correlations between tests, including the effect of conditioning
+on an event of arbitrarily small Gibbs probability.
+
+Use an arbitrary finite open spin chain with
+$\rho=e^{-G}/\operatorname{Tr}e^{-G}$, where $G$ has finite range and uniformly bounded local terms and the site dimensions are bounded. Constants depend only on these bounds. Identify matrices $X$ with vectors $|X\rangle$ so that
+$(A\otimes B^{\mathsf T})|X\rangle=|A X B\rangle$.
+Write $\psi=|\sqrt\rho\rangle$ and use a vector name also for its state. For a nonzero positive test $D$ on an interval $I$, use
+\[
+\psi_D=\frac{|\sqrt\rho D^{1/2}\rangle}{\sqrt{\rho(D)}} .
+\]
+Thus conditioning takes place on the second copy. On a physical observable $A$ commuting with $G$, the value of this state is exactly $\rho(D A)/\rho(D)$.
+
+\begin{lemma}[Clustering after a local test]\label{lem:pur-cluster}
+For operators $X,Y$ on the doubled chain on opposite sides of a gap of $g$ sites one has
+\begin{equation}\label{pur:1}
+|\psi(XY)-\psi(X)\psi(Y)|\le
+                               C e^{-cg}\|X\|\,\|Y\| .
+\end{equation}
+Also, if $D$ and a physical operator $X$ are on the left and $Y$ is any doubled operator on the right,
+\begin{equation}\label{pur:2}
+|\psi_D(XY)-\psi_D(X)\psi(Y)|
+                            \le C e^{-cg}\|X\|\|Y\| .
+\end{equation}
+The two sides may be interchanged. There is no loss depending on $\|D\|/\rho(D)$. In particular the conditional state on the far side agrees with $\psi$ up to that error by taking $X=1$.
+\end{lemma}
+
+\paragraph{Why the constants do not depend on support sizes.}
+
+Split the physical chain in the middle of the gap, denote the normalized isolated densities by $\rho_L,\rho_R$ and put $\rho_0=\rho_L\otimes\rho_R$. By Lemma~\ref{slow:lem:delete} the physical operator
+\[
+V=\sqrt\rho\,\rho_0^{-1/2}
+\]
+and its inverse are bounded uniformly. There are approximants to $V$ within radius $g/8$ of the split with error $C e^{-cg}$. Moreover $c\rho_0\le\rho\le C\rho_0$. Thus $\psi$ is obtained by applying $V$ on the physical copy of the product of the isolated purifications. In products like $\psi(XY)$ we can replace $V$ by the middle approximant, denoted by $V'$.
+
+First suppose $X$ acts on the doubled left interval and $Y$ is \textbf{physical} on the right. Since $V'$ commutes with both, removing the doubled left system leaves a physical matrix $B$ near the left end of the right system with $\|B\|\le C\|X\|$. It is the partial expectation of $X(V')^*V'$ in the isolated left purification. The two expectations $\psi(XY),\psi(X)$ reduce to $\rho_R(BY),\rho_R(B)$ up to the approximation error, with the respective norm factors understood. Ordinary Lemma~\ref{slow:lem:cluster} separates $B,Y$, and taking $X=1$ in the comparison shows $\rho_R(Y)=\psi(Y)+O(e^{-cg})\|Y\|$. This proves the mixed estimate. Now let $Y$ be doubled too. Removing the doubled left interval gives the same $B$, and we can separate it from $Y$ in the isolated right purification by the just-proved mixed estimate with sides interchanged. Taking $X=1$ likewise compares the two right expectations. This proves \eqref{pur:1}.
+
+For \eqref{pur:2} apply $D^{1/2}$ on the second copy \textbf{before} $V$. The tensor product used above now has the left factor $\psi_{L,D}$ and the prefactor $\sqrt{\rho_L(D)/\rho(D)}$, bounded by the density comparison. The same truncation works because it acts only on the first copy. Removing the left factor gives a physical $B$ with the same uniform bound, absorbing the prefactor. Use the same mixed estimate and the unconditional comparison of the right expectation. This proves \eqref{pur:2}. All errors for gaps below a fixed threshold can be absorbed by increasing $C$.
+
+\paragraph{Detecting a unitary.}
+
+\begin{lemma}[Detecting a phase in a Gibbs purification]\label{lem:pur-detect}
+Let $U$ be a unitary on the physical chain. Select $m$ intervals on \textbf{one} side of $I$, separated from one another and from $I$ by gaps at least $g$. Use local observables $A_j$ of norm at most one and bounded support well inside the selected intervals, at distance at least $g$ from their ends. Suppose there are contractions $C_j$ supported in those intervals with $\|U^* A_j U-C_j\|\le e_j$. Then
+\begin{equation}\label{pur:3}
+|\psi_D(U)|^2 \le
+      \exp\!\left[-c\sum_{j=1}^m\rho\big((C_j-A_j)^*(C_j-A_j)\big)\right]
+          + C m e^{-cg}+ C\sum_j e_j .
+\end{equation}
+\end{lemma}
+
+Indeed put $B_j=\rho^{-1/2} A_j\sqrt\rho$. Its norm is bounded, and it admits local approximants $B'_j$ on the selected interval such that
+\begin{equation}\label{pur:4}
+\|B_j-B'_j\|+\|\sqrt\rho(B_j-B'_j)\rho^{-1/2}\|
+                                      \le C e^{-cg}.
+\end{equation}
+For completeness, the one-dimensional commutator series for a fixed local operator has tails faster than any exponential at fixed imaginary time, by the argument of Lemma~\ref{slow:lem:delete}. Conjugation back by a half power costs at most $C^{l+1}$ on a term supported on $l$ consecutive sites by the same estimate. Truncate the original series by support and sum the remainders. This gives \eqref{pur:4}.
+
+Use a common constant $b$ large enough that
+\[
+G_j=(A_j\otimes1-1\otimes(B'_j)^{\mathsf T})/b
+\]
+is a contraction also with $C_j$ in place of $A_j$. Then $\|G_j\psi_D\|\le C e^{-cg}$, since $B'_j$ commutes with $D^{1/2}$ and
+\[
+A_j\sqrt\rho D^{1/2}-\sqrt\rho D^{1/2} B'_j
+                  =\sqrt\rho(B_j-B'_j)\rho^{-1/2}\sqrt\rho D^{1/2}.
+\]
+The product $P=\prod_j(1-G_j^*G_j)$ is a positive contraction by disjointness and $\|(1-P)\psi_D\|\le C m e^{-cg}$. Hence
+$|\psi_D(U)|^2\le\psi_D(U^*P U)+C m e^{-cg}$ by Cauchy--Schwarz, enlarging the constant for large errors. Replace the conjugated $A_j$'s by $C_j$ with total cost at most $C\sum e_j$. The expectation of the resulting product differs from the product of its unconditional expectations by $C m e^{-cg}$ by \eqref{pur:2} and iterative application of \eqref{pur:1}. In the unconditional vector each factor has expectation
+\[
+1-b^{-2}\|C_j-A_j\|_{2,\rho}^2+O(e^{-cg}),
+\]
+since $A_j\sqrt\rho=\sqrt\rho B_j$. This proves \eqref{pur:3}. In particular the accuracy required of the imaginary-time approximation is set by the buffers and the desired final error, independently of how unlikely the conditioning event is.
+
+\subsection{Frequencies away from the origin}\label{sec:gs-phase}
+
+Use the open chain
+\[
+H=\sum_i\{p(S_i^xS_{i+1}^x+S_i^yS_{i+1}^y)+q S_i^zS_{i+1}^z\}
+                        +\sum_i v_i S_i^z,\qquad p\ne0,\quad |v_i|\le W,
+\]
+on $n$ sites, with $Q=\sum_i(1/2+S_i^z)$ and $\rho\propto e^{-\beta H+\mu Q}$. Both parameters $\beta,\mu$ may range in a fixed compact set. Write $U=e^{itH+isQ}$, $|s|\le\pi$. Use the conditional state $\psi_D$ from Section~\ref{sec:gibbs-tests}, where the interval $I$ has length at most $(1-\zeta)n$ for fixed $\zeta>0$.
+
+\begin{lemma}[Frequency cutoffs for the interacting Gibbs state]\label{lem:pur-phase}
+For every prescribed positive $b_0<\infty$ the bound
+\begin{equation}\label{gf:1}
+|\psi_D(U)|\le(nT)^{-b_0}
+       \quad\left(|t|\le T,\quad |t|+|s|\ge\frac{\log^2 n}{\sqrt n}\right)
+\end{equation}
+holds uniformly for large $n$ in the following regimes.
+
+\begin{itemize}
+\item For arbitrary bounded fields take $T=c\log n$.
+\item For independent fields of common compactly supported density of bounded variation take $T=c n/\log n$, almost surely for all sufficiently large boxes through the origin.
+\item With $v_i=W h_i$ for a fixed such density on $[-1,1]$, any prescribed $b>0$ and \textbf{sufficiently large fixed} $W$ one can take $T=n^b$, with the same almost-sure convention. Here we use the isolated interval argument in Theorem~\ref{th:phase-shell}.
+\end{itemize}
+
+Constants including $c>0$ can depend on the specified accuracy, compact sets, interactions and $\zeta$. In the last case the disorder threshold for the dynamical estimate depends on $b_0,b$ and model parameters. No bound uniform as $\beta$ or $W$ diverges is needed.
+\end{lemma}
+
+\paragraph{Frequencies up to a small multiple of the logarithm.}
+
+There is a component outside $I$ of length at least $\zeta n/2$. Use trials in this component, at distance at least $g=C_1\log n$ from $I$ and separated by at least $g$. Choose $C_1$ sufficiently large for \eqref{pur:3} in Lemma~\ref{lem:pur-detect} at the specified accuracy. On isolated intervals of length $C_2\log n$ with $C_2$ sufficiently large relative to $C_1$, the evolution of a central spin through time $O(\log n)$ approximates the full evolution within $(nT)^{-2b_0-5}$ by finite propagation. The rotation by $s$ is on-site. There are at least $c'n/\log n$ trials. At every trial we can compare the full Gibbs weight to the isolated Gibbs weight on any smaller subinterval within fixed factors by Lemma~\ref{slow:lem:delete}.
+
+For $|t|\le t_*$ sufficiently small, on a fixed positive fraction of the trials take $A_i=2S_i^z$, and on the rest take $A_i=S_i^+$. In the first case the change in norm $\|\cdot\|_{2,\rho}$ is at least $c|t|$. Indeed the first commutator is nonzero with a uniform lower bound in the local trace by the transverse exchange. The state is uniformly faithful on its bounded support and the Taylor remainder is bounded by $C t^2$ in operator norm from the double commutator. The second change is at least $c'|s|-C|t|$ since the charge rotation supplies a phase and the other derivative is bounded. Hence the sum of squared changes in \eqref{pur:3} is at least
+$c(n/\log n)(t^2+s^2)$ up to negligible errors. The chosen frequency threshold makes this larger than any fixed multiple of $\log n$ eventually.
+
+For $t_*\le|t|\le T_0=c_0\log n$ use the one-spin argument of Corollary~\ref{cor:choi-xxz} with $A_i=2S_i^z$. The change is independent of $s$. To recall the argument, the one-particle matrix after scalar subtraction has bounded spectrum and nearest-neighbor hopping $p/2$. For a phase $z$ form a monic polynomial with all roots of $e^{ity}=z$ in a bounded enlargement of this spectrum. Include the nearest exterior roots. Its degree $m$ is $O(1+T_0)$ and on the spectrum its absolute value is at most $C^m |e^{ity}-z|$ by taking the nearest root first. The matrix entry of this polynomial from $i$ to $i+m$ is $(p/2)^m$. Consequently the probability that the spin leaves $i$ in a one-down-spin input is at least $e^{-C(1+T_0)}$, by minimizing the distance of the evolved vector to a multiple of its initial vector by a phase. This bounds the squared change of $2S_i^z$ on that input. By finite propagation we can use only a central subinterval of radius $C_3(1+T_0)$ to test the change, with error below any prescribed exponential in $T_0$ by choosing $C_3$ large. The isolated density on that many sites dominates $e^{-C_4(1+T_0)}$ times normalized trace. More precisely the shrinkage from this last comparison must be applied \textbf{after} restricting the observable. To avoid circular constants, compare the local operator first on every vector in the specified one-spin cylinder by operator-norm propagation. The following calculation handles the resulting possibly non-diagonal density.
+
+Let $D_t=U^* A_i U-A_i$, and let $B$ be the central one-spin cylinder projection (the indicated down spin, all other central spins up). The preceding estimate implies $B D_t^*D_t B\ge e^{-C(1+T_0)} B$. The state dominates a fixed multiple of the product of the isolated interval and its exteriors. In that product replace the central density from below by $e^{-C_5(1+T_0)} B$, possible by its minimum eigenvalue. This gives $\rho(D_t^*D_t)\ge e^{-C_6(1+T_0)}$ without subtracting a truncation error from the much smaller Gibbs weight. Choose $c_0$ so small that this is at least $n^{-1/4}$. When applying \eqref{pur:3} use the larger trial intervals with the required polynomially small comparison errors. This proves \eqref{gf:1} to time $T_0$.
+
+
+\paragraph{Independent longitudinal fields.}
+
+For $|t|\ge T_0$ take $A_i=S_i^+$, and on each chosen interval $J$ of $m$ sites set
+\[
+C_J=U_J^* A_i U_J,\qquad
+       d_J=\|C_J-A_i\|_{2,\rho_J^{\rm free}} .
+\]
+Use the \textbf{isolated} Gibbs state with the actual fields there. Passing to the full state in \eqref{pur:3} costs a fixed factor by deletion. The useful probability bound is, for $0<\delta\le c_*$,
+\begin{equation}\label{gf:2}
+\Pr(d_J<\delta)\le C\delta(1+m/|t|).
+\end{equation}
+To prove it keep all field differences fixed and write $v_i=y_i+h$, with $y_1=0$. Adding $h$ to the fields multiplies $C_J$ for zero shift by $e^{-ith}$. It changes the Gibbs weight as well. Divide the shift line into intervals of length $l=c/(m+|t|)$. Within any such interval all the densities are uniformly comparable, since the shift adds $h(Q_J-m/2)$ to $H_J$ and the difference of the shifts is at most $l$. At any admissible shift $\|A_i\|_{2,\rho_J^{\rm free}}\ge c'>0$ by the fixed-site lower bound. If two shifts are bad, compare in either state and use the phase relation and the triangle inequality. Their phase chord has length at most $C\delta$, so their distance is at most $C\delta/|t|$ by the choice of $l$. This bounds the Lebesgue measure of bad admissible shifts in each interval.
+
+For a field density $f$, integrate with $g_y(h)=\prod_i f(y_i+h)$. On each interval its essential supremum is bounded by the mean plus its variation there. The integrals in the differences $y_2,\ldots,y_m$ of $\int g_y$ and $\operatorname{Var}(g_y)$ are respectively one and at most $m\operatorname{Var}(f)$ by the product rule and change of variables, or by approximation for bounded variation. This proves \eqref{gf:2}. In particular it does not require a bounded Radon--Nikodym derivative for a shift over an entire period of the phase.
+
+On a dyadic band $v\le |t|\le2v$ starting at $T_0$ take $m=\lceil C_7(v+\log n)\rceil$. Choose $C_7$ large enough for the finite-propagation error of each isolated dynamics to be below $(nT)^{-2b_0-5}$ and for the required buffers. Now $m/|t|$ is bounded, so a sufficiently small fixed $\delta$ gives $\Pr(d_J\ge\delta)\ge3/4$. Up to $T=c n/\log n$ there are at least $c'\log n/c$ independent trials in the long component. Use a binomial tail bound and a union over all boxes through the origin, all support intervals, all bands and grids of polynomial size for $t,s,\beta,\mu$. A mesh $n^{-C_8}$ suffices. Indeed $d_J^2$ is Lipschitz with constant $C m$ in these parameters by unitary differentiation and differentiation of the commuting Gibbs exponent. Take $c$ sufficiently small for summability in the union bound and the desired decay in \eqref{pur:3} of the local test. Almost surely at least half the trials work with threshold $\delta/2$ for every allowed choice eventually. This proves the second assertion.
+
+\paragraph{At large fixed disorder.}
+
+For the third assertion use $m=\lceil\log n\rceil$ in \eqref{gf:2} and $\delta=n^{-1/8}$. Keep the dynamical interval this size even when the imaginary-time or clustering buffers required in \eqref{pur:3} are larger. Place each dynamical interval in a concentric trial interval with those extra buffers, still retaining at least $c n/\log n$ independent trials. The event that
+$\|U^*A_iU-C_J\|\le(nT)^{-2b_0-5}$
+can be guaranteed simultaneously up to $n^b$ using a test of the fields of $J$ alone with probability at least $n^{-1/32}$, by the isolated interval bound in Section~\ref{sec:phase-shell}. In the notation there the length exponent in the error grows as a constant times $\log(W/|p|)/\log\log(W/|p|)$, which permits the prescribed power. The exterior interactions are restored by Duhamel at the two boundaries. Subtracting the bad probability in \eqref{gf:2} leaves at least $\tfrac12 n^{-1/32}$ for simultaneous success for each fixed grid point. Independence is needed between trials only. Almost surely the number of successes exceeds $n^{9/10}$ for all points eventually by the same polynomial union and a binomial tail estimate. The sum of squared changes in \eqref{pur:3} is at least $c n^{9/10-1/4}$ after interpolation, with the prescribed small dynamical and buffer errors. This completes the proof of \eqref{gf:1}.
+
+\section{The local state in a narrow window}\label{sec:gibbs-shell}
+
+Use the XXZ chain of Lemma~\ref{lem:pur-phase}, in particular nonzero transverse exchange $p$, on $n$ sites. Write $\rho=e^{-\beta H+\mu Q}/Z$ with fixed finite parameters, allowing parameter changes in a compact set. Use one of the following vectors of commuting observables.
+
+\begin{itemize}
+\item For energy alone put $A=H$, $k=1$, $\mu=0$.
+\item For energy and an exact count put $A=(H,Q)$, $k=2$, with $Q$ the number of up spins.
+\end{itemize}
+
+The window $P$ specifies $|H-E|\le d$ and in the second case $Q=j$ for an integer $j$. Write $z=E$ or $(E,j)$, $m=\rho(A)$, $\Sigma=\operatorname{Cov}_\rho(A)$ and $\tau_P=P/\operatorname{Tr}P$. Take
+\begin{equation}\label{gs:1}
+|z-m|\le B\sqrt n,\qquad C_B/T\le d\le\sqrt n .
+\end{equation}
+The frequency cutoff $T$ can be $c\log n$ for arbitrary bounded fields, $c n/\log n$ almost surely for independent fields of bounded variation density, and $n^b$ for any prescribed $b>0$ at sufficiently large fixed disorder in the latter model. See Lemma~\ref{lem:pur-phase} for the precise parameters and quantifiers. Use the constants there at a fixed sufficiently large accuracy, say $b_0=10$.
+
+Let $I$ be any interval of at most $(1-\zeta)n$ sites for fixed $\zeta>0$. Denote open restrictions to $I$ and to the union of the two exteriors by $A_I,A_O$ respectively. Use
+\[
+m_I=\rho(A_I), \quad m_O=\rho(A_O),\quad
+ S_I=\operatorname{Cov}_\rho(A_I),\quad S_O=\operatorname{Cov}_\rho(A_O).
+\]
+All these expectations are in the \textbf{original coupled} state. Within either vector the components commute. For positive definite $S$ let
+\[
+g_S(x)=(2\pi)^{-k/2}(\det S)^{-1/2}
+                                   \exp(-x^{\mathsf T} S^{-1}x/2).
+\]
+
+
+
+\begin{theorem}[Local law in a thermal energy window]\label{th:gibbs-shell}
+Uniformly for large boxes in the indicated regimes,
+\begin{equation}\label{gs:2}
+c_{B} d n^{-k/2}\le\rho(P)\le C_{B} d n^{-k/2},
+                    \qquad \tau_P(D)\le C_{B,\zeta}\rho(D)
+\end{equation}
+for every positive test $D$ on $I$. In addition, put $z_y=y$ or $(y,j)$, $\mathcal J=[E-d,E+d]$ and define the \textbf{operator} on $I$
+\begin{equation}\label{gs:3}
+W_I=
+    \frac{\displaystyle\int_{\mathcal J} e^{\beta(y-E)}
+                      g_{S_O}(z_y-m_O-A_I)\,dy}
+         {\displaystyle\int_{\mathcal J} e^{\beta(y-E)}
+                      g_{\Sigma}(z_y-m)\,dy} .
+\end{equation}
+Its norm is bounded by $C_{B,\zeta}$. The formula for the uniform state in the shell is
+\begin{equation}\label{gs:4}
+\left|\tau_P(D)-\operatorname{Tr}\!\left(
+                       \sqrt\rho D\sqrt\rho W_I\right)\right|
+       \le C_{B,\zeta}\rho(D)
+              \left(n^{-c_1}+\frac1{T\min(d,1)}\right)
+\end{equation}
+with a numerical $c_1>0$. The Boltzmann correction in \eqref{gs:3} is needed for uniform counting when the inverse temperature is nonzero. In \eqref{gs:2} the constants are chosen after fixing the compact set of parameters and $\zeta$. One may take $C_B$ in the lower threshold of \eqref{gs:1} large.
+
+Consequently for $dT\to\infty$ these states agree in trace norm on \textbf{every} interval of $o(n)$ sites. The estimate is uniform over all local positive contractions, including tests depending on the fields and on $P$. On intervals of $o(\sqrt n)$ sites even the relative error with respect to $\rho(D)$ vanishes.
+\end{theorem}
+
+For an interval of fixed positive fraction, Theorem~\ref{th:gs-info} gives the limiting trace distance and the information shared across the cut. The shell estimate also yields a test for permanent memory in Section~\ref{sec:gs-memory}.
+
+\subsection{The small-frequency estimate}
+
+The covariance matrices obey
+\begin{equation}\label{gs:5}
+\begin{gathered}
+ c n\le\Sigma\le C n,\quad c_\zeta n\le S_O\le C n,\quad
+    \|S_I\|\le C(|I|+1),\\
+    \Sigma=S_I+S_O+O(1),\quad m=m_I+m_O+O(1).
+\end{gathered}
+\end{equation}
+The upper estimates and boundary losses follow from Lemma~\ref{slow:lem:cluster}. For the lower estimate on any long interval use the variance probes of Lemma~\ref{slow:lem:dual} for transverse exchange on its internal bonds. Explicitly with $X_i=S_i^x S_{i+1}^x+S_i^y S_{i+1}^y$ and $\rho'_i$ the density obtained by deleting all terms meeting these two sites, take $\rho B_i^*=\rho'_i X_i/\operatorname{tr}_{\rm norm}(X_i^2)$. The operators $B_i$ are uniformly bounded and exponentially approximable near the bond by deletion, and $\rho(B_i)=0$. The centered Gram matrices have bounded row sums by clustering. The two-site trace gives $\rho(B_i^*(tH_I+sQ_I))=pt$ exactly on internal bonds. Bessel gives the lower bound $c |I|t^2$. The one-site version for $Q_I$ gives $\operatorname{Var}_\rho Q_I\ge c|I|$, and the triangle inequality with the upper bound on $H_I$ gives the combined estimate in $t^2+s^2$. The same argument works for $O$.
+
+Put $u=t$ or $(t,s)$ and let $L_n=\log^2 n/\sqrt n$. For the full state and the exterior separately, writing $A_J,m_J,S_J$ for the corresponding quantities, we have
+\begin{equation}\label{gs:6}
+\rho(e^{i u\cdot A_J})=
+        e^{i u\cdot m_J-u^{\mathsf T}S_J u/2}+O(n^{-c_2})
+                       \qquad (|u|\le 2 L_n).
+\end{equation}
+We include the proof to avoid an analyticity assumption on pressures with nonuniform fields. Discard gaps of $C_2\log n$ sites between blocks of $\lfloor n^{1/5}\rfloor$ sites in each component, removing all terms meeting the gaps. Center all summands separately. The removed part has second norm $O(|u|\sqrt{n^{4/5}\log n})$ by clustering. Its effect on the exponential expectation is at most a constant times this error by Duhamel with the original unitary on the right. For $J$ the whole chain that unitary commutes with $\rho$. For $O$ its right action in the Gibbs second norm costs a fixed factor by detaching both boundary bonds, since it preserves the resulting product Gibbs state. One may insert a gap at a short missing interval too, paying the same error. Inter-block correlations of the remaining unitaries cost $O(n^{-10})$ by choosing $C_2$ large. Expand the centered exponential on each block to second order. The absolute sum of cubic errors is $O(n^{4/5}(n^{1/5}|u|)^3)$, a negative power after logarithms. The block variances are $O(n^{1/5}|u|^2)$, so the sum of their squares is also small. Their sum differs from the full variance by a negative power using the discarded second norm, Cauchy--Schwarz and clustering across gaps. This proves \eqref{gs:6}, with for example $c_2=1/20$ after decreasing it for logarithms.
+
+
+For $D>0$ (also allowing a nonzero positive semidefinite test) use the normalized state $\psi_D$ of Section~\ref{sec:gibbs-tests}. For $|u|\le2L_n$ we obtain
+\begin{equation}\label{gs:7}
+\psi_D(e^{i u\cdot A})=
+         \psi_D(e^{i u\cdot A_I})
+                 e^{i u\cdot m_O-u^{\mathsf T}S_O u/2}
+                                                  +O(n^{-c_2}).
+\end{equation}
+First remove all crossing terms and exterior terms within $C_3\log n$ of either end of $I$, at cost $O(|u|\log n)$ in operator norm. The remaining factors commute. Apply \eqref{pur:2} of Lemma~\ref{lem:pur-cluster} at the two gaps, separating each remaining exterior factor. Replacing their product expectation by the full exterior characteristic function costs at most $O(|u|\log n+n^{-10})$ by ordinary clustering and restoring the dropped terms. If a component is shorter than the buffer one can omit it. This proves \eqref{gs:7} by \eqref{gs:6}, uniformly even for $\rho(D)$ arbitrarily small.
+
+\subsection{Resolving the endpoints}
+
+Let $\nu_D$ denote the probability law of $A$ in $\psi_D$. In the case of a count, restrict it to the specified integer $j$ before regarding it as a measure in the energy variable. Write $\nu$ for the same measure when $D=1$. Smooth the energy variable by $f_T(y)=T f(Ty)$ where $f$ is a probability density proportional to $\operatorname{sinc}^4(y/4)$ with $\operatorname{sinc}(v)=\sin(v)/v$. Its Fourier transform vanishes outside $[-1,1]$ and is Lipschitz. Uniformly for all real $y$,
+\begin{equation}\label{gs:8}
+\begin{aligned}
+       (f_T*\nu)(y)&=g_\Sigma(z_y-m)+O(n^{-k/2-c_1}),\\
+       (f_T*\nu_D)(y)&=\psi_D\big(g_{S_O}(z_y-m_O-A_I)\big)
+                                                 +O(n^{-k/2-c_1}).
+ \end{aligned}
+\end{equation}
+Indeed invert the characteristic function over $|t|\le T$, using also $-\pi\le s\le\pi$ for an exact count. The region outside the small ball of radius $2 L_n$ costs at most $C T(nT)^{-10}$ by Lemma~\ref{lem:pur-phase}. On the ball integrate \eqref{gs:6} or \eqref{gs:7}, losing at most $C(\log n)^{2k}$ on the error relative to $n^{-k/2}$. Replacing the smoothing multiplier by one costs a further $O(1/(T\sqrt n))$ relatively on the Gaussian factor, whose discarded tails are smaller than any fixed inverse power by \eqref{gs:5}. One may take $c_1=1/40$. The second Fourier inversion is just the scalar calculation in the joint spectral resolution of $A_I$.
+
+The two smoothed densities are bounded above by $C_\zeta n^{-k/2}$, so any interval of length $1/T$ has unsmoothed mass at most $C_\zeta n^{-k/2}/T$, including at endpoints, by positivity of $f$ near zero. By integrating the $O((1+|v|)^{-4})$ tail and summing this estimate in successive steps of length $1/T$ away from either endpoint, for every interval $J$ we get
+\begin{equation}\label{gs:9}
+\left|\nu_D(J)-\int_J(f_T*\nu_D)(y)\,dy\right|
+                                      \le C_\zeta n^{-k/2}/T .
+\end{equation}
+The estimate applies to $\nu$ too. In the relevant range of $y$ the full Gaussian is bounded below by $c_B n^{-k/2}$ by \eqref{gs:5}, proving the first claim of \eqref{gs:2} on integrating \eqref{gs:8}--\eqref{gs:9}.
+
+To count \textbf{uniformly} in the shell, the exact ratio is
+\[
+\frac{\tau_P(D)}{\rho(D)}
+             =\frac{\int_{\mathcal J} e^{\beta(y-E)}d\nu_D(y)}
+                    {\int_{\mathcal J} e^{\beta(y-E)}d\nu(y)} ,
+\]
+since $P$ commutes with the Gibbs exponent and any chemical potential is used with an exact count. Normalize the exponential weight by its maximum on the interval. It is monotone with variation at most one. Thus \eqref{gs:9} still costs at most twice its bound by integrating over threshold intervals. The integral of the normalized weight against Lebesgue measure is at least $c\min(d,1)$ uniformly on compact temperature sets. Use the Gaussian lower bound and enlarge $C_B$ in \eqref{gs:1} to bound the denominator from below by a fixed fraction of its Gaussian approximation. Dividing in \eqref{gs:8} proves \eqref{gs:4} and the remaining assertion of \eqref{gs:2}.
+
+Finally $\|W_I-1\|\le C_{B,\zeta}(|I|+1)/\sqrt n$ when the right side is small, by \eqref{gs:5}, the derivative bounds on the Gaussian kernel and $\|A_I-m_I\|\le C(|I|+1)$. In ordinary first moment one can instead use
+\[
+\rho(|W_I-1|)\le C_{B,\zeta}\sqrt{(|I|+1)/n},
+\]
+by the variance bound and the same derivative estimates. For positive contractions $D$, the absolute difference of the main term in \eqref{gs:4} from $\rho(D)$ is at most this last expectation by positivity. This proves both statements on smaller intervals.
+
+\section{Information shared by two macroscopic pieces}\label{sec:gs-info}
+
+To compare the mutual informations before and after fixing the energy,
+we need to localize the logarithm of each Gibbs marginal. We first give
+a bound that is independent of the spectral width of the Hamiltonian.
+
+\begin{lemma}[Dependence of a logarithm on local dynamics]\label{lem:gs-log}
+For a finite-dimensional Hermitian $G$, write $A=e^{-G}$ and let $a1\le D\le b1$ with $a>0$. Put
+\[
+F_G(D)=\log(A^{1/2}D A^{1/2})-\log A .
+\]
+An additive scalar in $G$ has no effect. Let $\theta_t^G D=e^{itG}D e^{-itG}$. There is a constant $C$ depending only on $b/a$ such that whenever $D'$ has the same bounds,
+\begin{equation}\label{glog:1}
+\|F_G(D)-F_{G'}(D')\|
+       \le C\left(\sup_{|t|\le L}
+                \|\theta_t^G D-\theta_t^{G'}D'\|/b+e^{-L}\right)
+                    \quad (L\ge0).
+\end{equation}
+No spectral width of $G$ occurs in this estimate. The tail exponent one here can be any fixed number below $\pi/2$.
+\end{lemma}
+
+Scale $D$ by $1/b$ and set $B=1-D/b$, so $0\le B\le q=1-a/b<1$. Define
+\[
+Q(x)=\frac1{1+e^x},\qquad
+              P(x)=\frac{e^{x/2}}{1+e^x}.
+\]
+Use the resolvent integral for the difference of logarithms, with integration variable $e^x$, and expand each inverse in a geometric series. One gets
+\begin{equation}\label{glog:2}
+F_G(D)-(\log b)1
+       =-\sum_{j\ge1}\int_{\mathbb R}
+             P(x+G) B\,[Q(x+G)B]^{j-1}P(x+G)\,dx .
+\end{equation}
+Indeed the inner resolvents contribute $A/(A+e^x)$ and the two outer ones give $P(x+G)$ including half the Jacobian each. Each integral has norm at most $q^j$ since $\xi\mapsto P(x+G)\xi$ is an isometry into the vector-valued $L^2(dx)$, by $\int P^2=1$.
+
+Take the unitary Fourier transform with negative sign in its exponent, and conjugate by the pointwise unitary $e^{itG}$ to remove the shift by $G$. Each integral becomes
+\[
+V^* B_G(\mathcal Q B_G)^{j-1} V ,
+\]
+where $V\xi(t)=\widehat P(t)\xi$, $\mathcal Q$ is the Fourier conjugate of multiplication by $Q(x)$, and $B_G$ is multiplication by $\theta_{-t}^G B$. On either weighted norm $\|e^{\pm t} f(t)\|_2$ the operator $\mathcal Q$ is still a contraction. Indeed its conjugate corresponds to multiplication by $Q(x\mp i)$, of modulus at most one. To justify the shift first take Fourier data smooth and compactly supported. The inverse transform is entire and rapidly decaying uniformly on this strip. Shift the contour for its product with $Q$, use Plancherel and extend by density. Likewise $V$ is bounded in both weighted norms by the strip analyticity and exponential tails of $P(x)$.
+
+Now replace each $B_G$ by its restriction to $|t|\le L$, zero elsewhere. In a telescoping error the vector coming from $V$ on the right has tail norm at most $C e^{-L}$ times the product of the $q$ factors used so far, by the two weighted bounds. Thus the error in degree $j$ is at most $C j q^j e^{-L}$. In the truncated expansion, changing the rotated matrices from the first pair to the second costs at most $j q^{j-1}$ times the stated supremum divided by $b$. Summing proves \eqref{glog:1}.
+
+\paragraph{An operator near the boundary of a Gibbs marginal.}
+
+For a bounded finite-range Gibbs chain split into $I$ and its exterior by one or a bounded number of cuts, let $\rho_I^0$ be the isolated Gibbs state, and $\rho_I$ the actual marginal. Then
+\[
+K_I=\log\rho_I-\log\rho_I^0
+\]
+is bounded in operator norm and approximable within distance $r$ of the boundaries in $I$ with error $C e^{-cr}$. To see this, in the full box use the product density $\rho_0$ obtained by deleting the crossing terms. By Lemma~\ref{slow:lem:delete},
+$\rho_0^{-1/2}\rho\,\rho_0^{-1/2}$ is uniformly bounded above and below and exponentially approximable at the cuts. Take the isolated exterior expectation to get the same facts for $D=(\rho_I^0)^{-1/2}\rho_I(\rho_I^0)^{-1/2}$. A scalar normalization may depend on the whole chain. Use \eqref{glog:1} with $G$ the isolated Gibbs exponent, $D'$ a positive local approximation to $D$ in radius $r/3$, and $G'$ with the terms across the radius-$r$ boundary deleted. Approximants can be obtained by normalized partial trace to preserve the bounds. For $|t|\le c_1 r$ the supremum in \eqref{glog:1} is exponentially small by finite propagation, taking $c_1$ sufficiently small. The second logarithmic difference is supported in the indicated region by factorization. Uniform boundedness follows already from $a\rho_I^0\le\rho_I\le b\rho_I^0$ by logarithm monotonicity.
+
+In particular for a single cut into $I,O$, the operator
+\[
+K=\log\rho-\log\rho_I-\log\rho_O
+\]
+has the same localization on the two sides, absorbing scalar multiples of the identity. Subtract the two isolated logarithms first. The remaining contribution from the full box is just the crossing interaction in the exponent and a scalar bounded by the partition function comparison.
+
+\subsection{The cost of fixing energy and charge}\label{sec:gs-law}
+
+\begin{theorem}[Information across a macroscopic cut]\label{th:gs-info}
+Use the notation of Theorem~\ref{th:gibbs-shell}. Cut the open chain at any bond into two pieces $I,O$ each of at least $\zeta n$ sites. Write $I_\rho(I:O)$ for the von Neumann mutual information in the coupled Gibbs state, with natural logarithms. The width parameter $d$ here is the \textbf{half-width}. Suppose first $d=o(\sqrt n)$ and $dT\to\infty$. Use the normalized exponential density on $[-d,d]$,
+\[
+f(y)=\frac{e^{\beta y}}
+                            {\int_{-d}^d e^{\beta x}\,dx}.
+\]
+Then
+\begin{equation}\label{ginfo:1}
+I_{\tau_P}(I:O)-I_\rho(I:O)
+   =\tfrac12\log\left((2\pi e)^k
+                 \frac{\det S_I\,\det S_O}{\det\Sigma}\right)
+            +\int_{-d}^d f(y)\log f(y)\,dy+o(1).
+\end{equation}
+All covariances are \textbf{extensive}, in the actual box. The answer is independent to this accuracy of where the window lies within the allowed $O(\sqrt n)$ range. It is also valid for varying parameters in fixed compact sets where the window theorem applies. For $d\to0$ the integral is $-\log(2d)+o(1)$. For fixed nonzero $\beta$ and $d\to\infty$ the integral tends to $\log|\beta|-1$. Thus a shell of half-width $n^{-u}$ for $u>0$ in the sufficiently strong fixed disorder regime of Lemma~\ref{lem:pur-phase} adds
+\[
+(k/2+u)\log n+O(1)
+\]
+nats of shared information, with $k=1$ for energy and $k=2$ for energy and an exact total up count. The original Gibbs mutual information is bounded by the Gibbs variational inequality with the product of marginals as trial state. The result concerns a mixture in an energy window. It gives no assertion of a volume law for the entanglement of its eigenvectors.
+
+The smaller piece by itself is biased by a \textbf{Gaussian conditional law} on proportional scales. In particular for $d=o(\sqrt n)$ let
+\[
+L=S_I/n,\qquad R=S_O/n,\qquad S=L+R,\qquad a=(z-m)/\sqrt n .
+\]
+Put
+\[
+P_0=\mathcal N(0,L),\qquad
+   P_1=\mathcal N(L S^{-1}a,\ L-L S^{-1}L).
+\]
+With $\sigma_I=(\tau_P)_I$,
+\begin{equation}\label{ginfo:2}
+\begin{aligned}
+         \tfrac12\|\sigma_I-\rho_I\|_1
+                       &=d_{\rm TV}(P_1,P_0)+o(1),\\
+         D(\sigma_I\Vert\rho_I)&=D(P_1\Vert P_0)+o(1).
+ \end{aligned}
+\end{equation}
+Thus equality of the reduced states to leading order generally ends as soon as a nonzero fraction of the chain is observed. Measuring just the open energy and count of that fraction attains the limiting distinguishability.
+\end{theorem}
+
+\paragraph{The quantum comparison on one piece.}
+
+For clarity the first part of the proof allows $d\le\sqrt n$, $dT\to\infty$. Use $W=W_I$ in \eqref{gs:3} of Theorem~\ref{th:gibbs-shell} and write
+\[
+\eta_I=\operatorname{Tr}_O(\sqrt\rho W\sqrt\rho)/\rho(W).
+\]
+Estimate \eqref{gs:4} implies $\rho(W)=1+o(1)$ and
+$\|\sigma_I-\eta_I\|_1=o(1)$, with both states bounded by a fixed multiple of $\rho_I$. Consequently
+\[
+D(\sigma_I\Vert\rho_I)=D(\eta_I\Vert\rho_I)+o(1).
+\]
+Here is a dimension-free justification. Mixing either state with a fraction $\epsilon$ of the reference changes its relative entropy by at most the binary entropy of $\epsilon$ plus $\epsilon$ times a fixed constant, by concavity of entropy and its upper bound for a mixture. On the segment joining the mixed states, the derivative of relative entropy is bounded by the trace norm of their difference times $C+|\log\epsilon|$ by logarithm monotonicity. Take the large-volume limit and then $\epsilon\to0$.
+
+The operator $W$ is a uniformly bounded smooth function of $(A_I-m_I)/\sqrt n$. It has
+\begin{equation}\label{ginfo:3}
+\|[W,\sqrt\rho]\|_{\rm HS}\le C/\sqrt n.
+\end{equation}
+Indeed $\|[G,A_I]\|\le C$ componentwise by the bounded crossing terms and the two conservation laws, where $G=\beta H-\mu Q$. Integrating the commutator with $e^{-G/2}$ and using Schatten H\"older gives $\|[A_I,\sqrt\rho]\|_{\rm HS}\le C$. The Fourier representation in the scaled variables in \eqref{gs:3} has a bounded first absolute Fourier moment by the Gaussian bounds \eqref{gs:5} and the denominator estimate. Duhamel proves \eqref{ginfo:3}.
+
+It follows that the trace norm in \eqref{ginfo:2} without the half factor is
+$\rho(|W-1|)+o(1)$. For the upper bound use positivity of the map
+$V\mapsto\operatorname{Tr}_O(\sqrt\rho V\sqrt\rho)$. For the lower bound test the sign of $W-1$ on $I$, and commute $W$ past a half power by \eqref{ginfo:3}. Similarly
+\begin{equation}\label{ginfo:4}
+D(\eta_I\Vert\rho_I)=\rho(W\log W)+o(1).
+\end{equation}
+For the upper bound, take the law of the joint spectral projections of $A_I$ in $\rho$ and tilt it by $W/\rho(W)$. The same preparation from each projection $P_x$, with output $\operatorname{Tr}_O(\sqrt\rho P_x\sqrt\rho)/\rho(P_x)$, sends the original and tilted laws to $\rho_I,\eta_I$ respectively. Apply data processing. For the reverse bound, measure $A_I$ and use the classical relative entropy variational inequality with test $\log(W+\epsilon)$. At fixed $\epsilon>0$ the expectation in $\eta_I$ differs by $o(1)$ from $\rho(W\log(W+\epsilon))$ by \eqref{ginfo:3}, and the normalization in $\rho_I$ tends to $1+\epsilon$. Send $\epsilon$ to zero.
+
+
+\paragraph{Gaussian evaluation and the full relative entropy.}
+
+For the scaled vector $X=(A_I-m_I)/\sqrt n$ in $\rho$ one has the ordinary central limit law with Gaussian covariance $L$ in the sense of weak approximation. This is \eqref{gs:6} in Theorem~\ref{th:gibbs-shell} for the interval, or follows by interchanging the two pieces. No limits of $L,R$ need be assumed. One can pass to a subsequence on which they and $a$ have limits by the uniform bounds and then use uniqueness. When $d=o(\sqrt n)$, uniformly as a function of $X$,
+\[
+W=g_R(a-X)/g_S(a)+o(1).
+\]
+This uses the bounded shift from crossing terms in the mean and covariance and the uniform derivative bounds. The displayed density ratio is precisely $dP_1/dP_0$ by Gaussian conditioning. The functions used in \eqref{ginfo:3}--\eqref{ginfo:4} for the trace norm and relative entropy are bounded and continuous even at zero weight. Thus \eqref{ginfo:2} follows. Explicitly
+\begin{equation}\label{ginfo:5}
+D(P_1\Vert P_0)=\tfrac12\left[
+          -\operatorname{Tr}(S^{-1} L)+a^{\mathsf T}S^{-1} L S^{-1}a
+                            -\log\det(R S^{-1})\right].
+\end{equation}
+
+For the whole box let $\nu$ be the Gibbs energy measure in \eqref{gs:8}, including the count projection when used. Put $w(y)=\exp(\beta(y-E)-|\beta|d)$ inside the window $\mathcal J$. By direct normalization,
+\begin{equation}\label{ginfo:6}
+D(\tau_P\Vert\rho)=
+       \frac{\int_{\mathcal J} w(y)\log w(y)\,d\nu(y)}
+            {\int_{\mathcal J} w(y)\,d\nu(y)}
+                     -\log\int_{\mathcal J}w(y)\,d\nu(y).
+\end{equation}
+The local limit and endpoint estimates allow us to replace $d\nu(y)$ here by $g_\Sigma(z_y-m)dy$ with $o(1)$ error in \eqref{ginfo:6}. Both $w$ and $w\log w$ have bounded variation uniformly, and $\int|w\log w|\,dy\le C\int w\,dy$ by the elementary exponential integrals. Thus the error in either integral is $o(n^{-k/2}\int w)$, including when $|\beta|d$ diverges. For $d=o(\sqrt n)$ the Gaussian can be evaluated at the window center. Therefore
+\begin{equation}\label{ginfo:7}
+D(\tau_P\Vert\rho)=-\log g_\Sigma(z-m)+\int f\log f+o(1).
+\end{equation}
+
+Finally the difference of the two mutual informations equals
+\[
+D(\tau_P\Vert\rho)-D(\sigma_I\Vert\rho_I)-D(\sigma_O\Vert\rho_O)
+                      +(\tau_P-\rho)(\log\rho-\log\rho_I-\log\rho_O).
+\]
+The last term is $o(1)$ since the log difference has the local approximants above and the two states agree on fixed intervals by the window theorem. Insert \eqref{ginfo:5} for both pieces and \eqref{ginfo:7} for the whole. The two quadratic terms in the centers cancel and the traces add to $k$, proving \eqref{ginfo:1}.
+
+For widths comparable to $\sqrt n$, \eqref{ginfo:3}--\eqref{ginfo:4} and \eqref{ginfo:6} still determine the answer. Keep the Gaussian inside the integrals of \eqref{ginfo:6} and in $W_I,W_O$, and integrate the two bounded functions $|W-1|$ and $W\log W$ against the ordinary Gaussian laws of $X$. This replacement also has error $o(1)$ by the uniform bounds and equicontinuity. When the temperature is infinite and the energy tolerance is a fixed multiple of the thermal standard deviation, dropping the Gaussian variation across the window would give a different answer.
+
+\section{Testing memory at one energy density}\label{sec:gs-memory}
+
+For energy alone use $\theta=-\beta$, and for a joint energy and count specification use $\theta=(-\beta,\mu)$. Write $\rho_\theta\propto e^{\theta\cdot A}$ in the notation of Theorem~\ref{th:gibbs-shell}. Assume independent fields of a common bounded compactly supported density of bounded variation. Almost surely for boxes of length $n$ through the origin the pressures converge to a deterministic function,
+\[
+p(\theta)=\lim_n n^{-1}\log\operatorname{Tr}e^{\theta\cdot A}.
+\]
+Use the open region
+\[
+\mathcal U=\operatorname{int}
+             \{a:\ \theta\cdot a\le\lim_{r\to\infty}p(r\theta)/r
+                                              \text{ for all }\theta\}.
+\]
+Every $a\in\mathcal U$ corresponds to a unique finite parameter $\theta$ with $\nabla p(\theta)=a$. Thus the results include any interior energy density or interior pair of energy and filling densities. At a prescribed density the result is almost sure, with the reference infinite-volume state taken in the same sample.
+
+Here are details. Subdividing into blocks of a fixed length $m$ and removing the interfaces changes log partition function per site by $O_\theta(1/m+m/n)$. Apply the two one-sided laws of large numbers, using every offset modulo $m$, and send $m$ to infinity. Uniformity on compact parameter sets follows by the uniform Lipschitz bound. Since the observables commute, the Hessians of the finite pressures are exactly their covariance matrices divided by $n$. By \eqref{gs:5} in Theorem~\ref{th:gibbs-shell}, these lie between $c$ and $C$ times the identity on any compact parameter set. Consequently $p$ is continuously differentiable there, the gradients converge locally uniformly by compactness and uniqueness, and $p$ retains the strict lower convexity bound on each ball. The radial limit exists by convexity. The pressure at a given parameter exceeds or equals that radial limit by comparison with the largest eigenvalue, with difference at most $\log 2$. Thus $p(\theta)-\theta\cdot a$ grows at least as a positive constant times $|\theta|$ at interior $a$. It has a unique minimizer. For any sequence of centers $z_n/n\to a$ (with integer count when used), the finite-volume analog has a unique minimizer $\theta_n\to\theta$ eventually. Indeed minimize first in a sufficiently large fixed ball containing the limiting minimizer in its interior and use the positive gap to the boundary. This makes $z_n$ exactly the finite-box mean at $\theta_n$.
+
+\paragraph{A prescribed cut.}
+
+\begin{theorem}[A fixed cut at an interior density]\label{th:gs-cut}
+Choose any such centers and half-widths $C/T\le d_n\le\sqrt n$ in Theorem~\ref{th:gibbs-shell}. Thus the half-width can be $C(\log n)/n$ at each fixed disorder and $n^{-b}$ for any prescribed $b>0$ at sufficiently strong fixed disorder. Let the cut recede from both ends as the box grows, keeping its location on the line fixed. For the transfer of a chosen left observable $M$ (energy, up count, or a fixed linear combination), consider in an orthonormal basis of the shell the mean of
+\[
+h_r(\psi)=\sup_z\Pr_\psi(M\in[z,z+r]).
+\]
+Require that the mean energy uncertainty tends to zero, as it does for any eigenbasis. If the escape alternative of Theorem~\ref{th:thermal-transfer} holds at the parameter $\theta$, then \textbf{every} such mean tends to zero for every fixed $r$. For $M$ the energy, the mean largest squared Schmidt coefficient tends to zero as well. For $M$ the count, this Schmidt conclusion holds in a basis of definite total count.
+\end{theorem}
+
+Indeed use the estimate \eqref{seed:3} at fixed averaging time and approximate it in norm on a fixed interval about the cut. Apply \eqref{gs:2} in Theorem~\ref{th:gibbs-shell} to that positive approximation with $\theta_n$. Its expectation there approaches the infinite-line Gibbs expectation at $\theta$ by the endpoint comparison and continuity on fixed intervals. Send the approximation error to zero. The mean energy uncertainty tends to zero at fixed time, so the limsup of the mean of $h_r$ is bounded by a fixed constant times the square root of the line test expectation. Send the averaging time to infinity, using escape. The energy-band estimate of Section~\ref{sec:witness-local} followed by increasing its fixed width gives the Schmidt conclusion. In a count sector one uses the count blocks directly.
+
+It follows that a \textbf{positive fraction in this one shell} with a single squared Schmidt coefficient bounded below at the cut forces tight energy transfer, if it occurs along a subsequence with positive probability for the given parameter. In the random-field Heisenberg case with continuous fields this implies permanent connected longitudinal memory by Corollary~\ref{cor:thermal-record} at that temperature and chemical potential. The weight of the selected shell in the full Hilbert space can be exponentially small. Conversely, small eigenstate entanglement at \emph{every} cut would contradict the interval bound in Section~\ref{sec:rare-thermal}, even in this shell.
+
+
+\paragraph{A reverse implication with approximate eigenstates.}
+
+There is an equivalence for concentration of the \textbf{measured half observables}. We give the scales explicitly, since fixed disorder and a fixed energy resolution are different limits.
+
+\begin{theorem}[Simultaneous readings inside one shell]\label{th:gs-basis}
+Fix $\theta$ and a finite list of left observables $M^d=u_d H_{\le x}+v_d Q_{\le x}$. Use the joint central windows at $\theta$ with center deviations of order at most $\sqrt n$ and half-width $d_n\le\sqrt n$. The energy-only setting is allowed when $\mu=0$. In each case write $\eta$ for the bound on energy uncertainty.
+
+\begin{itemize}
+\item At any fixed disorder take $d_n n/\log n\to\infty$ and $\eta=c_0/n$ for an arbitrary $c_0>0$. One may replace the sample mean as center by the deterministic limiting densities times $n$ up to $O(\sqrt n)$, now with $\eta=c_0 \log n/n$.
+\item For any fixed $b>0$ and sufficiently large fixed disorder take $d_n\ge n^{-b}$ and $\eta=c_0 n^{-b}$, also at the deterministic centers. Choose the frequency cutoff in the window theorem with a larger power, say $n^{b+2}$.
+\end{itemize}
+
+If all the indicated transfers are tight, almost surely there exists an orthonormal basis \textbf{of the window} of uncertainty at most $\eta$, of definite total up count, with a center for each cut, vector and observable. The errors of the simultaneous half readings at a cut are tight on averaging over basis vectors and cuts. Equivalently, there are fixed increasing radii $R_j$ for which the average of the probability that some error exceeds $R_j$ is at most $2^{-j}$ eventually for each $j$. One can use a single prescribed cut instead of averaging over cuts if both distances to the ends exceed a fixed fraction of $n$, with radii allowed to depend on the sample. By the preceding test, the latter conclusion characterizes tightness. For the spatial mean, the same necessity follows by Theorem~\ref{th:thermal-seed}, since the weight of the basis is at least $\exp(-o(n))$ by the window estimate. Averages here are uniform, without Gibbs weights within the window. There is no converse assertion about Schmidt weight.
+\end{theorem}
+
+\paragraph{Comparing the two possible centers.}
+
+For the deterministic centers, the finite-volume parameter $\theta_n$ defined above satisfies
+\begin{equation}\label{gmem:1}
+|\theta_n-\theta|\le C_\omega\sqrt{\log n/n}
+\end{equation}
+almost surely eventually. Indeed each component of the sample mean at fixed $\theta$ has bounded change under replacing one field. In addition to the explicitly changed term, differentiating the Gibbs weight gives a sum of connected expectations with a single-site perturbation, bounded by clustering since the summed observable commutes with the Gibbs exponent. Its disorder mean differs from $n\nabla p(\theta)$ by $O(1)$ by the endpoint bound. Apply bounded differences and a union over the $n$ boxes of a given size, then the uniform inverse Hessian bound. On an interval of $l$ sites the isolated Gibbs expectations at the two parameters consequently differ on contractions by at most
+\[
+C_\omega\sqrt{l\log n/n}.
+\]
+Indeed the relative entropy is bounded by $C l|\theta_n-\theta|^2$ by the upper Hessian estimate, and Pinsker applies. At sample-centered windows use the original parameter throughout.
+
+\paragraph{How far a cut phase needs to be followed.}
+
+Use a small real angle $|a|\le h\le1$ and write $B_x=e^{ia M^d_x}$. For one sample let $g_x(h)$ be the supremum of the line Gibbs expectation of $|\alpha_t(B_x)-B_x|^2$ over all such angles, all $d$ and all times, using the localized cocycle as in Section~\ref{sec:gibbs-cut}. By tightness $g_x(h)$ tends to zero almost surely and in mean. Its spatial average has the same limit by ergodicity, taking a countable sequence of $h$.
+
+Omit the cuts within $\epsilon n$ of the ends for fixed small $\epsilon$. At sample-centered windows the finite-box comparison \eqref{gs:2} in Theorem~\ref{th:gibbs-shell}, cut locality and endpoint clustering give
+\begin{equation}\label{gmem:2}
+\sup_{|t|\le c\epsilon n}\tau_P(|\alpha_t(B_x)-B_x|^2)
+                                 \le C g_x(h)+o(1).
+\end{equation}
+Truncate the phase difference square as a positive product in radius $\epsilon n/2$ before applying the comparison, taking $c$ small. For deterministic centers use times $|t|\le c\epsilon n/\log n$, with truncation radius $\epsilon n/(2\log n)$, and add $C_\omega\sqrt{\epsilon}$ to the right side by \eqref{gmem:1}. One can remove this additive loss by taking the limits in smaller spatial and larger angular scales separately as follows. By density-matrix Cauchy--Schwarz relative to the Gibbs state at $\theta$, a positive contraction $D$ in an isolated interval of length $l$ satisfies
+\[
+\rho_{\theta_n}(D)
+               \le \exp(C l|\theta_n-\theta|^2)\rho_\theta(D)^{1/2}.
+\]
+Indeed the squared relative-density moment is the ratio of partition functions at $2\theta_n-\theta,\theta,\theta_n$ with powers $1,1,-2$, bounded by the Hessian estimate. Thus \eqref{gmem:2} can instead use $C_\omega\sqrt{g_x(h)}+o(1)$ at the shorter time, by taking a slightly enlarged isolated interval before the comparison. The constant in \eqref{gmem:1} can be taken deterministic eventually by the summable bounds.
+
+At strong disorder the same assertion as \eqref{gmem:2} holds up to $|t|\le n^{b+1}$ with either centering and an additive $o(1)$. To see this, use the propagation bound \eqref{light} on strips of length $\lfloor n^{1/4}\rfloor$ to either side of the cut. Choose the disorder so large that its exponent exceeds $4(b+2)$. The failure probabilities $C e^{-c n^{1/8}}$ allow all placements simultaneously for all large boxes through the origin. In the cocycle for a phase difference, first truncate the rotated crossing interaction inside the strips with norm error $C e^{-c n^{1/4}}$ by the bounded angle. Its real-time evolution can be truncated beyond the strips by integrating the commutator with the removed bonds. Apply the indicated estimate with the truncated interaction on one exterior and a boundary factor of the removed bond on the other. This argument on success intervals is uniform as the outer volume grows. The polynomial time factors from both integrals are absorbed by $e^{-c n^{1/8}}$. The support needed is now only $O(n^{1/4})$, for which \eqref{gmem:1} costs $o(1)$.
+
+
+\paragraph{Rounding within the shell.}
+
+Use the construction of Theorem~\ref{th:thermal-basis}. Intersect every energy bin of width $2\eta$ and count sector with $P$ and replace $p_b$ there by $D_b/\operatorname{rank}P$. This gives the uniform mean exactly. The frame before projection can still resolve the identity of the full space, because the selection uses only its projections onto residual subspaces inside these bins. The estimate for the labels before selection, \eqref{basis:8}, now holds with $\tau_P$ in place of the Gibbs state. Indeed Plancherel and averaging the two signs use only the indicated initial density on the left of the Hilbert--Schmidt norm. The error involves \eqref{gmem:2} at random times with second moments $O(n)$. Even the shortest deterministic comparison time is much larger than $\sqrt n$ for fixed $\epsilon$, so the tail costs $o(1)$.
+
+For the energy selection, \eqref{basis:9}--\eqref{basis:10} apply with initial measure $\tau_P$ to leakage between the uncut random bins. Use the time in \eqref{gmem:2} or its variants. The prefactor $1+1/(\eta\,\text{time})$ stays bounded for fixed $\epsilon$, and cuts near the ends are discarded before applying this estimate. Splitting bins at the two prescribed endpoints adds only the fraction of initial eigenvectors within $2\eta$ of either endpoint. By \eqref{gs:8}--\eqref{gs:9} in Theorem~\ref{th:gibbs-shell}, for any $0<\eta\le1$ this is at most
+\[
+C\,(\eta+1/T)/\min(d_n,1).
+\]
+Use the same normalized exponential tilt as in that proof. This tends to zero at the first scales. For the last scale with $d_n$ as small as $n^{-b}$, take the \textbf{smaller} bin precision $\eta'=\min(\eta,n^{-b-1/2})$. Then this fraction tends to zero and $\eta'n^{b+1}$ is still bounded below. The resulting vectors satisfy the original precision condition. No other leakage occurs since the rotations preserve total count.
+
+Now take the upper limit in volume, then $h\downarrow0$ and then $\epsilon\downarrow0$. Both averaged errors in \eqref{basis:2} before Section~\ref{basis:choose} vanish in these limits. The bound \eqref{basis:5} and the diagonal choice of radii at its end give one basis with the asserted tightness. The single-cut proof uses just that phase list, and no random full times. For the spatial converse, if the uniform average is tight, a positive fraction of vectors have at least fixed positive half-reading mass on at least a fixed fraction of cuts. The minimal weight of each such vector is bounded below by the shell probability times $\exp(-2|\beta|d_n)/\operatorname{rank}P$ in a sample-centered window. For deterministic centers one can use $\theta_n$ first and then compare with the fixed $\theta$ at a further cost $\exp(o(n))$ by boundedness of $A/n$. Apply the cited family estimate at $\theta$.

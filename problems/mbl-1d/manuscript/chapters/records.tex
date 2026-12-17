@@ -1,0 +1,1053 @@
+\chapter{A test in one energy window}\label{ch:records}
+
+\section{Moving one field by the width of the window}
+
+Whether a spin keeps a permanent record can be decided by comparing two spectral projections in the random-field Heisenberg chain. Choose one small energy window near the middle of the spectrum at half filling. Change a single field by just enough to move the energy of an isolated spin by the width of the window. What fraction of the original subspace is lost?
+
+Use the physical units of \eqref{eq:heisenberg}. For even $N$ take an open box of $N$ sites centered at the origin. Denote its Hamiltonian by $H_N$. Fix $B<\infty$ and take
+\[
+       |E|\le B\sqrt N,\qquad I=[E-d,E+d],\qquad
+       P=\one_I(H_N)\one_{\{\text{up count}=N/2\}},\qquad D=\Tr P.
+\]
+For example one can use $E=0$ and $d=N^{-1/2}$. In that case $D$ is of order $2^N/N^{3/2}$ by Theorem~\ref{th:phase-shell}. For a site $i$ write $P_i'$ for the same projection with $H_N$ replaced by $H_N+s_i Z_i$, where $|s_i|=2d$. This changes $h_i$ by $2s_i/W$ and leaves every bond unchanged. Either sign can be used, for example the one that keeps the field in its original range. Put
+\begin{equation}\label{rec:tests}
+ \begin{split}
+  L_N&=\frac1N\sum_i\left(1-\frac{\Tr(PP_i')}{D}\right),\\
+  V_N&=\frac1{ND}\sum_i\Tr\big((PZ_iP)^2\big),\\
+  B_N&=\max_{\mathcal B}\frac1D\sum_{\psi\in\mathcal B}
+               \frac1N\sum_i\langle\psi,Z_i\psi\rangle^2 ,
+ \end{split}
+\end{equation}
+where $\mathcal B$ is an orthonormal basis of $\Ran P$. The first line gives the probability of leaving $I$ if one starts with the uniform mixture on $\Ran P$, changes the field at a uniformly chosen site and measures the new energy. The second uses a single projection. In an energy eigenbasis its sum at site $i$ includes all $| (Z_i)_{ab}|^2$ with both levels in the window. The third asks how much polarization can be retained simultaneously at all sites with one choice of basis.
+
+\begin{theorem}[Permanent spin memory in a single window]\label{rec:thm:window}
+At every fixed $W>0$ in \eqref{eq:heisenberg}, take $d=N^{-a}$ for any fixed $0<a<1$. For any prescribed $a>0$ the same conclusions hold at sufficiently large fixed $W$ depending on $a$. Almost surely, uniformly over the indicated centers and signs,
+\begin{equation}\label{rec:limits}
+      \lim_{N\to\infty} V_N=\lim_{N\to\infty} B_N=M_\infty,
+      \qquad
+      \lim_{N\to\infty} L_N=\E\tau(|Q_0|),\qquad
+      Q_i=\lim_{T\to\infty}\frac1T\int_0^T Z_i(t)\,\dif t
+\end{equation}
+with $Q_i$ defined on the line in the trace Hilbert space. In particular
+\[
+                  M_\infty\le\lim_N L_N\le\sqrt{M_\infty}.
+\]
+For each fixed $i$, the separate summands in the first two site averages converge respectively to $\tau(|Q_i|)$ and $\tau(Q_i^2)$ in that sample. These statements also hold without the restriction on up count.
+\end{theorem}
+
+Thus the record disappears precisely when changing the field leaves the two energy subspaces asymptotically coincident in mean squared overlap. The number of levels can be essentially unchanged in both cases. For a description by energy shifts, restrict $H_N+sZ_i$ to $\Ran P$ by compression, with $d\ll |s|\ll1$. Its ordered energies minus $E$, divided by $s>0$, differ from the ordered eigenvalues of $PZ_iP$ on this space by at most $d/s$, by the min--max principle. These are shifts within an unresolved group of levels. Following individual exact eigenvalues through their avoided crossings would give a different test. Equation~\eqref{rec:limits} for $L_N$ uses the actual two Hamiltonians without compression of the second.
+
+This distinction matters for comparison with Imbrie's construction \cite{Imbrie}. There a bound on the probability of very small spacings is used for a random Ising chain to build a local diagonalization. Here the claim is an equivalence for the memory in \eqref{mem:target}. It uses the action of a physical spin within an energy window, and gives neither a minimum spacing estimate nor a complete local diagonalization.
+
+\paragraph{A positive measure on two spin configurations.}
+There is also a way to express $V_N$ without an energy eigenbasis. In the $Z$ basis sample a pair $\sigma,\tau'$ with probability $|P_{\sigma\tau'}|^2/D$. These probabilities sum to one by $P^2=P$. If $d_{\rm H}$ counts the sites at which the configurations disagree, then
+\begin{equation}\label{rec:hamming}
+           V_N=1-\frac2N\,\mathbb E_P d_{\rm H}(\sigma,\tau') .
+\end{equation}
+This follows by expanding the trace. The relation of spin polarization to distance between configurations is familiar from studies of many-body localization in Fock space \cite{RoyLogan}. What matters here is the choice of amplitudes. They are those of a single spectral projection, so the result includes interference between distinct levels even when their spacing is exponentially small.
+
+\section{What records can coexist?}\label{rec:sec:center}
+
+The permanent part $Q_i$ of each spin is a Hermitian contraction. It is the orthogonal projection of $Z_i$ onto the invariant vectors for time evolution, and belongs to the von Neumann algebra of bounded observables in the product trace, as in Section~\ref{sec:dichotomy}. We first show that these records are compatible even though the time averages at finite times need not commute.
+
+\begin{proposition}[Commuting spin records]\label{rec:prop:center}
+Almost surely at any $W>0$, each $Q_i$ commutes with \emph{every} bounded invariant observable of the sample. In particular all the $Q_i$ commute with each other.
+\end{proposition}
+
+\begin{proof}
+Fix the fields other than $h_i$ and vary $y=W h_i/2$. The self-adjoint generators of the dynamics on the trace Hilbert space are
+\[
+                     \mathcal L_y=\mathcal L_0+y[Z_i,\,\cdot\,] .
+\]
+They have common domain, by bounded perturbation. This identity follows also by passing to the limit in Duhamel's formula on local observables. Write $R_y$ for the orthogonal projection onto the kernel. For $y'\ne y$, taking matrix elements between the two kernels gives
+\[
+                       R_y [Z_i,\,\cdot\,] R_{y'}=0 .
+\]
+We can let $y'$ approach $y$ along a suitable sequence for almost every $y$. Indeed $R_y$ is strongly measurable by time averaging. Apply Lusin's theorem to its values on a countable dense set in the separable Hilbert space, viewed together as a map into a countable product. On compact sets exhausting full measure it is strongly continuous in the relative topology, by contractivity. Discard their isolated points. This proves the same identity with $y'=y$ almost everywhere.
+
+For any bounded invariant $F$ the projection $R_y$ respects left and right multiplication by $F$, by time averaging. Thus $0=R_y[Z_i,F]=[Q_i,F]$. Apply Fubini and take the intersection over the sites. There is no need to choose an invariant observable before varying the field.
+\end{proof}
+
+
+\subsection{How much information would a positive memory imply?}
+
+A nonzero mean squared polarization might seem consistent with many spins all recording the same bit. The product trace excludes that possibility. In fact the compatible records above would supply independent conserved signs at positive density. We specify the sense of locality in this assertion.
+
+Call a family of conserved signs independent and fair if they are commuting Hermitian involutions and all $2^k$ joint sign patterns on any $k$ of them have trace $2^{-k}$ in almost every sample. Translation of a random observable translates the fields along with the spin operators. Write
+\[
+       h_2(x)=-x\log x-(1-x)\log(1-x),\qquad
+       I(m)=\log 2-h_2((1+\sqrt m)/2)
+\]
+with the continuous convention at the endpoints.
+
+\begin{theorem}[Independent conserved signs from memory]\label{rec:thm:bits}
+Suppose $M_\infty=m>0$ in \eqref{eq:heisenberg} at $W>0$. Then the abelian algebra generated by the $Q_i$ and the disorder admits both of the following constructions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For positive integers $k,l$ with $k/l<I(m)/\log 2$ there are $k$ conserved signs per block of $l$ sites, obtained from one block by translations by $l$, all independent and fair.
+\item Given $\epsilon>0$, for all sufficiently large integers $l$ there is a conserved sign $F$ whose translates by $l$ are independent and fair, with
+\begin{equation}\label{rec:overlap}
+                      \E\tau(F Z_0)\ge m-\epsilon .
+\end{equation}
+Conversely even one conserved sign with positive mean overlap implies permanent spin memory.
+\end{enumerate}
+Each sign can be approximated to arbitrary accuracy in $\|\cdot\|_{2,\rm av}$ by a sign using spins and disorder in a finite interval about its block. The same radius works for all translates at any one accuracy. No rate in the radius or operator-norm approximation is asserted.
+\end{theorem}
+
+\begin{proof}
+The joint spectral law of the $Q_i$ in the trace, together with the fields, defines an ordinary probability measure on two sequences $(h_i,q_i)_{i\in\mathbb Z}$. Bounded measurable functions of these coordinates correspond to observables by the joint spectral calculus. The spatial shift and all its nonzero powers act freely and ergodically. Freeness follows from the fields. For ergodicity one even has mixing, since bounded observables on a finite set of spins and fields factor in the joint trace at disjoint translates. Such observables are dense in the trace Hilbert space by local approximation, which proves mixing also on the abelian algebra.
+
+First bound the entropy of this process relative to the full disorder sequence. Partition $[-1,1]$ into intervals of length at most $b$ and let $Y_i$ be the bin of $q_i$. At fixed disorder take the joint projections $P_y$ of the bins on $n$ sites and the product spin projections $R_z$ there. They need not commute with each other. The positive numbers $\tau(P_y R_z)$, allowing zeros, give a coupling in which $z$ consists of independent fair signs and
+\[
+      \mathbb E[z_i\mid y,h]=\frac{\tau(P_y Z_i)}{\tau(P_y)}
+                      =\frac{\tau(P_y Q_i)}{\tau(P_y)} .
+\]
+The last equality uses invariance. On averaging over both the bins and the disorder, the mean square of this conditional expectation is at least $m-b^2$, by the conditional variance bound in a bin. The conditional entropy of the spin string given the bins is at most the sum of the single-spin conditional entropies. Hence
+\begin{equation}\label{rec:entropy}
+ H(Y_1,\ldots,Y_n\mid h)
+ \ \ge\ H(z\mid h)-H(z\mid Y,h)
+ \ \ge\ n I\big((m-b^2)_+\big).
+\end{equation}
+Here we used convexity and monotonicity of $I$ on $[0,1]$, also immediate from its expansion $\sum_{r\ge1}m^r/(2r(2r-1))$.
+
+Consequently the entropy of translation by $l$ relative to the disorder is at least $l I(m)$, using blocks of $l$ successive bins in \eqref{rec:entropy} and letting $b$ decrease. We use the relative factor theorem of Thouvenot \cite{Thouvenot,Seward}. For a free ergodic shift of a standard probability space with a specified factor, a finite probability vector of entropy at most the relative entropy can be realized by a partition whose translates are independent and whose whole process is independent of the specified factor. Take the factor to be the disorder and the vector uniform on $2^k$ points. Independence from the disorder gives the stated joint traces for almost every sample, proving (i).
+
+For (ii) first choose in the same algebra a sign $G$ of trace zero in almost every sample, putting its positive half at the largest values of $q_0$. This is possible measurably even at a median with positive mass. Indeed (i) gives an infinite sequence of fair bits conditional on the disorder, whose binary expansion gives a uniform variable. Its distribution restricted to the median event has no atoms, so a conditional quantile splits that event as desired. Both the median and the splitting threshold can be chosen by infima using rational tests. For a median $b_0$ we have in each such sample
+\[
+       \tau(G Z_0)=\tau(G Q_0)=\tau(|Q_0-b_0|)
+           \ge \tau((Q_0-b_0)Q_0)=\tau(Q_0^2)
+\]
+since $\|Q_0\|\le1$ and $\tau(Q_0)=0$.
+
+The entropy rate of the signs $G$ under translation by $l$, conditional on the disorder, approaches $\log 2$ as $l$ increases. To see this, approximate $G$ by a sign $G_r$ in the spins and fields within radius $r$ using conditional expectation followed by taking the sign. If $T$ is that conditional expectation, $\|\sgn(T)-T\|_{2,\rm av}^2\le1-\|T\|_{2,\rm av}^2$, with either sign at zero. This proves convergence and also the local approximation in the theorem. For $l>2r$ the translates of $G_r$ are independent conditional on the fields, and their mean conditional entropy tends to $\log 2$ as $r$ grows, since $\tau(G_r)$ tends to zero in mean square. Couple their joint law to that of translates of $G$ again by the trace of products of projections. The probability of disagreement at a site, averaged over fields, is $\|G_r-G\|_{2,\rm av}^2/4$. The entropy loss per site in this coupling is at most $h_2$ of this probability, by conditioning on the disagreement string and using concavity. This proves the entropy assertion.
+
+Use now the perturbative form of the same relative factor theorem \cite[Section~1]{Seward}. For the binary uniform law, once the relative entropy of the shift is at least $\log 2$, a fair partition with relative entropy rate sufficiently close to $\log 2$ can be changed on an arbitrarily small measure set to a partition generating independent fair bits independent of the factor. The required closeness depends only on the requested error. Apply this to $G$ for translation by $l$, using $l I(m)>\log 2$. A change on a set of measure $v$ costs at most $2\sqrt v$ in $\|\cdot\|_{2,\rm av}$, proving \eqref{rec:overlap}. Finally $\E\tau(F Z_0)=\E\tau(F Q_0)\le\sqrt m$ for any conserved sign.
+\end{proof}
+
+The independent signs in this argument are obtained from a joint distribution. In particular the theorem gives no procedure for finding them by rotations of successively longer intervals. The distinction between small errors in the trace and small errors in every state is essential here.
+
+
+For Gibbs states the independent product comparison behind \eqref{rec:entropy} is unavailable. Section~\ref{rec:gibbs} identifies the information in the thermal records by the change in the entropy density. We first finish the analysis of the central window in the trace.
+
+\section{Resolving the levels on a shrinking scale}\label{rec:sec:projection}
+
+We prove Theorem~\ref{rec:thm:window}. We give the estimates for windows of half-width between $c_1N^{-a}$ and $c_2N^{-a}$ for any fixed $0<c_1<c_2$. Write $\tau_P(X)=\Tr(PX)/D$. We will use two estimates from Appendix~\ref{ch:windows} at a resolution finer than the width under study.
+
+Choose $a<b<1$ in the first regime of the theorem and $b>a$ in the strong-disorder regime. Put $T=N^b$. Theorems~\ref{th:choi-shell} and~\ref{th:phase-shell} apply with horizon at least $T$, increasing the lower bound on $W$ in the second regime. In particular
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item On an interval of $o(N)$ sites the expectations under $\tau_P$ and the product trace differ by $o(1)$ uniformly on contractions. This follows from \eqref{eq:choi-equivalence} since $d T\to\infty$.
+\item For $C_B/T\le u\le d$, the fraction of levels in the window at distance at most $u$ from either edge is at most $C_B u/d$, by the two volume bounds of \eqref{shell:volume}.
+\end{enumerate}
+These estimates hold simultaneously for all the specified windows, with or without the count restriction. In particular, we can further subdivide a window into any fixed number of equal parts. Endpoints shared by two parts have negligible weight by (ii).
+
+We will also use that, almost surely, for all $i$ outside end strips of $o(N)$ sites the evolution of $Z_i$ up to time $K T$ can be approximated in operator norm with error $o(1)$ by the evolution in a box of radius $r_N=o(N)$ about $i$, for each fixed $K$. This applies both to $H_N$ and to the line. For $b<1$ take $r_N=\lceil N^{(1+b)/2}\rceil$ and use the finite-range propagation bound. In the second regime choose $W$ large enough for $z>2b+2$ in Theorem~\ref{th:conduct}, and take $r_N=\lceil\sqrt N\rceil$. Cutting the joining bonds at the two ends of this box and applying Theorem~\ref{th:conduct} in Duhamel's formula on the two intervening intervals of $r_N-1$ spins bounds the commutator error by $Ce^{-c\sqrt{r_N}}$ with failure probability at most $Ce^{-c\sqrt{r_N}}$ at all interior sites. The error, including the factor from integrating up to $KT$, goes to zero, and the sum of the failure probabilities over $N$ and sites is finite. We work on a common event for all positive integer $K$.
+
+\subsection{The polarization carried by the window}
+
+For brevity put $A_i=Z_{i,T}(H_N)=\frac1T\int_0^T e^{itH_N}Z_i e^{-itH_N}\,\dif t$. Write $Q_i$ for the infinite-volume record as before. For the sites away from the ends,
+\begin{equation}\label{rec:longtime}
+   \tau_P(A_i^2)=\tau(Q_i^2)+o(1)
+\end{equation}
+for each fixed site, and with error tending to zero in mean absolute value over sites in the box. To check the latter assertion, define for the dynamics on the line
+\[
+     e_i(U)=\sup_{t\ge U}\|Z_{i,t}(H_{\mathbb Z})-Q_i\|_2 .
+\]
+This bounded stationary family decreases to zero almost surely as $U\to\infty$. For $T\ge U$ the spatial mean of the errors is bounded in upper limit by $\E e_0(U)$, by ergodicity at each integer $U$. Now let $U$ grow. The local approximations above and (i) give \eqref{rec:longtime}, using the squared averages as the local tests. The same reasoning applies to products with a bounded operator on a fixed neighborhood of the site.
+
+The part of this time-averaged spin leaving the window satisfies
+\begin{equation}\label{rec:edge}
+      \tau_P\big(A_i(1-P) A_i\big)
+             \le C_B u/d +4/(Tu)^2=o(1),
+                   \qquad u=\sqrt{d/T}.
+\end{equation}
+Indeed $Z_i$ preserves the count. For energies further than $u$ from the edges, the matrix elements to levels outside the window are multiplied by phases averaged over $T$ of modulus at most $2/(T u)$. For the other levels use (ii). It follows that
+\[
+ \frac1D\Tr\big((P Z_i P)^2\big)\ge
+       \frac1D\Tr\big((P A_i P)^2\big)=\tau(Q_i^2)+o(1).
+\]
+The inequality follows entry by entry since the averaged phase has modulus at most one.
+
+For the upper bound use an average of fixed duration $U$ instead. Within the window all phases change by at most $2d U$, so
+\[
+   \frac1D\Tr\big((P Z_i P)^2\big)
+        \le \tau_P(Z_{i,U}(H_N)^2)+C d U .
+\]
+Use (i), local approximation and then $U\to\infty$. This proves the separate assertion for $V_N$ and convergence in spatial mean absolute error. The spatial mean of $\tau(Q_i^2)$ tends to $M_\infty$ by ergodicity. In particular, all errors here can be taken uniformly in the energy center.
+
+
+\subsection{A single basis for all the spins}\label{rec:sec:basis}
+
+For an individual spin its compressed matrix can always be diagonalized. A simultaneous assertion is stronger, because commutation of the records on the line need not imply exact commutation of the compressed matrices. We use the common spectral measure of the records and the method of Section~\ref{sec:simultaneous}.
+
+Divide the box into consecutive blocks of length at most $l_N$, with $r_N\ll l_N\ll N$, taking all but possibly the last of length $l_N$. On each block $J$ take the joint spectral measure of the $Q_i$ for $i\in J$ and apply the trace conditional expectation $E_J$ onto the block to its projections. This gives a positive operator valued measure on the block, summing to its identity. Take the tensor product of these measures across blocks. Denote the resulting measure by $F(\dif q)$. Its first and second coordinate moments are
+\[
+         F_i=E_J Q_i,\qquad C_i=E_J(Q_i^2),\qquad i\in J .
+\]
+All these matrices are contractions. We have
+\begin{equation}\label{rec:mom}
+ \frac1N\sum_i\tau_P(C_i)\longrightarrow M_\infty,\qquad
+ \frac1N\sum_i\frac{\Tr\big((P F_iP-PZ_iP)^2\big)}D\longrightarrow0 .
+\end{equation}
+For the first claim apply (i) on $J$ and use trace preservation. For the second, away from the $r_N$-neighborhoods of block ends, approximate $A_i$ by an operator inside $J$ as above. Contractivity of $E_J$ in the trace Hilbert space norm $\|\cdot\|_2$ and \eqref{rec:longtime} with its proof show that $\tau_P((F_i-A_i)^2)$ tends to zero in spatial mean, applying (i) to the squared difference after the local approximation. The omitted sites have vanishing fraction. Also, for $\phi(x)=\int_0^1 e^{itx}\,\dif t$,
+\[
+                 |1-\phi(x)|^2\le C(1-|\phi(x)|^2).
+\]
+This follows by Taylor expansion at zero and strict inequality $|\phi|<1$ elsewhere, with decay at infinity. In the energy basis it bounds the squared distance between $P A_i P$ and $P Z_i P$, divided by $D$, by $C$ times the difference of their squared norms in the reverse order. We have just proved that this difference tends to zero in spatial mean. This proves \eqref{rec:mom}.
+
+We now choose a basis. For any residual projection $R\le P$ of rank $m$ put
+\[
+     J_m=\frac1N\sum_i \big(\Tr(R C_i)-\Tr((R F_i R)^2)\big).
+\]
+This lies between zero and $m$ since $C_i\ge F_i^2$. By \eqref{rec:mom} the initial value satisfies $J_D/D=o(1)$. Write $F(\dif q)$ as an integral of rank-one matrices $|v\rangle\langle v|$ with labels $q$. For instance take its positive density relative to its trace measure and use the columns of the square root, including the column index in the integration. Sample a column with weight $\|Rv\|^2/m$ against this measure and set $\psi=Rv/\|Rv\|$. Then
+\[
+ \mathbb E[|\psi\rangle\langle\psi|\mid R]=R/m,\qquad
+ \mathbb E\left[\frac1N\sum_i\|(R F_i R-q_i)\psi\|^2\,\bigg|\, R\right]=J_m/m .
+\]
+The second equality follows by expanding the square and using the two moments. Remove $|\psi\rangle\langle\psi|$ from $R$. The change in $J_m$ is the average over $i$ of
+\[
+ -\langle\psi,C_i\psi\rangle+
+      \|R F_i\psi\|^2+
+          \big(\|R F_i\psi\|^2-\langle\psi,F_i\psi\rangle^2\big).
+\]
+The first two terms together have conditional expectation $-J_m/m$ after site averaging. The last is a variance, bounded above by the squared error with the scalar $q_i$. Thus $\mathbb E J_{m-1}\le \mathbb E J_m$. Finally $J_0=0$, and the expected mean over the completed basis of
+$\tau_P(C_i)-D^{-1}\sum_\psi\langle\psi,F_i\psi\rangle^2$, averaged over $i$, is at most
+\[
+       \frac2D\sum_{m=1}^D \min(1,J_D/m)=o(1).
+\]
+Indeed the loss at one step is the first moment of $C_i$ in the chosen vector minus its squared expectation of $F_i$, with conditional mean bounded by $2J_m/m$ as above. Choose a basis with at most this mean loss and use \eqref{rec:mom} to replace the diagonal of each $F_i$ by that of $Z_i$ in mean square. This gives $\liminf B_N\ge M_\infty$. The reverse inequality follows from $B_N\le V_N$.
+
+
+\section{The effect of a physical field change}\label{rec:sec:work}
+
+The two-projection test in \eqref{rec:tests} admits a stronger statement about the entire distribution of energy changes. Draw an initial energy uniformly among the levels in the window, counting multiplicities and using the uniform state in each eigenspace. Change the field as above and measure the energy in the new Hamiltonian. Denote the two readings by $e,e'$. For a fixed site $i$,
+\begin{equation}\label{rec:jointlaw}
+      \left(\frac{e-E}{2d},\frac{e'-e}{s_i}\right)
+          \ \Longrightarrow\
+          \mathrm{Unif}[-1/2,1/2]\ \otimes\ \operatorname{law}_\tau(Q_i)
+\end{equation}
+in almost every sample. Here the second factor is the spectral distribution in the product trace. For a uniformly drawn site use the disorder mean of that distribution. The statement is about weak convergence. In fact the mean square of the second variable before taking the limit is always one, by $Z_i^2=\one$, even when it converges in probability to zero. Rare large changes can contribute to the untruncated second moment.
+
+\begin{proof}
+The characteristic function of the second variable is
+\[
+       \tau_P(U_s(x)),\qquad
+       U_s(x)=e^{ix(H_N+sZ_i)/s}e^{-ixH_N/s},\qquad s=s_i .
+\]
+Indeed the weight of the pair of levels $a,b$ is $|\langle\psi'_b,\psi_a\rangle|^2/D$ when the initial level is in the window and has the required count. Multiplicities can be handled by summing over the chosen bases.
+
+On the line define the unitary by the differential equation
+\[
+               U_s'(x)=i U_s(x) Z_i(x/s),\qquad U_s(0)=\one ,
+\]
+which holds in the box as well. For any fixed $K$ and $|x|\le K$ the integral
+\[
+              G_s(x)=\int_0^x(Z_i(v/s)-Q_i)\,\dif v
+\]
+tends uniformly to zero in $\|\cdot\|_2$ as $s\to0$, by time averaging and equicontinuity. Either sign of time gives the same limit. Differentiating $U_s(x)e^{-ixQ_i}$ and integrating by parts with $G_s$ gives
+\[
+         \sup_{|x|\le K}\|U_s(x)-e^{ixQ_i}\|_2
+                \le(1+2K)\sup_{|v|\le K}\|G_s(v)\|_2 .
+\]
+Here the two unitary factors multiplying $G_s'$ have derivatives bounded by one. The convergence also holds in spatial mean of the errors, by the bounded stationary majorant argument after \eqref{rec:longtime}, using both signs of time. For instance the part $|v|\le U|s|$ contributes at most $2U|s|$, and on the rest the averages have duration at least $U$.
+
+As $|s|=2d$, the differential equation uses the spin evolution only up to times $K/(2d)\le C_K T$. Thus $U_s(x)$ on the line and in the box can both be replaced in norm by the same local unitary to error $o(1)$ away from the end strips. This follows by integrating the difference of the generators over a bounded interval in $x$. Apply (i) of Section~\ref{rec:sec:projection} to this local unitary, separating real and imaginary parts. We obtain the claimed limit of the characteristic functions, also after averaging over sites by spatial ergodicity.
+
+To keep the first reading, repeat the argument conditional on it lying in any fixed subinterval of the rescaled window. The same proofs apply with changed fixed width constants and the same field change. The fraction in each such subinterval tends to its relative length. To see this last assertion directly, apply \eqref{eq:choi-equivalence} and the window estimates of Appendix~\ref{ch:windows} as follows.
+
+
+The smoothed density $m_{\one}$ of the proof of Theorem~\ref{th:choi-shell} is bounded below by $c_B N^{-k/2}$ here, with $k=2$ at half filling and $k=1$ without the count constraint. Its derivative is bounded by $C N^{-(k+1)/2}$, by inserting an extra $|t|$ in the absolute Fourier integral of \eqref{eq:choi-density}. The high-time cost is at most $C T^2(NT)^{-4}$. The mass of any subinterval differs from the integral of this density by at most $C N^{-k/2}/T$. Since $dT\to\infty$ the asserted length ratios follow. This proves \eqref{rec:jointlaw} by subdivision and the continuity theorem for characteristic functions.
+
+For a uniform variable on $[-1/2,1/2]$ translated by $q$ or $-q$, the probability of leaving this interval is $\min(1,|q|)$. Its endpoints have probability zero for every translation. Since $|q|\le1$ in the limiting law, \eqref{rec:jointlaw} gives precisely the assertions about $L_N$. Uniformity over centers follows by applying the argument to any sequence of them. For arbitrary signs across sites one can use the same argument for $(e'-e)/(2d)$, testing against the event of leaving the window separately on the two signs. More explicitly, all characteristic function approximations above hold in spatial mean of absolute errors to the respective sample laws, uniformly for either sign. Along any sequence, pass to a subsequence on which the two subprobability measures obtained by averaging the laws of $Q_i$ over each sign class with weights $1/N$ converge weakly. Their sum is the disorder-averaged law by spatial ergodicity. Each class gives the integral of $|q|$ against its limiting measure, which gives the same sum on every subsequence. Finally $Q_i^2\le |Q_i|$ and Cauchy--Schwarz give the bounds in Theorem~\ref{rec:thm:window}.
+\end{proof}
+
+\section{How many states can disagree with the limit?}
+
+Write $b(\psi)=N^{-1}\sum_i\langle\psi,Z_i\psi\rangle^2$. If memory vanishes, a small family of polarized states would still be possible. We give a quantitative distinction between a few such states and a record in the product trace.
+
+\begin{corollary}[Polarization in approximate eigenstates]\label{rec:cor:count}
+For each $\epsilon>0$ and any fixed $W>0$ there are $\eta,c>0$ such that almost surely for all sufficiently large centered boxes, any orthonormal family of states of energy standard deviation at most $\eta$ with $b(\psi)\ge M_\infty+\epsilon$ has size at most $2^N e^{-cN}$. In the windows of Theorem~\ref{rec:thm:window} there is, on the other hand, a basis for which $b(\psi)$ converges in probability to $M_\infty$ for a uniform basis vector.
+\end{corollary}
+
+\begin{proof}
+Take $0<\epsilon<1$. For a fixed large $U$, replacing each $Z_i$ by its average up to $U$ costs at most $C U\eta$ in the squared expectation in a state of energy standard deviation at most $\eta$, by comparison with evolution by the mean energy. By Cauchy--Schwarz the result is at most the expectation of the square of the averaged operator. Choose $U$ so that the disorder-averaged trace of this square on the line is within $\epsilon/10$ of $M_\infty$, then take $\eta$ sufficiently small. Replace the squares by positive contractions $D_i$ on intervals of one fixed radius about $i$ to norm accuracy $\epsilon/10$, omitting the bounded number of end sites. As in the proof of Theorem~\ref{th:entropy-rate}, spatial ergodicity gives
+\[
+      \sum_i\langle\psi,(D_i-\tau(D_i))\psi\rangle\ge\epsilon N/2
+\]
+for every qualifying vector when $N$ is sufficiently large. Some one of a fixed number $k$ of disjoint-support classes contributes at least $\epsilon N/(2k)$. Use \eqref{shell:chernoff} on that class with $s_0 D_i$ in place of $D_i$, using the sharper chord $e^{s_0 D_i}\le1+(e^{s_0}-1)D_i$. Since $e^{s_0}-1-s_0\le s_0^2$ for $0<s_0<1$, taking $s_0<\epsilon/(4k)$ gives the exponential estimate after summing the classes.
+
+In the window take a maximizing basis for $B_N$. Its mean converges to $M_\infty$ and its fraction above $M_\infty+\epsilon$ tends to zero for each $\epsilon>0$, since $D/2^N$ is only polynomially small and $d\to0$. Boundedness then gives convergence in probability.
+\end{proof}
+
+The use of an entire narrow window is important in this result. A basis inside it may combine many exact energy eigenstates. The distinction disappears for the upper bound, which applies in particular to every energy eigenbasis. Whether the lower conclusion holds for exact eigenstates remains open. Section~\ref{rec:repeat} gives a test by two measurements starting from the same level.
+
+
+\section{Brownian motion of the energy readings}\label{rec:sec:brownian}
+
+The local test can be made collective. Take two nearby samples of the \emph{same} random-field law. Each individual change of the Hamiltonian will now be smaller by a factor $\sqrt N$ than the width of the window. If spin memory survives, the energy readings will move by order one window. If the spin forgets, this motion disappears. In fact, for several nearby samples one gets a classical stochastic process. Its variance per unit change of the disorder is exactly $M_\infty$.
+
+Keep the setting of Theorem~\ref{rec:thm:window}, with $w=2d$. Let $B_i(s)$ be independent standard real Brownian motions starting from zero, independent also of the fields. Couple the samples by
+\begin{equation}\label{rec:walk}
+    h_i(s)=\mathfrak r\left(h_i+\frac{2w}{W\sqrt N}B_i(s)\right),
+    \qquad X_N(s)=\frac{H_N(h(s))-E}{w}.
+\end{equation}
+Here $\mathfrak r$ folds the real line by reflection at $-1$ and $1$, with period four and equal to the identity on $[-1,1]$. The fields at each fixed $s$ remain independent and uniform. Indeed the symmetric increment gives the same folded law if the initial uniform interval is first reflected into the adjacent one, so one can start uniformly on a whole period. Each Hamiltonian in \eqref{rec:walk} is static. The parameter $s$ measures the change of disorder. The physical dynamics defining $M_\infty$ always uses a fixed sample.
+
+\begin{theorem}[Energy readings in nearby samples]\label{rec:thm:brownian}
+In the regimes of Theorem~\ref{rec:thm:window}, start with the uniform mixture on the window of the original sample. For almost every original sample and in probability over the changes of fields, the following limit holds for any fixed finite list $s_j\ge0$, in any order. For interval indicators, or for bounded continuous functions $f_j$,
+\begin{equation}\label{rec:classical}
+   \tau_P\left(\prod_{j=1}^k f_j(X_N(s_j))\right)
+       \ \longrightarrow\
+     \mathbb E\prod_{j=1}^k f_j\big(Y+\sqrt{M_\infty}\,B(s_j)\big),
+\end{equation}
+where $Y$ is uniform on $[-1/2,1/2]$ and $B$ is a single standard Brownian motion independent of $Y$. The product on the left is in the specified order. Times may repeat. The result applies to any sequence of the allowed centers fixed before the changes of fields. It holds with or without the up-count restriction.
+
+In particular the probabilities of successive projective measurements of energy \emph{intervals}, with no intervening evolution, converge to the corresponding classical probabilities. If $P_s$ is the projection of the new sample on the original window and count sector, then at every fixed $s>0$
+\begin{equation}\label{rec:overlapbrown}
+           \frac{\Tr(PP_s)}{\Tr P}
+             \ \longrightarrow\
+           \mathbb E\big(1-\sqrt{s M_\infty}\,|G|\big)_+,
+                   \qquad G\sim\mathcal N(0,1).
+\end{equation}
+Thus a limit strictly below one at \emph{one} positive $s$ is equivalent to permanent spin memory.
+\end{theorem}
+
+The statement concerns what measurements on one sample can predict about the next. The Brownian motion on the right describes fluctuations over energy readings even for a typical choice of the field changes on the left. It does not track eigenvalues by their rank. The step from a quantum product to a classical process will follow from separation in space of the paired insertions of spins after Gaussian averaging. The variance is fixed by time averages in the original chain.
+
+\subsection{Replacing a spatial average by a scalar within the window}
+
+We give the concentration estimate needed for the proof. It applies also to two copies of the box with projection $P\otimes P$ and normalized state $\tau_P\otimes\tau_P$. In either case use $\sigma$ for the product trace and $\rho$ for this normalized window state, so that $\rho(A)\le N^C\sigma(A)$ for positive $A$ by the volume estimate. Regard the two copies of each site as a single site when using two copies.
+
+Suppose $\|F_i\|\le1$ and the operators are supported on the sites within distance $r$ of $i$, where $(1+r)\log N=o(N)$. Then
+\begin{equation}\label{rec:concentrate}
+       \rho\big((\bar F-\sigma(\bar F))^*(\bar F-\sigma(\bar F))\big)
+               \longrightarrow0,\qquad \bar F=\frac1N\sum_i F_i .
+\end{equation}
+For Hermitian $F_i$ separate sites into $2r+1$ residue classes. Within each class of $l$ sites the centered sum has, under $\sigma$, exponential moment at a real parameter $b$ of modulus at most one bounded by $e^{C l b^2}$, by factorization and the bounded-variable estimate. Its spectral projection for a deviation above $\epsilon l$ in either direction has trace at most $2e^{-c\epsilon^2 l}$ for $0<\epsilon\le1$. Even after multiplication by $N^C$ this tends to zero uniformly in the classes for each fixed $\epsilon>0$. Use boundedness for the second moment, then the triangle inequality for the different classes. Apply this to the real and imaginary parts in general. The assertion is uniform in the operators and also holds under $o(1)$ norm errors or the omission of $o(N)$ end sites.
+
+In products of a fixed number of such spatial averages, each can therefore be replaced by its product trace, starting with the rightmost one. This works in the presence of a unitary on the far right commuting with the window projection. Indeed the right multiplication preserves the norm from $\rho$, and each left multiplication costs at most the operator norm. In particular one may keep an arbitrary phase of the unperturbed energy there.
+
+
+\subsection{Averaging a product of phases}
+
+We first establish \eqref{rec:classical} for $f_j(z)=e^{ix_j z}$ with real $x_j$. For the moment omit reflection. With $X=X_N(0)$, the perturbed matrices are
+\[
+          X+V_j,\qquad V_j=N^{-1/2}\sum_i B_i(s_j)Z_i .
+\]
+Use a path on the real axis starting at zero with successive signed steps $x_1,\ldots,x_k$. Parameterize it by distance $v\in[0,L]$ with $L=\sum_j |x_j|$, write $y(v)$ for its position, $\varepsilon(v)$ for the direction of the current step and $s(v)$ for the corresponding $s_j$. Ignore steps of zero length. Let $x_*=\sum_j x_j$.
+
+Extract the unperturbed phase $e^{ix_*X}$ on the right. The remaining product is the ordered exponential of the insertions
+\begin{equation}\label{rec:insert}
+      \frac{i\varepsilon(v)}{\sqrt N}
+            \sum_i B_i(s(v)) Z_i(y(v)/w)
+\end{equation}
+in increasing order of $v$ from left to right. Here and below the spin evolution is in $H_N(h)$. Indeed $e^{ix(X+V_j)}e^{-ixX}$ has derivative given by right multiplication by $i e^{ixX}V_j e^{-ixX}$. Moving each unperturbed phase to the right conjugates the subsequent insertions by the phase accumulated so far. This gives exactly \eqref{rec:insert} including on the backward steps.
+
+Expand in ordered integrals and average over the Brownian fields. Odd orders vanish. At order $2p$ the Gaussian moment formula pairs the $2p$ positions. A pair $(v,v')$ uses the same site in both insertions, with a factor
+\[
+              -\varepsilon(v)\varepsilon(v')\min(s(v),s(v'))
+\]
+and a normalized sum over the site. All the matrix factors have norm at most one after separating these scalars. For fixed $N$ exchanging expectation and expansion follows from Gaussian exponential moments. After taking expectation the absolute contribution of order $2p$ is at most
+\[
+         \frac{L^{2p}}{(2p)!}(2p-1)!!\,(\max_j s_j)^p ,
+\]
+summable independently of $N$. The same bound with $2L$ works for the second moment below.
+
+Fix a pairing and its positions. In its $p$ independent sums over sites, the fraction of assignments with sites of different pairs within $2r_N$ of one another or near an end is $O_p((1+r_N)/N)$. For every other assignment the spin factors from different pairs can be commuted past each other up to $o(1)$, uniformly at these times, by the local approximations of Section~\ref{rec:sec:projection}. Restore the omitted assignments after bringing the two members of each pair next to one another, retaining their original order within a pair. The sums now factor into a product of spatial averages
+\[
+        \frac1N\sum_i Z_i(y(v)/w)Z_i(y(v')/w).
+\]
+Each can be replaced by its product trace using \eqref{rec:concentrate}, since $r_N$ was chosen to be a strictly sublinear power of $N$. This leaves the scalar
+\[
+         C_N\big((y(v)-y(v'))/w\big),\qquad
+         C_N(t)=\frac1N\sum_i\tau(Z_i(t)Z_i)
+\]
+per pair, up to an error tending uniformly to zero at fixed order, together with $\tau_P(e^{ix_*X})$. Here $C_N$ is real and even.
+
+After these replacements the sum over pairings is symmetric in the positions, so the ordered integral is the integral on the cube divided by $(2p)!$. Integrating the pairs separately and summing the resulting exponential series gives
+\begin{equation}\label{rec:phasewalk}
+ \mathbb E_{B_i}\tau_P\left(\prod_j e^{ix_j(X+V_j)}\right)
+    =\tau_P(e^{ix_*X})\exp\left(-\frac12
+               \sum_{j,k'}\min(s_j,s_{k'})\, A_{jk'}\right)+o(1),
+\end{equation}
+where, writing $a_j=\sum_{l<j}x_l$, the two integrals are oriented,
+\[
+ A_{jk'}=\int_{a_j}^{a_j+x_j}\int_{a_{k'}}^{a_{k'}+x_{k'}}
+                 C_N((u-v)/w)\,\dif v\,\dif u .
+\]
+In particular the pairing calculation has not replaced the spin evolution by an evolution with noise.
+
+For each $j$ the operator $\int_{a_j}^{a_j+x_j} Z_i(u/w)\,\dif u$ tends in $\|\cdot\|_2$ to $x_j Q_i$ in spatial mean of the errors. Use the local comparisons to the line and subtract two integrals starting at zero. Each nonzero endpoint gives a time average of duration tending to infinity, as in the proof of \eqref{rec:jointlaw}. Taking inner products and using spatial ergodicity gives
+\[
+             A_{jk'}\longrightarrow x_j x_{k'} M_\infty .
+\]
+The first factor on the right of \eqref{rec:phasewalk} tends to $\int_{-1/2}^{1/2}e^{ix_* y}\,\dif y$, by the length ratios in that proof. This gives the desired mean of the product.
+
+For the mean squared modulus use the product of two copies, with the adjoint word in the second copy and the same fields in both. Concatenate their ordered expansions, keeping the two unperturbed phases at the far right in their respective copies. A pair joining the two copies now gives a spatial average of $Z_i(t)\otimes Z_i(t')$. Its product trace is zero, so \eqref{rec:concentrate} removes every such pairing up to $o(1)$. The pairings internal to the two copies give the squared modulus of the limiting mean, by the calculation just made. Thus the variance tends to zero.
+
+\subsection{The field law and sharp measurements}
+
+It remains to restore reflection and pass from phases to interval projections. For each fixed finite set of Brownian times, outside the event $\max_{i,j}|B_i(s_j)|>\log N$, only original fields within $C_W w(\log N)/\sqrt N$ of an endpoint can require reflection. Almost surely in the original fields their number is at most $C_W(\sqrt N w\log N+\log^2 N)$ eventually, by the binomial exponential bound and Borel--Cantelli. Multiplying by $2\log N/\sqrt N$ gives an $o(1)$ bound on the change in operator norm of each rescaled Hamiltonian. The omitted Gaussian event has probability tending to zero, so Duhamel's formula restores \eqref{rec:phasewalk} and the variance conclusion for the actual samples.
+
+Fourier inversion and bounded convergence now give convergence in mean square over the changes of fields for smooth compactly supported functions and constants in \eqref{rec:classical}. For completeness, replace general functions one at a time starting on the right. If $g$ is an approximant to $f$ for one slot and $R$ denotes the already approximated factors to its right, Cauchy--Schwarz bounds the squared error by
+\[
+       C\,\tau_P(R^* h(X_N(s_j)) R)
+\]
+whenever $h\ge |f-g|^2$. Take $g$ smooth of compact support and $h$ smooth and constant outside a compact set, with $\|g\|_\infty$ uniformly bounded. The limiting expectation of $h$ can be made arbitrarily small by first truncating the tails and, for interval indicators, restricting the transition regions to arbitrarily small neighborhoods of their endpoints. Each limiting marginal is continuous because it contains the independent uniform variable. The displayed bound can use the preceding smooth result even if $R$ contains repeated times. This proves \eqref{rec:classical}.
+
+The joint probability for consecutive projections $F_1,\ldots,F_k$ is $\tau_P(F_1\cdots F_k F_k\cdots F_1)$, so the classical limit gives the usual joint probability without any extra factor. For the window at $s$, the overlap with the initial uniform interval after a displacement $b$ is $(1-|b|)_+$. Applying this with $b=\sqrt{M_\infty}B(s)$ proves \eqref{rec:overlapbrown} and completes the proof of Theorem~\ref{rec:thm:brownian}.
+
+
+\section{The work distribution after a sudden change of field}\label{rec:work-law}
+
+The repeated readings in Theorem~\ref{rec:thm:brownian} resolve
+the central part of the work distribution when the perturbation and
+the energy width shrink together. To see which changes contribute to
+its variance, we now keep the perturbation strength fixed until after
+the volume limit. We use \eqref{eq:heisenberg} at fixed $W>0$.
+
+Start with the Gibbs state at fixed finite inverse temperature $\beta\ge0$ and zero chemical potential. In each sample measure the original energy $E$, switch at once from $H$ to $H+\lambda V$, and measure the new energy $E'$. Use
+\[
+V=\frac1{\sqrt n}\sum_{j=1}^n a_j (P_j-\rho(P_j)),\qquad
+    P_j=Z_j\ \text{or}\ X_j .
+\]
+Here $a_j$ are independent symmetric signs independent of the disorder. Subtraction only centres the measured difference $D=E'-E$. One can do it in data analysis. No subtraction is needed in the trace or for the transverse spin.
+
+\begin{theorem}[The full distribution of the energy change]\label{rec:thm:work-law}
+For fixed $\lambda$, take $n\to\infty$ first. The conditional law in a typical field and sign sample tends weakly to $\mu_\lambda$ with
+\begin{equation}\label{work:1}
+\boxed{\ \log\int e^{-itx}\,d\mu_\lambda(x)
+      =\lambda^2\int \frac{e^{-it\omega}-1+it\omega}{\omega^2}\,dS_P(\omega)\ } .
+\end{equation}
+The value at zero of the integrand is $-t^2/2$. Here $S_P$ is the disorder-averaged bulk spectrum of the connected local Pauli spin, with positive frequency for an upward energy change.
+\end{theorem}
+
+Equation \eqref{work:1} follows by summing the two measurements to get $\rho(e^{itH}e^{-it(H+\lambda V)})$, then using \eqref{therme:1} with $y=1$. Negative times follow by conjugation. No small-$\lambda$ expansion remains in \eqref{work:1}.
+
+In particular the laws form a convolution semigroup with parameter $\lambda^2$. The variance is $\lambda^2 S_P(\mathbb R)$. An atom of mass $m_P$ at zero contributes an independent Gaussian of variance $\lambda^2 m_P$. The other contribution is the centred, infinitely divisible law with L\'evy measure $\lambda^2\,1_{\omega\ne0}dS_P(\omega)/\omega^2$. One can see this directly by truncating to $|\omega|\ge\varepsilon$, using a centred compound Poisson law and passing in second mean as $\varepsilon\downarrow0$.
+
+\paragraph{What the central width measures.}
+
+As $\lambda\downarrow0$,
+\begin{equation}\label{work:2}
+D/\lambda\ \Rightarrow\ N(0,m_P),\qquad
+        \lambda^{-2}x^2\,d\mu_\lambda(x)\ \Rightarrow\ dS_P(x).
+\end{equation}
+A zero variance denotes a point. The first assertion follows from \eqref{work:1} by bounded convergence. For the second, differentiate the characteristic function twice at each fixed time. The negative second derivative of the logarithm divided by $\lambda^2$ is the transform of $S_P$ and the square of the first derivative contributes $O_t(\lambda^2)$ after division. The masses also converge. Thus rare energy changes outside the central peak can carry a fixed fraction of the second moment. Fitting the variance alone would miss the test for a static spin.
+
+At infinite temperature $m_Z$ is precisely the memory $M_\infty$ in \eqref{mem:target}. For the static sign perturbation let $\tau_P$ be the first time the absolute amplitude in \eqref{work:1} for spin $P$ reaches $1/e$, setting it to infinity if it never does. Then
+\begin{equation}\label{work:3}
+\lim_{\lambda\downarrow0}\lambda\tau_Z=
+    \begin{cases}\sqrt{2/m_Z},&m_Z>0,\\+\infty,&m_Z=0.\end{cases}
+\end{equation}
+This follows by uniform convergence of the rescaled characteristic functions on compact sets. It allows a nonmonotone finite-strength curve. In the original Heisenberg chain at sufficiently large fixed $W$, even without knowing $m_Z$ one has
+\[
+\sqrt2/\lambda\le \tau_Z\le C_W\lambda^{-2/(2-\zeta(W))}.
+\]
+Indeed the exponent of the modulus is $-\lambda^2 t^2 M(t)/2$, so use $M(t)\le1$ and \eqref{main:memory}. This estimate cannot separate a positive memory from very slow decay. The field reversal of Theorem~\ref{th:mr-echo} removes this ambiguity for an interaction test.
+
+\paragraph{A transverse change gives a different line.}
+
+The transverse atom vanishes for every fixed $W>0$ by the window bound of Theorem~\ref{th:tr-window}. For sufficiently large fixed $W$ there is a bounded continuous density by Theorem~\ref{th:tr-density}, denoted by $f_X$. Then
+\begin{equation}\label{work:4}
+\frac{D_X}{\lambda^2}\ \Rightarrow\
+        {\rm Cauchy}\left(-A_X,\pi f_X(0)\right),\qquad
+     A_X=\int_{(0,\infty)}\frac{1-e^{-\beta\omega}}{\omega}\,dS_X(\omega).
+\end{equation}
+The parameters are location and scale. Detailed balance gives $dS_X(-\omega)=e^{-\beta\omega}dS_X(\omega)$ at positive frequencies. In the real part of \eqref{work:1} with $t=u/\lambda^2$, substitute $\omega=\lambda^2 v$ and use $\int_{\mathbb R}(1-\cos(uv))v^{-2}dv=\pi|u|$. In the imaginary part the linear term contributes $iu A_X$ on pairing opposite frequencies. The remaining integral vanishes by dominated convergence using $\lambda^2|\sin(u\omega/\lambda^2)|\le|u|\omega$. The negative shift in \eqref{work:4} is consistent with zero mean before taking this limit. The rescaled laws lack uniform integrability.
+
+There are no cross terms between the two charges of $X=S^++S^-$. At zero frequency their densities agree, so Theorem~\ref{th:tr-temperature} gives
+\[
+f_X(0)=\frac{1+O(W^{-c})}{2W},\qquad
+     \lim_{\lambda\downarrow0}\lambda^2\tau_X=\frac1{\pi f_X(0)} .
+\]
+At infinite temperature $A_X=0$. The limit \eqref{work:4} also holds starting from a typical individual eigenstate as in Theorem~\ref{rec:thm:signs} with a typical independent sign pattern in the indicated order of limits.
+
+At zero chemical potential, for a joint change $\lambda V_Z+\sqrt\lambda V_X$, using even the \textbf{same} signs, $D/\lambda$ tends to the convolution of the Gaussian in \eqref{work:2} for $Z$ and the Cauchy law in \eqref{work:4}. Indeed the two covariance terms add because the original state is rotation invariant about $Z$. The two spin operators do not have to commute. This gives a single distribution in which continuous response and permanent memory affect distinct parts of the characteristic exponent.
+
+\subsection{A transverse field in a single initial level}\label{rec:work-state}
+
+Choose any fixed finite Gibbs parameters $(\beta,\xi)$ for $H$ and the count $Q$, any $W>0$, and an energy and count eigenbasis of a box of length $n$. Use the transverse field
+\[
+V=n^{-1/2}\sum_i a_i X_i
+\]
+with independent signs of equal probabilities.
+
+\begin{theorem}[Typical transverse pulse in one eigenvector]\label{rec:thm:signs}
+For any fixed $\lambda,t$ and bounded real measurable waveform $y$, the amplitude
+\begin{equation}\label{works:1}
+\langle b|\mathcal T e^{-i\lambda\int_0^t y(s)V(s)ds}|b\rangle
+\end{equation}
+has the same limit as in Theorem~\ref{th:thermal-echo}, with $C(s)=\mathbb E_h\,\rho_h(X_0(s)X_0)$ on the line. Convergence is in probability over signs for typical individual eigenvectors $b$. More precisely, fix tolerances $\epsilon,\delta>0$. Except on a set of fields of probability $C e^{-cn}$, the Gibbs mass of all vectors of the chosen basis for which \eqref{works:1} misses the limit by more than $\epsilon$ with sign probability greater than $\delta$ is at most $C e^{-cn}$. The field event works for any such basis. The constants can depend on the tolerances, parameters and experiment.
+\end{theorem}
+
+This conclusion also works with a uniform eigenvector from any of the matched windows of Section~\ref{sec:gs-memory} of Gibbs mass at least $e^{-o(n)}$ and weight ratios at most $e^{o(n)}$. For $y=1$, \eqref{works:1} is the characteristic function with convention $e^{-itD}$ for the energy difference upon switching on $\lambda V$, starting from the energy of $b$. In particular at $\xi=0$ the work laws of Section~\ref{rec:work-law} for $X$ apply. The limits take volume first, followed by weak perturbation. This applies at half filling in a central energy window. It requires no assumption of thermalization of individual eigenstates.
+
+\paragraph{Two spatial tests.}
+
+For a fixed time list in a bounded interval, the following estimates hold in the vector norm of $b$, to any fixed accuracy outside exponentially small Gibbs weight and field probability as above.
+\begin{equation}\label{works:2}
+\begin{aligned}
+     &\left\|\left(\frac1n\sum_i X_i(s)X_i(u)- C(s-u)\right)b\right\|
+                                                       \longrightarrow0,\\
+     &F_b=n^{-2}\sum_{i,j}|\langle b|X_iX_j|b\rangle|^2
+                                                       \longrightarrow0 .
+ \end{aligned}
+\end{equation}
+For the first, restrict the evolutions to fixed radius with uniformly small error. Apply \eqref{tra:3} to the Gibbs density conditioned on any offending subset of the eigenbasis. Its relative entropy is minus the logarithm of its Gibbs weight. The Gibbs mean itself converges with exponential concentration as there. A time grid suffices because all the onsite evolutions are uniformly Lipschitz in norm. For the second use Theorem~\ref{th:tr-entropy}, since $b$ has definite count. For $i\ne j$ only the two opposite-charge terms occur and the diagonal terms cost $1/n$.
+
+The significance of the second estimate can be seen using a copy with conjugated matrix entries. For
+\[
+K_n(s,u)=\frac1n\sum_i X_i(s)\otimes\overline{X_i(u)}
+\]
+one has the identity
+\[
+\|K_n(s,u)(b\otimes\bar b)\|^2=F_b .
+\]
+Both expectation values in the norm square use equal times within their own copy. They are independent of those times in the eigenvector. The suppression holds for \textbf{all} $s,u$, with no decay assumption about an individual dynamical correlation.
+
+\paragraph{Typical signs.}
+
+For any fixed word $V(s_1)\cdots V(s_k)$ its expectation in $b$ converges in second mean over signs to the Wick sum with covariance $C(s_i-s_j)$ in the given order. Here are the two required moments.
+
+\begin{enumerate}
+\item Average the expectation over signs. Odd multiplicities vanish. Any contribution with fewer than $k/2$ different sites costs $O_k(n^{-1})$ when $k$ is even, by counting and boundedness. At leading order each site occurs twice. For each pairing reorder factors from distinct sites so that the two partners are consecutive, preserving their internal order. This costs $O_{k,t}(1/n)$ after summation because each interchange has a norm bound $C_t e^{-c|i-j|}$ by finite propagation. Now allow equal site assignments to distinct pairs at the same order of error. The result is the expectation of a product of the first spatial means in \eqref{works:2}. Apply \eqref{works:2} from the right, with all earlier factors bounded. This gives the Wick sum.
+\item For the absolute square of the expectation use $b\otimes\bar b$ with the \textbf{same} signs. Pairs contained in one copy give exactly the two separate Wick sums in the limit. If a pair joins the copies, move it to the right before performing the spatial sums, with the same commutator cost for different sites. The final factor is $K_n(s,u)$. Its norm on the vector is $\sqrt{F_b}$, and all earlier averages have norm at most one. Thus the variance vanishes.
+\end{enumerate}
+
+These estimates are uniform for bounded time arguments of each fixed word. In the ordered exponential truncate as in the proof of Theorem~\ref{th:thermal-echo}. The second mean over signs of the remainder is controlled by the first sign calculation on the word of length $2m$ in the squared vector norm, followed by the simplex integral. The limiting root mean square is bounded by $(|\lambda|\|y\|_1)^m\sqrt{(2m-1)!!}/m!$. First choose $m$ large at the desired tolerances, then make the finitely many errors in \eqref{works:2} sufficiently small. Chebyshev's inequality proves the stated quantifiers. For the weak convergence of the work distributions one can use a finite grid of characteristic functions on each compact interval, since their random Lipschitz constants are bounded by $|\lambda|\,\|V b\|$ with squared sign mean $\lambda^2$.
+
+For a longitudinal perturbation the cross-copy factor need not be small. The same proof applied without that factor establishes the amplitude \textbf{averaged} over signs in a typical eigenstate if one uses the centred longitudinal terms. It does not establish concentration about that amplitude. A longitudinal record of the eigenstate itself could produce a random phase of order one.
+
+\section{Resolving individual levels}\label{rec:sec:rank}
+
+There are two ways to compare levels in the neighboring samples. One can sort both spectra and compare the energies with the same rank. Or one can prepare an exact eigenstate, change the fields and measure which level the state occupies. The latter measurement uses the squared overlaps of individual eigenvectors. We show that the two comparisons can have different answers even when the field change goes to zero.
+
+Brownian changes of disorder have been used to study the motion and repulsion of eigenvalues \cite{SerbynMoore,Monthus}. In particular the matrix $N^{-1}\sum_i |(Z_i)_{ab}|^2$ in the window test also appears in \cite{Monthus}, where neighboring and diagonal entries are of interest. The energy difference in two projective measurements is the work of a sudden quench \cite{Arrais}. We follow the rank selected by such measurements, on a scale containing many levels. No hypothesis about the distribution of neighboring spacings or individual matrix elements is needed.
+
+Order the eigenvalues $e_1(s),e_2(s),\ldots$ increasingly in the chosen sector, using $s=0$ for the original sample in \eqref{rec:walk}. Put
+\[
+     C_s(x)=\#\{a:e_a(s)\le E+w x\},\qquad w=2d .
+\]
+One unit of the rescaled energy is the width of the original window, containing $D$ levels. In the second comparison measure the initial rank $A_0$ in the uniform mixture on this window. At successive $0<s_1<\cdots<s_k$, measure the exact rank $A_j$ in the sample at $s_j$, without evolution in between. For fixed samples these ranks form a Markov chain with transition probabilities
+\begin{equation}\label{rec:rankstep}
+    \Pr(A_j=b\mid A_{j-1}=a)
+     =|\langle\psi_b(s_j),\psi_a(s_{j-1})\rangle|^2,
+                    \qquad s_0=0 .
+\end{equation}
+The spectra are almost surely simple at the finitely many parameters in question. Indeed the discriminant is a polynomial in the fields and is nonzero for a choice of widely separated field scales, by comparison with the diagonal matrix. The fields have a joint density at each parameter.
+
+\begin{theorem}[Two comparisons of exact levels]\label{rec:thm:rank}
+In the setting of Theorem~\ref{rec:thm:brownian}, for almost every original sample, the following limits hold in probability over the changes of fields.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each fixed $s$ and $K<\infty$,
+\begin{equation}\label{rec:rankrigid}
+ \sup_{|x|\le K}\left|\frac{C_s(x)-C_0(0)}{D}-x\right|
+       \longrightarrow0,\qquad
+ \max_{a:\, |e_a(0)-E|\le Kw}
+     \frac{|e_a(s)-e_a(0)|}{w}\longrightarrow0 .
+\end{equation}
+\item Under the measurement probabilities \eqref{rec:rankstep},
+\begin{equation}\label{rec:ranklimit}
+ \left(\frac{A_0-C_0(0)}D,\ 
+             \left(\frac{A_j-A_0}D\right)_{j=1}^k\right)
+      \ \Longrightarrow\
+       \left(Y,\left(\sqrt{M_\infty}\, B(s_j)\right)_{j=1}^k\right)
+\end{equation}
+with $Y,B$ as in \eqref{rec:classical}. If instead one fixes the initial eigenstate and averages over the changes of fields, the law of the increments alone has this same Brownian limit for a fraction tending to one of the initial levels. More precisely, the distance of the conditional law to that limit in any metric for weak convergence tends to zero in probability for a uniform initial level.
+\end{enumerate}
+For the change of a single field in Theorem~\ref{rec:thm:window}, \eqref{rec:rankrigid} holds almost surely, uniformly over sites and signs. For a fixed site $i$, under the two measurements the law of $\sgn(s_i)(A_1-A_0)/D$ converges to the trace law of $Q_i$. For a uniformly chosen site the limit is the disorder mean of this law.
+\end{theorem}
+
+In particular, in the collective experiment at any fixed $s>0$, the probability of moving by more than $D$ ranks tends to
+\[
+             \Pr\{\sqrt{sM_\infty}\,|G|>1\}.
+\]
+It is positive exactly when the spin keeps a record. In that case the probability of moving by at most $o(D)$ ranks tends to zero. If the spin forgets, the displacement is $o(D)$ in probability, which still permits exponentially many intervening levels. The statement about the ordered energies alone in \eqref{rec:rankrigid} holds in either case. These scales are much coarser than one level spacing.
+
+\subsection{Counting the levels that cross a threshold}
+
+We first prove \eqref{rec:rankrigid}. Use rescaled initial and final energy coordinates $z=(e-E)/w$ and $z'=(e'-E)/w$. Give each pair of levels mass $|\langle\psi'_b,\psi_a\rangle|^2/D$, now over the whole sector. Both marginals count levels in units of $D$. On every fixed bounded interval of $z$ the joint measure in $(z,z'-z)$ converges weakly to
+\begin{equation}\label{rec:flat}
+                   \dif z\,\gamma(\dif q)
+\end{equation}
+where $\gamma$ is centered. For the collective change, $\gamma$ is Gaussian of variance $s M_\infty$, allowing a point mass when the variance vanishes. Indeed, condition the original level to belong to any subinterval of fixed positive rescaled length $l$. Its mass tends to $l$ by the density estimate in Section~\ref{rec:sec:work}, which applies on any bounded enlargement. Use Theorem~\ref{rec:thm:brownian} there with width $l w$ and parameter $s/l^2$, then return to the original units. The constant multiplier of the width only changes the fixed constants in the proof. This gives the two-reading law in probability over the field changes. Only the initial sample is used for the local estimates.
+
+For one changed field, a subsequential version of \eqref{rec:flat} with some centered $\gamma$ suffices. Allow any sequence of sites and signs. In the \emph{unrestricted} product trace of each box, the work $z'-z$ in two energy measurements has mean zero and second moment one, by the trace of $\pm Z_i$ and its square. Thus every subsequence has a further one with a centered weak limit $\gamma$. For every real $x$ its characteristic function before the limit is the trace of
+\[
+                e^{ix(H_N\pm w Z_i)/w} e^{-ixH_N/w}.
+\]
+This unitary can be approximated up to $o(1)$ in norm on an interval of $o(N)$ sites, uniformly in $i$. Use the differential equation in Section~\ref{rec:sec:work}. For a site near an end truncate its neighborhood at the physical end, since no bond has to be cut there. The locality argument of Section~\ref{rec:sec:projection} then uses just the other cut. The normalized trace of this same unitary starting in any fixed subinterval, with or without the count restriction, differs by $o(1)$ from the unrestricted trace. Conditioning and subdividing as before proves \eqref{rec:flat} on the further subsequence. This proof of centering needs no estimate on the rate of time averaging at moving sites.
+
+For fixed $x$, subtract the mass crossing $x$ upwards from that crossing downwards. The difference is $(C_s(x)-C_0(x))/D$. Contributions starting at $|z-x|>R$ have total mass $O(1/R)+o(1)$ for $R>1$, in expectation on a set of field changes of probability tending to one in the collective case. To verify this, for a given initial level $a$ the conditional second moment of the displacement is
+\[
+           \langle\psi_a, ((H'-H_N)/w)^2\psi_a\rangle.
+\]
+It is one in the local case and has mean $s$ for the collective change without reflection. With reflection restrict to the good Gaussian event in the proof of Theorem~\ref{rec:thm:brownian}, on which the correction has norm $o(1)$ in these units. The mean restricted to this event is at most $2s+o(1)$, and we discard its complement in probability. Each initial unit interval has mass $O(1)$ out to a physical distance $\sqrt N$ by \eqref{shell:volume}. Sum the inverse squares of the distances on these intervals. Farther out use the total mass $O(\sqrt N/w)$ in the sector, by \eqref{shell:volume} and the central binomial bound. Its contribution is $O(w/\sqrt N)$.
+
+The two crossing events have boundary of zero mass in \eqref{rec:flat}. Letting $R$ grow, their limiting difference is $-\int q\,\gamma(\dif q)=0$. This proves the claim about counts pointwise, including for arbitrary sequences of sites by the subsequence argument. Use a finite grid and monotonicity for uniformity on compact intervals. Applying the count estimate at $s$ and at zero on a slightly larger compact interval and inverting the two inequalities gives the assertion about equal ranks. Consequently a tight pair of rescaled energy readings has rank difference divided by $D$ equal to $z'-z+o(1)$ in probability. This proves the local assertions using \eqref{rec:jointlaw}.
+
+\subsection{A fresh change of fields after an exact measurement}
+
+Measuring an exact level at an intermediate step can destroy coherence inside an interval. Thus \eqref{rec:classical} for a fixed number of interval projections does not by itself give \eqref{rec:ranklimit}. We prove a conditional estimate for the next change of fields. In the following argument the letter $H$ denotes the current Hamiltonian, $H'$ the next one, and $v$ the increment of the parameter $s$. Given the entire past of the fields, the change has the form \eqref{rec:walk} started at the current fields with fresh Gaussians of variance $v$. In the unfolded coordinates some of the increments may have to be negated, which preserves their joint conditional law.
+
+For real $x$ write
+\[
+         U(x)=e^{ixH'/w}e^{-ixH/w},\qquad
+         K(x)=\mathbb E_{\rm next}U(x),\qquad
+         \kappa(x)=e^{-v x^2 M_\infty/2}.
+\]
+We also need the two-copy operator $K(x,y)=\mathbb E_{\rm next}(U(x)\otimes U(y))$ using the same changes in the two copies. For one or two copies respectively use $\sigma$ for the unrestricted product trace. For every fixed $C$, uniformly over states $\rho$ dominated by $N^C\sigma$ on positive matrices, we have
+\begin{equation}\label{rec:fresh}
+ \begin{split}
+   \|K(x)-\kappa(x)\one\|_{2,\rho}&\longrightarrow0,\\
+   \|K(x,y)-\kappa(x)\kappa(y)\one\|_{2,\rho}&\longrightarrow0,\qquad
+                 \|F\|_{2,\rho}^2=\rho(F^*F).
+ \end{split}
+\end{equation}
+Here no commutation condition on $\rho$ is needed. These limits hold almost surely in the original fields and past changes, for each of the finitely many steps. We may use one event for all real arguments because the locality estimates below hold on all fixed compact parameter sets.
+
+To see this, first verify the input estimates at the current sample, which may vary with $N$. For each $N$ the current fields are independent uniform variables. The failure probabilities for the norm approximations to local operators and for the count of fields near the endpoints are summable, as before. For the scalar in the phase calculation we need
+\begin{equation}\label{rec:scalar}
+ \frac1N\sum_i \tau\left(\left(\int_0^x Z_i(u/w)\,\dif u\right)^2\right)
+                   \longrightarrow x^2 M_\infty
+\end{equation}
+at the current sample. On replacing the spins by evolutions on their neighborhoods of radius $r_N$, the scalar summands become bounded functions of independent fields on disjoint neighborhoods. The error in the mean of the sum divided by $N$ tends to zero and the replacement is valid almost surely, by the summable locality bound. The expectations tend to the claimed limit by comparison to the line and the mean ergodic theorem. For fluctuations, use the same residue classes as in \eqref{rec:concentrate}, now on the probability space of the fields. The probability of a fixed positive deviation for the local sum is at most $C_x(1+r_N)e^{-c N/(1+r_N)}$, with $c$ also depending on the deviation. This is summable. Equicontinuity extends the assertion from rational to real $x$. No rate of convergence to the infinite-time record was used.
+
+Apply the expansion of Section~\ref{rec:sec:brownian} to $U(x)$, or to $U(x)\otimes U(y)$. There is no unperturbed phase left on the right. After pairing, the errors from coincident neighborhoods and from truncating supports are small in operator norm at each fixed order. The products of spatial averages converge to the products of their traces in $\|\cdot\|_{2,\rho}$, uniformly over the indicated states by \eqref{rec:concentrate}, starting the replacement at the right. Each pair between the copies gives zero in this limit. For the other pairs the oriented integrals are given by \eqref{rec:scalar}. The factorial estimates used for \eqref{rec:phasewalk} bound the tails even in operator norm after Gaussian averaging. Restoring reflection as before proves \eqref{rec:fresh}.
+
+\subsection{The conditional laws of the exact readings}
+
+For a single step, the characteristic function of the change in energy divided by $w$, starting at level $a$ and averaging also over the next fields, is $\langle\psi_a,K(x)\psi_a\rangle$. In two independent measurements with the fields shared, starting from $a,b$, it is the corresponding diagonal entry of $K(x,y)$. Thus \eqref{rec:fresh} gives convergence in mean absolute error of these entries to their scalar limits under \emph{any} level weights bounded by $1/D$ or pair weights bounded by $1/D^2$, respectively. Indeed the weighted sum of squared diagonal errors is bounded by the corresponding squared norm in \eqref{rec:fresh}. The weight bounds give its domination condition because $2^N/D$ is at most polynomial.
+
+Conditional on the fields, each matrix in \eqref{rec:rankstep} is doubly stochastic. Thus the largest weight of a level never exceeds $1/D$ starting with the uniform window, and for two independent histories it never exceeds $1/D^2$. Consider the joint characteristic function of the initial rescaled energy and the successive rescaled energy increments. Average the last increment over its fields and measurement. Given the past one can replace its conditional characteristic function by $\kappa(x)$, since all earlier phases have modulus one and the mean absolute error just estimated tends to zero. Integrate the bounded errors over the past and repeat backwards. Almost sure validity for the original sample follows by Fubini. This proves convergence of the mean of the characteristic function to the product for the uniform initial position and independent Gaussian increments of variances $(s_j-s_{j-1})M_\infty$.
+
+For the variance over field changes, use the two histories, with phases of opposite signs. The second line of \eqref{rec:fresh} gives the squared modulus of the limiting mean by the same backwards argument. This proves convergence in probability of the characteristic functions. For the assertion starting at a fixed initial eigenstate and averaging over changes, omit the initial phase. The same one-copy argument bounds the mean \emph{absolute} error over uniform initial levels, since after the triangle inequality each error is averaged with the same evolving weights. This gives convergence in probability over the initial level.
+
+In both cases this implies weak convergence in probability. For example, convergence in bounded mean of the characteristic functions at each argument gives convergence in probability of integrals of smooth compactly supported tests by Fourier inversion. Take a countable determining family including cutoffs increasing to one. This also supplies tightness, since the limit is a probability measure. Finally use \eqref{rec:rankrigid} at all the finitely many samples. On bounded rescaled energy intervals the errors in converting to ranks are uniform, and outside them the probabilities can be made arbitrarily small. For the fixed initial level assertion integrate this last error over field changes and uniform initial levels before using Markov's inequality. This proves \eqref{rec:ranklimit} and Theorem~\ref{rec:thm:rank}.
+
+\section{Two readings from the same eigenstate}\label{rec:repeat}
+
+The rank measurements above select a new level at each change of the fields. Instead prepare two copies of the \emph{same} initial eigenstate. Change the fields by the same amounts in the two copies and measure the two new energies independently. The difference of the readings detects how much of a polarization pattern is lost on passing from the best basis in the window to the exact eigenbasis.
+
+Use $P,D,d$ as in Theorem~\ref{rec:thm:window}, with or without the count restriction. In this section the size $w$ of the change need no longer be $2d$. Require $w\to0$, $w\ge c N^{-b}$ with $0<a,b<1$ at any fixed $W>0$, or any prescribed $a,b>0$ at sufficiently large fixed $W$. Choose the center and all bases before drawing independent symmetric signs or standard real Gaussian variables $\xi_i$. Write
+\[
+ V_\xi=N^{-1/2}\sum_i\xi_i Z_i,\qquad
+ U_\xi(x)=e^{ixH_N/w}e^{-ix(H_N/w+V_\xi)},\qquad
+ \|A\|_{2,P}^2=\tau_P(A^*A).
+\]
+Thus the new Hamiltonian is $H_N+wV_\xi$ and the physical duration is $x/w$. Write $m=M_\infty$. In any basis $(v_\ell)$ of the window attaining the limit $m$ in \eqref{rec:tests}, define
+\[
+ q_{\ell i}=\langle v_\ell,Z_i v_\ell\rangle,\quad
+ R_i=\sum_\ell q_{\ell i}|v_\ell\rangle\langle v_\ell|,\quad
+ R_\xi=N^{-1/2}\sum_i\xi_i R_i .
+\]
+Extend $R_i$ by zero outside the window.
+
+\begin{theorem}[Relative evolution in one basis]\label{rec:thm:relative}
+Almost surely in the original fields, for every fixed $K$,
+\begin{equation}\label{rec:unitary}
+ \E_\xi\sup_{|x|\le K}\|U_\xi(x)-e^{-ixR_\xi}\|_{2,P}^2\longrightarrow0 .
+\end{equation}
+The comparison also holds for a fixed number of factors and their adjoints, with any dependence between the profiles having these marginal laws. For Gaussian profiles one may fold the new fields as in \eqref{rec:walk} while keeping $R_\xi$ unchanged.
+\end{theorem}
+
+\begin{proof}
+For $t\ne0$ put $A_i(t)=t^{-1}\int_0^t Z_i(s)\,\dif s$. We claim that for each fixed nonzero $x$,
+\begin{equation}\label{rec:prim-distance}
+       N^{-1}\sum_i\|A_i(x/w)-R_i\|_{2,P}^2\longrightarrow0 .
+\end{equation}
+For fixed $L>0$ use $\|P(A_i(L)-Z_i)P\|\le 2dL$ and $\tau_P(Z_iR_i)=\tau_P(R_i^2)$. The local comparison of Section~\ref{rec:sec:projection} and spatial ergodicity give
+\[
+ \lim_N N^{-1}\sum_i\|A_i(L)-R_i\|_{2,P}^2=M(L)-m,
+\]
+where $M(L)$ is the mean squared time average on the line. The squared distance between $A_i(L)$ and $A_i(x/w)$ has the same limit in this spatial mean. Indeed take the intermediate exponent in Section~\ref{rec:sec:projection} larger than $\max(a,b)$, still below one in the first regime. Up to $K/w$ both box and line averages are approximated on the same sublinear intervals, apart from $o(N)$ end sites. Pass there from $\tau_P$ to the trace and restore the line. For $|x/w|\ge T_0$ the upper limit of the spatial mean of the line error in replacing $A_i(x/w)$ by $Q_i$ is bounded by
+$\E\sup_{|t|\ge T_0}\|A_0(t)-Q_0\|_2$ by ergodicity. This tends to zero by the mean ergodic theorem and bounded convergence. Orthogonal projection gives $\E\|A_0(L)-Q_0\|_2^2=M(L)-m$. The triangle inequality followed by $L\to\infty$ proves \eqref{rec:prim-distance}.
+
+Write $V_\xi(t)=e^{itH_N}V_\xi e^{-itH_N}$ and $B(x)=\int_0^x(V_\xi(s/w)-R_\xi)\,\dif s$. Independence and \eqref{rec:prim-distance} give $\E_\xi\|B(x)\|_{2,P}^2\to0$. The same conclusion holds with the supremum over $[-K,K]$ inside the expectation. Indeed $\E_\xi\int_{-K}^K\|B'(s)\|_{2,P}^2\,\dif s\le8K$. Use a fixed grid, then Cauchy--Schwarz between its points and let the mesh decrease.
+
+For the left factor in the comparison we need
+\[
+                  \sup_{|x|\le K}\E_\xi\|U_\xi'(x)\|_{2,P}^2\le C_K.
+\]
+Expand $U_\xi^*V_\xi(x/w)^2U_\xi$ in the two ordered series. At total order $k$ the sum of the simplex volumes is $(2|x|)^k/k!$ and there are two more insertions at time $x/w$. Odd orders vanish. For even $k$ the normalized site sum of the absolute scalar moments is at most $(k+1)!!$ by Gaussian pairing, also for signs by domination of their even moments. Each spin word has norm at most one. These bounds are summable for every $K$, and at fixed $N$ Gaussian exponential integrability justifies averaging the series.
+
+Set $T(x)=e^{-ixR_\xi}$ and $f(x)=\tau_P(U_\xi(x)^*T(x))$. Integration by parts gives
+\[
+ \frac{f(x)-1}{i}=\tau_P(U_\xi(x)^*B(x)T(x))
+    -\int_0^x\tau_P(U_\xi'^*BT+U_\xi^*BT')\,\dif s .
+\]
+The boundary term is bounded by $\|B(x)\|_{2,P}$. Right multiplication by $T$ preserves the norm, and $T'$ commutes with $P$. Move $T'$ cyclically to the left to bound the integrand by $(\|U_\xi'\|_{2,P}+\|R_\xi\|_{2,P})\|B\|_{2,P}$. Cauchy--Schwarz and $\E_\xi\|R_\xi\|_{2,P}^2\le1$ prove the assertion since the squared error is $2-2\Re f$. The adjoint comparison follows by multiplying by unitaries on the left and by $T^*$ on the right. For products replace the factors starting at the right.
+
+In the Gaussian case the folded generator differs in norm by at most
+\[
+ \frac{2}{\sqrt N}\sum_i|\xi_i|\one_{\{1-|h_i|\le 2w|\xi_i|/(W\sqrt N)\}} .
+\]
+Almost surely the fraction of fields within distance $r$ of the endpoints is eventually at most $Cr+C\log N/N$ simultaneously in $r$. Apply the binomial exponential bound on dyadic radii down to $1/N$ and use monotonicity. Integrating the fraction against one Gaussian absolute value gives conditional mean $O(w+\log N/\sqrt N)$. Duhamel's formula and the bounded distance between unitaries give the folded assertion.
+\end{proof}
+
+For exact levels $b'$ in the window put
+\[
+ d_N^{\rm ex}=\frac1{ND}\sum_{i,b'}|\langle b'|Z_i|b'\rangle|^2,\quad
+ C_N(x)=|\tau_P(U_\xi(x))|^2,\quad
+ A_N(x)=\frac1D\sum_{b'}|\langle b'|U_\xi(x)|b'\rangle|^2 .
+\]
+Here $C_N$ averages coherently before squaring. The other quantity is both a mean return probability and the characteristic function of the difference of the two independent energy readings divided by $w$, since the unperturbed phase cancels.
+
+\begin{corollary}[Memory visible on the exact diagonal]\label{rec:cor:repeat}
+For almost every original sample, in probability over one field change and uniformly on compact $x$ intervals,
+\begin{equation}\label{rec:copies}
+ C_N(x)=e^{-m x^2}+o(1),\qquad
+ A_N(x)=\int_0^2 e^{-x^2 h}\,\dif\nu_N(h)+o(1).
+\end{equation}
+Choose $b'$ uniformly and, given $b'$, draw $\ell,\ell'$ independently with probabilities $|\langle b'|v_\ell\rangle|^2$. Then $\nu_N$ is the law of $h=\|q_\ell-q_{\ell'}\|^2/(2N)$ and $\int h\,\dif\nu_N=m-d_N^{\rm ex}+o(1)$. In particular for any one fixed $x\ne0$,
+\[
+ \frac{1-e^{-2x^2}}2(m-d_N^{\rm ex})-o(1)\le1-A_N(x)
+       \le x^2(m-d_N^{\rm ex})+o(1).
+\]
+Thus $A_N(x)\to1$ in probability precisely when $d_N^{\rm ex}\to m$.
+\end{corollary}
+
+\begin{proof}
+Both draws are marginally uniform. Their squared lengths divided by $N$ converge in probability to $m$ by the counting argument in Corollary~\ref{rec:cor:count}. Conditional mean coordinates are the exact-basis diagonal entries of $R_i$. Since
+\[
+ \frac1N\sum_i\|PZ_iP-R_i\|_{2,P}^2
+     =V_N-\frac1N\sum_i\tau_P(R_i^2)=o(1),
+\]
+the normalized overlap has mean $d_N^{\rm ex}+o(1)$. Its second moment is
+\[
+ \E_{\ell,\ell'}\big[(q_\ell\cdot q_{\ell'}/N)^2\big]
+ =\frac1{N^2D}\sum_{i,j,b'}|\langle b'|Z_iPZ_j|b'\rangle|^2+o(1),
+\]
+where the expectation uses the two draws with a common initial level.
+Indeed the conditional second moments use $R_iR_j$ and both contractions may be replaced in the normalized Hilbert--Schmidt norm on the window.
+
+By \eqref{rec:unitary} we can use $T(x)$ in both experiments. This makes $A_N$ the average of $e^{-ix\xi\cdot(q_\ell-q_{\ell'})/\sqrt N}$ over the prescribed pairs. For $C_N$ the two indices are independent uniform draws. Gaussian averaging gives $e^{-x^2h}$, and the product of cosines for signs gives the same answer up to $O_K(N^{-1})$ by the fourth-order remainder in $\log\cos$.
+
+To see concentration for one change, let $G$ be the second moment matrix of a uniform $q_\ell$. Then $\Tr G\le N$ and $\|G\|\le C\log N$. For a real unit vector $c$, Jensen's inequality bounds $c^tGc$ by $\tau_P((\sum_i c_i Z_i)^2)$. The product trace has sub-Gaussian tails by $\prod_i\cosh(sc_i)\le e^{s^2/2}$, and conditioning costs at most $2^N/D$, polynomial by \eqref{shell:volume}. Integrating the tail above $C\sqrt{\log N}$ proves the bound. Thus for independent uniform indices the squared normalized overlap has mean $\Tr(G^2)/N^2=o(1)$. For $C_N$ this implies $h\to m$. For either second moment take two independent pairs with the required within-pair law. All four cross overlaps vanish in mean absolute value, so averaging the phase difference factorizes up to $o(1)$ by the same Gaussian or cosine calculation. This proves vanishing variance. A fixed grid gives compact uniformity because the expected Lipschitz constant of the substituted average is at most two. The last bounds follow by the chord and tangent inequalities for $1-e^{-x^2 h}$ on $[0,2]$.
+\end{proof}
+
+Along any subsequence where $\nu_N$ converges, the energy difference has a limiting mixture of centered Gaussians of variances $2h$. Its Laplace transform in \eqref{rec:copies} fixes the mixing law independently of the maximizing bases along that subsequence. Neither convergence of the mixing laws nor equality of the two polarizations is needed. In particular the test does not settle whether $m>0$.
+
+\section{Information in the thermal records}\label{rec:gibbs}
+
+Return to the infinite chain \eqref{eq:heisenberg} with independent continuous uniform fields at fixed $W>0$, finite $\beta\ge0$ and finite $\mu$ as in Section~\ref{sec:gibbs-cut}. Define $Q_i$ by time projection in the sample Gibbs Hilbert space and put $m_\rho=\E\rho((Q_0-\rho(Z_0))^2)$. Corollary~\ref{cor:thermal-record} gives a sufficient transport condition for $m_\rho>0$. We can quantify the information represented by this number without assuming tight transfer.
+
+\begin{theorem}[Entropy density of permanent records]\label{rec:thm:gibbs}
+Almost surely $Q_i$ commutes with every bounded invariant of the sample. Let $h_{\rm rec}$ denote the entropy rate of the joint classical records conditional on the fields, in nats per site. If $s$ is the mean entropy density of the sample Gibbs states and $s_{\rm cond}$ the mean entropy density after conditioning also on all the records, then for a constant $c>0$ depending only on the thermal parameters and interaction bounds,
+\[
+                     c m_\rho\le h_{\rm rec}=s-s_{\rm cond}\le s .
+\]
+For integers $k,l>0$ with $k\log2<l c m_\rho$, the records and fields yield $k$ conserved signs per block of length $l$, jointly independent and fair conditional on the fields. They have finite-interval approximants in the averaged Gibbs second norm.
+\end{theorem}
+
+\begin{proof}
+We first justify varying one field in a common Hilbert space, as in Proposition~\ref{rec:prop:center}. Write $H_y=H_0+yZ_i$ here with the other fields fixed. Use the Gibbs representation at $y=0$ with cyclic vector $\Omega_0$. On local vectors define
+\[
+ J A\Omega_0=\lim_\Lambda\sqrt{\rho_0}\,A^*\sqrt{\rho_0}^{\,-1}\Omega_0,
+ \qquad
+ \Omega_y=\lim_\Lambda\sqrt{\rho_y}\sqrt{\rho_0}^{\,-1}\Omega_0 ,
+\]
+using finite-volume densities on the right. The multipliers converge in norm by the imaginary-time expansion of Lemma~\ref{slow:lem:delete}, including the scalar normalization by evaluating the relative product in the reference state. The second multiplier is invertible. Thus $\Omega_y$ is cyclic and implements the new state, separating by state comparison. In finite Hilbert--Schmidt space $J$ takes adjoints. By uniform local approximation and isometry these identities pass to the limit, giving an antiunitary involution, $JAJ$ in the commutant, $J\Omega_y=\Omega_y$, and the same formula on $A\Omega_y$ using $\rho_y$.
+
+Write $U_0(t)$ for the original implementing group at $y=0$ and $D_y(t)=e^{itH_y}e^{-itH_0}$ for the norm limit. Then
+\[
+ U_y(t)=D_y(t)J D_y(t)J U_0(t),\qquad L_y=L_0+y(Z_i-JZ_iJ)
+\]
+implement the new time evolution fixing $\Omega_y$, in the convention $U_y(t)=e^{itL_y}$. The first identity follows on local vectors from the finite-volume formula, the second by differentiation and bounded perturbation. The kernel projections $R_y$ thus satisfy $R_y(Z_i-JZ_iJ)R_y=0$ almost everywhere by the same two-kernel and Lusin argument as in Proposition~\ref{rec:prop:center}. Also $R_y JZ_i\Omega_y=R_y Z_i\Omega_y$, since the projection of the half imaginary-time translate of the neutral spin is the projection of the spin itself, by analytic continuation of the constant vector $R_y U_y(t)Z_i\Omega_y$. Apply the kernel identity to $F\Omega_y$ for an arbitrary bounded invariant $F$. The two terms are $Q_i F\Omega_y$ by time averaging and $FQ_i\Omega_y$ by the commutant identity. Separation and Fubini give the asserted centrality.
+
+Record projections $E$ belong to the centralizer. Thus $\rho(EA)$ defines a positive measure in the record variable for each positive local $A$. Disintegrating on countably many local matrix entries gives consistent conditional states. The mean entropies per site have limits by subadditivity and stationarity. Bin the records on $[1,n]$ at mesh $b$, writing $E_y$ for the joint projections and $p_y=\rho(E_y)$. For $p_y>0$ the state $\sigma_y=\rho(E_y\,\cdot\,)/p_y$ satisfies $\sigma_y\le\rho/p_y$. On a surrounding box $\Lambda$, deleting the two endpoint bonds gives $\rho|_\Lambda\le C\rho_\Lambda$ for its open Gibbs state. Logarithm monotonicity and the Gibbs variational inequality give, for $|a_i|\le1$,
+\[
+ \log(C/p_y)\ge D(\sigma_y|_\Lambda\Vert\rho_\Lambda)
+       \ge\sum_{i=1}^n a_i(\sigma_y-\rho_\Lambda)(Z_i)-C'\sum_{i=1}^n a_i^2 .
+\]
+Indeed the second derivative of log partition for perturbation by $\sum a_iZ_i$ is the Kubo--Mori variance, bounded by ordinary variance by comparison of logarithmic and arithmetic means on matrix entries. Lemma~\ref{slow:lem:cluster} gives the required row-sum bound throughout the segment. Send the ends to infinity and take $a_i$ a small constant times $(\sigma_y-\rho)(Z_i)$. By invariance $\sigma_y(Z_i)=\sigma_y(Q_i)$. Averaging gives
+$H(y\mid\text{fields})+\log C\ge cn(m_\rho-b^2)$.
+Take rates and refine the bins.
+
+For any fixed binning with alphabet $\mathcal Y$, each symbol can be read separately on a finite neighborhood with arbitrarily small mean error $\epsilon$ in the conditional states. Indeed approximate $\sum_j j E_j$ at the origin strongly by bounded local Hermitian matrices using finitely many fields, by Kaplansky density. Apply continuous nonnegative functions summing to one and agreeing with the indicators on the labels. The resulting effects converge strongly to the bin projections and the mean error tends to zero by the centralizer pairing. With a common radius $r$ by translation and the spins $A$ on $[1-r,n+r]$, strong subadditivity, data processing and the single-symbol error bound give
+\[
+ H(Y_{[1,n]}\mid A,\text{fields})
+ \le\sum_{i=1}^n H(Y_i\mid A,\text{fields})
+ \le n\big(h_2(\epsilon)+\epsilon\log|\mathcal Y|\big).
+\]
+No simultaneous local measurement is required. Mutual information with $A$ is bounded by the difference of its mean entropy and the mean entropy conditioned on the entire record by concavity. Divide by $n$, take the limit, let $\epsilon\downarrow0$ and refine a generating sequence of partitions to obtain $h_{\rm rec}\le s-s_{\rm cond}$.
+
+Conversely condition the spins in $[1,n]$ on bins from $[1-r,n+r]$. Their mean entropy is at most the word entropy plus the mean conditional entropy. Bound the latter by subadditivity over blocks of length $L$, keeping only the bins within $r$ sites of each block. Sending $n$ to infinity gives
+\[
+ s\le h_{\rm rec}+L^{-1}\E S(\rho_{[1,L]}\mid\text{nearby bins and fields}),
+\]
+where the last term averages entropies of conditional states. Increase $r$ and refine the bins. Martingale convergence of each local density and entropy continuity give the reverse inequality on letting $L\to\infty$. Finally the joint shift is mixing by clustering, local approximation and mixing of the independent fields. Apply the relative factor theorem used in Theorem~\ref{rec:thm:bits} to its $l$th power with the fields as factor and entropy $l h_{\rm rec}$. The uniform law on $2^k$ points gives the signs. Approximate each as above, rounding in the gap between the two values.
+\end{proof}
+
+\section{Can conserved bits track the physical spin count?}\label{rec:sec:counts}
+
+The signs just obtained record information about spins. Can
+one arrange conserved bits along the chain so that their sum
+also estimates the number of up spins on \emph{every} interval?
+We give a criterion in terms of the fluctuations of the current
+at one cut. We do not know whether it is met at strong fixed
+disorder in \eqref{eq:heisenberg}.
+
+Continue in the preceding Gibbs state and write $n_i=(1+Z_i)/2$.
+The state $\rho$ includes the disorder average, or is the corresponding conditional state when the sample is held fixed. Let $\mathcal A$ be the von Neumann algebra including disorder, $\mathcal N$ its time-invariant subalgebra, $P$ the time average and $p_i=P n_i$. Thus $p_i=(1+Q_i)/2$, and the $p_i$ are central in $\mathcal N$ and in the centralizer of $\rho$ by Theorem~\ref{rec:thm:gibbs}. For a finite interval $I$ let $n_I,p_I$ denote sums. If $D$ is an observable in the centralizer, use the joint distribution
+\[
+\Pr\{n_I=k,D\in B\}=\rho(E_k^{n_I} E_D(B)) .
+\]
+This is positive, since the second projection can be put on both sides. We call $|k-z|$ under this law the count error for $D$. It need not represent a sequential projective measurement starting with $n_I$.
+
+\begin{theorem}[Conserved binary counts at finite temperature]\label{rec:thm:counts}
+For each real $r\ge1$ the following conditions are equivalent.
+
+\begin{enumerate}
+\item The Cesàro mean on $[0,T]$ of the two-measurement transfer of \eqref{count:law} through a cut converges weakly to a probability law with finite absolute moment of order $r$.
+\item The absolute moment of order $r$ of that transfer is bounded uniformly in time.
+\item There are stationary covariant projections $L_i$ in the center of $\mathcal N$ and the centralizer of $\rho$ whose sums $L_I$ have count error bounded in moment $r$ uniformly over intervals.
+\item The sums $p_I$ have that same boundedness property.
+\end{enumerate}
+
+All moments include the fields. A single choice of $L_i$ works for all available orders.
+\end{theorem}
+
+No independence of those projections is asserted. The proof applies as well to mixing stationary spin chains with the same rotation symmetry, central $p_i$ and bounded energy per interaction of finite range. The shift acts on both the spins and the disorder.
+
+\subsection{Comparing preparations and times}
+
+Deleting the crossing terms gives the decoupled state $\rho_0$ at the cut. Write $\nu_t^0$ for its two-measurement law. By \eqref{cut:compare} this law and the physical one are within constant factors on all positive tests, including after time averaging. Each continuous-time average has pointwise convergent characteristic functions by the cut unitary group and its mean ergodic theorem. Under tightness the limits are probability laws. These facts also hold for absolute moments by truncation when comparing the limiting probability laws.
+
+There is an elementary inequality in the decoupled experiment. Write $F_t(s)=\nu_t^0\{|y|>s\}$. Then
+\begin{equation}\label{rec:count-1}
+F_{t+v}(4s)\le C_\beta(F_t(s)+F_v(s)),\qquad
+              F_{-t}(s)\le C_\beta(F_t(s/2)+e^{-cs}) .
+\end{equation}
+Constants here and below may depend also on $\mu$ and the interaction bounds. For the first bound work in finite volume and use bins of the left count $M$ of width $s>0$ with projections $E_j$. In the squared Hilbert--Schmidt norms of $E_j U_t U_v E_{\rm far}\sqrt{\rho_0}$ let $E_{\rm far}$ sum projections with indices at distance at least four from $j$ and $U_t=e^{-itH}$. Insert $E_{\rm near}+(1-E_{\rm near})$ between the unitaries, with indices at distance at most one for the near part. The complementary term summed over $j$ costs at most $C F_t(s)$. Indeed remove $E_{\rm far}$ since it commutes with $\rho_0$, then use $U_v\rho_0 U_v^*\le C\rho_0$ by comparison with the stationary state. For the near term discard $E_j U_t$ and count each pair of bins at most three times, giving $3F_v(s)$. This proves the first estimate. A separate justification of time reversal, valid without real couplings, is given below. For the actual Heisenberg chain it follows at once by complex conjugation in the spin basis.
+
+Under condition 1, tightness follows by Theorem~\ref{th:thermal-transfer}, since escape is impossible. Averaging the time inequality at $t=(t-v)+v$ over $0\le v\le T$ bounds the uniform tails at $4s$ by a constant times the limiting tail at $s/2$ plus an exponentially decreasing function of $s$, using time reversal. Hence 1 implies 2. Conversely uniform moments give tightness and the moment bound passes to the weak limit.
+
+\subsection{A symmetric pair of readings}
+
+In a finite box introduce, for either one half-count or an interval count $M$, the law
+\[
+g_t^M(k,l)=\|E_l^M U_t\sqrt\rho\,E_k^M\|_{\rm HS}^2 .
+\]
+Each marginal is the equilibrium distribution. Time reversal interchanges the readings because $U_t$ commutes with $\rho$. This law uses the two sides of the Gibbs square root. Its difference law will be called $g_t$ for one cut.
+
+For a half-count the formula with $\rho_0$ in place of $\rho$ gives precisely the decoupled measurement. To compare these, factor
+\[
+U_t\sqrt\rho=U_t\sqrt{\rho_0}D,\qquad
+              D=\sqrt{\rho_0}^{\,-1}\sqrt\rho .
+\]
+Both $D$ and $D^{-1}$ are bounded and have exponential local approximations by Lemma~\ref{slow:lem:delete}. Write $D_b$ for the Fourier components under the left rotations generated by $M$. Then $\|D_b\|\le C e^{-c|b|}$ since a test within distance $R$ has count changes at most $C R$. Hilbert--Schmidt space is orthogonally graded by count change $l-k$. Right multiplication by $D_b$ translates this grading by $b$. Consequently
+\begin{equation}\label{rec:count-2}
+g_t\{|y|>s\}^{1/2}\le
+         C\nu_t^0\{|y|>s-a\}^{1/2}+C e^{-ca},\qquad 0<a<s,
+\end{equation}
+and conversely using $D^{-1}$. Indeed use the near and far Fourier components separately before summing the squared norms. This proves the second inequality of \eqref{rec:count-1}, applying \eqref{rec:count-2} twice with $a=s/4$. In particular $g_t$ has uniformly bounded moments of any given order exactly when the physical transfer does.
+
+Here are the needed limits of this construction. Write $R(a)=e^{iaM}$ and set
+\[
+X_t(a)=\alpha_t(R(a))R(-a),\qquad
+   Z(a)=R(a)\sqrt\rho R(-a)\sqrt\rho^{\,-1}.
+\]
+The characteristic function for $l-k$ is $\rho(X_t(a)Z(a))$, as follows by expanding the two traces. For a half-count $X_t$ has a norm limit by the cut construction, and $Z$ by factoring through $\sqrt{\rho_0}$ and using deletion. This gives a weak limit by continuity at zero. At each fixed $t$ this one-cut limit has mean zero. Indeed its finite-volume second moment is $\|[M,U_t\sqrt\rho]\|_{\rm HS}^2\le C(1+|t|)^2$ by the bounded local current and the commutator of $M$ with $\sqrt\rho$ (integrate its exponential derivative using the same current). Its finite-volume mean vanishes by equality of the marginals. The time inequalities now pass to the line on the discrete count lattice, as do \eqref{rec:count-2} and the average statements.
+
+For $M=n_I$ on the line use the Gibbs representation with cyclic vector $\Omega$ and conjugation $J$ as in \hyperref[rec:thm:gibbs]{the proof of centrality}. The law is
+\begin{equation}\label{rec:count-3}
+g_t^I(k,l)=\|\alpha_t(E_l)J E_k J\Omega\|^2 .
+\end{equation}
+Indeed $J E_k J$ acts on the right in finite Hilbert--Schmidt space, and the half imaginary-time translate of the local $E_k$ has a norm limit. The vector formula and the characteristic function therefore agree on the line. If one observable in \eqref{rec:count-3} lies in the centralizer, the pair law is exactly the joint distribution specified at the start, since $J E J\Omega=E\Omega$ for its projections.
+
+\subsection{Two distant cuts}\label{rec:two-cuts}
+
+If 2 holds then the $r$-moments of $l-k$ in \eqref{rec:count-3} are bounded uniformly over $I,t$. In finite volume both left counts are available simultaneously on either side of the square root. The change of their difference is exactly the change of the interval count. At fixed $I,t$ pass to a subsequential coupling on exhaustion, using tightness of each half-change at that time. The bound follows by Minkowski on the line. There is no need for moment convergence from finite volume at late times.
+
+Conversely, a uniform moment bound in \eqref{rec:count-3} gives 2. To see this let $I=(i,j]$ grow. The characteristic function in \eqref{rec:count-3} tends to the product of the one-cut characteristic function and its complex conjugate at each fixed $t$. In detail, let $\theta_{i,a}$ denote rotation up to $i$. Both $X$ and $Z$ are multiplicative cocycles of the rotations in the following sense. With $\theta_I=\theta_{j,a}\theta_{i,-a}$,
+\[
+X_t^I(a)= X_{j,t}(a)\theta_{j,a}(X_{i,t}(-a)),
+     \qquad
+     Z^I(a)=\theta_{j,a}(Z_i(-a)) Z_j(a).
+\]
+Here $X_t(a)$ is the cocycle for $\alpha_t(R)R^*$ and $Z$ for $R\sqrt\rho R^*\sqrt\rho^{\,-1}$. The operators at the left cut are neutral, so $\theta_{j,a}$ in their factors can be dropped in the large-separation limit by local approximation. Products at distant cuts asymptotically commute by the same approximation. Clustering and mixing of the field shift give the claimed factorization in the averaged state. Thus the interval law converges weakly to the difference of two independent one-cut variables. By lower semicontinuity the difference has bounded moment, and conditional Jensen with the mean zero property bounds the single-cut moment. Use \eqref{rec:count-2} for the physical law.
+
+
+\subsection{Projection onto the conserved part}\label{rec:projected}
+
+Time averaging \eqref{rec:count-3} gives $\rho(P(E_l)P(E_k))$. To verify this, average its expression as the pairing of $\alpha_t(E_l)\Omega$ and $J E_k J\Omega$. The time average of the latter is $J P(E_k)J\Omega=P(E_k)\Omega$ since the time implementer commutes with $J$ and $P(E_k)$ is neutral and invariant. Here and below neutrality means commutation with global charge rotations. The state is tracial on the neutral invariant algebra by KMS, including at nonzero $\mu$.
+
+Refine these weights by the spectral measure of the central $p_I$,
+\[
+\Pr(k,l,dz)=\rho(P(E_k)P(E_l)E_{p_I}(dz)).
+\]
+They are positive by centrality and the restricted trace. The $(k,z)$ marginal is the count comparison with $p_I$, and $\mathbb E[l\mid k,z]=z$ by summing $lP(E_l)$. Conditional Jensen therefore proves 4 from the uniform interval bound, hence from 2.
+
+Suppose instead 3 or 4 and let $D$ be the corresponding invariant count. Its spectral projections belong to the centralizer. Bin $\alpha_t(n_I),n_I,D$ at width $s$, with projections $A_j,B_j,D_j$. In \eqref{rec:count-3} the tail at $4s$ is bounded by the sum of squared norms of $A_j J B_{\rm far}J\Omega$ as in \eqref{rec:count-1}. Insert $D_{\rm near}$ and its complement next to $A_j$. In the latter term discard the commuting right projection. In the near term discard $A_j$. Since $D_{\rm near}\Omega=J D_{\rm near}J\Omega$, we obtain the bound
+\[
+\Pr_{g_t^I}\{|l-k|>4s\}
+      \le2\Pr\{|\alpha_t(n_I)-D|>s\}
+                      +6\Pr\{|n_I-D|>s\}.
+\]
+The first law on the right equals the second by invariance. The constants count at most three occurrences of a pair in the near term. Integration and the preceding two-cut argument prove 2.
+
+\subsection{Rounding the central means in a Gibbs representation}\label{rec:rounding}
+
+Assume 2 and 4. We construct the binary observables from the fractional ones. Use $S$ for the joint right shift. On $L^2(\rho)$ define
+\[
+T_a Y=e^{ia p_0} S^{-1}(Y)e^{-ia n_0}.
+\]
+Its powers are bounded uniformly in $m$ because the right multiplier in the $m$th iterate is $e^{-ia n_I}$ for $I=(-m,0]$. The Gibbs state and its rotation by that multiplier are comparable by deleting the two boundary interactions. In particular the iterates on one are $V_I=e^{ia p_I} e^{-ia n_I}$. Their distance to one in the second norm tends to zero uniformly in $m$ as $a\to0$ by the tight count errors of 4.
+
+Take a weak limit of the Cesàro averages of the operators $V_I$. It gives a contraction $A_0\in\mathcal A$ fixed by $T_a$, tending to one in the second norm at small angles by lower semicontinuity. We may take the limit ultraweakly on bounded operators since the shift and rotations are normal, and all Hilbert pairings on the cyclic vector are normal. Write $A_i=S^i A_0$. Then
+\begin{equation}\label{rec:count-4}
+A_i e^{ia n_i}=e^{ia p_i} A_{i-1},\qquad
+              A_i\theta_{i,a}(F)=F A_i\quad(F\in\mathcal N).
+\end{equation}
+The first equation is the fixed point relation. For the second use
+$V_I\theta_{0,a}(F)=e^{ia p_I}\theta_{-m,a}(F)e^{-ia n_I}$. The right side differs from $F V_I$ by a vector tending to zero because $p_I$ is central, right multiplication by the interval rotation is uniformly bounded and $\theta_{-m,a}(F)\to F$ in the second norm by local approximation. The identity passes to the ultraweak limit.
+
+For two covariant solutions $A,B$ of the first equation, $\theta_{i,-a}(A_i^* B_i)$ is independent of $i$ and therefore scalar by spatial ergodicity. In particular for small $a$ divide $A_i$ by its positive second norm to obtain an isometry $W_i$. A separate argument is needed to see that its range is full. By the second equation of \eqref{rec:count-4} $W_i W_i^*$ commutes with $\mathcal N$, hence with $p_i$. The first equation then says $W_i W_i^*=W_{i-1} W_{i-1}^*$. By ergodicity this nonzero projection is one. Thus $W_i$ is unitary, unique up to a scalar phase among covariant unitary solutions. It is neutral by the construction.
+
+For these small angles $\alpha_t(W_i)X_{i,t}(a)=W_i$. Indeed the left side is another solution of the first equation of \eqref{rec:count-4} by
+$X_{i,t}=\alpha_t(e^{ia n_i})X_{i-1,t}e^{-ia n_i}$. The relative scalar is a character of time. It stays uniformly near one for small $a$ since $\|W_i-1\|_2\to0$ and $\sup_t\|X_{i,t}(a)-1\|_2\to0$ by \hyperref[cut:compare]{tightness and comparison of the preparations}. For the last bound one can use the adjoint cut cocycle. A character this close to one is trivial.
+
+Solutions at two angles compose by taking $W_i(a)\theta_{i,a}(W_i(b))$. For the first identity in \eqref{rec:count-4} use $\theta_{i,a}=\operatorname{Ad}(e^{ia n_i})\theta_{i-1,a}$, then use the second identity at cut $i-1$ on $p_i$. For the second identity compose the two intertwining relations. To check the time equation use
+\[
+\alpha_t\theta_{i,a}=\operatorname{Ad}(X_{i,t}(a))\theta_{i,a}\alpha_t,\qquad
+ X_{i,t}(a+b)=X_{i,t}(a)\theta_{i,a}(X_{i,t}(b)).
+\] Use a fixed sufficiently large integer $q$ and $q$ copies at $2\pi/q$. At $2\pi$ the cocycle and rotation are trivial, so the resulting unitary is invariant and commutes with every invariant. It remains neutral and is in the centralizer. Write it as $e^{2\pi i\ell_i}$ with $0\le\ell_i<1$ in the joint functional calculus. Then
+\[
+L_i=p_i-\ell_i+\ell_{i-1}
+\]
+is integer valued by \eqref{rec:count-4}. Only zero and one occur since $0\le p_i\le1$. On each interval the sum differs from $p_I$ by at most one in the joint abelian algebra. One can refine the measured distribution with the spectral measures of all these centralizer variables, which commute with each other. Thus 3 follows. Only the passage from interval changes to the conditional mean needs a moment of order at least one.
+
+\subsection{Constants and simultaneous records in the product trace}
+
+In the product trace the moment bounds have simple constants.
+Write $\nu_t$ for the disorder-averaged transfer law and $\mu_*$ for its
+limiting time average. For any $r\ge1$ with $M_r=\int|x|^r\,d\mu_*(x)<\infty$,
+the $r$-th roots of the discrepancy moments in conditions 4 and 3 are
+at most $2M_r^{1/r}$ and $1+2M_r^{1/r}$ respectively. Indeed measure
+the two half-counts simultaneously in each of the two readings.
+Their difference is the interval count. In the trace the refinement
+of a measurement does not change its marginal law. First take the
+volume limit over a fixed time average, then let the duration tend
+to infinity. The marginals converge to $\mu_*$ and give a tight
+coupling, and on the finite interval the change law tends to the
+one used in Section~\ref{rec:projected}. Minkowski in a limiting
+coupling, conditional Jensen on $p_I$ and the rounding error give
+the bounds without taking limits of moments. For $r=2$ one gains
+a further factor of two in the squared bound for $p_I$ since the
+two counts are conditionally symmetric with conditional prediction
+$z$ as above. Also in the trace the bin argument applied at three
+times $0,t,u$, averaged in $u$, gives
+\[
+                  \sup_t\nu_t\{|x|>4s\}\le8\mu_*\{|x|>s\}.
+\]
+Here reversing time preserves absolute transfer and the bounded
+shift by $t$ has no effect on the limiting average.
+
+Under the moment criterion, every bounded invariant of the tracial
+system is neutral. In fact let $i$ tend to the right in the second
+equation of \eqref{rec:count-4}, with $W_i$ in place of $A_i$.
+Translation of a fixed unitary asymptotically commutes with any
+fixed operator in trace second norm by local approximation, and
+the half rotation tends to the global rotation. This proves the
+claim for all small angles and hence for every angle.
+
+At the product trace, tight transfer alone allows one to take in Corollary~\ref{cor:local-record} all interval records in the abelian algebra generated by the $p_i$ and the fields. To see this, replace $P$ in that proof by conditional expectation $P_0$ onto this smaller algebra, taken sample by sample. It has exactly the same action on the sum $Y_n$ of $n$ consecutive centered spins. Thus $\mathbb E\|(1-P_0)Y_n\|_2^2=o(n)$ in sample norm. The finite-dimensional kernel argument with $E_I P_0$ in place of $E_I P$ is unchanged. In detail, the sum over disjoint length-$k$ blocks in $[1,n]$ of the squared projections of $Y_I$ onto these kernels is at most $\|(1-P_0)Y_n\|_2^2$, by orthogonality. Stationarity gives zero expectation on any one block on dividing by $\lfloor n/k\rfloor$ and taking the limit. Hence $E_I P_0 G=Y_I$ for a bounded Hermitian $G$ on $I$. The conditional expectations are measurable, for instance by increasing finite partitions of the joint records. This gives commuting bounded invariant $P_0 G$ for every interval on a common event.
+
+\subsection{Tightness without a first moment}\label{rec:sec:strings}
+
+Keep the mixing shift, the spin symmetry and the Gibbs state of Theorem~\ref{rec:thm:counts}. Write $P$ for time averaging, $\mathcal N$ for the invariant algebra and $\mathcal N_0$ for its neutral part. Let $E^I_k$ be the projection for $k$ up spins on $I$. Consider the property
+\begin{equation}\label{rec:string-1}
+[P(E^I_k),P(E^J_l)]=0
+          \qquad\text{for all finite intervals and counts}.
+\end{equation}
+
+\begin{theorem}[Two spin strings conditional on a conserved record]\label{rec:thm:strings}
+For systems satisfying \eqref{rec:string-1}, uniformly tight two-measurement transfer through one cut is equivalent to the existence of \textbf{commuting stationary conserved binary projections} $L_i$ in $\mathcal N_0$ such that the differences between measured up counts and $L_I=\sum_{i\in I}L_i$ are tight uniformly over intervals. The discrepancy uses the joint law $\rho(E^I_k E^{L_I}_l)$. For any $0<r<2$ the argument preserves a uniform absolute moment of order $r$. If all the projections after averaging in \eqref{rec:string-1} are central in $\mathcal N$, the $L_i$ can also be taken central there.
+
+More generally, without \eqref{rec:string-1}, fix a shift-invariant abelian subalgebra $\mathcal D\subset\mathcal N_0$ including the fields. In the joint distribution of that algebra and the physical up-spin string, draw two independent strings conditionally on $\mathcal D$. If the differences of their counts are tight uniformly over intervals, the same conclusion about binary projections holds. It suffices for the projections to commute with $\mathcal D$ and each other. If $\mathcal D$ is central, the projections obtained are central in $\mathcal N$. The condition with some such algebra is necessary too, by taking the algebra of the records and conditioning on their whole sequence. In each case a uniform moment of order $0<r<2$ can be used on both sides.
+\end{theorem}
+
+The commutation in \eqref{rec:string-1} is automatic for finite simple spectrum. We do not infer it from centrality of the one-site averages in the infinite chain.
+
+For clarity, the conditional strings are drawn from a classical probability law. On cylinders it is $\rho(E^x E^z)$ with $E^x$ a projection prescribing a finite spin string and $E^z$ in $\mathcal D$. This is positive since $\mathcal D$ is in the centralizer. The joint shift is mixing. To see this, pair two such tests at large separation, keep the spin factors on the left and the two record factors on the right. Approximate the rightmost record on the cyclic vector by a bounded local element, then commute that local element past the distant record with an error tending to zero in the second norm. For this last step approximate the distant record by a translated local element and use the bounded right action of a fixed local test, which follows by the imaginary-time estimate. Equivalently use the commuting left and right representations, with the two records on the right via $J$, and mixing of the shift on the Gibbs Hilbert space. Standard probability spaces suffice by separability.
+
+Under \eqref{rec:string-1} use the algebra generated by those averages and the fields. For each $I$, $P(E^I_k)$ is exactly the conditional probability of $k$ given this algebra, by pairing with a conserved projection. The difference law for the two draws on $I$ is therefore
+\[
+\sum_{l-k=b}\rho(P(E^I_k)P(E^I_l)).
+\]
+This is the mean in time of the distribution for two sides of the Gibbs square root in Section~\ref{rec:projected}. The comparison \eqref{rec:count-2} and the two-boundary union bound show that uniform tightness, or a uniform moment, of actual transfer implies the same for these differences. In the reverse direction binary records imply the corresponding interval estimate at every time by the bin inequality there. To pass from intervals to a single cut for moments below one or tightness, use the independent-difference limit from Section~\ref{rec:two-cuts}. The following argument also explains why a possible shift of the distribution cannot accumulate in time.
+
+For each fixed $t$ the difference law of two independent copies of the single-cut change $Y_t$ controls its deviations from a median $m_t$, including the moment, by
+$\Pr(|Y_t-m_t|>s)\le 2\Pr(|Y_t-Y_t'|>s)$. The numbers $m_t$ may be discarded in the binary-record implication by the cut identity proved below, which gives a direct uniform tightness or fractional moment estimate at a single cut. A mean of zero alone would be insufficient to discard them.
+
+
+\subsection{A scalar problem for two strings}
+
+Write $T$ for the shift on a joint sample $x$ of the string and the records, $z$ for the record factor, and $n(x)$ for the symbol at zero. Let $S_m(x)=\sum_{j=0}^{m-1} n(T^j x)$. Use $(x,y)$ for the pair drawn over $z$, with common law on each marginal. We first show that tightness of $D_m=S_m(x)-S_m(y)$ implies the existence of a measurable real $G$ and a record function $0\le g\le1$ with
+\begin{equation}\label{rec:string-2}
+n(x)=g(z)+G(Tx)-G(x).
+\end{equation}
+If $\sup_m\mathbb E|D_m|^r<\infty$ for $0<r<2$, then $G$ can be taken in $L^r$. The proof gives an estimate using the characteristic functions, so no limiting tail estimate at the borderline moment is needed.
+
+For small real $a$ take the Cesàro limit in $L^2$ of the kernels $e^{ia D_m}$, calling it $K_a(x,y)$. This is the mean ergodic theorem for the unitary $K\mapsto e^{ia(n(x)-n(y))}K(Tx,Ty)$. Each kernel on the fibre $z$ defines a Hilbert--Schmidt operator using the conditional probability there. Before averaging these are positive rank-one projections. Thus $K_a$ is positive and of norm at most one on almost every fibre, by using a subsequence converging fibrewise in Hilbert--Schmidt norm. The distance to the constant kernel $1$ satisfies
+\begin{equation}\label{rec:string-3}
+d(a)^2=\|K_a-1\|_2^2
+         \le \liminf_{N\to\infty}\frac1N\sum_{m=1}^N
+                 \mathbb E|e^{iaD_m}-1|^2 .
+\end{equation}
+Tightness gives $d(a)\to0$ at zero. The fibre operators are unitarily equivalent along shifts by the fixed point equation. Their spectra with multiplicity away from zero are therefore constant almost surely. For sufficiently small $a$ some positive measure of fibres have distance below $1/4$ from the constant projection. Hence the leading eigenvalue is simple and above $3/4$, with the remainder below $1/4$, almost everywhere. One can take its spectral projection $V_a$ by a fixed continuous cutoff on the spectrum. Its kernel is measurable, and
+\[
+\|V_a-1\|_2\le C d(a).
+\]
+For instance apply $1-K_a$ to the constant function on each fibre to bound its component off the leading eigenspace, then use the Hilbert--Schmidt distance of two rank-one projections. These constructions are measurable in $a$ as $L^2$-valued functions by the Cesàro procedure and polynomial approximation.
+
+Write $V_a(x,y)=v_a(x)\overline{v_a(y)}$ with $v_a$ normalized on each fibre. A measurable vector is obtained by applying the projection to the first of countably many dense tests with nonzero image. The fixed point equation holds for $V_a$ by conjugation. It implies that $|v_a|$ is shift-invariant on the original joint space, hence is one almost surely by ergodicity. In particular $V_a$ is a phase.
+
+For $a,b,a+b$ sufficiently small the product $V_a V_b\overline{V_{a+b}}$ of kernels, taken pointwise, is invariant under the pair shift and is of the form $w(x)\overline{w(y)}$ with $|w|=1$. The absolute value of the conditional mean of $w$ is shift-invariant and therefore constant. This follows also by integrating the pair kernel conditionally to obtain its squared modulus. The constant is nonzero since the product is close to one in $L^2$. Dividing $w$ by this conditional mean now gives an invariant function on the original joint space, thus a constant. Consequently
+\[
+V_{a+b}=V_a V_b .
+\]
+No ergodicity of the pair space was needed.
+
+The local homomorphism extends by subdivision to all $a$ and is continuous in $L^2$ by \eqref{rec:string-3}. The corresponding multiplication operators are a strongly continuous unitary group. Its spectral projections commute with all multipliers, so the generator is multiplication by a real function $s(x,y)$ and $V_a=e^{ia s(x,y)}$. The phase identities at countably many angles tending to zero give, for conditionally independent triples,
+\[
+s(x,y)+s(y,w)=s(x,w),\qquad
+     s(x,y)-s(Tx,Ty)=n(x)-n(y).
+\]
+Take $G(x)$ to be the lower median over $y$ of $-s(x,y)$ given $x$. The first identity gives $s(x,y)=G(y)-G(x)$. The conditional upper median of $G$ on each fibre is zero, by the same identity and the definition. The second identity gives \eqref{rec:string-2} with a function $g$ constant on each fibre. Taking conditional upper medians of $G(x)+n(x)=G(Tx)+g(z)$ gives $0\le g\le1$.
+
+Finally integrate \eqref{rec:string-3} with $|a|^{-1-r}\,da$ on a small interval about zero. Fatou's lemma on the right and the identity
+$\int_{\mathbb R}|e^{iab}-1|^2 |a|^{-1-r}\,da=c_r |b|^r$
+give $\mathbb E|s|^r<\infty$, because the omitted high frequencies contribute at most a constant. The median bound gives $\mathbb E|G|^r\le2\mathbb E|s|^r$. This proves the moment assertion.
+
+\subsection{Returning to the quantum chain}
+
+Let $g_i$ be the translates of the function in \eqref{rec:string-2}, as operators in $\mathcal D$. The measured discrepancy of $n_I$ and $g_I$ is tight since it is the difference of two translates of $G$. Apply \hyperref[rec:rounding]{the construction by averaging over intervals} with $g_i$ in place of $p_i$. Only mutual commutativity and invariance of $g_i$ and their membership in the centralizer are needed for the spatial part. In detail, for sufficiently small $a$ this gives covariant unitaries $W_i(a)$ with
+\begin{equation}\label{rec:string-4}
+W_i e^{ia n_i}=e^{ia g_i} W_{i-1},\qquad W_i\theta_{i,a}(F)=F W_i
+       \quad(F\in\mathcal N\cap\{g_j:j\in\mathbb Z\}').
+\end{equation}
+Here $\theta_{i,a}$ is the rotation on sites up to $i$. The second identity follows by moving the distant left endpoint past $F$. It applies to $F=g_j$, so the range projections of the isometries after normalization commute with the $g_j$ and the proof of surjectivity works. When starting from binary records in the converse, take those records themselves for $g_i$, with no need of the scalar lemma.
+
+For clarity, there is a possible time phase in using \eqref{rec:string-4} before one knows tight transfer. Put $X_{i,t}(a)=\alpha_t(e^{ia n_{\le i}})e^{-ia n_{\le i}}$ in the sense of the cut limit. By spatial uniqueness,
+\[
+\alpha_t(W_i(a))X_{i,t}(a)=\lambda_t(a)W_i(a) .
+\]
+The scalar is a continuous character in $t$. Composition $W_i(a)\theta_{i,a}(W_i(b))$ as in Section~\ref{rec:rounding} makes it a local character also in $a$. It is continuous at $a=0$ by $W_i(a)\to1$ in the second norm and continuity of $X$ for fixed time. Thus $\lambda_t(a)=e^{icat}$ for a real constant $c$. Indeed extend by subdivision, use the real frequency of the character in $a$ and note that it is additive and measurable in $t$, by testing $a\to0$ along a sequence. Consequently
+\begin{equation}\label{rec:string-5}
+\|X_{i,t}(a)-e^{icat}\|_{2,\rho}
+                   \le 2\|W_i(a)-1\|_{2,\rho}.
+\end{equation}
+The left side squared is the same for adjoints with conjugate scalar. By comparison to the decoupled state it yields tightness of $Y_t-ct$ for the decoupled transfer, uniformly in $t$. Use integration of the characteristic function on a shrinking interval. By \eqref{rec:count-2}, this also holds for the Gibbs square-root law, since the grading argument applies equally to tails about a moving center. That law has mean zero and second moment $O(1+t^2)$ at every time, so its change divided by $t$ is uniformly integrable for $t\ge1$. Its convergence in probability to $c$ forces $c=0$.
+
+The bound \eqref{rec:string-5} also preserves $0<r<2$. Indeed the square of $\|W_i(a)-1\|_2$ is bounded by a constant times the lower limit of the Cesàro averages over $m$ of
+\[
+\|e^{ia g_I}e^{-ia n_I}-1\|_2^2,\qquad I=(i-m,i].
+\]
+This follows by weak lower semicontinuity along an averaging subsequence attaining the lower limit for each $a$, and the bounded normalization at small angles. Alternatively the full averages converge in Hilbert norm by the mean ergodic theorem for the power-bounded spatial operator. The expression is the squared phase difference in the joint distribution since $g_I$ belongs to the centralizer. Integrate with $|a|^{-1-r}\,da$ and use the same integral argument as in \eqref{rec:string-3}, then use \eqref{rec:string-5} and state comparison for the physical experiment. This proves the converse with no median drift.
+
+Finally take a large integer $q$ and multiply $q$ copies of \eqref{rec:string-4} at $2\pi/q$ by the composition rule. At $2\pi$ the resulting $U_i$ is neutral and invariant since the time phase vanishes. It commutes with every $g_j$ and with $\mathcal D$ by the second equation of \eqref{rec:string-4}. The unitaries $U_i$ commute with one another since $U_i=e^{2\pi i g_i}U_{i-1}$. In the central case they commute with all of $\mathcal N$. Taking $U_i=e^{2\pi i\ell_i}$ with $\ell_i\in[0,1)$ gives binary projections
+\[
+L_i=g_i-\ell_i+\ell_{i-1}.
+\]
+Their sums on each interval differ from $g_I$ by at most one in the common spectral representation, proving the claim. The scalar argument alone would have left real numbers in $[0,1]$. Periodicity in the spin algebra is what permits rounding to a covariant binary sequence.
