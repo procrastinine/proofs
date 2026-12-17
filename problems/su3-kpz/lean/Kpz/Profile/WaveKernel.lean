@@ -23,7 +23,7 @@ variable {d : ℕ} [NeZero d] {q : Matrix (Fin d) (Fin d) ℂ}
 
 
 variable {X : Type*} [MeasurableSpace X] {ν : Measure X} [SFinite ν]
-  {μ : Measure Ω} [IsProbabilityMeasure μ] {b Y : X → ℝ}
+  {μ : Measure Ω} [IsFiniteMeasure μ] {b Y : X → ℝ}
   {g : Ω → X → ℝ} {A C : ℝ}
 
 def weighted (ν : Measure X) (b : X → ℝ) (g : Ω → X → ℝ) (z : Ω) :=

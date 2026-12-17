@@ -1,0 +1,43 @@
+% The papers use the notation and numbering of the collected edition.
+\emergencystretch=3em
+\setcounter{tocdepth}{2}
+\definecolor{ink}{HTML}{142F48}
+\definecolor{water}{HTML}{116661}
+\definecolor{quiet}{HTML}{4D6072}
+\hypersetup{linkcolor=ink,citecolor=ink,filecolor=water,urlcolor=quiet,
+  bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.35em}
+\renewcommand{\@tocrmarg}{3.1em}
+\patchcmd{\l@section}{1.5em}{2.15em}{}{\errmessage{Unknown section entry in contents}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.15em}{3.15em}}
+\makeatother
+
+\newcommand{\paper}[3]{%
+  \hypersetup{pdftitle={#3},pdfsubject={Spin transport in rational chains}}%
+  \phantomsection\label{paper:\papername}%
+  \pdfbookmark[0]{#3}{start}%
+  \begingroup
+  \setlength{\parindent}{0pt}%
+  \sffamily\color{water}\small\bfseries
+  SPIN TRANSPORT\quad/\quad #1\hfill #2\par
+  \vspace{3pt}\hrule height .8pt
+  \vspace{16pt}%
+  {\color{ink}\raggedright\fontsize{24}{27}\selectfont #3\par}
+  \vspace{13pt}%
+  \endgroup}
+\newenvironment{overview}{\begingroup
+  \parindent=0pt\parskip=5pt\relax}{\par\endgroup}
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\contents}{%
+  \par\vfill\begingroup\noindent\color{water}\hrule height .6pt\medskip
+  \noindent\small\color{quiet}Section and theorem numbers agree across the series.
+  Green references open companion papers when the PDFs are in one folder.\par\smallskip
+  \noindent\sffamily\footnotesize
+  \hyperref[paper:reading-guide]{Reading guide}\quad/\quad
+  \hyperref[sec:assumptions]{Assumptions}\quad/\quad
+  \hyperref[app:lean]{Formal verification}\hfill
+  \hyperref[local:\papername]{Contents of this paper}\par
+  \endgroup
+  \clearpage\phantomsection\label{local:\papername}\pdfbookmark[0]{Contents}{contents}
+  \tableofcontents}

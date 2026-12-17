@@ -49,25 +49,29 @@ lemma sum_arrivals (L : List (Transfer d a)) :
   | nil => simp [arrivals]
   | cons p L ih => simp [arrivals, sum_add_distrib, ih, add_comm]
 
+lemma arrivals_inside (i : Fin d) (hi : i.val < a) (M : List (Transfer d a)) :
+    arrivals i M = 0 := by
+  induction M with
+  | nil => rfl
+  | cons p M ih =>
+    have h : i ≠ p.dst := fun e => hi.not_ge (e.symm ▸ p.outside)
+    simp [arrivals, h, ih]
+
+lemma arrivals_diagonal (i : Fin d) (hi : a ≤ i.val) (M : List (Transfer d a)) :
+    R.X i i *ᵥ R.create M = ((arrivals i M:ℝ):ℂ) • R.create M := by
+  induction M with
+  | nil => simp [arrivals, R.create_nil, R.hw.outside i hi]
+  | cons p M ih =>
+    have h : i ≠ p.src := fun e => hi.not_gt (e.symm ▸ p.inside)
+    rw [R.create_cons, R.step_eigen p i ih, arrivals, Nat.cast_add, add_comm]
+    simp [change, h, apply_ite (Nat.cast : ℕ → ℝ)]
+
 lemma arrivals_bound (ha : a ≤ d) (i : Fin d)
     (L : List (Transfer d a)) (hv : R.create L ≠ 0) : arrivals i L ≤ s := by
-  by_cases hi : i.val < a
-  · suffices h : ∀ M : List (Transfer d a), arrivals i M = 0 by simp [h]
-    intro M
-    induction M with
-    | nil => rfl
-    | cons p M ih =>
-      have h : i ≠ p.dst := fun e => hi.not_ge (e.symm ▸ p.outside)
-      simp [arrivals, h, ih]
-  have he (M : List (Transfer d a)) :
-      R.X i i *ᵥ R.create M = ((arrivals i M:ℝ):ℂ) • R.create M := by
-    induction M with
-    | nil => simp [arrivals, R.create_nil, R.hw.outside i (not_lt.mp hi)]
-    | cons p M ih =>
-      have h : i ≠ p.src := fun e => hi (e.symm ▸ p.inside)
-      rw [R.create_cons, R.step_eigen p i ih, arrivals, Nat.cast_add, add_comm]
-      simp [change, h, apply_ite (Nat.cast : ℕ → ℝ)]
-  exact_mod_cast R.occupation_upper ha i hv (he L)
+  rcases lt_or_ge i.val a with hi | hi
+  · rw [arrivals_inside i hi L]
+    exact Nat.zero_le _
+  exact_mod_cast R.occupation_upper ha i hv (R.arrivals_diagonal i hi L)
 
 lemma length_bound (ha : a ≤ d) {L : List (Transfer d a)} (hv : R.create L ≠ 0) :
     L.length ≤ d*s := by

@@ -1,6 +1,96 @@
 # Transport theorems in terms of finite matrices
 
-The statements below use ordinary finite-chain correlations and limits. The open-chain definitions are in [Headline/Defs.lean](Kpz/Headline/Defs.lean). For the exponent theorem and the two diffusion theorems, `./verify.sh` also compares their statements with independent copies in [ComparatorChallenges](ComparatorChallenges/). For the precise scope of each numbered result see [formalization.yaml](formalization.yaml).
+The first part explains the general Lie-algebra test, its consequences at finite temperature and the remaining assumptions in Lean. The rest of this guide gives the precise results for the permutation chain and for two diffusive models. For the status of each numbered statement see [formalization.yaml](formalization.yaml).
+
+## Yangian symmetry and finite temperature
+
+Let Hermitian matrices $D^a$ represent a compact simple Lie algebra on an irreducible nontrivial site. They correspond to an orthonormal basis in the invariant Lie form. Put $X=\sum_aD^a\otimes D^a$ and write $q$ for a nonzero real linear combination of the $D^a$. On a finite open chain with nearest-neighbour bond $h$, put
+
+$$
+ H_N=\sum_{j=1}^{N-1}h_{j,j+1},\qquad
+ Y_N(q)=-i\sum_{x<y}[X_{xy},q_x].
+$$
+
+The [open-chain theorem](Kpz/Yangian/OpenTest.lean) takes any nonscalar Hermitian bond. With $\|A\|_2^2=\operatorname{Tr}(A^*A)/\dim\mathcal H_N$, it proves
+
+$$
+ \liminf_{N\to\infty}\frac{\|[H_N,Y_N(q)]\|_2^2}{N}=0
+ \quad\Longleftrightarrow\quad
+ \exists\,\sigma\in\mathbb R\setminus\{0\},\
+ [h,[X,a\otimes 1]]=\sigma(a\otimes1-1\otimes a)
+ \quad\text{for every Lie direction }a.
+$$
+
+A bond passing the test is invariant and $i[H_N,Y_N(a)]=\sigma(a_1-a_N)$ exactly. For a bond failing it, the root mean square is bounded below by a positive multiple of $\sqrt{N}$ for all sufficiently large $N$. These assertions require no initial classification of the site.
+
+An irreducible spin admits a passing bond precisely when the highest weight obeys a [rule on the simple roots](Kpz/Yangian/SiteCriterion.lean). Only one Dynkin label can be positive. At a node whose coefficient in the highest root is one, this label is arbitrary. Otherwise the node must be short, the label must be one, and the node cannot be the inner short node of $F_4$. Lean obtains these data from the generators, [identifies the rule in Bourbaki numbering](Kpz/Yangian/NumberedSites.lean) using the normalized Cartan matrix and marks, and [constructs the rational square in the original metric](Kpz/Yangian/CartanSquare.lean). The test determines its bond up to the prescribed scale and a scalar shift. The [choice of auxiliary representations](Kpz/ThermalRegister/TestSite.lean) still matters for the upper transport estimate. The two highest short-root sites in $G_2$ and $F_4$ use [reducible auxiliary spins](Kpz/ThermalRegister/QuadraticSite.lean).
+
+At any finite real inverse temperature $\beta$, the [bulk limit](Kpz/ThermalState/Window.lean) of finite open-chain Gibbs traces exists for a Hermitian nearest-neighbour bond. For a passing bond let $\omega_\beta$ be that limit at zero field, $\chi_\beta=\sum_x\omega_\beta(q_0q_x)$ and $j_0=i[h_{01},q_1]$. With $C_{\rm ad}$ the adjoint Casimir, the [static sum rule](Kpz/ThermalState/Ward.lean) and [current overlap](Kpz/ThermalState/BulkOverlap.lean) give
+
+$$
+ \sum_{r\ge1}r\,\omega_\beta(q_0q_r)
+ =-\frac{\sigma}{C_{\rm ad}}\int_0^\beta \chi_b\,db,\qquad
+ \lim_{L\to\infty}\omega_\beta\big(j_0Y_{[-L,L]}(q)\big)
+ =\sigma\int_0^1\chi_{v\beta}\,dv .
+$$
+
+The susceptibility is strictly positive, so the sign of the overlap is fixed at all these temperatures. In the second identity the expectation is already in the infinite state when the interval grows. The fixed-time [spin correlation](Kpz/ThermalTransport/Canonical.lean) and [transfer variance](Kpz/ThermalTransport/TransferLimit.lean) also have thermodynamic limits.
+
+For the dynamical implication, `Kpz.Yangian.Test.all_threeHalves` in [TestTransport](Kpz/ThermalRegister/TestTransport.lean) takes a Hermitian invariant bond, the displayed local equation in one nonzero spin direction and $\sigma\ne0$. Its conclusion is `ThreeHalves` for every nonzero direction and every real $\beta$. This includes convergence of the finite spin correlation and transfer variance at fixed time. In the limiting system, the spatial moment of order $0<p\le2$ has exponent $2p/3$, the zero-momentum current mass has exponent $2/3$ and the spin frequency moment of order $p>0$ has exponent $\min(3p/2,2)$. The variance transferred through a bond has exponent $2/3$. A [formulation on open intervals](Kpz/ThermalRegister/TestTransport.lean) derives invariance from the same subextensive norm test used above.
+
+For [permutation exchange and exterior powers](Kpz/ThermalCurrent/Applications.lean) you can start with a nonzero traceless Hermitian matrix on $\mathbb C^d$. In the Lie basis normalized by $\operatorname{Tr}(t^at^b)=\delta_{ab}/2$ the endpoint coefficient is one. The convention with squared long root length two doubles both $Y$ and $\sigma$.
+
+The [thermal scattering operators](Kpz/ThermalCurrent/LaxCut.lean) for these chains are strong limits of finite sweeps for every positive auxiliary width and real rapidity. The proof uses the fact that a long Gibbs interval contains many [runs of sites in the tracial state](Kpz/ThermalState/BlockDiscount.lean) in its exact [product decomposition](Kpz/ThermalState/BlockFinite.lean). This gives exponential convergence for a fixed gate. For the separate question of uniform bounds, [the renewal estimate](Kpz/ThermalCurrent/BlockSeries.lean) controls the sum of the norms of the response coefficients given a lower bound on the loss at a single site.
+
+### Transport from a family of finite matrices
+
+For [permutation exchange and all exterior powers](Kpz/ThermalCurrent/ExchangeTransport.lean), the statements `permutation_transport` and `exterior_transport` take an arbitrary finite real inverse temperature $\beta$. For the permutation chain the inputs are $d\ge2$, a nonzero traceless Hermitian matrix and $\beta$. In the exterior case one also specifies $1\le a<d$ and an enumeration of the basis of $\wedge^a\mathbb C^d$. In each case [the conclusion](Kpz/ThermalCurrent/Applications.lean) includes the thermodynamic limits of the open-chain correlation and transfer variance at each fixed time. In those limits the spatial moment of order $0<\ell\le 2$ has exponent $2\ell/3$, the transfer variance and the low-frequency current mass have exponent $2/3$, and the spin frequency moment of order $p>0$ has momentum exponent $\min(3p/2,2)$.
+
+Both proofs apply [Theorem C.9](Kpz/ThermalCurrent/LaxWindows.lean). A family of auxiliary spins with two scattering eigenvalues must obey the square, interchange, absorption, reality and growth conditions of the paper. The [additional sector condition](Kpz/ThermalRegister/LaxBuffer.lean) controls the propagation through a correlated interval by a weighted adjoint identity. For these families, the local Yangian test gives the bond relation and a [single-spin calculation](Kpz/ThermalCurrent/SparseGap.lean) replaces a coherent-state assumption. The result allows either sign of the coupling and the test and measurement directions can be different.
+
+To see why the result extends to other spins, separate the current response from the upper estimate. The [response at a cut](Kpz/ThermalRegister/TestSite.lean) uses the overlap fixed by susceptibility. For the upper estimate, [classification of the physical site](Kpz/Yangian/NumberedSites.lean) gives two possible constructions. In both, the [Sutherland identity](Kpz/Yangian/DirectSutherland.lean) follows for a differentiable auxiliary intertwiner. The [unique spin copy](Kpz/ThermalVertex/AutomaticSpin.lean) follows on the physical site from the local test in one nonzero direction.
+
+[Theorem C.15](Kpz/ThermalCurrent/GradedTransport.lean) supplies both current estimates for irreducible registers with a bounded number of physical scattering grades. Its [hypotheses](Kpz/ThermalCurrent/VertexGradeFamily.lean) include polynomial dimension growth, quadratic spin variance, the separation of the grades, compatible conjugations and exchanges, and the sector graph of the dual product. The bound on the mean time to reach the scalar sector is only needed in the trace state at zero rapidity. Lean derives this [absorption estimate](Kpz/ThermalRegister/PowerAbsorption.lean) from root and Casimir data when the physical grades are distinct. The [construction of the family](Kpz/ThermalCurrent/VertexRootRestriction.lean) also uses the restrictions of the representations to a Levi subalgebra. For the cominuscule rays the [power construction](Kpz/ThermalCurrent/PowerTransport.lean) provides the data. The [classical calculation](Kpz/ThermalCurrent/ClassicalTransport.lean) also treats spinors of type $B$ and the fundamental weights of type $C$. The [infinite-temperature permutation theorem](#three-halves-transport-in-the-permutation-chain) below gives sharper results in that case.
+
+The other construction treats the highest short-root sites of $G_2$ and $F_4$. The auxiliary spin now has several irreducible summands. Their dimensions are [log-concave and nondecreasing](Kpz/ThermalCurrent/VertexQuadraticConcave.lean). A bound on [all insertions at once](Kpz/ThermalRegister/TraceRepeat.lean) gives the thermal estimate on [a finite Fourier sum](Kpz/ThermalCurrent/VertexLaurentPhysical.lean). Locality in real time and [static clustering](Kpz/ThermalTransport/PacketTransfer.lean) convert this into a [bound at every momentum](Kpz/ThermalTransport/TimeLimit.lean). Comparing [spin correlations](Kpz/ThermalRegister/ChargeSpectra.lean) then identifies the normalized spin and current spectra, including the current at zero momentum.
+
+### Finite combinations of conserved charges
+
+Given a regular rational scattering matrix on the tensor square, Lean constructs a [periodic transfer matrix](Kpz/YangianEnergy/Transfer.lean). Its [logarithmic derivatives](Kpz/YangianEnergy/Hierarchy.lean) give commuting charges with a density on $n+2$ successive sites at order $n$, starting at $n=0$ for the Hamiltonian. On a ring of length $L\ge4$ the [boost recurrence](Kpz/YangianEnergy/HierarchyBoost.lean) holds for $n+3\le L$. For a finite real combination of these flows, [grouping the sites](Kpz/ThermalCells/Grouped.lean) gives fixed nearest-neighbour interactions on a common enlarged site for the original flow, its successor and the total spin.
+
+With $c$ the coefficients of a nonzero finite flow, let $M(\lambda)$ denote the sum of the static spin correlations across a cut in the state with parameters $\lambda$. Lean constructs the [sum and its first moment](Kpz/YangianBoundary/MicroscopicMoment.lean) and the [boundary pressure](Kpz/YangianBoundary/PressureLimit.lean). For a regular rational square it proves [strict convexity and the two differential identities](Kpz/YangianBoundary/Static.lean). The [microscopic overlap](Kpz/YangianBoundary/MicroscopicOverlap.lean) is $-C_{\rm ad} M(\beta c)/\beta$ for $\beta\ne0$ and $2\chi_0 c_1$ at the trace, where $c_1$ denotes the coefficient of the first charge. It is strictly decreasing and any zero is simple. The [velocity threshold](Kpz/YangianBoundary/VelocityReversal.lean) detects a nonzero exception for either sign of exchange. In the Gibbs state of this flow its successor has a drift with the sign of $\beta$. Under the original flow the [second moment is at least linear](Kpz/YangianBoundary/UniformSpreading.lean) locally uniformly in the parameters at fixed range, even at a cancellation.
+
+The [finite-range theorem](Kpz/ThermalFlow/MagnonTransport.lean) starts with a Hermitian invariant density and one passing spin direction, excluding interactions that are scalar up to end terms. The conclusions for the [physical site](Kpz/ThermalFlow/SiteTransport.lean) hold independently of the cell size used to construct them. The exceptional set is [common to all directions](Kpz/ThermalFlow/Temperature.lean) and has at most one element. At all other temperatures both [graded](Kpz/ThermalFlow/GradedHierarchy.lean) and [quadratic](Kpz/ThermalFlow/QuadraticHierarchy.lean) scattering give the same three exponents as in Theorem 1.1. At a zero the upper bounds on current mass and spatial moments still hold, and the second moment grows at least linearly. At infinite temperature the test is the [curvature at zero momentum](Kpz/ThermalFlow/MagnonTaylor.lean) of a [one-magnon band](Kpz/ThermalFlow/MagnonPhysical.lean) of the original density. Lean numbers the coefficients starting at zero, so `c 0` is $c_1$ in the paper.
+
+For the free restriction of a finite-range Hermitian interaction, after scalar energies have been removed, [one nonzero direction passes the bulk test](Kpz/YangianRange/InteractionClassification.lean) if and only if the commutator is a sum of fixed end terms. Equivalently the interaction is the sum of a uniform Lie field commuting with that direction and a possible finite real linear combination of hierarchy charges. The field is unique. For any chosen rational square the coefficients are unique and their ranges do not exceed the original range. The equality holds on every freely restricted interval. If one direction passes, the [exact squared norm](Kpz/YangianRange/OrderedQuadratic.lean) in every other direction is eventually a constant plus a multiple of $L(L-1)$, with the coefficient determined by the field.
+
+To prove necessity Lean [removes the uniform field](Kpz/YangianRange/FieldRemoval.lean) and passes to the full on-site symmetry algebra. There the [Cartan criterion](Kpz/YangianRange/MaximalClassification.lean) constructs a rational square. A [trace with an inverse row](Kpz/YangianRange/CrossingScalar.lean) gives an insertion which [telescopes to the ends](Kpz/YangianRange/RowTelescope.lean). The [identity continues to the regular point](Kpz/YangianRange/RowContinuation.lean), where differentiation gives [conservation of the regular Hamiltonian](Kpz/YangianRange/RowInterior.lean). The [longest-range term](Kpz/YangianRange/PeelBond.lean) then gives a three-site equation which [recovers the test on the original algebra](Kpz/YangianRange/TestDescent.lean). In the presence of a nonzero invariant part, [the two algebras coincide](Kpz/YangianRange/SameSymmetry.lean).
+
+### Locating a zero from a single variance
+
+For a nonzero combination $c$ in any rational hierarchy, let $V_{c,q}(\beta)$ be the Kubo variance of the spin transported to one end of an open row, with each derivative taken with the same coefficients $c$. Write $\chi_0$ for the trace variance of the spin $q$ and $C_{\rm ad}$ for the adjoint Casimir. Lean [identifies the current overlap](Kpz/ThermalPressure/CutVariance.lean) at every real inverse temperature as
+
+$$
+L_c(\beta) = 2\chi_0 c_1 - \frac{4\beta}{C_{\rm ad}} V_{c,q}(\beta).
+$$
+
+The [product of inverse temperature and variance](Kpz/ThermalPressure/VarianceTest.lean) is strictly increasing. Measuring the variance in one direction therefore tests for a common zero in every direction. When $c_1=0$ and an interaction of unit exchange coefficient is added with small strength $h>0$, the [unique positive zero](Kpz/ThermalPressure/RationalCrossing.lean) satisfies $\beta_*(h)/h\to C_{\rm ad}\chi_0/(2 V_{c,q}(0))$. The higher charges of the perturbation do not affect that limit.
+
+### Temperature dependence of the profile
+
+The exponent alone does not determine the width of the spin pulse. For rectangular spins the paper also relates that width to static susceptibility and the response of the free energy at a cut. In Lean, [a pair of rows at conjugate rapidities](Kpz/ThermalDefect/Conjugate.lean) is similar to a unitary row in the interior of the strip. This calculation uses the spectral channels, their gaps and the exchange identity, so it does not require the rectangular splitting at the boundary.
+
+To construct the gates, Lean first [realizes the spin](Kpz/ThermalDefect/RectangularPlacement.lean) in a tensor product of defining spins. Among row-symmetric tensors, [one sum of swaps](Kpz/ThermalState/FusionRowCriterion.lean) selects the required copy. Its [highest vector](Kpz/ThermalState/FusionPathExistence.lean) is obtained by alternating the columns and symmetrizing the rows.
+
+For two such spins, projecting a highest vector onto the highest line of either factor gives [coordinates for the highest weight](Kpz/ThermalState/FusionLeviCoordinates.lean). Lean shows that [a spin difference can change at most one coordinate by one](Kpz/ThermalDefect/RectangularCoordinates.lean), computes the [swap sign](Kpz/ThermalDefect/RectangularSwap.lean) for equal factors and [constructs every auxiliary row](Kpz/ThermalDefect/RectangularFamily.lean). This supplies the spectral information for [identifying the restricted gate](Kpz/ThermalDefect/SiteRepresentation.lean) and [computing the source and the end variance from a single probe](Kpz/ThermalDefect/RectangularReadout.lean).
+
+As a consequence, [strict curvature and its value at the trace](Kpz/ThermalDefect/RectangularCurvature.lean) and [the test for an exceptional inverse temperature](Kpz/ThermalDefect/RectangularTransition.lean) need only the physical rectangular representation and the defining spin basis. In a common equilibrium state, [two derivatives of the same function](Kpz/ThermalDefect/RectangularGradient.lean) give the static susceptibility and the current response, even when a different flow generates the current. The [transport bounds](Kpz/ThermalPressure/TimeTransport.lean) apply whenever the time coefficient is nonzero.
+
+To determine the profile, the proof in the paper reconstructs space and time from the phases of the rows. Lean [constructs a joint spectral space](Kpz/ThermalPressure/JointSpace.lean) for commuting rows and [identifies the conjugate product](Kpz/ThermalPressure/JointPaired.lean) given the cut and pair kernels. It also [bounds the reconstruction error](Kpz/ThermalPressure/RowResolution.lean) under explicit assumptions on the phases. Connecting these results to the thermal chain, taking the profile limit and proving the diffusive bounds at a zero remain to be formalized.
+
+## Comparing the finite-matrix statements
+
+For the specific models below, the [open-chain definitions](Kpz/Headline/Defs.lean) use finite matrices and ordinary traces. For the three-halves exponent of the permutation chain and the two diffusion theorems, `./verify.sh` also compares the Lean statements with independent copies in [ComparatorChallenges](ComparatorChallenges/).
 
 ## The scaling function and moment coefficients
 
@@ -66,6 +156,23 @@ $$
     +O(T^{-(2+2c)/3}).
 $$
 For a [general even Schwartz test](Kpz/Profile/WaveQuarticPairing.lean) $H$ that vanishes at zero, the corresponding integral uses $H(u)-H''(0)u^2/2$ with weight $|u|^{-11/3}$.
+
+## Testing the full field
+
+The joint law at two times can distinguish processes with the same two-point function. For the permutation chain with the product trace, fix $d\ge2$ and a traceless Hermitian charge of variance one. Let $Z_i$ be the sum of the charge on block $i$ of $N^2$ consecutive sites, divided by $N$. Measure $Z_j$ at time zero and $Z_i$ at time $tN^3$. Lean constructs the [joint probability law](Kpz/ModeExclusion/BulkOutcomes.lean) by taking the volume to infinity with $N,t,i,j$ fixed.
+
+Write $K^{(N)}_{tij}$ for the fourth cumulant of the difference of the two readings. The [exchange bound](Kpz/ModeExclusion/ExchangeExclusion.lean) of Corollary 85.22(i) holds for each $1\le a<d$,
+
+$$
+ \liminf_{T\to\infty}\liminf_{M\to\infty}\liminf_{N\to\infty}
+ \frac1{MT^2}\sum_{\substack{0\le u,v<T\\u\ne v}}
+ \sum_{0\le i,j<M}K^{(N)}_{|u-v|,i,j}
+ \ \ge\ \frac{96a(d-a)}{e^2(d^2-1)^2}.
+$$
+
+For the comparison in part (ii), take any square-summable linear combination of countably many independent modes satisfying the stated growth and regularity properties, with an optional independent Gaussian term. The theorem `bulk_exclusion` in [BulkExclusion.lean](Kpz/ModeExclusion/BulkExclusion.lean) gives a fixed positive integer $t$ and fixed nonnegative integers $i,j$ for which weak convergence of the difference to that law fails. The choice may depend on the proposed law. The [moment estimate](Kpz/ModeExclusion/CountingOrdered.lean) uses the marginal distributions to control the tails. This argument needs no construction of the continuum spin field. The application to stationary KPZ uses hypotheses on the comparison process, stated explicitly in [ExchangeExclusion.lean](Kpz/ModeExclusion/ExchangeExclusion.lean).
+
+The proof uses [persistence of the centred square](Kpz/ModeExclusion/PulsePlateau.lean) at fixed time window $T$ and [decay of the Fourier response](Kpz/ModeExclusion/ExchangeDecay.lean) at nonzero frequency. The earlier [finite estimate](Kpz/ModeExclusion/VisiblePlateau.lean) also gives a [gap on growing windows](Kpz/ModeExclusion/WindowGap.lean) when $M=N^6$. In the continuum formulation the [scalar test](Kpz/ModeExclusion/SumTest.lean) and the [field comparison](Kpz/ModeExclusion/Exchange.lean) use overlap and propagation hypotheses obtained in the manuscript from the limiting field.
 
 ## Distinguishing the stationary KPZ curve
 
