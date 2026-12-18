@@ -1,49 +1,56 @@
 # Superdiffusion in rational spin chains
 
-[Reading guide](papers/reading-guide.pdf) · [All papers in one PDF](su3-kpz.pdf) · [Formal verification](papers/verification.pdf) · [Lean project](../lean/README.md)
+**[One-page overview](papers/00-overview.pdf)** · [Collected edition](su3-kpz.pdf) · [Background, methods and Lean proofs](papers/reference.pdf) · [Lean project](../lean/README.md)
 
-A small excess of spin in the isotropic Heisenberg chain spreads over a distance of order $t^{2/3}$. Other magnets share this exponent. Which conservation law explains it, and how much of the fluctuating spin field does it determine?
+## A general Yangian theorem
 
-The [first three pages of the guide](papers/reading-guide.pdf) give the main answers, a map of the papers and suggested starting points. The guide continues with the comparison to earlier work, open questions and assumptions in Sections 99–101. You can also choose a paper below. Its first page describes the observable, the physical setting and the other results used in the proof.
+How far does a small excess of spin spread in time $t$? A conservation law for ordered pairs of spins gives a length $t^{2/3+o(1)}$, or dynamical exponent $z=3/2$. For an invariant nearest-neighbour bond on identical irreducible spins with compact simple symmetry, a calculation on two sites decides whether the law applies. When it does, the exponent holds at zero field for every finite inverse temperature $\beta$, including infinite temperature ($\beta=0$). For finite-range interactions conserving the same pairs, at most one $\beta$ can be exceptional.
 
-## Which conservation laws determine the exponent?
+**[01 · Which models pass the Yangian test?](papers/01-yangian.pdf)** Every SU($d$) permutation chain passes, including the spin-½ Heisenberg chain at $d=2$. Other examples include the higher-spin Takhtajan–Babujian chains, rational orthogonal and symplectic vector chains and chains with exceptional symmetry. The [model guide](su3-kpz.pdf#page=2) also explains why three integrable spin-one interactions can give different transport laws.
 
-| Paper | Question | Sections |
+**[Random swaps restore diffusion](su3-kpz.pdf#page=298)** even though they conserve every colour charge. At infinite temperature, adding swaps at any fixed rate $r>0$ to permutation exchange of strength $J$ changes the long-time exponent from $3/2$ to $2$. The pulse becomes Gaussian with diffusion constant $D=r+J^2/r$.
+
+For spin-½ XXZ, $\Delta=1$ gives Heisenberg. Just above $\Delta=1$, [Appendix D](su3-kpz.pdf#page=1397) gives infinite-temperature lower bounds on the integrated second moment up to times of order $(\Delta-1)^{-3/2}$. The asymptotic diffusion coefficient at fixed $\Delta>1$ remains open here.
+
+## SU($d$) exchange, from pulse shape to polarization
+
+In a permutation chain, each site has $d$ possible colours and neighbouring sites exchange them. More generally, the spin at each site can be labelled by a diagram of boxes. One box gives the permutation chain. For SU(2), a row of $2S$ boxes gives spin $S$. The profile theorem allows any number of equal-length rows from one to $d-1$. This is what *rectangular representation* means.
+
+| Paper | Main result | Sections |
 | --- | --- | --- |
-| [1. The Yangian criterion for spin superdiffusion](papers/01-yangian.pdf) | How does a two-site commutator give $z=3/2$ at finite temperature? When can a static covariance vanish? | 1–14 |
-| [2. When integrable spins diffuse](papers/02-exceptions.pdf) | What distinguishes three spin-one bonds? What does the dispersion near zero momentum predict? Which noisy models give diffusion? | 16–18, 21–24, D |
-| [3. Spin and charge in Hubbard and supersymmetric chains](papers/03-electrons.pdf) | How can a local correction to the Yangian restore the argument? What can equilibrium Bethe equations tell us in continuum theories? | 15, 25–27 |
-| [4. How a magnetic field restores ballistic transport](papers/04-magnetic-field.pdf) | How do a weak field and a thermal cancellation compete? | 19–20, 48–50, 58–61, E |
+| [02 · What shape does an SU(d) pulse take?](papers/02-sud-profile.pdf) | At fixed $d$ the limiting shape is common to these spins with rational exchange. Equilibrium susceptibility sets the width at each temperature. | 28–47, 62–63 |
+| [03 · Does SU(d) spin transport follow KPZ?](papers/03-sud-kpz.pdf) | Two block measurements distinguish the fluctuations from sums of independent stationary Kardar–Parisi–Zhang (KPZ) modes at every $d\ge2$. For $d\ge10^{200}$ the pulse shape alone excludes even mixtures of centred KPZ curves. | 84–94 |
+| [04 · A nonlocal law for SU(d) spin transport](papers/04-sud-evolution.pdf) | At fixed $d$ even perfect knowledge of the initial spin along one axis misses part of the transfer. In the many-colour limit a linear dispersive equation predicts the whole pulse. | 95–98, 64–83 |
+| [05 · Magnetic fields in rational spin chains](papers/05-sud-field.pdf) | A weak field restores ballistic transport along the field. In the SU($d$) permutation chain two equally occupied colours can still exchange spin on the $t^{2/3}$ scale. The weak-field lower bound extends to other symmetry groups. | 19–20, 48–61, E |
 
-## Which features of the spin pulse are universal?
+**[What the 46-qubit experiment tests](papers/02-sud-profile.pdf#page=2)** compares spin exchange with [measurements by Google Quantum AI and collaborators](https://arxiv.org/pdf/2306.09333#page=5). The variance of spin crossing one bond grew consistently with $t^{2/3}$. As the initial imbalance decreased, the skewness approached zero, as expected from reflection symmetry. Stationary KPZ gives the same exponent and a skewed transfer law.
 
-| Paper | Question | Sections |
-| --- | --- | --- |
-| [5. From quantum exchange to a limiting spin profile](papers/05-colour-profile.pdf) | Does the rescaled two-point function converge at each fixed $d$, including its curvature at zero? | 28–40 |
-| [6. The spin field of quantum and classical chains](papers/06-spin-field.pdf) | What is the joint law of the field and the spin transferred through a cut? | 41–47 |
-| [7. Spin transport in a polarized chain](papers/07-polarization.pdf) | When does a spin inside a partially occupied block reduce to a chain with fewer colours? | 51–57 |
-| [8. Susceptibility and the width of a spin pulse](papers/08-temperature.pdf) | How does susceptibility set the width, and how long must a cold chain take to reach it? | 62–63 |
+The unpolarized pulse shape at $d=2,3,4$ is a separate question. [Simulations in Section 93](su3-kpz.pdf#page=1203) compare transfers at **two** bonds and suggest small differences from KPZ even after fitting the width. The limiting differences remain conjectural. The [two-bond data](colour_circuit.csv) and [one-bond kurtosis](colour_kurtosis.csv) include sampling errors.
 
-## How can one distinguish the limiting fields?
+**[What a second spin direction reveals](su3-kpz.pdf#page=1247)** is a physical test of the evolution law in Paper 04. In the Heisenberg chain, prepare weak spin pulses along $x$ and $y$ on two disjoint intervals and measure $z$-spin later. Exchanging the two axes reverses the part of the signal proportional to both pulse strengths.
 
-A measurement of the **joint field** rules out a countable sum of independent stationary KPZ modes for all $d\ge2$ in the exchange problem. The **two-point function** alone poses a different question. For unpolarized exchange the proof in Paper 12 applies at every fixed $d\ge10^{200}$. The unpolarized cases $d=2,3,4$ remain open. The separate result for two unequally occupied doublets uses a polarized state.
+## A corrected Yangian charge for electrons
 
-| Paper | Question | Sections |
-| --- | --- | --- |
-| [9. Random matrices and colour transport](papers/09-random-matrices.pdf) | How does the number of colours affect the matrix evolution? | 64–75 |
-| [10. Fluctuations of matrix growth and the spin response](papers/10-fluctuations.pdf) | Which component of the covariance is the same in every dimension? | 76–83 |
-| [11. Spin fluctuations beyond stationary KPZ](papers/11-kpz-field.pdf) | What do two block measurements tell us about independent KPZ modes? What can rotated spin probes exclude? | 84–86 |
-| [12. A two-point test for the stationary KPZ profile](papers/12-kpz-profile.pdf) | When can the pulse shape alone distinguish the two laws for every fitted width? | 87–94 |
-| [13. Equations for the spin pulse](papers/13-evolution.pdf) | Which equations govern the many-colour limit, the finite-colour correction and physical time? | 95–98 |
+**[06 · A Yangian charge for the Hubbard chain](papers/06-hubbard.pdf)** adds a local spin current to the ordered pairs to account for electron hopping. For every nonzero interaction and finite inverse temperature we obtain $z=3/2$ for spin at zero field and charge at half filling. In the supersymmetric $t$–$J$ chain, spin superdiffusion coexists with ballistic particle transport. The proofs are in Sections 15 and 25–27.
 
-Two companions give [bounds from a single sequence of auxiliary spins](papers/auxiliary-spins.pdf) (Appendices A–C) and the [index of formal proofs](papers/verification.pdf) (Appendix F). The latter distinguishes the analytic claims from the precise statements proved in Lean. In particular the formal two-point comparison uses $d\ge10^{250}$.
+## Finding a proof
 
-## Following a reference
+For a browser, open the [collected edition](su3-kpz.pdf). The first bookmark, **Main results and Lean proofs**, groups the results in the order of the six papers. The rest of the bookmarks follow the proofs in section order. From any proof the footer takes you back to the overview, the models or the experimental comparison. To follow links between separate papers, keep the PDFs together in a reader that supports local links.
 
-The papers and the [collected edition](su3-kpz.pdf) have the same section, equation and theorem numbers. Each paper has its own page numbers, contents and references. To use links between papers, keep the PDFs from [papers](papers/) together in a PDF reader that supports local document links. For a browser or a reader that blocks these links, the collected edition has internal links throughout.
+The section, equation and theorem numbers agree across editions. Paper 01 contains Sections 1–14, 16–18, 21–24 and Appendix D. The [reference volume](papers/reference.pdf) contains the discussion and assumptions in Sections 99–101, the auxiliary-spin methods in Appendices A–C and the [Lean index in Appendix F](su3-kpz.pdf#page=1407).
 
-## Typesetting
+The [overview](papers/00-overview.pdf) links the main results to their Lean sources. The [theorem guide](../lean/CORE.md) explains the scope of each formal proof. For example, the formal two-point comparison tests a single stationary reference curve at every width for $d\ge10^{250}$.
 
-All the proofs are in [su3-kpz.tex](su3-kpz.tex). The LaTeX files in [papers/](papers/) contain the introductions, the reading guide and the shared formatting. Each introduction specifies which sections to take from the collected text. For verification marks and the appendix, the [catalog](../lean/formalization.yaml) is authoritative. After editing an entry, run `ruby ../lean/manuscript_table.rb` to regenerate the corresponding LaTeX.
+## Building the PDFs
 
-To compile the collected edition, run `latexmk -pdf su3-kpz.tex` in this directory. For the separate papers run `uv run --no-project papers/build.py` with TeX Live installed. The [build script](papers/build.py) combines each introduction with its sections, compares the numbering with the collected edition and checks the destinations of the links before replacing the PDFs. You can check the existing links separately with `uv run --no-project papers/build.py --check`.
+The proofs are in [su3-kpz.tex](su3-kpz.tex). Each [paper introduction](papers/) names the sections to include and groups them for its contents page. The [catalogue](../lean/formalization.yaml) determines the verification marks and the statement index. After editing an entry, run `ruby ../lean/manuscript_table.rb` to regenerate those parts of the manuscript.
+
+With TeX Live and `uv` installed, run these commands from this directory.
+
+```sh
+latexmk -pdf su3-kpz.tex
+uv run --no-project papers/build.py
+uv run --no-project papers/build.py --check
+```
+
+The [build script](papers/build.py) compares the paper numbering with the collected edition before replacing the PDFs. The last command checks the opening pages, bookmarks and links in the existing PDFs without rebuilding them.

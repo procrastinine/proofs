@@ -16,7 +16,7 @@ The formal result takes as inputs the two equations for the arrays and the two c
 
 ## Can spin measurements determine the energy scale?
 
-In [What two nearby spins reveal about energy relaxation](../../manuscript/conformal.pdf#nameddest=theorem.OPE.2.1), write \(G(n)\) for a spin pair at distance \(n\) and \(a(n)^2\) for a centred energy pair. A short spin pair with separation \(m\), after subtracting its mean, can be used in place of an energy mark with coefficient \(\lambda_m\). The question is what can be inferred about \(a\) and \(\lambda\) when there are limits of normalized spin correlations at fixed ratios of distances.
+In [What two nearby spins reveal about energy relaxation](../../manuscript/conformal-potts.pdf#nameddest=theorem.OPE.2.1), write \(G(n)\) for a spin pair at distance \(n\) and \(a(n)^2\) for a centred energy pair. A short spin pair with separation \(m\), after subtracting its mean, can be used in place of an energy mark with coefficient \(\lambda_m\). The question is what can be inferred about \(a\) and \(\lambda\) when there are limits of normalized spin correlations at fixed ratios of distances.
 
 Lean uses \(s=\log n\), \(d=\log(n/m)\). Lattice distances can be rounded after exponentiating. In `Quench.Scales.Measurements` the input includes a positive spin pair regularly varying with exponent \(-2x\), and the covariance \(V(n,m)\) of the two short pairs at distance \(n\). It requires convergence of \(V/G(n)^2\) to a positive shape at each sufficiently large fixed \(d\), also for ratios tending to that ratio. The remaining input is a relative bound tending to zero with \(d\) on
 
@@ -30,7 +30,7 @@ For four colours, `Measurements.four_colours` takes the balanced collinear four-
 
 ## Absolute normalization and colour twists
 
-To compare normalizations the [paper on absolute powers](../../manuscript/conformal.pdf#nameddest=study.potts-amplitudes) inserts a colour permutation around a period of the torus. The finite identities used for this comparison have both a random-cluster and a transfer-matrix formulation.
+To compare normalizations the [paper on absolute powers](../../manuscript/conformal-potts.pdf#nameddest=study.potts-amplitudes) inserts a colour permutation around a period of the torus. The finite identities used for this comparison have both a random-cluster and a transfer-matrix formulation.
 
 [FK.Transport](../Quench/FK/Transport.lean) works with any group acting on the
 colours. A walk follows open edges and inverts the transport when it

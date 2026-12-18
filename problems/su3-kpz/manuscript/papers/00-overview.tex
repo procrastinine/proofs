@@ -1,0 +1,129 @@
+% Shared by the one-page overview and the collected edition.
+\begin{cover}
+\ifdefined\papername
+  \hypersetup{pdftitle={Superdiffusion in rational spin chains. Main results}}%
+  \phantomsection\label{paper:00-overview}%
+\else
+  \bookmarksetupnext{open,openlevel=1,bold}
+\fi
+\pdfbookmark[0]{Main results and Lean proofs}{overview}
+\ifdefined\papername\else
+  % The first outline follows the papers. The numbered parts below it retain
+  % the order of the proofs and their original section numbers.
+  \newcommand{\topicmark}[3]{%
+    \bookmark[level=#1,dest=\getrefbykeydefault{#2}{anchor}{overview.0}]{#3}}
+  \topicmark{1}{un:sec:test}{01   General Yangian theorem}
+  \topicmark{2}{book:models}{Which models pass?}
+  \topicmark{2}{ug:thm:transport}{Finite range and the exceptional temperature}
+  \topicmark{2}{thm:noise-diffusion}{Random swaps restore diffusion}
+  \topicmark{2}{xxz:thm:window}{The easy-axis XXZ chain near isotropy}
+  \topicmark{1}{un:sec:colour}{02   SU(d) pulse shape}
+  \topicmark{2}{pl:thm:profile}{The limiting pulse}
+  \topicmark{2}{gb:thm:transport}{How temperature sets the width}
+  \topicmark{2}{un:guide}{The qubit experiment and simulations}
+  \topicmark{2}{ci:thm:field}{Why the quantum and classical circuits agree}
+  \topicmark{1}{un:sec:kpz}{03   SU(d) versus stationary KPZ}
+  \topicmark{2}{mb:cor:readings}{Two block measurements for every d}
+  \topicmark{2}{ec:thm:finite}{A difference in shape at large d}
+  \topicmark{2}{nc:sec}{Simulations and the conjecture at d = 2, 3, 4}
+  \topicmark{1}{un:sec:pde}{04   Equations for SU(d) spin transport}
+  \topicmark{2}{kp:thm:airy}{The pulse equation in the many-colour limit}
+  \topicmark{2}{kc:thm:law}{The nonlocal current at fixed d}
+  \topicmark{2}{kc:cor:pulses}{A test with two spin pulses}
+  \topicmark{2}{un:sec:geometry}{Derivation using random matrices}
+  \topicmark{1}{uw:sec}{05   SU(d) and other rational chains in a field}
+  \topicmark{2}{wj:thm:joint}{The crossover to ballistic transport}
+  \topicmark{2}{eu:thm:law}{The velocity distribution in SU(d) exchange}
+  \topicmark{2}{rs:thm:profile}{What happens to equally populated colours?}
+  \topicmark{1}{un:sec:hubbard}{06   A corrected Yangian charge for the Hubbard chain}
+  \topicmark{2}{un:thm:hr}{Why the local correction works}
+  \topicmark{2}{un:thm:hubbard}{Spin and charge in the Hubbard chain}
+  \topicmark{2}{un:thm:gradedscales}{Supersymmetric chains}
+  \topicmark{1}{app:lean}{Lean index}
+\fi
+\band{SPIN TRANSPORT\quad/\quad PAPERS 01--06}{MAIN RESULTS}
+\coverheading{Superdiffusion in rational spin chains}
+\hyperref[un:thm:test]{\textbf{General Yangian theorem}}\enspace
+When a nearest-neighbour bond passes a two-site test for conservation
+of ordered spin pairs, spin spreads over $t^{2/3+o(1)}$ sites
+($\boldsymbol{z=3/2}$). We prove this at zero field for every finite
+inverse temperature $\beta$. For finite-range interactions conserving the same pairs,
+\hyperref[ug:thm:transport]{at most one $\beta$} can be exceptional.
+
+\smallskip
+\thinrule
+\resultrow{01-yangian}{book:models}{01\quad Which models pass?}{%
+Every $\mathrm{SU}(d)$ permutation chain, $d\ge2$, including the
+spin-$1/2$ Heisenberg chain at $d=2$. Other examples include the
+higher-spin Takhtajan--Babujian chains,
+rational orthogonal and symplectic vector chains, the $\mathbf7$ of $G_2$
+and the $\mathbf{26}$ of $F_4$.}
+\smallskip
+\resultrow{}{thm:noise-diffusion}{\phantom{01\quad}Noise and XXZ}{%
+At $\beta=0$, random swaps at any rate $r>0$ restore Gaussian diffusion
+($z=2$, $D=r+J^2/r$ for exchange $J$). For
+\hyperref[xxz:thm:window]{XXZ just above $\Delta=1$} we bound the integrated second moment from below at finite times.}
+\thinrule
+\resultrow{02-sud-profile}{un:sec:colour}{02\quad SU(d) pulse shape}{%
+At fixed $d$, one limiting shape describes permutation chains and
+\hyperref[intro:thermal]{a family of higher spins} at every finite $\beta$.
+Susceptibility sets the width. We find the coefficients of the
+$t^{4/3}$ second moment and $t^{2/3}$ transfer variance.}
+\thinrule
+\resultrow{03-sud-kpz}{un:sec:kpz}{03\quad SU(d) versus KPZ}{%
+Two block measurements exclude sums of independent stationary
+Kardar--Parisi--Zhang (KPZ) modes for all $d\ge2$. The pulse shape
+excludes centred KPZ mixtures for $d\ge10^{200}$. For unpolarized
+$d=2,3,4$, simulations support a \hyperref[nc:conj]{conjectured difference in shape}.}
+\thinrule
+\resultrow{04-sud-evolution}{un:sec:pde}{04\quad SU(d) equations}{%
+At fixed $d$ the spin current is nonlocal. Knowing the initial spin
+along one axis everywhere leaves part of the transfer unpredictable.
+In the many-colour limit a linear dispersive equation gives the pulse.}
+\thinrule
+\resultrow{05-sud-field}{uw:sec}{05\quad SU(d) in a field}{%
+In rational chains spin along a weak field becomes ballistic.
+The difference between equally populated colours can retain $z=3/2$.}
+\thinrule
+\resultrow{06-hubbard}{un:thm:hubbard}{06\quad Hubbard chain}{%
+Adding a spin current to the Yangian charge gives $z=3/2$ for spin
+at zero field and charge at half filling (interaction $U\ne0$, finite $\beta$).}
+
+\thinrule
+\hyperref[un:guide]{\textbf{Google's 46-qubit experiment}}\enspace
+The measured transfer variance was consistent with $t^{2/3}$, while the
+excess kurtosis was far below the stationary KPZ value.
+\hyperref[un:guide]{Compare the data.}
+
+\topic{Main results checked in Lean}
+{\displayface\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+\textbf{Result} & \textbf{Lean declaration and source}\\
+\midrule
+\hyperref[un:thm:test]{Two-site test at every finite $\beta$} &
+  \sourceproof{ThermalRegister/TestTransport}{87}{Yangian.Test.all_threeHalves}\\
+\hyperref[ug:thm:transport]{Finite range, at most one exception} &
+  \sourceproof{ThermalFlow/MagnonTransport}{66}{Yangian.Range.Represents.superdiffusion}\\
+\hyperref[thm:noise-diffusion]{Gaussian diffusion with random swaps} &
+  \sourceproof{Noise/GaussianLimit}{167}{Noise.noiseGaussianLimit}\\
+\hyperref[pl:thm:profile]{Permutation chain profile at $\beta=0$} &
+  \sourceproof{Headline/Profile}{16}{Headline.swap_chain_profile}\\
+\hyperref[mb:cor:readings]{Fourth-cumulant bound at $\beta=0$, all $d\ge2$} &
+  \sourceproof{ModeExclusion/ExchangeExclusion}{22}{ModeExclusion.Microscopic.exchange_cumulant}\\
+\hyperref[ec:cor:stationary]{Two-point test at every width, $d\ge10^{250}$} &
+  \sourceproof{Headline/TraceStationary}{53}{Headline.exchange_not_kpz}\\
+\bottomrule
+\end{tabular*}\par}
+{\displayface\small\color{quiet}
+Here $\beta=0$ means infinite temperature. The last row tests a single Painlev\'e~II reference curve.\par}
+
+\ifdefined\papername
+  \coverfoot{\hyperref[paper:reference]{Discussion and methods}\hfill
+    \hyperref[sec:assumptions]{Assumptions}\hfill\hyperref[app:lean]{Full Lean index}}
+\else
+  \coverfoot{\hyperref[book:models]{Models and temperatures}\hfill
+    \hyperref[un:contents]{Contents}\hfill\hyperref[sec:discussion]{Open questions}\hfill
+    \hyperref[sec:assumptions]{Assumptions}\hfill\hyperref[app:lean]{Full Lean index}}
+\fi
+\end{cover}

@@ -6,8 +6,8 @@ A finite preparation is sensitive to equilibrium correlations of more than two o
 
 ## Thermal protocols and fixed pulse strengths
 
-The analytic criterion in [Theorem 1.1 on thermal protocols](../../manuscript/quenches.pdf#nameddest=study.thermal-protocols) uses the namespace
-`Quench.Protocol`. A hierarchy `W` assigns a complex reading to a label
+To describe the response to a pulse, [Quench.Protocol](../Quench/Protocol/Dyson.lean)
+uses an ordered expansion. A hierarchy `W` assigns a complex reading to a label
 list and its strictly increasing times in \((0,1)\). Outside this open
 simplex the reading is set to zero. The label set is finite, as it can
 be for each experiment. The statement accepts any nontrivial countably

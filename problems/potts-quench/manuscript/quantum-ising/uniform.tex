@@ -1,0 +1,557 @@
+\section{Uniform bounds on the two spectra}
+\label{Qi:uniform-section}
+
+In choosing the scales in \cref{Qi:main} we imposed an upper
+bound on the growth of the maximum $B$ towards smaller momenta.
+In fact the bound holds at every starting scale. The equal-time
+structure factor $D$ obeys a similar estimate.
+
+\begin{theorem}\label{Qi:uniform}
+There exist $0<a<2$ and $C<\infty$ such that, for $0<u\le1$
+and $0<K\le K_0$,
+\begin{equation}\label{Qi:uniform-growth}
+              B(Ku)\le C u^{-a} B(K),\qquad
+              D(Ku)\le C u^{-a} D(K).
+\end{equation}
+\end{theorem}
+
+In particular \cref{Qi:growth,Qi:all-active} apply to every
+sequence with $K\downarrow0$. Every subsequential limit in
+the normalization of \eqref{Qi:Q1} is active and has a
+nonzero fourth cumulant.
+
+We explain the geometry of the proof. If $B$ grows almost
+quadratically over many spatial scales, averages in a small
+box and its distant reflection have a large common contribution
+from low spatial frequencies. An average between them, taken
+entirely at positive times, suffices to predict this contribution
+to the first measurement. After conditioning on spins in the
+intermediate box, the covariance of the first measurement with
+a second one on the opposite side must then be small.
+
+To contradict this, we place the second measurement at negative
+times and consider the conditional covariances of both measurements
+with a third spin. The first is appreciable just before time zero,
+and the second is large with high probability far in the past.
+Analyticity will allow us to compare them at common times.
+We begin with the finite-graph estimate that makes such a
+comparison useful.
+
+\subsection{Conditional covariances on a finite graph}
+
+Write $G$ for the zero-field two-point matrix on a finite
+ferromagnetic Ising graph. Let $P$ be a set of vertices,
+write $C_P$ for covariance conditional on their spins and
+use $\mathbb E[\cdot\mid P]$ for conditional expectation.
+We use the association of increasing functions in arbitrary
+site fields. For completeness, it follows by induction on
+the number of spins. After fixing one spin, each conditional
+law is associated by induction, so means of increasing
+functions are nondecreasing in each of its site fields by
+differentiation. The means therefore increase with the
+fixed spin. Total covariance and the single-spin inequality
+complete the induction. In particular $\mathbb E C_P(X,Z)$
+for increasing $X,Z$ can only decrease if we enlarge $P$.
+
+We quantify this decrease. It is important that we can
+normalize the two endpoint measurements separately, with
+no upper bound on their individual variances.
+
+\begin{lemma}\label{Qi:reveal}
+Let $X,Z$ be linear combinations of the spins with nonnegative
+coefficients, let $w_i\ge0$, and put $S=\{i:w_i>0\}$.
+Suppose $M\ge1$ satisfies
+\[
+ \sup_{i\in S}\sum_j G(i,j)w_j\le M,\qquad
+ \sum_i w_i\big(G(X,i)^2+G(Z,i)^2\big)\le M.
+\]
+For each assignment on $P$,
+\begin{equation}\label{Qi:patch-loss}
+ C_P(X,Z)-\mathbb E[C_{P\cup S}(X,Z)\mid P]\ \ge\
+ c_M\left(\sum_i w_i C_P(X,i) C_P(Z,i)\right)^3
+\end{equation}
+with $c_M>0$ independent of the graph and the assignment.
+In particular, averaging and using Jensen's inequality gives
+\begin{equation}\label{Qi:overlap}
+ \mathbb E C_P(X,Z)\ \ge\
+ c_M\left(\sum_i w_i\,
+       \mathbb E[C_P(X,i)C_P(Z,i)]\right)^3 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix the values on $P$. Throughout the proof let $\mathbb E$
+and $\operatorname{Cov}$ refer to the law at these fixed
+values, including any independent Gaussian variables we add.
+Observe a noisy copy of the spin vector,
+\[
+              V_i=\sqrt{w_i}\sigma_i,\qquad
+              Y=\sqrt{\tau}V+N,
+\]
+where $N$ has independent standard Gaussian coordinates
+and $0<\tau\le1/(2M)$. Since $\|V\|^2$ is constant, conditioning
+also on $Y$ amounts to adding site fields. Denote means and
+covariances in this law by $m_X(Y)$ and $C_Y(X,Z)$.
+By association, \cite[Corollary~1.3]{Qi:DSS} and ferromagnetic
+monotonicity on restoring deleted vertices,
+$0\le C_Y(i,j)\le G(i,j)$, also at $\tau=0$.
+In particular
+\[
+     \partial_i m_X(Y)=\sqrt{\tau w_i}\,C_Y(X,i)\ge0,\qquad
+     \|\nabla m_X(Y)\|^2\le\tau M .
+\]
+The same statements hold for $Z$. By the Schur test with
+weights $\sqrt{w_i}$ on their support,
+$\operatorname{Cov}(V\mid Y)\preceq M I$ as quadratic forms.
+
+The density of $Y$ is a finite Gaussian mixture. The Hessian
+of its negative logarithm is
+$I-\tau\operatorname{Cov}(V\mid Y)\succeq I/2$, so its
+Poincar\'e constant is at most two. One way to see the
+last assertion is to write the density as $e^{-U}$ and
+use the diffusion semigroup $P_t$ with generator
+$\Delta-\nabla U\cdot\nabla$. The drift is globally
+Lipschitz, and solutions driven by the same Brownian motion
+contract distances by $e^{-t/2}$. By differentiation of the
+flow and Cauchy--Schwarz,
+$|\nabla P_t f|^2\le e^{-t}P_t|\nabla f|^2$.
+Integration by parts gives invariance of $e^{-U}$ and
+$\frac{d}{dt}\mathbb E(P_t f)^2=-2\mathbb E|\nabla P_t f|^2$.
+For bounded smooth Lipschitz functions the variance tends to
+zero by the contraction, proving the bound by integration.
+
+For a function $g$ of the spins, differentiation and this
+Poincar\'e inequality give
+\[
+ \operatorname{Var}\mathbb E[g\mid Y]
+ \le 2\tau\,\mathbb E\|\operatorname{Cov}(g,V\mid Y)\|^2
+ \le 2\tau M\operatorname{Var}g .
+\]
+By duality on the centred $L^2$ spaces, for any square
+integrable function of $Y$,
+\[
+        \operatorname{Var}\mathbb E[f(Y)\mid\sigma]
+                  \le 2\tau M\operatorname{Var}f(Y).
+\]
+Set
+\[
+  a_X=(\sqrt{w_i}\operatorname{Cov}(X,\sigma_i))_i,\qquad
+  A_X(\sigma)=\tau^{-1/2}\mathbb E[\nabla m_X(Y)\mid\sigma].
+\]
+The dual bound and the gradient estimate imply
+$\mathbb E\|A_X-\mathbb E A_X\|^2\le 2\tau M^2$.
+Also, for a unit vector $v$,
+\[
+ |v\cdot(a_X-\mathbb E A_X)|
+   =|\operatorname{Cov}(m_X(Y),\mathbb E[v\cdot V\mid Y])|
+   \le 2\tau M^{3/2}.
+\]
+Indeed the first variance is at most $2\tau M$ by Poincar\'e,
+and the second is at most $2\tau M^2$ since
+$\operatorname{Cov}(V)\preceq M I$. Thus
+$\mathbb E[A_X\cdot A_Z]\ge a_X\cdot a_Z-O_M(\tau)$.
+
+The left side of \eqref{Qi:patch-loss} is at least
+$\operatorname{Cov}(m_X(Y),m_Z(Y))$. Indeed, given $Y$,
+the conditional means on revealing the exact spins in $S$
+are increasing functions of those spins and hence have
+nonnegative covariance. The readings give no additional
+information once those spins are known. Now condition the
+two posterior means on the original spins. Their noise
+averages are increasing, so association gives
+\[
+ \operatorname{Cov}(m_X(Y),m_Z(Y))\ge
+ \mathbb E_\sigma\operatorname{Cov}_N
+           \big(m_X(\sqrt{\tau}V+N),m_Z(\sqrt{\tau}V+N)\big).
+\]
+For fixed spins this Gaussian covariance is the integral over
+$0\le u\le1$ of
+$\mathbb E_{N,N'}[\nabla m_X(Y)\cdot\nabla m_Z(Y')]$,
+where $Y'=\sqrt\tau V+N'$ and $N,N'$ are jointly standard
+Gaussian vectors with cross-covariance $uI$.
+Differentiate the expectation of the product in $u$ and
+integrate by parts to get this formula. The integrand is
+nonnegative. At zero it is $\tau A_X\cdot A_Z$, and it
+differs from this value by at most $u\tau M$.
+Indeed on centred functions the Gaussian conditional expectation
+operator between the two noises has norm at most $u$, as
+seen by expansion in Hermite polynomials.
+Retaining $0\le u\le h$ gives
+\[
+ \operatorname{Cov}(m_X(Y),m_Z(Y))\ge
+           h\tau\big(a_X\cdot a_Z-O_M(\tau+h)\big).
+\]
+Since $a_X\cdot a_Z$ lies in $[0,M]$, taking both $\tau$
+and $h$ to be a sufficiently small multiple of this product
+when it is positive gives \eqref{Qi:patch-loss}.
+\end{proof}
+
+\subsection{Many annuli of comparable weight}
+
+Use $a_i=e^{-2i} B_i$ from \eqref{Qi:Q19} and let
+$A_i=\sum_{n\ge i}a_n$, $L_i=A_i/a_i$.
+A uniform bound $L_i\le L_*$ would give
+$A_{i+1}\le(1-1/L_*)A_i$. Iteration and monotonicity between
+the discrete frequencies would give the first estimate of
+\eqref{Qi:uniform-growth}. Suppose then that $L_i$ is unbounded.
+
+There is a fixed $\alpha>0$ and a sequence of indices $i$ with
+$L=L_i\to\infty$ such that, writing $j=i+\lfloor\alpha L\rfloor$,
+\begin{equation}\label{Qi:many-annuli}
+                           a_j\ge a_i/4 .
+\end{equation}
+Indeed take $C_0\alpha<1/4$ in \eqref{Qi:Q19}. Then
+$A_j\ge3 A_i/4$ and failure of the test gives $L_j\ge3L_i$.
+Starting with $L_i$ arbitrarily large, we cannot continue
+to fail forever. The indices would grow at least geometrically
+in the number of tests, while $A_i$ would decay at most
+geometrically in that number. This contradicts the infrared
+bound $A_i\lesssim e^{-i/2}$.
+
+With $S_j$ a maximizing frequency at $K_j$, put
+\[
+ l=i+\lfloor\alpha L/2\rfloor,\qquad
+ r=K_i^{-1},\qquad d=K_l^{-1},\qquad
+ T=1/S_j,\qquad q=A_i/\sqrt T .
+\]
+Both spatial lengths tend to infinity and $r/d\to0$.
+Also $T\to\infty$ since $B_j\to\infty$ and $F(k,s)\lesssim s^{-2}$.
+
+Recall the annuli $Q_n$ from \eqref{Qi:Q20} and
+the layer transforms $b_t(k)$ from \eqref{Qi:Q13}. With
+$k\in Q_n$, $n\ge i$, the time average of $b_{|t-u|}(k)$
+in one or both variables against probability densities
+bounded by $C/T$ is at most $C'e^{2n}a_n/\sqrt T$ by
+\eqref{Qi:Q14}. If the time separation is at least $HT$,
+$H\ge1$, we also have a factor $C/\sqrt H$ in this bound.
+Conversely, for fixed $H<\infty$,
+\begin{equation}\label{Qi:many-layers}
+ b_t(k)\gtrsim_H e^{2n}a_i/\sqrt T
+   \qquad(0\le t\le HT,\quad i\le n\le j,\quad k\in Q_n).
+\end{equation}
+In fact $F(k,S_j)\gtrsim e^{2n}a_i/\sqrt{S_j}$ by
+\eqref{Qi:many-annuli} and \eqref{Qi:Q20}. Energies above
+$C S_j$ in \eqref{Qi:Q13} contribute at most
+$2F(k,C S_j)\lesssim e^{2n}a_i/\sqrt{C S_j}$.
+Choose $C$ large, then use
+$2E/(E^2+S_j^2)\le1/S_j$ and the lower bound on the
+Laplace multiplier for the remaining energies.
+
+For $n=i,l$ define
+\[
+              Q^{(n)}(t)=\int_{|k|_\infty\le K_n}
+                                   b_{|t|}(k)\,d_*k .
+\]
+With the time averaging just specified, the average of $G$
+at spatial separations $O(K_n^{-1})$ against a smooth spatial
+probability bump at scale $K_n^{-1}$ equals the corresponding
+average of $Q^{(n)}$ up to $O(q/L)$. Here and below the bumps
+are fixed smooth compactly supported profiles, translated and
+rescaled on the lattice with total mass one. The other spatial
+argument can be a single site.
+
+To verify the estimate, below $K_n$ the spatial multiplier
+differs from one by at most $C|k|/K_n$. Its error is summable
+against the annular bound $Ca_i/\sqrt T$ by \eqref{Qi:Q19}.
+Between $K_n$ and $K_i$ the multiplier is bounded by
+$C K_n/|k|$ by finite differences. Above $K_i$ use
+$B(k)\lesssim B_i$ and the bound $C(K_n/|k|)^4$.
+All three errors are $O(a_i/\sqrt T)=O(q/L)$.
+The averages themselves are $O(q)$, with an extra
+$C/\sqrt H$ for time separations of at least $HT$.
+
+For $n=l$ the same estimates apply even at individual spatial
+displacements with $d/2\le |x_1|\le3d$, $|x_2|\le3d$.
+By the physical-space comparisons of \cref{Qi:fourier}, use
+a smooth probability bump in $[-d/8,d/8]^2$ for an upper
+bound and one supported in $[4d,5d]^2$ for a lower bound.
+We also obtain by smooth majorization the local mass bound
+\begin{equation}\label{Qi:small-mass}
+        \sum_{|x|_\infty\le C r}\int_{-CT}^{CT}G(x,t)\,dt
+                                       \lesssim_C r^2 Tq
+\end{equation}
+for every fixed $C$.
+
+\subsection{Conditioning on a patch in the future}
+
+Normalize each spin in the following observations by $1/\sqrt q$.
+Take $X,Z$ to be averages with smooth spatial probabilities in
+squares of radius $r/8$ about $(d,0)$ and $(-d,0)$ respectively,
+rounding lattice centres. Their time probabilities are smooth
+and supported, in units of $T$, in $[1,2]$ and $[-H-4,-H-3]$.
+Here $H>4$ is fixed and will be chosen large.
+Write $\mathcal Y$ for the square of radius $r/8$ about
+$(d+4r,0)$, and
+\[
+             Y_y(t)=\sigma(y,tT)/\sqrt q,\qquad
+             y\in\mathcal Y,\quad t\in I=(-H-3,0).
+\]
+Finally let $W$ have the same time weight as $X$ and a smooth
+spatial probability in the square of radius $d/10$ about zero.
+In the patch $|x|_\infty\le d/8$ at scaled times in $[1,2]$,
+take a finite set $P$ of spins sufficient to approximate $W$
+in $L^2$ to error at most $L^{-1/2}$. Such a Riemann
+approximation exists at each fixed scale by continuity.
+Write $C_P$ for conditional covariance.
+
+We specify how to pass the conditioning arguments to the model.
+Comparisons with a complete separating plane are made first
+in finite free boxes symmetric in the corresponding plane on
+a time mesh. Each comparison may use its own boxes.
+Once the plane has been removed from the estimate, free
+exhaustion, the continuous-time limit and the critical limit
+apply as in \cref{Qi:fourier}. At fixed scales only the finite
+set $P$ needs to be retained in conditional expressions.
+Indeed sum over its finitely many sign patterns, using the
+spin moment limits for each pattern. Patterns of limiting
+probability zero cost nothing by boundedness at fixed scales.
+For time integrals first use finite sums and then pass to
+the integrals by continuity. In particular \cref{Qi:reveal}
+applies to finite samples, with the row bound on the right
+checked by taking the same limits.
+
+Let $A$ be the slab $|x_1|\le d/8$ at all times, with its
+right face rounded to a site mirror $\theta$.
+In the finite-box comparison the conditional mean of $X$
+given $A$ equals the mean given its right face. By the Markov
+property and reflection its squared norm is $G(X,\theta X)$.
+Here $G$ on observations includes their normalizations.
+Consequently the expression for the following squared
+distance, after the limits, satisfies
+\[
+ \|\mathbb E[X\mid A]-W\|_2^2
+    =G(X,\theta X)-2G(X,W)+G(W,W)=O(1/L).
+\]
+All three terms have the same leading time average of
+$Q^{(l)}/q$. Since $X,Z$ are independent given $A$ and
+$P\subset A$, the finite-box inequality is
+\[
+    0\le\mathbb E C_P(X,Z)
+       \le \|\mathbb E[X\mid A]-\mathbb E[X\mid P]\|_2\,\|Z\|_2 .
+\]
+Use the sampled approximation to $W$ in this projection bound.
+Since $\|Z\|_2=O(1)$ by the smooth average estimate at scale $r$,
+we get
+\begin{equation}\label{Qi:conditional-small}
+                       \mathbb E C_P(X,Z)=O(L^{-1/2}).
+\end{equation}
+
+In the other direction, condition further on $A$. For
+$t\in[-2,-1]$ the monotonicity under further conditioning
+and reflection give
+\begin{equation}\label{Qi:conditional-first}
+ \mathbb E C_P(X,Y_y(t))\ge
+ G(X,Y_y(t))-G(\theta X,Y_y(t))\ge c>0.
+\end{equation}
+Indeed the difference uses the annuli from $i$ to $l-1$ by
+the comparisons with $Q^{(i)}$ and $Q^{(l)}$.
+Use \eqref{Qi:many-layers} with time separation bounded by $4T$.
+
+For $t\in[-H-2,-H-1]$, condition instead on all spins at
+times at and above zero. By reflection $\theta_t$ in time zero,
+\[
+ \mathbb E C_P(Z,Y_y(t))
+ \ge G(Z,Y_y(t))-G(\theta_t Z,Y_y(t))
+ \ge G(Z,Y_y(t))-C/\sqrt H .
+\]
+Here $G(Z,Y_y(t))\ge c_0>0$ uniformly in $H$ by
+\eqref{Qi:many-layers} on the annuli $l$ through $j$ and
+the comparison at spatial scale $d$. Since
+$C_P(Z,Y_y(t))\le G(Z,Y_y(t))$, this yields
+\begin{equation}\label{Qi:conditional-second}
+           \mathbb P(C_P(Z,Y_y(t))<c_0/2)\le C'/\sqrt H.
+\end{equation}
+Both conditional covariances are nonnegative and bounded by
+a fixed constant throughout $I$ by the signed-field bound and
+the smooth estimate at scale $r$.
+
+Take $y$ uniform in $\mathcal Y$ independently of the spins.
+For every compact subinterval $J\subset I$,
+\begin{equation}\label{Qi:conditional-disjoint}
+    \int_J\mathbb E[C_P(X,Y_y(t))C_P(Z,Y_y(t))]\,dt\to0 .
+\end{equation}
+Indeed apply \cref{Qi:reveal} with uniform weights on
+$\mathcal Y$ times the temporal sampling weights on $J$,
+divided by $q$. The row sums are bounded by
+\eqref{Qi:small-mass}. For the second hypothesis, the
+\emph{unnormalized} site spin at each of these points has
+pairing $O(\sqrt q)$ with $X$ and $Z$. Thus we can use
+\eqref{Qi:conditional-small} with a fixed constant in
+\eqref{Qi:overlap}.
+
+\subsection{Comparing the two time intervals}
+
+It will suffice to continue just the first conditional
+covariance in time. For fixed $y$ let
+\[
+            A_y(t)=C_P(X,Y_y(t)),\qquad t\in I .
+\]
+All measurements other than $Y_y(t)$ in this expression
+are at positive times. We show that on each sufficiently
+small closed interval in $I$ the coefficients of this
+random function in the orthonormal polynomial basis of
+\eqref{Qi:poly} satisfy
+\begin{equation}\label{Qi:conditional-coeff}
+         \mathbb E|\langle A_y,p_n\rangle|\le C e^{-cn}.
+\end{equation}
+Here the scalar product uses uniform probability on the
+interval. The constants are independent of $y$ and of the
+choice of the finite sample $P$ in the specified patch.
+
+For any $P$-measurable $B_*$ with $|B_*|\le1$ put
+$U=B_*(X-\mathbb E[X\mid P])$. Then
+\[
+       \mathbb E[B_* A_y(t)]=\mathbb E[U Y_y(t)],
+          \qquad \|U\|_2\le \|X\|_2\le C .
+\]
+We first average $Y_y$ over a small neighbourhood of $y$.
+Use the sites $y+a e_1+b(e_1+e_2)$ with
+$0\le a,b\le\lfloor\eta r\rfloor$ and equal weights, where
+$0<\eta<1/16$. Write $\overline Y_y$ for the result.
+It uses at least $\eta^2 r^2$ distinct sites, also when
+$\eta r<1$.
+
+For each time weight of absolute value at most one on the
+interval, the cost of this averaging in the tested
+expectation is $O(\eta)$. Indeed in both directions $e_1$
+and $e_1+e_2$ the projection of $y$ is separated by at least
+$c r$ from $X$ and the patch. This gap persists throughout
+the averaging region. Thus \eqref{Qi:S2} and \eqref{Qi:slide}
+give an interpolation bounded on a complex disk of radius
+$c'r$ in lattice units around each site, in either direction.
+For the side with $U$ the reflected norm is bounded by its
+ordinary norm. For the side with the tested spin, the
+reflected displacement is of order $r$, including after
+the preliminary translation in \eqref{Qi:slide}. The
+reflected squared norm is therefore bounded by
+\eqref{Qi:small-mass} and spatial monotonicity, integrating
+first in the time difference. Cauchy's derivative estimate
+now gives the stated cost by summing the displacements in
+the two directions.
+
+On a fixed complex neighbourhood of the interval,
+$\mathbb E[U\overline Y_y(t)]$ has holomorphic continuation
+bounded by $C/\eta$. To see this, reflect in time zero.
+The vector for the positive-time observable $U$ has norm
+at most $\|U\|_2$. For the other vector retain a fixed
+positive part of the gap and use the spectral calculus for
+$TK$ with $K$ the ground-state generator. At a gap
+$a_0 T$ with $a_0>0$ the squared norm is bounded by a
+constant times
+\[
+ \frac1{\eta^2 r^2 q}
+       \sum_{|x|_\infty\le 4r}G(x,2a_0 T)\le C_{a_0}/\eta^2 ,
+\]
+by time monotonicity and \eqref{Qi:small-mass}. The
+finite-spin functions in $U$ are allowed by expansion
+in monomials, and the integrations in $X$ follow by
+approximation. Only the norm bound is used, independently
+of the number of monomials.
+
+By \eqref{Qi:poly} and the polynomial approximation following
+it, the coefficient of degree $n$ for $\mathbb E[B_* A_y]$
+is bounded by
+\[
+                   C(n+1)\eta+C\eta^{-1}e^{-c_0 n}.
+\]
+Set $\eta=e^{-c_0 n/2}/32$ and take $B_*$ to be the sign
+of the random coefficient. This proves
+\eqref{Qi:conditional-coeff}.
+
+Take a closed interval $J\subset I$ containing both
+$[-2,-1]$ and $[-H-2,-H-1]$ in its interior, and a finite
+cover of $J$ by the interiors of smaller intervals with
+\eqref{Qi:conditional-coeff}. With arbitrarily high
+probability, uniformly in the scale and after sampling
+$y$, the sums of absolute coefficients with weights
+$e^{cn/2}$ on these intervals are bounded by a fixed
+constant. This follows from \eqref{Qi:conditional-coeff}
+and Markov's inequality. Such a bound gives compactness
+in the uniform norm on $J$, with each limit real analytic
+in the interior. Indeed \eqref{Qi:poly} bounds the tails
+on the real intervals. The polynomials grow by at most
+an additional factor $C_\rho\rho^n$ on a complex ellipse
+with parameter $\rho>1$, by Chebyshev expansion, and one
+can take $\rho<e^{c/2}$. The continuous profiles at each
+fixed scale agree with their polynomial expansions.
+
+By \eqref{Qi:conditional-first} and the deterministic
+upper bound, $\int_{-2}^{-1} A_y(t)\,dt$ exceeds a fixed
+positive constant with probability at least $p>0$
+independent of $H$. Choose $H$ sufficiently large that
+by \eqref{Qi:conditional-second} the set of times in
+$[-H-2,-H-1]$ with $C_P(Z,Y_y(t))\ge c_0/2$ has length
+at least $1/2$ except with probability below $p/4$.
+Use the compactness bound with exceptional probability
+below $p/4$ as well. By \eqref{Qi:conditional-disjoint}
+we can now choose samples satisfying all three conditions
+with integral of the product on $J$ tending to zero.
+Pass to a uniformly convergent subsequence of $A_y$.
+Its nonnegative analytic limit has a positive integral
+on the first interval. On the second it must vanish on
+a set of length at least $1/2$, since for each $\epsilon>0$
+the set where it is below $\epsilon$ has at least that
+length. This contradiction proves the first bound of
+\eqref{Qi:uniform-growth}.
+
+\subsection{The equal-time spectrum}
+
+We can now use the same conditioning argument at individual
+times, with no need for analytic interpolation. By
+\eqref{Qi:Q5} and the bound just proved,
+$D_n\asymp \sqrt{S_n}\,B_n$ uniformly in $n$.
+Set $a_n'=e^{-2n}D_n$ and $A_i'=\sum_{n\ge i}a_n'$.
+The spatial comparisons and the integrated infrared bound
+give $a_n'\lesssim a_i'$ for $n\ge i$ and
+$A_i'\lesssim e^{-i}$. If the second bound of
+\eqref{Qi:uniform-growth} failed, we could again select
+$i$, $L=A_i'/a_i'\to\infty$, $l$ and $j$ as in
+\eqref{Qi:many-annuli} with these new weights. Then
+$a_n'\asymp a_i'$ throughout $i\le n\le j$.
+
+Keep $r,d$ as before but put $T=1/S_l$, $q=A_i'$.
+For $i\le n\le l$ the first bound in
+\eqref{Qi:uniform-growth} gives
+\[
+ \sqrt{S_n/S_l}\asymp (D_n/D_l)(B_l/B_n)
+                        \lesssim e^{-(2-a)(l-n)} .
+\]
+Consequently $b_{2T}(k)\gtrsim D_n$ on $Q_n$ for these $n$.
+Indeed \eqref{Qi:many-layers} applied at the maximizing
+frequency of $K_n$ works for all times up to a fixed multiple
+of $1/S_n$, with lower bound $c B_n\sqrt{S_n}$.
+On the other hand
+\begin{equation}\label{Qi:conditional-late}
+ \int_{|k|_\infty\le K_l} b_{2T}(k)\,d_*k
+   \lesssim \sqrt{S_l}\sum_{n\ge l}e^{-2n}B_n
+   \lesssim a_l'=o(q)
+\end{equation}
+by \eqref{Qi:Q14} and the bound on $B$.
+All comparisons with the truncated integrals $Q^{(i)}$
+and $Q^{(l)}$ remain valid at individual times with this
+choice of $q$, using $b_t\le D$ for the upper bounds.
+The equal-time mass in a spatial square of radius $Cr$
+is at most $C' r^2 q$.
+
+Take $X,W$ at time $T$, and $Z,Y_y$ at time $-T$, with
+the same spatial choices as before. Let $P$ consist of
+the whole spatial patch at time $T$. The spatial reflection
+proof gives \eqref{Qi:conditional-small} as before, and
+$\mathbb E C_P(X,Y_y)\ge c>0$ by the lower bound on
+$b_{2T}$ in the inner annuli. Time reflection and
+\eqref{Qi:conditional-late} give
+\[
+        \mathbb E C_P(Z,Y_y)\ge G(Z,Y_y)-o(1).
+\]
+We have $G(Z,Y_y)\ge c'>0$ by the equal-time contribution
+of the annuli between $l$ and $j$. Since $C_P(X,Y_y)$
+is uniformly bounded and $C_P(Z,Y_y)\le G(Z,Y_y)$,
+\[
+ \mathbb E[C_P(X,Y_y)C_P(Z,Y_y)]
+      \ge G(Z,Y_y)\,\mathbb E C_P(X,Y_y)-o(1)\ge c''>0.
+\]
+Now apply \cref{Qi:reveal} with uniform weights on
+$\mathcal Y$ at time $-T$ divided by $q$. The row bound
+follows from the equal-time mass estimate. This contradicts
+\eqref{Qi:conditional-small} and completes the proof of
+\cref{Qi:uniform}.

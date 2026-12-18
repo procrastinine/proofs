@@ -1,43 +1,118 @@
-% The papers use the notation and numbering of the collected edition.
+% Title pages and navigation use the same type and colours in both editions.
+\usepackage[T1,OT1]{fontenc}
+\usepackage{needspace}
 \emergencystretch=3em
-\setcounter{tocdepth}{2}
-\definecolor{ink}{HTML}{142F48}
-\definecolor{water}{HTML}{116661}
-\definecolor{quiet}{HTML}{4D6072}
-\hypersetup{linkcolor=ink,citecolor=ink,filecolor=water,urlcolor=quiet,
-  bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1}
-\makeatletter
-\renewcommand{\@pnumwidth}{2.35em}
-\renewcommand{\@tocrmarg}{3.1em}
-\patchcmd{\l@section}{1.5em}{2.15em}{}{\errmessage{Unknown section entry in contents}}
-\renewcommand*\l@subsection{\@dottedtocline{2}{2.15em}{3.15em}}
-\makeatother
+\definecolor{ink}{HTML}{162F46}
+\definecolor{water}{HTML}{08675F}
+\definecolor{quiet}{HTML}{455E70}
+\definecolor{hairline}{HTML}{B7CACD}
+\newcommand{\displayface}{\fontencoding{T1}\fontfamily{SourceSansThree-TLF}\selectfont}
+\newcommand{\readingface}{\fontencoding{T1}\fontfamily{bch}\selectfont}
+\newcommand{\codeface}{\fontencoding{T1}\fontfamily{zi4}\selectfont}
+% The boxes of a Young diagram label the spin on one site.
+\newcommand{\spinboxes}[2]{%
+  \ensuremath{\vcenter{\hbox{\setlength{\unitlength}{.55em}%
+    \begin{picture}(#1,#2)\linethickness{.65pt}\color{water}%
+      \multiput(0,0)(1,0){\numexpr#1+1\relax}{\line(0,1){#2}}%
+      \multiput(0,0)(0,1){\numexpr#2+1\relax}{\line(1,0){#1}}%
+    \end{picture}}}}}
+\newcommand{\band}[2]{%
+  {\displayface\bfseries\small\color{water}#1\hfill #2\par}
+  \vspace{4pt}{\color{water}\hrule height 1pt}\vspace{12pt}}
+\newcommand{\coverheading}[1]{%
+  {\displayface\bfseries\color{ink}\fontsize{25}{27}\selectfont #1\par}\vspace{10pt}}
+\newcommand{\topic}[1]{%
+  \par\addvspace{11pt}{\displayface\bfseries\large\color{ink}#1\par}\nobreak\vspace{2pt}}
+\renewenvironment{abstract}{\par\smallheading{Abstract}\quad\ignorespaces}{\par}
+\newcommand{\smallheading}[1]{{\displayface\bfseries\color{water}#1}}
+\newcommand{\thinrule}{\par\vspace{5pt}{\color{hairline}\hrule height .5pt}\vspace{5pt}}
+\newenvironment{cover}{%
+  \thispagestyle{empty}\begingroup
+  \hypersetup{linkcolor=water,filecolor=water,urlcolor=water}%
+  \readingface\color{ink}\raggedright\parindent=0pt\parskip=0pt
+  \hyphenpenalty=10000\exhyphenpenalty=10000\relax
+}{\par\endgroup}
+\newcommand{\coverfoot}[1]{%
+  \par\vfill{\color{water}\hrule height .7pt}\vspace{6pt}%
+  {\displayface\small\bfseries #1\par}}
 
+% A paper title in the overview opens either a PDF or the result in the book.
+\newcommand{\paperjump}[3]{%
+  \ifdefined\papername
+    \ifstrempty{#1}{\hyperref[#2]{#3}}{\hyperref[paper:#1]{#3}}%
+  \else\hyperref[#2]{#3}\fi}
+% Pin line links to the source edition in which the declarations were checked.
+\newcommand{\proofrevision}{5877e8b025bf5663122b8121ef4c90f5515e4ec4}
+\newcommand{\sourceproof}[3]{%
+  \href{https://github.com/procrastinine/proofs/blob/\proofrevision/problems/su3-kpz/lean/Kpz/#1.lean\#L#2}%
+       {{\codeface\detokenize{Kpz.#3}}}}
+\newcommand{\resultrow}[4]{%
+  \noindent\begin{minipage}[t]{.259\linewidth}%
+    \displayface\bfseries\raggedright
+    \paperjump{#1}{#2}{#3}\end{minipage}%
+  \hfill\begin{minipage}[t]{.731\linewidth}\raggedright #4\end{minipage}\par}
+
+% Each paper has a one-page abstract and a short contents page. Subsections
+% are still available in the PDF outline.
 \newcommand{\paper}[3]{%
   \hypersetup{pdftitle={#3},pdfsubject={Spin transport in rational chains}}%
-  \phantomsection\label{paper:\papername}%
-  \pdfbookmark[0]{#3}{start}%
-  \begingroup
-  \setlength{\parindent}{0pt}%
-  \sffamily\color{water}\small\bfseries
-  SPIN TRANSPORT\quad/\quad #1\hfill #2\par
-  \vspace{3pt}\hrule height .8pt
-  \vspace{16pt}%
-  {\color{ink}\raggedright\fontsize{24}{27}\selectfont #3\par}
-  \vspace{13pt}%
-  \endgroup}
-\newenvironment{overview}{\begingroup
-  \parindent=0pt\parskip=5pt\relax}{\par\endgroup}
-\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par\nobreak}
+  \gdef\shorttitle{#1\quad #3}%
+  \phantomsection\label{paper:\papername}\pdfbookmark[0]{#3}{start}%
+  \band{SPIN TRANSPORT\quad/\quad #1}{#2}%
+  \coverheading{#3}}
+\newcommand{\jump}[2]{\hyperref[#1]{#2\enspace\textnormal{p.\,\pageref*{#1}}}}
+\newcommand{\firstpages}[3]{%
+  \par\vfill{\displayface\bfseries #1\hfill #2\hfill #3\par}}
 \newcommand{\contents}{%
-  \par\vfill\begingroup\noindent\color{water}\hrule height .6pt\medskip
-  \noindent\small\color{quiet}Section and theorem numbers agree across the series.
-  Green references open companion papers when the PDFs are in one folder.\par\smallskip
-  \noindent\sffamily\footnotesize
-  \hyperref[paper:reading-guide]{Reading guide}\quad/\quad
-  \hyperref[sec:assumptions]{Assumptions}\quad/\quad
-  \hyperref[app:lean]{Formal verification}\hfill
-  \hyperref[local:\papername]{Contents of this paper}\par
-  \endgroup
-  \clearpage\phantomsection\label{local:\papername}\pdfbookmark[0]{Contents}{contents}
-  \tableofcontents}
+  \coverfoot{\hyperref[local:\papername]{Contents}\hfill
+    \hyperref[paper:00-overview]{All papers}\hfill
+    \hyperref[sec:assumptions]{Assumptions}\hfill
+    \hyperref[app:lean]{Lean index}}}
+\newcommand{\papercontents}{%
+  \clearpage
+  \phantomsection\label{local:\papername}\pdfbookmark[0]{Contents}{contents}
+  \begin{cover}
+    \band{\shorttitle}{CONTENTS}
+    \begingroup\displayface
+    \printlocaltoc
+    \endgroup
+    \coverfoot{Section and theorem numbers match the collected edition.
+      \hfill\hyperref[paper:00-overview]{Overview}}
+  \end{cover}\clearpage}
+\makeatletter
+\newcommand{\printlocaltoc}{\@starttoc{toc}}
+\newcommand{\paperstyle}{%
+  \hypersetup{linkcolor=ink,citecolor=ink,filecolor=water,urlcolor=quiet,
+    bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=0,bookmarksdepth=2}%
+  \setcounter{tocdepth}{1}%
+  \renewcommand*\l@part[2]{%
+    \par\addvspace{12pt}{\large\bfseries\color{water}##1\par}\nobreak\vspace{2pt}}%
+  \renewcommand*\l@section[2]{%
+    \par\addvspace{2pt}\noindent\begingroup
+    \def\numberline####1{\makebox[2.1em][l]{\bfseries####1}}%
+    \hangindent=2.1em\rightskip=2.6em\parfillskip=-2.6em
+    \hypersetup{linkcolor=ink}##1\nobreak\hfill\makebox[2.5em][r]{##2}\par\endgroup}%
+  \renewcommand*\l@subsection[2]{%
+    \begingroup\small\@dottedtocline{2}{2.3em}{3.35em}{##1}{##2}\endgroup}%
+  \pagestyle{papers}}
+\newcommand{\ps@papers}{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\displayface\footnotesize\color{quiet}%
+    \hyperref[paper:\papername]{\shorttitle}\hfill
+    \hyperref[local:\papername]{Contents}\qquad\textbf{\thepage}}%
+  \let\@evenfoot\@oddfoot}
+\newcommand{\ps@collected}{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\displayface\footnotesize\color{quiet}%
+    \hypersetup{linkcolor=quiet}%
+    \hyperlink{overview.0}{Main results}\qquad
+    \hyperref[book:models]{Models}\qquad
+    \hyperref[un:guide]{Experiment and simulation}\hfill
+    \hyperref[un:contents]{Contents}\qquad
+    \hyperref[app:lean]{Lean index}\qquad\textbf{\thepage}}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\newcommand{\paperdivision}[1]{%
+  \clearpage\phantomsection\addcontentsline{toc}{part}{#1}%
+  \noindent{\displayface\bfseries\color{water}#1\par}\nobreak
+  \vspace{3pt}{\color{water}\hrule height .7pt}\nobreak}

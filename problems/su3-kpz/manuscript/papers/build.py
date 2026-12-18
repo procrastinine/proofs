@@ -4,8 +4,8 @@
 # ///
 """Typeset the papers from the shared text and check the links between them.
 
-Run with uv run build.py from this directory. Each introduction is a TeX
-file whose first line identifies the sections of su3-kpz.tex it introduces.
+Run with uv run build.py from this directory. Each introduction starts
+with the section ranges and headings used in that paper's contents.
 """
 
 import argparse
@@ -22,7 +22,7 @@ import pikepdf
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BOOK = ROOT / "su3-kpz.tex"
-GUIDE = "reading-guide"
+GUIDE = "00-overview"
 
 
 def read(path):
@@ -45,11 +45,16 @@ def sections(spec):
 
 
 def introductions():
-    files = {}
+    files = {GUIDE: ([], read(HERE / f"{GUIDE}.tex"))}
     for path in sorted(HERE.glob("*.tex")):
-        first, _, rest = read(path).partition("\n")
-        if first.startswith("% Sections "):
-            files[path.stem] = (list(sections(first[11:])), rest)
+        body = read(path)
+        groups = []
+        while body.startswith("% Sections "):
+            first, _, body = body.partition("\n")
+            spec, heading = first[11:].split(" | ")
+            groups.append((list(sections(spec)), heading))
+        if groups:
+            files[path.stem] = (groups, body)
     return files
 
 
@@ -83,7 +88,7 @@ def source(papers):
             chunks[key] = counters + "\n" + intro + snippet
             number += 1
             intro = ""
-    assigned = Counter(key for keys, _ in papers.values() for key in keys)
+    assigned = Counter(key for groups, _ in papers.values() for keys, _ in groups for key in keys)
     if assigned != Counter(chunks.keys()):
         raise ValueError(f"Each section needs one paper. Check {assigned - Counter(chunks.keys())}"
                          f" and {Counter(chunks.keys()) - assigned}.")
@@ -91,7 +96,9 @@ def source(papers):
     items = {}
     for item in re.split(r"(?m)^\\bibitem\{", bibliography)[1:]:
         items[item.split("}", 1)[0]] = r"\bibitem{" + item.strip()
-    return preamble, chunks, items
+    start = text.index(r"\phantomsection\label{un:guide}")
+    measurements = text[start:text.index(r"\end{cover}", start) + len(r"\end{cover}")]
+    return preamble, chunks, items, measurements
 
 
 def references(body, items):
@@ -108,21 +115,25 @@ def references(body, items):
 
 
 def make_tex(name, papers, material, external):
-    preamble, chunks, items = material
-    keys, front = papers[name]
-    pieces = [front, r"\clearpage"]
+    preamble, chunks, items, measurements = material
+    groups, front = papers[name]
+    pieces = [front.replace(r"\measurementguide", measurements)]
+    if groups:
+        pieces.append(r"\papercontents")
     in_appendix = False
-    for key in keys:
-        if key.isalpha() and not in_appendix:
-            pieces.append(r"\clearpage\appendix")
-            in_appendix = True
-        pieces.append(chunks[key])
+    for keys, heading in groups:
+        pieces.append(rf"\paperdivision{{{heading}}}")
+        for key in keys:
+            if key.isalpha() and not in_appendix:
+                pieces.append(r"\appendix")
+                in_appendix = True
+            pieces.append(chunks[key])
     body = "\n".join(pieces)
     parts = [preamble, read(HERE / "format.tex")]
     if external:
         parts += [rf"\externaldocument[][nocite]{{ref-{other}}}[{other}.pdf]"
                   for other in papers if other != name]
-    parts += [rf"\def\papername{{{name}}}", r"\begin{document}", body,
+    parts += [rf"\def\papername{{{name}}}\paperstyle", r"\begin{document}", body,
               references(body, items), r"\end{document}"]
     return "\n".join(parts) + "\n"
 
@@ -154,7 +165,7 @@ def labels(contents):
 
 def check_labels(directory, papers, book_aux):
     expected = labels(symbols(book_aux))
-    for key in ["un:guide", "un:contents", "part:groups"]:
+    for key in ["book:models", "un:contents", "part:groups"]:
         expected.pop(key)
     found = {}
     for slug in papers:
@@ -208,22 +219,54 @@ def named_destinations(tree):
         yield str(entries[i]), entries[i+1]
 
 
+def bookmarks(node):
+    item = node.get("/First")
+    while item is not None:
+        yield item
+        yield from bookmarks(item)
+        item = item.get("/Next")
+
+
+def check_front(slug, papers, names):
+    """Keep each opening and the local contents on a single page."""
+    if slug == BOOK.stem:
+        expected = {"overview.0": 1, "readingguide.0": 2, "measurements.0": 3, "section.1": 4}
+    elif slug == GUIDE:
+        expected = {"overview.0": 1}
+    else:
+        groups, front = papers[slug]
+        first = groups[0][0][0]
+        expected = {"start.0": 1}
+        if r"\measurementguide" in front:
+            expected["measurements.0"] = 2
+        expected["contents.0"] = len(expected) + 1
+        expected[f"section.{first}"] = expected["contents.0"] + 1
+    for dest, page in expected.items():
+        if names.get(dest) != page:
+            raise ValueError(f"{slug}: expected {dest} on p. {page}, found {names.get(dest)}")
+
+
 def verify(directory, papers):
-    """Check internal destinations and both ends of every paper-to-paper link."""
+    """Check bookmarks, internal destinations and both ends of every paper-to-paper link."""
     targets, edges = {}, []
     page_count = {}
     for slug in papers:
         filename = slug + ".pdf"
         with pikepdf.open(directory / filename) as pdf:
             page_count[filename] = len(pdf.pages)
-            ids = {p.objgen for p in pdf.pages}
+            ids = {p.objgen: i for i, p in enumerate(pdf.pages, start=1)}
             names = {}
             for name, entry in named_destinations(pdf.Root.Names.Dests):
                 dest = entry.D if isinstance(entry, pikepdf.Dictionary) else entry
                 if dest[0].objgen not in ids:
                     raise ValueError(f"{filename} has no page for {name}")
-                names[name] = dest[0].objgen
+                names[name] = ids[dest[0].objgen]
             targets[filename] = names
+            check_front(slug, papers, names)
+            for item in bookmarks(pdf.Root.Outlines):
+                dest = str(item.get("/Dest", item.get("/A", {}).get("/D")))
+                if dest not in names:
+                    raise ValueError(f"Broken bookmark in {filename}: {item.Title} to {dest}")
             for i, page in enumerate(pdf.pages, start=1):
                 for annot in page.get("/Annots", []):
                     if annot.get("/Subtype") != "/Link":
@@ -253,13 +296,17 @@ def verify(directory, papers):
         if name not in targets.get(target, {}):
             raise ValueError(f"Broken link on {source} p. {page} to {target} / {name}")
     guide = GUIDE + ".pdf"
-    missing = set(targets) - {t for s, _, t, _ in edges if s == guide} - {guide}
-    back = set(targets) - {s for s, _, t, _ in edges if t == guide} - {guide}
-    if missing or back:
-        raise ValueError(f"Missing guide links to {missing} or from {back}")
-    print(f"Checked {len(edges)} links between papers.")
+    if guide in targets:
+        if page_count[guide] != 1:
+            raise ValueError("The overview must fit on one page")
+        others = set(targets) - {guide}
+        missing = others - {t for s, _, t, dest in edges if s == guide and targets[t][dest] == 1}
+        back = others - {s for s, p, t, _ in edges if t == guide and p == 1}
+        if missing or back:
+            raise ValueError(f"Missing overview links to {missing} or from {back}")
+        print(f"Checked {len(edges)} links between papers.")
     for name, pages in page_count.items():
-        print(f"{name:34s} {pages:4d} pages")
+        print(f"{name:34s} {pages:4d} {'page' if pages == 1 else 'pages'}")
 
 
 def main():
@@ -272,11 +319,15 @@ def main():
     if args.check:
         source(papers)
         verify(args.output, papers)
+        verify(ROOT, [BOOK.stem])
         return
     with TemporaryDirectory(prefix="spin-papers-") as work:
         directory = Path(work)
         aux = args.book_aux
         if aux is None:
+            (directory / "papers").mkdir()
+            for fragment in ["format.tex", f"{GUIDE}.tex"]:
+                shutil.copyfile(HERE / fragment, directory / "papers" / fragment)
             for figure in re.findall(r"\\includegraphics(?:\[.*?\])?\{(.*?)\}", read(BOOK)):
                 shutil.copyfile(ROOT / figure, directory / figure)
             typeset(directory, "su3-kpz", read(BOOK))

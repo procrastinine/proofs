@@ -166,9 +166,9 @@ end
 if ARGV.include?('--locate')
   # Change only line numbers. A new label or a changed scope requires a YAML edit.
   index = 0
-  yaml = File.read(manifest).gsub(/^      line: \d+$/) do
+  yaml = File.read(manifest).gsub(/^( +line: )\d+$/) do
     index += 1
-    "      line: #{line_numbers.fetch(index-1)}"
+    "#{$1}#{line_numbers.fetch(index-1)}"
   end
   abort 'Check the alignment format' unless index == entries.size
   File.write(manifest, yaml) if yaml != File.read(manifest)

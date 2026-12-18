@@ -1,0 +1,399 @@
+\section{A group of nearby spins seen from far away}\label{Qi:local}
+
+How does a microscopic product of spins couple to a distant
+measurement? An odd product has one leading coefficient, which can
+be read with a single spin far away in space. For an even product
+the leading term is its own expectation. We prove an error bound
+that still tends to zero after subtracting that term in the units
+of the distant spins. This distinction matters because the local
+expectation can diverge in those units.
+
+We adapt the four-current arguments of Huang
+\cite[Chapters~2, 6 and 8]{Qi:HuangCFT}. There are two changes
+for the quantum magnet. We take both intermediate observations
+at a single time, using the growth of the spatial sum on that
+slice. We also track which directions to infinity are allowed.
+We will not need a derivative estimate for the pair along the
+time axis.
+
+\subsection{The statement in the original lattice units}
+
+Keep $R_i,T_i,g_i$ of \eqref{Qi:time-units}, replacing $T_i$
+in the definition of boxes by $\bar T_i=\max_{l\le i}T_l$.
+By \cref{Qi:time-ratios} these times are comparable. For a
+space-time point $x$ write $x_{\rm s}$ for its spatial position.
+Put
+\[
+ Q_i(x)=\{y:|y_{\rm s}-x_{\rm s}|_\infty\le R_i,\
+                     |y_{\rm t}-x_{\rm t}|\le\bar T_i\},
+ \qquad n(x,y)=\min\{i\ge0:y\in Q_i(x)\}.
+\]
+Then $G(x,y)\asymp g_{n(x,y)}$ by \cref{Qi:site-comparison}.
+Indeed at the first index either the spatial or the temporal
+displacement has the indicated order, except at index zero
+where all pairs are bounded below. For $B\ge1$ call $a$ a
+distant point relative to $Q_i(x)$ with parameters $N,B$ if
+\begin{equation}\label{Qi:remote}
+      l=n(x,a)\ge i+N,\qquad
+      |a_{\rm s}-x_{\rm s}|_\infty\ge R_l/B .
+\end{equation}
+This includes observations at any times in a fixed multiple
+of the time unit at their spatial distance, by
+\cref{Qi:time-ratios}. The value of $B$ can depend on this multiple.
+
+For a finite list $A$ write $S(A)$ for the expected product of
+its Euclidean spins and $W(A)$ for the sum over pairings of
+products of $G$. Both are one on the empty list. Lists are
+concatenated by juxtaposition. A sum over $a\in A$ counts the
+labels, including repetitions.
+
+\begin{theorem}[Leading local product]\label{Qi:odd-word}
+For each fixed $B$ there is $\epsilon_B(N)\to0$ with the
+following properties. Take $A\subset Q_i(x)$ and a list $F$
+of points satisfying \eqref{Qi:remote}, possibly at different
+distances, with $N$ sufficiently large.
+\begin{enumerate}
+\item If $A,F$ have odd lengths $m,l$, there is a number
+$c(A)>0$ independent of $F,x,i$ such that
+\begin{align}
+ \left|S(AF)-c(A)S(xF)\right|
+ &\le 2^{m+l}\epsilon_B(N)
+  \sum_{a\in A,b\in F}G(x,b)W((A-a)(F-b)). \label{Qi:odd-bound}
+\end{align}
+One can use any single spin $z$ going to spatial infinity
+at the same time as $x$ to compute
+\[
+ c(A)=\lim_z \frac{S(Az)}{G(x,z)},\qquad
+ \max_{a\in A} S(A-a)\le c(A)\le\sum_{a\in A} W(A-a).
+\]
+\item For two spins $x,y$ with $y\in Q_i(x)$ and an even
+list $F$ of length $l\ge2$,
+\begin{align}
+ 0\le S(xyF)-G(x,y)S(F)
+ &\le 2^l\epsilon_B(N)
+ \sum_{\{a,b\}\subset F} G(x,a)G(x,b)S(F-a-b). \label{Qi:even-bound}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+For instance if the distant sites have mutually distinct scaled
+spatial positions away from the origin at length $R_j$, and
+their scaled times stay bounded, a fixed local odd product
+divided by $\sqrt{g_j}$ can replace $c(A)$ times the normalized
+spin in such moments, with vanishing error. For an adjacent pair,
+its centred product divided by $g_j$ tends to zero in the same
+tests. Thus the pair subtraction is effective even relative to
+the square of the spin normalization. It gives no value for
+the scaling dimension of the energy.
+
+\subsection{A comparison at four specified sites}
+
+Use $J=-\kappa_4/2$ as in \eqref{Qi:C3}. We first show that
+for every fixed $K$,
+\begin{equation}\label{Qi:point-four}
+ J(a_1,a_2,a_3,a_4)\ge c_K g_i^2
+       \qquad(a_j\in Q_{i+K}(x)).
+\end{equation}
+No condition on the directions of separation is needed here.
+
+We give the counting argument since its comparison of two
+different pairings will be used twice. On a finite graph
+write $a_i(u)=G(a_i,u)$,
+$H_{ij}(u,w)=a_i(u)a_j(w)+a_i(w)a_j(u)$. For any nonnegative
+weights $b(u,v)$ set
+\[
+ D_{ij|hl}=\sum_{u,v,w,z} b(u,v)b(w,z)\,
+          G(u,w)G(v,z)H_{ij}(u,w)H_{hl}(v,z).
+\]
+On a labelled total of four currents take the counts $R_\pi,T$
+from the proof of \eqref{Qi:C4}. Each pairing uses two currents
+with sources, each accompanied by one vacuum. Let $Z_\pi$ be
+the sum of $b(u,v)$ over visits of the first marked component
+with its vacuum to $u$ and the other with its vacuum to $v$.
+Use $\mathbb E_\pi$ for the conditional uniform average at this
+total. Write $\int$ for summation over totals with the common
+factorial weights, divided by the fourth power of the vacuum
+partition sum. Then
+\[
+ \int R_\pi=G(a_i,a_j)G(a_h,a_l),\qquad
+ \int T=J(a_1,a_2,a_3,a_4),\qquad
+ \int R_\pi\mathbb E_\pi Z_\pi^2\le D_{ij|hl}.
+\]
+The last inequality follows from the two-visit bound in
+\eqref{Qi:C3} in the two independent groups before fixing
+their joint total.
+
+For $\pi=12|34$, switching each pair at its own visit gives
+the four source lists $a_1u,a_2u,a_3v,a_4v$. Restrict the count
+to $u$ connected to $v$ in the middle two colours. A path
+switch in these colours changes the pairing to $\pi'=13|24$
+with the same observations. Thus the restricted weighted
+count $C$ is at most both $R_\pi\mathbb E_\pi Z_\pi$ and
+$R_{\pi'}\mathbb E_{\pi'} Z_{\pi'}$. By the count inequality
+in the proof of \eqref{Qi:C4},
+$1/T\le1/R_\pi+1/R_{\pi'}$ when both counts are positive.
+Otherwise $C=0$. Cauchy--Schwarz at each total and then over
+totals gives
+\begin{equation}\label{Qi:transport-four}
+ \left(\sum b(u,v)a_1(u)a_4(v)J(a_2,u,a_3,v)\right)^2
+ \le J(a_1,a_2,a_3,a_4)(D_{12|34}+D_{13|24}).
+\end{equation}
+Indeed the sum in parentheses is $\int C$ by the meeting
+formula of \eqref{Qi:C3}. Repeated labels are allowed by
+the leaf argument used there. All the bounds expressed
+in spin moments pass to the quantum model by exhaustion
+and the time mesh limit. For fixed sites approximate each
+label by the same mesh point in every occurrence.
+
+Choose a smooth nonnegative spatial test of mass one at time
+$x_{\rm t}$, translated a fixed sufficiently large multiple
+of $R_i$ from $x$, supported in a square of side $R_i$.
+Write $U$ for its lattice weights, normalized to sum one.
+They are bounded by $C/R_i^2$. For bounded $i$ we may use
+a nonempty lattice square with uniform weights. By
+\cref{Qi:any-limit}, $J(U,U,U,U)\ge c g_i^2$, using also
+$J(u,u,u,u)=1$ for the finitely many small lengths.
+For $b=U\otimes U$, the pairs from the original marks to
+the test lie between $c_Kg_i$ and $C_Kg_i$. A row from
+a point in the square averaged against $U$ is at most
+$Cg_i$ by \eqref{Qi:row-upper}. Hence the rightmost sum
+of $D$'s is at most $C_Kg_i^6$. The same bound holds
+after averaging the second and third marks independently
+against $U$, since each mark occurs only once per term.
+First take that average in \eqref{Qi:transport-four}, using
+Cauchy--Schwarz on the square roots. This gives
+$J(a_1,U,U,a_4)\ge c_K g_i^2$. Applying the inequality
+again with four single marks proves \eqref{Qi:point-four}.
+
+Put
+\[
+ q(x,a;y,b)=1-\frac{J(x,a,y,b)}{G(x,a)G(y,b)}.
+\]
+This is a probability of disconnection on finite graphs.
+If $y\in Q_i(x)$ and $a,b$ have indices relative to $x$
+at least $i+N_0$ for a sufficiently large fixed $N_0$,
+then
+\begin{equation}\label{Qi:miss-strict}
+                      q(x,a;y,b)\le1-c_0
+\end{equation}
+uniformly in both remote directions. Indeed take $a,b$
+in the outer slots $1,4$ of \eqref{Qi:transport-four},
+$x,y$ in the inner slots, and choose the same displaced
+square at length $R_i$. Write $m=G(x,a)G(y,b)$.
+The product of the two outer rows on the left is
+comparable to $m$, by \eqref{Qi:minimum} and
+\cref{Qi:time-ratios}. By \eqref{Qi:point-four} the left
+side is at least $c m^2g_i^4$. The sum of $D$'s costs
+at most $C m g_i^4$ since the two outer marks occur
+in separate pairs, proving \eqref{Qi:miss-strict}.
+
+\subsection{Two nearby observations at intermediate lengths}
+
+Let $q_B(N)$ be the supremum of $q(x,a;y,b)$ with
+$y\in Q_i(x)$ and both $a,b$ as in \eqref{Qi:remote}, over
+all $i,x$. We prove
+\begin{equation}\label{Qi:miss-vanish}
+                          q_B(N)\longrightarrow0 .
+\end{equation}
+The first ingredient is a relative continuity statement.
+For $l=n(x,a)$ with $|a_{\rm s}-x_{\rm s}|_\infty\ge R_l/B$,
+\begin{equation}\label{Qi:regular-angle}
+  G(z,a)/G(x,a)\longrightarrow1
+    \quad\text{uniformly for }z\in Q_{l-k}(x),\quad k\to\infty .
+\end{equation}
+Otherwise extract a subsequence in the units at length $R_l$
+using \cref{Qi:all-slices}. The two displacements have the
+same scaled limit after extraction by \cref{Qi:time-ratios},
+and the spatial displacement is nonzero. The locally uniform
+convergence at prescribed times, including merging times,
+then contradicts the failure since $G(x,a)\asymp g_l$.
+
+We recall how the two possible switches give a useful
+inequality. Keep $m=G(x,a)G(y,b)$ and work first on a finite
+graph with the pairings $\pi=xa|yb$ and $\rho=xy|ab$.
+For symmetric weights $b(u,v)$ denote
+$R_\pi\mathbb E_\pi Z_\pi$ by $S_\pi$ and likewise for
+$\rho$. The label $b$ without arguments denotes a site.
+After switching at both visits, the sources in order are
+$xu,au,yv,bv$. Count an assignment once if either colours
+two and three or colours one and four connect $u,v$.
+Write $C$ for this weighted count. A switch in the first
+available pair, giving priority to two and three, changes to
+$\rho$, with observations in the original or reverse order.
+Indeed the new sources in the first case are $xu,av,yu,bv$
+and in the second $xv,au,yv,bu$. The sum of colours two
+and three is unchanged in either case, so the branch can
+be recovered and the path switch reversed. Equal observation
+sites require no switch. Thus $C\le\min(S_\pi,S_\rho)$.
+On summing without fixing the total, failure in the two
+disjoint colour pairs is independent. With
+$Q(u,v)=G(x,u)G(a,u)G(y,v)G(b,v)$ this gives
+\[
+ \int S_\pi=\sum b(u,v)Q(u,v),\qquad
+ \int (S_\pi-C)=\sum b(u,v)Q(u,v)\,q(u,a;v,y)q(u,x;v,b).
+\]
+
+To compare these counts with disconnection put $D=R_\pi-T$.
+We have
+\[
+ D\le S_\pi-C+|R_\pi-S_\pi|+\min(D,C),\qquad
+ D\le R_\pi^2/(R_\pi+R_\rho)
+\]
+with zero convention. Since $C\le S_\rho$, the minimum
+is at most $R_\pi^{2/3}(R_\rho\mathbb E_\rho Z_\rho^2)^{1/3}$
+by interpolation and Cauchy--Schwarz. Integrate and use
+the two-visit estimates above to obtain
+\begin{align}
+ m q(x,a;y,b)
+ &\le \sum b(u,v)Q(u,v)q(u,a;v,y)q(u,x;v,b) \notag\\
+ &\quad+\left[m\left(m-2\sum b(u,v)Q(u,v)+D_\pi\right)\right]^{1/2}
+             +m^{2/3}D_\rho^{1/3}.                \label{Qi:two-switch}
+\end{align}
+Here $D_\pi,D_\rho$ are the row sums preceding
+\eqref{Qi:transport-four}. The middle bound uses
+$\int R_\pi\mathbb E_\pi(1-Z_\pi)^2$.
+All terms in \eqref{Qi:two-switch} are now finite sums of
+spin quantities or ratios with positive denominators, so
+the inequality passes to the quantum lattice.
+
+Fix a large integer $k$. Let $N\to\infty$ and take indices
+$r$ between $i+\lfloor\sqrt N\rfloor$ and
+$i+N-\lfloor\sqrt N\rfloor$, at spacing $\lceil\sqrt N\rceil$.
+Their number $M$ tends to infinity. At time $x_{\rm t}$
+take ordered pairs $u,v$ in the square centred at
+$x_{\rm s}+(2R_r,0)$ of side $R_r/2$, with
+$|u_{\rm s}-v_{\rm s}|_\infty\le e^{-k}R_r$.
+Write $b_r$ for the uniform weight on these pairs rescaled
+so that
+\[
+ \sum b_r(u,v)G(x,u)G(x,v)=1,\qquad
+ b=M^{-1}\sum_r b_r .
+\]
+In particular $\sum b_r\asymp g_r^{-2}$ and
+$b_r\le C_k R_r^{-4} g_r^{-2}$. Both misses inside the
+first term of \eqref{Qi:two-switch} are at most
+$q_{B'}(k)$, where $B'\ge1$ depends only on $B$ and the
+box comparisons. Indeed $v\in Q_{r-k}(u)$, while $x,y$
+are farther than $R_r$ in space from $u$, at time differences
+at most $\bar T_i$. For each remote site its index relative
+to $u$ differs from its original index by a bounded amount,
+and its spatial displacement changes by a vanishing fraction.
+This proves the claim for all sufficiently large $N$.
+
+By \eqref{Qi:regular-angle},
+$\sum b_r Q=m(1+o(1))$ uniformly in the chosen indices.
+We also have
+\begin{equation}\label{Qi:two-cost}
+                   D_\pi\le m(1+o(1)),\qquad D_\rho=o(m).
+\end{equation}
+For two copies of the same index $r$, the product of the two
+$H$ factors is at most $C m g_r^2$ for either pairing.
+The sum of $G(u,w)G(v,z)$ with the weights $b_r(u,v)b_r(w,z)$
+is at most $C_k/g_r^2$ by \eqref{Qi:row-upper}. This costs
+$C_k m/M$ after averaging. For $r<s$ at different indices,
+\[
+ \begin{split}
+ G(u,w)G(v,z)&=(1+o(1))G(x,w)G(x,z),\\
+ H_{xa}(u,w)H_{yb}(v,z)&=(1+o(1))mG(x,u)G(x,v),\\
+ H_{xy}(u,w)H_{ab}(v,z)&\le C m g_r g_s .
+ \end{split}
+\]
+Here $u,v$ belong to the smaller square, $w,z$ to the larger.
+The first two lines use \eqref{Qi:regular-angle} and
+$g_s/g_r=o(1)$ by \eqref{Qi:pair-fall}. The normalization
+gives at most $m(1+o(1))$ for the first pairing and
+$O(mg_s/g_r)$ for the other. Exchanging the squares gives
+the same bounds. This proves \eqref{Qi:two-cost}.
+
+Let $d_B=\lim_N q_B(N)$, which exists by monotonicity.
+Divide \eqref{Qi:two-switch} by $m$, send $N$ to infinity
+and then $k$ to infinity. We obtain $d_B\le d_{B'}^2$.
+The number $d=\sup_{B<\infty}d_B$ thus satisfies $d\le d^2$,
+whereas \eqref{Qi:miss-strict} gives $d\le1-c_0$. Hence
+$d=0$, as required. In this argument $B$ is held fixed
+while the scales separate. Uniform convergence for unbounded
+$B$ does not follow from this order of limits.
+
+\subsection{Removing the nearby group}
+
+Write $M(a,b;c,d)=G(a,b)G(c,d)-J(a,b,c,d)$. On a finite
+graph it is the normalized weight of two currents with
+these pairs of sources in separate components of their sum.
+We use the following consequences for odd lists $A,F$ and
+an even list $E$:
+\begin{align}
+ &|S(AF)G(x,z)-S(Az)S(xF)| \notag\\
+ &\quad\le 2^{|A|+|F|}\!
+ \sum_{a\in A,b\in F} W((A-a)(F-b))
+          [M(a,b;x,z)+M(a,z;x,b)],                 \label{Qi:odd-minor}\\
+ &0\le S(xyE)-G(x,y)S(E) \notag\\
+ &\quad\le 2^{|E|-2}\!
+ \sum_{\{a,b\}\subset E}S(E-a-b)
+                    [M(x,a;y,b)+M(x,b;y,a)].       \label{Qi:even-miss}
+\end{align}
+We detail the reduction of the extra labels, following
+\cite[Chapter~2]{Qi:HuangCFT}. Exposing a component of the
+sum, with its allocations and all vacant edges leaving it,
+leaves the two vacuum partition factors on the complement
+times the two remaining spin moments there. A moment with
+an odd number of labels in each of two classes requires a
+cross pair in every Wick matching. In the Wick upper bound
+retain one such pair on the complement and bound all other
+pairs by their full-graph values. On summing back this
+retained pair is now a pair of sources on the complement.
+
+For \eqref{Qi:odd-minor} the two sectors with sources
+$AF,xz$ and $Az,xF$ match by switching $Fz$ whenever each
+component meets $Fz$ evenly. In the first sector a failure
+gives a component away from $x,z$ meeting $F$ oddly and
+therefore also $A$ oddly. Fix its label set and expose
+it. Outside, retain $xz$ and use the Wick bound for the
+remaining labels of $AF$. On summing back keep only
+separation of the fixed labels from the component of $xz$.
+Expose the latter and reduce the fixed labels to one
+cross pair $ab$ as above. This gives the first $M$.
+In the second sector each component meets $xF$ evenly,
+so a failure separates $z$ from $x$. Fix the labels in
+the component of $z$ and expose it. Outside, retain the
+pair $xb$ in the second colour, with $b\in F$, and bound
+the other pairs by Wick. Sum back, then expose the
+component of $xb$. The first colour outside it retains
+$az$, with $a\in A$, giving the second $M$. In each
+case the discarded pairs form a matching in the indicated
+$W$ and there are at most $2^{|A|+|F|}$ choices of labels.
+
+For \eqref{Qi:even-miss} start with $xyE$ and a vacuum.
+The difference counts precisely the totals separating
+$x$ from $y$. Fix the labels with $x$ and switch that
+component to the other colour. Use the same two exposures,
+now pairing $y$ with one label $b$ and then $x$ with
+another $a$. After each pairing the remaining moment
+can be kept, by the first step of the pairing bound
+following \eqref{Qi:C3}. The two remaining moments are
+bounded in product by $S(E-a-b)$ by Griffiths. For each
+ordered choice the other labels of $E$ can be divided
+in at most $2^{|E|-2}$ ways. These proofs extend by the
+leaf argument, exhaustion and the time mesh limit.
+
+\begin{proof}[Proof of \cref{Qi:odd-word}]
+Transfer the centre of the small box to any member of $A$.
+The required increase in its index is bounded by
+\cref{Qi:time-ratios}. For distant marks the indices change
+by bounded amounts and the spatial condition still holds
+with a fixed multiple of $B$. Thus \eqref{Qi:miss-vanish}
+bounds every $M$ in \eqref{Qi:even-miss} by
+$o(1)G(x,a)G(x,b)$, and likewise those in
+\eqref{Qi:odd-minor} by $o(1)G(x,b)G(x,z)$ when $z$
+is distant as well. The errors are uniform by
+\eqref{Qi:regular-angle}. This gives \eqref{Qi:even-bound}.
+Use $F$ a singleton first in \eqref{Qi:odd-minor}.
+Division by $G(x,b)G(x,z)$ shows that $S(Az)/G(x,z)$
+is Cauchy as $z$ recedes in the directions allowed by
+\eqref{Qi:remote}. Equation~\eqref{Qi:regular-angle}
+also gives independence of the fixed centre. Griffiths
+gives the lower bound on the limit, which is positive by
+pairing the remaining spins. Pairing $z$ first in the
+Wick bound gives the upper bound. Finally divide
+\eqref{Qi:odd-minor} by $G(x,z)$ for the full list $F$
+and let $z$ recede. This proves \eqref{Qi:odd-bound}.
+\end{proof}
