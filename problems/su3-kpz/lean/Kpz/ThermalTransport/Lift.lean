@@ -20,11 +20,12 @@ namespace Kpz.ThermalTransport
 
 variable {d : ℕ} [NeZero d] {η : Bond d} {β : ℝ}
 
-/-- A linear operator on the local algebra bounded for the seminorm of
-a positive form descends to its quotient and extends to its completion. -/
-theorem InvariantForm.extend_contraction (F : InvariantForm η)
-    (f : Loc d →ₗ[ℂ] F.H) (hf : ∀ a, ‖f a‖ ≤ ‖F.embed a‖) :
-    ∃ T : F.H →L[ℂ] F.H, ‖T‖ ≤ 1 ∧ ∀ a, T (F.embed a) = f a := by
+/-- A linear map on the local algebra bounded for the seminorm of a positive form descends to its
+quotient and extends to its completion, with the same bound. -/
+theorem InvariantForm.extend_bounded (F : InvariantForm η) {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [CompleteSpace E] (f : Loc d →ₗ[ℂ] E) {c : ℝ} (hc : 0 ≤ c)
+    (hf : ∀ a, ‖f a‖ ≤ c * ‖F.embed a‖) :
+    ∃ T : F.H →L[ℂ] E, ‖T‖ ≤ c ∧ ∀ a, T (F.embed a) = f a := by
   have hk : LinearMap.ker F.embed.rangeRestrict ≤ LinearMap.ker f := by
     intro a ha
     have hx : F.embed a = 0 :=
@@ -33,25 +34,30 @@ theorem InvariantForm.extend_contraction (F : InvariantForm η)
   let f₀ := F.embed.rangeRestrict.liftOfSurjective F.embed.surjective_rangeRestrict ⟨f,hk⟩
   have h₀ (a : Loc d) : f₀ (F.embed.rangeRestrict a) = f a :=
     LinearMap.equivOfSurjective_apply _ _
-  have h₁ (x : F.core) : ‖f₀ x‖ ≤ 1 * ‖x‖ := by
+  have h₁ (x : F.core) : ‖f₀ x‖ ≤ c * ‖x‖ := by
     obtain ⟨a,rfl⟩ := F.embed.surjective_rangeRestrict x
-    rw [h₀,one_mul]
+    rw [h₀]
     exact hf a
   have hd : DenseRange F.core.subtypeL := by
     intro x
     apply closure_mono _ (F.dense x)
     rintro _ ⟨a,rfl⟩
     exact ⟨F.embed.rangeRestrict a,rfl⟩
-  let T := (f₀.mkContinuous 1 h₁).extend F.core.subtypeL
+  let T := (f₀.mkContinuous c h₁).extend F.core.subtypeL
   have he (a : Loc d) : T (F.embed a) = f a :=
-    ((f₀.mkContinuous 1 h₁).extend_eq hd (unifInd_subtype F.core) (F.embed.rangeRestrict a)).trans
+    ((f₀.mkContinuous c h₁).extend_eq hd (unifInd_subtype F.core) (F.embed.rangeRestrict a)).trans
       (h₀ a)
-  refine ⟨T,T.opNorm_le_bound zero_le_one (fun x => ?_),he⟩
-  rw [one_mul]
-  refine DenseRange.induction_on F.dense x (isClosed_le T.continuous.norm continuous_norm)
-    (fun a => ?_)
+  refine ⟨T,T.opNorm_le_bound hc (fun x => ?_),he⟩
+  refine DenseRange.induction_on F.dense x
+    (isClosed_le T.continuous.norm (continuous_const.mul continuous_norm)) (fun a => ?_)
   rw [he]
   exact hf a
+
+/-- The case of a contraction of the completed space. -/
+theorem InvariantForm.extend_contraction (F : InvariantForm η)
+    (f : Loc d →ₗ[ℂ] F.H) (hf : ∀ a, ‖f a‖ ≤ ‖F.embed a‖) :
+    ∃ T : F.H →L[ℂ] F.H, ‖T‖ ≤ 1 ∧ ∀ a, T (F.embed a) = f a :=
+  F.extend_bounded f zero_le_one fun a => by rw [one_mul]; exact hf a
 
 /-- An index for a word in a centered interval of arbitrary finite length. -/
 abbrev LocalIndex (d : ℕ) [NeZero d] := Σ r : ℕ, Fin (2*r+1) → Lt d

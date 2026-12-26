@@ -31,7 +31,6 @@ variable {β γ δ : Type} [Fintype β] [DecidableEq β]
 open Kpz.Yangian.Mixed
 open PowerSeries (coeff)
 
-open ShortRoot
 
 open Kpz.Lax Kpz.Profile.Cut Kpz.Rows.Finite
 
@@ -39,19 +38,18 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+variable {T : RowFamily V h} {u : ℝ}
     {A B D : List (Slot T α)} {i j r : Slot T α}
 
 variable [NeZero d]
 
 
-structure Network (T : Ladder V h) where
-  square : RationalSquare V
+structure Network (T : RowFamily V h) where
   u : ℝ
   agrees : ∀ r s t : ℕ, r < s → s < t →
-    let M := Mixed.firstTwo _ _ (T.Carrier t) (single T square u r s)
-    let U := Mixed.left _ (T.Carrier s) _ (single T square u r t)
-    let L := Mixed.right (T.Carrier r) _ _ (single T square u s t)
+    let M := Mixed.firstTwo _ _ (T.Carrier t) (single T u r s)
+    let U := Mixed.left _ (T.Carrier s) _ (single T u r t)
+    let L := Mixed.right (T.Carrier r) _ _ (single T u s t)
     Phase (M*U*L) (L*U*M)
 
 namespace Network
@@ -59,15 +57,15 @@ namespace Network
 variable (W : Network T)
 
 def link (i j : Slot T α) : Mat α :=
-  insertPair i.put j.put (single T W.square W.u i.level j.level)
+  insertPair i.put j.put (single T W.u i.level j.level)
 
 def sweep (m : ℕ) (i : Slot T α) : PairM α (Cfg d m) :=
   extendStar (Cfg d m) i.put (((T.register i.level).gate (W.u*i.level)).Ug (r:=m))
 
 def wire (t : ℕ) (i : Slot T α) : PairM α (T.Carrier t) :=
-  extendStar (T.Carrier t) i.put (single T W.square W.u i.level t)
+  extendStar (T.Carrier t) i.put (single T W.u i.level t)
 
-def last (T : Ladder V h) (α : Type) [Fintype α] [DecidableEq α] (t : ℕ) :
+def last (T : RowFamily V h) (α : Type) [Fintype α] [DecidableEq α] (t : ℕ) :
     Slot T (α × T.Carrier t) := ⟨t,siteStar α _⟩
 
 def push (i : Slot T α) (δ : Type) [Fintype δ] [DecidableEq δ] : Slot T (α × δ) :=
@@ -96,13 +94,13 @@ lemma sweep_unit (m : ℕ) (i : Slot T α) : IsUnitary (W.sweep m i) := by
   exact hu.map _
 
 lemma wire_unit (t : ℕ) (i : Slot T α) : IsUnitary (W.wire t i) := by
-  have hu : IsUnitary (single T W.square W.u i.level t) :=
-    (single_unit T W.square W.u _ _).1
+  have hu : IsUnitary (single T W.u i.level t) :=
+    (single_unit T W.u _ _).1
   exact hu.map _
 
 lemma link_unit (hij : i.Apart j) : IsUnitary (W.link i j) := by
-  have hu : IsUnitary (single T W.square W.u i.level j.level) :=
-    (single_unit T W.square W.u _ _).1
+  have hu : IsUnitary (single T W.u i.level j.level) :=
+    (single_unit T W.u _ _).1
   rw [link,← productStar_apply i.put j.put hij]
   exact hu.map _
 
@@ -127,7 +125,7 @@ lemma wire_commute (t : ℕ) {X : Mat α} (hx : i.Orthogonal X) :
 lemma pass (m : ℕ) (hij : i.Apart j) :
     auxHom α _ (W.link i j) * (W.sweep m i * W.sweep m j) =
       W.sweep m j * W.sweep m i * auxHom α _ (W.link i j) := by
-  have he := (single_sweep T W.square W.u i.level j.level 0 (lI m) (lI_nodup m)).ambient
+  have he := (single_sweep T W.u i.level j.level 0 (lI m) (lI_nodup m)).ambient
     i.put j.put hij
   unfold rung at he
   rw [add_zero,add_zero] at he

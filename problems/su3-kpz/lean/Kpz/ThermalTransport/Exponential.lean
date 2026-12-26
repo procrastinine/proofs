@@ -12,7 +12,7 @@ the box before taking the limit handles negative displacements.
 noncomputable section
 
 open Filter Kpz.Setting Kpz.ThermalState Real
-open scoped Topology ComplexConjugate
+open scoped Topology ComplexConjugate Matrix
 
 namespace Kpz.ThermalTransport
 
@@ -89,24 +89,25 @@ theorem bound {v w : Loc d} {r s m : ℕ} {z : ℂ}
 end Decay
 
 /-- Existence of a thermodynamic covariance independent of the center.
-The covariance is the ordinary connected pair with an adjoint in the first entry. -/
-def CovarianceLimit (η : Bond d) (β : ℝ) (Q : Loc d → Loc d → ℂ) : Prop :=
+The covariance is the ordinary connected pair with an adjoint in the first entry, in the state with the field `f`. -/
+def CovarianceLimit (η : Bond d) (β : ℝ) (f : Yangian.One d) (Q : Loc d → Loc d → ℂ) : Prop :=
   ∀ v w : Loc d, ∀ x : ℤ, Tendsto (fun n : ℕ =>
-    covariance (chainH η n) (inBox n x v) (inBox n x w) β) atTop (𝓝 (Q v w))
+    covariance (fieldEnergy η β f (edges n)) (inBox n x v) (inBox n x w) 1) atTop (𝓝 (Q v w))
 
 namespace CovarianceLimit
 
-variable {Q : Loc d → Loc d → ℂ} (h : CovarianceLimit η β Q)
-include h
+variable {f : Yangian.One d} {Q : Loc d → Loc d → ℂ} (hf : η.Conserves f) (hh : fᴴ = f) (h : CovarianceLimit η β f Q)
+include hh h
 
 theorem reverse (v w : Loc d) (m : ℤ) :
     conj (Q v (translate m w)) = Q w (translate (-m) v) := by
   apply tendsto_nhds_unique ((Complex.continuous_conj.tendsto _).comp (h v (translate m w) 0))
   have he n : inBox n (-m) (translate (-m) v) = inBox n 0 v := by
     simpa using inBox_translate n 0 (-m) v
-  simpa only [Function.comp_def,covariance_conj _ _ _ _ (chain_Hermitian _ _),box_shift,he] using
+  simpa only [Function.comp_def,covariance_conj _ _ _ _ (fieldEnergy_herm η β hh _),box_shift,he] using
     h w (translate (-m) v) (-m)
 
+include hf in
 theorem nonnegative_shift (B : Buffer (correctionBound η (β/2)))
     {v w : Loc d} {r s : ℕ} (hv : Supported v r) (hw : Supported w s) (m : ℕ) :
     ‖Q v (translate m w)‖ ≤ (Decay.coefficient B d)^2 * (Decay.factor B d)^(r+s) *
@@ -114,32 +115,33 @@ theorem nonnegative_shift (B : Buffer (correctionBound η (β/2)))
   apply Decay.bound (m := m) B
   apply le_of_tendsto ((h v (translate m w) 0).norm.mul_const _)
   exact (eventually_ge_atTop (r+s+m)).mono fun n hn =>
-    finite_covariance_bound B (η := η) (β := β) le_rfl hv hw m n hn
+    finite_covariance_bound hf hh B (η := η) (β := β) le_rfl hv hw m n hn
 
+include hf in
 theorem cluster (B : Buffer (correctionBound η (β/2)))
     (v w : Loc d) (r s : ℕ) (hv : Supported v r) (hw : Supported w s) (m : ℤ) :
     ‖Q v (translate m w)‖ ≤ (Decay.coefficient B d)^2 * (Decay.factor B d)^(r+s) *
       ‖v‖ * ‖w‖ * exp (-(Decay.rate B * |(m:ℝ)|)) := by
   rcases le_total 0 m with hm | hm
   · simpa [Int.natCast_natAbs,abs_of_nonneg hm,abs_of_nonneg
-      (show 0 ≤ (m:ℝ) by exact_mod_cast hm)] using h.nonnegative_shift B hv hw m.natAbs
-  · rw [← Complex.norm_conj,h.reverse]
+      (show 0 ≤ (m:ℝ) by exact_mod_cast hm)] using h.nonnegative_shift hf hh B hv hw m.natAbs
+  · rw [← Complex.norm_conj,h.reverse hh]
     rw [Nat.add_comm r s,mul_right_comm _ ‖v‖ ‖w‖]
     simpa [Int.natCast_natAbs,abs_of_nonpos hm,abs_of_nonpos
-      (show (m:ℝ) ≤ 0 by exact_mod_cast hm)] using h.nonnegative_shift B hw hv m.natAbs
+      (show (m:ℝ) ≤ 0 by exact_mod_cast hm)] using h.nonnegative_shift hf hh B hw hv m.natAbs
 
 end CovarianceLimit
 
 /-- Static convergence by itself suffices to construct the Gibbs
 Hilbert space with all quantitative clustering inputs. -/
-def GibbsLimit.of_converges (η : Bond d) (β : ℝ)
+def GibbsLimit.of_converges (η : Bond d) (β : ℝ) {f : Yangian.One d} (hf : η.Conserves f) (hh : fᴴ = f)
     (h : ∀ v w : Loc d, ∃ z : ℂ, ∀ x : ℤ, Tendsto (fun n : ℕ =>
-      covariance (chainH η n) (inBox n x v) (inBox n x w) β) atTop (𝓝 z)) :
-    GibbsLimit η β := by
+      covariance (fieldEnergy η β f (edges n)) (inBox n x v) (inBox n x w) 1) atTop (𝓝 z)) :
+    GibbsLimit η β f := by
   choose Q hQ using h
-  have hc : CovarianceLimit η β Q := hQ
+  have hc : CovarianceLimit η β f Q := hQ
   let B := Classical.choice (buffer_exists (one_le_correctionBound η (β/2)))
-  exact ⟨Q,hQ,Decay.coefficient B d,Decay.factor B d,Decay.rate B,
-    Decay.coefficient_ge B,Decay.factor_ge B,Decay.rate_pos B,hc.cluster B⟩
+  exact ⟨hf,hh,Q,hQ,Decay.coefficient B d,Decay.factor B d,Decay.rate B,
+    Decay.coefficient_ge B,Decay.factor_ge B,Decay.rate_pos B,hc.cluster hf hh B⟩
 
 end Kpz.ThermalTransport

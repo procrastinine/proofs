@@ -26,7 +26,7 @@ variable {ω : Type} {l j m w s p L e : ℕ} {K D x b : ℝ} {S : Cartesian (One
   {F : Family ω (Obs d (n+1))} {A : Finset ω}
 
 open Kpz.Yangian.Corrected.Symmetric
-variable {ν : ℕ → ω} {κ : ℝ}
+variable {ν : ℕ → ω} {κ : ℝ} {f : Completion S}
 
 
 variable [DecidableEq ω] {R : Family ω (Obs d (edges (sampleRadius s)+1))}
@@ -34,33 +34,33 @@ variable [DecidableEq ω] {R : Family ω (Obs d (edges (sampleRadius s)+1))}
 lemma window_consistency (ht : F.Tested A r) (hw : F.Windows A L K)
     (U : F.Intervals A L K p s) (hR : Ready L K b p s)
     (h₀ : 1 ≤ w) (ht' : 2*p*r ≤ w) (hL : 2*w+1 ≤ L)
-    {hu : |x| ≤ 1/2} (hx : |x| ≤ b/2) (η : Bond d) :
-    Consistent (U.realRows hu) w (windowPrice η L p K / (s:ℝ)^p) :=
+    {hu : |x| ≤ 1/2} (hx : |x| ≤ b/2) (η : Bond d) (f : Completion S) :
+    Consistent (U.realRows hu) w (windowPrice η f L p K / (s:ℝ)^p) :=
   (U.consistent ht hw hR h₀ ht' hL hu hx).enlarge
-    (div_le_div_of_nonneg_right (Family.price_le _ _ _ (by positivity)) (by positivity))
+    (div_le_div_of_nonneg_right (windowPrice_parts η f L p K).2 (by positivity))
 
 set_option maxHeartbeats 500000 in
-def OpenCharge.row (h : OpenCharge η S R A ν κ m) (ht : R.Tested A r)
+def OpenCharge.row (h : OpenCharge η S f R A ν κ m) (ht : R.Tested A r)
     (hw : R.Windows A L K) (U : R.Intervals A L K p s)
-    (hR : RowSize η w L p K b s) (hr : 2*p*r+1 ≤ w) (hm : m ≤ w) (hL : 2*w+1 ≤ L)
-    (hx : |x| ≤ b/2) (k : ℝ) :
-    SingleRow η (S 2) (1+↑(2*w)*‖η.h‖) k s (s^4) ((s^4)^4) := by
-  have hu : |x| ≤ 1/2 := by linarith [hR.disc.small]
-  have hx' : ‖(x:ℂ)‖ < b := by rw [Complex.norm_real,Real.norm_eq_abs]; linarith [hR.disc.positive]
+    (hR : RowSize η f w L p K b s) (hp : 0 < p) (hr₀ : 0 < r) (hr : 2*p*r+1 ≤ w) (hm : m ≤ w) (hL : 2*w+1 ≤ L)
+    (hx : |x| ≤ b/2) (hu : |x| ≤ 1/2) (k : ℝ) :
+    SingleRow η (S 2) (f.bound+↑(2*w)*‖η.h‖) k s (s^4) ((s^4)^4) := by
   have h₀ : 1 ≤ w := by omega
-  let X := fun y => R.entrance A p s w y x (ν y)
-  let Y := fun y => R.exitTerm A p s w y x (ν (y-1))
-  refine SingleRow.of_windows (X:=X) (Y:=Y) (P:=U.realRows hu)
+  have hpos : 0 < edges (sampleRadius s)+1 := Nat.succ_pos _
+  refine SingleRow.of_windows (X:=startTerm U hu ν f w) (Y:=stopTerm U hu ν f w) (P:=U.realRows hu)
     (Symmetric.spin s 2) _ k (h.toRealSpins.local_rows ht U hu)
-    (window_consistency ht hw U hR.disc h₀ (by omega) hL hx η) h₀
-    (div_nonneg (windowPrice_nonneg ..) (by positivity)) hR.error zero_le_one
+    (window_consistency ht hw U hR.disc h₀ (by omega) hL hx η f) h₀
+    (div_nonneg (windowPrice_nonneg ..) (by positivity)) hR.error f.bound_pos.le
     (by omega : w ≤ 2*w) hR.fits.2 hR.fits.1 (by have := hR.low;omega) hR.price
-    hR.block hR.ceiling (h.toRealSpins.entrance ht _ _ _ _ _) (h.toRealSpins.exitTerm ht _ _ _ _ _)
-    (herm_fixed _) (herm_fixed _) ?_ (h.toRealSpins.exchange ht _ _ _ _ hR.fits.2 _) ?_
+    hR.block hR.ceiling (fun y hy => ?_) (fun y hy => ?_)
+    (start_herm U hu ν f w 0) (stop_herm U hu ν f w _) ?_ (h.toRealSpins.start_spin U hu ν f ht hR.fits.2 2) ?_
+  · simp only [offset,endSite,Bool.false_eq_true,ite_false] at hy
+    exact h.toRealSpins.start_sites U hu ν f ht h₀ 0 (by omega)
+  · simp only [offset,endSite,ite_true,Fin.val_last] at hy
+    exact h.toRealSpins.stop_sites U hu ν f ht h₀ hpos (by omega)
   · intro y _
-    exact (ht.placement_size hw hR.disc hR.low (w:=w) (by omega) hx' y y _ _).trans hR.cost
+    exact (ends_size U hu ν f ht hw hR.disc hR.low (w:=w) (by omega) hx y y).trans (add_le_add hR.cost le_rfl)
   · intro l j hj hl hu'
-    exact h.train ht hw U hR.disc hR.low hx hr hm hl hj (by omega)
+    exact h.train ht hw U hR.disc hR.low hu hx hp hr₀ hr hm hl hj (by omega)
 
 end Kpz.ThermalTransport.FiniteRow
-

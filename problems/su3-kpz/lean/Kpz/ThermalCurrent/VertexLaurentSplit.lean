@@ -34,14 +34,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport Kpz.Setting
@@ -52,11 +51,11 @@ variable {c : Flows} [NeZero m] {η : Bond (d^m)} {R : Gate α (d^m)} {S : Gate 
 
 lemma split_columns (h : Separated B) (ht : AtLevel B s)
     (hn : n ≤ B.length) :
-    ∃ (f : Emb (Regs (T.Carrier s) n) α)
-      (g : Emb (Regs (T.Carrier s) (B.length-n)) α),
+    ∃ (f : Emb (Regs ((T.rows Q).Carrier s) n) α)
+      (g : Emb (Regs ((T.rows Q).Carrier s) (B.length-n)) α),
       (∀ X Y, Commute (f X) (g Y)) ∧
-      B.drop (B.length-n) = (columns T s n).map (Slot.map f) ∧
-      B.take (B.length-n) = (columns T s (B.length-n)).map (Slot.map g) := by
+      B.drop (B.length-n) = (columns (T.rows Q) s n).map (Slot.map f) ∧
+      B.take (B.length-n) = (columns (T.rows Q) s (B.length-n)).map (Slot.map g) := by
   have hs : Separated (B.take (B.length-n) ++ B.drop (B.length-n)) := by
     rw [List.take_append_drop]
     exact h
@@ -84,7 +83,7 @@ lemma product_commute_site {f : Emb β γ} {g : Emb δ γ}
   · exact fun Z => (h Z Y).map (siteStar α γ)
   exact fun Z => Mixed.comm_pair Z (g Y)
 
-lemma slot_append {P : List (Slot T β)} (f : Emb β γ) (j : Emb α γ)
+lemma slot_append {P : List (Slot (T.rows Q) β)} (f : Emb β γ) (j : Emb α γ)
     (hc : ∀ X Y, Commute (f X) (j Y)) :
     (P.map (Slot.map (auxStar β α)) ++ A.map (Slot.map (siteStar β α))).map
       (Slot.map (productStar f j hc)) =
@@ -92,14 +91,14 @@ lemma slot_append {P : List (Slot T β)} (f : Emb β γ) (j : Emb α γ)
   rw [List.map_append,List.map_map,List.map_map]
   have hs : (productStar f j hc).comp (siteStar _ _) = j :=
     StarAlgHom.ext (productStar_site f j hc)
-  have hA : Slot.map (T:=T) (productStar f j hc) ∘ Slot.map (siteStar _ _) = Slot.map j := by
+  have hA : Slot.map (T:=T.rows Q) (productStar f j hc) ∘ Slot.map (siteStar _ _) = Slot.map j := by
     funext i
     rw [Function.comp_apply,Slot.map_map,hs]
-  have hP : Slot.map (T:=T) (productStar f j hc) ∘ Slot.map (auxStar _ _) = Slot.map f :=
+  have hP : Slot.map (T:=T.rows Q) (productStar f j hc) ∘ Slot.map (auxStar _ _) = Slot.map f :=
     funext (Slot.join_aux f j hc)
   rw [hP,hA]
 
-lemma separated_reverse_pair {P : List (Slot T β)} (ha : Separated A) (hp : Separated P) :
+lemma separated_reverse_pair {P : List (Slot (T.rows Q) β)} (ha : Separated A) (hp : Separated P) :
     Separated (P.map (Slot.map (auxStar β α)) ++ A.map (Slot.map (siteStar β α))) := by
   refine separated_iff.mpr ⟨hp.map _, ha.map _,?_⟩
   intro i hi j hj

@@ -259,6 +259,72 @@ noncomputable section
 open Real MeasureTheory Set Filter
 open scoped ENNReal Topology
 
+namespace Kpz.Fibre.GenChainData
+
+variable {ι : ℝ} {I S : ℝ → Measure ℝ} {ct : ℝ → ℤ → ℝ} (X : GenChainData ι I S ct)
+
+include X
+
+/-- `Σ_x |x|^m |c_t(x)| < ∞` for `m ≤ 2` (from the field `ct_summable`). -/
+lemma summable_ct (t : ℝ) (m : ℕ) (hm : m ≤ 2) :
+    Summable (fun x : ℤ => |(x : ℝ)| ^ m * |ct t x|) :=
+  Summable.of_nonneg_of_le (fun x => by positivity)
+    (fun x => mul_le_mul_of_nonneg_right (pow_abs_le_one_add_sq _ m hm) (abs_nonneg _))
+    (X.ct_summable t)
+
+lemma summable_abs_ct (t : ℝ) : Summable (fun x : ℤ => |ct t x|) := by
+  simpa using X.summable_ct t 0 (by norm_num)
+
+lemma summable_cos_ct (k t : ℝ) : Summable (fun x : ℤ => Real.cos (k * x) * ct t x) :=
+  Summable.of_norm_bounded (g := fun x : ℤ => |ct t x|) (X.summable_abs_ct t) (fun x => by
+    rw [Real.norm_eq_abs, abs_mul]
+    exact mul_le_of_le_one_left (abs_nonneg _) (Real.abs_cos_le_one _))
+
+lemma one_sub_cos_sum (k t : ℝ) :
+    1 - ∑' x : ℤ, Real.cos (k * x) * ct t x = ∑' x : ℤ, ct t x * (1 - Real.cos (k * x)) := by
+  have hs : Summable (fun x : ℤ => ct t x) := (X.summable_abs_ct t).of_abs
+  conv_lhs => rw [← X.ct_sum t]
+  rw [← hs.tsum_sub (X.summable_cos_ct k t)]
+  congr 1; funext x; ring
+
+lemma one_sub_cos_sum_eq (k t : ℝ) :
+    1 - ∑' x : ℤ, Real.cos (k * x) * ct t x = ∫ ω, (1 - Real.cos (ω * t)) ∂(S k) := by
+  haveI := X.S_prob k
+  have hcos : Integrable (fun ω : ℝ => Real.cos (ω * t)) (S k) :=
+    (integrable_const (1 : ℝ)).mono' (by fun_prop) (ae_of_all _ (fun ω => by
+      rw [Real.norm_eq_abs]; exact Real.abs_cos_le_one _))
+  rw [integral_sub (integrable_const 1) hcos, X.fourier]
+  simp
+
+/-- Proof of cor:second-moment: `(1 - C(k,t))/k² → X₂(t)/2` as `k → 0`. -/
+lemma tendsto_second (t : ℝ) :
+    Tendsto (fun k => (1 - ∑' x : ℤ, Real.cos (k * x) * ct t x) / k ^ 2) (𝓝[≠] 0)
+      (𝓝 ((∑' x : ℤ, (x : ℝ) ^ 2 * ct t x) / 2)) := by
+  have hpt : (fun k => (1 - ∑' x : ℤ, Real.cos (k * x) * ct t x) / k ^ 2)
+      = fun k => ∑' x : ℤ, ct t x * ((1 - Real.cos (k * x)) / k ^ 2) := by
+    funext k
+    rw [X.one_sub_cos_sum, ← tsum_div_const]
+    congr 1; funext x; ring
+  have hX2 : (∑' x : ℤ, (x : ℝ) ^ 2 * ct t x) / 2 = ∑' x : ℤ, ct t x * ((x : ℝ) ^ 2 / 2) := by
+    rw [← tsum_div_const]; congr 1; funext x; ring
+  rw [hpt, hX2]
+  refine tendsto_tsum_of_dominated_convergence (bound := fun x : ℤ => |(x : ℝ)| ^ 2 * |ct t x| / 2)
+    ((X.summable_ct t 2 (by norm_num)).div_const 2)
+    (fun x => (tendsto_one_sub_cos_div x).const_mul _) ?_
+  refine Eventually.of_forall (fun k x => ?_)
+  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (kernel_nonneg _ _), sq_abs]
+  have hk : (1 - Real.cos (k * x)) / k ^ 2 ≤ (x : ℝ) ^ 2 / 2 := by
+    rcases eq_or_ne k 0 with rfl | hk
+    · simp; positivity
+    rw [div_le_iff₀ (by positivity)]
+    have := Real.one_sub_sq_div_two_le_cos (x := k * x)
+    nlinarith
+  calc |ct t x| * ((1 - Real.cos (k * x)) / k ^ 2) ≤ |ct t x| * ((x : ℝ) ^ 2 / 2) :=
+        mul_le_mul_of_nonneg_left hk (abs_nonneg _)
+    _ = (x : ℝ) ^ 2 * |ct t x| / 2 := by ring
+
+end Kpz.Fibre.GenChainData
+
 namespace Kpz.LaxChain
 
 /-! ### Sums over `ℤ` -/
@@ -267,21 +333,15 @@ section Sums
 
 variable {c : LConsts} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- `Σ_x |x|^m |c_t(x)| < ∞` for `m ≤ 2` (from the field `ct_summable`). -/
+/-- The measures and correlations of a chain. -/
+lemma LChain.data (X : LChain c H) : Fibre.GenChainData c.ι X.I X.S X.ct :=
+  ⟨X.S_prob, X.I_univ, X.ward, X.extend, X.m1_cont, X.ct_summable, X.ct_sum, X.fourier⟩
+
 lemma summable_ct (X : LChain c H) (t : ℝ) (m : ℕ) (hm : m ≤ 2) :
-    Summable (fun x : ℤ => |(x : ℝ)| ^ m * |X.ct t x|) :=
-  Summable.of_nonneg_of_le (fun x => by positivity)
-    (fun x => mul_le_mul_of_nonneg_right (pow_abs_le_one_add_sq _ m hm) (abs_nonneg _))
-    (X.ct_summable t)
+    Summable (fun x : ℤ => |(x : ℝ)| ^ m * |X.ct t x|) := X.data.summable_ct t m hm
 
-lemma summable_abs_ct (X : LChain c H) (t : ℝ) : Summable (fun x : ℤ => |X.ct t x|) := by
-  simpa using summable_ct X t 0 (by norm_num)
-
-lemma summable_cos_ct (X : LChain c H) (k t : ℝ) :
-    Summable (fun x : ℤ => Real.cos (k * x) * X.ct t x) :=
-  Summable.of_norm_bounded (g := fun x : ℤ => |X.ct t x|) (summable_abs_ct X t) (fun x => by
-    rw [Real.norm_eq_abs, abs_mul]
-    exact mul_le_of_le_one_left (abs_nonneg _) (Real.abs_cos_le_one _))
+lemma summable_abs_ct (X : LChain c H) (t : ℝ) : Summable (fun x : ℤ => |X.ct t x|) :=
+  X.data.summable_abs_ct t
 
 /-- `X₁(t) = Σ_x |x| c_t(x)` (before lem:Xp-formula, `p = 1`). -/
 def X1 (X : LChain c H) (t : ℝ) : ℝ := ∑' x : ℤ, |(x : ℝ)| * X.ct t x
@@ -290,21 +350,10 @@ def X1 (X : LChain c H) (t : ℝ) : ℝ := ∑' x : ℤ, |(x : ℝ)| * X.ct t x
 def Ckt (X : LChain c H) (k t : ℝ) : ℝ := ∑' x : ℤ, Real.cos (k * x) * X.ct t x
 
 lemma one_sub_Ckt (X : LChain c H) (k t : ℝ) :
-    1 - Ckt X k t = ∑' x : ℤ, X.ct t x * (1 - Real.cos (k * x)) := by
-  have hs : Summable (fun x : ℤ => X.ct t x) := (summable_abs_ct X t).of_abs
-  rw [Ckt]
-  conv_lhs => rw [← X.ct_sum t]
-  rw [← hs.tsum_sub (summable_cos_ct X k t)]
-  congr 1; funext x; ring
+    1 - Ckt X k t = ∑' x : ℤ, X.ct t x * (1 - Real.cos (k * x)) := X.data.one_sub_cos_sum k t
 
 lemma one_sub_Ckt_eq (X : LChain c H) (k t : ℝ) :
-    1 - Ckt X k t = ∫ ω, (1 - Real.cos (ω * t)) ∂(X.S k) := by
-  haveI := X.S_prob k
-  have hcos : Integrable (fun ω : ℝ => Real.cos (ω * t)) (X.S k) :=
-    (integrable_const (1 : ℝ)).mono' (by fun_prop) (ae_of_all _ (fun ω => by
-      rw [Real.norm_eq_abs]; exact Real.abs_cos_le_one _))
-  rw [integral_sub (integrable_const 1) hcos, X.fourier, Ckt]
-  simp
+    1 - Ckt X k t = ∫ ω, (1 - Real.cos (ω * t)) ∂(X.S k) := X.data.one_sub_cos_sum_eq k t
 
 lemma one_sub_Ckt_nonneg (X : LChain c H) (k t : ℝ) : 0 ≤ 1 - Ckt X k t := by
   rw [one_sub_Ckt_eq]
@@ -525,28 +574,7 @@ def X2 (X : LChain c H) (t : ℝ) : ℝ := ∑' x : ℤ, (x : ℝ) ^ 2 * X.ct t 
 
 /-- Proof of cor:second-moment: `(1 - C(k,t))/k² → X₂(t)/2` as `k → 0`. -/
 lemma tendsto_X2 (X : LChain c H) (t : ℝ) :
-    Tendsto (fun k => (1 - Ckt X k t) / k ^ 2) (𝓝[≠] 0) (𝓝 (X2 X t / 2)) := by
-  have hpt : (fun k => (1 - Ckt X k t) / k ^ 2)
-      = fun k => ∑' x : ℤ, X.ct t x * ((1 - Real.cos (k * x)) / k ^ 2) := by
-    funext k
-    rw [one_sub_Ckt, ← tsum_div_const]
-    congr 1; funext x; ring
-  have hX2 : X2 X t / 2 = ∑' x : ℤ, X.ct t x * ((x : ℝ) ^ 2 / 2) := by
-    rw [X2, ← tsum_div_const]; congr 1; funext x; ring
-  rw [hpt, hX2]
-  refine tendsto_tsum_of_dominated_convergence (bound := fun x : ℤ => |(x : ℝ)| ^ 2 * |X.ct t x| / 2)
-    ((summable_ct X t 2 (by norm_num)).div_const 2) (fun x => (tendsto_one_sub_cos_div x).const_mul _) ?_
-  refine Eventually.of_forall (fun k x => ?_)
-  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (kernel_nonneg _ _), sq_abs]
-  have hk : (1 - Real.cos (k * x)) / k ^ 2 ≤ (x : ℝ) ^ 2 / 2 := by
-    rcases eq_or_ne k 0 with rfl | hk
-    · simp; positivity
-    rw [div_le_iff₀ (by positivity)]
-    have := Real.one_sub_sq_div_two_le_cos (x := k * x)
-    nlinarith
-  calc |X.ct t x| * ((1 - Real.cos (k * x)) / k ^ 2) ≤ |X.ct t x| * ((x : ℝ) ^ 2 / 2) :=
-        mul_le_mul_of_nonneg_left hk (abs_nonneg _)
-    _ = (x : ℝ) ^ 2 * |X.ct t x| / 2 := by ring
+    Tendsto (fun k => (1 - Ckt X k t) / k ^ 2) (𝓝[≠] 0) (𝓝 (X2 X t / 2)) := X.data.tendsto_second t
 
 end Second
 

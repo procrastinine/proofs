@@ -107,16 +107,29 @@ lemma Phi_one_q (hC : G.ChargeGate Q q lam) (Yo : Matrix (Fin d) (Fin d) ℂ) :
     G.Phi 1 q Yo = ((d : ℂ)⁻¹ * trace (Yo * q)) • 1 + ((d : ℂ)⁻¹ * trace Yo) • Q
       - G.Phi Q 1 Yo := G.Phi_one_q_of_comm hC.comm Yo
 
-/-- Trivial sites multiply `Q` by `λ` each (proof of lem:charge-row (ii)). -/
-lemma chn_Q (hC : G.ChargeGate Q q lam) {Ai Ao : ℤ → Matrix (Fin d) (Fin d) ℂ} (a : ℤ) :
-    ∀ k : ℕ, (∀ j : ℕ, j < k → Ai (a + j) = 1) → (∀ j : ℕ, j < k → Ao (a + j) = 1) →
-    G.chn Ai Ao a k Q = (lam ^ k) • Q
-  | 0, _, _ => by show Q = _; rw [pow_zero, one_smul]
-  | k + 1, hi, ho => by
-    show G.chn Ai Ao a k (G.Phi Q (Ai (a + k)) (Ao (a + k))) = _
-    rw [hi k (by omega), ho k (by omega), G.Phi_Q hC, G.chn_smul,
-      chn_Q hC a k (fun j hj => hi j (by omega)) (fun j hj => ho j (by omega)), smul_smul,
-      pow_succ']
+/-- The one-site channel `M ↦ Φ(M; 1, 1) = τ_site(R^*(M ⊗ 1)R)`. -/
+def channel (M : Matrix α α ℂ) : Matrix α α ℂ := G.Phi M 1 1
+
+lemma channel_smul (x : ℂ) (M : Matrix α α ℂ) : G.channel (x • M) = x • G.channel M :=
+  G.Phi_smul x M 1 1
+
+/-- A site with trivial letters applies the one-site channel (proof of lem:charge-row (ii)). -/
+lemma chn_channel {Ai Ao : ℤ → Matrix (Fin d) (Fin d) ℂ} (a : ℤ) :
+    ∀ (k : ℕ) (M : Matrix α α ℂ), (∀ j : ℕ, j < k → Ai (a + j) = 1) →
+      (∀ j : ℕ, j < k → Ao (a + j) = 1) → G.chn Ai Ao a k M = G.channel^[k] M
+  | 0, _, _, _ => rfl
+  | k + 1, M, hi, ho => by
+    show G.chn Ai Ao a k (G.Phi M (Ai (a + k)) (Ao (a + k))) = _
+    rw [hi k (by omega), ho k (by omega), chn_channel a k _ (fun j hj => hi j (by omega))
+      (fun j hj => ho j (by omega)), Function.iterate_succ_apply]
+    rfl
+
+/-- The iterated channel multiplies `Q` by powers of `λ`. -/
+lemma channel_iterate (hC : G.ChargeGate Q q lam) : ∀ k : ℕ, G.channel^[k] Q = lam ^ k • Q
+  | 0 => by rw [Function.iterate_zero_apply, pow_zero, one_smul]
+  | k + 1 => by
+    rw [Function.iterate_succ_apply', channel_iterate hC k, channel_smul, pow_succ, ← smul_smul]
+    exact congrArg _ (G.Phi_Q hC)
 
 /-! ### The vectors `b_n` -/
 
@@ -171,10 +184,10 @@ lemma bnk_eq_cf {n a : ℤ} {r : ℕ} {w' : Word d} (hw : SuppIn (Iv a r) w') (h
   rw [lout_eq_ext1 hw, ← h]
 
 /-- `⟨f_{w'}, b_n⟩` for `w'` in an interval `[a, c]`, `c ≤ n`: the gates right of `c`
-contribute `λ^{n-c}`. -/
-lemma bnc_eq_cf (hC : G.ChargeGate Q q lam) {n a : ℤ} {r : ℕ} {w' : Word d}
+apply the one-site channel `n - c` times. -/
+lemma bnc_eq_channel {n a : ℤ} {r : ℕ} {w' : Word d}
     (hw : SuppIn (Iv a r) w') (hc : a + r - 1 ≤ n) :
-    G.bnc Q n w' = lam ^ (n - (a + r - 1)).toNat * cf (rst a r w') (G.Tb Q 1) := by
+    G.bnc Q n w' = cf (rst a r w') (G.Tb (G.channel^[(n - (a + r - 1)).toNat] Q) 1) := by
   set m := (n - (a + r - 1)).toNat
   have hn : SuppIn (Set.Iic n) w' := hw.mono fun x hx => by
     simp only [Iv, Set.mem_setOf_eq, Set.mem_Iic] at hx ⊢; omega
@@ -184,9 +197,21 @@ lemma bnc_eq_cf (hC : G.ChargeGate Q q lam) {n a : ℤ} {r : ℕ} {w' : Word d}
   unfold bnk
   have e1 : n + 1 - ((r + m : ℕ) : ℤ) = a := by push_cast; omega
   have e2 : a + r - 1 + 1 - (r : ℤ) = a := by ring
-  rw [e1, e2, G.chn_append, G.chn_Q hC (a + r) m (fun _ _ => rfl) (fun j _ => lout_of_eq_zero
-    (apply_eq_zero_of_suppIn hw (by simp only [Iv, Set.mem_setOf_eq]; omega))), G.chn_smul,
-    tauG_smul]
+  rw [e1, e2, G.chn_append, G.chn_channel (a + r) m _ (fun _ _ => rfl) (fun j _ => lout_of_eq_zero
+    (apply_eq_zero_of_suppIn hw (by simp only [Iv, Set.mem_setOf_eq]; omega)))]
+
+omit [Nonempty α] in
+lemma Tb_smul_left {r : ℕ} (x : ℂ) (M : Matrix α α ℂ) (Y : Matrix (Cfg d r) (Cfg d r) ℂ) :
+    G.Tb (x • M) Y = x • G.Tb M Y := by
+  unfold Tb
+  rw [map_smul, Matrix.smul_mul, Matrix.mul_smul, Matrix.smul_mul, ptrA_smul]
+
+/-- `⟨f_{w'}, b_n⟩` for `w'` in an interval `[a, c]`, `c ≤ n`: the gates right of `c`
+contribute `λ^{n-c}`. -/
+lemma bnc_eq_cf (hC : G.ChargeGate Q q lam) {n a : ℤ} {r : ℕ} {w' : Word d}
+    (hw : SuppIn (Iv a r) w') (hc : a + r - 1 ≤ n) :
+    G.bnc Q n w' = lam ^ (n - (a + r - 1)).toNat * cf (rst a r w') (G.Tb Q 1) := by
+  rw [G.bnc_eq_channel hw hc, G.channel_iterate hC, G.Tb_smul_left, cf_smul]
 
 /-- The coefficient bound `∑_{w ∈ W} |⟨f_w, b_n⟩|² ≤ ‖Q‖_A²`. -/
 lemma sum_bnc_le (Q : Matrix α α ℂ) (n : ℤ) (W : Finset (Word d)) :
@@ -227,10 +252,14 @@ theorem norm_bn_le (n : ℤ) : ‖G.bn Q n‖ ≤ hn Q / Real.sqrt (Fintype.card
   norm_le_of_sums _ (div_nonneg (hn_nonneg _) (Real.sqrt_nonneg _)) (G.sum_bnc_le Q n)
 
 /-- `I`-coefficients of `b_n` for `I = [a, c]`, `c ≤ n`. -/
+theorem toMat_bn_channel {n a : ℤ} {r : ℕ} (hc : a + r - 1 ≤ n) :
+    toMat a r (G.bn Q n) = G.Tb (G.channel^[(n - (a + r - 1)).toNat] Q) 1 := by
+  refine ext_cf fun v => ?_
+  rw [cf_toMat, bn_apply, G.bnc_eq_channel (wd_supp a v) hc, rst_wd]
+
 theorem toMat_bn (hC : G.ChargeGate Q q lam) {n a : ℤ} {r : ℕ} (hc : a + r - 1 ≤ n) :
     toMat a r (G.bn Q n) = lam ^ (n - (a + r - 1)).toNat • G.Tb Q 1 := by
-  refine ext_cf fun v => ?_
-  rw [cf_toMat, bn_apply, G.bnc_eq_cf hC (wd_supp a v) hc, rst_wd, cf_smul]
+  rw [G.toMat_bn_channel hc, G.channel_iterate hC, G.Tb_smul_left]
 
 /-- **The defining formula of `b_n`** (lem:charge-row): for `F ∈ Alg_{[a,n]}`,
 `⟨F, b_n⟩ = (τ_A ⊗ τ)(F^* U_{[a,n]}^*(Q ⊗ 1) U_{[a,n]})`. -/
@@ -391,17 +420,16 @@ theorem tauA_Phi_eq (Q : Matrix α α ℂ) (q : Matrix (Fin d) (Fin d) ℂ) :
   have hd : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne d)
   field_simp
 
-/-- **lem:charge-row (ii)**: `⟨q_0, b_n⟩ = λ^n A_1` for `n ≥ 0` and `0` for `n < 0`,
-`A_1 = d^{-1} Tr(q^* 𝒯_b(Q))`. -/
-theorem inner_qv_bn (hC : G.ChargeGate Q q lam) (hq : trace q = 0) (n : ℤ) :
-    ⟪qv q 0, G.bn Q n⟫_ℂ = if 0 ≤ n
-      then lam ^ n.toNat * (((d : ℂ) ^ 1)⁻¹ * trace ((loc (0 : Fin 1) q)ᴴ * G.Tb Q 1)) else 0 := by
+/-- **lem:charge-row (ii)** for a general channel: `⟨q_0, b_n⟩ = d^{-1} Tr(q^* 𝒯_b(N^n Q))` for
+`n ≥ 0` and `0` for `n < 0`, with the one-site channel `N`. -/
+theorem inner_qv_bn_channel (hq : trace q = 0) (n : ℤ) :
+    ⟪qv q 0, G.bn Q n⟫_ℂ = if 0 ≤ n then ((d : ℂ) ^ 1)⁻¹
+      * trace ((loc (0 : Fin 1) q)ᴴ * G.Tb (G.channel^[n.toNat] Q) 1) else 0 := by
   split_ifs with hn
   · have hc : (0 : ℤ) + ((1 : ℕ) : ℤ) - 1 ≤ n := by omega
     unfold qv
-    rw [inner_emb_left, G.toMat_bn hC hc, inner_emb, Matrix.mul_smul, trace_smul, smul_eq_mul,
+    rw [inner_emb_left, G.toMat_bn_channel hc, inner_emb,
       show n - ((0 : ℤ) + ((1 : ℕ) : ℤ) - 1) = n by push_cast; ring]
-    ring
   · refine inner_eq_zero_of _ _ fun w => ?_
     by_cases h : (qv q 0 : Word d → ℂ) w = 0
     · left; exact h
@@ -410,6 +438,14 @@ theorem inner_qv_bn (hC : G.ChargeGate Q q lam) (hq : trace q = 0) (n : ℤ) :
       refine G.bn_mem n w fun h' => ?_
       have := h' (show (0 : ℤ) ∈ (w.support : Set ℤ) by rw [hs]; simp)
       simp only [Set.mem_Iic] at this; omega
+
+/-- **lem:charge-row (ii)**: `⟨q_0, b_n⟩ = λ^n A_1` for `n ≥ 0` and `0` for `n < 0`,
+`A_1 = d^{-1} Tr(q^* 𝒯_b(Q))`. -/
+theorem inner_qv_bn (hC : G.ChargeGate Q q lam) (hq : trace q = 0) (n : ℤ) :
+    ⟪qv q 0, G.bn Q n⟫_ℂ = if 0 ≤ n
+      then lam ^ n.toNat * (((d : ℂ) ^ 1)⁻¹ * trace ((loc (0 : Fin 1) q)ᴴ * G.Tb Q 1)) else 0 := by
+  rw [G.inner_qv_bn_channel hq, G.channel_iterate hC, G.Tb_smul_left, Matrix.mul_smul, trace_smul,
+    smul_eq_mul, mul_left_comm]
 
 /-- `j_x ⊥ ℋ_{(-∞,x]}`: every word of `j_x` has a letter at `x+1`. -/
 lemma inner_jv_eq_zero_of_mem (η : Bond d) {x : ℤ} {v : Hs d} (hv : v ∈ HL (Set.Iic x)) :
@@ -425,18 +461,25 @@ lemma inner_jv_eq_zero_of_mem (η : Bond d) {x : ℤ} {v : Hs d} (hv : v ∈ HL 
     have := hs (Finset.mem_coe.2 h1)
     simp only [Set.mem_Iic] at this; omega
 
+/-- **lem:charge-row (iii)** for a general channel: `⟨j_0, b_n⟩ = d^{-2} Tr(j^* 𝒯_b(N^{n-1} Q))`
+for `n ≥ 1` and `0` for `n ≤ 0`, with the one-site channel `N`. -/
+theorem inner_jv_bn_channel (η : Bond d) (n : ℤ) :
+    ⟪η.jv q 0, G.bn Q n⟫_ℂ = if 1 ≤ n then ((d : ℂ) ^ 2)⁻¹
+      * trace ((η.jcur2 q)ᴴ * G.Tb (G.channel^[(n - 1).toNat] Q) 1) else 0 := by
+  split_ifs with hn
+  · have hc : (0 : ℤ) + ((2 : ℕ) : ℤ) - 1 ≤ n := by omega
+    unfold Bond.jv
+    rw [inner_emb_left, G.toMat_bn_channel hc, inner_emb,
+      show n - ((0 : ℤ) + ((2 : ℕ) : ℤ) - 1) = n - 1 by push_cast; ring]
+  · exact inner_jv_eq_zero_of_mem η (HL_mono (Set.Iic_subset_Iic.2 (by omega)) (G.bn_mem n))
+
 /-- **lem:charge-row (iii)**: `⟨j_0, b_n⟩ = λ^{n-1} g` for `n ≥ 1` and `0` for
 `n ≤ 0`, `g = d^{-2} Tr(j^* 𝒯_b(Q))`. -/
 theorem inner_jv_bn (η : Bond d) (hC : G.ChargeGate Q q lam) (n : ℤ) :
     ⟪η.jv q 0, G.bn Q n⟫_ℂ = if 1 ≤ n
       then lam ^ (n - 1).toNat * (((d : ℂ) ^ 2)⁻¹ * trace ((η.jcur2 q)ᴴ * G.Tb Q 1)) else 0 := by
-  split_ifs with hn
-  · have hc : (0 : ℤ) + ((2 : ℕ) : ℤ) - 1 ≤ n := by omega
-    unfold Bond.jv
-    rw [inner_emb_left, G.toMat_bn hC hc, inner_emb, Matrix.mul_smul, trace_smul, smul_eq_mul,
-      show n - ((0 : ℤ) + ((2 : ℕ) : ℤ) - 1) = n - 1 by push_cast; ring]
-    ring
-  · exact inner_jv_eq_zero_of_mem η (HL_mono (Set.Iic_subset_Iic.2 (by omega)) (G.bn_mem n))
+  rw [G.inner_jv_bn_channel η, G.channel_iterate hC, G.Tb_smul_left, Matrix.mul_smul, trace_smul,
+    smul_eq_mul, mul_left_comm]
 
 /-! ### The overlap series -/
 
@@ -446,6 +489,26 @@ def ovG (lam g : ℂ) (n : ℤ) : ℂ := if 1 ≤ n then lam ^ (n - 1).toNat * g
 lemma ovG_nonpos (lam g : ℂ) {n : ℤ} (hn : n ≤ 0) : ovG lam g n = 0 := by
   unfold ovG; rw [if_neg (by omega)]
 
+/-- `⟨𝗑, T 𝖲^m e⟩ = χ^{-1}(⟨j_0, b_{m-1}⟩ - ⟨j_0, b_m⟩)`, from lem:charge-row (i) and
+`⟨j_0, q_m⟩ = 0`. -/
+theorem inner_xv_Trow_Sh_ev_of_comm (η : Bond d)
+    (hC : Commute G.R (auxHom α (Fin d) Q + siteHom α (Fin d) q)) (hc : η.Conserves q)
+    (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : trace q = 0) (m : ℤ) :
+    ⟪η.xv q, G.Trow (Sh m (ev q))⟫_ℂ
+      = ((chi q : ℝ) : ℂ)⁻¹ * (⟪η.jv q 0, G.bn Q (m - 1)⟫_ℂ - ⟪η.jv q 0, G.bn Q m⟫_ℂ) := by
+  have hchi := chi_pos hqH hq0
+  have hjq : ⟪η.jv q 0, qv q m⟫_ℂ = 0 := by
+    rw [← inner_conj_symm, Bond.inner_qv_jv hc hq, map_zero]
+  rw [Bond.xv_eq]
+  unfold ev
+  rw [map_smul, Sh_qv, zero_add, map_smul, G.Trow_qv_of_comm hC, inner_smul_left,
+    inner_smul_right, inner_sub_right, inner_add_right, hjq, zero_add, conj_inv_sqrt]
+  have hs : ((Real.sqrt (chi q) : ℝ) : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.2 (Real.sqrt_ne_zero'.2 hchi)
+  have hsq : ((Real.sqrt (chi q) : ℝ) : ℂ) * ((Real.sqrt (chi q) : ℝ) : ℂ) = ((chi q : ℝ) : ℂ) := by
+    rw [← Complex.ofReal_mul, Real.mul_self_sqrt hchi.le]
+  rw [← hsq, mul_inv, ← mul_assoc]
+
 /-- `⟨𝗑, T 𝖲^m e⟩ = χ^{-1}(o_{m-1} - o_m)`: the summands of the field `overlap` (proof of
 thm:floor), from lem:charge-row (i), (iii) and `⟨j_0, q_m⟩ = 0`. -/
 theorem inner_xv_Trow_Sh_ev (η : Bond d) (hC : G.ChargeGate Q q lam) (hc : η.Conserves q)
@@ -453,20 +516,9 @@ theorem inner_xv_Trow_Sh_ev (η : Bond d) (hC : G.ChargeGate Q q lam) (hc : η.C
     ⟪η.xv q, G.Trow (Sh m (ev q))⟫_ℂ
       = ((chi q : ℝ) : ℂ)⁻¹ * (ovG lam (((d : ℂ) ^ 2)⁻¹ * trace ((η.jcur2 q)ᴴ * G.Tb Q 1)) (m - 1)
         - ovG lam (((d : ℂ) ^ 2)⁻¹ * trace ((η.jcur2 q)ᴴ * G.Tb Q 1)) m) := by
-  have hchi := chi_pos hqH hq0
-  have hjq : ⟪η.jv q 0, qv q m⟫_ℂ = 0 := by
-    rw [← inner_conj_symm, Bond.inner_qv_jv hc hq, map_zero]
-  rw [Bond.xv_eq]
-  unfold ev
-  rw [map_smul, Sh_qv, zero_add, map_smul, G.Trow_qv hC, inner_smul_left, inner_smul_right,
-    inner_sub_right, inner_add_right, hjq, G.inner_jv_bn η hC, G.inner_jv_bn η hC, zero_add,
-    conj_inv_sqrt]
-  unfold ovG
-  have hs : ((Real.sqrt (chi q) : ℝ) : ℂ) ≠ 0 :=
-    Complex.ofReal_ne_zero.2 (Real.sqrt_ne_zero'.2 hchi)
-  have hsq : ((Real.sqrt (chi q) : ℝ) : ℂ) * ((Real.sqrt (chi q) : ℝ) : ℂ) = ((chi q : ℝ) : ℂ) := by
-    rw [← Complex.ofReal_mul, Real.mul_self_sqrt hchi.le]
-  rw [← hsq, mul_inv, ← mul_assoc]
+  rw [G.inner_xv_Trow_Sh_ev_of_comm η hC.comm hc hqH hq0 hq, G.inner_jv_bn η hC,
+    G.inner_jv_bn η hC]
+  rfl
 
 /-- Absolute summability of the overlap summands when `g = 0` or `|λ| < 1`. -/
 lemma summable_ovG {lam g : ℂ} (h : g = 0 ∨ ‖lam‖ < 1) (c : ℂ) :

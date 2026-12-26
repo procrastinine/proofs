@@ -35,14 +35,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport Kpz.Setting
@@ -60,9 +59,9 @@ variable {a M i r J : ℕ} {b w : ℝ}
 
 variable {v : One (d^m)}
 
-lemma rawCut_empty (W : Network T) (Y : Obs (d^m) 2) (n : ℕ) :
+lemma rawCut_empty (W : Network (T.rows Q)) (Y : Obs (d^m) 2) (n : ℕ) :
     rawCut (Gate.unitGate (d^m))
-      (W.raw ((cellMap d m 2).symm Y) ([] : List (List (Slot T Unit)))) n =
+      (W.raw ((cellMap d m 2).symm Y) ([] : List (List (Slot (T.rows Q) Unit)))) n =
       siteHom Unit (Cfg (d^m) (edges n+1)) (padL (d^m) 0 (edges n+1) (n+1) 2 Y) := by
   rw [raw,rawCut,packPair_site]
   simp only [cutPair,Gate.Rg,Gate.unitGate,map_one,turnBy,conjTranspose_one,
@@ -71,7 +70,7 @@ lemma rawCut_empty (W : Network T) (Y : Obs (d^m) 2) (n : ℕ) :
 
 /-- Starting an empty auxiliary list costs only the exponential truncation
 error in the imaginary time average of the current. -/
-lemma realize_initial (W : Network T) (G' : GibbsLimit η b) (hc : η.Conserves v)
+lemma realize_initial (W : Network (T.rows Q)) (G' : GibbsLimit η b) (hc : η.Conserves v)
     (hw : width c ≤ m) (a M : ℕ) :
     ∃ C : ℝ, ∀ B' : Budget η b, C ≤ B'.top → C ≤ B'.coeff →
     ∀ (F : ℕ → G'.form.H →L[ℂ] G'.form.H) (r : ℕ), 1 ≤ r → ∀ (w : ℝ) (J : ℕ),

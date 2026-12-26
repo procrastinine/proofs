@@ -1,12 +1,12 @@
 import Kpz.ThermalRegister.SpinVariance
 
 /-!
-# The spin loss at zero rapidity
+# The spin loss at real rapidity
 
 The unweighted projection of a scattered generator is one half of
 the mean squared change in that generator, divided by the register
-Casimir. Opposite phases on edges give a lower bound in terms of the
-largest edge gap.
+Casimir. The phases on the edges give a lower bound in terms of the
+largest edge gap and the rapidity.
 -/
 
 noncomputable section
@@ -73,40 +73,39 @@ lemma x_on_site (A : Rep S.𝔤 α) :
   rw [← mixed_size]
   exact eigen_energy (left_herm A) (pair_laplace A)
 
-lemma moved_off (b : Fin N) (i j : I) (hij : i ≠ j) :
-    P.P i * moved (spectralGate h 0) S.V b * P.P j = -(P.P i * siteR S.V b * P.P j) := by
-  have ht := congrArg (fun D => P.P i * D) (reflected_site h b j)
-  simp only [← Matrix.mul_assoc,mul_smul_comm,P.orth _ _ hij,Matrix.zero_mul,smul_zero,
-    mul_add,add_mul] at ht
-  exact eq_neg_of_add_eq_zero_left ht
+/-- Only the edges contribute to the displacement of a site spin. -/
+lemma moved_shift (u : ℝ) (b : Fin N) (i j : I) :
+    P.P i * (moved (spectralGate h u) S.V b - siteR S.V b) * P.P j =
+      (z u i * star (z u j) - 1) • (P.P i * siteR S.V b * P.P j) := by
+  rw [mul_sub,sub_mul,moved_block,sub_smul,one_smul]
 
-lemma edge_shift {W : ℝ} (hg : ∀ ⦃i j⦄, P.graph.Adj i j → |P.x i-P.x j| ≤ W)
+lemma edge_shift (u : ℝ) {W : ℝ} (hg : ∀ ⦃i j⦄, P.graph.Adj i j → |P.x i-P.x j| ≤ W)
     (b : Fin N) :
     4 * hn (adM (Xof A) (siteR S.V b))^2 ≤
-      W^2 * hn (moved (spectralGate h 0) S.V b - siteR S.V b)^2 := by
+      (W^2+4*u^2) * hn (moved (spectralGate h u) S.V b - siteR S.V b)^2 := by
   change 4 * hn (adM (pairX A S.V) _)^2 ≤ _
   rw [x_energy P,← sum_blocks P (moved _ _ _ - _)]
-  simp only [Finset.mul_sum,mul_sub,sub_mul]
+  simp only [Finset.mul_sum,moved_shift,hn_smul,mul_pow]
   refine sum_le_sum fun i _ => sum_le_sum fun j _ => ?_
   by_cases h₀ : i = j
   · rw [h₀,sub_self,zero_pow two_ne_zero,zero_mul,mul_zero]
-    exact mul_nonneg (sq_nonneg _) (sq_nonneg _)
-  rw [moved_off h b i j h₀]
+    positivity
   by_cases hb : P.P i * siteR S.V b * P.P j = 0
   · simp [hb,hn]
   have ht := (pow_le_pow_left₀ (abs_nonneg _) (hg (site_edge P i j h₀ b hb)) 2)
   rw [sq_abs] at ht
-  rw [sub_eq_add_neg (-(_:_)),← neg_add,hn_neg,← two_smul ℂ,hn_smul,mul_pow,
-    show ‖(2:ℂ)‖^2=4 by norm_num,mul_left_comm]
-  exact mul_le_mul_of_nonneg_right ht (by positivity)
+  have he := site_edge P i j h₀ b hb
+  rw [label_ratio h u he,← mul_assoc,← mul_assoc,← phase_shift (sub_ne_zero.mpr (h.gaps he)) u]
+  refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)) (sq_nonneg _)
+  linarith
 
-theorem spin_loss {W : ℝ} (hg : ∀ ⦃i j⦄, P.graph.Adj i j → |P.x i-P.x j| ≤ W)
-    {z₀ : ℂ} (hz : ∀ b, trR (moved (spectralGate h 0) S.V b) = z₀ • A.T b)
+theorem spin_loss (u : ℝ) {W : ℝ} (hg : ∀ ⦃i j⦄, P.graph.Adj i j → |P.x i-P.x j| ≤ W)
+    {z₀ : ℂ} (hz : ∀ b, trR (moved (spectralGate h u) S.V b) = z₀ • A.T b)
     (ha : 0 < N*A.cT) :
-    2*S.𝔤.Cadj*S.V.cT ≤ W^2 * z₀.re := by
-  have ht := sum_le_sum (s:=univ) fun b _ => edge_shift h hg b
+    2*S.𝔤.Cadj*S.V.cT ≤ (W^2+4*u^2) * z₀.re := by
+  have ht := sum_le_sum (s:=univ) fun b _ => edge_shift h u hg b
   rw [← Finset.mul_sum,← Finset.mul_sum,x_on_site,
-    spin_shift (spectral_rotates h 0) (spectral_mixed h 0) hz] at ht
+    spin_shift (spectral_rotates h u) (spectral_mixed h u) hz] at ht
   have hv : 0 < hn (1:PairM α (Fin d)) := lt_of_le_of_ne (hn_nonneg _)
     (fun h => one_ne_zero (hn_eq_zero h.symm))
   apply le_of_mul_le_mul_right _ (mul_pos (by norm_num : (0:ℝ) < 2)

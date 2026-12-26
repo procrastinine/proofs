@@ -100,19 +100,24 @@ theorem overlap_estimate (R : Gate α d) (S : Setting N d) :
   simp only [moved,push_hn,right_spin_sum]
   ring
 
-theorem mixed_nonneg (hr : Rotates R A S.V) (hX : Commute R.R (Xof A))
+/-- The coefficient is close to the physical normalization for large registers. -/
+theorem mixed_lower (hr : Rotates R A S.V) (hX : Commute R.R (Xof A))
     {z : ℂ} (hz : ∀ b, trR (Xof A * moved R S.V b) = z • A.T b)
-    (ha : 0 < N*A.cT) (hs : (N*S.V.cT)^2 ≤ S.V.cT * (N*A.cT)) :
-    0 ≤ z.re := by
+    (ha : 0 < N*A.cT) {δ : ℝ} (hδ : 0 ≤ δ) (hs : (N*S.V.cT)^2 ≤ δ^2*(S.V.cT * (N*A.cT))) :
+    (1-δ)*S.V.cT ≤ z.re := by
   have hv : 0 < hn (1:PairM α (Fin d)) := lt_of_le_of_ne (hn_nonneg _)
     (fun h => one_ne_zero (hn_eq_zero h.symm))
-  have he : hn (siteOverlap R S) ≤ hn (Xof A) := by
-    apply (pow_le_pow_iff_left₀ (hn_nonneg _) (hn_nonneg _) two_ne_zero).mp
-    rw [mixed_size]
+  have he : hn (siteOverlap R S) ≤ δ*hn (Xof A) := by
+    apply (pow_le_pow_iff_left₀ (hn_nonneg _) (mul_nonneg hδ (hn_nonneg _)) two_ne_zero).mp
+    rw [mul_pow,mixed_size,← mul_assoc]
     exact (overlap_estimate R S).trans (mul_le_mul_of_nonneg_right hs (sq_nonneg _))
-  apply nonneg_of_mul_nonneg_left _ (mul_pos ha (sq_pos_of_pos hv))
-  rw [mixed_mean hr hX hz,sub_nonneg,sq]
-  exact (ip_upper _ _).trans (mul_le_mul_of_nonneg_left he (hn_nonneg _))
+  have hu := (ip_upper (Xof A) (siteOverlap R S)).trans
+    (mul_le_mul_of_nonneg_left he (hn_nonneg _))
+  apply le_of_mul_le_mul_right _ (mul_pos ha (sq_pos_of_pos hv))
+  rw [mixed_mean hr hX hz]
+  have hm := mixed_size (S:=S) A
+  rw [show (1-δ)*S.V.cT*(N*A.cT*hn (1:PairM α (Fin d))^2) = (1-δ)*hn (Xof A)^2 by rw [hm]; ring]
+  linarith only [hu]
 
 end Casimir
 

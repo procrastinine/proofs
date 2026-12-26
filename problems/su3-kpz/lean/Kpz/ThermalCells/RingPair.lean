@@ -74,34 +74,86 @@ def extensive (hL : 4 ≤ L) (h X W : Two d) (β t : ℝ) :=
     (evo (hamiltonian hL h) t (hamiltonian hL W)) / (L:ℂ)
 
 omit [NeZero d] in
-theorem ringPair_add (hL : 4 ≤ L) (h X W : Two d) (β t : ℝ) (a b k : Fin L) :
-    ringPair hL h X W β t a b = ringPair hL h X W β t (a+k) (b+k) := by
-  unfold ringPair connected
-  rw [← gibbs_change (rotate d k),← gibbs_change (rotate d k) (hamiltonian hL h)
-    (link hL X a),← gibbs_change (rotate d k) (hamiltonian hL h)
-    (evo (hamiltonian hL h) t (link hL W b))]
-  rw [product_change,evo_change,rotate_hamiltonian,rotate_link,rotate_link]
+lemma rotate_ringEnergy (hL : 4 ≤ L) (h : Two d) (β : ℝ) (f : One d) (k : Fin L) :
+    reindex (rotate d k) (rotate d k) (ringEnergy hL h β f) = ringEnergy hL h β f := by
+  let F := reindexAlgEquiv ℂ ℂ (rotate d k)
+  have hh : F (hamiltonian hL h) = hamiltonian hL h := rotate_hamiltonian hL k h
+  have hf : F (charge f) = charge f := by
+    unfold charge
+    rw [map_sum]
+    exact Fintype.sum_equiv (Equiv.addRight k) _ _ fun i => rotate_loc k i f
+  change F (β • hamiltonian hL h - charge f) = _
+  rw [map_sub,← Complex.coe_smul,map_smul,hh,hf,Complex.coe_smul]
+  rfl
+
+def fieldRingPair (hL : 4 ≤ L) (h X W : Two d) (β t : ℝ) (f : One d) (a b : Fin L) :=
+  connected (ringEnergy hL h β f) 1 (link hL X a) (evo (hamiltonian hL h) t (link hL W b))
+
+def fieldExtensive (hL : 4 ≤ L) (h X W : Two d) (β t : ℝ) (f : One d) :=
+  connected (ringEnergy hL h β f) 1 (hamiltonian hL X)
+    (evo (hamiltonian hL h) t (hamiltonian hL W)) / (L:ℂ)
 
 omit [NeZero d] in
-theorem extensive_eq (hL : 4 ≤ L) (h X W : Two d) (β t : ℝ) :
-    extensive hL h X W β t = ∑ k, ringPair hL h X W β t 0 k := by
+theorem fieldRingPair_add (hL : 4 ≤ L) (h X W : Two d) (β t : ℝ) (f : One d) (a b k : Fin L) :
+    fieldRingPair hL h X W β t f a b = fieldRingPair hL h X W β t f (a+k) (b+k) := by
+  unfold fieldRingPair connected
+  rw [← gibbs_change (rotate d k),← gibbs_change (rotate d k) (ringEnergy hL h β f)
+    (link hL X a),← gibbs_change (rotate d k) (ringEnergy hL h β f)
+    (evo (hamiltonian hL h) t (link hL W b))]
+  rw [product_change,evo_change,rotate_ringEnergy,rotate_hamiltonian,rotate_link,rotate_link]
+
+omit [NeZero d] in
+theorem fieldExtensive_eq (hL : 4 ≤ L) (h X W : Two d) (β t : ℝ) (f : One d) :
+    fieldExtensive hL h X W β t f = ∑ k, fieldRingPair hL h X W β t f 0 k := by
   let H := hamiltonian hL h
   have he : evo H t (hamiltonian hL W) = ∑ j, evo H t (link hL W j) := by
     rw [hamiltonian,evo,Finset.mul_sum,Finset.sum_mul]
     rfl
-  have hs (a : Fin L) : connected H β (link hL X a) (evo H t (hamiltonian hL W)) =
-      ∑ k, ringPair hL h X W β t 0 k := by
+  have hs (a : Fin L) : connected (ringEnergy hL h β f) 1 (link hL X a) (evo H t (hamiltonian hL W)) =
+      ∑ k, fieldRingPair hL h X W β t f 0 k := by
     rw [he,connected_sum_right]
     symm
     exact Fintype.sum_equiv (Equiv.addRight a) _ _
-      (fun k => by rw [ringPair_add hL h X W β t 0 k a,zero_add]; rfl)
-  change connected H β (∑ a, link hL X a) (evo H t (hamiltonian hL W)) / _ = _
+      (fun k => by rw [fieldRingPair_add hL h X W β t f 0 k a,zero_add]; rfl)
+  change connected (ringEnergy hL h β f) 1 (∑ a, link hL X a) (evo H t (hamiltonian hL W)) / _ = _
   rw [connected_sum_left,sum_congr rfl (fun a _ => hs a),sum_const,card_univ,
     Fintype.card_fin,nsmul_eq_mul,mul_div_cancel_left₀ _ (by exact_mod_cast NeZero.ne L)]
+
+omit [NeZero d] in
+lemma fieldRingPair_zero (hL : 4 ≤ L) (h X W : Two d) (β t : ℝ) (a b : Fin L) :
+    fieldRingPair hL h X W β t 0 a b = ringPair hL h X W β t a b := by
+  simp only [fieldRingPair,ringPair,connected,ringEnergy,charge,loc_zero,Finset.sum_const_zero,
+    sub_zero,gibbs_scale]
+
+omit [NeZero d] in
+lemma fieldExtensive_zero (hL : 4 ≤ L) (h X W : Two d) (β t : ℝ) :
+    fieldExtensive hL h X W β t 0 = extensive hL h X W β t := by
+  simp only [fieldExtensive,extensive,connected,ringEnergy,charge,loc_zero,Finset.sum_const_zero,
+    sub_zero,gibbs_scale]
+
+omit [NeZero d] in
+theorem ringPair_add (hL : 4 ≤ L) (h X W : Two d) (β t : ℝ) (a b k : Fin L) :
+    ringPair hL h X W β t a b = ringPair hL h X W β t (a+k) (b+k) := by
+  simpa only [fieldRingPair_zero] using fieldRingPair_add hL h X W β t 0 a b k
+
+omit [NeZero d] in
+theorem extensive_eq (hL : 4 ≤ L) (h X W : Two d) (β t : ℝ) :
+    extensive hL h X W β t = ∑ k, ringPair hL h X W β t 0 k := by
+  simpa only [fieldRingPair_zero,fieldExtensive_zero] using fieldExtensive_eq hL h X W β t 0
 
 namespace Comparison
 
 variable (D : Comparison hh β)
+
+theorem field_centered_error {f : One d} (G : GibbsLimit (openBond hh) β f) (X W : Two d)
+    (hx : Xᴴ = X) (hn : 64 ≤ n+1) (k : Fin (n+1))
+    (ht : 0 ≤ t) (hv : speedFor D.K*t ≤ ((n+1)/64:ℕ)) :
+    ‖fieldRingPair (by omega : 4 ≤ n+1) h X W β t f 0 k -
+      G.bondPair X W t (separation (n+1) k)‖ ≤
+        2*((4+3*D.C)*‖toCfg X‖*‖toCfg W‖)*D.ρ^((n+1)/64) := by
+  obtain ⟨a,b,he,hs,ha,hb,ha',hb'⟩ := interior hn k
+  rw [fieldRingPair_add _ _ _ _ _ _ _ _ _ a.castSucc,zero_add,he,← hs]
+  exact D.measurement_error G _ X W hx a b ha hb ha' hb' ht hv
 
 theorem centered_error (G : GibbsLimit (openBond hh) β) (X W : Two d)
     (hx : Xᴴ = X) (hn : 64 ≤ n+1) (k : Fin (n+1))
@@ -109,9 +161,7 @@ theorem centered_error (G : GibbsLimit (openBond hh) β) (X W : Two d)
     ‖ringPair (by omega : 4 ≤ n+1) h X W β t 0 k -
       G.bondPair X W t (separation (n+1) k)‖ ≤
         2*((4+3*D.C)*‖toCfg X‖*‖toCfg W‖)*D.ρ^((n+1)/64) := by
-  obtain ⟨a,b,he,hs,ha,hb,ha',hb'⟩ := interior hn k
-  rw [ringPair_add _ _ _ _ _ _ _ _ a.castSucc,zero_add,he,← hs]
-  exact D.measurement_error G _ X W hx a b ha hb ha' hb' ht hv
+  simpa only [fieldRingPair_zero] using D.field_centered_error G X W hx hn k ht hv
 
 end Comparison
 end Kpz.Yangian.Periodic

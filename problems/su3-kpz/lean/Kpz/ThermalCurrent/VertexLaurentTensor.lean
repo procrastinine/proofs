@@ -29,7 +29,6 @@ variable {β γ δ : Type} [Fintype β] [DecidableEq β]
 open Kpz.Yangian.Mixed
 open PowerSeries (coeff)
 
-open ShortRoot
 
 open Kpz.Lax Kpz.Profile.Cut Kpz.Rows.Finite
 

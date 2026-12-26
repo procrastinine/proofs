@@ -75,6 +75,8 @@ def SingleRow.of_local (U : unitary (Joint α d (edges n+1))) (k : ℝ)
   Y := Y
   U := U
   size := hn
+  locality := ⟨w,hi,hx,hy,hh,hg,hb.trans (le_add_of_nonneg_right (by positivity)),
+    hc.trans (le_add_of_nonneg_right (by positivity))⟩
   input := View.of_end hi hw hh hx hb k
   output := View.of_end hi hw hg hy hc k
   left := compatible.of_left hi hx hs
@@ -82,4 +84,3 @@ def SingleRow.of_local (U : unitary (Joint α d (edges n+1))) (k : ℝ)
   train := he
 
 end Kpz.ThermalTransport.FiniteRow
-

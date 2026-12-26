@@ -62,17 +62,18 @@ instance bulkOutcomes_prob (hh : qᴴ = q) (N t i j : ℕ) :
   intro x hx
   rw [ENNReal.ofReal_sum_of_nonneg (fun y hy => bulkWeight_nonneg hh N t i j hx hy)]
 
-lemma bulkOutcomes_integrable (hh : qᴴ = q) (N t i j : ℕ)
-    (f : ℝ × ℝ → ℝ) : Integrable f (bulkOutcomes hh N t i j) := by
+lemma bulkOutcomes_integrable {E : Type*} [NormedAddCommGroup E] (hh : qᴴ = q) (N t i j : ℕ)
+    (f : ℝ × ℝ → E) : Integrable f (bulkOutcomes hh N t i j) := by
   unfold bulkOutcomes
   exact integrable_finsetSum_measure.mpr fun _ _ =>
     integrable_finsetSum_measure.mpr fun _ _ =>
       (integrable_dirac (by finiteness)).smul_measure (by finiteness)
 
-lemma integral_bulkOutcomes (hh : qᴴ = q) (N t i j : ℕ)
-    (f : ℝ × ℝ → ℝ) :
+lemma integral_bulkOutcomes_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] (hh : qᴴ = q) (N t i j : ℕ)
+    (f : ℝ × ℝ → E) :
     (∫ p, f p ∂bulkOutcomes hh N t i j) =
-      ∑ x ∈ spinValues hh N, ∑ y ∈ spinValues hh N, bulkWeight hh N t i j x y * f (x,y) := by
+      ∑ x ∈ spinValues hh N, ∑ y ∈ spinValues hh N, bulkWeight hh N t i j x y • f (x,y) := by
   have hi := bulkOutcomes_integrable hh N t i j f
   unfold bulkOutcomes at *
   rw [integral_finsetSum_measure (integrable_finsetSum_measure.mp hi)]
@@ -83,6 +84,12 @@ lemma integral_bulkOutcomes (hh : qᴴ = q) (N t i j : ℕ)
   apply sum_congr rfl
   intro y hy
   simp [integral_dirac,ENNReal.toReal_ofReal (bulkWeight_nonneg hh N t i j hx hy)]
+
+lemma integral_bulkOutcomes (hh : qᴴ = q) (N t i j : ℕ)
+    (f : ℝ × ℝ → ℝ) :
+    (∫ p, f p ∂bulkOutcomes hh N t i j) =
+      ∑ x ∈ spinValues hh N, ∑ y ∈ spinValues hh N, bulkWeight hh N t i j x y * f (x,y) := by
+  exact integral_bulkOutcomes_smul hh N t i j f
 
 variable {b : ℕ → ℤ} {L : ℕ → ℕ}
 

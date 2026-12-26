@@ -89,14 +89,16 @@ lemma sum_in_fourth (hz : ∀ i, Centered μ (Z i)) (hi : iIndepFun Z μ)
   nlinarith [(abs_lt.mp hk).2]
 
 omit [IsProbabilityMeasure μ] in
-lemma raw_limit [Countable ι] {n : ℕ} [Fact (1 ≤ (n:ℝ≥0∞))] (hn : n ≠ 0) (he : Even n)
-    (hz : ∀ i, MemLp (Z i) (n:ℝ≥0∞) μ) (hx : MemLp X (n:ℝ≥0∞) μ)
+lemma lp_series_limit [Countable ι] {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (hz : ∀ i, MemLp (Z i) p μ) (hx : MemLp X p μ)
     (hs : Summable fun i => (hz i).toLp (Z i))
     (hl : TendstoInMeasure μ (fun s : Finset ι => X + ∑ i ∈ s, Z i) atTop Y) :
-    Tendsto (fun s : Finset ι => raw μ (X + ∑ i ∈ s, Z i) n) atTop (𝓝 (raw μ Y n)) := by
+    ∃ hy : MemLp Y p μ, Tendsto
+      (fun s : Finset ι => (hx.add (memLp_finsetSum' s (fun i _ => hz i))).toLp _)
+      atTop (𝓝 (hy.toLp Y)) := by
   let U := hx.toLp X + ∑' i, (hz i).toLp (Z i)
-  have hm (s : Finset ι) : MemLp (∑ i ∈ s, Z i) (n:ℝ≥0∞) μ := by
-    exact memLp_finsetSum' s (fun i _ => hz i)
+  have hm (s : Finset ι) : MemLp (∑ i ∈ s, Z i) p μ :=
+    memLp_finsetSum' s (fun i _ => hz i)
   have ht : Tendsto (fun s => (hx.add (hm s)).toLp _) atTop (𝓝 U) := by
     refine ((tendsto_const_nhds (x:=hx.toLp X)).add hs.hasSum).congr (fun s => ?_)
     change hx.toLp X + ∑ i ∈ s, (hz i).toLp (Z i) = _
@@ -104,10 +106,21 @@ lemma raw_limit [Countable ι] {n : ℕ} [Fact (1 ≤ (n:ℝ≥0∞))] (hn : n �
   have hy : (U : Ω → ℝ) =ᵐ[μ] Y := tendstoInMeasure_ae_unique
     ((tendstoInMeasure_of_tendsto_Lp ht).congr_left
       (fun s => (hx.add (hm s)).coeFn_toLp)) hl
-  have hu : raw μ U n = raw μ Y n := integral_congr_ae (hy.pow_const n)
-  have hnorm : ‖U‖^n = raw μ Y n := by
-    simpa [hu] using norm_power hn he (Lp.memLp U)
-  simpa only [hnorm,norm_power hn he] using ht.norm.pow n
+  have hY := (Lp.memLp U).ae_eq hy
+  refine ⟨hY,?_⟩
+  have he : hY.toLp Y = U := Lp.ext (hY.coeFn_toLp.trans hy.symm)
+  rw [he]
+  exact ht
+
+omit [IsProbabilityMeasure μ] in
+lemma raw_limit [Countable ι] {n : ℕ} [Fact (1 ≤ (n:ℝ≥0∞))] (hn : n ≠ 0) (he : Even n)
+    (hz : ∀ i, MemLp (Z i) (n:ℝ≥0∞) μ) (hx : MemLp X (n:ℝ≥0∞) μ)
+    (hs : Summable fun i => (hz i).toLp (Z i))
+    (hl : TendstoInMeasure μ (fun s : Finset ι => X + ∑ i ∈ s, Z i) atTop Y) :
+    Tendsto (fun s : Finset ι => raw μ (X + ∑ i ∈ s, Z i) n) atTop (𝓝 (raw μ Y n)) := by
+  obtain ⟨_,ht⟩ := lp_series_limit hz hx hs hl
+  simpa only [norm_power hn he] using ht.norm.pow n
+
 
 theorem independent_limit [Countable ι] (hz : ∀ i, Centered μ (Z i)) (hi : iIndepFun Z μ)
     (h₂ : Summable fun i => raw μ (Z i) 2) (h₄ : Summable fun i => cumulant μ (Z i))

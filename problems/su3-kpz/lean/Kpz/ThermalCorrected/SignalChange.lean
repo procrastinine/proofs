@@ -78,22 +78,22 @@ theorem wave_change (hH : Hᴴ = H) (hK : Kᴴ = K) (β : ℝ) (J : M ι) (ht : 
 variable (U : unitary (M ι))
 
 omit [Nonempty ι] in
-theorem exact_slide (K J : M ι) (β t : ℝ) :
-    symPair (conjugate U⁻¹ K) β (conjugate U⁻¹ J)
+theorem exact_slide (K E J : M ι) (β t : ℝ) :
+    symPair (conjugate U⁻¹ E) β (conjugate U⁻¹ J)
         (evo (conjugate U⁻¹ K) t (conjugate U⁻¹ J)) =
-      symPair K β J (evo K t J) := by
+      symPair E β J (evo K t J) := by
   let F := Unitary.conjStarAlgAut ℂ (M ι) U⁻¹
   have hF (X : M ι) : F X = conjugate U⁻¹ X := by
     unfold F
     rw [Unitary.conjStarAlgAut_apply]
     rfl
-  have hg (X : M ι) : gibbs (F K) β (F X) = gibbs K β X := by
+  have hg (X : M ι) : gibbs (F E) β (F X) = gibbs E β X := by
     rw [hF,hF X]
     conv_lhs => rhs; rw [conjugate,inv_inv]
-    change gibbs (conjugate U⁻¹ K) β ((U:M ι)ᴴ * X * U) = _
+    change gibbs (conjugate U⁻¹ E) β ((U:M ι)ᴴ * X * U) = _
     apply Auxiliary.slide_gibbs _ _ U.2.1 U.2.2
     rw [SemiconjBy,conjugate,inv_inv,← mul_assoc,← mul_assoc]
-    change (((U*U⁻¹:unitary (M ι)):M ι) * K) * U = _
+    change (((U*U⁻¹:unitary (M ι)):M ι) * E) * U = _
     rw [mul_inv_cancel,Submonoid.coe_one,one_mul]
   have hu (u : ℝ) : F (expI K u) = expI (F K) u := by
     rw [expI,expI,← Complex.coe_smul,← Complex.coe_smul]
@@ -105,7 +105,7 @@ theorem exact_slide (K J : M ι) (β t : ℝ) :
     exact he
   have he : evo (F K) t (F J) = F (evo K t J) := by
     rw [evo,evo,map_mul,map_mul,hu,hu]
-  rw [← hF,← hF J]
+  rw [← hF E,← hF J,← hF K]
   rw [he,symPair,symPair,← star_eq_conjTranspose,← map_star,
     ← map_mul,← map_mul,hg,hg,star_eq_conjTranspose]
 
@@ -115,22 +115,40 @@ theorem Signal.mono {J : M ι} {D' : ℝ} (h : Signal μ T D L β H K J)
   intro t ht'
   exact (h t ht').trans (by gcongr)
 
-theorem Signal.train {J : M ι} (h : Signal μ T D L β K K J)
+theorem Signal.train {J A E : M ι} (h : Signal μ T D L β K E J)
+    (hA : Aᴴ = A) (hHA : Commute H A)
+    (hs : (A = H ∧ E = K) ∨ A = conjugate U⁻¹ E)
     (hH : Hᴴ = H) (hK : Kᴴ = K) (hl : 0 < L) (ht : 0 < T) (hd : 0 ≤ D)
     (he : 2*(|β|+T)*‖(U:M ι)*H-K*U‖*‖J‖^2*T^2 ≤ L) :
-    Signal μ T (D+1) L β H H (conjugate U⁻¹ J) := by
-  apply Signal.of_nonneg hH hl
+    Signal μ T (D+1) L β H A (conjugate U⁻¹ J) := by
+  apply Signal.of_nonneg hH hA hHA hl
   intro t ht₁ ht₂
   have hh : (conjugate U⁻¹ K)ᴴ = conjugate U⁻¹ K := by
     rw [conjugate,inv_inv]
     change ((U:M ι)ᴴ * K * (U : M ι))ᴴ = _
     rw [conjTranspose_mul,conjTranspose_mul,conjTranspose_conjTranspose,hK,← mul_assoc]
     rfl
-  have hb := wave_change hH hh β (conjugate U⁻¹ J) ht₁
+  have hpair (Y : M ι) :
+      ‖symPair A β Y (evo H t Y) -
+        symPair (conjugate U⁻¹ E) β Y (evo (conjugate U⁻¹ K) t Y)‖ ≤
+          2*(|β|+t)*‖H-conjugate U⁻¹ K‖*‖Y‖^2 := by
+    rcases hs with ⟨rfl,rfl⟩ | e
+    · exact wave_change hA hh β Y ht₁
+    rw [← e]
+    have hw : symPair A β Y (evo H t Y) - symPair A β Y (evo (conjugate U⁻¹ K) t Y) =
+        symPair A β Y (evo H t Y - evo (conjugate U⁻¹ K) t Y) := by
+      rw [symPair,symPair,symPair,mul_sub,sub_mul,gibbs_sub,gibbs_sub]
+      ring
+    rw [hw]
+    refine ((pair_bound hA _ _ _).trans
+      (mul_le_mul_of_nonneg_left (real_change hH hh Y ht₁) (norm_nonneg _))).trans ?_
+    calc _ = 2*t*‖H-conjugate U⁻¹ K‖*‖Y‖^2 := by ring
+         _ ≤ _ := by gcongr; exact le_add_of_nonneg_left (abs_nonneg _)
+  have hb := hpair (conjugate U⁻¹ J)
   rw [exact_slide,change_energy,norm_conjugate] at hb
   have hg := (Complex.abs_re_le_norm _).trans hb
   rw [Complex.sub_re] at hg
-  refine (abs_sub_le _ ((symPair K β J (evo K t J)).re / L) _).trans ?_
+  refine (abs_sub_le _ ((symPair E β J (evo K t J)).re / L) _).trans ?_
   refine (add_le_add (b:=(1:ℝ)/T^2) ?_ (h t (by rw [abs_of_nonneg ht₁]; exact ht₂))).trans ?_
   · rw [← sub_div,abs_div,abs_of_pos hl,div_le_div_iff₀ hl (by positivity),one_mul]
     refine (mul_le_mul_of_nonneg_right hg (sq_nonneg T)).trans ?_
@@ -141,4 +159,3 @@ theorem Signal.train {J : M ι} (h : Signal μ T D L β K K J)
 
 end FiniteRow
 end Kpz.ThermalTransport
-

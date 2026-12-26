@@ -124,16 +124,42 @@ theorem connected_decay (hw : After b W) (hb : b ≤ n) (hg : p + 2*t ≤ b)
 
 end Buffer
 
+/-! ### The zero-field state -/
+
+omit [NeZero d] in
+theorem gibbs_scale (X : Obs d n) (β : ℝ) (A : Obs d n) : gibbs (β • X) 1 A = gibbs X β A := by
+  rw [gibbs, partition, weight_scale, mul_one]
+  rfl
+
+omit [NeZero d] in
+theorem connected_scale (X : Obs d n) (β : ℝ) (A W : Obs d n) : connected (β • X) 1 A W = connected X β A W := by
+  rw [connected, connected, gibbs_scale, gibbs_scale, gibbs_scale]
+
+theorem polarized_zero (η : Bond d) (S : Finset (Fin n)) (β : ℝ) (a b : ℕ) :
+    polarized η S β 0 a b = β • bondEnergy η S := by
+  rw [polarized, fieldSites_zero, sub_zero]
+
+theorem conserves_zero (η : Bond d) : η.Conserves (0 : One d) := by
+  rw [Bond.Conserves, loc_zero, loc_zero, add_zero, Matrix.mul_zero, Matrix.zero_mul]
+
+/-- Exponential clustering in the presence of a conserved field, with constants that do not depend on the field. -/
+theorem polarized_decay (η : Bond d) (S : Finset (Fin n)) {f : One d} (hf : η.Conserves f) (hh : fᴴ = f) (B : Buffer M)
+    (hβ : correctionBound η (β/2) ≤ M) {A W : Obs d (n+1)}
+    (ha : Before a A) (hw : After b W) (hb : b ≤ n+1) (hg : t = 0 ∨ a + 2*t + 1 ≤ b) :
+    ‖connected (polarized η S β f 0 (n+1)) 1 A W‖ * B.q^t ≤ B.coeff * ‖A‖ * ‖W‖ := by
+  by_cases hz : t = 0
+  · rw [hz, pow_zero, mul_one]
+    have hh' := B.two_le
+    exact (norm_connected _ _ (polarized_herm η S β hh _ _) _ _).trans (by gcongr)
+  have h := B.connected_decay (segment_cuts η S β hf hh hβ) hw hb (t := t) (p := a+1)
+    (by omega) (k := 0) (by omega) (by omega) (ha.weaken (by omega))
+  simpa only [fromSite_zero] using h
+
 theorem finite_decay (η : Bond d) (S : Finset (Fin n)) (B : Buffer M)
     (hβ : correctionBound η (β/2) ≤ M) {A W : Obs d (n+1)}
     (ha : Before a A) (hw : After b W) (hb : b ≤ n+1) (hg : t = 0 ∨ a + 2*t + 1 ≤ b) :
     ‖connected (bondEnergy η S) β A W‖ * B.q^t ≤ B.coeff * ‖A‖ * ‖W‖ := by
-  by_cases hz : t = 0
-  · rw [hz, pow_zero, mul_one]
-    have hh := B.two_le
-    exact (norm_connected _ _ (bondEnergy_herm η S) _ _).trans (by gcongr)
-  have h := B.connected_decay (segment_cuts η S β hβ) hw hb (t := t) (p := a+1)
-    (by omega) (k := 0) (by omega) (by omega) (ha.weaken (by omega))
-  simpa only [fromSite_zero] using h
+  have h := polarized_decay η S (conserves_zero η) conjTranspose_zero B hβ ha hw hb hg
+  rwa [polarized_zero, connected_scale] at h
 
 end Kpz.ThermalState

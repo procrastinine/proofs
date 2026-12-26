@@ -50,10 +50,10 @@ theorem exchange_frequency_moments (hd : 2 ≤ d)
         Integrable (fun w => |w|^p) (μ : Measure ℝ) ∧ 0 < freqMoment μ p ∧
         ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ k : ℝ, k ≠ 0 →
           |freqMoment (Sk q k) p / |k|^(3*p/2) - freqMoment μ p| ≤ C*|k|^η) ∧
-      (IntegrableOn (timePart q G 0) (Ioi 0) ∧ IntegrableOn (profilePart G) (Ioi 0) ∧
+      (IntegrableOn (timePart (Ik q) G 0) (Ioi 0) ∧ IntegrableOn (profilePart G) (Ioi 0) ∧
         ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ k : ℝ, 0 < |k| → |k| ≤ 1 →
           |freqMoment (Sk q k) (4/3) / Dk k^2 - 3*coefficient G*log (1/|k|) -
-            endpointConstant q G| ≤ C*|k|^η) ∧
+            endpointConstant (Ik q) G| ≤ C*|k|^η) ∧
       (∀ p : ℝ, 4/3 < p →
         Integrable (fun w => |w|^(p-2)) (Ik q 0) ∧
         0 < (∫ w, |w|^(p-2) ∂Ik q 0) ∧

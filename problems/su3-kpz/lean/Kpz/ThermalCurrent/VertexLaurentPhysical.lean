@@ -37,14 +37,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport Kpz.Setting
@@ -62,13 +61,13 @@ variable {a M i r J : ℕ} {b w : ℝ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-lemma small_gate (W : Network T) (hw : width c + 1 ≤ m) (hu : 1 ≤ W.u)
-    (G' : GibbsLimit (W.square.cellEnergy hw) b) :
+lemma small_gate (W : Network (T.rows Q)) (hw : width c + 1 ≤ m) (hu : 1 ≤ W.u)
+    (G' : GibbsLimit (Q.cellEnergy hw) b) :
     ∃ H : ℝ, 0 < H ∧ ∀ (F : ℕ → G'.form.H →L[ℂ] G'.form.H),
-      (∀ᶠ s : ℕ in atTop, ∀ U : Train (W.square.cellEnergy hw)
-        (cellGate ((T.register s).gate (W.u*s)) m), U.Compresses G' (F s)) →
+      (∀ᶠ s : ℕ in atTop, ∀ U : Train (Q.cellEnergy hw)
+        (cellGate (((T.rows Q).register s).gate (W.u*s)) m), U.Compresses G' (F s)) →
       ∀ᶠ s : ℕ in atTop, W.SmallGate G' F c H s := by
-  obtain ⟨H,hH,hg⟩ := Quadratic.cell_control T.positive (lt_of_lt_of_le (by norm_num) T.pos) W.square
+  obtain ⟨H,hH,hg⟩ := Quadratic.cell_control T.positive (lt_of_lt_of_le (by norm_num) T.pos) Q
     (Nat.le_of_succ_le hw)
   refine ⟨H,hH,?_⟩
   intro F hF
@@ -97,11 +96,11 @@ theorem wave_bound (T : Ladder V h) (Q : RationalSquare V)
         (∀ᶠ s : ℕ in atTop, ∀ U : Train (Q.cellEnergy hw)
           (cellGate ((T.register s).gate (u*s)) m), U.Compresses G' (F s)) →
         WaveEstimate G' F (G'.averagedCurrent (cellSpin (V.act v) m)) a M C := by
-  obtain ⟨W,rfl,⟨hp,hu⟩,hr⟩ :=
-    raw_bound T Q hN G.Cadj_pos (m*2) a M (hP.and (eventually_ge_atTop 1))
+  obtain ⟨W,⟨hp,hu⟩,hr⟩ :=
+    raw_bound (T.rows Q) hN G.Cadj_pos (m*2) a M (hP.and (eventually_ge_atTop 1))
   obtain ⟨H,hH,hg⟩ := W.small_gate hw hu G'
-  obtain ⟨Z,hZ,hz⟩ := hr _ (current_eigen W.square hw v)
-  obtain ⟨C,hC,hc⟩ := W.wave_of_raw G' (W.square.conserves_direction hw v)
+  obtain ⟨Z,hZ,hz⟩ := hr _ (current_eigen Q hw v)
+  obtain ⟨C,hC,hc⟩ := W.wave_of_raw G' (Q.conserves_direction hw v)
     (Nat.le_of_succ_le hw) ha hM hH hZ hz
   exact ⟨W.u,hp,C,hC,fun F hf => hc F (hg F hf)⟩
 

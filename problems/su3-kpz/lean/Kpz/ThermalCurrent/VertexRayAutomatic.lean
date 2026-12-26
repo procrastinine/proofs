@@ -59,11 +59,11 @@ private theorem graded (h : PowerRay U ω ρ p) [Nonempty J] [NeZero d]
     exact grade_cubic S.cV_pos.ne' hx h.grades
   obtain ⟨T,inst,μ,hl,hm,ho⟩ := Extreme.support S.cV_pos.ne' hx hz h.grades
   have hp := SameRay.positive Γ ω ρ p
-  obtain ⟨C,hC,habs⟩ := edge_absorption S _ r (2*SameRay.radius Γ ω ρ p) (SameRay.width I p)
+  obtain ⟨C,T₀,hC,habs⟩ := edge_absorption S _ r (2*SameRay.radius Γ ω ρ p) (SameRay.width I p)
     (by positivity) (by positivity) H.dual_positive hm ho hb hz (direction_pair h.frame h.full hx hx)
   refine H.graded_of_members (m:=SameRay.width I p) hp hC gaps ?_ hy ht hσ
   filter_upwards [gaps.positive,gaps.tendsto.eventually (eventually_ge_atTop p),ha,
-    gaps.tendsto.eventually habs] with s hs hp' hh hab
+    gaps.tendsto.eventually (angle_range T₀ 18)] with s hs hp' hh hab
   obtain ⟨n,nn,A,R,hg,X,hX⟩ := hh
   have g := H.make_aux q q₀ h.grades hs hg hX
   have hr : PowerRestriction A (adjointRep S) (direction U ω) (f s) Γ
@@ -74,11 +74,13 @@ private theorem graded (h : PowerRay U ω ρ p) [Nonempty J] [NeZero d]
      H.adjoint_product g hs hb hl⟩
   obtain ⟨Sec⟩ := H.register g hs
   obtain ⟨F,inst,P,root,z,lab,⟨D⟩⟩ := SameRay.chart H h.grades q g hs hp'
+  have hf : (f s:ℝ) ≠ 0 := by exact_mod_cast (zero_lt_one.trans_le hs).ne'
   let M : AbsorbingGraph S A :=
     { Sec := Sec, J := F, P := P, root := root, z := z, labels := lab
       M := C*(f s:ℝ)^2*Real.log (2*f s)
-      absorption := hab lab Sec (H.columns g hs).casimir hr
-        ⟨D.edge,by exact_mod_cast D.card⟩ (H.dual g hs Sec) }
+      absorption := (habs _ 0 hab lab Sec (H.columns g hs).casimir hr
+        ⟨D.edge,by exact_mod_cast D.card⟩ (H.dual g hs Sec)).left.mono
+          (by rw [angle_zero hf,one_pow,div_one]) }
   exact ⟨{ dim := n, A := A, R := R, aux := g, X := M, physical := ⟨D⟩, time := le_rfl }⟩
 
 /-- A positive power on a cominuscule ray needs no assumed table of

@@ -73,18 +73,20 @@ private theorem integrated_current (t : ℝ) :
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun u _ => h u)
     (hc.intervalIntegrable 0 t),evo_zero_time,sub_neg_eq_add,add_comm,sub_eq_add_neg]
 
-/-- The second moment of the Hermitian transfer observable. -/
-def transferVariance (t : ℝ) :=
+/-- The second moment of the Hermitian transfer observable. The Gibbs
+energy defaults to the generator of time evolution. -/
+def transferVariance (t : ℝ) (G : Matrix ι ι ℂ := H) :=
   let D := Q - evo H t Q
-  (gibbs H β (Dᴴ * D)).re
+  (gibbs G β (Dᴴ * D)).re
 
-theorem transferVariance_integral (hH : Hᴴ = H) (t : ℝ) :
-    transferVariance H Q β t =
-      squareIntegral (fun u => (covariance H (ThermalState.current H Q) (evo H u (ThermalState.current H Q)) β).re) t := by
-  let K (A B : Matrix ι ι ℂ) := (covariance H A B β).re
+theorem transferVariance_integral_of_commute {D : Matrix ι ι ℂ}
+    (hH : Hᴴ = H) (hD : Dᴴ = D) (hC : Commute D H) (t : ℝ) :
+    transferVariance H Q β t D =
+      squareIntegral (fun u => (covariance D (ThermalState.current H Q) (evo H u (ThermalState.current H Q)) β).re) t := by
+  let K (A B : Matrix ι ι ℂ) := (covariance D A B β).re
   have hs (A B : Matrix ι ι ℂ) : K A B = K B A := by
     unfold K
-    rw [← covariance_conj H A B β hH,Complex.conj_re]
+    rw [← covariance_conj D A B β hD,Complex.conj_re]
   have hl (A : Matrix ι ι ℂ) : ∃ L : Matrix ι ι ℂ →L[ℝ] ℝ, ∀ B, K A B = L B := by
     let L : Matrix ι ι ℂ →ₗ[ℝ] ℝ :=
       { toFun := fun B => K B A
@@ -96,18 +98,23 @@ theorem transferVariance_integral (hH : Hᴴ = H) (t : ℝ) :
   let J := ThermalState.current H Q
   have hc : Continuous fun u => evo H u J := continuous_iff_continuousAt.mpr
     fun u => (hasDerivAt_evo H _ u).continuousAt
-  have he (v u : ℝ) : K (evo H v J) (evo H u J) = (covariance H J (evo H (u-v) J) β).re := by
+  have he (v u : ℝ) : K (evo H v J) (evo H u J) = (covariance D J (evo H (u-v) J) β).re := by
     unfold K
-    rw [← covariance_evo _ _ _ _ hH (-v),evo_evo,evo_evo,neg_add_cancel,
+    rw [← covariance_evo _ _ _ _ hH hC (-v),evo_evo,evo_evo,neg_add_cancel,
       evo_zero_time,sub_eq_neg_add]
   have hi := integrated_form K hs hl hc
-    (c := fun u => (covariance H J (evo H u J) β).re) he t
+    (c := fun u => (covariance D J (evo H u J) β).re) he t
   unfold J at hi
   rw [integrated_current] at hi
   rw [← hi]
   unfold K transferVariance covariance connected
-  have hz : gibbs H β (Q - evo H t Q) = 0 := by rw [gibbs_sub,gibbs_evo,sub_self]
+  have hz : gibbs D β (Q - evo H t Q) = 0 := by rw [gibbs_sub,gibbs_evo _ _ _ hC,sub_self]
   simp only [hz,mul_zero,sub_zero]
+
+theorem transferVariance_integral (hH : Hᴴ = H) (t : ℝ) :
+    transferVariance H Q β t =
+      squareIntegral (fun u => (covariance H (ThermalState.current H Q) (evo H u (ThermalState.current H Q)) β).re) t :=
+  transferVariance_integral_of_commute H Q β hH hH (Commute.refl _) t
 
 end Finite
 

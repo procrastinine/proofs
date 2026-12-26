@@ -38,13 +38,42 @@ lemma plane_evo (H : M ι) (J : ℕ → M ι) (k t : ℝ) (N : ℕ) :
     evo H t (plane k N J) = plane k N (fun i => evo H t (J i)) := by
   simp only [plane,evo,Finset.mul_sum,Finset.sum_mul,mul_smul_comm,smul_mul_assoc]
 
-lemma plane_pair (H : M ι) (J : ℕ → M ι) (hj : ∀ i, (J i)ᴴ = J i)
+lemma plane_pair (H K : M ι) (J : ℕ → M ι) (hj : ∀ i, (J i)ᴴ = J i)
     (k t β : ℝ) (N : ℕ) :
-    gibbs H β ((plane k N J)ᴴ * evo H t (plane k N J)) =
-      ∑ i ∈ range N, ∑ j ∈ range N, ph k ((j:ℤ)-i) * gibbs H β (J i * evo H t (J j)) := by
+    gibbs K β ((plane k N J)ᴴ * evo H t (plane k N J)) =
+      ∑ i ∈ range N, ∑ j ∈ range N, ph k ((j:ℤ)-i) * gibbs K β (J i * evo H t (J j)) := by
   rw [plane_evo,plane,plane,conjTranspose_sum,Finset.sum_mul,gibbs_sum]
   simp only [Finset.mul_sum,conjTranspose_smul,hj,smul_mul_assoc,mul_smul_comm,
     gibbs_sum,gibbs_smul,Complex.star_def,← ph_neg,← mul_assoc,← ph_add,sub_eq_add_neg]
+
+/-- The correlation of a plane wave with its evolution is close to a double sum over the positions if the correlations of
+the single terms are close to a function of the distance. The energy `H` generates the evolution and `K` is the exponent of the state. -/
+theorem plane_lags (H K : M ι) {J : ℕ → M ι} (hj : ∀ i, (J i)ᴴ = J i) (hN : 0 < N) (k t β : ℝ) (F : ℤ → ℂ)
+    (h : ∀ a < N, ∀ b < N, ‖gibbs K β (J a * evo H t (J b)) - F ((b:ℤ)-a)‖ ≤ C) :
+    ‖gibbs K β ((plane k N J)ᴴ * evo H t (plane k N J)) / N -
+      (∑ a ∈ range N, ∑ b ∈ range N, ph k ((b:ℤ)-a) * F ((b:ℤ)-a)) / N‖ ≤ N*C := by
+  rw [plane_pair _ _ _ hj,← sub_div,norm_div,Complex.norm_natCast,
+    div_le_iff₀ (by positivity),← sum_sub_distrib]
+  refine (norm_sum_le_of_le _ (n:=fun _ => N*C) ?_).trans_eq (by simp; ring)
+  intro a ha
+  rw [← sum_sub_distrib]
+  refine (norm_sum_le_of_le _ (n:=fun _ => C) ?_).trans_eq (by simp)
+  intro b hb
+  rw [← mul_sub,norm_mul,norm_ph,one_mul]
+  exact h a (mem_range.mp ha) b (mem_range.mp hb)
+
+/-- The sum of the two errors of a plane wave of length `N`. -/
+theorem control_sum {C' ρ' : ℝ} (hN : 0 < N) (hC : 0 ≤ C) (hC' : 0 ≤ C') (hρ : 0 ≤ ρ) (hρ' : 0 ≤ ρ') :
+    N*(C*ρ^r)+C'*((r:ℝ)^2/N+ρ'^r) ≤ (C+C')*((r:ℝ)^2/N+N*(max ρ ρ')^r) := by
+  have hh : (1:ℝ) ≤ N := by exact_mod_cast hN
+  rw [add_mul C C']
+  apply add_le_add
+  · rw [mul_left_comm]
+    exact mul_le_mul_of_nonneg_left (le_trans (by gcongr; exact le_max_left ..)
+      (le_add_of_nonneg_left (by positivity))) hC
+  · exact mul_le_mul_of_nonneg_left (add_le_add le_rfl
+      (le_trans (pow_le_pow_left₀ hρ' (le_max_right _ _) _)
+        (le_mul_of_one_le_left (by positivity) hh))) hC'
 
 def indexOp (α : Type) [Fintype α] [DecidableEq α] (J : Two d)
     (i : ℕ → Fin (edges n)) (a : ℕ) :=
@@ -74,20 +103,12 @@ theorem packet_lags {i : ℕ → Fin (edges n)} (hi : CentralBlock i N r) (hN : 
       ‖endPair η X β t J a b - G.bondPair J J t ((b.val:ℤ)-a.val)‖ ≤ C) :
     ‖packetTrace η X J i N k t β -
       (∑ a ∈ range N, ∑ b ∈ range N, lag G J k t ((b:ℤ)-a)) / N‖ ≤ N*C := by
-  rw [packetTrace]
-  rw [plane_pair _ _ (index_star J hj i),← sub_div,norm_div,Complex.norm_natCast,
-    div_le_iff₀ (by positivity),← sum_sub_distrib]
-  refine (norm_sum_le_of_le _ (n:=fun _ => N*C) ?_).trans_eq (by simp; ring)
-  intro a ha
-  rw [← sum_sub_distrib]
-  refine (norm_sum_le_of_le _ (n:=fun _ => C) ?_).trans_eq (by simp)
-  intro b hb
-  rw [lag,← mul_sub,norm_mul,norm_ph,one_mul]
+  refine plane_lags (free η α (edges n)+X) (free η α (edges n)+X) (index_star J hj i) hN k t β (fun x => G.bondPair J J t x) fun a ha b hb => ?_
   have he : (b:ℤ)-a = ((i b).val:ℤ)-(i a).val := by
-    rw [hi.step b (mem_range.mp hb),hi.step a (mem_range.mp ha)]
+    rw [hi.step b hb,hi.step a ha]
     omega
-  rw [he]
-  exact h _ _ (hi.inside _ (mem_range.mp ha)) (hi.inside _ (mem_range.mp hb))
+  simp only [he]
+  exact h _ _ (hi.inside _ ha) (hi.inside _ hb)
 
 theorem packet_control (G : GibbsLimit η β) (J : Two d) (hj : Jᴴ = J)
     (hz : Neutral η β J) (B : ℝ) :
@@ -108,15 +129,6 @@ theorem packet_control (G : GibbsLimit η β) (J : Two d) (hj : Jᴴ = J)
   have h₂ := (mul_le_mul_of_nonneg_right (le_max_right S S') ht).trans h
   refine (norm_sub_le_norm_sub_add_norm_sub _ _ _).trans
     ((add_le_add (packet_lags hi hn G X J hj k t (fun a b ha hb => hp hx ha hb t ht h₁))
-      (hf r N hu hn k t ht h₂)).trans ?_)
-  have hh : (1:ℝ) ≤ N := by exact_mod_cast hn
-  rw [add_mul C C']
-  apply add_le_add
-  · rw [mul_left_comm]
-    exact mul_le_mul_of_nonneg_left (le_trans (by gcongr; exact le_max_left ..)
-      (le_add_of_nonneg_left (by positivity))) hc.le
-  · exact mul_le_mul_of_nonneg_left (add_le_add le_rfl
-      (le_trans (pow_le_pow_left₀ hr₀.le (le_max_right _ _) _)
-        (le_mul_of_one_le_left (by positivity) hh))) hc'.le
+      (hf r N hu hn k t ht h₂)).trans (control_sum hn hc.le hc'.le hr.le hr₀.le))
 
 end Kpz.ThermalTransport.FiniteRow

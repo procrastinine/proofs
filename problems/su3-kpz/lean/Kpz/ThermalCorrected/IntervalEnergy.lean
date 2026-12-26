@@ -93,7 +93,38 @@ lemma IntervalLocal.shortRange (hp : IntervalLocal P) (he : 1 ≤ e) (η : Bond 
     exact increment_comm (fun a ha => hp.step _ hj a (by omega)) _ _
 
 omit [Nonempty α] in
-/-- Only short tests wholly inside the physical sample are needed. -/
+/-- The train identity on the sites before x. Only short tests wholly inside the physical sample are needed. -/
+theorem interval_train_to {L x : ℕ} {X Y : ℕ → Joint α d (n+1)}
+    (hp : IntervalLocal P) (hc : Consistent P e ε) (he : 1 ≤ e)
+    (hε : 0 ≤ ε) (hB : 0 ≤ B) (hL : L ≤ 2*e) (hx : L ≤ x) (hn : x ≤ n+1)
+    (hs : ∀ i j, j ≤ n+1 → i+L ≤ j → j ≤ i+2*e+1 →
+      let H := energy (incrementAt η α n) i j
+      ‖(P i j:Joint α d (n+1))*(H + X i) - (H + Y j)*P i j‖ ≤ ε ∧
+      ‖X i‖ + ‖Y j‖ ≤ B) :
+    let U := Window.row (Window.truncate P e) 0 x
+    let H := energy (incrementAt η α n) 0 x
+    ‖(U:Joint α d (n+1))*(H + X 0) - (H + Y x)*U‖ ≤
+      (2*(x:ℝ)+1)*(1+(2*(e:ℝ)+1)*(2*((2*(e:ℝ)+1)*‖η.h‖)+B))*ε := by
+  let K := 2*((2*(e:ℝ)+1)*‖η.h‖)+B
+  have hk : 0 ≤ K := by unfold K;positivity
+  have hf : ∀ i j, 0 ≤ i → j ≤ x → i+L ≤ j → j ≤ i+2*e+1 →
+      let H := energy (incrementAt η α n) i j
+      ‖(P i j:Joint α d (n+1))*(H + X i) - (H + Y j)*P i j‖ ≤ ε ∧
+      ‖H + X i‖ + ‖H + Y j‖ ≤ K := by
+    intro i j _ hj hl hu H
+    obtain ⟨ht,hb⟩ := hs i j (hj.trans hn) hl hu
+    have hH : ‖H‖ ≤ (2*(e:ℝ)+1)*‖η.h‖ := (interval_bound η i j).trans
+      (mul_le_mul_of_nonneg_right (by exact_mod_cast (show j-i ≤ 2*e+1 by omega))
+        (norm_nonneg _))
+    refine ⟨ht,(add_le_add (norm_add_le ..) (norm_add_le ..)).trans ?_⟩
+    unfold K
+    linarith
+  have ht := hc.train_inside (C:=X) (E:=Y) hε hk hL (hp.shortRange he η)
+    hf (by omega : 0+L ≤ x)
+  simpa only [Window.train,Nat.sub_zero] using ht
+
+omit [Nonempty α] in
+/-- The train identity on the whole chain. -/
 theorem interval_train {L : ℕ} {X Y : ℕ → Joint α d (n+1)}
     (hp : IntervalLocal P) (hc : Consistent P e ε) (he : 1 ≤ e)
     (hε : 0 ≤ ε) (hB : 0 ≤ B) (hL : L ≤ 2*e) (hn : L ≤ n+1)
@@ -104,23 +135,30 @@ theorem interval_train {L : ℕ} {X Y : ℕ → Joint α d (n+1)}
     let U := Window.row (Window.truncate P e) 0 (n+1)
     ‖(U:Joint α d (n+1))*(free η α n + X 0) - (free η α n + Y (n+1))*U‖ ≤
       (2*((n+1:ℕ):ℝ)+1)*(1+(2*(e:ℝ)+1)*(2*((2*(e:ℝ)+1)*‖η.h‖)+B))*ε := by
-  let K := 2*((2*(e:ℝ)+1)*‖η.h‖)+B
-  have hk : 0 ≤ K := by unfold K;positivity
-  have hf : ∀ i j, 0 ≤ i → j ≤ n+1 → i+L ≤ j → j ≤ i+2*e+1 →
-      let H := energy (incrementAt η α n) i j
-      ‖(P i j:Joint α d (n+1))*(H + X i) - (H + Y j)*P i j‖ ≤ ε ∧
-      ‖H + X i‖ + ‖H + Y j‖ ≤ K := by
-    intro i j _ hj hl hu H
-    obtain ⟨ht,hb⟩ := hs i j hj hl hu
-    have hH : ‖H‖ ≤ (2*(e:ℝ)+1)*‖η.h‖ := (interval_bound η i j).trans
-      (mul_le_mul_of_nonneg_right (by exact_mod_cast (show j-i ≤ 2*e+1 by omega))
-        (norm_nonneg _))
-    refine ⟨ht,(add_le_add (norm_add_le ..) (norm_add_le ..)).trans ?_⟩
-    unfold K
-    linarith
-  have ht := hc.train_inside (C:=X) (E:=Y) hε hk hL (hp.shortRange he η)
-    hf (by omega : 0+L ≤ n+1)
-  simpa only [Window.train,interval_energy,Nat.sub_zero] using ht
+  rw [← interval_energy]
+  exact interval_train_to hp hc he hε hB hL hn le_rfl hs
+
+omit [Nonempty α] in
+/-- The energy of the bonds before a site. -/
+theorem interval_before (η : Bond d) (x : ℕ) :
+    energy (incrementAt η α n) 0 x = siteHom α _ (bondEnergy η (univ.filter fun b : Fin n => b.val+1 < x)) := by
+  rw [energy,Nat.Ico_zero_eq_range,bondEnergy,map_sum]
+  simp only [incrementAt]
+  rw [← sum_filter]
+  symm
+  refine sum_bij (fun b _ => b.val+1) (fun b hb => ?_) (fun b _ b' _ h => Fin.ext (Nat.succ_injective h)) (fun j hj => ?_) (fun b hb => ?_)
+  · rw [mem_filter] at hb
+    rw [mem_filter,mem_range]
+    have := b.isLt
+    omega
+  · rw [mem_filter,mem_range] at hj
+    refine ⟨⟨j-1,by omega⟩,?_,?_⟩
+    · rw [mem_filter]
+      exact ⟨mem_univ _,by change j-1+1 < x; omega⟩
+    · change j-1+1 = j
+      omega
+  · push_cast
+    rw [add_sub_cancel_right]
 
 end Kpz.ThermalTransport.FiniteRow
 

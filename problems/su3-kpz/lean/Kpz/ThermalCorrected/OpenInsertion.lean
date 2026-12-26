@@ -85,9 +85,7 @@ theorem shiftedMean_growth {D : ℝ} (hD : 0 ≤ D) (p : ℕ)
       (le_self_pow₀ (by linarith) (by omega : n ≠ 0))
     gcongr
 
-/-- Local real analyticity of any open expectation with an exponential
-finite-volume error and a polynomial bound on the inserted observable. -/
-theorem open_analytic {D R : ℝ} (hD : 0 ≤ D) (hR : 0 < R) (p : ℕ)
+theorem open_analytic_real {D R : ℝ} (hD : 0 ≤ D) (hR : 0 < R) (p : ℕ)
     (hh : ∀ᶠ n : ℕ in atTop, (A n)ᴴ = A n)
     (ha : ∀ᶠ n : ℕ in atTop, ‖A n‖ ≤ D * (n+1:ℝ)^p)
     {f : ℕ → ℝ → ℝ} {u : ℝ → ℝ}
@@ -122,6 +120,32 @@ theorem open_analytic {D R : ℝ} (hD : 0 ≤ D) (hR : 0 < R) (p : ℕ)
     rw [h x h₁.le, mul_div_cancel_right₀ _ hne,Complex.ofReal_re]
   exact tendsto_nhds_unique (Complex.continuous_re.continuousAt.tendsto.comp h₃) h₄
 
+omit [NeZero d] in
+/-- The real part of an expectation is the expectation of the Hermitian part. -/
+theorem gibbs_herm_part {n : ℕ} {H : Obs d n} (hH : Hᴴ = H) (β : ℝ) (A : Obs d n) : (gibbs H β ((1/2:ℝ)•(A+Aᴴ))).re = (gibbs H β A).re := by
+  have h : gibbs H β Aᴴ = (starRingEnd ℂ) (gibbs H β A) := by
+    rw [gibbs,gibbs,map_div₀,partition,← Complex.star_def,← Matrix.trace_conjTranspose,← Matrix.trace_conjTranspose,Matrix.conjTranspose_mul,weight_conjTranspose H _ hH,Matrix.trace_mul_comm]
+  rw [← Complex.coe_smul,gibbs_smul,gibbs_add,h,Complex.re_ofReal_mul,Complex.add_re,Complex.conj_re]
+  ring
+
+/-- Local real analyticity of the real part of any open expectation with an exponential
+finite-volume error and a polynomial bound on the inserted observable. -/
+theorem open_analytic {D R : ℝ} (hD : 0 ≤ D) (hR : 0 < R) (p : ℕ)
+    (ha : ∀ᶠ n : ℕ in atTop, ‖A n‖ ≤ D * (n+1:ℝ)^p)
+    {f : ℕ → ℝ → ℝ} {u : ℝ → ℝ}
+    (he : ∀ n x, f n x = (gibbs ((affineBond η θ x).HZ 0 (n+1)) 1 (A n)).re)
+    (hg : Geometric (Set.Icc (-R) R) f)
+    (hu : ∀ x : ℝ, |x| ≤ R → Tendsto (fun n => f n x) atTop (𝓝 (u x))) :
+    AnalyticAt ℝ u 0 := by
+  refine open_analytic_real η θ (A:=fun n => (1/2:ℝ)•(A n+(A n)ᴴ)) hD hR p (Eventually.of_forall fun n => ?_) (ha.mono fun n h => ?_) (fun n x => ?_) hg hu
+  · rw [conjTranspose_smul,conjTranspose_add,conjTranspose_conjTranspose,star_trivial]
+    exact congrArg _ (add_comm _ _)
+  · refine le_trans ?_ h
+    rw [norm_smul,Real.norm_of_nonneg (by norm_num)]
+    have h₁ := norm_add_le (A n) (A n)ᴴ
+    rw [Matrix.l2_opNorm_conjTranspose] at h₁
+    linarith
+  · rw [gibbs_herm_part ((affineBond η θ x).HZ_conjTranspose _ _),he]
 
 end Kpz.Yangian.Thermodynamic
 

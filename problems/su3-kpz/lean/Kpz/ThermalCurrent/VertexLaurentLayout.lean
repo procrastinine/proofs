@@ -35,14 +35,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Kpz.ThermalState
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
@@ -52,10 +51,10 @@ variable {c : Flows} [NeZero m] {η : Bond (d^m)} {R : Gate α (d^m)} {S : Gate 
     {U : Train η R} {U₁ : Train η S}
 
 
-variable {P : List (Slot T β)} {D' : List (Slot T γ)} {B' : List (Slot T δ)}
+variable {P : List (Slot (T.rows Q) β)} {D' : List (Slot (T.rows Q) γ)} {B' : List (Slot (T.rows Q) δ)}
 
-structure Layout (A : List (Slot T α)) (P : List (Slot T β))
-    (D' : List (Slot T γ)) (B' : List (Slot T δ)) where
+structure Layout (A : List (Slot (T.rows Q) α)) (P : List (Slot (T.rows Q) β))
+    (D' : List (Slot (T.rows Q) γ)) (B' : List (Slot (T.rows Q) δ)) where
   f : Emb β δ
   g : Emb γ δ
   commute : ∀ X Y, Commute (f X) (g Y)
@@ -65,13 +64,13 @@ structure Layout (A : List (Slot T α)) (P : List (Slot T β))
 
 namespace Layout
 
-variable (L : Layout A P D' B') (W : Network T)
+variable (L : Layout A P D' B') (W : Network (T.rows Q))
     {Z : Gate γ (d^m)} {U₂ : Train η Z}
 
 def place (L : Layout A P D' B') : Emb ((β × α) × γ) (α × δ) :=
   productStar (linkOld α L.f) ((siteStar α δ).comp L.g) (product_commute_site L.commute)
 
-def sort (L : Layout A P D' B') (W : Network T) : Emb (β × α) (β × α) :=
+def sort (L : Layout A P D' B') (W : Network (T.rows Q)) : Emb (β × α) (β × α) :=
   W.resort (separated_reverse_pair L.old L.active)
 
 def inserted (R : Gate α (d^m)) (S : Gate β (d^m)) (Z : Gate γ (d^m)) :
@@ -106,13 +105,13 @@ lemma coherent (hA : W.Coherent A c U) (hP : W.Coherent P c U₁)
   rw [hl,List.append_assoc]
   exact he
 
-def put (L : Layout A P D' B') (W : Network T)
+def put (L : Layout A P D' B') (W : Network (T.rows Q))
     (S : Gate β (d^m)) (Z : Gate γ (d^m)) (n : ℕ) :
     Joint α (d^m) (edges n+1) →⋆ₐ[ℂ] Joint (α × δ) (d^m) (edges n+1) :=
   (extendStar _ L.place).comp ((includeLeft Z (n+2)).comp
     ((extendStar _ (L.sort W)).comp (includeRight S (n+2))))
 
-def push (L : Layout A P D' B') (W : Network T)
+def push (L : Layout A P D' B') (W : Network (T.rows Q))
     (S : Gate β (d^m)) (Z : Gate γ (d^m)) (X : CutSeries α (d^m)) : CutSeries (α × δ) (d^m) :=
   fun n => L.put W S Z n (X n)
 

@@ -124,7 +124,9 @@ theorem momentCoefficient_pos (h : StrongLimit q G) (hd : 2 ≤ d) (hH : qᴴ = 
   have hk' := hk.1
   positivity
 
-private lemma moment_integral_error {a B : ℝ} (ha : 0 < a)
+/-- Two functions whose difference is at most a multiple of `min ((a k)²) 2` have close fractional
+moments. -/
+lemma moment_integral_error {a B : ℝ} (ha : 0 < a)
     (hℓ : 0 < ℓ) (hℓ₂ : ℓ < 2) {f g : ℝ → ℝ} (hf : Measurable f)
     (hg : IntegrableOn g (Ioi 0)) (he : ∀ k, |f k - g k| ≤ B * (min ((a*k)^2) 2 * weight ℓ k)) :
     |(∫ k in Ioi 0, f k) - ∫ k in Ioi 0, g k| ≤

@@ -85,7 +85,7 @@ lemma row_increment_derivative (hη : η.Conserves q) (hs : SuthGate G η)
     rw [G.Trow_qv hc,add_sub_cancel_right]
     abel
   rw [he]
-  simp only [map_sub,←G.Trow_U η hs]
+  simp only [map_sub,←G.Trow_U η hs.telescopes]
   rw [map_sub] at h
   convert h using 1
   abel

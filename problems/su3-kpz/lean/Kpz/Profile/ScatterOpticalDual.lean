@@ -82,7 +82,7 @@ theorem two_rectangular_overlaps (hd : 2 ≤ d) (hH : qᴴ = q) (h0 : q ≠ 0) (
   have hi := integrable_abs_of_ward (Ik_univ hH h0 ht k) (Sk_ward hH h0 ht k)
   have hG := realGate_sutherland R hS hP ha ha₁ u
   have hk := operator_moment_norm ((swapBond d).uGroup_Uf k) e
-    (G.norm_Tf_le k) (G.Tf_Uf (swapBond d) hG k)
+    (G.norm_Tf_le k) (G.Tf_Uf (swapBond d) hG.telescopes k)
     (tendsto_weak_deriv_ek hH h0 ht k (T e)) hcf hi b
   obtain ⟨he,hx⟩ := rectangle_overlaps R hS hP ha ha₁ hs hH h0 ht u k
   have hj : conj (ck k * ⟪G.Tf k (ek q k),xk q k⟫_ℂ) =

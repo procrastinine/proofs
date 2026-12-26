@@ -1,3 +1,4 @@
+import Kpz.ThermalState.Embedding
 import Kpz.YangianEnergy.OpenCut
 
 /-!
@@ -12,7 +13,7 @@ same volume-independent bound as the reverse correction.
 noncomputable section
 
 open Matrix Finset Kpz.LaxFamily Kpz.Lax Kpz.CurrentBound Kpz.Yangian Kpz.ThermalState
-open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
+open scoped Matrix.Norms.L2Operator Kronecker MatrixOrder ComplexOrder
 
 namespace Kpz.Yangian.Periodic
 
@@ -111,6 +112,16 @@ lemma adjustment_identity {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι
   have hq := partition_ne_zero O β ho
   field_simp
 
+lemma reverse_cost (hh : hᴴ = h) {K β : ℝ} (hk : ‖h‖ ≤ K) :
+    ‖weight (hamiltonian hL h) (-β) *
+      weight (bondEnergy (openBond hh) (univ : Finset (Fin n))) β‖ ≤ factor K β := by
+  rw [← open_sum hL hh]
+  have he := ratio _ _ (-β) ((norm_nonneg _).trans hk) (link_band hL h h)
+    (unwrap_band hL h) (fun i => (link_norm hL h i).trans hk)
+    (fun i => (unwrap_norm hL h i).trans hk) (fun i hi => (ite_eq_right hi).symm)
+  rw [neg_neg, factor, abs_neg] at he
+  exact he
+
 theorem seam_cost (hh : hᴴ = h) {K β : ℝ} (hk : ‖h‖ ≤ K) (A : Obs d (n+1)) :
     ‖gibbs (hamiltonian hL h) β A -
       gibbs (bondEnergy (openBond hh) (univ : Finset (Fin n))) β A‖ ≤
@@ -121,12 +132,64 @@ theorem seam_cost (hh : hᴴ = h) {K β : ℝ} (hk : ‖h‖ ≤ K) (A : Obs d (
   rw [adjustment_identity hh' ho, norm_mul, adjustment_full hL hh]
   apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
   refine (norm_gibbs_le _ _ _ hh').trans ?_
-  rw [← open_sum hL hh]
-  have he := ratio _ _ (-β) ((norm_nonneg _).trans hk) (link_band hL h h)
-    (unwrap_band hL h) (fun i => (link_norm hL h i).trans hk)
-    (fun i => (unwrap_norm hL h i).trans hk) (fun i hi => (ite_eq_right hi).symm)
-  rw [neg_neg, factor, abs_neg] at he
-  exact he
+  exact reverse_cost hL hh hk
+
+end Seam
+
+open Kpz.Setting
+
+variable {d L : ℕ} [NeZero d] [NeZero L] {h : Two d} {f : One d}
+
+/-- The Gibbs exponent on a ring, with the sign convention of the free interval. -/
+def ringEnergy (hL : 4 ≤ L) (h : Two d) (β : ℝ) (f : One d) :=
+  β • hamiltonian hL h - charge f
+
+omit [NeZero d] in
+lemma ringEnergy_herm (hL : 4 ≤ L) (hh : hᴴ = h) (β : ℝ) (hf : fᴴ = f) :
+    (ringEnergy hL h β f)ᴴ = ringEnergy hL h β f := by
+  simp [ringEnergy,hamiltonian_star hL hh,charge_star hf]
+
+lemma open_conserves (hh : hᴴ = h) :
+    (openBond hh).Conserves f ↔ Commute h (total f) := by
+  have he : Function.Injective (toCfg (n:=d)) := (reindex (cfgEquiv d) (cfgEquiv d)).injective
+  rw [commute_iff_eq,← he.eq_iff,toCfg_mul,toCfg_mul]
+  change _ ↔ toCfg h * toCfg (f ⊗ₖ 1 + 1 ⊗ₖ f) = toCfg (f ⊗ₖ 1 + 1 ⊗ₖ f) * toCfg h
+  rw [toCfg_add,toCfg_kron_one,toCfg_one_kron]
+  rfl
+
+namespace Seam
+
+/-- The field cancels from the ratio because it commutes with both energies. -/
+lemma cancel_field {ι : Type} [Fintype ι] [DecidableEq ι]
+    {H O Q : Mat ι} (hc : Commute H Q) (ho : Commute O Q) (β : ℝ) :
+    weight (β • H - Q) (-1) * weight (β • O - Q) 1 = weight H (-β) * weight O β := by
+  have ha : weight (β • H - Q) (-1) = weight H (-β) * weight Q 1 := by
+    simp only [weight,neg_smul,one_smul,smul_neg,neg_neg,sub_eq_add_neg]
+    exact Matrix.exp_add_of_commute _ _ ((hc.smul_left β).neg_right)
+  have hb : weight (β • O - Q) 1 = weight Q (-1) * weight O β := by
+    rw [weight,one_smul,neg_sub, sub_eq_add_neg, weight, neg_smul, one_smul, neg_neg,weight,smul_neg]
+    exact Matrix.exp_add_of_commute _ _ ((ho.symm.smul_right β).neg_right)
+  rw [ha,hb,Matrix.mul_assoc,← Matrix.mul_assoc (weight Q 1),weight_mul_neg,one_mul]
+
+theorem field_cost {n : ℕ} (hL : 4 ≤ n+1) (hh : hᴴ = h) {K β : ℝ}
+    (hk : ‖h‖ ≤ K) (hf : (openBond hh).Conserves f) (hf' : fᴴ = f) (A : Obs d (n+1)) :
+    ‖gibbs (ringEnergy hL h β f) 1 A - gibbs (fieldEnergy (openBond hh) β f n) 1 A‖ ≤
+      factor K β * ‖connected (fieldEnergy (openBond hh) β f n) 1
+        (adjustment hL h β (n+1)) A‖ := by
+  have he := ringEnergy_herm hL hh β hf'
+  have ho := fieldEnergy_herm (openBond hh) β hf' n
+  have hq := hamiltonian_charge hL ((open_conserves hh).mp hf)
+  have hc : Commute (bondEnergy (openBond hh) (univ : Finset (Fin n))) (charge f) := by
+    rw [← HZ_all]
+    exact (openBond hh).HZ_comm_total hf 0 (n+1)
+  have ht : fieldEnergy (openBond hh) β f n =
+      β • bondEnergy (openBond hh) (univ : Finset (Fin n)) - charge f := by
+    rw [fieldEnergy,HZ_all,charge]
+  rw [adjustment_identity he ho,norm_mul,adjustment_full hL hh]
+  refine mul_le_mul (le_trans (norm_gibbs_le _ _ _ he) ?_) ?_ (norm_nonneg _) ((norm_nonneg _).trans (reverse_cost hL hh (β:=β) hk))
+  · rw [ringEnergy,ht,cancel_field hq hc]
+    exact reverse_cost hL hh hk
+  · rw [ht,ringEnergy,cancel_field hc hq]
 
 end Seam
 

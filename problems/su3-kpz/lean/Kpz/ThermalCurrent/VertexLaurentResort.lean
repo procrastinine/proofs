@@ -34,14 +34,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable (W : Network T)
+variable (W : Network (T.rows Q))
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport
@@ -64,7 +63,7 @@ lemma extendStar_turn {U : Mat α} (hu : IsUnitary U) (Y : PairM α β) :
     rw [extendStar_site]
     exact (hv.commute_turn (Mixed.comm_pair U X)).symm
 
-def resort (W : Network T) (hs : Separated (B++A)) : Emb α α :=
+def resort (W : Network (T.rows Q)) (hs : Separated (B++A)) : Emb α α :=
   turnHom (W.shuffle B A)ᴴ (W.shuffle_unit (separated_iff.mp hs).2.2).adj.left
 
 lemma resort_turn (hs : Separated (B++A)) (Y : PairM α β) :

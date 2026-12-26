@@ -20,7 +20,7 @@ For a Hermitian bond `η` conserving a Hermitian, traceless, nonzero charge `q`,
   `‖(U_t(k) e_k - e_k)/t‖² = ∫ (2 - 2cos ωt)/t² dS_k → ∫ ω² dS_k = D_k² ι = ‖c_k x_k‖²`).
 * `Bond.ward_fib`: **the Ward part of prop:window** for every bounded `T` commuting
   with the fibre dynamics: `D_k ‖P[-v,v](x_k - T x_k)‖ ≤ v ‖e_k - T e_k‖`.
-* `GenFibreData` and `Bond.fibreData`: the fields `x`, `e`, `P`, `P_adj`, `P_univ`, `P_inter`,
+* `Bond.fibreData`: the data `GenFibreData` of the fibre at `k`, which are the fields `x`, `e`, `P`, `P_adj`, `P_univ`, `P_inter`,
   `P_union`, `I_eq`, `S_eq` of `Kpz.LaxChain.LFibre`, at every `k`.
 -/
 
@@ -40,19 +40,6 @@ open Kpz.Setting (Loc L0 integral_cos_eq_re_charFun integrable_cos)
 open Kpz.Inputs (UGroup SpecRes)
 
 variable {d : ℕ} [NeZero d]
-
-/-- The fields of `Kpz.LaxChain.LFibre` that concern the spectral projections and the vectors
-`x_k`, `e_k` alone, with the statements of `Kpz/LaxChain/Interface.lean`. -/
-structure GenFibreData (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] (I S : Measure ℝ) (x e : H) (P : Set ℝ → (H →L[ℂ] H)) : Prop where
-  P_adj : ∀ B, MeasurableSet B → ContinuousLinearMap.adjoint (P B) = P B
-  P_univ : P Set.univ = 1
-  P_inter : ∀ A B, MeasurableSet A → MeasurableSet B → P (A ∩ B) = P A * P B
-  P_union : ∀ A B, MeasurableSet A → MeasurableSet B → Disjoint A B → P (A ∪ B) = P A + P B
-  /-- `I_k` is the spectral measure of `K(k)` in `x_k`. -/
-  I_eq : ∀ B, MeasurableSet B → I B = ENNReal.ofReal (‖P B x‖ ^ 2)
-  /-- `S_k` is the spectral measure of `K(k)` in `e_k`. -/
-  S_eq : ∀ B, MeasurableSet B → S B = ENNReal.ofReal (‖P B e‖ ^ 2)
 
 end Kpz.Fibre
 

@@ -3,7 +3,7 @@ import Kpz.LaxChain.FibreBasic
 /-!
 # The abstract inequality behind thm:floor
 
-At a good fibre (`LFibre`), let `Φ` be a contraction commuting with the spectral projections of `K(k)`.
+For the spectral data `GenFibreData` of a charge and its current, let `Φ` be a contraction commuting with the spectral projections of `K(k)`.
 If the Ward identity `ω² dS_k = D² dI_k` holds, then
 
   `D · |⟨x_k, Φ e_k⟩| ≤ m_1(k) = ∫ |ω| dS_k`.
@@ -26,76 +26,62 @@ noncomputable section
 open Real MeasureTheory Set Filter
 open scoped InnerProductSpace ENNReal
 
-namespace Kpz.LaxChain
-
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
-namespace LFibre
-
-variable {c : LConsts} {k : ℝ} {I S : Measure ℝ} (F : LFibre c H k I S)
-
-lemma P_empty : F.P ∅ = 0 := by
-  have h := F.P_union ∅ ∅ MeasurableSet.empty MeasurableSet.empty (disjoint_empty _)
-  rw [empty_union] at h
-  exact (left_eq_add.mp h)
-
-include F in
-lemma S_univ_lt_top : S univ < ∞ := by
-  rw [F.S_eq univ MeasurableSet.univ]; exact ENNReal.ofReal_lt_top
-
-include F in
-lemma isFiniteMeasure_S : IsFiniteMeasure S := ⟨S_univ_lt_top F⟩
-
-lemma S_toReal (B : Set ℝ) (hB : MeasurableSet B) : (S B).toReal = ‖F.P B F.e‖ ^ 2 := by
-  rw [F.S_eq B hB, ENNReal.toReal_ofReal (by positivity)]
-
-lemma I_toReal (B : Set ℝ) (hB : MeasurableSet B) : (I B).toReal = ‖F.P B F.x‖ ^ 2 := by
-  rw [F.I_eq B hB, ENNReal.toReal_ofReal (by positivity)]
-
-/-- The finitely additive set function `σ(B) = ⟨x_k, Φ 1_B(K(k)) e_k⟩`. -/
-def sig (Φ : H →L[ℂ] H) (B : Set ℝ) : ℂ := ⟪F.x, Φ (F.P B F.e)⟫_ℂ
-
-lemma sig_union (Φ : H →L[ℂ] H) {A B : Set ℝ} (hA : MeasurableSet A) (hB : MeasurableSet B)
-    (hAB : Disjoint A B) : F.sig Φ (A ∪ B) = F.sig Φ A + F.sig Φ B := by
-  simp only [sig, F.P_union A B hA hB hAB, ContinuousLinearMap.add_apply, map_add, inner_add_right]
-
-lemma sig_univ (Φ : H →L[ℂ] H) : F.sig Φ univ = ⟪F.x, Φ F.e⟫_ℂ := by
-  simp [sig, F.P_univ]
-
-lemma norm_sig_le (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1)
-    (hcomm : ∀ B, MeasurableSet B → Φ * F.P B = F.P B * Φ) (B : Set ℝ) (hB : MeasurableSet B) :
-    ‖F.sig Φ B‖ ≤ ‖F.P B F.x‖ * ‖F.P B F.e‖ := by
-  have h1 : F.P B F.e = F.P B (F.P B F.e) := by
-    rw [← ContinuousLinearMap.mul_apply, F.P_idem B hB]
-  have h2 : Φ (F.P B (F.P B F.e)) = F.P B (Φ (F.P B F.e)) := by
-    rw [← ContinuousLinearMap.mul_apply, hcomm B hB, ContinuousLinearMap.mul_apply]
-  have h3 : ∀ y : H, ⟪F.x, F.P B y⟫_ℂ = ⟪F.P B F.x, y⟫_ℂ := by
-    intro y
-    rw [← ContinuousLinearMap.adjoint_inner_left, F.P_adj B hB]
-  have h4 : F.sig Φ B = ⟪F.P B F.x, Φ (F.P B F.e)⟫_ℂ := by
-    unfold sig
-    conv_lhs => rw [h1, h2]
-    exact h3 _
-  rw [h4]
-  calc ‖⟪F.P B F.x, Φ (F.P B F.e)⟫_ℂ‖ ≤ ‖F.P B F.x‖ * ‖Φ (F.P B F.e)‖ := norm_inner_le_norm _ _
-    _ ≤ ‖F.P B F.x‖ * ‖F.P B F.e‖ := by
-        gcongr; exact norm_apply_le_of_norm_le_one Φ hΦ _
+namespace Kpz
 
 /-- The Ward identity evaluated on a Borel set. -/
-lemma ward_apply {D : ℝ}
+lemma ward_apply {I S : Measure ℝ} {D : ℝ}
     (hward : S.withDensity (fun ω => ENNReal.ofReal (ω ^ 2)) = ENNReal.ofReal (D ^ 2) • I)
     (B : Set ℝ) (hB : MeasurableSet B) :
     ∫⁻ ω in B, ENNReal.ofReal (ω ^ 2) ∂S = ENNReal.ofReal (D ^ 2) * I B := by
   have := congrArg (fun μ : Measure ℝ => μ B) hward
   simpa only [withDensity_apply _ hB, Measure.smul_apply, smul_eq_mul] using this
 
+namespace Fibre.GenFibreData
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {I S : Measure ℝ}
+
+/-- The finitely additive set function `σ(B) = ⟨x_k, Φ 1_B(K(k)) e_k⟩`. -/
+def sig (x e : H) (P : Set ℝ → (H →L[ℂ] H)) (Φ : H →L[ℂ] H) (B : Set ℝ) : ℂ :=
+  ⟪x, Φ (P B e)⟫_ℂ
+
+variable {x e : H} {P : Set ℝ → (H →L[ℂ] H)} (F : GenFibreData H I S x e P)
+
+include F
+
+lemma sig_union (Φ : H →L[ℂ] H) {A B : Set ℝ} (hA : MeasurableSet A) (hB : MeasurableSet B)
+    (hAB : Disjoint A B) : sig x e P Φ (A ∪ B) = sig x e P Φ A + sig x e P Φ B := by
+  simp only [sig, F.P_union A B hA hB hAB, ContinuousLinearMap.add_apply, map_add, inner_add_right]
+
+lemma sig_univ (Φ : H →L[ℂ] H) : sig x e P Φ univ = ⟪x, Φ e⟫_ℂ := by
+  simp [sig, F.P_univ]
+
+lemma norm_sig_le (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1)
+    (hcomm : ∀ B, MeasurableSet B → Φ * P B = P B * Φ) (B : Set ℝ) (hB : MeasurableSet B) :
+    ‖sig x e P Φ B‖ ≤ ‖P B x‖ * ‖P B e‖ := by
+  have h1 : P B e = P B (P B e) := by
+    rw [← ContinuousLinearMap.mul_apply, F.P_idem B hB]
+  have h2 : Φ (P B (P B e)) = P B (Φ (P B e)) := by
+    rw [← ContinuousLinearMap.mul_apply, hcomm B hB, ContinuousLinearMap.mul_apply]
+  have h3 : ∀ y : H, ⟪x, P B y⟫_ℂ = ⟪P B x, y⟫_ℂ := by
+    intro y
+    rw [← ContinuousLinearMap.adjoint_inner_left, F.P_adj B hB]
+  have h4 : sig x e P Φ B = ⟪P B x, Φ (P B e)⟫_ℂ := by
+    unfold sig
+    conv_lhs => rw [h1, h2]
+    exact h3 _
+  rw [h4]
+  calc ‖⟪P B x, Φ (P B e)⟫_ℂ‖ ≤ ‖P B x‖ * ‖Φ (P B e)‖ := norm_inner_le_norm _ _
+    _ ≤ ‖P B x‖ * ‖P B e‖ := by
+        gcongr; exact norm_apply_le_of_norm_le_one Φ hΦ _
+
 /-- On a set where `|ω| ≤ M`: `D |σ(B)| ≤ M S_k(B)`. -/
 lemma shell {D : ℝ} (hD : 0 ≤ D)
     (hward : S.withDensity (fun ω => ENNReal.ofReal (ω ^ 2)) = ENNReal.ofReal (D ^ 2) • I)
-    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * F.P B = F.P B * Φ)
+    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * P B = P B * Φ)
     (B : Set ℝ) (hB : MeasurableSet B) (M : ℝ) (hM : 0 ≤ M) (hBM : ∀ ω ∈ B, |ω| ≤ M) :
-    D * ‖F.sig Φ B‖ ≤ M * (S B).toReal := by
-  haveI := isFiniteMeasure_S F
+    D * ‖sig x e P Φ B‖ ≤ M * (S B).toReal := by
+  haveI := F.isFiniteMeasure_S
   have hW : ENNReal.ofReal (D ^ 2) * I B ≤ ENNReal.ofReal (M ^ 2) * S B := by
     rw [← ward_apply hward B hB, ← setLIntegral_const]
     apply setLIntegral_mono measurable_const
@@ -111,25 +97,24 @@ lemma shell {D : ℝ} (hD : 0 ≤ D)
       ENNReal.toReal_ofReal (sq_nonneg _)] at this
   rw [F.I_toReal B hB, F.S_toReal B hB] at hWr
   rw [F.S_toReal B hB]
-  have h1 : D * ‖F.P B F.x‖ ≤ M * ‖F.P B F.e‖ := by
+  have h1 : D * ‖P B x‖ ≤ M * ‖P B e‖ := by
     refine (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp ?_
     rw [mul_pow, mul_pow]; exact hWr
-  calc D * ‖F.sig Φ B‖ ≤ D * (‖F.P B F.x‖ * ‖F.P B F.e‖) :=
+  calc D * ‖sig x e P Φ B‖ ≤ D * (‖P B x‖ * ‖P B e‖) :=
         mul_le_mul_of_nonneg_left (F.norm_sig_le Φ hΦ hcomm B hB) hD
-    _ = (D * ‖F.P B F.x‖) * ‖F.P B F.e‖ := by ring
-    _ ≤ (M * ‖F.P B F.e‖) * ‖F.P B F.e‖ := by gcongr
-    _ = M * ‖F.P B F.e‖ ^ 2 := by ring
+    _ = (D * ‖P B x‖) * ‖P B e‖ := by ring
+    _ ≤ (M * ‖P B e‖) * ‖P B e‖ := by gcongr
+    _ = M * ‖P B e‖ ^ 2 := by ring
 
 /-- Tail: on a set where `|ω| ≥ M > 0`, `D |σ(B)| ≤ 2D²/M` (Chebyshev). -/
-lemma tail (hI : I univ = ENNReal.ofReal c.ι) {D : ℝ} (hD : 0 ≤ D)
+lemma tail {ι : ℝ} (hι : 0 < ι) (hI : I univ = ENNReal.ofReal ι) {D : ℝ} (hD : 0 ≤ D)
     (hward : S.withDensity (fun ω => ENNReal.ofReal (ω ^ 2)) = ENNReal.ofReal (D ^ 2) • I)
-    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * F.P B = F.P B * Φ)
+    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * P B = P B * Φ)
     (B : Set ℝ) (hB : MeasurableSet B) (M : ℝ) (hM : 0 < M) (hBM : ∀ ω ∈ B, M ≤ |ω|) :
-    D * ‖F.sig Φ B‖ ≤ c.ι * D ^ 2 / M := by
-  haveI := isFiniteMeasure_S F
-  have hι := c.ι_pos
-  have hIB : I B ≤ ENNReal.ofReal c.ι := hI ▸ measure_mono (subset_univ B)
-  have hW : ENNReal.ofReal (M ^ 2) * S B ≤ ENNReal.ofReal (D ^ 2) * ENNReal.ofReal c.ι := by
+    D * ‖sig x e P Φ B‖ ≤ ι * D ^ 2 / M := by
+  haveI := F.isFiniteMeasure_S
+  have hIB : I B ≤ ENNReal.ofReal ι := hI ▸ measure_mono (subset_univ B)
+  have hW : ENNReal.ofReal (M ^ 2) * S B ≤ ENNReal.ofReal (D ^ 2) * ENNReal.ofReal ι := by
     calc ENNReal.ofReal (M ^ 2) * S B = ∫⁻ _ in B, ENNReal.ofReal (M ^ 2) ∂S :=
           (setLIntegral_const B _).symm
       _ ≤ ∫⁻ ω in B, ENNReal.ofReal (ω ^ 2) ∂S := by
@@ -139,33 +124,32 @@ lemma tail (hI : I univ = ENNReal.ofReal c.ι) {D : ℝ} (hD : 0 ≤ D)
           have h1 := hBM ω hω
           rw [← sq_abs ω]; nlinarith
       _ = ENNReal.ofReal (D ^ 2) * I B := ward_apply hward B hB
-      _ ≤ ENNReal.ofReal (D ^ 2) * ENNReal.ofReal c.ι := by gcongr
-  have hWr : M ^ 2 * (S B).toReal ≤ D ^ 2 * c.ι := by
+      _ ≤ ENNReal.ofReal (D ^ 2) * ENNReal.ofReal ι := by gcongr
+  have hWr : M ^ 2 * (S B).toReal ≤ D ^ 2 * ι := by
     have := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top)
       hW
     rwa [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal (sq_nonneg _),
       ENNReal.toReal_ofReal (sq_nonneg _), ENNReal.toReal_ofReal hι.le] at this
   rw [F.S_toReal B hB] at hWr
-  have hx : ‖F.P B F.x‖ ≤ Real.sqrt c.ι := by
-    calc ‖F.P B F.x‖ ≤ ‖F.x‖ := F.norm_P_apply_le B hB _
-      _ = Real.sqrt c.ι := F.norm_x hI
-  have he : ‖F.P B F.e‖ ≤ Real.sqrt c.ι * D / M := by
+  have hx : ‖P B x‖ ≤ Real.sqrt ι := by
+    calc ‖P B x‖ ≤ ‖x‖ := F.norm_P_apply_le B hB _
+      _ = Real.sqrt ι := F.norm_x hι.le hI
+  have he : ‖P B e‖ ≤ Real.sqrt ι * D / M := by
     refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp ?_
     rw [div_pow, mul_pow, Real.sq_sqrt hι.le, le_div_iff₀ (by positivity)]
     linarith
-  calc D * ‖F.sig Φ B‖ ≤ D * (‖F.P B F.x‖ * ‖F.P B F.e‖) :=
+  calc D * ‖sig x e P Φ B‖ ≤ D * (‖P B x‖ * ‖P B e‖) :=
         mul_le_mul_of_nonneg_left (F.norm_sig_le Φ hΦ hcomm B hB) hD
-    _ ≤ D * (Real.sqrt c.ι * (Real.sqrt c.ι * D / M)) := by gcongr
-    _ = D * (Real.sqrt c.ι * Real.sqrt c.ι) * D / M := by ring
-    _ = c.ι * D ^ 2 / M := by rw [Real.mul_self_sqrt hι.le]; ring
+    _ ≤ D * (Real.sqrt ι * (Real.sqrt ι * D / M)) := by gcongr
+    _ = D * (Real.sqrt ι * Real.sqrt ι) * D / M := by ring
+    _ = ι * D ^ 2 / M := by rw [Real.mul_self_sqrt hι.le]; ring
 
-include F in
 /-- Integrability of `|ω|` for `S_k` (from `∫ ω² dS_k = ιD²`). -/
-lemma integrable_abs (hI : I univ = ENNReal.ofReal c.ι) {D : ℝ}
+lemma integrable_abs {ι : ℝ} (hI : I univ = ENNReal.ofReal ι) {D : ℝ}
     (hward : S.withDensity (fun ω => ENNReal.ofReal (ω ^ 2)) = ENNReal.ofReal (D ^ 2) • I) :
     Integrable (fun ω : ℝ => |ω|) S := by
-  haveI := isFiniteMeasure_S F
-  have hlin : ∫⁻ ω, ENNReal.ofReal (ω ^ 2) ∂S = ENNReal.ofReal (D ^ 2) * ENNReal.ofReal c.ι := by
+  haveI := F.isFiniteMeasure_S
+  have hlin : ∫⁻ ω, ENNReal.ofReal (ω ^ 2) ∂S = ENNReal.ofReal (D ^ 2) * ENNReal.ofReal ι := by
     have := ward_apply hward univ MeasurableSet.univ
     rwa [Measure.restrict_univ, hI] at this
   have hint2 : Integrable (fun ω : ℝ => ω ^ 2) S := by
@@ -180,18 +164,18 @@ lemma integrable_abs (hI : I univ = ENNReal.ofReal c.ι) {D : ℝ}
 /-- **The abstract inequality of thm:floor** (proof of thm:floor, in the form described in the module
 docstring): for a contraction `Φ` commuting with all spectral projections,
 `D · |⟨x_k, Φ e_k⟩| ≤ m_1(k)`, given `ω² dS_k = D² dI_k`. -/
-theorem floor_abstract (hI : I univ = ENNReal.ofReal c.ι) {D : ℝ} (hD : 0 ≤ D)
+theorem floor_abstract {ι : ℝ} (hι : 0 < ι) (hI : I univ = ENNReal.ofReal ι) {D : ℝ} (hD : 0 ≤ D)
     (hward : S.withDensity (fun ω => ENNReal.ofReal (ω ^ 2)) = ENNReal.ofReal (D ^ 2) • I)
-    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * F.P B = F.P B * Φ) :
-    D * ‖⟪F.x, Φ F.e⟫_ℂ‖ ≤ m1 S := by
-  haveI := isFiniteMeasure_S F
-  have hint := integrable_abs F hI hward
+    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * P B = P B * Φ) :
+    D * ‖⟪x, Φ e⟫_ℂ‖ ≤ m1 S := by
+  haveI := F.isFiniteMeasure_S
+  have hint := F.integrable_abs hI hward
   obtain ⟨Stot, hStot⟩ : ∃ Stot, Stot = (S univ).toReal := ⟨_, rfl⟩
   have hStot0 : 0 ≤ Stot := hStot ▸ ENNReal.toReal_nonneg
   have hm : Measurable fun ω : ℝ => |ω| := continuous_abs.measurable
   -- the main estimate for every `h > 0` and `n`
   have key : ∀ h : ℝ, 0 < h → ∀ n : ℕ,
-      D * ‖⟪F.x, Φ F.e⟫_ℂ‖ ≤ m1 S + h * Stot + c.ι * D ^ 2 / (((n : ℝ) + 1) * h) := by
+      D * ‖⟪x, Φ e⟫_ℂ‖ ≤ m1 S + h * Stot + ι * D ^ 2 / (((n : ℝ) + 1) * h) := by
     intro h hh n
     let A : ℕ → Set ℝ := fun n => {ω | |ω| < ((n : ℝ) + 1) * h}
     let Bs : ℕ → Set ℝ := fun n => {ω | ((n : ℝ) + 1) * h ≤ |ω| ∧ |ω| < ((n : ℝ) + 2) * h}
@@ -229,7 +213,7 @@ theorem floor_abstract (hI : I univ = ENNReal.ofReal c.ι) {D : ℝ} (hD : 0 ≤
       simp only [A, T, mem_setOf_eq] at h1 h2
       linarith
     -- shells, by induction
-    have hclaim : ∀ n, D * ‖F.sig Φ (A n)‖ ≤ ∫ ω in A n, |ω| ∂S + h * (S (A n)).toReal := by
+    have hclaim : ∀ n, D * ‖sig x e P Φ (A n)‖ ≤ ∫ ω in A n, |ω| ∂S + h * (S (A n)).toReal := by
       intro n
       induction n with
       | zero =>
@@ -250,22 +234,22 @@ theorem floor_abstract (hI : I univ = ENNReal.ofReal c.ι) {D : ℝ} (hD : 0 ≤
             _ ≤ ∫ ω in Bs n, |ω| ∂S :=
                 setIntegral_mono_on (integrable_const _).integrableOn hint.integrableOn (hBs n)
                   (fun ω hω => hω.1)
-        have h3 : D * ‖F.sig Φ (A n) + F.sig Φ (Bs n)‖
-            ≤ D * ‖F.sig Φ (A n)‖ + D * ‖F.sig Φ (Bs n)‖ := by
+        have h3 : D * ‖sig x e P Φ (A n) + sig x e P Φ (Bs n)‖
+            ≤ D * ‖sig x e P Φ (A n)‖ + D * ‖sig x e P Φ (Bs n)‖ := by
           rw [← mul_add]; exact mul_le_mul_of_nonneg_left (norm_add_le _ _) hD
         nlinarith
     -- assemble
-    have hsplit : ⟪F.x, Φ F.e⟫_ℂ = F.sig Φ (A n) + F.sig Φ (T n) := by
+    have hsplit : ⟪x, Φ e⟫_ℂ = sig x e P Φ (A n) + sig x e P Φ (T n) := by
       rw [← F.sig_univ, ← hAT n, F.sig_union Φ (hA n) (hT n) (hATd n)]
-    have htail := F.tail hI hD hward Φ hΦ hcomm (T n) (hT n) (((n : ℝ) + 1) * h)
+    have htail := F.tail hι hI hD hward Φ hΦ hcomm (T n) (hT n) (((n : ℝ) + 1) * h)
       (by positivity) (fun ω hω => hω)
     have hint_le : ∫ ω in A n, |ω| ∂S ≤ m1 S :=
       setIntegral_le_integral hint (ae_of_all _ (fun ω => abs_nonneg ω))
     have hS_le : (S (A n)).toReal ≤ Stot := by
       rw [hStot]; exact ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (subset_univ _))
     have hclaimn := hclaim n
-    have h3 : D * ‖F.sig Φ (A n) + F.sig Φ (T n)‖
-        ≤ D * ‖F.sig Φ (A n)‖ + D * ‖F.sig Φ (T n)‖ := by
+    have h3 : D * ‖sig x e P Φ (A n) + sig x e P Φ (T n)‖
+        ≤ D * ‖sig x e P Φ (A n)‖ + D * ‖sig x e P Φ (T n)‖ := by
       rw [← mul_add]; exact mul_le_mul_of_nonneg_left (norm_add_le _ _) hD
     rw [hsplit]
     have : h * (S (A n)).toReal ≤ h * Stot := mul_le_mul_of_nonneg_left hS_le hh.le
@@ -279,17 +263,30 @@ theorem floor_abstract (hI : I univ = ENNReal.ofReal c.ι) {D : ℝ} (hD : 0 ≤
     have : 0 < Stot + 1 := by linarith
     rw [div_mul_eq_mul_div, div_lt_div_iff₀ (by positivity) (by norm_num)]
     nlinarith
-  have hι := c.ι_pos
-  obtain ⟨n, hn⟩ := exists_nat_gt (2 * c.ι * D ^ 2 / (ε * h))
-  have htl : c.ι * D ^ 2 / (((n : ℝ) + 1) * h) < ε / 2 := by
+  obtain ⟨n, hn⟩ := exists_nat_gt (2 * ι * D ^ 2 / (ε * h))
+  have htl : ι * D ^ 2 / (((n : ℝ) + 1) * h) < ε / 2 := by
     have hn1 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
     rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
-    have : 2 * c.ι * D ^ 2 < ε * h * ((n : ℝ) + 1) := by
+    have : 2 * ι * D ^ 2 < ε * h * ((n : ℝ) + 1) := by
       rw [div_lt_iff₀ (by positivity)] at hn; nlinarith
     nlinarith
   have := key h hh0 n
   linarith
 
-end LFibre
+end Fibre.GenFibreData
 
-end Kpz.LaxChain
+namespace LaxChain.LFibre
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {c : LConsts} {k : ℝ} {I S : Measure ℝ} (F : LFibre c H k I S)
+
+/-- The inequality `D · |⟨x_k, Φ e_k⟩| ≤ m_1(k)` for a fibre of a Lax chain. -/
+theorem floor_abstract (hI : I univ = ENNReal.ofReal c.ι) {D : ℝ} (hD : 0 ≤ D)
+    (hward : S.withDensity (fun ω => ENNReal.ofReal (ω ^ 2)) = ENNReal.ofReal (D ^ 2) • I)
+    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * F.P B = F.P B * Φ) :
+    D * ‖⟪F.x, Φ F.e⟫_ℂ‖ ≤ m1 S :=
+  F.data.floor_abstract c.ι_pos hI hD hward Φ hΦ hcomm
+
+end LaxChain.LFibre
+
+end Kpz

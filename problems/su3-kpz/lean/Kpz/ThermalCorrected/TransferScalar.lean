@@ -41,6 +41,19 @@ theorem register_floor (s : ℕ) : (s:ℝ)/4 ≤ ‖spin s 2‖ := by
   nlinarith [norm_nonneg (spin s 2),Nat.cast_nonneg (α:=ℝ) s]
 
 omit [Nonempty α] in
+/-- An invariant density turns a vector of the total spin into a multiple
+of the register spin. -/
+theorem contract_vector {Y : Cartesian (Mat α)} {X : Cartesian (PairM (SymIdx 2 s) α)}
+    (hs : 0 < s) (hv : Cartesian.Vector (jointAux α s + jointQ s Y) X)
+    (hQ : ∀ i, Commute P (Y i)) :
+    ∃ e : ℂ, ∀ i, contract P (X i) = e • spin s i := by
+  have en (i) (Z : PairM (SymIdx 2 s) α) :
+      contract P ⁅(jointAux α s + jointQ s Y) i,Z⁆ = ⁅spin s i,contract P Z⁆ :=
+    contract_ad P Z (spin s i) (hQ i)
+  obtain ⟨e,he⟩ := spin_vector_scalar hs (map_vector (contract P) en hv)
+  exact ⟨e, fun i => congrFun he i⟩
+
+omit [Nonempty α] in
 theorem scalar_block {Y : Cartesian (Mat α)} {V : (PairM (SymIdx 2 s) α)ˣ}
     (hs : 0 < s) (hc : Conserves V (jointAux α s) (jointQ s Y))
     (hQ : ∀ i, Commute P (Y i)) :
@@ -57,12 +70,7 @@ theorem scalar_block {Y : Cartesian (Mat α)} {V : (PairM (SymIdx 2 s) α)ˣ}
   have em (i) (X : PairM (SymIdx 2 s) α) : pull V ⁅Z i,X⁆ = ⁅Z i,pull V X⁆ := by
     have hi : pull V (Z i) = Z i := congrFun hc i
     rw [pull_bracket,hi]
-  have vb := map_vector (pull V) em va
-  have en (i) (X : PairM (SymIdx 2 s) α) :
-      contract P ⁅Z i,X⁆ = ⁅spin s i,contract P X⁆ :=
-    contract_ad P X (spin s i) (hQ i)
-  obtain ⟨e,he⟩ := spin_vector_scalar hs (map_vector (contract P) en vb)
-  exact ⟨e, fun i => congrFun he i⟩
+  exact contract_vector hs (map_vector (pull V) em va) hQ
 
 theorem scalar_sweep (U : F.Intervals t L K p s) (hb : Disc (budget L K) b)
     (h : F.Tested t r) (hs : 0 < s) (o : ℕ → ℕ) (hl : l ≤ n)

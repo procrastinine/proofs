@@ -44,7 +44,7 @@ theorem integral_multiplier (c : ℕ → ℂ) (N : ℕ) :
 
 namespace GibbsLimit
 
-variable (G : GibbsLimit η β)
+variable {f : Yangian.One d} (G : GibbsLimit η β f)
 
 theorem continuous_momentum_sq (a : Loc d) :
     Continuous (fun k => ‖(G.momentum k).embed a‖^2) := by

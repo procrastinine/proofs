@@ -18,6 +18,15 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 variable (H G A : Matrix ι ι ℂ) (s t : ℝ)
 
+omit H in
+/-- A homomorphism of matrix algebras maps the weight of an energy to the weight of its image. -/
+theorem weight_hom {κ : Type*} [Fintype κ] [DecidableEq κ] (φ : Matrix ι ι ℂ →ₐ[ℂ] Matrix κ κ ℂ) (H : Matrix ι ι ℂ) (β : ℝ) :
+    weight (φ H) β = φ (weight H β) := by
+  have h := NormedSpace.map_exp_of_mem_ball (𝕂 := ℂ) φ φ.toLinearMap.continuous_of_finiteDimensional
+    (β • (-H)) ((NormedSpace.expSeries_radius_eq_top ℂ (Matrix ι ι ℂ)).symm ▸ edist_lt_top _ _)
+  rw [← Complex.coe_smul, map_smul, map_neg, Complex.coe_smul, Complex.coe_smul] at h
+  exact h.symm
+
 theorem norm_weight [Nonempty ι] : ‖weight H t‖ ≤ Real.exp (|t| * ‖H‖) := by
   unfold weight
   refine (Kpz.Experiment.norm_exp_le _).trans ?_

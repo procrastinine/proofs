@@ -69,40 +69,40 @@ variable (h : P.Labels root z)
 
 include hr hq hb hs hc hc' hd hd' ha he
 
-theorem drift_mass (i : Fin (Sec.k+1)) :
+theorem drift_mass (u : ℝ) (i : Fin (Sec.k+1)) :
     dim (A:=A) Sec i *
-        (s^3 * drift (chain (A:=A) Sec (spectralGate h 0)) e i) +
-      4*s^3*S.V.cT*overlapMass Q g Sec i ≤
+        (s^3 * drift (chain (A:=A) Sec (spectralGate h u)) e i) +
+      4*angle s u^2*s^3*S.V.cT*overlapMass Q g Sec i ≤
         dim (A:=A) Sec i * (driftConstant S C L₀ D * e i) := by
   have ht := sum_le_sum (s:=univ) (fun t _ =>
     drift_opposite h hc' hc hr.edge hr.positive hr.gradient hr.size hq.range hq.outer hq.slope
-      hd hd' hb hs ha he i (Sec.P i (unit t)) (Sec.P_idem i _))
+      hd hd' u hb hs ha he i (Sec.P i (unit t)) (Sec.P_idem i _))
   rw [sum_add_distrib,← Finset.mul_sum,← Finset.sum_mul,← Finset.mul_sum,
     ← Finset.mul_sum,← Finset.mul_sum,frame_mass Sec i] at ht
   unfold overlapMass
   linarith only [ht]
 
-theorem drift_basic (i : Fin (Sec.k+1)) :
-    drift (chain (A:=A) Sec (spectralGate h 0)) e i * s^3 ≤
+theorem drift_basic (u : ℝ) (i : Fin (Sec.k+1)) :
+    drift (chain (A:=A) Sec (spectralGate h u)) e i * s^3 ≤
       driftConstant S C L₀ D * e i := by
-  have ht := drift_mass h hr hq hb hs hc hc' hd hd' ha he i
+  have ht := drift_mass h hr hq hb hs hc hc' hd hd' ha he u i
   have hv := S.cV_pos
   have hs' : 0 ≤ s := by linarith
   have ho : 0 ≤ overlapMass Q g Sec i := sum_nonneg fun _ _ => sq_nonneg _
   rw [mul_comm]
   exact le_of_mul_le_mul_left ((le_add_of_nonneg_right
-    (by positivity : 0 ≤ 4*s^3*S.V.cT*overlapMass Q g Sec i)).trans ht)
+    (by positivity : 0 ≤ 4*angle s u^2*s^3*S.V.cT*overlapMass Q g Sec i)).trans ht)
     (dim_pos (A:=A) Sec i)
 
-theorem drift_penalty (G : GradingRoots Γ δ β ω ρ ρ₀ S.𝔤.Cadj)
+theorem drift_penalty (u : ℝ) (G : GradingRoots Γ δ β ω ρ ρ₀ S.𝔤.Cadj)
     (T : LeviBranch A B x s Γ δ ω ρ₀ R) (hω : x ⬝ᵥ x = ω ⬝ᵥ ω)
     (hl : WeightLine A s x H) (hw : B.act x*B.act x*B.act x=B.act x)
     (hA : N*A.cT = rootCasimir ρ (s • ω)) (i : Fin (Sec.k+1)) :
-    leviRank Γ * s^3 * drift (chain (A:=A) Sec (spectralGate h 0)) e i ≤
-      leviRank Γ * driftConstant S C L₀ D * e i +
-        s^2 * S.V.cT * overlapCost S (leviRank Γ) (leviCost Γ δ ρ₀ S.𝔤.Cadj) D (2*(ρ ⬝ᵥ ω)) -
-        s * S.V.cT * meanDegree A s x (e i)^2 := by
-  have ht := drift_mass h hr hq hb hs hc hc' hd hd' ha he i
+    leviRank Γ * s^3 * drift (chain (A:=A) Sec (spectralGate h u)) e i ≤
+      leviRank Γ * driftConstant S C L₀ D * e i + angle s u^2 *
+        (s^2 * S.V.cT * overlapCost S (leviRank Γ) (leviCost Γ δ ρ₀ S.𝔤.Cadj) D (2*(ρ ⬝ᵥ ω)) -
+          s * S.V.cT * meanDegree A s x (e i)^2) := by
+  have ht := drift_mass h hr hq hb hs hc hc' hd hd' ha he u i
   have hu : N*A.cT-s^2*(x ⬝ᵥ x) ≤ 2*(ρ ⬝ᵥ ω)*s := by
     rw [hA,hω,rootCasimir_scale]; exact le_of_eq (by ring)
   have hv := opposite_bound (leviRank_pos Γ).le (levi_lower G T hb hw hA hω hs)
@@ -110,7 +110,8 @@ theorem drift_penalty (G : GradingRoots Γ δ β ω ρ ρ₀ S.𝔤.Cadj)
     hq.range hq.slope hd hd' ha hu he i
   have hs' : 0 ≤ s := by linarith
   have h₁ := mul_le_mul_of_nonneg_left ht (leviRank_pos Γ).le
-  have h₂ := mul_le_mul_of_nonneg_left hv (mul_nonneg hs' S.cV_pos.le)
+  have h₂ := mul_le_mul_of_nonneg_left hv
+    (mul_nonneg (sq_nonneg (angle s u)) (mul_nonneg hs' S.cV_pos.le))
   apply le_of_mul_le_mul_left _ (dim_pos (A:=A) Sec i)
   linarith only [h₁,h₂]
 

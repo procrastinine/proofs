@@ -102,6 +102,6 @@ theorem rectangular_time (hS : IsDefiningSU S) (hP : S.h = swapM)
     Commute (rectangularRows S hS i u) (U t) := by
   have h := realGate_sutherland (exteriorRectangle (row_height i) (i.2+1))
     hS hP (row_height i) (Nat.succ_pos _) u
-  exact ContinuousLinearMap.ext ((Gate.Trow_U _ _ h t))
+  exact ContinuousLinearMap.ext ((Gate.Trow_U _ _ h.telescopes t))
 
 end Kpz.Profile.Cut

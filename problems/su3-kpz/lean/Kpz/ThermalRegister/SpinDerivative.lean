@@ -5,6 +5,7 @@ import Kpz.ThermalRegister.SpinPolynomial
 
 Both errors in this comparison, the reordering of generators and
 the spectral approximation, are controlled after one commutator.
+The model at a real rapidity combines the interaction and its square.
 The constants below are independent of the register width.
 -/
 
@@ -61,14 +62,26 @@ lemma order_estimate (A : Rep S.𝔤 α) (Y : Matrix α α ℂ) (hy : A.cas Y = 
 def squareDerivative (A : Rep S.𝔤 α) (B : Rep S.𝔤 (Fin N)) (Y : Matrix α α ℂ) :=
   adM (pairX A B * pairX A B) (auxHom α _ Y)
 
-lemma derivative_decomposition (hb : IsAdjoint B) (R : Gate α d) (s : ℝ) (b : Fin N)
+/-- The derivative of the quadratic approximation. At zero rapidity it is twice the
+derivative of the square. -/
+def angleDerivative (A : Rep S.𝔤 α) (B : Rep S.𝔤 (Fin N)) (s u : ℝ) (Y : Matrix α α ℂ) :=
+  ((2*angle s u:ℝ):ℂ) • squareDerivative A B Y -
+    (((4*u*angle s u:ℝ):ℂ)*Complex.I) • adM (pairX A B) (auxHom α _ Y)
+
+omit [Nonempty α] [NeZero d] in
+lemma expand_angle (a z : ℂ) (F G : PairM α (Fin N)) (b : Fin N) :
+    expand S (a • F - z • G) b = a • expand S F b - z • expand S G b := by
+  simp only [expand,blkM_sub,blkM_smul,sub_kron,smul_kronecker,sum_sub_distrib,Finset.smul_sum]
+
+lemma derivative_decomposition (hb : IsAdjoint B) (R : Gate α d) (s u : ℝ) (b : Fin N)
     (Y : Matrix α α ℂ) :
-    ((s^2:ℝ):ℂ) • change R S.V Y b + (2:ℂ) • expand S (squareDerivative A B Y) b =
-      adM (remainder A R s b) (auxHom α _ Y) -
-        (2:ℂ) • adM (orderError A b) (auxHom α _ Y) := by
+    ((s^2:ℝ):ℂ) • change R S.V Y b + expand S (angleDerivative A B s u Y) b =
+      adM (remainder A R s u b) (auxHom α _ Y) -
+        ((2*angle s u:ℝ):ℂ) • adM (orderError A b) (auxHom α _ Y) := by
   have ht : adM (siteR S.V b) (auxHom α _ Y) = 0 :=
     sub_eq_zero.mpr (aux_site_comm _ _).symm
-  rw [remainder,physical_polynomial hb,squareDerivative,← expand_ad,change]
+  rw [remainder,physical_polynomial hb,physical_linear hb,angleDerivative,expand_angle,
+    squareDerivative,← expand_ad,← expand_ad,change]
   simp only [ad_apply,add_mul,mul_add,sub_mul,mul_sub,smul_mul_assoc,mul_smul_comm,
     smul_add,smul_sub] at ht ⊢
   rw [sub_eq_zero.mp ht]
@@ -91,17 +104,22 @@ variable {I : Type} [Fintype I] {P : PairSpectrum A S.V I}
 
 include hs hc hgap hr hsep hcard
 
-theorem derivative_comparison (hb : IsAdjoint B) (Y : Matrix α α ℂ)
+theorem derivative_comparison (hs₀ : 0 < s) (u : ℝ) (hb : IsAdjoint B) (Y : Matrix α α ℂ)
     (hy : A.cas Y = (c:ℂ) • Y) (h₀ : 0 ≤ c) :
-    ∑ b, hn (((s^2:ℝ):ℂ) • change (spectralGate h 0) S.V Y b +
-        (2:ℂ) • expand S (squareDerivative A B Y) b)^2 ≤
+    ∑ b, hn (((s^2:ℝ):ℂ) • change (spectralGate h u) S.V Y b +
+        expand S (angleDerivative A B s u Y) b)^2 ≤
       derivativeCost S C L * (c*(d*hn Y^2)) := by
   rw [derivativeCost,Finset.sum_mul]
   refine sum_le_sum fun b _ => ?_
   rw [derivative_decomposition hb]
   apply (hn_sub _ _).trans
-  rw [hn_smul,mul_pow,show ‖(2:ℂ)‖^2=4 by norm_num]
-  have he := residual_derivative h hs hc hgap hr hsep Y b
+  have ha : ‖((2*angle s u:ℝ):ℂ)‖^2 ≤ 4 := by
+    rw [Complex.norm_real,Real.norm_eq_abs,sq_abs]
+    nlinarith [angle_nonneg s u,angle_le_one s u]
+  rw [hn_smul,mul_pow]
+  have ha' := mul_le_mul_of_nonneg_right ha
+    (sq_nonneg (hn (adM (orderError A b) (auxHom α (Fin d) Y))))
+  have he := residual_derivative h u hs₀ hs hc hgap hr hsep Y b
   rw [pair_gradient A Y hy] at he
   have hv := S.cV_pos
   have ho := order_estimate A Y hy b

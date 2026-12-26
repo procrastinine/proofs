@@ -5,8 +5,9 @@ import Kpz.ThermalRegister.PairRigidity
 # Uniqueness of a normalized spectral channel
 
 Continue the order relation from the real axis along a straight
-segment. The segment from zero to a point off the imaginary axis
-avoids all poles and zeros. A single nonzero vector fixes the scalar.
+segment. The segment from zero to a point off the imaginary axis, or to
+a point of the closed strip, avoids all poles and zeros. A single nonzero
+vector fixes the scalar.
 -/
 
 noncomputable section
@@ -25,17 +26,22 @@ variable {N : ℕ} {G : LieAlg N}
     {P : PairSpectrum A B J} {C : Coordinates J I}
     {z : ℂ}
 
-lemma along_regular (hz : z.re ≠ 0) {w : ℂ} (hw : w ∈ segment ℝ (0:ℂ) z) :
+lemma along_regular (hz : RegularPoint z) {w : ℂ} (hw : w ∈ segment ℝ (0:ℂ) z) :
     RegularPoint w := by
-  obtain ⟨a,b,_,_,_,rfl⟩ := hw
+  obtain ⟨a,b,ha,hb₀,hab,rfl⟩ := hw
   rw [smul_zero,zero_add]
-  by_cases hb : b = 0
+  rcases hz with hz|hz
+  · by_cases hb : b = 0
+    · right
+      rw [hb,zero_smul]
+      norm_num [Strip.inside]
+    left
+    rw [Complex.smul_re,smul_eq_mul]
+    exact mul_ne_zero hb hz
   · right
-    rw [hb,zero_smul]
-    norm_num [Strip.inside]
-  left
-  rw [Complex.smul_re,smul_eq_mul]
-  exact mul_ne_zero hb hz
+    change |(b • z).im| ≤ 1/2
+    rw [Complex.smul_im,smul_eq_mul,abs_mul,abs_of_nonneg hb₀]
+    exact (mul_le_of_le_one_left (abs_nonneg _) (by linarith)).trans hz
 
 lemma regular_analytic (P : PairSpectrum A B J) (hp : Phases C)
     (hz : RegularPoint z) : AnalyticAt ℂ (spectralGate P C) z := by
@@ -43,7 +49,8 @@ lemma regular_analytic (P : PairSpectrum A B J) (hp : Phases C)
   apply Finset.analyticAt_fun_sum
   exact fun j _ => (hp.regular hz j).2.smul analyticAt_const
 
-theorem spectral_exchange (h : C.Matches P) (hp : Phases C) (hz : z.re ≠ 0) :
+/-- The order relation at every regular rapidity. -/
+theorem spectral_exchange (h : C.Matches P) (hp : Phases C) (hz : RegularPoint z) :
     Intertwines A B z (spectralGate P C z) := by
   refine ⟨P.op_inv _,fun x => ?_⟩
   let S := segment ℝ (0:ℂ) z
@@ -65,7 +72,7 @@ theorem normalized_line [Nonempty α] [Nonempty β] (h : C.Matches P) (hp : Phas
     {v : α × β → ℂ} (hv : v ≠ 0) {c : ℂ}
     (ht : spectralGate P C z *ᵥ v = v) (he : W *ᵥ v = c • v) :
     W = c • spectralGate P C z := by
-  obtain ⟨w,rfl⟩ := (spectral_exchange h hp hz).unique hw hz (hp.unit P (Or.inl hz))
+  obtain ⟨w,rfl⟩ := (spectral_exchange h hp (Or.inl hz)).unique hw hz (hp.unit P (Or.inl hz))
   rw [Matrix.smul_mulVec,ht] at he
   rw [smul_left_injective ℂ hv he]
 

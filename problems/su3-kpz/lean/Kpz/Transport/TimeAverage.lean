@@ -46,6 +46,32 @@ private lemma rate_integrable (μ : Measure ℝ) [IsFiniteMeasure μ] (ω : ℝ)
     (ae_of_all _ fun t => by simpa only [Real.norm_eq_abs, abs_of_nonneg (rate_nonneg t ω)]
                               using rate_le_one t ω)
 
+/-- In the ballistic scaling only the zero-frequency atom survives. -/
+theorem ballistic_limit (μ : Measure ℝ) [IsFiniteMeasure μ] :
+    Tendsto (fun t : ℝ => (∫ ω, kernT t ω ∂μ) / t ^ 2) atTop (𝓝 (μ.real {0})) := by
+  have h : Tendsto (fun t => ∫ ω, rate t ω ∂μ) atTop
+      (𝓝 (∫ ω, ({0} : Set ℝ).indicator (fun _ => (1 : ℝ)) ω ∂μ)) := by
+    refine tendsto_integral_filter_of_dominated_convergence (fun _ => (1 : ℝ))
+      (.of_forall fun t => (rate_measurable.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable)
+      (.of_forall fun t => .of_forall fun ω => ?_) (integrable_const _) (.of_forall fun ω => ?_)
+    · rw [Real.norm_eq_abs, abs_of_nonneg (rate_nonneg t ω)]
+      exact rate_le_one t ω
+    by_cases hw : ω = 0
+    · subst ω
+      rw [indicator_of_mem (mem_singleton 0)]
+      refine tendsto_const_nhds.congr' ?_
+      filter_upwards [eventually_gt_atTop (0 : ℝ)] with t ht
+      simp [rate, kernT, ht.ne']
+    rw [indicator_of_notMem (show ω ∉ ({0} : Set ℝ) from hw)]
+    refine squeeze_zero (fun t => rate_nonneg t ω) (fun t => ?_)
+      (show Tendsto (fun t : ℝ => (4 / ω ^ 2) / t ^ 2) atTop (𝓝 0) from
+        tendsto_const_nhds.div_atTop (tendsto_pow_atTop (by decide)))
+    simp only [rate, kernT, ite_eq_right hw]
+    exact div_le_div_of_nonneg_right (div_le_div_of_nonneg_right
+      (by linarith [Real.neg_one_le_cos (ω * t)]) (sq_nonneg ω)) (sq_nonneg t)
+  simpa only [rate, integral_div, integral_indicator (measurableSet_singleton (0 : ℝ)),
+    setIntegral_const, smul_eq_mul, mul_one] using h
+
 private lemma rate_lower {t ω : ℝ} (ht : 0 < t) (hw : |ω*t| ≤ 1) : 11/12 ≤ rate t ω := by
   unfold rate
   rw [le_div_iff₀ (sq_pos_of_pos ht)]
@@ -74,29 +100,34 @@ private lemma clipped_time {T : ℝ} (hT : 0 < T) (ω : ℝ) :
     (setIntegral_mono_set (rate_integrable _ _) (ae_of_all _ fun t => rate_nonneg t ω)
       (ae_of_all _ fun _ ht => ⟨ht.1, ht.2.trans hmT⟩))
 
-variable {c : Consts} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
-/-- The compact-time kernel dominates the clipped current inverse frequency. -/
-theorem time_average_clipped (X : ChainZero c H) {T : ℝ} (hT : 0 < T) :
-    11 / 12 * clippedCurrent (X.I 0) T⁻¹ ≤ ∫ t in Ioc 0 T, X2 X.toChain t / t^2 := by
-  let μ := X.I 0
+/-- The compact-time kernel dominates the clipped inverse frequency, for every finite measure. -/
+theorem kernel_average (μ : Measure ℝ) [IsFiniteMeasure μ] {T : ℝ} (hT : 0 < T) :
+    11 / 12 * clippedCurrent μ T⁻¹ ≤ ∫ t in Ioc 0 T, (∫ ω, kernT t ω ∂μ) / t^2 := by
   let ν := volume.restrict (Ioc 0 T)
-  letI : IsFiniteMeasure μ := ⟨by dsimp [μ]; rw [X.I_univ 0]; simp⟩
   have hi : Integrable (Function.uncurry rate) (ν.prod μ) :=
     (integrable_const 1).mono' rate_measurable.aestronglyMeasurable
       (ae_of_all _ fun p => by simpa only [Function.uncurry_apply_pair, Function.uncurry, Real.norm_eq_abs, abs_of_nonneg (rate_nonneg p.1 p.2)]
                                 using rate_le_one p.1 p.2)
-  have e : (∫ t in Ioc 0 T, X2 X.toChain t / t^2) = ∫ ω, (∫ t in Ioc 0 T, rate t ω) ∂μ := by
+  have e : (∫ t in Ioc 0 T, (∫ ω, kernT t ω ∂μ) / t^2) = ∫ ω, (∫ t in Ioc 0 T, rate t ω) ∂μ := by
     calc _ = ∫ t, ∫ ω, rate t ω ∂μ ∂ν := by
           apply setIntegral_congr_fun measurableSet_Ioc
           intro t ht
-          change X2 X.toChain t / t ^ 2 = ∫ ω, kernT t ω / t ^ 2 ∂μ
-          rw [integral_div, show X2 X.toChain t = _ from X.X2_formula t ht.1.le]
+          change (∫ ω, kernT t ω ∂μ) / t ^ 2 = ∫ ω, kernT t ω / t ^ 2 ∂μ
+          rw [integral_div]
       _ = _ := integral_integral_swap hi
   rw [e]
   calc _ = ∫ ω, (11 / 12) * clippedInv T⁻¹ ω ∂μ := (integral_const_mul _ _).symm
     _ ≤ _ := integral_mono ((integrable_clippedInv μ (inv_pos.mpr hT)).const_mul _)
       hi.integral_prod_right (clipped_time hT)
+
+variable {c : Consts} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+theorem time_average_clipped (X : ChainZero c H) {T : ℝ} (hT : 0 < T) :
+    11 / 12 * clippedCurrent (X.I 0) T⁻¹ ≤ ∫ t in Ioc 0 T, X2 X.toChain t / t^2 := by
+  letI : IsFiniteMeasure (X.I 0) := ⟨by rw [X.I_univ 0]; simp⟩
+  refine (kernel_average (X.I 0) hT).trans_eq (setIntegral_congr_fun measurableSet_Ioc ?_)
+  intro t ht
+  simp only [show X2 X.toChain t = _ from X.X2_formula t ht.1.le]
 
 /-- kz:thm:const(ii), at every T ≥ 1. -/
 theorem time_average_lower (X : ChainZero c H) {T : ℝ} (hT1 : 1 ≤ T) :

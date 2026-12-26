@@ -30,7 +30,6 @@ variable {β γ δ : Type} [Fintype β] [DecidableEq β]
 open Kpz.Yangian.Mixed
 open PowerSeries (coeff)
 
-open ShortRoot
 
 open Kpz.Lax Kpz.Profile.Cut Kpz.Rows.Finite
 
@@ -38,7 +37,7 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+variable {T : RowFamily V h} {u : ℝ}
     {A B D : List (Slot T α)} {i j r : Slot T α}
 
 variable [NeZero d]
@@ -62,7 +61,7 @@ def contacts (m t : ℕ) (A : List (Slot T α)) :=
 def walk (m t : ℕ) (A : List (Slot T α)) :=
   W.contacts m t A * W.shift m t α
 
-abbrev raise (T : Ladder V h) (t : ℕ) (X : PairM α γ) :=
+abbrev raise (T : RowFamily V h) (t : ℕ) (X : PairM α γ) :=
   Mixed.left α (T.Carrier t) γ X
 
 lemma contacts_prod : W.contacts m t A = (A.map (W.touch m t)).prod := by

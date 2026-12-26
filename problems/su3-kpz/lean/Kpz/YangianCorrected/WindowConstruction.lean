@@ -46,11 +46,12 @@ theorem Consistent.step (h : Consistent U d ε) (hε : 0 ≤ ε)
   · rw [max_eq_left (by omega : n-d ≤ l),sub_self,norm_zero]
     exact hε
 
-theorem Consistent.approx (h : Consistent U d ε) (hε : 0 ≤ ε)
-    (hl : l ≤ n) (hn : n ≤ l+2*d+1) :
+/-- The rows with a bounded memory are close to the interval matrices if this is true for all steps. -/
+theorem truncate_approx (h : ∀ l, U l l = 1) (hl : l ≤ n)
+    (hs : ∀ j, l ≤ j → j < n → ‖(truncate U d l j : A) - quotient U l j‖ ≤ ε) :
     ‖(row (truncate U d) l n : A) - U l n‖ ≤ ((n-l:ℕ):ℝ) * ε := by
   induction n,hl using Nat.le_induction with
-  | base => simp [Window.row,product_empty _ le_rfl,h.empty]
+  | base => simp [Window.row,product_empty _ le_rfl,h]
   | succ n hl ih =>
     let W := truncate U d
     have he : (U l (n+1) : A) = (quotient U l n : A) * U l n := by
@@ -61,7 +62,12 @@ theorem Consistent.approx (h : Consistent U d ε) (hε : 0 ≤ ε)
       ((W l n:A) * Window.row W l n) ((W l n:A) * U l n) ((quotient U l n:A) * U l n)
     rw [← mul_sub,← sub_mul,CStarRing.norm_coe_unitary_mul,
       CStarRing.norm_mul_coe_unitary] at hb
-    exact hb.trans (add_le_add (ih (by omega)) (h.step hε hl (by omega)))
+    exact hb.trans (add_le_add (ih fun j hj hj' => hs j hj (by omega)) (hs n hl (Nat.lt_succ_self n)))
+
+theorem Consistent.approx (h : Consistent U d ε) (hε : 0 ≤ ε)
+    (hl : l ≤ n) (hn : n ≤ l+2*d+1) :
+    ‖(row (truncate U d) l n : A) - U l n‖ ≤ ((n-l:ℕ):ℝ) * ε :=
+  truncate_approx h.empty hl fun _ hj hj' => h.step hε hj (by omega)
 
 theorem Consistent.short (h : Consistent U d ε) (hε : 0 ≤ ε)
     (hl : l ≤ n) (hn : n ≤ l+2*d+1) :

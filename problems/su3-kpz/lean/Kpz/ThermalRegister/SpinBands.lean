@@ -80,6 +80,24 @@ lemma square_energy (Y : PairM α β) :
   rw [← sum_blocks P]
   simp only [square_block,hn_smul,Complex.norm_real,Real.norm_eq_abs,mul_pow,sq_abs]
 
+/-- The interaction and its square contribute independently to the energy when their
+coefficients differ by a factor `i`. -/
+lemma mixed_energy (P : PairSpectrum A B I) (a b : ℝ) (Y : PairM α β) :
+    hn ((a:ℂ) • adM (pairX A B * pairX A B) Y - ((b:ℂ)*Complex.I) • adM (pairX A B) Y)^2 =
+      a^2 * hn (adM (pairX A B * pairX A B) Y)^2 + b^2 * hn (adM (pairX A B) Y)^2 := by
+  rw [square_energy P,x_energy P,← sum_blocks P]
+  simp only [Finset.mul_sum,← sum_add_distrib]
+  refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+  have hc : ‖(a:ℂ)*(((P.x i)^2-(P.x j)^2:ℝ):ℂ) - (b:ℂ)*Complex.I*((P.x i-P.x j:ℝ):ℂ)‖^2 =
+      a^2*((P.x i)^2-(P.x j)^2)^2 + b^2*(P.x i-P.x j)^2 := by
+    rw [← Complex.normSq_eq_norm_sq,Complex.normSq_apply]
+    simp only [← Complex.ofReal_mul,Complex.sub_re,Complex.sub_im,Complex.mul_re,Complex.mul_im,
+      Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im]
+    ring
+  rw [mul_sub,sub_mul,mul_smul_comm,mul_smul_comm,smul_mul_assoc,smul_mul_assoc,square_block,
+    x_block,smul_smul,smul_smul,← sub_smul,hn_smul,mul_pow,hc]
+  ring
+
 variable {s D : ℝ} (g : I → ℤ)
   (h₀ : ∀ i, -1 ≤ g i ∧ g i ≤ 1)
   (h₁ : ∀ i j, g i = g j → g i ≠ 0 → P.x i = P.x j)

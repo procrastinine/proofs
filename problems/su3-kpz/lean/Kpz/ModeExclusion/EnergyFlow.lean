@@ -89,7 +89,7 @@ theorem hasDerivAt_scalar (hP : S.h = swapM) (u : ℝ) (x : ℤ) (t : ℝ) :
   change HasDerivAt (fun r => G.Trow ((swapBond d).U r (energy d x)) - (swapBond d).U r (energy d x))
     (G.Trow ((swapBond d).U t (eFlux d x - eFlux d (x+1))) -
       (swapBond d).U t (eFlux d x - eFlux d (x+1))) t at h
-  have hs := G.Trow_U (swapBond d) (realGate_sutherland R hS hP ha.le ha₁ u)
+  have hs := G.Trow_U (swapBond d) (realGate_sutherland R hS hP ha.le ha₁ u).telescopes
   have e : G.Trow (energy d x) - energy d x = (2:ℂ) • (V x - V (x+1)) :=
     scalar_gradient hS R ha₁ ha hP u x
   simp only [hs,←map_sub,e] at h

@@ -98,6 +98,29 @@ namespace Gate
 variable {α : Type} [Fintype α] [DecidableEq α] [Nonempty α] {d : ℕ} [NeZero d] {G : Gate α d}
   {Q : Matrix α α ℂ} {q : Matrix (Fin d) (Fin d) ℂ} {lam : ℂ}
 
+/-- `⟨e, T 𝖲^m e⟩ = δ_{m0} + χ^{-1}(⟨q_0, b_{m-1}⟩ - ⟨q_0, b_m⟩)` (lem:charge-row (i) and
+`⟨q_0, q_m⟩ = χδ_{m0}`). -/
+theorem inner_ev_Trow_Sh_ev_of_comm
+    (hC : Commute G.R (auxHom α (Fin d) Q + siteHom α (Fin d) q)) (hqH : qᴴ = q) (hq0 : q ≠ 0)
+    (hq : trace q = 0) (m : ℤ) :
+    ⟪ev q, G.Trow (Sh m (ev q))⟫_ℂ = (if m = 0 then 1 else 0)
+      + ((chi q : ℝ) : ℂ)⁻¹ * (⟪qv q 0, G.bn Q (m - 1)⟫_ℂ - ⟪qv q 0, G.bn Q m⟫_ℂ) := by
+  have hchi := chi_pos hqH hq0
+  unfold ev
+  rw [map_smul, Sh_qv, zero_add, map_smul, G.Trow_qv_of_comm hC, inner_smul_left,
+    inner_smul_right, inner_sub_right, inner_add_right, inner_qv_qv hqH hq, conj_inv_sqrt]
+  have hsq : ((Real.sqrt (chi q) : ℝ) : ℂ) * ((Real.sqrt (chi q) : ℝ) : ℂ) = ((chi q : ℝ) : ℂ) := by
+    rw [← Complex.ofReal_mul, Real.mul_self_sqrt hchi.le]
+  have hc0 : ((chi q : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hchi.ne'
+  rw [← mul_assoc, ← mul_inv, hsq]
+  by_cases hm : m = 0
+  · subst hm
+    simp only [if_true]
+    field_simp
+    ring
+  · rw [if_neg (Ne.symm hm), if_neg hm]
+    ring
+
 /-- `⟨e, T 𝖲^m e⟩ = δ_{m0} + χ^{-1}A_1(o_{m-1} - o_m)` (lem:charge-row (i), (ii), and
 `⟨q_0, q_m⟩ = χδ_{m0}`), `A_1 = d^{-1}Tr(q^* 𝒯_b(Q))`. -/
 theorem inner_ev_Trow_Sh_ev (hC : G.ChargeGate Q q lam) (hqH : qᴴ = q) (hq0 : q ≠ 0)
@@ -105,23 +128,9 @@ theorem inner_ev_Trow_Sh_ev (hC : G.ChargeGate Q q lam) (hqH : qᴴ = q) (hq0 : 
     ⟪ev q, G.Trow (Sh m (ev q))⟫_ℂ = (if m = 0 then 1 else 0)
       + ((chi q : ℝ) : ℂ)⁻¹ * (((d : ℂ) ^ 1)⁻¹ * trace ((loc (0 : Fin 1) q)ᴴ * G.Tb Q 1))
         * (ovQ lam (m - 1) - ovQ lam m) := by
-  have hchi := chi_pos hqH hq0
-  unfold ev
-  rw [map_smul, Sh_qv, zero_add, map_smul, G.Trow_qv hC, inner_smul_left, inner_smul_right,
-    inner_sub_right, inner_add_right, inner_qv_qv hqH hq, G.inner_qv_bn hC hq,
-    G.inner_qv_bn hC hq, conj_inv_sqrt]
-  have hsq : ((Real.sqrt (chi q) : ℝ) : ℂ) * ((Real.sqrt (chi q) : ℝ) : ℂ) = ((chi q : ℝ) : ℂ) := by
-    rw [← Complex.ofReal_mul, Real.mul_self_sqrt hchi.le]
-  have hc0 : ((chi q : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hchi.ne'
-  rw [← mul_assoc, ← mul_inv, hsq]
+  rw [inner_ev_Trow_Sh_ev_of_comm hC.comm hqH hq0 hq, G.inner_qv_bn hC hq, G.inner_qv_bn hC hq]
   unfold ovQ
-  by_cases hm : m = 0
-  · subst hm
-    simp only [if_true, show ¬ ((0 : ℤ) ≤ 0 - 1) by norm_num, if_false, le_refl]
-    field_simp
-    ring
-  · rw [if_neg (Ne.symm hm), if_neg hm]
-    split_ifs <;> ring
+  split_ifs <;> ring
 
 /-- **`⟨e_k, T(k) e_k⟩ = 1 + χ^{-1}A_1 (z-1)/(1-λz)`**, `z = e^{-ik}` (proof of prop:window),
 for a gate with `ChargeGate` and `|λ| < 1`, at every `k`. -/

@@ -1427,6 +1427,32 @@ theorem tendsto_r16 : Tendsto r16 atTop atTop := by
   have h2 : (r16 M + 1) ^ 16 ≤ b ^ 16 := Nat.pow_le_pow_left h 16
   exact absurd (lt_of_lt_of_le h1 (h2.trans hM)) (lt_irrefl M)
 
+/-- The error bound of `chf_err_le` tends to zero. -/
+theorem tendsto_chf_err (a C : ℝ) :
+    Tendsto (fun m : ℕ => a * √(5 / m) + 2 * ((m : ℝ) + 1) ^ 16 / 4 ^ m + C / m) atTop (𝓝 0) := by
+  have h1 : Tendsto (fun m : ℕ => a * √(5 / m)) atTop (𝓝 0) := by
+    have : Tendsto (fun m : ℕ => √(5 / (m : ℝ))) atTop (𝓝 0) := by
+      have := (Real.continuous_sqrt.tendsto 0).comp
+        (tendsto_const_div_atTop_nhds_zero_nat (5 : ℝ))
+      rwa [Real.sqrt_zero] at this
+    have := this.const_mul a
+    rwa [mul_zero] at this
+  have h2 : Tendsto (fun m : ℕ => 2 * ((m : ℝ) + 1) ^ 16 / 4 ^ m) atTop (𝓝 0) := by
+    have := ((tendsto_pow_const_div_const_pow_of_one_lt 16 (show (1 : ℝ) < 4 by norm_num)).comp
+      (tendsto_add_atTop_nat 1)).const_mul 8
+    simp only [mul_zero] at this
+    refine this.congr fun m => ?_
+    rw [Function.comp_apply]
+    push_cast
+    rw [pow_succ (4 : ℝ) m]
+    field_simp
+    ring
+  have h3 : Tendsto (fun m : ℕ => C / (m : ℝ)) atTop (𝓝 0) :=
+    tendsto_const_div_atTop_nhds_zero_nat C
+  have := (h1.add h2).add h3
+  rw [add_zero, add_zero] at this
+  exact this
+
 /-- **lem:markov-clt**, characteristic functions: `E exp(i t S_M / √(χ M / v)) → e^{-t²/2}`. -/
 theorem tendsto_chf (hd : 3 ≤ d) (hq : ∑ a, q a = 0) (hχ : 0 < chi q) (t : ℝ) :
     Tendsto (fun M : ℕ => cE M (fun c =>
@@ -1434,30 +1460,7 @@ theorem tendsto_chf (hd : 3 ≤ d) (hq : ∑ a, q a = 0) (hχ : 0 < chi q) (t : 
       atTop (𝓝 ((Real.exp (-(t ^ 2 / 2)) : ℝ) : ℂ)) := by
   set A := |t| * √(vel d / chi q) * qn q with hA
   set C := 8 / 9 * A ^ 3 + t ^ 4 / 2 + 3 * t ^ 2 with hC
-  set E : ℕ → ℝ := fun m => |t| * √(5 / m) + 2 * ((m : ℝ) + 1) ^ 16 / 4 ^ m + C / m with hE
-  have hE0 : Tendsto E atTop (𝓝 0) := by
-    have h1 : Tendsto (fun m : ℕ => |t| * √(5 / m)) atTop (𝓝 0) := by
-      have : Tendsto (fun m : ℕ => √(5 / (m : ℝ))) atTop (𝓝 0) := by
-        have := (Real.continuous_sqrt.tendsto 0).comp
-          (tendsto_const_div_atTop_nhds_zero_nat (5 : ℝ))
-        rwa [Real.sqrt_zero] at this
-      have := this.const_mul |t|
-      rwa [mul_zero] at this
-    have h2 : Tendsto (fun m : ℕ => 2 * ((m : ℝ) + 1) ^ 16 / 4 ^ m) atTop (𝓝 0) := by
-      have := ((tendsto_pow_const_div_const_pow_of_one_lt 16 (show (1 : ℝ) < 4 by norm_num)).comp
-        (tendsto_add_atTop_nat 1)).const_mul 8
-      simp only [mul_zero] at this
-      refine this.congr fun m => ?_
-      rw [Function.comp_apply]
-      push_cast
-      rw [pow_succ (4 : ℝ) m]
-      field_simp
-      ring
-    have h3 : Tendsto (fun m : ℕ => C / (m : ℝ)) atTop (𝓝 0) :=
-      tendsto_const_div_atTop_nhds_zero_nat C
-    have := (h1.add h2).add h3
-    rw [add_zero, add_zero] at this
-    exact this
+  have hE0 := tendsto_chf_err |t| C
   rw [tendsto_iff_norm_sub_tendsto_zero]
   refine squeeze_zero' (Eventually.of_forall fun M => norm_nonneg _) ?_ (hE0.comp tendsto_r16)
   have hev := tendsto_r16.eventually (eventually_ge_atTop (max 1 ⌈2 * A + t ^ 2⌉₊))

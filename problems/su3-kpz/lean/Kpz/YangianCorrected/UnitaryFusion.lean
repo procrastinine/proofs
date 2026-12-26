@@ -58,6 +58,10 @@ theorem Controlled.trial (h : Controlled M c (order p s) D R)
     simp only [reflected,Prod.norm_def,norm_star,Function.comp_apply]
     exact max_le (hb _ (by rwa [norm_star])) (hb _ hz)
 
+/-- The unitary part of the fused product. -/
+def polished (κ : A →L[ℂ] B) (M : Fin s → ℕ → A) (c : Fin s → ℂ) (p : ℕ) (z : ℂ) : B :=
+  (normalize (reflected (κ ∘ fuse M c (order p s)) z)).2
+
 variable [CompleteSpace B] [IsDedekindFiniteMonoid B]
 
 theorem Controlled.unitary_fusion (h : Controlled M c (order p s) D R)
@@ -65,17 +69,21 @@ theorem Controlled.unitary_fusion (h : Controlled M c (order p s) D R)
     (hj : (fun z => delta (reflected (κ ∘ fuse M c (order p s)) z))
       =o[𝓝 0] (fun z : ℂ => ‖z‖ ^ order p s))
     (hs : 2 * (Real.exp (4*D)^2 + 1) ≤ (s:ℝ)^p) :
-    ∃ U : ℂ → B, DifferentiableOn ℂ U (ball 0 (1/2)) ∧
+    let U := polished κ M c p
+    DifferentiableOn ℂ U (ball 0 (1/2)) ∧
       (∀ x : ℝ, |x| ≤ 1/2 → star (U x) * U x = 1 ∧ U x * star (U x) = 1) ∧
       (∀ z : ℂ, ‖z‖ ≤ 1/2 → ‖U z - κ (fuse M c (order p s) z)‖ ≤
         2 * Real.exp (4*D) * (Real.exp (4*D)^2 + 1) / (s:ℝ)^p) ∧
       (fun z => U z - κ (fuse M c (order p s) z)) =o[𝓝 0] (fun z : ℂ => ‖z‖ ^ order p s) ∧
       (∀ z : ℂ, ‖z‖ ≤ 1/2 → ∀ T : B, Commute T (κ (fuse M c (order p s) z)) →
-        Commute T (star (κ (fuse M c (order p s) (star z)))) → Commute T (U z)) := by
+        Commute T (star (κ (fuse M c (order p s) (star z)))) → Commute T (U z)) ∧
+      (∀ z : ℂ, ‖z‖ ≤ 1/2 →
+        ‖delta (reflected (κ ∘ fuse M c (order p s)) z)‖ ≤ 1/2) := by
   let F := reflected (κ ∘ fuse M c (order p s))
+  dsimp only
   have ht := h.trial hk h₁ hj
   obtain ⟨hd,hb,ho⟩ := ht.normalized hs
-  refine ⟨fun z => (normalize (F z)).2,hd.snd,?_,?_,?_,?_⟩
+  refine ⟨hd.snd,?_,?_,?_,?_,fun z hz => ht.enough hs z hz⟩
   · intro x hx
     have hn : ‖(x:ℂ)‖ ≤ 1/2 := by rwa [Complex.norm_real,Real.norm_eq_abs]
     exact Polar.unitary (ht.enough hs _ hn) (by simp [F,reflected])

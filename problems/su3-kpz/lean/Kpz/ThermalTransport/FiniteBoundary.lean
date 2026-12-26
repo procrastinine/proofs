@@ -55,7 +55,7 @@ theorem covariance_ptr :
   refine covariance_bound _ _ _ _ (η.HZ_conjTranspose _ _)
     (z := gibbs (η.HZ 0 (n+1)) β A) ?_
   have h := site_bound η β i (centered (η.HZ 0 (n+1)) β A)
-  rw [centered,(siteMU i).ptr_sub,(siteMU i).ptr_smul,
+  rw [ThermalState.centered,(siteMU i).ptr_sub,(siteMU i).ptr_smul,
     (siteMU i).ptr_of_comm (siteMU i).comm_one] at h
   exact h
 
@@ -113,7 +113,7 @@ theorem covariance_bond (b X : ℤ) :
       bondCost η β ^ 2 * (covariance (η.HZ 0 (n+1)) A A β).re := by
   refine covariance_bound _ _ _ _ (η.HZ_conjTranspose _ _) (z := 0) ?_
   have h := bond_bound η β (centered (η.HZ 0 (n+1)) β A) b X
-  rw [centered,Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_smul,Matrix.smul_mul,
+  rw [ThermalState.centered,Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_smul,Matrix.smul_mul,
     Matrix.mul_one,Matrix.one_mul,sub_sub_sub_cancel_right] at h
   rw [zero_smul,sub_zero]
   exact h

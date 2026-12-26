@@ -30,8 +30,8 @@ open scoped Fin.CommRing
 lemma gibbs_offset {ι : Type} [Fintype ι] [DecidableEq ι]
     (H W : Mat ι) (z : ℂ) (β : ℝ) :
     gibbs (H - z • 1) β W = gibbs H β W := by
-  rw [← gibbs_scale,smul_sub,← Complex.coe_smul β (z • (1 : Mat ι)),smul_smul,
-    scalar_gibbs,gibbs_scale]
+  rw [← Kpz.Yangian.Periodic.gibbs_scale,smul_sub,← Complex.coe_smul β (z • (1 : Mat ι)),smul_smul,
+    scalar_gibbs,Kpz.Yangian.Periodic.gibbs_scale]
 
 omit [NeZero d] in
 lemma sitePair_offset (H : Obs d L) (z : ℂ) (X W : One d) (β t : ℝ) (a b : Fin L) :

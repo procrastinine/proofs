@@ -43,7 +43,8 @@ lemma scale_rate {t : ℝ} (ht : 0 < t) (c : ℝ) :
   congr 1
   ring
 
-private lemma dispersion_error (k : ℝ) : k^2 - Dk k^2 ≤ k^4 := by
+/-- The square of the momentum factor is the square of the momentum up to the fourth order. -/
+lemma dispersion_error (k : ℝ) : k^2 - Dk k^2 ≤ k^4 := by
   by_cases hk : |k| ≤ 2
   · have h₁ : |k| - Dk k ≤ |k| ^ 3 / 16 := by linarith only [Dk_ge k hk]
     have h₂ : |k| + Dk k ≤ 2 * |k| := by linarith only [Dk_le_abs k]

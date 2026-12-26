@@ -59,6 +59,20 @@ lemma scale_error (hη : 0 < η) (ha : 1 ≤ a) (hv : 0 < v) (k : ℝ) :
     (div_le_div_of_nonneg_left (abs_nonneg k) (by positivity)
       (Real.rpow_le_rpow hv.le (le_mul_of_one_le_left hv.le ha) (by norm_num))) hη.le
 
+/-- The mass of a frequency band follows from the tails at its two ends. Here `D` is the coefficient of
+the tail and `x` is the square of the momentum factor. -/
+lemma band_of_tail {μ : Measure ℝ} [IsFiniteMeasure μ] {x D k : ℝ} (hη : 0 < η) (ha : 1 < a)
+    (h : ∀ v : ℝ, 0 < v → |v^(4/3:ℝ)*tail μ v - x*D| ≤ C*x*(v^η + (|k|/v^(2/3:ℝ))^η))
+    (hx : 0 ≤ x) (hC : 0 ≤ C) (hv : 0 < v) :
+    |v^(4/3:ℝ)*μ.real {w | v < |w| ∧ |w| ≤ a*v} - x*(D*(1-a^(-4/3:ℝ)))| ≤
+      (C*(1+a^(-4/3:ℝ)*a^η))*x*(v^η + (|k|/v^(2/3:ℝ))^η) := by
+  have ha' := zero_lt_one.trans ha
+  have hb := scaled_band_error ha.le hv (h v hv) (h (a*v) (by positivity))
+  rw [band_eq _ ha.le hv,← mul_assoc]
+  refine hb.trans (le_trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_left (scale_error hη ha.le hv k) (by positivity)) (by positivity))) ?_)
+  exact le_of_eq (by ring)
+
 end Frequency
 
 open Frequency
@@ -78,13 +92,9 @@ theorem StrongLimit.frequency_band (h : StrongLimit q G) (hd : 2 ≤ d)
   have ha' := zero_lt_one.trans ha
   have h₀ := coefficient_pos (h.zero_pos hd hH h0 ht)
   have h₁ := sub_pos.mpr (Real.rpow_lt_one_of_one_lt_of_neg ha (by norm_num : (-4/3:ℝ) < 0))
-  refine ⟨by unfold D; positivity,C*(1+a^(-4/3:ℝ)*a^η),η,by positivity,hη,?_⟩
-  intro k v hv
+  refine ⟨by unfold D; positivity,C*(1+a^(-4/3:ℝ)*a^η),η,by positivity,hη,fun k v hv => ?_⟩
   have := (swapBond d).Sk_prob hH h0 ht k
-  have hb := scaled_band_error ha.le hv (he k v hv) (he k (a*v) (by positivity))
-  rw [band_eq _ ha.le hv,show Dk k^2*D = Dk k^2*(3*coefficient G)/2*(1-a^(-4/3:ℝ)) by unfold D; ring]
-  refine hb.trans (le_trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_left (scale_error hη ha.le hv k) (by positivity)) (by positivity))) ?_)
-  exact le_of_eq (by ring)
+  exact band_of_tail hη ha (fun v hv => by rw [← mul_div_assoc]; exact he k v hv) (sq_nonneg _)
+    hC.le hv
 
 end Kpz.Profile

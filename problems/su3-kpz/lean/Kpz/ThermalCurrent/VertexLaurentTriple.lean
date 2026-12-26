@@ -15,30 +15,28 @@ open Matrix Filter Kpz.LaxFamily Kpz.Yangian Kpz.CurrentBound Kpz.Rows
 
 namespace Kpz.ThermalCurrent.Laurent
 
-open ShortRoot Mixed
+open Mixed
 
 variable {N d : ℕ} {G : LieAlg N} {V : Rep G (Fin d)} {h : ℝ}
-    [NeZero d] (T : Ladder V h) (Q : RationalSquare V)
+    [NeZero d] (T : RowFamily V h)
 
 theorem braid_at {r s t : ℕ} (hrs : r < s) (hst : s < t) :
-    ∀ᶠ u : ℝ in cofinite, Triple.Agrees (single T Q u r s) (single T Q u r t)
-      (single T Q u s t) := by
+    ∀ᶠ u : ℝ in cofinite, Triple.Agrees (single T u r s) (single T u r t)
+      (single T u s t) := by
   have h₁ : (r:ℝ) ≠ s := by exact_mod_cast hrs.ne
   have h₂ : (s:ℝ) ≠ t := by exact_mod_cast hst.ne
   have h₃ : (r:ℝ) ≠ t := by exact_mod_cast (lt_trans hrs hst).ne
-  let A := fun j => (T.register j).asRow T.positive
+  let A := fun j => (T.register j).toRow
   filter_upwards [Triple.braid (A r).monic (A s).monic (A t).monic
     (A r).simple (A s).simple (A t).simple h₁ h₃ h₂] with u hu
-  obtain ⟨hm,_,_,he⟩ := (T.interchange Q r s (u*r) (u*s)).choose_spec
-  obtain ⟨hn,_,_,hf⟩ := (T.interchange Q r t (u*r) (u*t)).choose_spec
-  obtain ⟨hl,_,_,hg⟩ := (T.interchange Q s t (u*s) (u*t)).choose_spec
-  exact hu _ _ _ hm hn hl he hf hg
+  exact hu _ _ _ (T.link_left u r s) (T.link_left u r t) (T.link_left u s t)
+    (T.link_cross u r s) (T.link_cross u r t) (T.link_cross u s t)
 
 theorem braid : ∀ᶠ u : ℝ in cocountable, ∀ r s t : ℕ, r < s → s < t →
     ∃ z : ℂ, ‖z‖ = 1 ∧
-    let M := firstTwo _ _ (T.Carrier t) (single T Q u r s)
-    let U := left _ (T.Carrier s) _ (single T Q u r t)
-    let L := right (T.Carrier r) _ _ (single T Q u s t)
+    let M := firstTwo _ _ (T.Carrier t) (single T u r s)
+    let U := left _ (T.Carrier s) _ (single T u r t)
+    let L := right (T.Carrier r) _ _ (single T u s t)
     M*U*L = z • (L*U*M) := by
   have hc : (cocountable : Filter ℝ) ≤ cofinite :=
     fun _ he => mem_cocountable.mpr (mem_cofinite.mp he).countable
@@ -49,7 +47,7 @@ theorem braid : ∀ᶠ u : ℝ in cocountable, ∀ r s t : ℕ, r < s → s < t 
     eventually_countable_forall.mpr fun t => ?_
   by_cases h₁ : r < s
   · by_cases h₂ : s < t
-    · filter_upwards [(braid_at T Q h₁ h₂).filter_mono hc] with u hu _ _
+    · filter_upwards [(braid_at T h₁ h₂).filter_mono hc] with u hu _ _
       obtain ⟨z,hz,he⟩ := hu
       exact ⟨z,hz,he⟩
     exact Eventually.of_forall fun _ _ h => (h₂ h).elim

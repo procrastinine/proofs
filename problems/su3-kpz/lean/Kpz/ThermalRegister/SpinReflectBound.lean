@@ -1,7 +1,7 @@
 import Kpz.ThermalRegister.SpinControl
 
 /-!
-# Error and size bounds for the reflected gradient
+# Error and size bounds for the rotated gradient
 
 Derivative estimates for the spectral projections are applied to each
 register current. Since the currents stay in their original sector,
@@ -67,30 +67,46 @@ variable {s : ℝ} (hg : GradientBound P s)
 
 include hg
 
-theorem reflected_error (hc : ∀ i X, A.cas (Sec.P i X) = (e i:ℂ) • Sec.P i X)
-    (i : Fin (Sec.k+1)) (Y : Matrix α α ℂ) (hy : Sec.P i Y = Y) :
-    s^2 * hn (rotatedGradient (spectralGate h 0) A Y + adM (Xof A) (auxHom α _ Y))^2 ≤
-      8*(N*S.V.cT)*e i*hn (adM (Xof A) (auxHom α _ Y))^2 := by
-  let H (j : I) (b : Fin N) := adM (P.P j) (current A Y b)
-  have h₁ (j : I) :
-      hn ((rotatedGradient (spectralGate h 0) A Y + adM (Xof A) (auxHom α _ Y)) * P.P j)^2 ≤
-        4 * ((N*S.V.cT) * ∑ b, hn (H j b)^2) := by
-    rw [reflected_column h,hn_smul,mul_pow,← Finset.sum_mul]
-    rw [show ‖(-2:ℂ)‖^2 = 4 by norm_num]
-    refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
-    exact (right_le P _ j).trans (right_cauchy (right_herm S) (site_square S) (H j))
-  have h₂ := sum_le_sum (s:=univ) (fun j _ => h₁ j)
-  rw [sum_right,← Finset.mul_sum,← Finset.mul_sum,sum_comm] at h₂
-  apply (mul_le_mul_of_nonneg_left h₂ (sq_nonneg _)).trans
-  have h₃ := sum_le_sum (s:=univ) fun b _ => hg.projections (adM (A.T b) Y)
-  rw [← Finset.mul_sum,← Finset.mul_sum] at h₃
-  change s^2 * (∑ b, ∑ j, hn (H j b)^2) ≤
-      2 * ∑ b, hn (adM (Xof A) (current A Y b))^2 at h₃
-  rw [current_energy hc i Y hy] at h₃
+include h in
+/-- The commutators with the gate in the rotated gradient. -/
+theorem rotation_tail (hc : ∀ i X, A.cas (Sec.P i X) = (e i:ℂ) • Sec.P i X)
+    (i : Fin (Sec.k+1)) (Y : Matrix α α ℂ) (hy : Sec.P i Y = Y) (u : ℝ) :
+    s^2 * hn (rotationTail A (P.op (z u)) Y)^2 ≤
+      4*(N*S.V.cT)*e i*hn (adM (Xof A) (auxHom α _ Y))^2 := by
+  have h₁ := right_cauchy (right_herm S) (site_square S)
+    (fun b => adM (current A Y b) (P.op (z u)))
+  have h₂ := sum_le_sum (s:=univ) fun b _ =>
+    hg.functions (z:=z u) (fun i => (label_norm h u i).le) (adM (A.T b) Y)
+  rw [← Finset.mul_sum,← Finset.mul_sum] at h₂
+  change s^2 * (∑ b, hn (adM (P.op (z u)) (current A Y b))^2) ≤
+      4 * ∑ b, hn (adM (Xof A) (current A Y b))^2 at h₂
+  rw [current_energy hc i Y hy] at h₂
+  have h₃ (b : Fin N) : hn (adM (current A Y b) (P.op (z u))) =
+      hn (adM (P.op (z u)) (current A Y b)) := by rw [ad_skew,hn_neg]
+  simp_rw [h₃] at h₁
   have := S.cV_pos
-  exact (show s^2 * (4 * (↑N*S.V.cT * ∑ b, ∑ j, hn (H j b)^2)) =
-      4*(N*S.V.cT)*(s^2*(∑ b, ∑ j, hn (H j b)^2)) by ring).le.trans
-    ((mul_le_mul_of_nonneg_left h₃ (by positivity : 0 ≤ 4*(N*S.V.cT))).trans_eq (by ring))
+  refine (mul_le_mul_of_nonneg_left h₁ (sq_nonneg _)).trans ?_
+  rw [mul_left_comm]
+  exact (mul_le_mul_of_nonneg_left h₂ (by positivity : 0 ≤ N*S.V.cT)).trans_eq (by ring)
+
+/-- The total weight of the blocks which are not joined by an edge. -/
+theorem loose_blocks (hc : ∀ i X, A.cas (Sec.P i X) = (e i:ℂ) • Sec.P i X)
+    (i : Fin (Sec.k+1)) (Y : Matrix α α ℂ) (hy : Sec.P i Y = Y) :
+    s^2 * (∑ k, ∑ j, hn ((∑ b, adM (P.P k) (current A Y b) * siteR S.V b) * P.P j)^2) ≤
+      2*(N*S.V.cT)*e i*hn (adM (Xof A) (auxHom α _ Y))^2 := by
+  simp_rw [sum_right]
+  have h₁ := sum_le_sum (s:=univ) fun k _ => right_cauchy (right_herm S) (site_square S)
+    (fun b => adM (P.P k) (current A Y b))
+  rw [← Finset.mul_sum,sum_comm] at h₁
+  have h₂ := sum_le_sum (s:=univ) fun b _ => hg.projections (adM (A.T b) Y)
+  rw [← Finset.mul_sum,← Finset.mul_sum] at h₂
+  change s^2 * (∑ b, ∑ j, hn (adM (P.P j) (current A Y b))^2) ≤
+      2 * ∑ b, hn (adM (Xof A) (current A Y b))^2 at h₂
+  rw [current_energy hc i Y hy] at h₂
+  have := S.cV_pos
+  refine (mul_le_mul_of_nonneg_left h₁ (sq_nonneg _)).trans ?_
+  rw [mul_left_comm]
+  exact (mul_le_mul_of_nonneg_left h₂ (by positivity : 0 ≤ N*S.V.cT)).trans_eq (by ring)
 
 theorem spectral_change (u : ℝ) (Y : Matrix α α ℂ) :
     s^2 * (∑ b, hn (change (spectralGate h u) S.V Y b)^2) ≤

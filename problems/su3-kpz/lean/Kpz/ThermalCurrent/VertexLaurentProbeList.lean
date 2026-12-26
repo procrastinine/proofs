@@ -1,3 +1,4 @@
+import Kpz.ThermalCurrent.LadderRows
 import Kpz.ThermalCurrent.VertexLaurentJetMap
 import Kpz.ThermalCurrent.VertexLaurentInsert
 
@@ -38,10 +39,9 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 
 namespace Dressing
@@ -59,47 +59,47 @@ open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacem
 open Kpz.ThermalHierarchy Kpz.ThermalTransport
 open scoped Matrix.Norms.Operator
 
-variable (W : Network T)
+variable (W : Network (T.rows Q))
 
 
-def probeGate (s : ℕ) (z : ℝ) := ((T.register s).gate (W.u*s-z)).R
+def probeGate (s : ℕ) (z : ℝ) := (((T.rows Q).register s).gate (W.u*s-z)).R
 
-def probeAt (i : Slot T α) := lift i.put (W.probeGate i.level)
+def probeAt (i : Slot (T.rows Q) α) := lift i.put (W.probeGate i.level)
 
-def probeList (A : List (Slot T α)) (z : ℝ) := (A.map fun i => W.probeAt i z).prod
+def probeList (A : List (Slot (T.rows Q) α)) (z : ℝ) := (A.map fun i => W.probeAt i z).prod
 
 lemma probeGate_cross (s : ℕ) :
-    Intertwines W.square ((T.register s).gate (W.u*s)) (W.probeGate s) :=
+    Intertwines Q (((T.rows Q).register s).gate (W.u*s)) (W.probeGate s) :=
   (T.register s).intertwines _ _
 
-lemma probeList_unit (A : List (Slot T α)) (z : ℝ) : IsUnitary (W.probeList A z) :=
+lemma probeList_unit (A : List (Slot (T.rows Q) α)) (z : ℝ) : IsUnitary (W.probeList A z) :=
   IsUnitary.prod A _ fun i _ =>
     IsUnitary.map ((W.probeGate_cross i.level).unitary z) (extendStar _ i.put)
 
-lemma probeList_append (A B : List (Slot T α)) :
+lemma probeList_append (A B : List (Slot (T.rows Q) α)) :
     W.probeList (A++B) = W.probeList A * W.probeList B := by
   funext z
   rw [probeList,List.map_append,List.prod_append]
   rfl
 
-lemma probeList_cons (i : Slot T α) (A : List (Slot T α)) :
+lemma probeList_cons (i : Slot (T.rows Q) α) (A : List (Slot (T.rows Q) α)) :
     W.probeList (i::A) = W.probeAt i * W.probeList A := by
   funext z
   rw [probeList,List.map_cons,List.prod_cons]
   rfl
 
-lemma probeList_single (i : Slot T α) : W.probeList [i] = W.probeAt i := by
+lemma probeList_single (i : Slot (T.rows Q) α) : W.probeList [i] = W.probeAt i := by
   funext z
   rw [probeList,List.map_singleton,List.prod_singleton]
 
-lemma probeList_smooth (A : List (Slot T α)) : Smooth (W.probeList A) := by
+lemma probeList_smooth (A : List (Slot (T.rows Q) α)) : Smooth (W.probeList A) := by
   induction A with
   | nil => exact contDiff_const
   | cons i A h =>
     rw [probeList_cons]
     exact smooth_product (smooth_lift _ (W.probeGate_cross _).smooth) h
 
-lemma probeList_map (f : Emb α β) (A : List (Slot T α)) :
+lemma probeList_map (f : Emb α β) (A : List (Slot (T.rows Q) α)) :
     lift f (W.probeList A) = W.probeList (A.map (Slot.map f)) := by
   funext z
   simp only [Dressing.lift,probeList,map_list_prod,List.map_map]
@@ -114,7 +114,7 @@ lemma probeList_commutes {Z : Mat α} (z : ℝ) (hc : ∀ i ∈ A, i.Orthogonal 
 lemma probeAt_pass (hij : i.Apart j) (z : ℝ) :
     SemiconjBy (auxHom α _ (W.link i j)) (W.probeAt i z * W.probeAt j z)
       (W.probeAt j z * W.probeAt i z) := by
-  have he := (single_gate T W.square W.u i.level j.level (-z)).ambient i.put j.put hij
+  have he := (single_gate (T.rows Q) W.u i.level j.level (-z)).ambient i.put j.put hij
   simp only [rung,←sub_eq_add_neg] at he
   exact he
 

@@ -19,7 +19,7 @@ open scoped InnerProductSpace
 
 namespace Kpz.ThermalTransport.GibbsLimit
 
-variable {d : ℕ} [NeZero d] {η : Bond d} {β : ℝ} (G : GibbsLimit η β)
+variable {d : ℕ} [NeZero d] {η : Bond d} {β : ℝ} {f : Yangian.One d} (G : GibbsLimit η β f)
 
 /-- A uniform thermal correlation estimate with support cost $b$ and
 spatial decay rate $c$ at time $t$. -/

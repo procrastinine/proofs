@@ -27,7 +27,6 @@ variable {I : Type u} {α β : I → Type}
 open Kpz.Lax Kpz.ThermalTransport.Auxiliary
 
 open Kpz.ThermalRegister
-open Quadratic
 
 variable {τ ε : Scale I} {B : ∀ i, Series (α i) d} {M : Exchange α β}
     {t : I} {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -95,11 +94,11 @@ lemma initial (t : I) :
     PowerSeries.coeff 0 (liftL (α t) (β t) (Fin d) (F t)) = 1 := by
   rw [liftL,PowerSeries.coeff_map,H.start,map_one]
 
-lemma braid [NeZero d] (hv : 0 < V.cT) (hh : 0 < h) :
+lemma braid [NeZero d] (hh : 0 < h) :
     Braid (old F) M (freshTable α (P.baseTable τ)) (freshTable α (P.slopeTable τ))
       (freshTable α (P.inverseTable τ)) := by
-  have hg := (P.leading (B:=old F) τ hv hh).bounded
-  refine ⟨fresh_level (.scale (P.scalar_bounded τ) hg),fresh_level (P.slope_bounded τ),
+  have hg := (P.leading (B:=old F) τ hh).bounded
+  refine ⟨fresh_level (.scale (P.scalar_bounded τ hh) hg),fresh_level (P.slope_bounded τ hh),
     fresh_level (.scale (P.inverse_bounded τ) hg.adj),?_,?_,?_,?_⟩
   · rw [← map_mul,Source.baseTable,Source.inverseTable,smul_mul_assoc,mul_smul_comm,
       P.unit_right τ,smul_smul]
@@ -121,11 +120,11 @@ lemma braid [NeZero d] (hv : 0 < V.cT) (hh : 0 < h) :
     simp only [map_add,map_mul,pack_hat,pack_prior]
     exact Formal.twist_step (H.identity t) (front_inverse M t) (front_unit M t) k
 
-lemma stable [NeZero d] (hv : 0 < V.cT) (hh : 0 < h) :
+lemma stable [NeZero d] (hh : 0 < h) :
     Stable (old F) M (freshTable α (P.gateTable τ)) := by
   have hs : Blended (old F) M 1 (crossed M (freshTable α (P.baseTable τ)) -
-      freshTable α (P.baseTable τ)) := (H.braid hv hh).constant_shift
-  refine ⟨((P.leading (B:=old F) τ hv hh).bounded.blended _ _),?_⟩
+      freshTable α (P.baseTable τ)) := (H.braid hh).constant_shift
+  refine ⟨((P.leading (B:=old F) τ hh).bounded.blended _ _),?_⟩
   have he := Blended.scaled (P.inverse_bounded τ) hs
   have hscale (U : Blocks α β d) (z : I → ℂ) :
       z • crossed M U = crossed M (z • U) := by
@@ -138,11 +137,11 @@ lemma stable [NeZero d] (hv : 0 < V.cT) (hh : 0 < h) :
   rw [smul_sub,hscale,Source.baseTable,fresh_scale,smul_smul,hi,one_smul] at he
   exact he
 
-lemma passage [NeZero d] (hv : 0 < V.cT) (hh : 0 < h)
+lemma passage [NeZero d] (hh : 0 < h)
     (T : Fin N → Family α) (ht : ∀ a t, (T a t)ᴴ = T a t)
     (hc : ∀ t a k, Commute (PowerSeries.coeff k (F t)) (Mixed.pair (T a t) (V.T a))) :
-    Passage (old F) M (P.noise τ hv hh) T V.T (P.gateTable τ) (P.phase τ) := by
-  refine ⟨P.leading τ hv hh,fun a => funext (ht a),?_,_,_,_,H.braid hv hh,?_⟩
+    Passage (old F) M (P.noise τ hh) T V.T (P.gateTable τ) (P.phase τ) := by
+  refine ⟨P.leading τ hh,fun a => funext (ht a),?_,_,_,_,H.braid hh,?_⟩
   · intro k _ a
     apply pack_ext
     intro t

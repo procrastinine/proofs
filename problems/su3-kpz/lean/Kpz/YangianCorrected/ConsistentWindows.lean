@@ -36,26 +36,47 @@ lemma cost_nonneg (L p : ℕ) (K : ℝ) : 0 ≤ cost L p K := by
 
 variable [DecidableEq ι] {d : ℕ} {u : ℝ}
 
+/-- The last step of an interval matrix depends only on the last sites, for all intervals of bounded length. -/
+theorem Intervals.difference (U : F.Intervals t L K p s)
+    (h : F.Tested t r) (hw : F.Windows t L K) (hR : Ready L K b p s)
+    (hd : 0 < d) (hl : 2*p*r ≤ d) (hu : |u| ≤ 1/2) (ha : |u| ≤ b/2)
+    {l j : ℕ} (hlj : l+d ≤ j) (hL : j+1-l ≤ L) :
+    ‖(quotient (U.realRows hu) l j : PairM (SymIdx 2 s) α)-quotient (U.realRows hu) (j-d) j‖ ≤ cost L p K / (s:ℝ)^p := by
+  let X := U.realRows hu
+  let V := fun i => F.model t p s i (j+1) u * Ring.inverse (F.model t p s i j u)
+  have ha' : |u| < b := by linarith [hR.positive]
+  have h₁ := U.change h hw hR hu ha' (m:=l) (j:=j) (by omega) (by omega)
+  have h₂ := U.change h hw hR hu ha' (m:=j-d) (j:=j) (by omega) (by omega)
+  have h₃ := h.shorten hw hR (l:=l) (m:=j-d) (j:=j) (z:=u)
+    (by omega) (by omega) (by omega) (by simpa using ha)
+  rw [norm_sub_rev] at h₁
+  refine (norm_sub_le_norm_sub_add_norm_sub _ (V l) _).trans
+    ((add_le_add h₁ ((norm_sub_le_norm_sub_add_norm_sub _ (V (j-d)) _).trans
+      (add_le_add h₃ h₂))).trans_eq ?_)
+  unfold cost Kpz.Yangian.Corrected.Symmetric.error
+  ring
+
 theorem Intervals.consistent (U : F.Intervals t L K p s)
     (h : F.Tested t r) (hw : F.Windows t L K) (hR : Ready L K b p s)
     (hd : 0 < d) (hl : 2*p*r ≤ d) (hL : 2*d+1 ≤ L)
     (hu : |u| ≤ 1/2) (ha : |u| ≤ b/2) :
     Consistent (U.realRows hu) d (cost L p K / (s:ℝ)^p) where
   empty := U.empty hu
-  difference l j hlj hj := by
-    let X := U.realRows hu
-    let V := fun i => F.model t p s i (j+1) u * Ring.inverse (F.model t p s i j u)
-    have ha' : |u| < b := by linarith [hR.positive]
-    have h₁ := U.change h hw hR hu ha' (m:=l) (j:=j) (by omega) (by omega)
-    have h₂ := U.change h hw hR hu ha' (m:=j-d) (j:=j) (by omega) (by omega)
-    have h₃ := h.shorten hw hR (l:=l) (m:=j-d) (j:=j) (z:=u)
-      (by omega) (by omega) (by omega) (by simpa using ha)
-    rw [norm_sub_rev] at h₁
-    refine (norm_sub_le_norm_sub_add_norm_sub _ (V l) _).trans
-      ((add_le_add h₁ ((norm_sub_le_norm_sub_add_norm_sub _ (V (j-d)) _).trans
-        (add_le_add h₃ h₂))).trans_eq ?_)
-    unfold cost Kpz.Yangian.Corrected.Symmetric.error
-    ring
+  difference _ _ hlj hj := U.difference h hw hR hd hl hu ha hlj (by omega)
+
+/-- The rows with a bounded memory are close to the interval matrices on all intervals of bounded length. -/
+theorem Intervals.approx (U : F.Intervals t L K p s)
+    (h : F.Tested t r) (hw : F.Windows t L K) (hR : Ready L K b p s)
+    (hd : 0 < d) (hl : 2*p*r ≤ d) (hu : |u| ≤ 1/2) (ha : |u| ≤ b/2)
+    {l n : ℕ} (hln : l ≤ n) (hL : n-l ≤ L) :
+    ‖(Window.row (truncate (U.realRows hu) d) l n : PairM (SymIdx 2 s) α)-U.realRows hu l n‖ ≤ ((n-l:ℕ):ℝ)*(cost L p K / (s:ℝ)^p) := by
+  refine truncate_approx (U.empty hu) hln fun j hj hj' => ?_
+  rw [truncate]
+  rcases le_total (l+d) j with he|he
+  · rw [max_eq_right (by omega : l ≤ j-d),norm_sub_rev]
+    exact U.difference h hw hR hd hl hu ha he (by omega)
+  · rw [max_eq_left (by omega : j-d ≤ l),sub_self,norm_zero]
+    exact div_nonneg (cost_nonneg L p K) (by positivity)
 
 open Filter
 

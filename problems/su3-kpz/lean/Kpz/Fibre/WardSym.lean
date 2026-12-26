@@ -34,12 +34,12 @@ open Kpz.Rows Kpz.Fibre
 
 variable {d : ℕ} [NeZero d] {η : Bond d} {q : Matrix (Fin d) (Fin d) ℂ}
 
-/-- `Im φ^{e,e}_k(t) = 0` for a reflection-symmetric bond. -/
-theorem im_phi_ev (hR : rv η.h = η.h) (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : trace q = 0) (k t : ℝ) :
-    (η.phi (ev q) (ev q) k t).im = 0 := by
+/-- `Im φ^{e,e}_k(t) = 0` when the charge correlation is even in the position. -/
+theorem im_phi_ev_of_even (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : trace q = 0) (k : ℝ) {t : ℝ}
+    (hev : ∀ x : ℤ, η.ct q t (-x) = η.ct q t x) : (η.phi (ev q) (ev q) k t).im = 0 := by
   have hterm0 : ∀ m : ℤ, Setting.ph k m * ⟪ev q, η.U t (Sh m (ev q))⟫_ℂ
       = Setting.ph k m * ((η.ct q t m : ℝ) : ℂ) :=
-    fun m => by rw [η.inner_ev_U_Sh_ev hqH hq0, corr_even hR, η.ct_eq hqH]
+    fun m => by rw [η.inner_ev_U_Sh_ev hqH hq0, ← η.ct_eq hqH, hev]
   have hphi : η.phi (ev q) (ev q) k t = ∑' m : ℤ, Setting.ph k m * ((η.ct q t m : ℝ) : ℂ) := by
     unfold Bond.phi; exact tsum_congr hterm0
   have hsum : Summable fun m : ℤ => Setting.ph k m * ((η.ct q t m : ℝ) : ℂ) :=
@@ -54,21 +54,33 @@ theorem im_phi_ev (hR : rv η.h = η.h) (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : t
     have hneg : ∀ m : ℤ, Real.sin (k * ((-m : ℤ) : ℝ)) * η.ct q t (-m)
         = -(Real.sin (k * m) * η.ct q t m) := by
       intro m
-      rw [ct_even hR]; push_cast; rw [mul_neg, Real.sin_neg]; ring
+      rw [hev]; push_cast; rw [mul_neg, Real.sin_neg]; ring
     simp only [Equiv.neg_apply] at h
     rw [tsum_congr hneg, tsum_neg] at h
     linarith
   rw [hphi, show ∀ z : ℂ, z.im = Complex.imCLM z from fun z => rfl,
     Complex.imCLM.map_tsum hsum, tsum_congr hterm, tsum_neg, hodd, neg_zero]
 
-/-- **lem:ward** for a reflection-symmetric bond: `∫ e^{iωt} dS_k(ω) = Σ_x cos(kx) c_t(x)`; in
+/-- **lem:ward** when the charge correlation is even in the position: `∫ e^{iωt} dS_k(ω) = Σ_x cos(kx) c_t(x)`; in
 particular it is real. -/
-theorem charFun_Sk_eq (hR : rv η.h = η.h) (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : trace q = 0)
-    (k t : ℝ) : charFun (η.Sk q k) t = ((∑' x : ℤ, Real.cos (k * x) * η.ct q t x : ℝ) : ℂ) := by
+theorem charFun_Sk_of_even (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : trace q = 0) (k : ℝ) {t : ℝ}
+    (hev : ∀ x : ℤ, η.ct q t (-x) = η.ct q t x) :
+    charFun (η.Sk q k) t = ((∑' x : ℤ, Real.cos (k * x) * η.ct q t x : ℝ) : ℂ) := by
   rw [η.charFun_Sk hq]
   apply Complex.ext
   · rw [Complex.ofReal_re, η.re_phi_ev hqH hq0 hq]
-  · rw [Complex.ofReal_im, im_phi_ev hR hqH hq0 hq]
+  · rw [Complex.ofReal_im, im_phi_ev_of_even hqH hq0 hq k hev]
+
+/-- `Im φ^{e,e}_k(t) = 0` for a reflection-symmetric bond. -/
+theorem im_phi_ev (hR : rv η.h = η.h) (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : trace q = 0) (k t : ℝ) :
+    (η.phi (ev q) (ev q) k t).im = 0 :=
+  im_phi_ev_of_even hqH hq0 hq k (ct_even hR t)
+
+/-- **lem:ward** for a reflection-symmetric bond: `∫ e^{iωt} dS_k(ω) = Σ_x cos(kx) c_t(x)`; in
+particular it is real. -/
+theorem charFun_Sk_eq (hR : rv η.h = η.h) (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : trace q = 0)
+    (k t : ℝ) : charFun (η.Sk q k) t = ((∑' x : ℤ, Real.cos (k * x) * η.ct q t x : ℝ) : ℂ) :=
+  charFun_Sk_of_even hqH hq0 hq k (ct_even hR t)
 
 /-- **lem:ward** for a reflection-symmetric bond: `S_k` is symmetric under `ω ↦ -ω`. -/
 theorem Sk_symm (hR : rv η.h = η.h) (hqH : qᴴ = q) (hq0 : q ≠ 0) (hq : trace q = 0) (k : ℝ) :

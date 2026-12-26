@@ -185,6 +185,29 @@ theorem wf_pow_anchor (n : ℕ) (k : ℝ) {o : Hs d} (ho : o ∈ Kf d) {X : Hs d
   have e4 := (hasSum_inner_Rz_right hζ (G.Trow ^ n) o (Sh (-1) X)).unique e3
   rw [e2, e4]; ring
 
+/-- The disc estimate applies to the fibre of the power itself, even
+when no spatial decay estimate on the row is available. -/
+theorem norm_inner_fibre_power_le (k : ℝ) (n : ℕ) {o x : Kf d} {X : Hs d}
+    (hX : X ∈ HL (Iv 0 2)) (hx : (x : Hs d) = Fibre.ph k 1 • Sh (-1) X) {C : ℝ}
+    (h : ∀ ζ : ℂ, ‖ζ‖ < 1 → ∃ g : ℂ,
+      HasSum (fun m : ℕ => ⟪(o : Hs d), (G.Trow ^ n) (Sh ((m + 1 : ℕ) : ℤ) X)⟫_ℂ
+        * ζ ^ (m + 1)) g ∧
+      ‖⟪(o : Hs d), (G.Trow ^ n) (Sh (-1) X)⟫_ℂ‖
+        + ‖⟪(o : Hs d), (G.Trow ^ n) (Sh ((0 : ℕ) : ℤ) X)⟫_ℂ‖ + ‖g‖ ≤ C) :
+    ‖⟪o, (fibOp (G.Trow ^ n) k) x⟫_ℂ‖ ≤ C := by
+  refine norm_inner_fibOp_le fun r h0 h1 => ?_
+  have hζ : ‖zk k r‖ < 1 := by rw [norm_zk k h0.le]; exact h1
+  obtain ⟨g, hg, hb⟩ := h (zk k r) hζ
+  have hw : wf (G.Trow ^ n) k (o : Hs d) (x : Hs d) r
+      = Fibre.ph k 1 * ⟪Jz k r (o : Hs d), (G.Trow ^ n) (Jz k r (Sh (-1) X))⟫_ℂ := by
+    unfold wf
+    rw [hx, map_smul, map_smul, inner_smul_right]
+  rw [hw, norm_mul, Fibre.norm_ph, one_mul, G.wf_pow_anchor n k o.2 hX h0 h1 hg]
+  refine le_trans ?_ hb
+  refine (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add le_rfl ?_)) ?_)
+  · rw [norm_mul]; exact mul_le_of_le_one_left (norm_nonneg _) hζ.le
+  · rw [norm_mul]; exact mul_le_of_le_one_left (norm_nonneg _) hζ.le
+
 /-- **Disc bounds are fibre bounds, at every `k`.** For `x ∈ 𝒦_f` with `x = e^{ik}𝖲^{-1}X`,
 `X` supported on `{0, 1}`: if for every `ζ` in the open unit disc
 `|a_{-1}| + |a_0| + |Σ_{m≥1} a_m ζ^m| ≤ C` with `a_m = ⟨o, T^n 𝖲^m X⟩`, then
@@ -199,18 +222,7 @@ theorem norm_inner_pow_anchor_le (k : ℝ) (hG : Fibred k G.Trow) (n : ℕ) {o x
     ‖⟪o, (G.Tf k ^ n) x⟫_ℂ‖ ≤ C := by
   unfold Tf
   rw [← fibOp_pow hG n]
-  refine norm_inner_fibOp_le fun r h0 h1 => ?_
-  have hζ : ‖zk k r‖ < 1 := by rw [norm_zk k h0.le]; exact h1
-  obtain ⟨g, hg, hb⟩ := h (zk k r) hζ
-  have hw : wf (G.Trow ^ n) k (o : Hs d) (x : Hs d) r
-      = Fibre.ph k 1 * ⟪Jz k r (o : Hs d), (G.Trow ^ n) (Jz k r (Sh (-1) X))⟫_ℂ := by
-    unfold wf
-    rw [hx, map_smul, map_smul, inner_smul_right]
-  rw [hw, norm_mul, Fibre.norm_ph, one_mul, G.wf_pow_anchor n k o.2 hX h0 h1 hg]
-  refine le_trans ?_ hb
-  refine (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add le_rfl ?_)) ?_)
-  · rw [norm_mul]; exact mul_le_of_le_one_left (norm_nonneg _) hζ.le
-  · rw [norm_mul]; exact mul_le_of_le_one_left (norm_nonneg _) hζ.le
+  exact G.norm_inner_fibre_power_le k n hX hx h
 
 end Gate
 

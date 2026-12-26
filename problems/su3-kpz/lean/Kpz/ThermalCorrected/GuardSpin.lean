@@ -107,18 +107,15 @@ lemma symTest_static {P J X : Mat α} (hp : Commute P X) (hj : Commute J X) :
 
 end SpinMoment
 
-omit [NeZero d] in
-lemma across_zero {P J : Obs d (n+1)} {k l j : ℕ}
+omit [Nonempty α] in
+/-- A term does not contribute if a spin around it is conserved. -/
+lemma term_zero {F : Family ι (Matrix α α ℂ)} {P J : Matrix α α ℂ} {l j : ℕ} {i : ι}
     (hp : Commute P (Q F.S l j 0)) (hj : Commute J (Q F.S l j 0))
-    (ht : F.Tested A r) (hk : l+r ≤ k+1) (he : k+r ≤ j+1) :
-    SpinMoment.symTest P J (F.across A k 2) = 0 := by
+    (h₁ : l ≤ F.lo i) (h₂ : F.hi i ≤ j) :
+    SpinMoment.symTest P J (F.z i 2) = 0 := by
   classical
   have hs := SpinMoment.symTest_static hp hj
-  rw [Family.across,Finset.sum_apply,map_sum]
-  apply sum_eq_zero
-  intro i hi
-  obtain ⟨hi,h₁,h₂⟩ := mem_filter.mp hi
-  have hw := ht.width i hi
+  have hw := F.support i
   have hA : F.active {i} l j = {i} := filter_eq_self.mpr (by
     intro x hx
     obtain rfl := mem_singleton.mp hx
@@ -130,6 +127,18 @@ lemma across_zero {P J : Obs d (n+1)} {k l j : ℕ}
   simp only [Family.corrected,Family.Z,hA,hB,sum_singleton,one_smul,sum_empty,
     Pi.add_apply,map_add,Pi.zero_apply,add_zero] at hu hv
   simpa [hv] using hu
+
+omit [NeZero d] in
+lemma across_zero {P J : Obs d (n+1)} {k l j : ℕ}
+    (hp : Commute P (Q F.S l j 0)) (hj : Commute J (Q F.S l j 0))
+    (ht : F.Tested A r) (hk : l+r ≤ k+1) (he : k+r ≤ j+1) :
+    SpinMoment.symTest P J (F.across A k 2) = 0 := by
+  rw [Family.across,Finset.sum_apply,map_sum]
+  apply sum_eq_zero
+  intro i hi
+  obtain ⟨hi,h₁,h₂⟩ := mem_filter.mp hi
+  have hw := ht.width i hi
+  exact term_zero hp hj (by omega) (by omega)
 
 end Kpz.ThermalTransport.FiniteRow
 

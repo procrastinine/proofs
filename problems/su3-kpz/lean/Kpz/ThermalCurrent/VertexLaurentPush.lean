@@ -35,14 +35,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport Kpz.Setting
@@ -54,12 +53,12 @@ variable {c : Flows} [NeZero m] {η : Bond (d^m)} {R : Gate α (d^m)} {S : Gate 
 open Kpz.ThermalState
 open Filter Topology
 
-variable {P : List (Slot T β)} {D' : List (Slot T γ)} {B' : List (Slot T δ)}
+variable {P : List (Slot (T.rows Q) β)} {D' : List (Slot (T.rows Q) γ)} {B' : List (Slot (T.rows Q) δ)}
     [Nonempty α] [Nonempty β] [Nonempty γ] [Nonempty δ]
 
 namespace Layout
 
-variable (L : Layout A P D' B') (W : Network T)
+variable (L : Layout A P D' B') (W : Network (T.rows Q))
     {Z : Gate γ (d^m)} {U₂ : Train η Z}
 
 
@@ -92,11 +91,11 @@ lemma push_image {S' : Gate (α × δ) (d^m)} {U' : Train η S'}
   have hh := hi.agree hw
   rwa [L.push_bare W R Z hs Y,hw.gate] at hh
 
-variable {S₀ : Gate (T.Carrier s) (d^m)} {U₀ : Train η S₀}
+variable {S₀ : Gate ((T.rows Q).Carrier s) (d^m)} {U₀ : Train η S₀}
 
 lemma push_corrected
-    (L : Layout A (columns T s n) (columns T s (K-n)) (columns T s K))
-    (hA : W.Coherent A c U) (h₀ : W.Coherent [bare T s] c U₀)
+    (L : Layout A (columns (T.rows Q) s n) (columns (T.rows Q) s (K-n)) (columns (T.rows Q) s K))
+    (hA : W.Coherent A c U) (h₀ : W.Coherent [bare (T.rows Q) s] c U₀)
     (ha : U.Corrected b X l w J M D E)
     (g : Train.WaveReady η b H C l J M D τ)
     (hn : n ≤ K) (he : U₀.B ≤ ε) (hc : EntryControl S₀ ε) (hb : U.B + K*ε ≤ H) :

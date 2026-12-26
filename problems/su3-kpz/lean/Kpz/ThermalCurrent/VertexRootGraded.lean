@@ -53,15 +53,17 @@ theorem graded (h : RootInput U ω ρ ν Γ Γ₀)
     (hy : y ≠ 0) (ht : Test S.V S.h σ (S.V.act y)) (hσ : σ ≠ 0) :
     ∃ (D : ℕ → ℕ) (_ : ∀ s, NeZero (D s)) (A : ∀ s, Rep S.𝔤 (Fin (D s)))
       (X : ∀ s, 1 ≤ s → AbsorbingGraph S (A s)), GradedHyp X := by
-  obtain ⟨C,hC,hbnd⟩ := power_absorption S B r ν h.dual_positive hm ho hb hw hω
+  obtain ⟨C,T₀,hC,hbnd⟩ := power_absorption S B r ν h.dual_positive hm ho hb hw hω
   refine h.graded_of_members (m:=m+1) (PowerSite.radius_nonneg ρ ν) hC gaps ?_ hy ht hσ
   have hl : ∀ᶠ s : ℕ in atTop, 2*PowerSite.radius ρ ν < s :=
     tendsto_natCast_atTop_atTop.eventually (eventually_gt_atTop _)
-  filter_upwards [gaps.positive,ha,gaps.tendsto.eventually hbnd,gaps.tendsto.eventually hl] with s hs hh hg he
+  filter_upwards [gaps.positive,ha,gaps.tendsto.eventually (angle_range T₀ 18),gaps.tendsto.eventually hl] with s hs hh hg he
   obtain ⟨n,nn,A,R,g,hrest⟩ := hh
   refine h.member g hs he ?_
-  intro F inst P root z q Sec
-  exact hg q Sec (h.columns g hs).casimir hrest
+  intro F inst P root z q Sec E V
+  have hn : (f s:ℝ) ≠ 0 := by exact_mod_cast (zero_lt_one.trans_le hs).ne'
+  exact (hbnd _ 0 hg q Sec (h.columns g hs).casimir hrest E V).left.mono
+    (by rw [angle_zero hn,one_pow,div_one])
 
 end RootInput
 end Kpz.ThermalCurrent

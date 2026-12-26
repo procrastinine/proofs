@@ -108,17 +108,20 @@ theorem normalized_fusion {M : Fin s → ℕ → A} {c : Fin s → ℂ} {p : ℕ
     (hk : ‖κ‖ ≤ 1) (h₁ : κ 1 = 1)
     (he : reflected (compressed κ M c) * compressed κ M c = 1)
     (hs : 2 * (Real.exp (4*D)^2 + 1) ≤ (s:ℝ)^p) :
-    ∃ U : ℂ → B, DifferentiableOn ℂ U (Metric.ball 0 (1/2)) ∧
+    let U := Doublet.polished κ M c p
+    DifferentiableOn ℂ U (Metric.ball 0 (1/2)) ∧
       (∀ x : ℝ, |x| ≤ 1/2 → star (U x) * U x = 1 ∧ U x * star (U x) = 1) ∧
       (∀ z : ℂ, ‖z‖ ≤ 1/2 → ‖U z - κ (Doublet.fuse M c (Doublet.order p s) z)‖ ≤
         2 * Real.exp (4*D) * (Real.exp (4*D)^2 + 1) / (s:ℝ)^p) ∧
       Jet (Doublet.order p s) U (compressed κ M c) ∧
       (∀ z : ℂ, ‖z‖ ≤ 1/2 → ∀ T : B, Commute T (κ (Doublet.fuse M c (Doublet.order p s) z)) →
-        Commute T (star (κ (Doublet.fuse M c (Doublet.order p s) (star z)))) → Commute T (U z)) := by
+        Commute T (star (κ (Doublet.fuse M c (Doublet.order p s) (star z)))) → Commute T (U z)) ∧
+      (∀ z : ℂ, ‖z‖ ≤ 1/2 → ‖Polar.delta (Doublet.reflected
+        (κ ∘ Doublet.fuse M c (Doublet.order p s)) z)‖ ≤ 1/2) := by
   have hj := inverse_agreement h.size κ M c (le_refl (Doublet.order p s))
     (fun _ _ => by rw [he])
-  obtain ⟨U,hd,hu,hb,ho,hc⟩ := h.unitary_fusion hk h₁ hj hs
-  refine ⟨U,hd,hu,hb,?_,hc⟩
+  obtain ⟨hd,hu,hb,ho,hc⟩ := h.unitary_fusion hk h₁ hj hs
+  refine ⟨hd,hu,hb,?_,hc⟩
   exact (fusion h.size κ M c le_rfl).replace (hd.continuousOn.continuousAt
     (Metric.ball_mem_nhds _ (by norm_num))) ho
 

@@ -5,8 +5,9 @@ import Kpz.Profile.WaveFrequencySignal
 
 Multiplying the spectral kernel by a power of the cosine departure
 improves its small-time behavior. A trigonometric recurrence writes
-the resulting signal in terms of shifted integrated currents. Thus
-the momentum estimate remains cubic in time for every order.
+the resulting signal in terms of shifted integrated currents. A
+polynomial bound on the difference of two signals therefore remains
+valid for every order.
 -/
 
 noncomputable section
@@ -25,9 +26,8 @@ namespace Frequency
 def differenceKernel (n : ℕ) (a t w : ℝ) :=
   (1-cos (w*t))^n * (kernT (a*t) w / 2)
 
-def differenceSignal (q : Matrix (Fin d) (Fin d) ℂ) (k : ℝ)
-    (n : ℕ) (a t : ℝ) :=
-  ∫ w, differenceKernel n a t w ∂Ik q k
+def differenceSignal (μ : Measure ℝ) (n : ℕ) (a t : ℝ) :=
+  ∫ w, differenceKernel n a t w ∂μ
 
 lemma differenceKernel_measurable (n : ℕ) (a : ℝ) :
     Measurable (Function.uncurry (differenceKernel n a)) := by
@@ -38,8 +38,8 @@ lemma differenceKernel_measurable (n : ℕ) (a : ℝ) :
   have hf : Measurable (fun z : ℝ × ℝ => (1-cos (z.2*z.1))^n) := by fun_prop
   exact hf.mul (hm.div_const _)
 
-lemma differenceSignal_measurable (q : Matrix (Fin d) (Fin d) ℂ)
-    (k : ℝ) (n : ℕ) (a : ℝ) : Measurable (differenceSignal q k n a) :=
+lemma differenceSignal_measurable (μ : Measure ℝ) [SFinite μ] (n : ℕ) (a : ℝ) :
+    Measurable (differenceSignal μ n a) :=
   (differenceKernel_measurable n a).stronglyMeasurable.integral_prod_right'.measurable
 
 lemma differenceKernel_nonneg (n : ℕ) (a t w : ℝ) : 0 ≤ differenceKernel n a t w :=
@@ -72,15 +72,15 @@ lemma differenceKernel_succ (n : ℕ) (a t w : ℝ) :
   simp only [kernT,ite_eq_right hw,add_mul,sub_mul,one_mul,mul_add,mul_sub,cos_add,cos_sub]
   ring
 
-lemma differenceSignal_zero (q : Matrix (Fin d) (Fin d) ℂ) (k a t : ℝ) :
-    differenceSignal q k 0 a t = signal q k (a*t) := by
+lemma differenceSignal_zero (μ : Measure ℝ) (a t : ℝ) :
+    differenceSignal μ 0 a t = signal μ (a*t) := by
   simp only [differenceSignal,differenceKernel,pow_zero,one_mul,integral_div,signal]
 
-lemma differenceSignal_succ (q : Matrix (Fin d) (Fin d) ℂ) (k : ℝ) (n : ℕ) (a t : ℝ) :
-    differenceSignal q k (n+1) a t =
-      differenceSignal q k n 1 t + differenceSignal q k n a t -
-        (differenceSignal q k n (a+1) t + differenceSignal q k n (a-1) t)/2 := by
-  have hi (b : ℝ) := differenceKernel_integrable (Ik q k) n b t
+lemma differenceSignal_succ (μ : Measure ℝ) [IsFiniteMeasure μ] (n : ℕ) (a t : ℝ) :
+    differenceSignal μ (n+1) a t =
+      differenceSignal μ n 1 t + differenceSignal μ n a t -
+        (differenceSignal μ n (a+1) t + differenceSignal μ n (a-1) t)/2 := by
+  have hi (b : ℝ) := differenceKernel_integrable μ n b t
   simp only [differenceSignal,differenceKernel_succ]
   rw [integral_sub ((hi 1).fun_add (hi a)) (((hi (a+1)).fun_add (hi (a-1))).div_const 2),
     integral_div,integral_add (hi 1) (hi a),integral_add (hi _) (hi _)]
@@ -91,25 +91,29 @@ private lemma combine {a b c d A B C D x : ℝ}
   rw [abs_le] at ha hb hc' hd' ⊢
   constructor <;> linarith
 
-theorem differenceSignal_lipschitz (hH : qᴴ = q) (h0 : q ≠ 0) (ht : trace q = 0)
-    (n : ℕ) (a : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ k j t : ℝ,
-      |differenceSignal q k n a t - differenceSignal q j n a t| ≤ C*(|k-j| * |t|^3) := by
+/-- If the signals of two measures differ by at most `h(1+|t|)^m`, then their higher differences
+satisfy the same bound up to a constant that does not depend on the measures. -/
+theorem differenceSignal_close (m n : ℕ) (a : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (μ ν : Measure ℝ) [IsFiniteMeasure μ] [IsFiniteMeasure ν] {h : ℝ}, 0 ≤ h →
+      (∀ t : ℝ, |signal μ t - signal ν t| ≤ h*(1+|t|)^m) →
+      ∀ t : ℝ, |differenceSignal μ n a t - differenceSignal ν n a t| ≤ C*(h*(1+|t|)^m) := by
   induction n generalizing a with
   | zero =>
-    refine ⟨8*|a|^3,by positivity,fun k j t => ?_⟩
+    refine ⟨(1+|a|)^m,by positivity,fun μ ν _ _ h hh hs t => ?_⟩
     rw [differenceSignal_zero,differenceSignal_zero]
-    refine (signal_lipschitz hH h0 ht _ _ _).trans_eq ?_
-    rw [abs_mul,mul_pow]
-    ring
+    refine (hs _).trans ?_
+    have h₁ : 1+|a*t| ≤ (1+|a|)*(1+|t|) := by
+      rw [abs_mul]; nlinarith [abs_nonneg a,abs_nonneg t]
+    calc _ ≤ h*((1+|a|)*(1+|t|))^m := by gcongr
+      _ = _ := by rw [mul_pow]; ring
   | succ n ih =>
     obtain ⟨A,hA,ha⟩ := ih 1
     obtain ⟨B,hB,hb⟩ := ih a
     obtain ⟨C,hC,hc⟩ := ih (a+1)
     obtain ⟨D,hD,hd⟩ := ih (a-1)
-    refine ⟨A+B+C+D,by positivity,fun k j t => ?_⟩
+    refine ⟨A+B+C+D,by positivity,fun μ ν _ _ h hh hs t => ?_⟩
     rw [differenceSignal_succ,differenceSignal_succ]
-    convert combine (ha k j t) (hb k j t) (hc k j t) (hd k j t)
+    convert combine (ha μ ν hh hs t) (hb μ ν hh hs t) (hc μ ν hh hs t) (hd μ ν hh hs t)
       using 2
     ring
 

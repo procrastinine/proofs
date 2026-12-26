@@ -30,7 +30,6 @@ variable {β γ δ : Type} [Fintype β] [DecidableEq β]
 open Kpz.Yangian.Mixed
 open PowerSeries (coeff)
 
-open ShortRoot
 
 open Kpz.Lax Kpz.Profile.Cut Kpz.Rows.Finite
 
@@ -93,27 +92,26 @@ lemma Swaps.sweep {M : PairM α β} {R : Gate α d} {S : Gate β d}
     rw [List.map_cons,List.map_cons,List.prod_cons,List.prod_cons,
       ← mul_assoc,(ht i).eq,mul_assoc,ih,← mul_assoc]
 
-variable [NeZero d] (T : Ladder V h) (Q : RationalSquare V) (u : ℝ)
+variable [NeZero d] (T : RowFamily V h) (u : ℝ)
 
 def rung (s : ℕ) (z : ℝ) := (T.register s).gate (u*s+z)
 
-lemma single_unit (s t : ℕ) : (single T Q u s t)ᴴ * single T Q u s t = 1 ∧
-    single T Q u s t * (single T Q u s t)ᴴ = 1 :=
-  ⟨(T.interchange Q s t (u*s) (u*t)).choose_spec.1,
-    (T.interchange Q s t (u*s) (u*t)).choose_spec.2.1⟩
+lemma single_unit (s t : ℕ) : (single T u s t)ᴴ * single T u s t = 1 ∧
+    single T u s t * (single T u s t)ᴴ = 1 :=
+  ⟨T.link_left u s t,T.link_right u s t⟩
 
 lemma single_gate (s t : ℕ) (z : ℝ) :
-    Swaps (single T Q u s t) (rung T u s z).R (rung T u t z).R := by
+    Swaps (single T u s t) (rung T u s z).R (rung T u t z).R := by
   apply (Matrix.reindexAlgEquiv ℂ ℂ
     (Equiv.prodAssoc (T.Carrier s) (T.Carrier t) (Fin d))).injective
-  have he := (T.interchange Q s t (u*s) (u*t)).choose_spec.2.2.2 z
-  simp only [map_mul,rung,Quadratic.gate,map_smul,as_first,as_left,as_right,
+  have he := T.link_cross u s t z
+  simp only [map_mul,rung,ScaledRow.gate,map_smul,as_first,as_left,as_right,
     Matrix.smul_mul,Matrix.mul_smul,← Matrix.mul_assoc,single,he]
   rw [smul_comm]
 
 lemma single_sweep (s t : ℕ) (z : ℝ) (l : List (Fin n)) (hl : l.Nodup) :
-    Swaps (single T Q u s t) ((rung T u s z).Ul l) ((rung T u t z).Ul l) :=
-  (single_gate T Q u s t z).sweep l hl
+    Swaps (single T u s t) ((rung T u s z).Ul l) ((rung T u t z).Ul l) :=
+  (single_gate T u s t z).sweep l hl
 
 end Laurent
 end Kpz.ThermalCurrent

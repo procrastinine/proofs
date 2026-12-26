@@ -36,7 +36,7 @@ structure InvariantForm (η : Bond d) where
   diagonal : ∀ v r, Supported v r → ‖Q v v‖ ≤ C^2 * B^(r+r) * ‖v‖ * ‖v‖
 
 /-- The form of the centered thermal Hilbert space. -/
-def GibbsLimit.form (G : GibbsLimit η β) : InvariantForm η where
+def GibbsLimit.form {f : Yangian.One d} (G : GibbsLimit η β f) : InvariantForm η where
   Q := G.Q
   hermitian := G.hermitian
   add := G.add
@@ -52,8 +52,8 @@ def GibbsLimit.form (G : GibbsLimit η β) : InvariantForm η where
     have h0 : translate 0 v = v := Subtype.ext (Sh_zero _)
     simpa [h0] using G.cluster v v r r hv hv 0
 
-theorem GibbsLimit.C_pos (G : GibbsLimit η β) : 0 < G.C := one_pos.trans_le G.coefficient
-theorem GibbsLimit.B_pos (G : GibbsLimit η β) : 0 < G.B := one_pos.trans_le G.growth
+theorem GibbsLimit.C_pos {f : Yangian.One d} (G : GibbsLimit η β f) : 0 < G.C := one_pos.trans_le G.coefficient
+theorem GibbsLimit.B_pos {f : Yangian.One d} (G : GibbsLimit η β f) : 0 < G.B := one_pos.trans_le G.growth
 
 namespace InvariantForm
 
@@ -174,7 +174,7 @@ theorem K_symmetric (x y : G.core) :
 
 end InvariantForm
 
-theorem GibbsLimit.inner_embed (G : GibbsLimit η β) (v w : Loc d) :
+theorem GibbsLimit.inner_embed {f : Yangian.One d} (G : GibbsLimit η β f) (v w : Loc d) :
     ⟪G.form.embed v,G.form.embed w⟫_ℂ = G.Q v w := G.form.inner_embed v w
 
 end Kpz.ThermalTransport

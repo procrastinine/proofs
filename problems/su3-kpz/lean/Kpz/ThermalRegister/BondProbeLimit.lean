@@ -66,6 +66,24 @@ lemma physical_kernel (β : ℝ) (hv : V.act v ≠ 0) (t : ℝ) (x : ℤ) (i : F
   rw [sum_congr rfl (fun j _ => he j),sum_const,card_univ,Fintype.card_fin,
     nsmul_eq_mul,mul_div_cancel_left₀ _ (Nat.cast_ne_zero.mpr (NeZero.ne m))]
 
+theorem pair_eq_of_ring (he : η.h = toCfg h) (hh : hᴴ = h)
+    (g : GibbsLimit η β) (hv : V.act v ≠ 0) (hs : η.Conserves (V.act v))
+    (hp : 0 < g.susceptibility (V.act v))
+    (hr : ∀ (t : ℝ) (x : ℤ), ∀ᶠ L in atTop,
+      ringAt h (V.act v ⊗ₖ 1) (V.act v ⊗ₖ 1) β t x L =
+        Q.siteRing c (V.act v) (V.act v) β t x L) :
+    ∀ (t : ℝ) (x : ℤ),
+      let A := g.charge (V.act v) hs hp
+      let B := Q.physicalCharge hc v β hv
+      let E := (Q.cellLimit hc β).equilibrium.induced m
+      ⟪A.q,g.equilibrium.T x (g.equilibrium.U t A.q)⟫_ℂ = ⟪B.q,E.T x (E.U t B.q)⟫_ℂ := by
+  intro t x
+  have hm : Tendsto (fun L : ℕ => m*L) atTop atTop :=
+    tendsto_atTop_mono (fun L => Nat.le_mul_of_pos_left L (NeZero.pos m)) tendsto_id
+  have hl := ((tendsto_ring_spin he hh g (V.act_herm v) t x).congr' (hr t x)).comp hm
+  exact (tendsto_nhds_unique hl (Q.site_limit hc β (V.act_herm v) (V.act_herm v) t x 0)).trans
+    (Q.physical_kernel hc β hv t x 0).symm
+
 theorem spectrum_eq_of_ring (he : η.h = toCfg h) (hh : hᴴ = h)
     (g : GibbsLimit η β) (hv : V.act v ≠ 0) (hs : η.Conserves (V.act v))
     (hp : 0 < g.susceptibility (V.act v))
@@ -73,12 +91,7 @@ theorem spectrum_eq_of_ring (he : η.h = toCfg h) (hh : hᴴ = h)
       ringAt h (V.act v ⊗ₖ 1) (V.act v ⊗ₖ 1) β t x L =
         Q.siteRing c (V.act v) (V.act v) β t x L) :
     (g.charge (V.act v) hs hp).spectrum = (Q.physicalCharge hc v β hv).spectrum := by
-  refine Charge.spectrum_eq_of_pair fun t x => ?_
-  have hm : Tendsto (fun L : ℕ => m*L) atTop atTop :=
-    tendsto_atTop_mono (fun L => Nat.le_mul_of_pos_left L (NeZero.pos m)) tendsto_id
-  have hl := ((tendsto_ring_spin he hh g (V.act_herm v) t x).congr' (hr t x)).comp hm
-  exact (tendsto_nhds_unique hl (Q.site_limit hc β (V.act_herm v) (V.act_herm v) t x 0)).trans
-    (Q.physical_kernel hc β hv t x 0).symm
+  exact Charge.spectrum_eq_of_pair (Q.pair_eq_of_ring hc he hh g hv hs hp hr)
 
 end RationalSquare
 end Kpz.Yangian

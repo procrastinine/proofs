@@ -1,3 +1,4 @@
+import Kpz.ThermalCurrent.LadderRows
 import Kpz.ThermalCurrent.VertexLaurentJetMap
 
 /-!
@@ -38,10 +39,9 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 
 namespace Dressing

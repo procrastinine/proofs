@@ -81,10 +81,10 @@ theorem response_estimate :
       hs₀ hp (by omega : w+1 ≤ L) hw hb ha hab hz hua R he β
   · simpa using transfer_moment R hj' (by positivity) hj hg 1
 
-def components {I J : Type} {μ : ℝ} {g : I → ℂ} {f : J → ℂ} {j : I → ℤ} {k : J → ℤ}
+def components {I : Type} {μ : ℝ} {g : I → ℂ} {j : I → ℤ}
     (hC : transferCost R (traceCost L K a) ≤ C)
     (hD : transferTail R (2*Family.joinCost L p w K) ≤ D) (hB : bound R 1 ≤ D)
-    (hp' : Delayed g j D D) (hf : Delayed f k (D*(s:ℝ)^2) (D*(s:ℝ)^2))
+    (hp' : Delayed g j D D)
     (hm : ‖(∑' i, g i) - ((2*(pressure (law η β T) η (S 2) β m*u^2/s^2):ℝ):ℂ) *
       principal s u μ‖ ≤ u*(C*u^3+D/s)/s) :
     Components (pressure (law η β T) η (S 2) β m)
@@ -94,15 +94,12 @@ def components {I J : Type} {μ : ℝ} {g : I → ℂ} {f : J → ℂ} {j : I �
   refine {
     Cell := Cluster m
     Current := I
-    Spin := J
     m := size
     l := j
-    r := k
     w := base (law η β T)
     V := fun c => Cell.spread η β (S 2) c.1
     q := transfer (law η β T) (response η β U hu w)
     p := g
-    f := f
     positive := base_nonneg _
     law := base_sum _ _
     variance := base_moment (Cell.mean_loss h 2 β T m)
@@ -113,7 +110,6 @@ def components {I J : Type} {μ : ℝ} {g : I → ℂ} {f : J → ℂ} {j : I �
     lengths := h₃
     moment := h₄.trans hB
     current := hp'
-    spin := hf
     mark := hm }
   gcongr
 

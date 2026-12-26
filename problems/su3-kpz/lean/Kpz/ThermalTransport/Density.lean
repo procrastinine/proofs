@@ -55,7 +55,7 @@ theorem inBox_current (hc : η.Conserves q) (n : ℕ) :
 
 namespace GibbsLimit
 
-variable (G : GibbsLimit η β)
+variable {f : Yangian.One d} (G : GibbsLimit η β f)
 
 /-- The static susceptibility in the infinite Gibbs state. -/
 def susceptibility (q : One d) :=

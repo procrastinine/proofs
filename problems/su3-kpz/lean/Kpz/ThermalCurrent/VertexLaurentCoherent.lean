@@ -35,14 +35,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport Kpz.Setting
@@ -51,7 +50,7 @@ variable {c : Flows} [NeZero m] {η : Bond (d^m)} {R : Gate α (d^m)} {S : Gate 
     {U : Train η R} {U₁ : Train η S}
 
 
-structure Coherent (W : Network T) (A : List (Slot T α)) (c : Flows)
+structure Coherent (W : Network (T.rows Q)) (A : List (Slot (T.rows Q) α)) (c : Flows)
     (U : Train η R) : Prop where
   width_le : width c ≤ m
   split : Separated A
@@ -59,7 +58,7 @@ structure Coherent (W : Network T) (A : List (Slot T α)) (c : Flows)
   gate : R.R = (W.blockGate A m).R
   left : ∀ n, U.C n false = thA (endSite false n) (W.edge A m c)
 
-lemma Coherent.empty (W : Network T) (η : Bond (d^m)) (hw : width c ≤ m) :
+lemma Coherent.empty (W : Network (T.rows Q)) (η : Bond (d^m)) (hw : width c ≤ m) :
     W.Coherent [] c (Train.unit η) where
   width_le := hw
   split := List.Pairwise.nil
@@ -109,7 +108,7 @@ lemma gB_extend (X : PairM β (Fin d)) :
   rw [siteHom_apply,kronecker_apply,Matrix.one_apply,mul_comm]
   rfl
 
-variable [Nonempty α] [Nonempty β] {P : List (Slot T β)}
+variable [Nonempty α] [Nonempty β] {P : List (Slot (T.rows Q) β)}
 
 lemma Coherent.combine (h : W.Coherent A c U) (g : W.Coherent P c U₁) :
     W.Coherent (P.map (Slot.map (siteStar α β)) ++ A.map (Slot.map (auxStar α β))) c
@@ -138,9 +137,9 @@ lemma Coherent.concat [Nonempty γ] (h : W.Coherent A c U) (g : W.Coherent P c U
   rw [List.map_append,List.map_map,List.map_map] at he
   have hs : (productStar f j hc).comp (siteStar _ _) = j :=
     StarAlgHom.ext (productStar_site f j hc)
-  have hA : Slot.map (T:=T) (productStar f j hc) ∘ Slot.map (auxStar _ _) = Slot.map f :=
+  have hA : Slot.map (T:=T.rows Q) (productStar f j hc) ∘ Slot.map (auxStar _ _) = Slot.map f :=
     funext (Slot.join_aux f j hc)
-  have hP : Slot.map (T:=T) (productStar f j hc) ∘ Slot.map (siteStar _ _) = Slot.map j := by
+  have hP : Slot.map (T:=T.rows Q) (productStar f j hc) ∘ Slot.map (siteStar _ _) = Slot.map j := by
     funext i
     rw [Function.comp_apply,Slot.map_map,hs]
   rw [hA,hP] at he

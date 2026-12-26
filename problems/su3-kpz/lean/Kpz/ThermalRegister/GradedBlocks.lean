@@ -44,6 +44,32 @@ def Absorbs (Sec : LaxData.Sectors A.T) (R : Gate α d) (M : ℝ) : Prop :=
     (∀ i, i ≠ 0 → 1 + ∑ j, LaxData.pjl R.R (Sec.P i) (Sec.P j) * m j ≤ m i) ∧
     ∀ i, m i ≤ M
 
+/-- One supersolution for a gate and for a second gate, in practice its reversal. -/
+def AbsorbsBoth (Sec : LaxData.Sectors A.T) (R R' : Gate α d) (M : ℝ) : Prop :=
+  1 ≤ M ∧ ∃ m : Fin (Sec.k+1) → ℝ, m 0 = 0 ∧ (∀ i, 0 ≤ m i) ∧
+    (∀ i, i ≠ 0 → 1 + ∑ j, LaxData.pjl R.R (Sec.P i) (Sec.P j) * m j ≤ m i) ∧
+    (∀ i, i ≠ 0 → 1 + ∑ j, LaxData.pjl R'.R (Sec.P i) (Sec.P j) * m j ≤ m i) ∧
+    ∀ i, m i ≤ M
+
+lemma AbsorbsBoth.left {R' : Gate α d} (h : AbsorbsBoth (A:=A) Sec R R' M) :
+    Absorbs (A:=A) Sec R M := by
+  obtain ⟨h₁,m,h₀,h₂,h₃,_,h₄⟩ := h
+  exact ⟨h₁,m,h₀,h₂,h₃,h₄⟩
+
+lemma Absorbs.both (h : Absorbs (A:=A) Sec R M) : AbsorbsBoth (A:=A) Sec R R M := by
+  obtain ⟨h₁,m,h₀,h₂,h₃,h₄⟩ := h
+  exact ⟨h₁,m,h₀,h₂,h₃,h₃,h₄⟩
+
+lemma AbsorbsBoth.mono {R' : Gate α d} (h : AbsorbsBoth (A:=A) Sec R R' M) {M' : ℝ}
+    (hM : M ≤ M') : AbsorbsBoth (A:=A) Sec R R' M' := by
+  obtain ⟨h₁,m,h₀,h₂,h₃,h₃',h₄⟩ := h
+  exact ⟨h₁.trans hM,m,h₀,h₂,h₃,h₃',fun i => (h₄ i).trans hM⟩
+
+lemma Absorbs.mono (h : Absorbs (A:=A) Sec R M) {M' : ℝ} (hM : M ≤ M') :
+    Absorbs (A:=A) Sec R M' := by
+  obtain ⟨h₁,m,h₀,h₂,h₃,h₄⟩ := h
+  exact ⟨h₁.trans hM,m,h₀,h₂,h₃,fun i => (h₄ i).trans hM⟩
+
 lemma self_reverse (η : Bond d) (β : ℝ) (Sec : LaxData.Sectors A.T)
     (hR : R.Rᴴ = R.R) :
     reverseKernel (A:=A) η β R Sec 0 = stepKernel (A:=A) η β R Sec 0 := by
@@ -97,31 +123,31 @@ include C in
 and the one-block hitting times, not on the dimension of each physical site. -/
 theorem both_of_blocks (hs : SymmetricBlocks A ξ β Q)
     (h : ∀ {n : ℕ}, Graded (A:=A) Sec g D (Q.Ug (r:=n)))
-    (h₀ : reverseKernel (A:=A) ξ β Q Sec 0 = stepKernel (A:=A) ξ β Q Sec 0)
     (hM : 1 ≤ M)
     (htime : ∃ f : Fin (Sec.k+1) → ℝ, (∀ i, 1 ≤ f i) ∧ (∀ i, f i ≤ M) ∧
-      ∀ i, 1 + ∑ j, stepKernel (A:=A) ξ β Q Sec 0 i j * f j ≤ f i) :
+      (∀ i, 1 + ∑ j, stepKernel (A:=A) ξ β Q Sec 0 i j * f j ≤ f i) ∧
+      ∀ i, 1 + ∑ j, reverseKernel (A:=A) ξ β Q Sec 0 i j * f j ≤ f i) :
     Nonempty (Blocks C.grading (stepKernel (A:=A) ξ β Q Sec) M) ∧
       Nonempty (Blocks C.grading (reverseKernel (A:=A) ξ β Q Sec) M) := by
-  obtain ⟨f,hf,hb,ht⟩ := htime
+  obtain ⟨f,hf,hb,ht,ht'⟩ := htime
   constructor
   · refine ⟨fun j => dualKernel (A:=A) Sec Q.Ugᴴ (state ξ β j),
-      fun j => (@h (j+1)).admissible C (hs.single j), ?_, f, hf, hb, hM, ht⟩
-    rw [← h₀, reverseKernel, state_singleton, dual_singleton]
+      fun j => (@h (j+1)).admissible C (hs.single j), f, hf, hb, hM, ht, ?_⟩
+    rw [state_singleton, dual_singleton, ← state_singleton ξ β]
+    exact ht'
   refine ⟨fun j => dualKernel (A:=A) Sec (Q.Ugᴴ)ᴴ (state ξ β j),
     fun j => (@h (j+1)).inverse.admissible C (hs.single j).inverse,
-    ?_, f, hf, hb, hM, ?_⟩
-  · rw [h₀]
-    unfold stepKernel
-    rw [state_singleton, dual_singleton, conjTranspose_conjTranspose]
-  rw [h₀]
+    f, hf, hb, hM, ht', ?_⟩
+  rw [state_singleton, dual_singleton, conjTranspose_conjTranspose, ← state_singleton ξ β]
   exact ht
 
 include he hr h h₀ hM in
 theorem both :
     Nonempty (Blocks C.grading (stepKernel (A:=A) η β R Sec) M) ∧
       Nonempty (Blocks C.grading (reverseKernel (A:=A) η β R Sec) M) :=
-  C.both_of_blocks β (symmetric_blocks he hr β) h.row h₀ hM.1 (hM.time hr η β)
+  C.both_of_blocks β (symmetric_blocks he hr β) h.row hM.1 (by
+    obtain ⟨f,h₁,h₂,h₃⟩ := hM.time hr η β
+    exact ⟨f,h₁,h₂,h₃,h₀.symm ▸ h₃⟩)
 
 include C
 

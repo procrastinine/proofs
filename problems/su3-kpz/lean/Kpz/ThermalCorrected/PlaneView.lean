@@ -44,9 +44,9 @@ lemma evo_hom (f : M ι →ₐ[ℂ] M κ) (H X : M ι) (t : ℝ) :
     f (evo H t X) = evo (f H) t (f X) := by
   rw [← evo_imaginary,← evo_imaginary,imaginary_hom,map_smul]
 
-theorem Signal.map {μ : Measure ℝ} {T D L : ℝ}
-    (h : Signal μ T D L β H H W) (f : M ι →⋆ₐ[ℂ] M κ) :
-    Signal μ T D L β (f H) (f H) (f W) := by
+theorem Signal.map {μ : Measure ℝ} {T D L : ℝ} {K : M ι}
+    (h : Signal μ T D L β H K W) (f : M ι →⋆ₐ[ℂ] M κ) :
+    Signal μ T D L β (f H) (f K) (f W) := by
   have he (X Y : M ι) : gibbs (f X) β (f Y) = gibbs X β Y := gibbs_hom f.toAlgHom X Y β
   have hv (t : ℝ) : evo (f H) t (f W) = f (evo H t W) := (evo_hom f.toAlgHom H W t).symm
   intro t ht
@@ -106,10 +106,9 @@ theorem view_signal (G : GibbsLimit η β) (hc : η.Conserves q)
   obtain ⟨_,_,_,_,_,_,_,_,f,hx,hi,rfl,rfl⟩ := hv
   exact (hr hx hi k T ht htr).map f
 
-def realized (G : GibbsLimit η β) (hc : η.Conserves q) (hp : 0 < G.susceptibility q)
+def realized {f : Kpz.Yangian.One d} (G : GibbsLimit η β f) (hc : η.Conserves q) (hp : 0 < G.susceptibility q)
     (k : ℝ) : Realization ((G.charge q hc hp).spectrum.symm.I k) :=
   timeSum.symmetric (μ:=(G.charge q hc hp).spectrum.I)
     (G.realization q hc hp k) (G.realization q hc hp (-k))
 
 end Kpz.ThermalTransport.FiniteRow
-

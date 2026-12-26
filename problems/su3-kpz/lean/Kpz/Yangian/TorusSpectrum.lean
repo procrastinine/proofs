@@ -1,5 +1,5 @@
 import Kpz.Yangian.MaximalTorus
-import Kpz.ThermalCurrent.VertexRootBlocks
+import Kpz.ThermalCurrent.VertexJoint
 
 /-!
 # Joint adjoint spectrum of a maximal commuting family
@@ -89,26 +89,13 @@ lemma decomposition (C : Torus V r) (hV : V.cT ≠ 0) :
     unfold T
     rw [← V.comm_act_lc,← V.comm_act_lc,← V.comm_act_lc,← V.comm_act_lc]
     exact ad_comm (sub_eq_zero.mp (C.abelian a b)) _
-  obtain ⟨J,_,P,hp,_,hs⟩ := Kpz.ThermalCurrent.Reduction.decompose T ht
-  have eigen (j : J) (a : Fin r) : ∃ z : ℝ, T a * P j = (z:ℂ) • P j := by
-    obtain ⟨z,hz⟩ := (hp j).scalar (T a * P j)
-      (by rw [← Matrix.mul_assoc,((hp j).inv a).eq,Matrix.mul_assoc,(hp j).idem])
-      (by rw [Matrix.mul_assoc,(hp j).idem])
-      (fun b => (hc a b).mul_left ((hp j).inv b))
-    have he := congrArg Matrix.conjTranspose hz
-    rw [conjTranspose_mul,(hp j).herm,ht,((hp j).inv a).eq,hz,
-      conjTranspose_smul,(hp j).herm] at he
-    have hh := smul_left_injective ℂ (hp j).nonzero he
-    refine ⟨z.re,hz.trans ?_⟩
-    rw [Complex.re_eq_add_conj,← Complex.star_def,← hh]
-    congr 1
-    ring
-  choose ω hω using eigen
-  refine ⟨J,inferInstance,ω,?_⟩
+  obtain ⟨J,_,⟨R⟩⟩ := Kpz.ThermalCurrent.Reduction.resolve T ht hc
+  refine ⟨J,inferInstance,R.value,?_⟩
   rintro _ ⟨z,rfl⟩
-  refine ⟨fun j => V.lc (P j *ᵥ z),fun j => ⟨⟨_,rfl⟩,fun a => ?_⟩,?_⟩
-  · rw [ad_apply,H,V.comm_act_lc,mulVec_mulVec,show adH G (C.u a) * P j = _ from hω j a,smul_mulVec,map_smul]
-  rw [← map_sum, ← sum_mulVec, hs, one_mulVec]
+  refine ⟨fun j => V.lc (R.P j *ᵥ z),fun j => ⟨⟨_,rfl⟩,fun a => ?_⟩,?_⟩
+  · rw [ad_apply,H,V.comm_act_lc,mulVec_mulVec,
+      show adH G (C.u a) * R.P j = _ from R.eigen j a,smul_mulVec,map_smul]
+  rw [← map_sum, ← sum_mulVec, R.total, one_mulVec]
 
 lemma finite (C : Torus V r) (hV : V.cT ≠ 0) : Set.Finite {w | C.HasWeight w} := by
   obtain ⟨J,_,ω,hω⟩ := C.decomposition hV

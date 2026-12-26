@@ -60,14 +60,11 @@ end General
 
 variable (η : Bond d) (β : ℝ) (s : Finset (Fin (n+1))) (q : One d) (f : Fin (n+1) → ℂ)
 
-/-- The dual bound is uniform in the length and in the spatial
-modulation, including long-wavelength Fourier waves. -/
-theorem weightedDual_bound (hq : trace q = 0) :
-    let H := η.HZ 0 (n+1)
+/-- The second moment of a sum of dual spins, for any state in which they decorrelate exponentially. -/
+theorem weightedDual_gram {H : Matrix (Cfg d (n+1)) (Cfg d (n+1)) ℂ} {C : ℝ}
+    (hg : ∀ i j, ‖gibbs H β (dual H i β q * (dual H j β q)ᴴ)‖ ≤ C^2 * (1/2) ^ (offset i j).natAbs) :
     let D := weightedDual H β s q f
-    (gibbs H β (D * Dᴴ)).re ≤ 3 * (dualBound η β q)^2 * amplitudeSq s f := by
-  let H := η.HZ 0 (n+1)
-  let C := dualBound η β q
+    (gibbs H β (D * Dᴴ)).re ≤ 3 * C^2 * amplitudeSq s f := by
   let D (i : Fin (n+1)) := star (f i) • dual H i β q
   have hterm (i j : Fin (n+1)) :
       ‖gibbs H β (D i * (D j)ᴴ)‖ ≤ C^2 * (‖f i‖ * ‖f j‖ * (1/2) ^ (offset i j).natAbs) := by
@@ -75,8 +72,7 @@ theorem weightedDual_bound (hq : trace q = 0) :
     rw [conjTranspose_smul, star_star, Matrix.smul_mul, Matrix.mul_smul, gibbs_smul,
       gibbs_smul, norm_mul, norm_mul, norm_star]
     refine le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-      (dual_gram η i β q hq j) (norm_nonneg _)) (norm_nonneg _)) ?_
-    unfold C
+      (hg i j) (norm_nonneg _)) (norm_nonneg _)) ?_
     exact le_of_eq (by ring)
   change (gibbs H β ((∑ i ∈ s, D i) * (∑ i ∈ s, D i)ᴴ)).re ≤ 3 * C^2 * amplitudeSq s f
   rw [conjTranspose_sum, Finset.sum_mul, gibbs_sum]
@@ -91,5 +87,13 @@ theorem weightedDual_bound (hq : trace q = 0) :
       simp only [← Finset.mul_sum]
       rw [mul_comm 3, mul_assoc]
       exact mul_le_mul_of_nonneg_left (geom_half_quadratic s fun i => ‖f i‖) (sq_nonneg _)
+
+/-- The dual bound is uniform in the length and in the spatial
+modulation, including long-wavelength Fourier waves. -/
+theorem weightedDual_bound (hq : trace q = 0) :
+    let H := η.HZ 0 (n+1)
+    let D := weightedDual H β s q f
+    (gibbs H β (D * Dᴴ)).re ≤ 3 * (dualBound η β q)^2 * amplitudeSq s f :=
+  weightedDual_gram β s q f fun i j => dual_gram η i β q hq j
 
 end Kpz.ThermalState

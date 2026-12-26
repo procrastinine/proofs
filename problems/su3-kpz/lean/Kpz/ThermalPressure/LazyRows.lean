@@ -80,7 +80,7 @@ lemma allowance_control (hU : 1 ≤ U) (hu : U ≤ L) :
   have hp : 0 < U := by linarith
   have hl := Real.log_nonneg hU
   unfold allowance
-  refine ⟨by nlinarith, ?_⟩
+  refine ⟨le_mul_of_one_le_right (by linarith) (one_le_pow₀ (by linarith)), ?_⟩
   have hh := Real.log_le_log hp hu
   gcongr
   linarith

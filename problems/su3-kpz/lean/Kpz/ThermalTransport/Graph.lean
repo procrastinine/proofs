@@ -88,7 +88,7 @@ variable {α : Type} [Fintype α] [DecidableEq α] [Nonempty α] {R : Gate α d}
 
 theorem Row.generator (A : G.Row R) (hs : SuthGate R η) (v : Loc d) :
     IsGen G.form.U (A.op (G.form.embed v)) (A.op (G.form.embed (η.Kloc v))) :=
-  (A.project v).generator (A.project (η.Kloc v)) (fun _ hw => R.inner_K_Trow η hs hw v.2)
+  (A.project v).generator (A.project (η.Kloc v)) (fun _ hw => R.inner_K_Trow η hs.telescopes hw v.2)
 
 end GibbsLimit
 end Kpz.ThermalTransport

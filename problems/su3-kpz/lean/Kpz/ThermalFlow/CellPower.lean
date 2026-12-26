@@ -3,10 +3,10 @@ import Kpz.ThermalFlow.CellKernel
 /-!
 # Absorption times under grouping
 
-At zero rapidity the two orientations agree on an unweighted physical
-site. On an unweighted cell both directions therefore give the same
-power of that single-site transfer. A supersolution for a single site
-also works for a cell of any positive length.
+On an unweighted cell each direction of the sweep gives a power of the
+transfer of a single site. The reverse direction belongs to the gate at
+the opposite rapidity. A common supersolution for the two gates on a
+single site also works for a cell of any positive length.
 -/
 
 noncomputable section
@@ -42,11 +42,11 @@ lemma transfer_power (R : Gate α d) (n : ℕ) :
     rw [← tensor_unit n 1,transfer_compose,ih,pow_succ']
     rfl
 
-lemma transfer_power_rev (R : Gate α d) (hk : R.Rᴴ = -R.R) (n : ℕ) :
-    transfer (R.Ug (r:=n))ᴴ 1 = transfer (R.Ug (r:=1)) 1 ^ n := by
-  have he : (R.Ug (r:=1))ᴴ = -R.Ug (r:=1) := by
-    rw [R.Ug_one,Gate.Rg,← thA_conjTranspose,hk,map_neg]
-  have hs : transfer (R.Ug (r:=1))ᴴ 1 = transfer (R.Ug (r:=1)) 1 := by
+lemma transfer_power_rev (R R' : Gate α d) (hk : R.Rᴴ = -R'.R) (n : ℕ) :
+    transfer (R.Ug (r:=n))ᴴ 1 = transfer (R'.Ug (r:=1)) 1 ^ n := by
+  have he : (R.Ug (r:=1))ᴴ = -R'.Ug (r:=1) := by
+    rw [R.Ug_one,R'.Ug_one,Gate.Rg,Gate.Rg,← thA_conjTranspose,hk,map_neg]
+  have hs : transfer (R.Ug (r:=1))ᴴ 1 = transfer (R'.Ug (r:=1)) 1 := by
     rw [he]
     refine LinearMap.ext fun F => LinearMap.ext fun X => ?_
     simp only [transfer_apply,vcj_apply,vadj_apply,conjTranspose_neg,Matrix.neg_mul,
@@ -62,19 +62,21 @@ lemma transfer_power_rev (R : Gate α d) (hk : R.Rᴴ = -R.R) (n : ℕ) :
     rfl
 
 omit [NeZero m] in
-theorem tracial_reverse (hs : SymmetricBlocks A ξ β (cellGate R m)) (hk : R.Rᴴ = -R.R) :
+theorem tracial_reverse {R' : Gate α d} (hs : SymmetricBlocks A ξ β (cellGate R m))
+    (hs' : SymmetricBlocks A ξ β (cellGate R' m)) (hk : R.Rᴴ = -R'.R) :
     reverseKernel (A:=A) ξ β (cellGate R m) Sec 0 =
-      stepKernel (A:=A) ξ β (cellGate R m) Sec 0 := by
+      stepKernel (A:=A) ξ β (cellGate R' m) Sec 0 := by
   have ht : transfer ((cellGate R m).Ug (r:=1))ᴴ (state ξ β 0) =
-      transfer ((cellGate R m).Ug (r:=1)) (state ξ β 0) := by
-    rw [ug_cellGate,← extend_star _ (fun _ => (conjTranspose_reindex ..).symm),
-      state_singleton,transfer_cells,transfer_cells,transfer_power_rev R hk (m*1),transfer_power R (m*1)]
+      transfer ((cellGate R' m).Ug (r:=1)) (state ξ β 0) := by
+    rw [ug_cellGate,ug_cellGate,← extend_star _ (fun _ => (conjTranspose_reindex ..).symm),
+      state_singleton,transfer_cells,transfer_cells,transfer_power_rev R R' hk (m*1),
+      transfer_power R' (m*1)]
   funext i j
   unfold reverseKernel stepKernel killed
   let f (l : Fin (Sec.k+1)) := if j = l then (1:ℝ) else 0
   have he := congrArg (fun T : Module.End ℂ (Module.End ℂ (Mat α)) =>
     T (sectorTest Sec f)) ht
-  rw [(hs.single 0).inverse.action,(hs.single 0).action] at he
+  rw [(hs.single 0).inverse.action,(hs'.single 0).action] at he
   have h := congrFun (sectorTest_injective Sec he) i
   simp only [run,f,mul_ite,mul_one,mul_zero,sum_ite_eq,mem_univ,ite_true] at h
   rw [h]
@@ -119,11 +121,12 @@ theorem powered_run (hr : Rotates R A S.V) (hs : SymmetricBlocks A ξ β (cellGa
   rw [← (hs.single 0).kill hf,ug_cellGate,state_singleton,transfer_cells,transfer_power]
   simpa using hp (m*1)
 
-theorem cell_time {M : ℝ} (hr : Rotates R A S.V)
-    (hs : SymmetricBlocks A ξ β (cellGate R m)) (hM : Absorbs (A:=A) Sec R M) :
-    ∃ f : Fin (Sec.k+1) → ℝ, (∀ i, 1 ≤ f i) ∧ (∀ i, f i ≤ M) ∧
-      ∀ i, 1 + ∑ j, stepKernel (A:=A) ξ β (cellGate R m) Sec 0 i j * f j ≤ f i := by
-  obtain ⟨hM,t,hz,hp,ht,hb⟩ := hM
+private lemma step_time {t : Fin (Sec.k+1) → ℝ} (hr : Rotates R A S.V)
+    (hs : SymmetricBlocks A ξ β (cellGate R m)) (hz : t 0 = 0) (hp : ∀ i, 0 ≤ t i)
+    (ht : ∀ i, i ≠ 0 → 1 + ∑ j, LaxData.pjl R.R (Sec.P i) (Sec.P j) * t j ≤ t i) :
+    (∀ i, 1 ≤ if i = 0 then 1 else t i) ∧
+      ∀ i, 1 + ∑ j, stepKernel (A:=A) ξ β (cellGate R m) Sec 0 i j *
+        (if j = 0 then 1 else t j) ≤ if i = 0 then 1 else t i := by
   let f (i : Fin (Sec.k+1)) := if i = 0 then 1 else t i
   let p := killed (A:=A) Sec (R.Ug (r:=1)) 1
   have hn (i j) : 0 ≤ p i j := killed_nonneg zero_le_one i j
@@ -143,14 +146,27 @@ theorem cell_time {M : ℝ} (hr : Rotates R A S.V)
     linarith
   have hle := run_power p hn ht' m (NeZero.pos m)
   rw [← powered_run hr hs hz] at hle
-  refine ⟨f,fun i => (le_add_of_nonneg_right (sum_nonneg fun j _ =>
-    mul_nonneg (hn i j) (hp j))).trans (hh i),fun i => ?_,fun i => ?_⟩
-  · unfold f
-    split_ifs
-    · exact hM
-    exact hb i
+  refine ⟨fun i => (le_add_of_nonneg_right (sum_nonneg fun j _ =>
+    mul_nonneg (hn i j) (hp j))).trans (hh i),fun i => ?_⟩
   refine le_trans ?_ ((add_le_add le_rfl (hle i)).trans (hh i))
   exact add_le_add le_rfl (sum_le_sum fun j _ => by
-    by_cases hj : j = 0 <;> simp [f,hj,stepKernel,killed])
+    by_cases hj : j = 0 <;> simp [hj,stepKernel,killed])
+
+/-- A common supersolution for a gate and for its reversal gives one for the two sweeps of a
+cell. -/
+theorem cell_time {R' : Gate α d} {M : ℝ} (hr : Rotates R A S.V) (hr' : Rotates R' A S.V)
+    (hs : SymmetricBlocks A ξ β (cellGate R m)) (hs' : SymmetricBlocks A ξ β (cellGate R' m))
+    (hk : R.Rᴴ = -R'.R) (hM : AbsorbsBoth (A:=A) Sec R R' M) :
+    ∃ f : Fin (Sec.k+1) → ℝ, (∀ i, 1 ≤ f i) ∧ (∀ i, f i ≤ M) ∧
+      (∀ i, 1 + ∑ j, stepKernel (A:=A) ξ β (cellGate R m) Sec 0 i j * f j ≤ f i) ∧
+      ∀ i, 1 + ∑ j, reverseKernel (A:=A) ξ β (cellGate R m) Sec 0 i j * f j ≤ f i := by
+  obtain ⟨hM,t,hz,hp,ht,ht',hb⟩ := hM
+  obtain ⟨h₁,h₂⟩ := step_time (m:=m) hr hs hz hp ht
+  refine ⟨_,h₁,fun i => ?_,h₂,?_⟩
+  · split_ifs
+    · exact hM
+    exact hb i
+  rw [tracial_reverse hs hs' hk]
+  exact (step_time hr' hs' hz hp ht').2
 
 end Kpz.ThermalFlow

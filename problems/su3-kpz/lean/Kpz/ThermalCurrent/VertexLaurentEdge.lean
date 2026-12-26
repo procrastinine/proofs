@@ -34,14 +34,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable (W : Network T)
+variable (W : Network (T.rows Q))
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport
@@ -49,7 +48,7 @@ open Kpz.ThermalHierarchy Kpz.ThermalTransport
 variable {c : Flows} [NeZero m]
 
 
-def blockGate (A : List (Slot T α)) (m : ℕ) : Gate α (d^m) where
+def blockGate (A : List (Slot (T.rows Q) α)) (m : ℕ) : Gate α (d^m) where
   R := encodeRegister α d m (W.rows m A)
   unit_left := by rw [← encodeRegister_star,← map_mul,(W.rows_unit m A).left,map_one]
   unit_right := by rw [← encodeRegister_star,← map_mul,(W.rows_unit m A).right,map_one]
@@ -58,31 +57,31 @@ lemma blockGate_append (m : ℕ) :
     (W.blockGate (A++B) m).R = (W.blockGate A m).R * (W.blockGate B m).R := by
   simp only [blockGate,rows_append,map_mul]
 
-lemma blockGate_map (f : Emb α β) (A : List (Slot T α)) (m : ℕ) :
+lemma blockGate_map (f : Emb α β) (A : List (Slot (T.rows Q) α)) (m : ℕ) :
     extendStar _ f (W.blockGate A m).R = (W.blockGate (A.map (Slot.map f)) m).R := by
   simp only [blockGate,encode_extend,rows_map]
 
-lemma blockGate_single (i : Slot T α) (m : ℕ) :
+lemma blockGate_single (i : Slot (T.rows Q) α) (m : ℕ) :
     (W.blockGate [i] m).R = extendStar _ i.put
-      (cellGate ((T.register i.level).gate (W.u * i.level)) m).R := by
+      (cellGate (((T.rows Q).register i.level).gate (W.u * i.level)) m).R := by
   simp only [blockGate,rows,List.map_singleton,List.prod_singleton,sweep,cellGate,encode_extend]
 
 lemma blockGate_empty (m : ℕ) : (W.blockGate (α:=α) [] m).R = 1 := by
   simp only [blockGate,rows,List.map_nil,List.prod_nil,map_one]
 
-def edge (A : List (Slot T α)) (m : ℕ) [NeZero m] (c : Flows) :=
-  start W.square (W.probeList A) m c
+def edge (A : List (Slot (T.rows Q) α)) (m : ℕ) [NeZero m] (c : Flows) :=
+  start Q (W.probeList A) m c
 
-lemma edge_map (f : Emb α β) (A : List (Slot T α)) (hw : width c ≤ m) :
+lemma edge_map (f : Emb α β) (A : List (Slot (T.rows Q) α)) (hw : width c ≤ m) :
     extendStar _ f (W.edge A m c) = W.edge (A.map (Slot.map f)) m c := by
-  rw [edge,edge,←probeList_map, start_map W.square _ (W.probeList_smooth _) hw]
+  rw [edge,edge,←probeList_map, start_map Q _ (W.probeList_smooth _) hw]
 
-lemma edge_single (i : Slot T α) (hw : width c ≤ m) :
-    W.edge [i] m c = extendStar _ i.put (start W.square (W.probeGate i.level) m c) := by
-  rw [edge,probeList_single,probeAt,start_map W.square _ (W.probeGate_cross _).smooth hw]
+lemma edge_single (i : Slot (T.rows Q) α) (hw : width c ≤ m) :
+    W.edge [i] m c = extendStar _ i.put (start Q (W.probeGate i.level) m c) := by
+  rw [edge,probeList_single,probeAt,start_map Q _ (W.probeGate_cross _).smooth hw]
 
 lemma edge_empty (hw : width c ≤ m) : W.edge (α:=α) [] m c = 0 :=
-  start_unit W.square hw
+  start_unit Q hw
 
 lemma edge_snoc (ha : Separated A) (hi : i.Away A) (hw : width c ≤ m) :
     W.edge (A ++ [i]) m c = W.edge [i] m c +

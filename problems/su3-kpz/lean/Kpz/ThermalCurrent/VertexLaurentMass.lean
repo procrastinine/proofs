@@ -29,7 +29,6 @@ variable {β γ δ : Type} [Fintype β] [DecidableEq β]
 open Kpz.Yangian.Mixed
 open PowerSeries (coeff)
 
-open ShortRoot
 
 
 def mass (l : List ℕ) (t : ℕ) := (l.map fun s => ((s:ℝ)/t)^2).sum
@@ -44,11 +43,10 @@ lemma cost_ratio {u : ℝ} (hu : 1 ≤ u) (h : ℝ) :
     coefficientCost h u ≤ coefficientCost h 1 * u := by
   unfold coefficientCost
   rw [abs_one,abs_of_nonneg (by linarith : 0 ≤ u)]
-  nlinarith [mul_nonneg (abs_nonneg h) (sub_nonneg.mpr hu),
-    mul_nonneg (by unfold Quadratic.size; positivity : 0 ≤ Quadratic.size h) (sub_nonneg.mpr hu)]
+  nlinarith [mul_nonneg (abs_nonneg h) (sub_nonneg.mpr hu)]
 
 variable [NeZero d] {u e : ℝ}
-    (T : Ladder V h)
+    (T : RowFamily V h)
 
 lemma normalized_centered (hu : 1 ≤ u) (he : 0 < e) (hs : 1 ≤ s) (ht : 1 ≤ t) :
     Centered (coefficients (normalized (T.register s) u (s/(u*t))))
@@ -106,7 +104,7 @@ lemma old_herm (a : Fin N) (l : List ℕ) : (oldSpin T a l)ᴴ = oldSpin T a l :
   | cons s l ih =>
     change (pair (oldSpin T a l) ((T.register s).T a))ᴴ = pair _ _
     rw [pair,auxHom_apply,siteHom_apply,conjTranspose_add,conjTranspose_kronecker,
-      conjTranspose_kronecker,conjTranspose_one,conjTranspose_one,ih,(T.register s).hermT]
+      conjTranspose_kronecker,conjTranspose_one,conjTranspose_one,ih,(T.register s).herm]
 
 end Laurent
 end Kpz.ThermalCurrent

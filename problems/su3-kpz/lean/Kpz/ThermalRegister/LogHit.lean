@@ -90,21 +90,32 @@ variable {N d : ℕ} {S : Setting N d} {α : Type}
 def chain (Sec : LaxData.Sectors A.T) (R : Gate α d) (i j : Fin (Sec.k+1)) :=
   LaxData.pjl R.R (Sec.P i) (Sec.P j)
 
+theorem absorbs_both {R' : Gate α d} (hD : 0 < D) (hM : 1 ≤ M) (hL : 1 ≤ L)
+    (hz : e 0 = 0) (hc : ∀ i, 0 ≤ e i) (hb : ∀ i, log (1+e i) ≤ M*D)
+    (hj : ∀ i j, chain (A:=A) Sec R i j ≠ 0 → 1+e j ≤ L*(1+e i))
+    (hj' : ∀ i j, chain (A:=A) Sec R' i j ≠ 0 → 1+e j ≤ L*(1+e i))
+    (hd : ∀ i, i ≠ 0 → Decrease (chain (A:=A) Sec R) e L D i)
+    (hd' : ∀ i, i ≠ 0 → Decrease (chain (A:=A) Sec R') e L D i) :
+    AbsorbsBoth (A:=A) Sec R R' M := by
+  have key {Q : Gate α d} (hj : ∀ i j, chain (A:=A) Sec Q i j ≠ 0 → 1+e j ≤ L*(1+e i))
+      (hd : ∀ i, i ≠ 0 → Decrease (chain (A:=A) Sec Q) e L D i) (i : Fin (Sec.k+1)) (hi : i ≠ 0) :
+      1 + ∑ j, LaxData.pjl Q.R (Sec.P i) (Sec.P j) * (log (1+e j)/D) ≤ log (1+e i)/D := by
+    have h := (hd i hi).log hL hc (fun j => pjl_nonneg _ _ _)
+      (pjl_row_one Sec Q.R Q.unit_right i) (hj i)
+    simp only [← mul_div_assoc, ← Finset.sum_div]
+    conv_lhs => lhs; rw [← div_self hD.ne']
+    rw [← add_div, div_le_div_iff_of_pos_right hD]
+    exact h
+  exact ⟨hM,fun i => log (1+e i)/D, by simp [hz], fun i =>
+    div_nonneg (Real.log_nonneg (by linarith [hc i])) hD.le,key hj hd,key hj' hd',
+    fun i => (div_le_iff₀ hD).mpr (hb i)⟩
+
 theorem absorbs (hD : 0 < D) (hM : 1 ≤ M) (hL : 1 ≤ L)
     (hz : e 0 = 0) (hc : ∀ i, 0 ≤ e i) (hb : ∀ i, log (1+e i) ≤ M*D)
     (hj : ∀ i j, chain (A:=A) Sec R i j ≠ 0 → 1+e j ≤ L*(1+e i))
     (hd : ∀ i, i ≠ 0 → Decrease (chain (A:=A) Sec R) e L D i) :
-    Absorbs (A:=A) Sec R M := by
-  refine ⟨hM,fun i => log (1+e i)/D, by simp [hz], fun i =>
-    div_nonneg (Real.log_nonneg (by linarith [hc i])) hD.le, ?_,
-    fun i => (div_le_iff₀ hD).mpr (hb i)⟩
-  intro i hi
-  have h := (hd i hi).log hL hc (fun j => pjl_nonneg _ _ _)
-    (pjl_row_one Sec R.R R.unit_right i) (hj i)
-  simp only [← mul_div_assoc, ← Finset.sum_div]
-  conv_lhs => lhs; rw [← div_self hD.ne']
-  rw [← add_div, div_le_div_iff_of_pos_right hD]
-  exact h
+    Absorbs (A:=A) Sec R M :=
+  (absorbs_both hD hM hL hz hc hb hj hj hd hd).left
 
 end Casimir
 

@@ -63,7 +63,7 @@ theorem Buffered.weak_commutator (h : Buffered η β R) (T : Train η R)
   refine tendsto_nhds_unique_of_eventuallyEq (h.pair_limit T A v _)
     (h.pair_limit T A _ w) ?_
   filter_upwards [T.local_commutator false w,T.sweep_commutator v] with n hw hv
-  rw [← hw,covariance_commutator _ _ _ _ (T.energy_herm _ _),hv]
+  rw [← hw,covariance_commutator _ _ _ _ (T.energy_herm _ _) (Commute.refl _),hv]
 
 theorem Buffered.time (h : Buffered η β R) (T : Train η R)
     (A : G.Row R) (t : ℝ) : A.op * G.form.U t = G.form.U t * A.op :=

@@ -23,16 +23,16 @@ variable {ι : Type*} {d m : ℕ} [NeZero d] [NeZero m] {K : ℝ}
 
 open Kpz.ThermalTransport Kpz.Singlet
 
-theorem uniform_current (d : ℕ) [NeZero d] (hK : 0 ≤ K) :
+theorem uniform_field_current (d : ℕ) [NeZero d] (hK : 0 ≤ K) :
     ∃ (v : ℝ) (ε : ℕ → ℝ), 0 < v ∧ Tendsto (fun n : ℕ => (n:ℝ)*ε n) atTop (𝓝 0) ∧
       ∀ {h W : Two d} (hh : hᴴ = h), ‖h‖ ≤ K → Wᴴ = W → ‖W‖ ≤ K →
-      ∀ {β : ℝ}, |β| ≤ K → ∀ G : GibbsLimit (openBond hh) β,
+      ∀ {β : ℝ}, |β| ≤ K → ∀ {f : One d} (G : GibbsLimit (openBond hh) β f),
       ∀ {n : ℕ} [NeZero n] (hL : 4 ≤ n), 64 ≤ n →
       ∀ {t : ℝ}, 0 ≤ t → v*t ≤ n →
-      ‖extensive hL h W W β t -
+      ‖fieldExtensive hL h W W β t f -
         G.equilibrium.phi (G.form.embed (bondDensity W)) (G.form.embed (bondDensity W)) 0 t‖ ≤ ε n := by
   obtain ⟨B⟩ := buffer_exists (factor_one K K hK)
-  obtain ⟨C,σ,hc,hσ,hs,he⟩ := seam_uniform d K K hK
+  obtain ⟨C,σ,hc,hσ,hs,he⟩ := seam_uniform_field d K K hK
   let ρ := max (3/4) (max B.q⁻¹ σ)
   have hr : σ ≤ ρ := (le_max_right ..).trans (le_max_right ..)
   have hq : B.q⁻¹ ≤ ρ := (le_max_left ..).trans (le_max_right ..)
@@ -51,7 +51,7 @@ theorem uniform_current (d : ℕ) [NeZero d] (hK : 0 ≤ K) :
       (Real.exp_pos _).le hr').const_mul F
     rw [mul_zero] at ht
     exact ht.congr fun n => by ring
-  intro h W hh hh' hw hw' β hβ G n _ hL hn t ht ht'
+  intro h W hh hh' hw hw' β hβ f G n _ hL hn t ht ht'
   have hM : correctionBound (openBond hh) β ≤ Seam.factor K K := by
     have hm := hβ.trans (le_abs_self _)
     refine (factor_mono hh hh' β).trans ?_
@@ -61,20 +61,20 @@ theorem uniform_current (d : ℕ) [NeZero d] (hK : 0 ≤ K) :
     (correctionBound_mono _ (by
       rw [abs_div,abs_of_pos (by norm_num : (0:ℝ)<2)]
       linarith [abs_nonneg β])).trans hM
-  have hi : ∀ {a b o j : ℕ} (ha : 4 ≤ a+1), 3*j+2 ≤ o → o+b+(3*j+1) ≤ a →
-      WindowError (openBond hh) β (hamiltonian ha h) o b (D*ρ^j) := by
-    intro a b o j ha ho hb A
+  have hi : ∀ {g : One d}, (openBond hh).Conserves g → gᴴ = g →
+      ∀ {a b o j : ℕ} (ha : 4 ≤ a+1), 3*j+2 ≤ o → o+b+(3*j+1) ≤ a →
+      FieldWindowError (openBond hh) β g (ringEnergy ha h β g) o b (D*ρ^j) := by
+    intro g hg hg' a b o j ha ho hb A
     let X := padL d 0 (a+1) o (b+1) A
     have h₁ : Before (a+1-j) X := Before.weaken (pad_before A) (by omega)
     have h₂ : After j X := After.weaken (pad_after A) (by omega)
     have hx : ‖X‖ ≤ ‖A‖ := Kpz.Experiment.norm_padL_le (by omega) _ _
-    have hs' := he hh hh' hβ ha h₁ h₂
-    have hu := WindowError.chain B hM ho hb A
+    have hs' := he hh hh' hβ hg hg' ha h₁ h₂
+    have hu := FieldWindowError.chain hg hg' B hM ho hb A
     have := B.change_pos
     have := B.qpos
     rw [show D = C+2*B.change from rfl,add_mul,add_mul]
-    refine (norm_sub_le_norm_sub_add_norm_sub _ (gibbs (bondEnergy (openBond hh)
-      (univ : Finset (Fin a))) β X) _).trans (add_le_add (hs'.trans ?_) (hu.trans ?_))
+    refine (norm_sub_le_norm_sub_add_norm_sub _ (gibbs (fieldEnergy (openBond hh) β g a) 1 X) _).trans (add_le_add (hs'.trans ?_) (hu.trans ?_))
     · gcongr
     gcongr
   let R : Comparison hh β := ⟨_,B,hM,hM',P,hp',by unfold P; linarith,
@@ -88,9 +88,22 @@ theorem uniform_current (d : ℕ) [NeZero d] (hK : 0 ≤ K) :
       (2+B.coeff)*‖toCfg W‖*‖toCfg W‖*ρ⁻¹*geomMass r)*ρ⁻¹ ≤ _
     unfold F
     gcongr
-  exact (R.zero_wave G hL W W hw hn ht ht').trans
+  exact (R.field_zero_wave G hL W W hw hn ht ht').trans
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hf (by positivity))
       (pow_nonneg R.rate_positive.le _))
+
+theorem uniform_current (d : ℕ) [NeZero d] (hK : 0 ≤ K) :
+    ∃ (v : ℝ) (ε : ℕ → ℝ), 0 < v ∧ Tendsto (fun n : ℕ => (n:ℝ)*ε n) atTop (𝓝 0) ∧
+      ∀ {h W : Two d} (hh : hᴴ = h), ‖h‖ ≤ K → Wᴴ = W → ‖W‖ ≤ K →
+      ∀ {β : ℝ}, |β| ≤ K → ∀ G : GibbsLimit (openBond hh) β,
+      ∀ {n : ℕ} [NeZero n] (hL : 4 ≤ n), 64 ≤ n →
+      ∀ {t : ℝ}, 0 ≤ t → v*t ≤ n →
+      ‖extensive hL h W W β t -
+        G.equilibrium.phi (G.form.embed (bondDensity W)) (G.form.embed (bondDensity W)) 0 t‖ ≤ ε n := by
+  obtain ⟨r,ε,hr,hε,he⟩ := uniform_field_current d hK
+  refine ⟨r,ε,hr,hε,?_⟩
+  intro h W hh hh' hw hw' β hβ G n _ hL hn t ht ht'
+  simpa only [fieldExtensive_zero] using he hh hh' hw hw' hβ G hL hn ht ht'
 
 end Kpz.Yangian.Periodic
 

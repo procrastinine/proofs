@@ -34,14 +34,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport Kpz.Setting
@@ -51,7 +50,7 @@ variable {c : Flows} [NeZero m] {η : Bond (d^m)} {R : Gate α (d^m)} {S : Gate 
 
 
 open Kpz.ThermalState
-variable [Nonempty α] [Nonempty β] {P : List (Slot T β)}
+variable [Nonempty α] [Nonempty β] {P : List (Slot (T.rows Q) β)}
 
 lemma bare_left (R : Gate α (d^m)) (S : Gate β (d^m))
     (X : Joint α d (m*2)) (n : ℕ) :

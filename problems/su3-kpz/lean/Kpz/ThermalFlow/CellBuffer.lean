@@ -29,6 +29,30 @@ open Real
 
 variable {ξ : Bond (d^m)}
 
+/-- The register estimate for one row at any real rapidity. The constant is a fixed power of the
+constant in the absorption time. -/
+theorem row_buffer {α J : Type} [Fintype α] [DecidableEq α] [Nonempty α] [Fintype J]
+    {A : Rep S.𝔤 α} {Sec : LaxData.Sectors A.T} {P : PairSpectrum A S.V J} {root : J}
+    {z : ℝ → J → ℂ} (h : P.Labels root z) (u : ℝ) {e : Fin (Sec.k+1) → ℝ}
+    {hcas : ∀ i X, A.cas (Sec.P i X) = (e i:ℂ) • Sec.P i X} {r l s : ℕ}
+    (L : Leading (endSpectrum Sec e hcas) r)
+    (hb : GradeBounds (A:=A) Sec L.grade L.D (((s:ℝ)+1)^l) r)
+    (hc : ∀ i, ξ.Conserves (cellSpin (S.V.T i) m)) (β : ℝ) {c H T K : ℝ} (hc' : 0 < c)
+    (hH : 0 ≤ H) (hr : ThermalRate ξ β c H) (hs : 1 ≤ s) (hd : Fintype.card α ≤ (s+1)^l)
+    (hT : 0 < T) (hk : Kpz.ThermalRegister.cost ξ β H * (2*T)^(2*r) ≤ K) (hk' : T/c ≤ K)
+    (hM : AbsorbsBoth (A:=A) Sec (spectralGate h u) (spectralGate h (-u))
+      (T*(s:ℝ)^2*log (2*s))) :
+    BufferDecay K (degree l r) s (weightedStep ξ β (cellGate (spectralGate h u) m)) ∧
+      BufferDecay K (degree l r) s (reverseWeight ξ β (cellGate (spectralGate h u) m)) := by
+  have hr₁ := spectral_rotates h u
+  have hr₂ := spectral_rotates h (-u)
+  have hs₁ := symmetric_cells hc hr₁ β
+  have hs₂ := symmetric_cells hc hr₂ β
+  obtain ⟨⟨F⟩,⟨J⟩⟩ := hb.both_of_blocks β hs₁
+    (fun {n} => cell_grades (spectral_graded h u L) n) hM.1
+    (cell_time hr₁ hr₂ hs₁ hs₂ (spectral_skew h u) hM)
+  exact hb.buffer hs₁ F J hc' hH hr hs le_rfl hd hT hk hk'
+
 theorem cell_buffer (h : GradedHyp X) (hc : ∀ i, ξ.Conserves (cellSpin (S.V.T i) m))
     (β : ℝ) :
     ∃ K : ℝ, ∃ p' : ℕ, 0 < K ∧ ∀ᶠ s in atTop, ∀ hs,
@@ -47,20 +71,15 @@ theorem cell_buffer (h : GradedHyp X) (hc : ∀ i, ξ.Conserves (cellSpin (S.V.T
   filter_upwards [hm,hp,hD] with s htime hsize hdual hs
   obtain ⟨Sec,e,hcas,⟨C⟩⟩ := hdual
   let L := C.leading hκ hq
-  have hb : GradeBounds (A:=A s) Sec L.grade L.D (((s:ℝ)+1)^l) r :=
-    ⟨fun i => Nat.sub_le _ _,fun i => (hl C i).1,fun i => (hl C i).2⟩
+  have hle : ((s:ℝ)+1)^l ≤ ((s:ℝ)+1)^(max p l) :=
+    pow_le_pow_right₀ (by simp) (le_max_right ..)
+  have hb : GradeBounds (A:=A s) Sec L.grade L.D (((s:ℝ)+1)^(max p l)) r :=
+    ⟨fun i => Nat.sub_le _ _,fun i => (hl C i).1,fun i => (hl C i).2.trans hle⟩
   have hd : Fintype.card (ι s) ≤ (s+1)^(max p l) :=
     hsize.trans (Nat.pow_le_pow_right (by omega) (le_max_left ..))
-  have hM : Absorbs (A:=A s) Sec ((X s hs).gate 0) (T*(s:ℝ)^2*log (2*s)) := by
-    obtain ⟨ha,t,hz,hn,ht,ht'⟩ := ((X s hs).absorption.reorder Sec)
-    exact ⟨ha.trans (htime hs),t,hz,hn,ht,fun i => (ht' i).trans (htime hs)⟩
-  have hrot : Rotates ((X s hs).gate 0) (A s) S.V := spectral_rotates (X s hs).labels 0
-  have hsym := symmetric_cells hc hrot β
-  have hs₀ := tracial_reverse (Sec:=Sec) hsym (spectral_skew_zero (X s hs).labels)
-  obtain ⟨⟨F⟩,⟨J⟩⟩ := hb.both_of_blocks β hsym
-    (fun {n} => cell_grades (spectral_graded (X s hs).labels 0 L) n) hs₀ hM.1
-    (cell_time hrot hsym hM)
-  exact hb.buffer hsym F J hc' hH.le hr hs (pow_le_pow_right₀ (by simp) (le_max_right ..))
-    hd hT hk hk'
+  have hM : Absorbs (A:=A s) Sec ((X s hs).gate 0) (T*(s:ℝ)^2*log (2*s)) :=
+    ((X s hs).absorption.reorder Sec).mono (htime hs)
+  exact row_buffer (X s hs).labels 0 L hb hc β hc' hH.le hr hs hd hT hk hk'
+    (by rw [neg_zero]; exact hM.both)
 
 end Kpz.ThermalFlow

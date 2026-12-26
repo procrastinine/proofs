@@ -87,22 +87,22 @@ lemma block_derivative (P : PairSpectrum A S.V I) (Y : Matrix α α ℂ) (i j : 
   linarith
 
 
-theorem residual_derivative {C s : ℝ} (hs : C ≤ s) (hc : 0 ≤ C)
+theorem residual_derivative (u : ℝ) {C s : ℝ} (hs₀ : 0 < s) (hs : C ≤ s) (hc : 0 ≤ C)
     (hgap : ∀ ⦃i j⦄, P.graph.Adj i j → abs (|P.x i-P.x j| - s) ≤ C)
     {r : ℝ} (hr : 1 ≤ r) (hsep : GradientBound P (s/(2*r))) (Y : Matrix α α ℂ) (b : Fin N) :
-    hn (adM (remainder A (spectralGate h 0) s b) (auxHom α _ Y))^2 ≤
+    hn (adM (remainder A (spectralGate h u) s u b) (auxHom α _ Y))^2 ≤
       1152*((Fintype.card I:ℝ)^4*r^2)*C^2*(N*S.V.cT)*hn (adM (Xof A) (auxHom α _ Y))^2 := by
   let Z := auxHom α (Fin d) Y
-  let U (i j : I) := (residualLabel P s i j:ℂ) • adM Z (P.P i * siteR S.V b * P.P j)
+  let U (i j : I) := residualLabel P s u i j • adM Z (P.P i * siteR S.V b * P.P j)
   let Q := ∑ k, hn (adM (P.P k) Z)^2
   have h₁ (i j : I) : hn (U i j)^2 ≤ (6*C*s)^2 * (4*(N*S.V.cT)*Q) := by
     unfold U
-    rw [hn_smul,Complex.norm_real,Real.norm_eq_abs,mul_pow]
-    exact mul_le_mul (pow_le_pow_left₀ (abs_nonneg _) (residual_label hs hc hgap i j) 2)
+    rw [hn_smul,mul_pow]
+    exact mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (residual_label hs hc hgap u i j) 2)
       (block_derivative P Y i j b) (sq_nonneg _) (sq_nonneg _)
   have h₂ := hn_sum_uniform (fun i => ∑ j, U i j)
     (fun i => hn_sum_uniform (U i) (h₁ i))
-  rw [ad_skew,hn_neg,residual_sum h]
+  rw [ad_skew,hn_neg,residual_sum h hs₀ u]
   simp only [map_sum,map_smul]
   apply h₂.trans
   have h₃ : (s/(2*r))^2 * Q ≤ 2 * hn (adM (Xof A) Z)^2 :=

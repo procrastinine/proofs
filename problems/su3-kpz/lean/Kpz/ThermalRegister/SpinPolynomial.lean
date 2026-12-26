@@ -75,6 +75,14 @@ lemma bracket_kron (X Y : Matrix α α ℂ) (D E : One d) :
   simp only [ad_apply,← mul_kronecker_mul,kron_sub,sub_kron]
   abel
 
+/-- The single commutator is linear in the adjoint interaction, with no correction. -/
+lemma physical_linear (hb : IsAdjoint B) (A : Rep S.𝔤 α) (b : Fin N) :
+    adM (Xof A) (siteR S.V b) = expand S (pairX A B) b := by
+  rw [pairX,expand_sum,Xof,ad_apply,Finset.sum_mul,Finset.mul_sum,← sum_sub_distrib]
+  refine sum_congr rfl fun j _ => ?_
+  rw [expand_kron,adjoint_column hb]
+  simp only [siteR,ad_apply,← mul_kronecker_mul,Matrix.mul_one,Matrix.one_mul,kron_sub]
+
 lemma physical_polynomial (hb : IsAdjoint B) (A : Rep S.𝔤 α) (b : Fin N) :
     physicalSquare A b = expand S (pairX A B * pairX A B) b + orderError A b := by
   have hs (Z : PairM α (Fin d)) :

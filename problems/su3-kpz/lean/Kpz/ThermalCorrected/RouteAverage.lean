@@ -73,6 +73,23 @@ private lemma mean_square {X : M ι} (hh : Hᴴ = H) {p : ℝ}
   refine (pow_le_pow_left₀ (thermalNorm_nonneg _ _ _) h 2).trans_eq ?_
   rw [mul_pow,Real.sq_sqrt (by positivity),mul_comm]
 
+/-- Combining rows with common physical dynamics and a common stationary state. -/
+theorem SmallWave.of_means {k : ℝ} {D W : M ι} {field : Option (One d)}
+    (hv : StateView η q B r N k H D W field) (p : I → ℝ)
+    (hp : ∑ i, p i = 1) (hn : ∀ i, 0 ≤ p i)
+    (X Z : Bool → I → M ι)
+    (he : ∀ b i, ‖spinDeriv H (X b i) - (Z b i - side W b)‖ * r ≤ C*Real.sqrt N)
+    (hs : ∀ b i, thermalNorm D β (X b i) ≤ C*(r:ℝ)^(2/3+ε)*Real.sqrt N)
+    (hz : ∀ b, thermalNorm D β (routeMean p (Z b)) ≤ C*(r:ℝ)^(-1/3+ε)*Real.sqrt N) :
+    SmallWave η q β B C ε k r N field := by
+  refine ⟨ι,inferInstance,inferInstance,inferInstance,H,D,W,fun b => routeMean p (X b),
+    fun b => routeMean p (Z b),hv,?_,?_,?_⟩
+  · intro b
+    rw [mean_error p hp]
+    exact mean_norm p hp hn _ (he b)
+  · exact fun b => mean_square hv.herm (thermal_mean p hp hn hv.herm _ (hs b))
+  · exact fun b => mean_square hv.herm (hz b)
+
 theorem SmallWave.of_average {k : ℝ} {W : M ι}
     (hv : View η q B r (r^a) k H W) (p : I → ℝ)
     (hp : ∑ i, p i = 1) (hn : ∀ i, 0 ≤ p i)
@@ -85,21 +102,12 @@ theorem SmallWave.of_average {k : ℝ} {W : M ι}
     SmallWave η q β B (3*C*(|β|+1)) ε k r (r^a) := by
   let X := fun b i => (R b i).adjusted β
   let Z := fun b i => (R b i).image β
-  refine ⟨ι,inferInstance,inferInstance,inferInstance,H,W,fun b => routeMean p (X b),fun b => routeMean p (Z b),
-    hv,?_,?_,?_⟩
+  refine SmallWave.of_means hv.thermal p hp hn X Z ?_ ?_ ?_
+  · exact fun b i => (hs b i).error hc (le_self_pow₀ hr (by omega)) (one_le_pow₀ hr)
+  · exact fun b i => (hs b i).adjusted_norm hv.herm hc hr ha' he hN
   · intro b
-    rw [mean_error p hp]
-    exact mean_norm p hp hn _ fun i => (hs b i).error hc
-      (le_self_pow₀ hr (by omega)) (one_le_pow₀ hr)
-  · intro b
-    apply mean_square hv.herm
-    exact thermal_mean p hp hn hv.herm _ fun i =>
-      (hs b i).adjusted_norm hv.herm hc hr ha' he hN
-  · intro b
-    apply mean_square hv.herm
     refine (hz b).trans ?_
     have hC : C ≤ 3*C*(|β|+1) := by nlinarith [abs_nonneg β]
     gcongr
 
 end Kpz.ThermalTransport.FiniteRow
-

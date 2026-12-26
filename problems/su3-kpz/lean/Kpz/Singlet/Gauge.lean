@@ -482,21 +482,23 @@ theorem gauge_charge (hJ : J * Jᴴ = 1) (hW : Wᴴ * W = 1) {X : Matrix (Fin d)
 
 end Gauge
 
+/-- Conjugation by a unitary matrix commutes with the exponential. -/
+theorem conj_expI_unitary {ι : Type*} [Fintype ι] [DecidableEq ι] {G : Matrix ι ι ℂ} (hG1 : G * Gᴴ = 1)
+    (hG2 : Gᴴ * G = 1) (H : Matrix ι ι ℂ) (s : ℝ) : expI (G * H * Gᴴ) s = G * expI H s * Gᴴ := by
+  unfold expI
+  have : NormedSpace.exp (G * (s • (Complex.I • H)) * Gᴴ) =
+      G * NormedSpace.exp (s • (Complex.I • H)) * Gᴴ :=
+    Matrix.exp_units_conj (⟨G, Gᴴ, hG1, hG2⟩ : (Matrix ι ι ℂ)ˣ) (s • (Complex.I • H))
+  rw [← this]
+  congr 1
+  simp only [Matrix.mul_smul, Matrix.smul_mul]
+
 /-- Conjugation by a unitary intertwines the Heisenberg evolutions. -/
 theorem conj_evo {ι : Type*} [Fintype ι] [DecidableEq ι] {G : Matrix ι ι ℂ} (hG1 : G * Gᴴ = 1)
     (hG2 : Gᴴ * G = 1) (H : Matrix ι ι ℂ) (t : ℝ) (A : Matrix ι ι ℂ) :
     G * evo H t A * Gᴴ = evo (G * H * Gᴴ) t (G * A * Gᴴ) := by
-  have hexp : ∀ s : ℝ, expI (G * H * Gᴴ) s = G * expI H s * Gᴴ := by
-    intro s
-    unfold expI
-    have : NormedSpace.exp (G * (s • (Complex.I • H)) * Gᴴ) =
-        G * NormedSpace.exp (s • (Complex.I • H)) * Gᴴ :=
-      Matrix.exp_units_conj (⟨G, Gᴴ, hG1, hG2⟩ : (Matrix ι ι ℂ)ˣ) (s • (Complex.I • H))
-    rw [← this]
-    congr 1
-    simp only [Matrix.mul_smul, Matrix.smul_mul]
   unfold evo
-  rw [hexp, hexp]
+  rw [conj_expI_unitary hG1 hG2, conj_expI_unitary hG1 hG2]
   calc G * (expI H t * A * expI H (-t)) * Gᴴ
       = G * expI H t * 1 * A * 1 * expI H (-t) * Gᴴ := by
         simp only [Matrix.mul_one, Matrix.mul_assoc]
@@ -551,14 +553,12 @@ theorem transferVariance_gauge {J X W : Matrix (Fin d) (Fin d) ℂ} {q : Fin d �
           (d : ℝ) ^ (2 * n) := rfl
   rw [h1, key _ _ hMM', tlVar, hs_of_hermitian hM'h]
 
-/-- **lem:alternating**. For a unitary `J` and a Hermitian `X` with `Xᵀ J = - J X`,
-the eigenvalues `q` of `X` sum to zero, `χ = Σ_a q_a² / d`, and the variance of the transferred
-charge of the singlet-projector chain equals the variance of the transferred staggered charge of
-the Temperley--Lieb chain, on every open chain and at every time. -/
-theorem transferVariance_eq {J X : Matrix (Fin d) (Fin d) ℂ} (hJ : J ∈ unitaryGroup (Fin d) ℂ)
+/-- The spectrum of a Noether charge of the singlet-projector chain: it sums to zero, and `χ` is the mean of
+its squares. -/
+theorem exists_charge_spectrum {J X : Matrix (Fin d) (Fin d) ℂ} (hJ : J ∈ unitaryGroup (Fin d) ℂ)
     (hXh : Xᴴ = X) (hX : Xᵀ * J = -(J * X)) :
-    ∃ q : Fin d → ℝ, ∑ a, q a = 0 ∧ Branch.chi q = susceptibility X ∧
-      ∀ n t, transferVariance J X n t = tlVar q n t := by
+    ∃ (W : Matrix (Fin d) (Fin d) ℂ) (q : Fin d → ℝ), Wᴴ * W = 1 ∧
+      (Wᴴ * X * W = diagonal fun a => (q a : ℂ)) ∧ ∑ a, q a = 0 ∧ Branch.chi q = susceptibility X := by
   have hJ1 : J * Jᴴ = 1 := by
     have := mem_unitaryGroup_iff.1 hJ
     rwa [star_eq_conjTranspose] at this
@@ -600,6 +600,20 @@ theorem transferVariance_eq {J X : Matrix (Fin d) (Fin d) ℂ} (hJ : J ∈ unita
             push_cast; ring
     rw [hXX, Matrix.mul_assoc, trace_mul_comm, Matrix.mul_assoc, hW1, Matrix.mul_one,
       trace_diagonal, ← Complex.ofReal_sum, Complex.ofReal_re]
+  exact ⟨W, q, hW1, hD, hsumq, hchi⟩
+
+/-- **lem:alternating**. For a unitary `J` and a Hermitian `X` with `Xᵀ J = - J X`,
+the eigenvalues `q` of `X` sum to zero, `χ = Σ_a q_a² / d`, and the variance of the transferred
+charge of the singlet-projector chain equals the variance of the transferred staggered charge of
+the Temperley--Lieb chain, on every open chain and at every time. -/
+theorem transferVariance_eq {J X : Matrix (Fin d) (Fin d) ℂ} (hJ : J ∈ unitaryGroup (Fin d) ℂ)
+    (hXh : Xᴴ = X) (hX : Xᵀ * J = -(J * X)) :
+    ∃ q : Fin d → ℝ, ∑ a, q a = 0 ∧ Branch.chi q = susceptibility X ∧
+      ∀ n t, transferVariance J X n t = tlVar q n t := by
+  have hJ1 : J * Jᴴ = 1 := by
+    have := mem_unitaryGroup_iff.1 hJ
+    rwa [star_eq_conjTranspose] at this
+  obtain ⟨W, q, hW1, hD, hsumq, hchi⟩ := exists_charge_spectrum hJ hXh hX
   exact ⟨q, hsumq, hchi, fun n t => transferVariance_gauge hJ1 hW1 hX hD n t⟩
 
 end Kpz.Singlet

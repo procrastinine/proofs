@@ -33,12 +33,12 @@ structure Intervals (F : Family ι (Mat α)) (t : Finset ι) (L : ℕ) (K : ℝ)
 
 def Tested.intervals (h : F.Tested t r) (hw : F.Windows t L K)
     (hR : Ready L K b p s) : F.Intervals t L K p s where
-  value m n := if h' : m < n ∧ n-m ≤ L then
-    (h.approximation hw hR h'.1.le h'.2).choose else fun _ => 1
+  value m n := if m < n ∧ n-m ≤ L then
+    polished (F.stepSeries t m n (fun _ => 1)) p s else fun _ => 1
   valid m n hm hn := by
-    rw [dite_eq_left (And.intro hm hn)]
-    exact (h.approximation hw hR hm.le hn).choose_spec
-  elsewhere m n hmn z := by rw [dite_eq_right hmn]
+    rw [ite_eq_left (And.intro hm hn)]
+    exact h.approximation hw hR hm.le hn
+  elsewhere m n hmn z := by rw [ite_eq_right hmn]
 
 namespace Intervals
 

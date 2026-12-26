@@ -1,4 +1,4 @@
-import Kpz.ThermalState.Geometry
+import Kpz.ThermalState.Embedding
 import Kpz.ThermalTransport.Equilibrium
 
 /-!
@@ -62,13 +62,15 @@ theorem covariance_nonneg [Nonempty ι] (hH : Hᴴ = H) :
   rw [e,gibbs_norm_sq H _ _ hH]
   exact div_nonneg (sq_nonneg _) (partition_pos H β hH).le
 
-theorem covariance_commutator (hH : Hᴴ = H) :
-    covariance H (H*A-A*H) B β = covariance H A (H*B-B*H) β := by
+/-- The commutator with an energy is symmetric for the covariance in every state whose own exponent `K` commutes with this
+energy. -/
+theorem covariance_commutator {K : Matrix ι ι ℂ} (hH : Hᴴ = H) (hc : Commute K H) :
+    covariance K (H*A-A*H) B β = covariance K A (H*B-B*H) β := by
   rw [covariance,covariance,connected,connected, Matrix.conjTranspose_sub,
     Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,hH, Matrix.sub_mul,Matrix.mul_sub,
-    gibbs_sub,gibbs_sub,gibbs_sub,gibbs_sub,gibbs_cycle H H Aᴴ β (Commute.refl _),
-    gibbs_cycle H H B β (Commute.refl _), Matrix.mul_assoc H Aᴴ B,
-    gibbs_cycle H H (Aᴴ*B) β (Commute.refl _), Matrix.mul_assoc, Matrix.mul_assoc]
+    gibbs_sub,gibbs_sub,gibbs_sub,gibbs_sub,gibbs_cycle K H Aᴴ β hc,
+    gibbs_cycle K H B β hc, Matrix.mul_assoc H Aᴴ B,
+    gibbs_cycle K H (Aᴴ*B) β hc, Matrix.mul_assoc, Matrix.mul_assoc]
   ring
 
 end Finite
@@ -113,11 +115,15 @@ def Supported (v : Loc d) (r : ℕ) : Prop :=
 obtained from intervals about any fixed center. Exponential clustering
 is expressed in normalized Hilbert-Schmidt norms, allowing exponential
 growth in the support lengths as in the elementary conversion from
-operator norm. There is no time evolution in these hypotheses. -/
-structure GibbsLimit (η : Bond d) (β : ℝ) where
+operator norm. There is no time evolution in these hypotheses. The state can
+contain a conserved field `f` on all sites, which is absent by default. The
+interaction `η` alone generates the dynamics. -/
+structure GibbsLimit (η : Bond d) (β : ℝ) (f : Yangian.One d := 0) where
+  conserved : η.Conserves f
+  real : fᴴ = f
   Q : Loc d → Loc d → ℂ
-  converges : ∀ v w : Loc d, ∀ x : ℤ, Tendsto (fun n : ℕ =>
-    covariance (chainH η n) (inBox n x v) (inBox n x w) β) atTop (𝓝 (Q v w))
+  limit : ∀ v w : Loc d, ∀ x : ℤ, Tendsto (fun n : ℕ =>
+    covariance (fieldEnergy η β f (edges n)) (inBox n x v) (inBox n x w) 1) atTop (𝓝 (Q v w))
   C : ℝ
   B : ℝ
   rate : ℝ
@@ -130,38 +136,51 @@ structure GibbsLimit (η : Bond d) (β : ℝ) where
 
 namespace GibbsLimit
 
-variable {η : Bond d} {β : ℝ} (G : GibbsLimit η β)
+variable {η : Bond d} {β : ℝ} {f : Yangian.One d} (G : GibbsLimit η β f)
+
+/-- Without a field the covariance is a limit of covariances at the inverse temperature `β`. -/
+theorem converges (G : GibbsLimit η β) (v w : Loc d) (x : ℤ) : Tendsto (fun n : ℕ =>
+    covariance (chainH η n) (inBox n x v) (inBox n x w) β) atTop (𝓝 (G.Q v w)) := by
+  have h := G.limit v w x
+  simp only [covariance,fieldEnergy_zero,connected_scale] at h
+  exact h
+
+include G in
+theorem field_herm (n : ℕ) : (fieldEnergy η β f n)ᴴ = fieldEnergy η β f n := fieldEnergy_herm η β G.real n
+
+include G in
+theorem field_commute (n : ℕ) : Commute (fieldEnergy η β f n) (η.HZ 0 (n+1)) := fieldEnergy_commute η β G.conserved n
 
 theorem hermitian (v w : Loc d) : starRingEnd ℂ (G.Q v w) = G.Q w v := by
-  apply tendsto_nhds_unique ((Complex.continuous_conj.tendsto _).comp (G.converges v w 0))
-  simpa only [Function.comp_def,covariance_conj _ _ _ _ (chain_Hermitian _ _)] using
-    G.converges w v 0
+  apply tendsto_nhds_unique ((Complex.continuous_conj.tendsto _).comp (G.limit v w 0))
+  simpa only [Function.comp_def,covariance_conj _ _ _ _ (G.field_herm _)] using
+    G.limit w v 0
 
 theorem add (v w u : Loc d) : G.Q (v+w) u = G.Q v u + G.Q w u := by
-  apply tendsto_nhds_unique (G.converges (v+w) u 0)
+  apply tendsto_nhds_unique (G.limit (v+w) u 0)
   simpa only [inBox,Submodule.coe_add,toMat_add,covariance_add] using
-    (G.converges v u 0).add (G.converges w u 0)
+    (G.limit v u 0).add (G.limit w u 0)
 
 theorem smul (z : ℂ) (v w : Loc d) :
     G.Q (z • v) w = starRingEnd ℂ z * G.Q v w := by
-  apply tendsto_nhds_unique (G.converges (z • v) w 0)
+  apply tendsto_nhds_unique (G.limit (z • v) w 0)
   simpa only [inBox,Submodule.coe_smul_of_tower,toMat_smul,covariance_smul] using
-    (G.converges v w 0).const_mul (starRingEnd ℂ z)
+    (G.limit v w 0).const_mul (starRingEnd ℂ z)
 
 theorem nonneg (v : Loc d) : 0 ≤ (G.Q v v).re :=
-  ge_of_tendsto' ((Complex.continuous_re.tendsto _).comp (G.converges v v 0))
-    fun n => covariance_nonneg _ _ _ (chain_Hermitian η n)
+  ge_of_tendsto' ((Complex.continuous_re.tendsto _).comp (G.limit v v 0))
+    fun _ => covariance_nonneg _ _ _ (G.field_herm _)
 
 theorem invariant (x : ℤ) (v w : Loc d) :
     G.Q (translate x v) (translate x w) = G.Q v w := by
-  apply tendsto_nhds_unique (G.converges (translate x v) (translate x w) (0+x))
-  simpa only [inBox_translate] using G.converges v w 0
+  apply tendsto_nhds_unique (G.limit (translate x v) (translate x w) (0+x))
+  simpa only [inBox_translate] using G.limit v w 0
 
 theorem symmetric (v w : Loc d) : G.Q (η.Kloc v) w = G.Q v (η.Kloc w) := by
-  apply tendsto_nhds_unique (G.converges (η.Kloc v) w 0)
-  apply (G.converges v (η.Kloc w) 0).congr'
+  apply tendsto_nhds_unique (G.limit (η.Kloc v) w 0)
+  apply (G.limit v (η.Kloc w) 0).congr'
   filter_upwards [inBox_commutator η v,inBox_commutator η w] with n hv hw
-  rw [hv,hw,covariance_commutator _ _ _ _ (chain_Hermitian _ _)]
+  rw [hv,hw,covariance_commutator _ _ _ _ (chain_Hermitian _ _) (G.field_commute _)]
 
 end GibbsLimit
 end Kpz.ThermalTransport

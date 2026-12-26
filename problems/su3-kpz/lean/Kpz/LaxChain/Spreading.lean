@@ -40,7 +40,7 @@ lemma setIntegral_sq_of_ward [IsFiniteMeasure S]
     ∫ ω in B, ω ^ 2 ∂S = D ^ 2 * (I B).toReal := by
   rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ (fun _ => sq_nonneg _))
     ((by fun_prop : Continuous fun ω : ℝ => ω ^ 2).aestronglyMeasurable),
-    LaxChain.LFibre.ward_apply hward B hB, ENNReal.toReal_mul, ENNReal.toReal_ofReal (sq_nonneg D)]
+    ward_apply hward B hB, ENNReal.toReal_mul, ENNReal.toReal_ofReal (sq_nonneg D)]
 
 end Ward
 
@@ -152,7 +152,7 @@ lemma integrable_sq_of_ward [IsFiniteMeasure S] (hI : I univ = ENNReal.ofReal ι
     (hward : S.withDensity (fun ω => ENNReal.ofReal (ω ^ 2)) = ENNReal.ofReal (D ^ 2) • I) :
     Integrable (fun ω : ℝ => ω ^ 2) S := by
   have hlin : ∫⁻ ω, ENNReal.ofReal (ω ^ 2) ∂S = ENNReal.ofReal (D ^ 2) * ENNReal.ofReal ι := by
-    have := LFibre.ward_apply hward univ MeasurableSet.univ
+    have := ward_apply hward univ MeasurableSet.univ
     rwa [Measure.restrict_univ, hI] at this
   refine ⟨(by fun_prop : Continuous fun ω : ℝ => ω ^ 2).aestronglyMeasurable, ?_⟩
   rw [hasFiniteIntegral_iff_ofReal (ae_of_all _ (fun ω => sq_nonneg ω)), hlin]

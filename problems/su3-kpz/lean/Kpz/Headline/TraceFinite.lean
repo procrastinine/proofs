@@ -45,8 +45,7 @@ theorem correlation_error (hh : qᴴ = q) (hq : q ≠ 0)
     apply Complex.ofReal_injective
     rw [Complex.ofReal_pow]
     exact h
-  have h := (swapBond d).open_pair_error (qv_mem (q := q) 0)
-    (mem_Loc_of_mem (qv_mem (q := q) x)) hn ht
+  have h := (swapBond d).open_pair_error (qv q x) (qv_mem (q := q) 0) hn ht
   rw [hx', swapBond_M, mul_one, mul_one] at h
   rw [correlation_open hh hx, (swapBond d).ct_eq hh, ← sub_div,
     norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hχ, div_le_iff₀ hχ]

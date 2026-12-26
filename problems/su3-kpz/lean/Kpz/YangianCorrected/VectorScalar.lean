@@ -68,21 +68,23 @@ theorem vector_radial (h : Normalized T c I) (v : Cartesian.Vector T X) :
   rw [turn_vector v h.square, map_smul, turn_vector v h.square] at he
   linear_combination (norm := module) -he
 
+/-- Only scalars commute with an irreducible spin. -/
+theorem spin_commutant {X : Mat (SymIdx 2 s)} (h : ∀ i, Commute X (spin s i)) :
+    ∃ z : ℂ, X = z • 1 := by
+  refine Pair.spin_scalar s _ fun a => ?_
+  change Commute _ (generators (symRep 2 s) a)
+  rw [← basis_cartesian (generators (symRep 2 s))]
+  change Commute _ (basis (spin s) a)
+  cases a
+  · exact (h 0).add_right ((h 1).smul_right I)
+  · exact (h 0).sub_right ((h 1).smul_right I)
+  · exact (h 2).add_right (h 2)
+
 theorem spin_vector_scalar {Y : Cartesian (Mat (SymIdx 2 s))}
     (hs : 0 < s) (v : Cartesian.Vector (spin s) Y) :
     ∃ e : ℂ, Y = e • spin s := by
   have h := Symmetric.vector s
-  have hh := dot_commutes h v
-  have hc : ∀ a, Commute (dot (spin s) Y) (Pair.leftGen s a) := by
-    intro a
-    change Commute _ (generators (symRep 2 s) a)
-    rw [← basis_cartesian (generators (symRep 2 s))]
-    change Commute _ (basis (spin s) a)
-    cases a
-    · exact (hh 0).add_right ((hh 1).smul_right I)
-    · exact (hh 0).sub_right ((hh 1).smul_right I)
-    · exact (hh 2).add_right (hh 2)
-  obtain ⟨z,hz⟩ := Pair.spin_scalar s _ hc
+  obtain ⟨z,hz⟩ := spin_commutant (dot_commutes h v)
   let c : ℂ := (s:ℂ)*(s+2)/4
   have hn : c ≠ 0 := by
     have he : c = ((s:ℝ)*(s+2)/4:ℝ) := by unfold c;push_cast;rfl

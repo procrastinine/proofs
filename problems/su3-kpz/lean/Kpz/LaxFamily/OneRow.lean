@@ -253,6 +253,90 @@ section OneRowField
 variable {N n : ℕ} {S : Setting N n} {ι : ℕ → Type} [∀ s, Fintype (ι s)] [∀ s, DecidableEq (ι s)]
   [NeZero n]
 
+/-- The local estimate needed for each of the two overlapping positions of a current.
+The additive error allows for a current which is only an approximate eigenvector. -/
+theorem near_current_of_iter {α : Type} [Fintype α] [DecidableEq α] [Nonempty α]
+    (G : Gate α n) (η : Bond n) {q : Matrix (Fin n) (Fin n) ℂ} (hqH : qᴴ = q) (hq0 : q ≠ 0)
+    (t k : ℕ) {a e : ℝ}
+    (hit : let Y := toMat (-((2 : ℕ) : ℤ) + 1) (2 + k) (Sh ((k : ℤ) - 1) (η.xv q))
+           nrmA ((G.TcU)^[t] Y) ≤ a * nrmA Y + e) :
+    ‖⟪Sh (-1) (η.xv q), (G.Trow ^ t) (Sh ((k : ℤ) - 1) (η.xv q))⟫_ℂ‖ ≤
+      η.iota q * a + Real.sqrt (η.iota q) * e := by
+  have hO : Sh (-1) (η.xv q) ∈ HL (Iv (-((2 : ℕ) : ℤ) + 1) 2) := by
+    have := Sh_mem_HL (Bond.xv_mem (η := η) (q := q)) (-1)
+    rwa [show (0 : ℤ) + -1 = -((2 : ℕ) : ℤ) + 1 by norm_num] at this
+  have hx : Sh ((k : ℤ) - 1) (η.xv q) ∈ HL (Iv ((k : ℤ) - 1) 2) := by
+    have := Sh_mem_HL (Bond.xv_mem (η := η) (q := q)) ((k : ℤ) - 1)
+    rwa [zero_add] at this
+  rw [inner_pow_local G le_rfl hO hx t]
+  refine (pair_le _ _).trans ?_
+  have hnr : ∀ (v : Hs n) (hv : v ∈ HL (Iv (-((2 : ℕ) : ℤ) + 1) (2 + k))),
+      nrmA (toMat (-((2 : ℕ) : ℤ) + 1) (2 + k) v) = ‖v‖ := fun v hv => by
+    rw [← norm_emb (-((2 : ℕ) : ℤ) + 1), emb_eq_of_mem hv]
+  have hO' : Sh (-1) (η.xv q) ∈ HL (Iv (-((2 : ℕ) : ℤ) + 1) (2 + k)) :=
+    HL_mono (fun z hz => by simp only [Iv, Set.mem_ofPred_eq] at hz ⊢; omega) hO
+  have hx' : Sh ((k : ℤ) - 1) (η.xv q) ∈ HL (Iv (-((2 : ℕ) : ℤ) + 1) (2 + k)) :=
+    HL_mono (fun z hz => by simp only [Iv, Set.mem_ofPred_eq] at hz ⊢; push_cast at hz ⊢; omega) hx
+  rw [hnr _ hO', norm_Sh_bond_xv η hqH hq0]
+  dsimp only at hit
+  rw [hnr _ hx', norm_Sh_bond_xv η hqH hq0] at hit
+  refine (mul_le_mul_of_nonneg_left hit (Real.sqrt_nonneg _)).trans_eq ?_
+  have hsq : Real.sqrt (η.iota q) * Real.sqrt (η.iota q) = η.iota q :=
+    Real.mul_self_sqrt (by rw [← Bond.norm_xv_sq hqH hq0]; positivity)
+  linear_combination a * hsq
+
+/-- A bound on the two overlapping coefficients, together with the fresh-register
+estimate on the stacked gate, gives a bound in the momentum fibre. -/
+theorem row_power_from_near {α : Type} [Fintype α] [DecidableEq α] [Nonempty α]
+    (G : Gate α n) (η : Bond n) {q : Matrix (Fin n) (Fin n) ℂ} (hqH : qᴴ = q) (hq0 : q ≠ 0)
+    (hc : η.Conserves q) (k : ℝ) (t : ℕ) {a B : ℝ}
+    (hα : 0 ≤ a) (hfr' : FreshC (G.pow t).R a ∧ FreshC (G.pow t).Rᴴ a)
+    (hnear : ∀ j : ℕ, j ≤ 1 → ‖⟪Sh (-1) (η.xv q), (G.Trow ^ t)
+      (Sh ((j : ℤ) - 1) (η.xv q))⟫_ℂ‖ ≤ B) :
+    ‖⟪η.xk q k, (Fibre.fibOp (G.Trow ^ t) k) (η.xk q k)⟫_ℂ‖ ≤ B + B + 2 * a * η.iota q := by
+  have hι : 0 ≤ η.iota q := by rw [← Bond.norm_xv_sq hqH hq0]; positivity
+  set X := η.xv q with hXdef
+  have hXa := bond_xa_mem η hc
+  have hX : X ∈ HL (Iv 0 2) := Bond.xv_mem
+  set xa : Fibre.Kf n := ⟨Sh (-1) X, hXa⟩ with hxadef
+  have hxk : η.xk q k = Fibre.ph k 1 • xa := Subtype.ext (bond_coe_xk η hc k)
+  have e : ⟪η.xk q k, (Fibre.fibOp (G.Trow ^ t) k) (η.xk q k)⟫_ℂ
+      = conj (Fibre.ph k 1) * ⟪xa, (Fibre.fibOp (G.Trow ^ t) k) (η.xk q k)⟫_ℂ := by
+    nth_rewrite 1 [hxk]
+    exact inner_smul_left (𝕜 := ℂ) xa _ (Fibre.ph k 1)
+  rw [e, norm_mul, RCLike.norm_conj, Fibre.norm_ph, one_mul]
+  have hsq : Real.sqrt (η.iota q) * Real.sqrt (η.iota q) = η.iota q := Real.mul_self_sqrt hι
+  refine G.norm_inner_fibre_power_le k t hX (bond_coe_xk η hc k) fun ζ hζ => ?_
+  have hOm : Sh (-1) X ∈ HL (Iv (-((1 : ℕ) : ℤ)) (1 + 1)) := by
+    have := Sh_mem_HL hX (-1)
+    rwa [show (0 : ℤ) + -1 = -((1 : ℕ) : ℤ) by norm_num] at this
+  have hOe : emb (-((1 : ℕ) : ℤ)) (1 + 1) (toMat (-((1 : ℕ) : ℤ)) (1 + 1) (Sh (-1) X))
+      = Sh (-1) X := emb_eq_of_mem hOm
+  have hMe : emb 0 2 ((((Real.sqrt (chi q) : ℝ) : ℂ))⁻¹ • η.jcur2 q) = X := by
+    rw [emb_smul]; rfl
+  have hM0 : (siteMU (0 : Fin 2)).ptr ((((Real.sqrt (chi q) : ℝ) : ℂ))⁻¹ • η.jcur2 q) = 0 := by
+    rw [(siteMU (0 : Fin 2)).ptr_smul, Bond.ptr_jcur2_left hc, smul_zero]
+  have hM1 : (siteMU (1 : Fin 2)).ptr ((((Real.sqrt (chi q) : ℝ) : ℂ))⁻¹ • η.jcur2 q) = 0 := by
+    rw [(siteMU (1 : Fin 2)).ptr_smul, Bond.ptr_jcur2_right, smul_zero]
+  obtain ⟨g, hg, hgb⟩ := G.column_pow t 1 hα hfr'.1 hfr'.2
+    (toMat (-((1 : ℕ) : ℤ)) (1 + 1) (Sh (-1) X)) (ptr_last_toMat hXa)
+    (ptrLeft_toMat hXa (bond_xa_noOneSite η hc)) _ hM0 hM1 hζ
+  rw [hOe, hMe] at hg
+  refine ⟨g, hg, ?_⟩
+  have hnO : nrmA (toMat (-((1 : ℕ) : ℤ)) (1 + 1) (Sh (-1) X)) = Real.sqrt (η.iota q) := by
+    rw [← norm_emb, hOe, norm_Sh_bond_xv η hqH hq0]
+  have hnM : nrmA ((((Real.sqrt (chi q) : ℝ) : ℂ))⁻¹ • η.jcur2 q) = Real.sqrt (η.iota q) := by
+    rw [← norm_emb (0 : ℤ), hMe, ← Bond.norm_xv_sq hqH hq0, Real.sqrt_sq (norm_nonneg _)]
+  rw [hnO, hnM, Nat.cast_one, Real.sqrt_one] at hgb
+  have h1 := hnear 0 (by norm_num)
+  have h2 := hnear 1 le_rfl
+  rw [show ((0 : ℕ) : ℤ) - 1 = -1 by norm_num] at h1
+  rw [show ((1 : ℕ) : ℤ) - 1 = ((0 : ℕ) : ℤ) by norm_num] at h2
+  have hgb' : ‖g‖ ≤ 2 * a * η.iota q := by
+    refine hgb.trans (le_of_eq ?_)
+    rw [mul_assoc, mul_assoc, hsq]; ring
+  exact add_le_add (add_le_add h1 h2) hgb'
+
 /-- The coefficients `a_m = ⟨𝖲^{-1}𝗑, T^n 𝖲^m 𝗑⟩`, `m ∈ {-1, 0}`, of a Lax family: `|a_m| ≤ ι ρ'^n`
 with `ρ' = |c_adj| + 6δ` (proof of prop:one-row). -/
 theorem lax_near_coef_le (F : LaxData S ι) {y : Fin N → ℝ} (hF : IsLaxFamily y F) (hy : y ≠ 0)
@@ -269,55 +353,20 @@ theorem lax_near_coef_le (F : LaxData S ι) {y : Fin N → ℝ} (hF : IsLaxFamil
   have hqH : qᴴ = q := S.V.act_herm y
   have hq0 : q ≠ 0 := S.V.act_ne_zero S.cV_pos y hy
   have hδ : 0 ≤ δ := hcoh.1
-  have hO : Sh (-1) (η.xv q) ∈ HL (Iv (-((2 : ℕ) : ℤ) + 1) 2) := by
-    have := Sh_mem_HL (Bond.xv_mem (η := η) (q := q)) (-1)
-    rwa [show (0 : ℤ) + -1 = -((2 : ℕ) : ℤ) + 1 by norm_num] at this
-  have hx : Sh ((k : ℤ) - 1) (η.xv q) ∈ HL (Iv ((k : ℤ) - 1) 2) := by
-    have := Sh_mem_HL (Bond.xv_mem (η := η) (q := q)) ((k : ℤ) - 1)
-    rwa [zero_add] at this
-  rw [inner_pow_local G le_rfl hO hx t]
-  refine (pair_le _ _).trans ?_
   have hY := toMat_Sh_bond_xv η (q := q) (L := 2 + k) (o := k) (-((2 : ℕ) : ℤ) + 1) ((k : ℤ) - 1)
     (by push_cast; ring)
   have hYm : toMat (-((2 : ℕ) : ℤ) + 1) (2 + k) (Sh ((k : ℤ) - 1) (η.xv q)) ∈ adjC S (2 + k) := by
     rw [hY]; exact Submodule.smul_mem _ _ (cur_mem_adjC S (by omega) _ y)
   have hit := lax_TcU_iter_le F hF hy hs hcoh hYm t
-  have hnr : ∀ (v : Hs n) (hv : v ∈ HL (Iv (-((2 : ℕ) : ℤ) + 1) (2 + k))),
-      nrmA (toMat (-((2 : ℕ) : ℤ) + 1) (2 + k) v) = ‖v‖ := fun v hv => by
-    rw [← norm_emb (-((2 : ℕ) : ℤ) + 1), emb_eq_of_mem hv]
-  have hO' : Sh (-1) (η.xv q) ∈ HL (Iv (-((2 : ℕ) : ℤ) + 1) (2 + k)) :=
-    HL_mono (fun z hz => by simp only [Iv, Set.mem_ofPred_eq] at hz ⊢; omega) hO
-  have hx' : Sh ((k : ℤ) - 1) (η.xv q) ∈ HL (Iv (-((2 : ℕ) : ℤ) + 1) (2 + k)) :=
-    HL_mono (fun z hz => by simp only [Iv, Set.mem_ofPred_eq] at hz ⊢; push_cast at hz ⊢; omega) hx
-  rw [hnr _ hO', norm_Sh_bond_xv η hqH hq0]
-  have hd : 0 < Real.sqrt ((n : ℝ) ^ (2 + k)) := Real.sqrt_pos.2 (by
-    have : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
-    positivity)
-  have h2 : nrmA ((G.TcU)^[t] (toMat (-((2 : ℕ) : ℤ) + 1) (2 + k) (Sh ((k : ℤ) - 1) (η.xv q))))
-      ≤ (|cadj S θ| + 2 * (3 * δ)) ^ t * Real.sqrt (η.iota q) := by
-    rw [nrmA_eq, div_le_iff₀ hd]
-    refine hit.trans ?_
-    have hmono : (|cadj S θ| + 2 * (((2 + k : ℕ) : ℝ) * δ)) ^ t ≤ (|cadj S θ| + 2 * (3 * δ)) ^ t := by
-      refine pow_le_pow_left₀ (by positivity) ?_ t
-      have : ((2 + k : ℕ) : ℝ) ≤ 3 := by exact_mod_cast (show 2 + k ≤ 3 by omega)
-      nlinarith
-    have hYn : hn (toMat (-((2 : ℕ) : ℤ) + 1) (2 + k) (Sh ((k : ℤ) - 1) (η.xv q)))
-        = Real.sqrt (η.iota q) * Real.sqrt ((n : ℝ) ^ (2 + k)) := by
-      have := hnr _ hx'
-      rw [nrmA_eq, norm_Sh_bond_xv η hqH hq0, div_eq_iff hd.ne'] at this
-      exact this
-    rw [hYn]
-    have := mul_le_mul_of_nonneg_right hmono (mul_nonneg (Real.sqrt_nonneg (η.iota q)) hd.le)
-    linarith
-  have hι : 0 ≤ Real.sqrt (η.iota q) := Real.sqrt_nonneg _
-  calc Real.sqrt (η.iota q) * nrmA ((G.TcU)^[t]
-        (toMat (-((2 : ℕ) : ℤ) + 1) (2 + k) (Sh ((k : ℤ) - 1) (η.xv q))))
-      ≤ Real.sqrt (η.iota q) * ((|cadj S θ| + 2 * (3 * δ)) ^ t * Real.sqrt (η.iota q)) :=
-        mul_le_mul_of_nonneg_left h2 hι
-    _ = η.iota q * (|cadj S θ| + 2 * (3 * δ)) ^ t := by
-        have hsq : Real.sqrt (η.iota q) * Real.sqrt (η.iota q) = η.iota q :=
-          Real.mul_self_sqrt (by have := Bond.norm_xv_sq (η := η) hqH hq0; nlinarith [norm_nonneg (η.xv q)])
-        linear_combination ((|cadj S θ| + 2 * (3 * δ)) ^ t) * hsq
+  refine (near_current_of_iter G η hqH hq0 t k (a := (|cadj S θ| + 2 * (3 * δ)) ^ t)
+    (e := 0) ?_).trans_eq (by rw [mul_zero, add_zero])
+  dsimp only
+  rw [add_zero, nrmA_eq, nrmA_eq, ← mul_div_assoc]
+  refine div_le_div_of_nonneg_right (hit.trans (mul_le_mul_of_nonneg_right ?_ (hn_nonneg _)))
+    (Real.sqrt_nonneg _)
+  refine pow_le_pow_left₀ (by positivity) ?_ t
+  have : ((2 + k : ℕ) : ℝ) ≤ 3 := by exact_mod_cast (show 2 + k ≤ 3 by omega)
+  nlinarith
 
 /-- **The field `one_row` for a Lax family** (eq:one-row-datum; prop:one-row with the changes in
 the proof of thm:lax-family), at every `k`: with `ρ = (1+|c_adj|)/2 < 1`, `C_fr` of (R7) and some
@@ -373,55 +422,14 @@ theorem lax_one_row (F : LaxData S ι) {y : Fin N → ℝ} (hF : IsLaxFamily y F
     have e1 : ((laxFam F hF.r1 hF.r4).G s).Trow = G.Trow :=
       laxFam_transport (fun _ _ _ _ G => G.Trow) F hF.r1 hF.r4 hs1
     rw [← e1]; exact (hfibs k).1
-  set X := η.xv q with hXdef
-  have hXa := bond_xa_mem η hc
-  have hX : X ∈ HL (Iv 0 2) := Bond.xv_mem
-  set xa : Fibre.Kf n := ⟨Sh (-1) X, hXa⟩ with hxadef
-  have hxk : η.xk q k = Fibre.ph k 1 • xa := Subtype.ext (bond_coe_xk η hc k)
-  have e : ⟪η.xk q k, (laxRow F hF 0 k s ^ t) (η.xk q k)⟫_ℂ
-      = conj (Fibre.ph k 1) * ⟪xa, (G.Tf k ^ t) (η.xk q k)⟫_ℂ := by
-    rw [laxRow_of F hF 0 k hs1]
-    nth_rewrite 1 [hxk]
-    exact inner_smul_left (𝕜 := ℂ) xa _ (Fibre.ph k 1)
-  rw [e, norm_mul, RCLike.norm_conj, Fibre.norm_ph, one_mul]
-  have hsq : Real.sqrt (η.iota q) * Real.sqrt (η.iota q) = η.iota q := Real.mul_self_sqrt hι
-  refine (G.norm_inner_pow_anchor_le k hfib t hX (bond_coe_xk η hc k)
-    (C := η.iota q * (c + 2 * (3 * δ)) ^ t + η.iota q * (c + 2 * (3 * δ)) ^ t
-      + 2 * (1 - (1 - p s) ^ t) * η.iota q) fun ζ hζ => ?_).trans ?_
-  · have hOm : Sh (-1) X ∈ HL (Iv (-((1 : ℕ) : ℤ)) (1 + 1)) := by
-      have := Sh_mem_HL hX (-1)
-      rwa [show (0 : ℤ) + -1 = -((1 : ℕ) : ℤ) by norm_num] at this
-    have hOe : emb (-((1 : ℕ) : ℤ)) (1 + 1) (toMat (-((1 : ℕ) : ℤ)) (1 + 1) (Sh (-1) X))
-        = Sh (-1) X := emb_eq_of_mem hOm
-    have hMe : emb 0 2 ((((Real.sqrt (chi q) : ℝ) : ℂ))⁻¹ • η.jcur2 q) = X := by
-      rw [emb_smul]; rfl
-    have hM0 : (siteMU (0 : Fin 2)).ptr ((((Real.sqrt (chi q) : ℝ) : ℂ))⁻¹ • η.jcur2 q) = 0 := by
-      rw [(siteMU (0 : Fin 2)).ptr_smul, Bond.ptr_jcur2_left hc, smul_zero]
-    have hM1 : (siteMU (1 : Fin 2)).ptr ((((Real.sqrt (chi q) : ℝ) : ℂ))⁻¹ • η.jcur2 q) = 0 := by
-      rw [(siteMU (1 : Fin 2)).ptr_smul, Bond.ptr_jcur2_right, smul_zero]
-    obtain ⟨g, hg, hgb⟩ := G.column_pow t 1 hα hfr'.1 hfr'.2
-      (toMat (-((1 : ℕ) : ℤ)) (1 + 1) (Sh (-1) X)) (ptr_last_toMat hXa)
-      (ptrLeft_toMat hXa (bond_xa_noOneSite η hc)) _ hM0 hM1 hζ
-    rw [hOe, hMe] at hg
-    refine ⟨g, hg, ?_⟩
-    have hnO : nrmA (toMat (-((1 : ℕ) : ℤ)) (1 + 1) (Sh (-1) X)) = Real.sqrt (η.iota q) := by
-      rw [← norm_emb, hOe, norm_Sh_bond_xv η hqH hq0]
-    have hnM : nrmA ((((Real.sqrt (chi q) : ℝ) : ℂ))⁻¹ • η.jcur2 q) = Real.sqrt (η.iota q) := by
-      rw [← norm_emb (0 : ℤ), hMe, ← Bond.norm_xv_sq hqH hq0, Real.sqrt_sq (norm_nonneg _)]
-    rw [hnO, hnM, Nat.cast_one, Real.sqrt_one] at hgb
-    have h1 := lax_near_coef_le F hF hy hs1 hcoh t (k := 0) (by norm_num)
-    have h2 := lax_near_coef_le F hF hy hs1 hcoh t (k := 1) le_rfl
-    rw [show ((0 : ℕ) : ℤ) - 1 = -1 by norm_num] at h1
-    rw [show ((1 : ℕ) : ℤ) - 1 = ((0 : ℕ) : ℤ) by norm_num] at h2
-    have hgb' : ‖g‖ ≤ 2 * (1 - (1 - p s) ^ t) * η.iota q := by
-      refine hgb.trans (le_of_eq ?_)
-      rw [mul_assoc, mul_assoc, hsq]; ring
-    exact add_le_add (add_le_add h1 h2) hgb'
-  · have hpow : (c + 2 * (3 * δ)) ^ t ≤ ((1 + c) / 2) ^ t :=
-      pow_le_pow_left₀ (by positivity) hρ0 t
-    have hρt : 0 ≤ ((1 + c) / 2) ^ t := by positivity
-    have h3 := mul_le_mul_of_nonneg_left hpow hι
-    nlinarith [mul_le_mul_of_nonneg_right hA hρt, mul_le_mul_of_nonneg_right hA hα]
+  rw [laxRow_of F hF 0 k hs1, Gate.Tf, ← Fibre.fibOp_pow hfib]
+  refine (row_power_from_near G η hqH hq0 hc k t hα hfr'
+    (fun _ hj => lax_near_coef_le F hF hy hs1 hcoh t hj)).trans ?_
+  have hpow : (c + 2 * (3 * δ)) ^ t ≤ ((1 + c) / 2) ^ t :=
+    pow_le_pow_left₀ (by positivity) hρ0 t
+  have hρt : 0 ≤ ((1 + c) / 2) ^ t := by positivity
+  have h3 := mul_le_mul_of_nonneg_left hpow hι
+  nlinarith [mul_le_mul_of_nonneg_right hA hρt, mul_le_mul_of_nonneg_right hA hα]
 
 end OneRowField
 

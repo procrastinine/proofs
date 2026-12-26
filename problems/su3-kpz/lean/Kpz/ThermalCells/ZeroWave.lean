@@ -20,7 +20,7 @@ variable {d n m o r : ℕ} [NeZero d] {h : Two d} {hh : hᴴ = h} {β t : ℝ}
 
 namespace Comparison
 
-variable (D : Comparison hh β) (G : GibbsLimit (openBond hh) β)
+variable (D : Comparison hh β) {f : One d} (G : GibbsLimit (openBond hh) β f)
 
 def factor (X W : Two d) :=
   (D.insideCost X W + D.outsideCost X W * geomMass D.rate)*D.ρ⁻¹
@@ -70,17 +70,17 @@ lemma accumulate (X W : Two d) (hn : 64 ≤ n) :
 
 theorem finite_error (X W : Two d) (hx : Xᴴ = X) (hn : 64 ≤ n+1)
     (ht : 0 ≤ t) (hv : speedFor D.K*t ≤ ((n+1)/64:ℕ)) :
-    ‖extensive (by omega : 4 ≤ n+1) h X W β t -
+    ‖fieldExtensive (by omega : 4 ≤ n+1) h X W β t f -
       ∑ x ∈ univ.map (separation (n+1)), G.bondPair X W t x‖ ≤
       ((n+1:ℕ):ℝ)*(D.insideCost X W * D.ρ^((n+1)/64)) := by
-  rw [extensive_eq,Finset.sum_map,← Finset.sum_sub_distrib]
+  rw [fieldExtensive_eq,Finset.sum_map,← Finset.sum_sub_distrib]
   refine (norm_sum_le_of_le univ (n:=fun _ => D.insideCost X W * D.ρ^((n+1)/64))
-    (fun k _ => D.centered_error G X W hx hn k ht hv)).trans_eq ?_
+    (fun k _ => D.field_centered_error G X W hx hn k ht hv)).trans_eq ?_
   rw [Finset.sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
 
-theorem zero_wave [NeZero n] (hL : 4 ≤ n) (X W : Two d) (hx : Xᴴ = X) (hn : 64 ≤ n)
+theorem field_zero_wave [NeZero n] (hL : 4 ≤ n) (X W : Two d) (hx : Xᴴ = X) (hn : 64 ≤ n)
     (ht : 0 ≤ t) (hv : 128*speedFor D.K*t ≤ (n:ℝ)) :
-    ‖extensive hL h X W β t -
+    ‖fieldExtensive hL h X W β t f -
       G.equilibrium.phi (G.form.embed (bondDensity X)) (G.form.embed (bondDensity W)) 0 t‖ ≤
       D.costAt X W n := by
   cases n with
@@ -97,6 +97,13 @@ theorem zero_wave [NeZero n] (hL : 4 ≤ n) (X W : Two d) (hx : Xᴴ = X) (hn : 
       ((add_le_add (D.finite_error G X W hx hn ht hl) ?_).trans (D.accumulate X W hn))
     rw [norm_sub_rev]
     exact D.remainder G X W hx hn ht hl
+
+theorem zero_wave (G : GibbsLimit (openBond hh) β) [NeZero n] (hL : 4 ≤ n) (X W : Two d) (hx : Xᴴ = X) (hn : 64 ≤ n)
+    (ht : 0 ≤ t) (hv : 128*speedFor D.K*t ≤ (n:ℝ)) :
+    ‖extensive hL h X W β t -
+      G.equilibrium.phi (G.form.embed (bondDensity X)) (G.form.embed (bondDensity W)) 0 t‖ ≤
+      D.costAt X W n := by
+  simpa only [fieldExtensive_zero] using D.field_zero_wave G hL X W hx hn ht hv
 
 end Comparison
 end Kpz.Yangian.Periodic

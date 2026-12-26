@@ -1,6 +1,5 @@
 import Kpz.ThermalCurrent.VertexLaurentInterval
 import Kpz.ThermalCurrent.VertexLaurentMass
-import Kpz.ThermalCurrent.VertexQuadraticRapid
 
 /-!
 # Uniform bounds on the fresh polynomial and its inverse
@@ -29,7 +28,6 @@ variable {I : Type u} {α β : I → Type}
 open Kpz.Lax Kpz.ThermalTransport.Auxiliary
 
 open Kpz.ThermalRegister
-open Quadratic
 
 variable {τ ε : Scale I} {B : ∀ i, Series (α i) d} {M : Exchange α β}
     {t : I} {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -63,7 +61,7 @@ namespace Source
 variable (P : Source V β h) (τ : Scale I)
 
 def normalizer (t : I) : ℝ :=
-  r (P.s t) h (P.speed τ t) / P.speed τ t ^ 2
+  (P.gate t).r (P.speed τ t) / P.speed τ t ^ 2
 
 def scalar (t : I) : ℂ := P.normalizer τ t
 
@@ -74,27 +72,20 @@ def baseTable := P.scalar τ • P.gateTable τ
 def inverseTable := (P.scalar τ)⁻¹ • star (P.gateTable τ)
 
 lemma normalizer_bounds (t : I) : 1 ≤ P.normalizer τ t ∧
-    P.normalizer τ t ≤ 1 + size h := by
-  have hh := (P.gate t).pos
+    P.normalizer τ t ≤ 1 + h := by
   have hu := P.speed_pos τ t
-  have hz := (width_sub_pos (P.s t) hh).le
+  have hh := (P.gate t).pos
   unfold normalizer
   rw [one_le_div (by positivity),div_le_iff₀ (by positivity)]
-  constructor
-  · linarith [r_lower (P.s t) h (P.speed τ t)]
-  refine (r_upper _ hh _).trans ?_
-  have hw := (width_le hh (P.pos t)).trans
-    (mul_le_mul_of_nonneg_left (P.speed_ge τ t) (by positivity))
-  have he := pow_le_pow_left₀ (width_pos (P.s t) hh).le hw 2
-  rw [mul_pow] at he
-  unfold Quadratic.size
-  linarith
+  refine ⟨(P.gate t).r_lower _,((P.gate t).r_upper (P.pos t) _).trans ?_⟩
+  have he := pow_le_pow_left₀ (P.pos_real t).le (P.speed_ge τ t) 2
+  nlinarith [mul_le_mul_of_nonneg_left he hh.le]
 
 lemma scalar_nonzero (t : I) : P.scalar τ t ≠ 0 :=
   Complex.ofReal_ne_zero.mpr (zero_lt_one.trans_le (P.normalizer_bounds τ t).1).ne'
 
-lemma scalar_bounded : Bound τ 0 (P.scalar τ) := by
-  refine ⟨1+size h,by unfold Quadratic.size; positivity,fun t => ?_⟩
+lemma scalar_bounded (hh : 0 < h) : Bound τ 0 (P.scalar τ) := by
+  refine ⟨1+h,by linarith,fun t => ?_⟩
   obtain ⟨h₁,h₂⟩ := P.normalizer_bounds τ t
   rw [scalar,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (by linarith),pow_zero,mul_one]
   exact h₂
@@ -118,20 +109,19 @@ lemma pack_base (t : I) : pack t (P.baseTable τ) =
 
 variable [NeZero d]
 
-lemma slope_bounded : TableBound τ 0 (P.slopeTable τ) := by
+lemma slope_bounded (hh : 0 < h) : TableBound τ 0 (P.slopeTable τ) := by
   intro i j
-  refine ⟨2+size h,by unfold Quadratic.size; positivity,fun t => ?_⟩
+  refine ⟨2+h,by linarith,fun t => ?_⟩
   have hx := τ.pos t
-  have hh := size_pos (P.gate t).pos
   rw [← pack_block (P.slopeTable τ),slopeTable,pack_table,pow_zero,mul_one]
   refine (Kpz.ThermalVertex.norm_entry i j _).trans ?_
   rw [slope,norm_smul,Scale.z,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hx]
   refine (mul_le_mul_of_nonneg_left (norm_add_le _ _) hx.le).trans ?_
-  rw [norm_smul,norm_smul,norm_one,mul_one,norm_mul,Complex.norm_ofNat,
-      Complex.norm_I,one_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hx),
+  rw [norm_smul,norm_one,mul_one,norm_mul,Complex.norm_ofNat,
+      Complex.norm_real,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hx),
       mul_add,← mul_assoc,mul_comm _ 2,mul_assoc, mul_inv_cancel₀ hx.ne',mul_one]
   exact add_le_add le_rfl ((mul_le_of_le_one_left (norm_nonneg _) (τ.small t)).trans
-    ((P.gate t).norm_scaled (P.pos t) _))
+    ((P.gate t).norm_linear (P.pos t)))
 
 end Source
 end Kpz.ThermalCurrent.Laurent

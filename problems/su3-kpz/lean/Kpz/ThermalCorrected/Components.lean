@@ -1,12 +1,11 @@
 import Kpz.ThermalCorrected.VarianceGap
-import Kpz.ThermalCorrected.NormStationary
+import Kpz.ThermalCorrected.StationaryResponse
 
 /-!
 # Stationary components of a cut observable
 
-A response is a pair of marked series with the same ordinary
-transfer. The current mark and the spin mark can use different
-index sets, and the delays of either mark may be signed.
+A response is a marked series followed by an ordinary transfer. The
+delays of the mark may be signed.
 -/
 
 noncomputable section
@@ -26,15 +25,12 @@ variable {p : I → ℂ} {l : I → ℤ} {A B C D k : ℝ}
 structure Components (θ K C D a s u : ℝ) where
   Cell : Type
   Current : Type
-  Spin : Type
   m : Cell → ℕ
   l : Current → ℤ
-  r : Spin → ℤ
   w : Cell → ℝ
   V : Cell → ℝ
   q : Cell → ℂ
   p : Current → ℂ
-  f : Spin → ℂ
   positive : ∀ j, 0 ≤ w j
   law : HasSum w 1
   variance : HasSum (fun j => w j * V j) (2*θ)
@@ -44,7 +40,6 @@ structure Components (θ K C D a s u : ℝ) where
   lengths : Summable (fun j => ‖q j‖ * (m j:ℝ))
   moment : (∑' j, ‖q j‖ * (m j:ℝ)) ≤ D
   current : Delayed p l D D
-  spin : Delayed f r (D*s^2) (D*s^2)
   mark : ‖(∑' i, p i) - ((2*(θ*a^2/s^2):ℝ):ℂ) * principal s a u‖ ≤ a*(C*a^3+D/s)/s
 
 variable {K θ a s u : ℝ}
@@ -59,18 +54,11 @@ variable (X : Components θ K C D a s u)
 
 def pairing (k : ℝ) (N : ℕ) := stationary X.p X.l X.q X.m k N
 
-def gram (k : ℝ) (N : ℕ) := stationary X.f X.r X.q X.m k N
-
 theorem ordinary (hs : 1 ≤ s) (hsmall : smallRatio θ K C D a s) :
     Delayed X.q (fun j => (X.m j:ℤ)) (1-θ*a^2/s^2) D ∧
       ‖(1-∑' j, X.q j)-((2*(θ*a^2/s^2):ℝ):ℂ)‖ ≤ (C*a^3+D/s)/s^2 :=
   variance_gap hs X.positive X.law X.variance X.second X.transfer_sum X.transfer
     X.lengths X.moment hsmall
-
-theorem gram_estimate (hs : 1 ≤ s) (ha : 0 < a) (hθ : 0 < θ)
-    (hsmall : smallRatio θ K C D a s) (k : ℝ) (N : ℕ) :
-    ‖X.gram k N‖ ≤ D/(θ*a^2)*s^4 :=
-  gram_bound X.spin (X.ordinary hs hsmall).1 hs (by positivity) k N
 
 theorem mark_estimate (hs : 1 ≤ s) (ha : 0 < a) (hθ : 0 < θ)
     (hD : 0 ≤ D) :

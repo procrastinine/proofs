@@ -54,14 +54,6 @@ lemma normalizedHS_hom (f : Matrix α α ℂ →⋆ₐ[ℂ] Matrix γ γ ℂ) (X
   rw [normalizedHS_sq,normalizedHS_sq,← hs,← map_mul]
   exact congrArg Complex.re (ntr_hom f.toAlgHom _)
 
-omit [Nonempty α] [Nonempty γ] in
-lemma weight_hom (f : Matrix α α ℂ →ₐ[ℂ] Matrix γ γ ℂ) (H : Matrix α α ℂ) (β : ℝ) :
-    weight (f H) β = f (weight H β) := by
-  have h := NormedSpace.map_exp_of_mem_ball (𝕂 := ℂ) f f.toLinearMap.continuous_of_finiteDimensional
-    (β • (-H)) ((NormedSpace.expSeries_radius_eq_top ℂ (Matrix α α ℂ)).symm ▸ edist_lt_top _ _)
-  rw [← Complex.coe_smul,map_smul,map_neg,Complex.coe_smul,Complex.coe_smul] at h
-  exact h.symm
-
 lemma gibbs_ntr (H X : Matrix α α ℂ) (β : ℝ) :
     gibbs H β X = ntr (weight H β * X) / ntr (weight H β) := by
   have he : (Fintype.card α:ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_pos.ne'

@@ -35,14 +35,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport Kpz.Setting
@@ -74,17 +73,17 @@ lemma cell_incoming {Y : Gate α d} {K : ℝ → PairM α (Fin d)} [Nonempty α]
     Complex.I_mul_I,neg_neg,one_smul]
   rfl
 
-def bare (T : Ladder V h) (s : ℕ) : Slot T (T.Carrier s) := ⟨s,StarAlgHom.id _ _⟩
+def bare {C : ℝ} (F : RowFamily V C) (s : ℕ) : Slot F (F.Carrier s) := ⟨s,StarAlgHom.id _ _⟩
 
-lemma probe_bare (W : Network T) (s : ℕ) :
-    W.probeList [bare T s] = W.probeGate s := by
+lemma probe_bare (W : Network (T.rows Q)) (s : ℕ) :
+    W.probeList [bare (T.rows Q) s] = W.probeGate s := by
   rw [probeList_single]
   rfl
 
-lemma coherent_single (W : Network T) (s : ℕ) (hw : width c + 1 ≤ m) :
-    ∃ U : Train (W.square.cellEnergy hw) (cellGate ((T.register s).gate (W.u*s)) m),
-      U.B = ‖endpointTangent W.square ((T.register s).gate (W.u*s)) (W.probeGate s) m c‖ ∧
-      W.Coherent [bare T s] c U := by
+lemma coherent_single (W : Network (T.rows Q)) (s : ℕ) (hw : width c + 1 ≤ m) :
+    ∃ U : Train (Q.cellEnergy hw) (cellGate (((T.rows Q).register s).gate (W.u*s)) m),
+      U.B = ‖endpointTangent Q (((T.rows Q).register s).gate (W.u*s)) (W.probeGate s) m c‖ ∧
+      W.Coherent [bare (T.rows Q) s] c U := by
   obtain ⟨U,hU,hf,hE⟩ := cell_incoming (W.probeGate_cross s) hw
   refine ⟨U,hU,Nat.le_of_succ_le hw,List.pairwise_singleton _ _,hf,?_,?_⟩
   · rw [blockGate_single]

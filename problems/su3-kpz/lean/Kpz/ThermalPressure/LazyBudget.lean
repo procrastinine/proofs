@@ -34,8 +34,10 @@ lemma budget_floor (hw : 0 ≤ W) (hc : 1+2*W ≤ C) (hL : 1 ≤ L) :
     512*(1+2*W)*(1+log L)^3 ≤ budget (4*C) L := by
   have hp : 1 ≤ C := by linarith
   have hl : 0 ≤ 1+log L := by linarith [log_nonneg hL]
+  have hh : (1+log L)^3 ≤ (1+log L)^5 :=
+    pow_le_pow_right₀ (by linarith [log_nonneg hL]) (by norm_num)
   unfold budget
-  apply mul_le_mul_of_nonneg_right _ (by positivity)
+  refine mul_le_mul ?_ hh (by positivity) (by positivity)
   nlinarith only [hc,hp,mul_nonneg (Real.exp_pos (2:ℝ)).le (sq_nonneg C)]
 
 lemma budget_terms (hw : 0 ≤ W) (hc : 1+2*W ≤ C) (hL : 1 ≤ L) :

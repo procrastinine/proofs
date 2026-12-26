@@ -57,7 +57,7 @@ theorem covariance_le (hH : Hᴴ = H) :
 theorem covariance_center (hH : Hᴴ = H) (z : ℂ) :
     covariance H (A - z • 1) (A - z • 1) β = covariance H A A β := by
   have h : centered H β (A - z • 1) = centered H β A := by
-    rw [centered,centered,gibbs_sub,gibbs_smul,gibbs_one H β hH,mul_one,sub_smul]
+    rw [ThermalState.centered,ThermalState.centered,gibbs_sub,gibbs_smul,gibbs_one H β hH,mul_one,sub_smul]
     abel
   rw [centered_pair _ _ _ _ hH,h,← centered_pair _ _ _ _ hH]
 

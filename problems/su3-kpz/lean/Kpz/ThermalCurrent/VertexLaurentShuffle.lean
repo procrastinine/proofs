@@ -35,14 +35,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable (W : Network T)
+variable (W : Network (T.rows Q))
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport
@@ -52,12 +51,12 @@ variable {c : Flows} [NeZero m]
 
 /-- Each new register passes through the old list in reverse order.
 The rightmost register passes first. -/
-def shuffle (B A : List (Slot T α)) := (B.map fun i => W.outgoing i A).prod
+def shuffle (B A : List (Slot (T.rows Q) α)) := (B.map fun i => W.outgoing i A).prod
 
 lemma shuffle_unit (hb : Independent B A) : IsUnitary (W.shuffle B A) :=
   IsUnitary.prod B _ (fun i hi => W.outgoing_unit (hb i hi))
 
-lemma shuffle_cons (i : Slot T α) (B A : List (Slot T α)) :
+lemma shuffle_cons (i : Slot (T.rows Q) α) (B A : List (Slot (T.rows Q) α)) :
     W.shuffle (i::B) A = W.outgoing i A * W.shuffle B A := by
   rw [shuffle,List.map_cons,List.prod_cons]
   rfl
@@ -69,10 +68,10 @@ lemma shuffle_commutes (hi : i.Away B) (he : i.Away A) :
   obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hx
   exact W.outgoing_commute he (hi j hj) X
 
-lemma shuffle_pass (F : Slot T α → PairM α γ)
-    (hp : ∀ i : Slot T α, i.Away A → SemiconjBy (auxHom α γ (W.outgoing i A))
+lemma shuffle_pass (F : Slot (T.rows Q) α → PairM α γ)
+    (hp : ∀ i : Slot (T.rows Q) α, i.Away A → SemiconjBy (auxHom α γ (W.outgoing i A))
       (F i * (A.map F).prod) ((A.map F).prod * F i))
-    (hc : ∀ i : Slot T α, ∀ Z, i.Orthogonal Z → Commute (F i) (auxHom α _ Z))
+    (hc : ∀ i : Slot (T.rows Q) α, ∀ Z, i.Orthogonal Z → Commute (F i) (auxHom α _ Z))
     (hb : Separated B) (hi : Independent B A) :
     SemiconjBy (auxHom α γ (W.shuffle B A))
       ((B.map F).prod * (A.map F).prod) ((A.map F).prod * (B.map F).prod) := by

@@ -22,31 +22,44 @@ theorem measurable_departure (X : LChain c H) : Measurable (Function.uncurry (ch
     have hm : StronglyMeasurable (fun v : ℝ × ℝ => 1-cos (v.2*v.1)) := (by fun_prop : Continuous _).stronglyMeasurable
     exact hm.integral_prod_right'.measurable
 
-theorem departure_time_moment (X : LChain c H) {r : ℝ} (hr : 0 < r) (hr' : r < 2) (k : ℝ) :
-    IntegrableOn (fun t => chainDeparture X k t * weight r t) (Ioi 0) ∧
-      (∫ t in Ioi 0, chainDeparture X k t * weight r t) = momentNormalizer r * freqMoment (X.S k) r := by
-  haveI := X.S_prob k
-  have hi := integrable_freqMoment_le_two hr.le hr'.le (LaxChain.integrable_sq_of_ward (X.I_univ k) (X.ward k))
+/-- The time integral of the change of a cosine transform is an absolute moment. -/
+lemma absolute_moment_formula (S : Measure ℝ) [IsFiniteMeasure S] {r : ℝ} (hr : 0 < r) (hr' : r < 2)
+    (hi : Integrable (fun ω : ℝ => |ω|^r) S) :
+    IntegrableOn (fun t => (∫ ω, (1 - cos (ω*t)) ∂S)*weight r t) (Ioi 0) ∧
+      (∫ t in Ioi 0, (∫ ω, (1 - cos (ω*t)) ∂S)*weight r t) =
+        momentNormalizer r*freqMoment S r := by
   let f := fun (ω t : ℝ) => (1-cos (t*ω))*weight r t
   let σ := volume.restrict (Ioi (0:ℝ))
-  have hf (ω t : ℝ) : 0 ≤ f ω t := mul_nonneg (sub_nonneg.mpr (cos_le_one _)) (weight_nonneg _ _)
-  have he (ω : ℝ) : Integrable (f ω) σ ∧ (∫ t, f ω t ∂σ) = |ω|^r*momentNormalizer r := fractionalKernel_dilate hr hr' ω
-  have hints : Integrable (Function.uncurry f) ((X.S k).prod σ) := by
+  have hf (ω t : ℝ) : 0 ≤ f ω t :=
+    mul_nonneg (sub_nonneg.mpr (cos_le_one _)) (weight_nonneg _ _)
+  have he (ω : ℝ) : Integrable (f ω) σ ∧ (∫ t, f ω t ∂σ) = |ω|^r*momentNormalizer r :=
+    fractionalKernel_dilate hr hr' ω
+  have hints : Integrable (Function.uncurry f) (S.prod σ) := by
     apply (integrable_prod_iff (by dsimp [f,Function.uncurry,weight]; fun_prop)).mpr
     refine ⟨ae_of_all _ (fun ω => (he ω).1),(hi.mul_const (momentNormalizer r)).congr ?_⟩
-    exact ae_of_all _ (fun ω => by simp only [Function.uncurry, Real.norm_of_nonneg (hf _ _)]; exact (he ω).2.symm)
+    exact ae_of_all _ (fun ω => by
+      simp only [Function.uncurry,Real.norm_of_nonneg (hf _ _)]; exact (he ω).2.symm)
   have hswap := integral_integral_swap hints
-  have hf' (t : ℝ) : (∫ ω, f ω t ∂X.S k) = chainDeparture X k t*weight r t := by
-    dsimp [f,chainDeparture]
-    rw [integral_mul_const,LaxChain.one_sub_Ckt_eq]
+  have hf' (t : ℝ) : (∫ ω, f ω t ∂S) = (∫ ω, (1 - cos (ω*t)) ∂S)*weight r t := by
+    dsimp only [f]
+    rw [integral_mul_const]
     simp_rw [mul_comm t]
   refine ⟨hints.integral_prod_right.congr (ae_of_all _ hf'),?_⟩
-  change (∫ t, chainDeparture X k t*weight r t ∂σ) = _
+  change (∫ t, (∫ ω, (1 - cos (ω*t)) ∂S)*weight r t ∂σ) = _
   simp_rw [← hf']
   rw [← hswap]
   simp_rw [(he _).2]
   rw [integral_mul_const,mul_comm]
   rfl
+
+theorem departure_time_moment (X : LChain c H) {r : ℝ} (hr : 0 < r) (hr' : r < 2) (k : ℝ) :
+    IntegrableOn (fun t => chainDeparture X k t * weight r t) (Ioi 0) ∧
+      (∫ t in Ioi 0, chainDeparture X k t * weight r t) = momentNormalizer r * freqMoment (X.S k) r := by
+  haveI := X.S_prob k
+  have h := absolute_moment_formula (X.S k) hr hr' (integrable_freqMoment_le_two hr.le hr'.le
+    (LaxChain.integrable_sq_of_ward (X.I_univ k) (X.ward k)))
+  simp only [← LaxChain.one_sub_Ckt_eq] at h
+  exact h
 
 /-- `1 - C(k,t) ≤ (ι/2) D_k² t²`. -/
 theorem departure_quadratic (X : LChain c H) (k t : ℝ) :

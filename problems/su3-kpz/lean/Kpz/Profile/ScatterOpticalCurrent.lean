@@ -1,6 +1,4 @@
-import Kpz.Profile.ScatterOpticalInterval
-import Kpz.Profile.ScatterOpticalWave
-import Kpz.Profile.ScatterOpticalModulus
+import Kpz.Profile.CurrentProfile
 
 /-!
 # The low-frequency current coefficient
@@ -83,6 +81,29 @@ theorem optical_zero (h : StrongLimit q G) (hd : 2 ≤ d) (hH : qᴴ = q)
     (Real.continuous_rpow_const (by exact hη.le)).continuousWithinAt
   simpa [Real.zero_rpow hη.ne'] using hpow.const_mul C
 
+/-- The current spectra of the exchange chain have the profile of the strong limit. -/
+theorem current_profile (h : StrongLimit q G) (hd : 2 ≤ d) (hH : qᴴ = q)
+    (h0 : q ≠ 0) (ht : trace q = 0) : ∃ δ B : ℝ, CurrentProfile (Ik q) G δ B := by
+  obtain ⟨δ,B,h₁,h₂,h₃,h₄⟩ := h.optical_transform hd hH h0 ht
+  exact ⟨δ,B,h₁,h₂,h₃,h₄⟩
+
+/-- Comparison with the optical coefficient at every momentum and
+frequency. -/
+theorem optical_mass (h : StrongLimit q G) (hd : 2 ≤ d) (hH : qᴴ = q)
+    (h0 : q ≠ 0) (ht : trace q = 0)
+    (hm : ∃ L : ℝ, 0 < L ∧ ∀ p y : ℝ, |p-y| ≤ 1 →
+      |G p-G y| ≤ L*|p-y| * (1+Real.log |p-y|⁻¹)^11) :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ η ≤ 1/3 ∧ ∀ k v : ℝ, 0 < v →
+      |v^(-2/3:ℝ)*(Ik q k).real (Icc (-v) v) - 3*coefficient G| ≤
+        C*(v^η + (|k| / v^(2/3:ℝ))^η) := by
+  obtain ⟨δ,B,hp⟩ := h.current_profile hd hH h0 ht
+  obtain ⟨A,_,_,hA,_,_,hu,_⟩ := h.sharp_current hd hH h0 ht
+  obtain ⟨L,hL,hl⟩ := h.holder hd hH h0 ht hm hp.delta_pos (by linarith [hp.delta_le])
+  obtain ⟨C,η,hC,hη,hη',hi⟩ := hp.interval (h.zero_pos hd hH h0 ht) hL.le hl hA
+  refine ⟨C,η,hC,hη,hη',fun k => hi k fun v hv => ?_⟩
+  have := hu.rescaled k hv
+  rwa [rescaled_interval hv,one_mul] at this
+
 /-- Uniform comparison with the optical coefficient throughout the
 small-momentum part of the frequency window. -/
 theorem optical_interval (h : StrongLimit q G) (hd : 2 ≤ d) (hH : qᴴ = q)
@@ -92,34 +113,8 @@ theorem optical_interval (h : StrongLimit q G) (hd : 2 ≤ d) (hH : qᴴ = q)
     ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ k v : ℝ, 0 < v → v ≤ 1 → |k| ≤ v^(2/3:ℝ) →
       |v^(-2/3:ℝ)*(Ik q k).real (Icc (-v) v) - 3*coefficient G| ≤
         C*(v^η + (|k| / v^(2/3:ℝ))^η) := by
-  obtain ⟨δ,B,hδ,hδ',hB,hb⟩ := h.optical_transform hd hH h0 ht
-  obtain ⟨A,_,_,hA,_,_,hu,_⟩ := h.sharp_current hd hH h0 ht
-  obtain ⟨L,hL,hl⟩ := h.holder hd hH h0 ht hm hδ (by linarith)
-  have hg := h.zero_pos hd hH h0 ht
-  have hD := coefficient_pos hg
-  have hT := tentConstant_pos
-  refine ⟨2*A+6*coefficient G+2*tentConstant*(4*G 0+3*(B+2*L)),δ/16,
-    by positivity,by positivity,fun k v hv hv1 hk => ?_⟩
-  let a := v^(δ/16) + (|k|/v^(2/3:ℝ))^(δ/16)
-  have ha : 0 < a := by unfold a; positivity
-  have hp : |k| ≤ Real.pi := hk.trans ((Real.rpow_le_one hv.le hv1 (by norm_num)).trans
-    (by linarith [Real.pi_gt_three]))
-  have hva : v^δ ≤ a^16 := by
-    rw [←sixteenth hv.le]
-    exact pow_le_pow_left₀ (by positivity) (le_add_of_nonneg_right (by positivity)) 16
-  have hka : (|k|/v^(2/3:ℝ))^δ ≤ a^16 := by
-    rw [←sixteenth (by positivity : 0 ≤ |k|/v^(2/3:ℝ))]
-    exact pow_le_pow_left₀ (by positivity) (le_add_of_nonneg_left (by positivity)) 16
-  refine bound_interval hv ha hg hu (by positivity : 0 ≤ B+2*L) (fun t => ?_)
-  have he := (hb k v hv hp t).trans
-    (mul_le_mul (mul_le_mul_of_nonneg_left hva hB.le)
-      (rpow_quadratic (by linarith) (by linarith) t) (by positivity) (by positivity))
-  have hy := holder_time hL.le hδ.le (by linarith) hl (k/v^(2/3:ℝ)) 0 t
-  rw [zero_mul,sub_zero,abs_div,abs_of_nonneg (Real.rpow_nonneg hv.le _),
-    mul_right_comm (2:ℝ) _ (G 0)] at hy
-  have hz := hy.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hka
-    (by positivity : 0 ≤ 2*L)) (by positivity))
-  exact (abs_sub_le _ _ _).trans ((add_le_add he hz).trans_eq (by ring))
+  obtain ⟨C,η,hC,hη,_,hi⟩ := h.optical_mass hd hH h0 ht hm
+  exact ⟨C,η,hC,hη,fun k v hv _ _ => hi k v hv⟩
 
 end StrongLimit
 end Kpz.Profile

@@ -200,6 +200,16 @@ lemma th2_emb23 {o : ℕ} (hL : o + 2 ≤ r) (b : ℤ) (h : Matrix (Fin d × Fin
   simp only [emb23_sum', emb23_smul', toCfg_sum, toCfg_smul, map_sum, map_smul,
     th2_emb23_aux_site hL b]
 
+lemma emb12_smul' {β κ κ' : Type*} [Fintype β] [DecidableEq β] [Fintype κ] [DecidableEq κ]
+    [Fintype κ'] [DecidableEq κ'] (z : ℂ) (X : Matrix (β × κ) (β × κ) ℂ) :
+    (emb12 (κ' := κ') (z • X)) = z • emb12 X := by
+  ext p p'; simp only [emb12, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]; ring
+
+lemma emb13_smul' {β κ κ' : Type*} [Fintype β] [DecidableEq β] [Fintype κ] [DecidableEq κ]
+    [Fintype κ'] [DecidableEq κ'] (z : ℂ) (X : Matrix (β × κ') (β × κ') ℂ) :
+    (emb13 (κ := κ) (z • X)) = z • emb13 X := by
+  ext p p'; simp only [emb13, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]; ring
+
 /-! ### The gates of a Lax family, abstractly -/
 
 /-- The properties of a gate used in lem:row-K: the Sutherland relation (R2)
@@ -212,6 +222,68 @@ structure SuthGate (G : Gate α d) (η : Bond d) : Prop where
       = (w : ℂ) • (emb12 (κ' := Fin d) G.R - emb13 (κ := Fin d) G.R)
   real_part : ∃ s0 : ℂ, G.R + G.Rᴴ = s0 • 1
   site_trace : ∃ a : ℂ, ptrS G.R = a • 1
+
+/-- A more general relation between a gate and a bond, with a second operator `D` on
+`Aux ⊗ ℂ^d`: `i[h_{23}, R_{13} R_{12}] = w (R_{13} D_{12} - D_{13} R_{12})`, where `R^* D` and `D R^*`
+are anti-Hermitian. If `R` belongs to a differentiable family of unitary gates, one can take
+its derivative for `D`. -/
+structure DriftGate (G : Gate α d) (η : Bond d) (D : Matrix (α × Fin d) (α × Fin d) ℂ)
+    (w : ℝ) : Prop where
+  sutherland : ∃ h : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ, η.h = toCfg h ∧
+    Complex.I • (emb23 (ι := α) h * (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R)
+        - (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R) * emb23 h)
+      = (w : ℂ) • (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) D
+        - emb13 (κ := Fin d) D * emb12 (κ' := Fin d) G.R)
+  left : (G.Rᴴ * D)ᴴ = -(G.Rᴴ * D)
+  right : (D * G.Rᴴ)ᴴ = -(D * G.Rᴴ)
+
+/-- The commutator of the rows with the Hamiltonian telescopes to anti-Hermitian operators at the
+two ends. -/
+def Gate.Telescopes (G : Gate α d) (η : Bond d) : Prop := ∃ D w, DriftGate G η D w
+
+lemma DriftGate.telescopes {G : Gate α d} {η : Bond d} {D : Matrix (α × Fin d) (α × Fin d) ℂ}
+    {w : ℝ} (h : DriftGate G η D w) : G.Telescopes η := ⟨D, w, h⟩
+
+/-- A gate with `R + R^* = s₀` satisfies the general relation with `D = (s₀/2) R - 1`. -/
+theorem SuthGate.telescopes {G : Gate α d} {η : Bond d} (hG : SuthGate G η) :
+    G.Telescopes η := by
+  obtain ⟨h, w, hη, hS⟩ := hG.sutherland
+  obtain ⟨s0, hsum⟩ := hG.real_part
+  have hs : (starRingEnd ℂ s0) • (1 : Matrix (α × Fin d) (α × Fin d) ℂ) = s0 • 1 := by
+    have e := congrArg conjTranspose hsum
+    rw [conjTranspose_add, conjTranspose_conjTranspose, add_comm, hsum, conjTranspose_smul,
+      conjTranspose_one] at e
+    exact e.symm
+  have e1 : G.Rᴴ * ((s0 / 2) • G.R - 1) = (s0 / 2) • 1 - G.Rᴴ := by
+    rw [Matrix.mul_sub, Matrix.mul_smul, G.unit_left, Matrix.mul_one]
+  have e2 : ((s0 / 2) • G.R - 1) * G.Rᴴ = (s0 / 2) • 1 - G.Rᴴ := by
+    rw [Matrix.sub_mul, Matrix.smul_mul, G.unit_right, Matrix.one_mul]
+  have e3 : ((s0 / 2) • (1 : Matrix (α × Fin d) (α × Fin d) ℂ) - G.Rᴴ)ᴴ
+      = -((s0 / 2) • 1 - G.Rᴴ) := by
+    have e4 : (star (s0 / 2)) • (1 : Matrix (α × Fin d) (α × Fin d) ℂ) = (s0 / 2) • 1 := by
+      have : star (s0 / 2) = (1 / 2 : ℂ) * starRingEnd ℂ s0 := by
+        simp only [RCLike.star_def, map_div₀, Complex.conj_ofNat]; ring
+      rw [this, ← smul_smul, hs, smul_smul]
+      congr 1; ring
+    rw [conjTranspose_sub, conjTranspose_smul, conjTranspose_one, conjTranspose_conjTranspose, e4,
+      neg_sub, sub_eq_sub_iff_add_eq_add, ← add_smul, add_halves, add_comm, hsum] <;> rfl
+  refine ⟨(s0 / 2) • G.R - 1, w, ⟨h, hη, ?_⟩, by rw [e1, e3], by rw [e2, e3]⟩
+  rw [hS]
+  have e5 : ∀ X : Matrix (α × Fin d) (α × Fin d) ℂ,
+      emb12 (κ' := Fin d) (X - 1) = emb12 (κ' := Fin d) X - 1 := by
+    intro X; ext ⟨a, x, y⟩ ⟨a', x', y'⟩
+    simp only [emb12, Matrix.of_apply, Matrix.sub_apply, Matrix.one_apply, Prod.mk.injEq]
+    by_cases h1 : a = a' <;> by_cases h2 : x = x' <;> by_cases h3 : y = y' <;> simp [h1, h2, h3]
+  have e6 : ∀ X : Matrix (α × Fin d) (α × Fin d) ℂ,
+      emb13 (κ := Fin d) (X - 1) = emb13 (κ := Fin d) X - 1 := by
+    intro X; ext ⟨a, x, y⟩ ⟨a', x', y'⟩
+    simp only [emb13, Matrix.of_apply, Matrix.sub_apply, Matrix.one_apply, Prod.mk.injEq]
+    by_cases h1 : a = a' <;> by_cases h2 : x = x' <;> by_cases h3 : y = y' <;> simp [h1, h2, h3]
+  rw [e5, e6, emb12_smul', emb13_smul']
+  congr 1
+  rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one,
+    Matrix.one_mul]
+  abel
 
 namespace Gate
 
@@ -226,6 +298,46 @@ lemma bondF_eq_zero (b : ℤ) {L o : ℕ} (hL : ¬ o + 2 ≤ L) : η.bondF b L (
   unfold Bond.bondF
   rw [dif_neg (by omega)]
 
+/-- The gate relation at the bond `(o, o+1)` of a frame:
+`i[h_{o,o+1}, R_{o+1} R_o] = w (R_{o+1} D_o - D_{o+1} R_o)`. -/
+lemma drift_frame {h : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ} {w : ℝ}
+    {D : Matrix (α × Fin d) (α × Fin d) ℂ} (hη : η.h = toCfg h)
+    (hS : Complex.I • (emb23 (ι := α) h * (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R)
+        - (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R) * emb23 h)
+      = (w : ℂ) • (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) D
+        - emb13 (κ := Fin d) D * emb12 (κ' := Fin d) G.R))
+    (b : ℤ) {L o : ℕ} (hL : o + 2 ≤ L) :
+    Complex.I • (siteHom α (Cfg d L) (η.bondF b L (b + o))
+          * (G.Rg ⟨o + 1, hL⟩ * G.Rg ⟨o, by omega⟩)
+        - (G.Rg ⟨o + 1, hL⟩ * G.Rg ⟨o, by omega⟩) * siteHom α (Cfg d L) (η.bondF b L (b + o)))
+      = (w : ℂ) • (G.Rg ⟨o + 1, hL⟩ * thA ⟨o, by omega⟩ D
+        - thA ⟨o + 1, hL⟩ D * G.Rg ⟨o, by omega⟩) := by
+  have h2 := congrArg (th2 (α := α) (⟨o, by omega⟩ : Fin L) ⟨o + 1, hL⟩ (by simp)) hS
+  simp only [map_smul, map_sub, map_mul, th2_emb12, th2_emb13, th2_emb23 hL b] at h2
+  rw [bondF_eq_padL η b hL, hη]
+  exact h2
+
+/-- The rational relation `i[h_{23}, R_{13} R_{12}] = w (R_{12} - R_{13})` is the general one with
+`D = -1`. -/
+lemma suth_drift {h : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ} {w : ℝ}
+    (hS : Complex.I • (emb23 (ι := α) h * (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R)
+        - (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R) * emb23 h)
+      = (w : ℂ) • (emb12 (κ' := Fin d) G.R - emb13 (κ := Fin d) G.R)) :
+    Complex.I • (emb23 (ι := α) h * (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R)
+        - (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R) * emb23 h)
+      = (w : ℂ) • (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) (-1)
+        - emb13 (κ := Fin d) (-1) * emb12 (κ' := Fin d) G.R) := by
+  have e1 : emb12 (κ' := Fin d) (-1 : Matrix (α × Fin d) (α × Fin d) ℂ) = -1 := by
+    ext ⟨a, x, y⟩ ⟨a', x', y'⟩
+    simp only [emb12, Matrix.of_apply, Matrix.neg_apply, Matrix.one_apply, Prod.mk.injEq]
+    by_cases h1 : a = a' <;> by_cases h2 : x = x' <;> by_cases h3 : y = y' <;> simp [h1, h2, h3]
+  have e2 : emb13 (κ := Fin d) (-1 : Matrix (α × Fin d) (α × Fin d) ℂ) = -1 := by
+    ext ⟨a, x, y⟩ ⟨a', x', y'⟩
+    simp only [emb13, Matrix.of_apply, Matrix.neg_apply, Matrix.one_apply, Prod.mk.injEq]
+    by_cases h1 : a = a' <;> by_cases h2 : x = x' <;> by_cases h3 : y = y' <;> simp [h1, h2, h3]
+  rw [hS, e1, e2, Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_one, Matrix.one_mul]
+  congr 1; abel
+
 /-- The Sutherland relation at the bond `(o, o+1)` of a frame:
 `i[h_{o,o+1}, R_{o+1} R_o] = w (R_o - R_{o+1})`. -/
 lemma suth_frame {h : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ} {w : ℝ} (hη : η.h = toCfg h)
@@ -237,22 +349,21 @@ lemma suth_frame {h : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ} {w : ℝ} (h
           * (G.Rg ⟨o + 1, hL⟩ * G.Rg ⟨o, by omega⟩)
         - (G.Rg ⟨o + 1, hL⟩ * G.Rg ⟨o, by omega⟩) * siteHom α (Cfg d L) (η.bondF b L (b + o)))
       = (w : ℂ) • (G.Rg ⟨o, by omega⟩ - G.Rg ⟨o + 1, hL⟩) := by
-  have h2 := congrArg (th2 (α := α) (⟨o, by omega⟩ : Fin L) ⟨o + 1, hL⟩ (by simp)) hS
-  simp only [map_smul, map_sub, map_mul, th2_emb12, th2_emb13, th2_emb23 hL b] at h2
-  rw [bondF_eq_padL η b hL, hη]
-  exact h2
+  rw [G.drift_frame η hη (G.suth_drift hS) b hL]
+  simp only [map_neg, map_one, Matrix.mul_neg, Matrix.mul_one, Matrix.neg_mul, Matrix.one_mul]
+  congr 1; abel
 
 lemma comm_bond_Rg (b : ℤ) {L : ℕ} (o : ℕ) (j : Fin L) (h1 : (j : ℕ) ≠ o) (h2 : (j : ℕ) ≠ o + 1) :
     Commute (siteHom α (Cfg d L) (η.bondF b L (b + o))) (G.Rg j) ∧
       Commute (siteHom α (Cfg d L) (η.bondF b L (b + o))) (G.Rg j)ᴴ :=
   G.commute_siteHom_Rg (fun a c => η.comm_bondF b (b + o) j (by omega) (by omega) a c)
 
-lemma tel_step {m : Type*} [Fintype m] [DecidableEq m] {A B P Q V Z : Matrix m m ℂ} {w : ℂ}
+lemma tel_step {m : Type*} [Fintype m] [DecidableEq m] {A B P Q V Z Dp Dq : Matrix m m ℂ} {w : ℂ}
     (hAP : A * P = P * A) (hBV : B * V = V * B) (hP : Pᴴ * P = 1) (hQ : Qᴴ * Q = 1)
-    (ih : Complex.I • (A * (Q * V) - Q * V * A) = w • (Qᴴ * (Q * V) - Q * V * Z))
-    (hS : Complex.I • (B * (P * Q) - P * Q * B) = w • (Q - P)) :
+    (ih : Complex.I • (A * (Q * V) - Q * V * A) = w • (Q * V * Z - Dq * Qᴴ * (Q * V)))
+    (hS : Complex.I • (B * (P * Q) - P * Q * B) = w • (P * Dq - Dp * Q)) :
     Complex.I • ((A + B) * (P * (Q * V)) - P * (Q * V) * (A + B))
-      = w • (Pᴴ * (P * (Q * V)) - P * (Q * V) * Z) := by
+      = w • (P * (Q * V) * Z - Dp * Pᴴ * (P * (Q * V))) := by
   have e1 : (A + B) * (P * (Q * V)) - P * (Q * V) * (A + B)
       = P * (A * (Q * V) - Q * V * A) + (B * (P * Q) - P * Q * B) * V := by
     have key : (A + B) * (P * (Q * V)) - P * (Q * V) * (A + B)
@@ -264,31 +375,38 @@ lemma tel_step {m : Type*} [Fintype m] [DecidableEq m] {A B P Q V Z : Matrix m m
   rw [e1, smul_add, ← mul_smul_comm, ← smul_mul_assoc, ih, hS, mul_smul_comm, smul_mul_assoc,
     ← smul_add]
   congr 1
-  rw [← Matrix.mul_assoc Qᴴ, hQ, Matrix.one_mul, ← Matrix.mul_assoc Pᴴ, hP, Matrix.one_mul]
+  rw [Matrix.mul_assoc Dq, ← Matrix.mul_assoc Qᴴ, hQ, Matrix.one_mul, Matrix.mul_assoc Dp,
+    ← Matrix.mul_assoc Pᴴ, hP, Matrix.one_mul]
   noncomm_ring
 
 /-- eq:telescoping for the first `k+1` sites of a frame of `L` sites:
-`i[Σ_{o<k} h_{o,o+1}, R_k ⋯ R_0] = w (R_k^* R_k ⋯ R_0 - R_k ⋯ R_0 R_0^*)`. -/
-theorem tel {h : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ} {w : ℝ} (hη : η.h = toCfg h)
+`i[Σ_{o<k} h_{o,o+1}, U] = w (U R_0^* D_0 - D_k R_k^* U)`, `U = R_k ⋯ R_0`. -/
+theorem tel_drift {h : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ} {w : ℝ}
+    {D : Matrix (α × Fin d) (α × Fin d) ℂ} (hη : η.h = toCfg h)
     (hS : Complex.I • (emb23 (ι := α) h * (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R)
         - (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R) * emb23 h)
-      = (w : ℂ) • (emb12 (κ' := Fin d) G.R - emb13 (κ := Fin d) G.R))
+      = (w : ℂ) • (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) D
+        - emb13 (κ := Fin d) D * emb12 (κ' := Fin d) G.R))
     (b : ℤ) {L : ℕ} : ∀ (k : ℕ) (hk : k + 1 ≤ L),
     Complex.I • (siteHom α (Cfg d L) (∑ o ∈ range k, η.bondF b L (b + o)) * G.Uk (k + 1)
         - G.Uk (k + 1) * siteHom α (Cfg d L) (∑ o ∈ range k, η.bondF b L (b + o)))
-      = (w : ℂ) • ((G.Rg ⟨k, hk⟩)ᴴ * G.Uk (k + 1) - G.Uk (k + 1) * (G.Rg ⟨0, by omega⟩)ᴴ)
+      = (w : ℂ) • (G.Uk (k + 1) * thA ⟨0, by omega⟩ (G.Rᴴ * D)
+        - thA ⟨k, hk⟩ (D * G.Rᴴ) * G.Uk (k + 1))
   | 0, hk => by
     rw [G.Uk_succ (by omega)]
     simp only [Finset.range_zero, Finset.sum_empty, map_zero, Matrix.zero_mul, Matrix.mul_zero,
       sub_self, smul_zero, Uk, Matrix.mul_one]
-    obtain ⟨h1, h2⟩ := G.Rg_unitary (⟨0, by omega⟩ : Fin L)
-    rw [h1, h2, sub_self, smul_zero]
+    unfold Rg
+    rw [← map_mul, ← map_mul, ← Matrix.mul_assoc, G.unit_right, Matrix.one_mul, Matrix.mul_assoc,
+      G.unit_left, Matrix.mul_one, sub_self, smul_zero]
   | k + 1, hk => by
-    have ih := tel hη hS b (L := L) k (by omega)
+    have ih := tel_drift hη hS b (L := L) k (by omega)
     rw [G.Uk_succ (k := k + 1) (by omega), G.Uk_succ (k := k) (by omega)] at *
     rw [Finset.sum_range_succ, map_add]
+    rw [map_mul (thA ⟨k, _⟩), thA_conjTranspose] at ih
+    rw [map_mul (thA ⟨k + 1, _⟩), thA_conjTranspose]
     refine tel_step ?_ ?_ (G.Rg_unitary _).1 (G.Rg_unitary _).1 ih
-      (G.suth_frame η hη hS b (o := k) (by omega))
+      (G.drift_frame η hη hS b (o := k) (by omega))
     · -- the bonds `o < k` commute with `R_{k+1}`
       have hc : (siteMU (⟨k + 1, by omega⟩ : Fin L)).Comm
           (∑ o ∈ range k, η.bondF b L (b + o)) :=
@@ -318,7 +436,22 @@ lemma HZ_succ (b : ℤ) (n : ℕ) :
     bondF_eq_zero η b (by omega), add_zero]
 
 /-- **eq:telescoping** on a frame of `n+1` sites:
-`i[H_Λ, U] = w (R_n^* U - U R_0^*)` with `U = R_n ⋯ R_0`. -/
+`i[H_Λ, U] = w (U R_0^* D_0 - D_n R_n^* U)` with `U = R_n ⋯ R_0`. -/
+theorem drift_full {h : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ} {w : ℝ}
+    {D : Matrix (α × Fin d) (α × Fin d) ℂ} (hη : η.h = toCfg h)
+    (hS : Complex.I • (emb23 (ι := α) h * (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R)
+        - (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R) * emb23 h)
+      = (w : ℂ) • (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) D
+        - emb13 (κ := Fin d) D * emb12 (κ' := Fin d) G.R))
+    (b : ℤ) (n : ℕ) :
+    Complex.I • (siteHom α (Cfg d (n + 1)) (η.HZ b (n + 1)) * G.Ug
+        - G.Ug * siteHom α (Cfg d (n + 1)) (η.HZ b (n + 1)))
+      = (w : ℂ) • (G.Ug * thA ⟨0, n.succ_pos⟩ (G.Rᴴ * D)
+        - thA (Fin.last n) (D * G.Rᴴ) * G.Ug) := by
+  rw [HZ_succ, ← G.Uk_eq_Ug]
+  exact G.tel_drift η hη hS b n le_rfl
+
+/-- **eq:telescoping** for a rational gate: `i[H_Λ, U] = w (R_n^* U - U R_0^*)`. -/
 theorem tel_full {h : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ} {w : ℝ} (hη : η.h = toCfg h)
     (hS : Complex.I • (emb23 (ι := α) h * (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R)
         - (emb13 (κ := Fin d) G.R * emb12 (κ' := Fin d) G.R) * emb23 h)
@@ -327,8 +460,11 @@ theorem tel_full {h : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ} {w : ℝ} (h
     Complex.I • (siteHom α (Cfg d (n + 1)) (η.HZ b (n + 1)) * G.Ug
         - G.Ug * siteHom α (Cfg d (n + 1)) (η.HZ b (n + 1)))
       = (w : ℂ) • ((G.Rg (Fin.last n))ᴴ * G.Ug - G.Ug * (G.Rg ⟨0, n.succ_pos⟩)ᴴ) := by
-  rw [HZ_succ, ← G.Uk_eq_Ug]
-  exact G.tel η hη hS b n le_rfl
+  rw [G.drift_full η hη (G.suth_drift hS) b n]
+  unfold Rg
+  simp only [map_neg, map_one, Matrix.mul_neg, Matrix.mul_one, Matrix.neg_mul, Matrix.one_mul,
+    thA_conjTranspose]
+  congr 1; abel
 
 /-! ### Site traces of the gates -/
 
@@ -337,13 +473,6 @@ lemma ptr_thA (j : Fin r) (X : Matrix (α × Fin d) (α × Fin d) ℂ) :
   rw [ptr_congr (U' := (SU1 α d).map (thA j)) (fun a b => by
       rw [MU.map_E, SU1_E, thA_site, SU_E]; rfl),
     MU.ptr_map, SU1, siteU_ptr, thA_aux]
-
-lemma Rg_add_star {s0 : ℂ} (hsum : G.R + G.Rᴴ = s0 • 1) (j : Fin r) :
-    G.Rg j + (G.Rg j)ᴴ = s0 • 1 := by
-  unfold Rg; rw [← thA_conjTranspose, ← map_add, hsum, map_smul, map_one]
-
-lemma ptr_Rg {a : ℂ} (hptr : ptrS G.R = a • 1) (j : Fin r) : (SU α j).ptr (G.Rg j) = a • 1 := by
-  unfold Rg; rw [ptr_thA, hptr, map_smul, map_one]
 
 lemma SU_comm_Rg {i j : Fin r} (hij : i ≠ j) :
     (SU α i).Comm (G.Rg j) ∧ (SU α i).Comm (G.Rg j)ᴴ := by
@@ -357,34 +486,16 @@ lemma SU_comm_siteHom {j : Fin r} {X : Matrix (Cfg d r) (Cfg d r) ℂ} (hX : (si
   rw [SU_E, ← map_mul, ← map_mul]
   exact congrArg _ (hX a b)
 
-/-- `R_k ⋯ R_0 = V R_0` with `V` acting trivially on site `0`. -/
-lemma Uk_split {r : ℕ} (h0 : 0 < r) : ∀ k, 1 ≤ k → ∃ V : Matrix (α × Cfg d r) (α × Cfg d r) ℂ,
-    G.Uk k = V * G.Rg ⟨0, h0⟩ ∧ (SU α ⟨0, h0⟩).Comm V ∧ (SU α ⟨0, h0⟩).Comm Vᴴ
-  | 0, hk => absurd hk (by omega)
-  | 1, _ => ⟨1, by rw [G.Uk_succ h0]; simp [Uk], (SU α _).comm_one,
-      by rw [conjTranspose_one]; exact (SU α _).comm_one⟩
-  | k + 2, _ => by
-    obtain ⟨V, hV, c1, c2⟩ := Uk_split h0 (k + 1) (by omega)
-    by_cases hk : k + 1 < r
-    · have hR := G.SU_comm_Rg (i := ⟨0, h0⟩) (j := ⟨k + 1, hk⟩) (by simp)
-      refine ⟨G.Rg ⟨k + 1, hk⟩ * V, ?_, (SU α _).comm_mul hR.1 c1, ?_⟩
-      · rw [G.Uk_succ hk, hV, Matrix.mul_assoc]
-      · rw [conjTranspose_mul]; exact (SU α _).comm_mul c2 hR.2
-    · refine ⟨V, ?_, c1, c2⟩
-      show (if h : k + 1 < r then _ else _) = _
-      rw [dif_neg hk]; exact hV
-
 /-! ### The finite-volume identity of lem:row-K -/
 
-set_option maxHeartbeats 800000 in
 /-- The algebraic core of lem:row-K on `Aux ⊗ (ℂ^d)^{⊗(n+1)}`: with `Ĝ = 1 ⊗ F`,
 `Ô = 1 ⊗ O`, `Ĥ = 1 ⊗ H_Λ` and `U = R_n ⋯ R_0`,
-`Tr(Ĝ [Ĥ, U^*ÔU]) = Tr(Ĝ U^*[Ĥ, Ô]U)` when `F` acts trivially on site `0` and `O` on the sites
-`0` and `n`. -/
-theorem core_trace [Nonempty α] (hG : SuthGate G η) (b : ℤ) (n : ℕ)
+`Tr(Ĝ [Ĥ, U^*ÔU]) = Tr(Ĝ U^*[Ĥ, Ô]U)` when `F` acts trivially on site `0` and `O` on the
+site `n`. The two endpoint operators are anti-Hermitian; the one at site `n` commutes with `Ô`, and
+the one at site `0` commutes with `Ĝ`. -/
+theorem core_trace (hG : G.Telescopes η) (b : ℤ) (n : ℕ)
     {Fm O : Matrix (Cfg d (n + 1)) (Cfg d (n + 1)) ℂ}
     (hF : (siteMU (⟨0, n.succ_pos⟩ : Fin (n + 1))).Comm Fm)
-    (hO0 : (siteMU (⟨0, n.succ_pos⟩ : Fin (n + 1))).Comm O)
     (hOn : (siteMU (Fin.last n)).Comm O) :
     trace (siteHom α (Cfg d (n + 1)) Fm
         * (siteHom α (Cfg d (n + 1)) (η.HZ b (n + 1))
@@ -396,92 +507,54 @@ theorem core_trace [Nonempty α] (hG : SuthGate G η) (b : ℤ) (n : ℕ)
           * (siteHom α (Cfg d (n + 1)) (η.HZ b (n + 1)) * siteHom α (Cfg d (n + 1)) O
             - siteHom α (Cfg d (n + 1)) O * siteHom α (Cfg d (n + 1)) (η.HZ b (n + 1)))
           * G.Ug)) := by
-  have : Nonempty (Fin d) := ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne d)⟩⟩
-  obtain ⟨h, w, hη, hS⟩ := hG.sutherland
-  obtain ⟨s0, hsum⟩ := hG.real_part
-  obtain ⟨a, hptr⟩ := hG.site_trace
-  have htel := G.tel_full η hη hS b n
-  have hRn := G.Rg_add_star hsum (Fin.last n)
-  have hR0s := G.Rg_add_star hsum (⟨0, n.succ_pos⟩ : Fin (n + 1))
-  have hR0u := (G.Rg_unitary (⟨0, n.succ_pos⟩ : Fin (n + 1))).2
-  have hp0 := G.ptr_Rg hptr (⟨0, n.succ_pos⟩ : Fin (n + 1))
-  have hRnO : Commute (siteHom α (Cfg d (n + 1)) O) (G.Rg (Fin.last n)) :=
-    (G.commute_siteHom_Rg (fun a b => hOn a b)).1
-  have hGR : Commute (siteHom α (Cfg d (n + 1)) Fm) (G.Rg ⟨0, n.succ_pos⟩) :=
-    (G.commute_siteHom_Rg (fun a b => hF a b)).1
-  obtain ⟨V, hsplit, hV, hVs⟩ := G.Uk_split n.succ_pos (n + 1) (by omega)
-  rw [G.Uk_eq_Ug] at hsplit
-  have hcG := SU_comm_siteHom (α := α) hF
-  have hcO := SU_comm_siteHom (α := α) hO0
-  set P0 := SU α (⟨0, n.succ_pos⟩ : Fin (n + 1))
+  obtain ⟨D, w, ⟨h, hη, hS⟩, hleft, hright⟩ := hG
+  have htel := G.drift_full η hη hS b n
+  have hAO : Commute (siteHom α (Cfg d (n + 1)) O) (thA (Fin.last n) (D * G.Rᴴ)) :=
+    commute_siteHom_thA (fun a b => hOn a b) _
+  have hBF : Commute (siteHom α (Cfg d (n + 1)) Fm) (thA ⟨0, n.succ_pos⟩ (G.Rᴴ * D)) :=
+    commute_siteHom_thA (fun a b => hF a b) _
+  have hA : (thA (Fin.last n) (D * G.Rᴴ) : Matrix (α × Cfg d (n + 1)) _ ℂ)ᴴ
+      = -thA (Fin.last n) (D * G.Rᴴ) := by rw [← thA_conjTranspose, hright, map_neg]
+  have hB : (thA ⟨0, n.succ_pos⟩ (G.Rᴴ * D) : Matrix (α × Cfg d (n + 1)) _ ℂ)ᴴ
+      = -thA ⟨0, n.succ_pos⟩ (G.Rᴴ * D) := by rw [← thA_conjTranspose, hleft, map_neg]
   set U := G.Ug (r := n + 1)
   set H := siteHom α (Cfg d (n + 1)) (η.HZ b (n + 1)) with hHdef
   set Oh := siteHom α (Cfg d (n + 1)) O with hOdef
   set Gm := siteHom α (Cfg d (n + 1)) Fm with hGdef
-  set R0 := G.Rg (⟨0, n.succ_pos⟩ : Fin (n + 1))
-  set Rn := G.Rg (Fin.last n)
+  set A := (thA (Fin.last n) (D * G.Rᴴ) : Matrix (α × Cfg d (n + 1)) _ ℂ)
+  set B := (thA ⟨0, n.succ_pos⟩ (G.Rᴴ * D) : Matrix (α × Cfg d (n + 1)) _ ℂ)
   have hH : Hᴴ = H := by rw [hHdef, conjTranspose_siteHom, η.HZ_conjTranspose]
-  set Δ := Rnᴴ * U - U * R0ᴴ with hΔ
-  have hK : H * U - U * H = (-Complex.I * (w : ℂ)) • Δ := by
+  have hK : H * U - U * H = (-Complex.I * (w : ℂ)) • (U * B - A * U) := by
     rw [← smul_smul, ← htel, smul_smul, neg_mul, Complex.I_mul_I, neg_neg, one_smul]
-  have hK' : H * Uᴴ - Uᴴ * H = (-Complex.I * (w : ℂ)) • Δᴴ := by
+  have hK' : H * Uᴴ - Uᴴ * H = (-Complex.I * (w : ℂ)) • (Uᴴ * A - B * Uᴴ) := by
     have h := congrArg conjTranspose hK
-    rw [conjTranspose_sub, conjTranspose_mul, conjTranspose_mul, hH, conjTranspose_smul] at h
+    rw [conjTranspose_sub, conjTranspose_mul, conjTranspose_mul, hH, conjTranspose_smul,
+      conjTranspose_sub, conjTranspose_mul, conjTranspose_mul, hA, hB] at h
     have hs : star (-Complex.I * (w : ℂ)) = Complex.I * w := by simp [Complex.conj_ofReal]
     rw [hs] at h
-    rw [← neg_sub, h, ← neg_smul, neg_mul]
+    rw [← neg_sub, h, ← neg_smul, Matrix.neg_mul, Matrix.mul_neg, sub_neg_eq_add,
+      neg_add_eq_sub, neg_mul]
   have hD : H * (Uᴴ * Oh * U) - Uᴴ * Oh * U * H - Uᴴ * (H * Oh - Oh * H) * U
       = (H * Uᴴ - Uᴴ * H) * Oh * U + Uᴴ * Oh * (H * U - U * H) := by noncomm_ring
   rw [hK, hK'] at hD
   rw [← sub_eq_zero, ← trace_sub, ← Matrix.mul_sub, hD]
   simp only [smul_mul_assoc, mul_smul_comm, ← smul_add, Matrix.mul_smul, trace_smul]
   refine smul_eq_zero_of_right _ ?_
-  have hE : Δᴴ * Oh * U + Uᴴ * Oh * Δ
-      = Uᴴ * Oh * (Rn + Rnᴴ) * U - R0 * (Uᴴ * Oh * U) - Uᴴ * Oh * U * R0ᴴ := by
-    have h1 : Δᴴ * Oh * U + Uᴴ * Oh * Δ
-        - (Uᴴ * Oh * (Rn + Rnᴴ) * U - R0 * (Uᴴ * Oh * U) - Uᴴ * Oh * U * R0ᴴ)
-        = Uᴴ * (Rn * Oh - Oh * Rn) * U := by
-      rw [hΔ, conjTranspose_sub, conjTranspose_mul, conjTranspose_mul]
-      simp only [conjTranspose_conjTranspose]
-      noncomm_ring
-    rw [hRnO.eq, sub_self, Matrix.mul_zero, Matrix.zero_mul, sub_eq_zero] at h1
+  have hE : (Uᴴ * A - B * Uᴴ) * Oh * U + Uᴴ * Oh * (U * B - A * U)
+      = Uᴴ * Oh * U * B - B * (Uᴴ * Oh * U) := by
+    have h1 : (Uᴴ * A - B * Uᴴ) * Oh * U + Uᴴ * Oh * (U * B - A * U)
+        - (Uᴴ * Oh * U * B - B * (Uᴴ * Oh * U)) = Uᴴ * (A * Oh - Oh * A) * U := by noncomm_ring
+    rw [hAO.eq, sub_self, Matrix.mul_zero, Matrix.zero_mul, sub_eq_zero] at h1
     exact h1
-  rw [hE, hRn]
-  set Y' := Vᴴ * Oh * V with hY'
-  have hY : Uᴴ * Oh * U = R0ᴴ * Y' * R0 := by
-    rw [hsplit, conjTranspose_mul, hY']; simp only [Matrix.mul_assoc]
-  have hY1 : R0 * (Uᴴ * Oh * U) = Y' * R0 := by
-    rw [hY, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hR0u, Matrix.one_mul]
-  have hY2 : Uᴴ * Oh * U * R0ᴴ = R0ᴴ * Y' := by
-    rw [hY, Matrix.mul_assoc, hR0u, Matrix.mul_one]
-  have hmid : Uᴴ * Oh * (s0 • (1 : Matrix (α × Cfg d (n + 1)) (α × Cfg d (n + 1)) ℂ)) * U
-      = s0 • (R0ᴴ * Y' * R0) := by
-    rw [Matrix.mul_smul, Matrix.mul_one, smul_mul_assoc, hY]
-  rw [hY1, hY2, hmid]
-  have hcY' : P0.Comm Y' := P0.comm_mul (P0.comm_mul hVs hcO) hV
-  have hcGY : P0.Comm (Gm * Y') := P0.comm_mul hcG hcY'
-  have hp0s : P0.ptr R0ᴴ = (s0 - a) • 1 := by
-    have : R0ᴴ = s0 • 1 - R0 := by rw [← hR0s]; abel
-    rw [this, P0.ptr_sub, P0.ptr_smul, P0.ptr_of_comm P0.comm_one, hp0, sub_smul]
-  have T1 : trace (Gm * (Y' * R0)) = a * trace (Gm * Y') := by
-    rw [← Matrix.mul_assoc, ← P0.trace_ptr, P0.ptr_mul_left hcGY, hp0, Matrix.mul_smul,
-      Matrix.mul_one, trace_smul, smul_eq_mul]
-  have T2 : trace (Gm * (R0ᴴ * Y')) = (s0 - a) * trace (Gm * Y') := by
-    rw [← Matrix.mul_assoc, ← P0.trace_ptr, P0.ptr_mul_right hcY', P0.ptr_mul_left hcG, hp0s,
-      Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, trace_smul, smul_eq_mul]
-  have T3 : trace (Gm * (R0ᴴ * Y' * R0)) = trace (Gm * Y') := by
-    rw [← Matrix.mul_assoc, trace_mul_comm, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
-      ← hGR.eq, Matrix.mul_assoc Gm R0, hR0u, Matrix.mul_one]
-  rw [Matrix.mul_sub, Matrix.mul_sub, trace_sub, trace_sub, Matrix.mul_smul, trace_smul,
-    smul_eq_mul, T1, T2, T3]
-  ring
+  rw [hE, Matrix.mul_sub, trace_sub, ← Matrix.mul_assoc Gm, trace_mul_comm (Gm * _) B,
+    ← Matrix.mul_assoc B Gm, ← hBF.eq, Matrix.mul_assoc Gm B, sub_self]
 
 lemma TcU_zero' : G.TcU (0 : Matrix (Cfg d r) (Cfg d r) ℂ) = 0 := by
   simpa using G.TcU_smul 0 (0 : Matrix (Cfg d r) (Cfg d r) ℂ)
 
 /-- **lem:row-K in finite volume** (proof of lem:row-K): if `F` and `O` act trivially on the boundary
 sites of the frame, `Tr([H_Λ, F]^* 𝒯 O) = Tr(F^* 𝒯 [H_Λ, O])`. -/
-theorem pair_TcU [Nonempty α] (hG : SuthGate G η) (b : ℤ) {L : ℕ}
+theorem pair_TcU [Nonempty α] (hG : G.Telescopes η) (b : ℤ) {L : ℕ}
     {Fm O : Matrix (Cfg d L) (Cfg d L) ℂ}
     (hF : ∀ j : Fin L, (j.val = 0 ∨ j.val + 1 = L) → (siteMU j).Comm Fm)
     (hO : ∀ j : Fin L, (j.val = 0 ∨ j.val + 1 = L) → (siteMU j).Comm O) :
@@ -506,13 +579,13 @@ theorem pair_TcU [Nonempty α] (hG : SuthGate G η) (b : ℤ) {L : ℕ}
     congr 1
     have hF0 : (siteMU (⟨0, n.succ_pos⟩ : Fin (n + 1))).Comm Fmᴴ :=
       Kpz.Rows.Finite.comm_conjTranspose_of (siteMU_star _) (hF _ (Or.inl rfl))
-    have h := G.core_trace η hG b n hF0 (hO _ (Or.inl rfl)) (hO (Fin.last n) (Or.inr rfl))
+    have h := G.core_trace η hG b n hF0 (hO (Fin.last n) (Or.inr rfl))
     simpa only [Matrix.mul_assoc] using h
 
 /-! ### lem:row-K for the infinite row -/
 
 /-- **lem:row-K**, pairing form: `⟨KF, TO⟩ = ⟨F, TKO⟩` for local `F`, `O`. -/
-theorem inner_K_Trow [Nonempty α] (hG : SuthGate G η) {F O : Hs d} (hF : F ∈ Loc d)
+theorem inner_K_Trow [Nonempty α] (hG : G.Telescopes η) {F O : Hs d} (hF : F ∈ Loc d)
     (hO : O ∈ Loc d) : ⟪η.Kfun F, G.Trow O⟫_ℂ = ⟪F, G.Trow (η.Kfun O)⟫_ℂ := by
   obtain ⟨N, hN⟩ := hF
   obtain ⟨N', hN'⟩ := hO
@@ -543,30 +616,30 @@ theorem inner_K_Trow [Nonempty α] (hG : SuthGate G η) {F O : Hs d} (hF : F ∈
   rw [G.inner_Trow_emb, G.inner_Trow_emb, G.pair_TcU η hG b cF cO]
 
 /-- lem:row-K for the adjoint row. -/
-theorem inner_K_TrowA [Nonempty α] (hG : SuthGate G η) {F O : Hs d} (hF : F ∈ Loc d)
+theorem inner_K_TrowA [Nonempty α] (hG : G.Telescopes η) {F O : Hs d} (hF : F ∈ Loc d)
     (hO : O ∈ Loc d) : ⟪η.Kfun F, G.TrowA O⟫_ℂ = ⟪F, G.TrowA (η.Kfun O)⟫_ℂ := by
   rw [G.inner_TrowA, G.inner_TrowA, ← inner_conj_symm, ← G.inner_K_Trow η hG hO hF,
     inner_conj_symm]
 
 /-- **lem:row-K**: the row commutes with the dynamics, `T U_t = U_t T`. -/
-theorem Trow_U [Nonempty α] (hG : SuthGate G η) (t : ℝ) (v : Hs d) :
+theorem Trow_U [Nonempty α] (hG : G.Telescopes η) (t : ℝ) (v : Hs d) :
     G.Trow (η.U t v) = η.U t (G.Trow v) :=
   η.U_comm_of G.Trow (fun _ _ hF hO => G.inner_K_Trow η hG hF hO) t v
 
 /-- lem:row-K for the adjoint row: `T^* U_t = U_t T^*`. -/
-theorem TrowA_U [Nonempty α] (hG : SuthGate G η) (t : ℝ) (v : Hs d) :
+theorem TrowA_U [Nonempty α] (hG : G.Telescopes η) (t : ℝ) (v : Hs d) :
     G.TrowA (η.U t v) = η.U t (G.TrowA v) :=
   η.U_comm_of G.TrowA (fun _ _ hF hO => G.inner_K_TrowA η hG hF hO) t v
 
 /-- The fibre row commutes with the fibre dynamics: `T(k) U_t(k) = U_t(k) T(k)`. -/
-theorem Tf_Uf [Nonempty α] (hG : SuthGate G η) (k t : ℝ) :
+theorem Tf_Uf [Nonempty α] (hG : G.Telescopes η) (k t : ℝ) :
     G.Tf k * η.Uf t k = η.Uf t k * G.Tf k :=
   fibOp_comm (η.fibred_U t k) (by rw [η.adjoint_U]; exact η.fibred_U (-t) k)
     (ContinuousLinearMap.ext fun v => G.Trow_U η hG t v)
 
 /-- The fibre row commutes with the spectral projections of the fibre dynamics (fields
 `TP_comm`, `TuP_comm` of `LFibre`). -/
-theorem Tf_Pk [Nonempty α] (hG : SuthGate G η) (k : ℝ) {B : Set ℝ} (hB : MeasurableSet B) :
+theorem Tf_Pk [Nonempty α] (hG : G.Telescopes η) (k : ℝ) {B : Set ℝ} (hB : MeasurableSet B) :
     G.Tf k * η.Pk k B = η.Pk k B * G.Tf k :=
   η.Pk_comm k (fun t => G.Tf_Uf η hG k t) hB
 
@@ -596,16 +669,6 @@ def laxGate (F : LaxData S ι) (hF1 : F.R1) (s : ℕ) (hs : 1 ≤ s) (u : ℝ) :
 
 lemma laxGate_R (F : LaxData S ι) (hF1 : F.R1) (s : ℕ) (hs : 1 ≤ s) (u : ℝ) :
     (laxGate F hF1 s hs u).R = F.R s u := rfl
-
-lemma emb12_smul' {β κ κ' : Type*} [Fintype β] [DecidableEq β] [Fintype κ] [DecidableEq κ]
-    [Fintype κ'] [DecidableEq κ'] (z : ℂ) (X : Matrix (β × κ) (β × κ) ℂ) :
-    (emb12 (κ' := κ') (z • X)) = z • emb12 X := by
-  ext p p'; simp only [emb12, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]; ring
-
-lemma emb13_smul' {β κ κ' : Type*} [Fintype β] [DecidableEq β] [Fintype κ] [DecidableEq κ]
-    [Fintype κ'] [DecidableEq κ'] (z : ℂ) (X : Matrix (β × κ') (β × κ') ℂ) :
-    (emb13 (κ := κ) (z • X)) = z • emb13 X := by
-  ext p p'; simp only [emb13, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]; ring
 
 /-- An auxiliary space of a Lax family is nonzero (from the coherent vectors of (R4)). -/
 lemma nonempty_aux (F : LaxData S ι) (hF4 : F.R4) {s : ℕ} (hs : 1 ≤ s) : Nonempty (ι s) := by
@@ -656,14 +719,14 @@ for every `s ≥ 1`, every rapidity `u` and every `k` (from (R1), (R2); `Aux_s �
 theorem lax_Tf_Uf [NeZero n] (F : LaxData S ι) (hF1 : F.R1) (hF2 : F.R2) {s : ℕ}
     [Nonempty (ι s)] (hs : 1 ≤ s) (u k t : ℝ) :
     (laxGate F hF1 s hs u).Tf k * (bondOf S).Uf t k
-      = (bondOf S).Uf t k * (laxGate F hF1 s hs u).Tf k := (laxGate F hF1 s hs u).Tf_Uf (bondOf S) (suthGate_lax F hF1 hF2 hs u) k t
+      = (bondOf S).Uf t k * (laxGate F hF1 s hs u).Tf k := (laxGate F hF1 s hs u).Tf_Uf (bondOf S) (suthGate_lax F hF1 hF2 hs u).telescopes k t
 
 /-- **Fields `TP_comm`, `TuP_comm`** for a Lax family: the fibre rows commute with the spectral
 projections of the fibre dynamics. -/
 theorem lax_Tf_Pk [NeZero n] (F : LaxData S ι) (hF1 : F.R1) (hF2 : F.R2) {s : ℕ}
     [Nonempty (ι s)] (hs : 1 ≤ s) (u k : ℝ) {B : Set ℝ} (hB : MeasurableSet B) :
     (laxGate F hF1 s hs u).Tf k * (bondOf S).Pk k B
-      = (bondOf S).Pk k B * (laxGate F hF1 s hs u).Tf k := (laxGate F hF1 s hs u).Tf_Pk (bondOf S) (suthGate_lax F hF1 hF2 hs u) k hB
+      = (bondOf S).Pk k B * (laxGate F hF1 s hs u).Tf k := (laxGate F hF1 s hs u).Tf_Pk (bondOf S) (suthGate_lax F hF1 hF2 hs u).telescopes k hB
 
 end Lax
 

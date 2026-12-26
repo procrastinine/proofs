@@ -85,7 +85,7 @@ lemma local_split (he : η.h = toCfg h) (q : One d) :
 
 namespace GibbsLimit
 
-variable (G : GibbsLimit η β)
+variable {f : One d} (G : GibbsLimit η β f)
 
 def probe : Two d →ₗ[ℂ] G.form.H := G.form.embed.comp (bondMap d)
 

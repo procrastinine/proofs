@@ -52,8 +52,9 @@ def Inside (n r : ℕ) (i : Fin (edges n)) : Prop :=
   4*r+4 ≤ i.val ∧ i.val+(4*r+4) ≤ edges n
 
 omit [Nonempty α] in
-theorem end_evolution (hx : Perturbation (endSite b (edges n)) X B)
+theorem evolution_of_separation (hx : Xᴴ = X) (hX : ‖X‖ ≤ B)
     (J : Two d) (i : Fin (edges n)) (hi : Inside n r i)
+    (hsep : ∀ u : ℝ, Commute X (siteHom α _ (probeAt η J i r u)))
     (hv : 0 < v) (hc : 4*‖η.h‖ ≤ v) (hb : 2*B ≤ v)
     (ht : 0 ≤ t) (hρ : 3/4 ≤ ρ) (hk : speedFor v*t ≤ r) :
     ‖evo (free η α (edges n)+X) t (siteHom α _ (place i J)) -
@@ -68,15 +69,12 @@ theorem end_evolution (hx : Perturbation (endSite b (edges n)) X B)
       (siteHom α _ (probeAt η J i r u)) := by
     rw [sub_add_cancel_left]
     apply Commute.neg_left
-    apply hx.site
-    apply probeAt_support
-    unfold Inside at hi
-    cases b <;> simp only [offset,endSite,ite_true,ite_false,Bool.false_eq_true,
-      Fin.val_last,Fin.val_castSucc] <;> omega
-  have hh := evo_step (hx.hermitian η) ht hv
+    exact hsep u
+  have hH : (free η α (edges n)+X)ᴴ = free η α (edges n)+X := by rw [conjTranspose_add,free_herm,hx]
+  have hh := evo_step hH ht hv
     (show 2*‖free η α (edges n) - (free η α (edges n)+X)‖ ≤ v by
       rw [sub_add_cancel_left,norm_neg]
-      linarith [hx.bound]) hm (by positivity) he
+      linarith) hm (by positivity) he
   rw [free,site_evo,norm_sub_rev] at hh
   refine hh.trans ?_
   have hp := cone_decay hk
@@ -84,6 +82,20 @@ theorem end_evolution (hx : Perturbation (endSite b (edges n)) X B)
   refine (half_le_self (by positivity)).trans ?_
   exact mul_le_mul (norm_place ..) (hp.trans (pow_le_pow_left₀ (by norm_num) hρ r))
     (by positivity) (norm_nonneg _)
+
+omit [Nonempty α] in
+theorem end_evolution (hx : Perturbation (endSite b (edges n)) X B)
+    (J : Two d) (i : Fin (edges n)) (hi : Inside n r i)
+    (hv : 0 < v) (hc : 4*‖η.h‖ ≤ v) (hb : 2*B ≤ v)
+    (ht : 0 ≤ t) (hρ : 3/4 ≤ ρ) (hk : speedFor v*t ≤ r) :
+    ‖evo (free η α (edges n)+X) t (siteHom α _ (place i J)) -
+        siteHom α _ (evo (chainH η n) t (place i J))‖ ≤ ‖toCfg J‖*ρ^r := by
+  refine evolution_of_separation hx.herm hx.bound J i hi (fun u => ?_) hv hc hb ht hρ hk
+  apply hx.site
+  apply probeAt_support
+  unfold Inside at hi
+  cases b <;> simp only [offset,endSite,ite_true,ite_false,Bool.false_eq_true,
+    Fin.val_last,Fin.val_castSucc] <;> omega
 
 omit [NeZero d] in
 lemma Inside.central {i : Fin (edges n)} (hi : Inside n r i) {A : Obs d (edges n+1)}
@@ -121,20 +133,25 @@ def endPair (η : Bond d) (X : Joint α d (edges n+1)) (β t : ℝ)
   let H := free η α (edges n) + X
   gibbs H β (siteHom α _ (place i J) * evo H t (siteHom α _ (place j J)))
 
-theorem pair_free (L : Buffer (correctionBound η (β/2)))
+/-- Time evolution and equilibrium may use different interactions and different
+end terms. The bound is uniform for all pairs in the interior. -/
+theorem pair_separate {θ : Bond d} {D : ℝ} {Y₀ : Joint α d (edges n+1)}
+    (L : Buffer (correctionBound θ (β/2)))
+    (hy : Perturbation (endSite b (edges n)) Y₀ D)
     (hx : Perturbation (endSite b (edges n)) X B)
     (J : Two d) {i j : Fin (edges n)} (hi : Inside n r i) (hj : Inside n r j)
     (hv : 0 < v) (hc : 4*‖η.h‖ ≤ v) (hb : 2*B ≤ v)
     (ht : 0 ≤ t) (hρ : 3/4 ≤ ρ) (hq : L.q⁻¹ ≤ ρ) (hk : speedFor v*t ≤ r) :
-    ‖endPair η X β t J i j -
-        gibbs (chainH η n) β (place i J * evo (chainH η n) t (place j J))‖ ≤
-      (3 + boundaryPrice L B)*‖toCfg J‖^2*ρ^r := by
-  let F := free η α (edges n) + X
+    ‖gibbs (free θ α (edges n) + Y₀) β
+          (siteHom α _ (place i J) * evo (free η α (edges n) + X) t (siteHom α _ (place j J))) -
+        gibbs (chainH θ n) β (place i J * evo (chainH η n) t (place j J))‖ ≤
+      (3 + boundaryPrice L D)*‖toCfg J‖^2*ρ^r := by
+  let F := free θ α (edges n) + Y₀
   let A := place i J
   let Y := probeAt η J j r t
   let Z := evo (chainH η n) t (place j J)
   let φ := siteHom α (Cfg d (edges n+1))
-  let Z' := evo F t (φ (place j J))
+  let Z' := evo (free η α (edges n) + X) t (φ (place j J))
   have h₀ : 0 < ρ := by linarith
   have hA : ‖A‖ ≤ ‖toCfg J‖ := norm_place ..
   have hY : ‖Y‖ ≤ ‖toCfg J‖ := probeAt_norm ..
@@ -145,27 +162,36 @@ theorem pair_free (L : Buffer (correctionBound η (β/2)))
       (end_evolution hx J j hj hv hc hb ht hρ hk) ?_)
     rw [← map_sub]
     exact (norm_siteHom _ _).trans hz
-  have h₁ : ‖endPair η X β t J i j - gibbs F β (φ (A*Y))‖ ≤
+  have h₁ : ‖gibbs F β (φ A * Z') - gibbs F β (φ (A*Y))‖ ≤
       ‖toCfg J‖*(2*(‖toCfg J‖*ρ^r)) := by
-    change ‖gibbs F β (φ A * Z') - _‖ ≤ _
     rw [map_mul,← gibbs_sub,← mul_sub]
-    exact (norm_gibbs_le _ _ _ (hx.hermitian η)).trans ((norm_mul_le _ _).trans
+    exact (norm_gibbs_le _ _ _ (hy.hermitian θ)).trans ((norm_mul_le _ _).trans
       (mul_le_mul ((norm_siteHom _ _).trans hA) hz' (norm_nonneg _) (norm_nonneg _)))
-  have hp := boundaryPrice_pos L B
-  have h₂ : ‖gibbs F β (φ (A*Y)) - gibbs (chainH η n) β (A*Y)‖ ≤
-      boundaryPrice L B * (‖toCfg J‖*‖toCfg J‖)*ρ^r := by
-    refine (end_static (r:=r) L hx ((hi.central ((supported_place J i).widen (by omega))).mul
+  have hp := boundaryPrice_pos L D
+  have h₂ : ‖gibbs F β (φ (A*Y)) - gibbs (chainH θ n) β (A*Y)‖ ≤
+      boundaryPrice L D * (‖toCfg J‖*‖toCfg J‖)*ρ^r := by
+    refine (end_static (r:=r) L hy ((hi.central ((supported_place J i).widen (by omega))).mul
       (hj.central (probeAt_support η J j r t))) (by unfold Inside edges at hi; omega)
       (by linarith) hq).trans ?_
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left ((norm_mul_le _ _).trans
         (mul_le_mul hA hY (norm_nonneg _) (norm_nonneg _))) hp.le) (by positivity)
-  have h₃ : ‖gibbs (chainH η n) β (A*Y) - gibbs (chainH η n) β (A*Z)‖ ≤
+  have h₃ : ‖gibbs (chainH θ n) β (A*Y) - gibbs (chainH θ n) β (A*Z)‖ ≤
       ‖toCfg J‖*(‖toCfg J‖*ρ^r) := by
     rw [norm_sub_rev,← gibbs_sub,← mul_sub]
-    exact (norm_gibbs_le _ _ _ (η.HZ_conjTranspose _ _)).trans
+    exact (norm_gibbs_le _ _ _ (θ.HZ_conjTranspose _ _)).trans
       ((norm_mul_le _ _).trans (mul_le_mul hA hz (norm_nonneg _) (norm_nonneg _)))
   exact (norm_sub_le_norm_sub_add_norm_sub _ _ _).trans ((add_le_add h₁
     ((norm_sub_le_norm_sub_add_norm_sub _ _ _).trans (add_le_add h₂ h₃))).trans_eq (by ring))
+
+theorem pair_free (L : Buffer (correctionBound η (β/2)))
+    (hx : Perturbation (endSite b (edges n)) X B)
+    (J : Two d) {i j : Fin (edges n)} (hi : Inside n r i) (hj : Inside n r j)
+    (hv : 0 < v) (hc : 4*‖η.h‖ ≤ v) (hb : 2*B ≤ v)
+    (ht : 0 ≤ t) (hρ : 3/4 ≤ ρ) (hq : L.q⁻¹ ≤ ρ) (hk : speedFor v*t ≤ r) :
+    ‖endPair η X β t J i j -
+        gibbs (chainH η n) β (place i J * evo (chainH η n) t (place j J))‖ ≤
+      (3 + boundaryPrice L B)*‖toCfg J‖^2*ρ^r :=
+  pair_separate L hx hx J hi hj hv hc hb ht hρ hq hk
 
 end Kpz.ThermalTransport.FiniteRow

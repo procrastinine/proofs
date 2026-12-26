@@ -43,34 +43,55 @@ lemma openPair_eq (η : Bond d) (β t : ℝ) (X W : Two d) (hx : Xᴴ = X)
         (evo (bondEnergy η (univ : Finset (Fin (edges n)))) t (place b W)) := by
   rw [openPair,covariance,inBox_bond W x b hb,inBox_origin,place_star,hx,chainH,HZ_all]
 
+theorem fieldPair_eq (η : Bond d) (β t : ℝ) (f : Kpz.Yangian.One d) (X W : Two d) (hx : Xᴴ = X)
+    (x : ℤ) (b : Fin (edges n)) (hb : (b.val:ℤ) = (n:ℤ)+1+x) :
+    fieldPair η β f n (bondDensity X) (translate x (bondDensity W)) t =
+      connected (fieldEnergy η β f (edges n)) 1 (place (middle n) X) (evo (chainH η n) t (place b W)) := by
+  rw [fieldPair,covariance,inBox_bond W x b hb,inBox_origin,place_star,hx]
+
 namespace GibbsLimit
 
-variable (G : GibbsLimit η β)
+variable {f : Kpz.Yangian.One d} (G : GibbsLimit η β f)
 
 def bondPair (X W : Two d) (t : ℝ) (x : ℤ) :=
   ⟪G.form.embed (bondDensity X),G.form.T x (G.form.U t (G.form.embed (bondDensity W)))⟫_ℂ
 
-theorem tendsto_bondPair (X W : Two d) (t : ℝ) (x : ℤ) :
-    Tendsto (fun n => openPair η β n (bondDensity X) (translate x (bondDensity W)) t)
+/-- The correlations of the open chains in the state with a field converge to those of the infinite chain. -/
+theorem tendsto_fieldPair (X W : Two d) (t : ℝ) (x : ℤ) :
+    Tendsto (fun n => fieldPair η β f n (bondDensity X) (translate x (bondDensity W)) t)
       atTop (𝓝 (G.bondPair X W t x)) := by
   rw [bondPair,G.form.commute,G.form.T_embed]
-  exact G.tendsto_open_pair ..
+  exact G.tendsto_field_pair ..
 
-theorem bondPair_measurement (B : Buffer M) (hβ : correctionBound η β ≤ M)
+theorem tendsto_bondPair (G : GibbsLimit η β) (X W : Two d) (t : ℝ) (x : ℤ) :
+    Tendsto (fun n => openPair η β n (bondDensity X) (translate x (bondDensity W)) t)
+      atTop (𝓝 (G.bondPair X W t x)) := by
+  simpa only [fieldPair_zero] using G.tendsto_fieldPair X W t x
+
+theorem fieldPair_measurement (B : Buffer M) (hβ : correctionBound η β ≤ M)
+    (hc : 2*B.change ≤ C) (hq : 3/4 ≤ ρ) (hq' : B.q⁻¹ ≤ ρ) (X W : Two d)
+    (hx : Xᴴ = X) (i j : Fin m) (hl : 1+r ≤ j.val) (hr : j.val+(1+r) ≤ m)
+    (hk : 0 < K) (hK : 4*‖η.h‖ ≤ K) (ht : 0 ≤ t) (hv : speedFor K*t ≤ r) :
+    ‖G.bondPair X W t ((j.val:ℤ)-i.val) - fieldProbe η β f X W i j r t‖ ≤
+      (4+3*C)*‖toCfg X‖*‖toCfg W‖*ρ^r := by
+  refine le_of_tendsto ((G.tendsto_fieldPair X W t _).sub_const _).norm ?_
+  filter_upwards [eventually_ge_atTop (m+3*r+2)] with n hn
+  let o := n+1-i.val
+  let b : Fin (edges n) := ⟨o+j.val,by unfold edges o; omega⟩
+  have hb : (b.val:ℤ) = (n:ℤ)+1+((j.val:ℤ)-i.val) := by dsimp [b,o]; omega
+  rw [fieldPair_eq η β t f X W hx _ b hb,chainH,HZ_all]
+  exact open_field_measurement G.conserved G.real B hβ hc hq hq' X W i j (middle n) b (o:=o)
+    (by simp only [middle,o]; omega) rfl (by dsimp [o]; omega)
+    (by unfold edges o; omega) hl hr hk hK ht hv
+
+theorem bondPair_measurement (G : GibbsLimit η β) (B : Buffer M) (hβ : correctionBound η β ≤ M)
     (hc : 2*B.change ≤ C) (hq : 3/4 ≤ ρ) (hq' : B.q⁻¹ ≤ ρ) (X W : Two d)
     (hx : Xᴴ = X) (i j : Fin m) (hl : 1+r ≤ j.val) (hr : j.val+(1+r) ≤ m)
     (hk : 0 < K) (hK : 4*‖η.h‖ ≤ K) (ht : 0 ≤ t) (hv : speedFor K*t ≤ r) :
     ‖G.bondPair X W t ((j.val:ℤ)-i.val) - bulkProbe η β X W i j r t‖ ≤
       (4+3*C)*‖toCfg X‖*‖toCfg W‖*ρ^r := by
-  refine le_of_tendsto ((G.tendsto_bondPair X W t _).sub_const _).norm ?_
-  filter_upwards [eventually_ge_atTop (m+3*r+2)] with n hn
-  let o := n+1-i.val
-  let b : Fin (edges n) := ⟨o+j.val,by unfold edges o; omega⟩
-  have hb : (b.val:ℤ) = (n:ℤ)+1+((j.val:ℤ)-i.val) := by dsimp [b,o]; omega
-  rw [openPair_eq η β t X W hx _ b hb]
-  exact open_measurement B hβ hc hq hq' X W i j (middle n) b (o:=o)
-    (by simp only [middle,o]; omega) rfl (by dsimp [o]; omega)
-    (by unfold edges o; omega) hl hr hk hK ht hv
+  simpa only [fieldProbe_zero] using
+    G.fieldPair_measurement B hβ hc hq hq' X W hx i j hl hr hk hK ht hv
 
 end GibbsLimit
 end Kpz.ThermalTransport

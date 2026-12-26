@@ -5,7 +5,8 @@ import Kpz.ThermalRegister.SpinScaled
 
 The leading derivative contribution cancels the leading spin loss.
 The error is of order c divided by the cube of the width. The remaining
-negative term is exactly the overlap across opposite adjoint bands.
+negative term is exactly the overlap across opposite adjoint bands,
+multiplied by the squared angle of the rapidity.
 -/
 
 noncomputable section
@@ -40,33 +41,51 @@ variable {I J' : Type} [Fintype I] [Fintype J'] {P : PairSpectrum A S.V I}
   {r : ℝ} (hr : 1 ≤ r) (hsep : GradientBound P (s/(2*r)))
   (hcard : (Fintype.card I:ℝ)^4*r^2 ≤ L^4)
 
-def driftCost (v a C D K : ℝ) := 4*(1+8*D+8*D^2+2*C)*a*v + 2*K
+def driftCost (v a C D K : ℝ) := 4*(1+8*D+8*D^2+3*C)*a*v + 2*K
 
 lemma shifted_upper {D s : ℝ} (hd : 0 ≤ D) (hs : 1 ≤ s) :
-    (s+1)*(s+2*D)^2 ≤ s^3 + (1+8*D+8*D^2)*s^2 := by
+    (s+1)*(s*D+D^2) ≤ 2*(D+D^2)*s^2 := by
   have he : s ≤ s^2 := by nlinarith
-  nlinarith [mul_le_mul_of_nonneg_left he hd,
-    mul_le_mul_of_nonneg_left he (sq_nonneg D),
-    mul_le_mul_of_nonneg_left (hs.trans he) (sq_nonneg D)]
+  nlinarith [mul_le_mul_of_nonneg_right he hd,mul_le_mul_of_nonneg_right he (sq_nonneg D),
+    mul_le_mul_of_nonneg_right hs (sq_nonneg D)]
 
-lemma drift_arith {v a D K w o x u j y s C : ℝ}
+/-- The leading terms cancel at every angle, and the negative term is multiplied by the
+square of the angle. -/
+lemma drift_arith {v a D K w o x t j y s C γ u M : ℝ}
     (hv : 0 ≤ v) (ha : 0 ≤ a) (hd : 0 ≤ D) (hk : 0 ≤ K) (hs : 1 ≤ s)
-    (hj : 0 ≤ j) (ho : 0 ≤ o)
-    (hy : y = u - 2*(x*j))
-    (hu : s^5*u ≤ 4*(s+1)*(v*w) + (s^2+s)*(K*j))
+    (hc : 0 ≤ C) (hcs : C ≤ s) (hj : 0 ≤ j) (ho : 0 ≤ o)
+    (h₀ : 0 ≤ γ) (h₁ : γ ≤ 1) (hγ : γ*(s^2+4*u^2) = s^2)
+    (hy : y = t - 2*(x*j))
+    (ht : s^5*t ≤ (s+1)*(v*M) + (s^2+s)*(K*j))
+    (hM : M = (2*γ)^2*w + (4*u*γ)^2*(a*j))
     (hw : w+s^4*o ≤ (s+2*D)^2*(a*j))
-    (hx : (s^3-2*C*s^2)*(2*a*v) ≤ s^5*x) :
-    s^3*y + 4*s^3*v*o ≤ driftCost v a C D K * j := by
+    (hx : γ*(s^2-γ*(2*C*s+C^2))*(2*a*v) ≤ s^4*x) :
+    s^3*y + 4*γ^2*s^3*v*o ≤ driftCost v a C D K * j := by
   have hp : 0 < s := by linarith
-  have ht := mul_le_mul_of_nonneg_left hw (show 0 ≤ 4*(s+1)*v by positivity)
-  have hh := mul_le_mul_of_nonneg_right (shifted_upper hd hs)
-    (show 0 ≤ 4*v*a*j by positivity)
-  have hb := mul_le_mul_of_nonneg_right hx hj
-  have hr := mul_le_mul_of_nonneg_right (show s^2+s ≤ 2*s^2 by nlinarith)
+  have hγ₂ : γ^2 ≤ 1 := pow_le_one₀ h₀ h₁
+  have hM₁ : M ≤ (4*γ*s^2 + 16*γ^2*(s*D+D^2))*(a*j) - 4*γ^2*(s^4*o) := by
+    have h₂ := mul_le_mul_of_nonneg_left hw (show 0 ≤ 4*γ^2 by positivity)
+    rw [hM]
+    linear_combination h₂ + (4*γ*(a*j))*hγ
+  have h₂ := mul_le_mul_of_nonneg_left hM₁ (show 0 ≤ (s+1)*v by positivity)
+  have h₃ := mul_le_mul_of_nonneg_right hx (show 0 ≤ 2*s*j by positivity)
+  have hz : 0 ≤ v*(a*j) := by positivity
+  have h₄ : γ^2*((s+1)*(s*D+D^2)) ≤ 2*(D+D^2)*s^2 :=
+    (mul_le_of_le_one_left (by positivity) hγ₂).trans (shifted_upper hd hs)
+  have h₅ : γ^2*(s*(2*C*s+C^2)) ≤ 3*C*s^2 := by
+    refine (mul_le_of_le_one_left (by positivity) hγ₂).trans ?_
+    nlinarith [mul_le_mul_of_nonneg_left hcs (mul_nonneg hc hp.le)]
+  have h₆ : γ*s^2 ≤ s^2 := mul_le_of_le_one_left (sq_nonneg _) h₁
+  have h₇ := mul_le_mul_of_nonneg_left
+    (add_le_add (add_le_add (mul_le_mul_of_nonneg_left h₄ (by norm_num : (0:ℝ) ≤ 16))
+      (mul_le_mul_of_nonneg_left h₅ (by norm_num : (0:ℝ) ≤ 4)))
+      (mul_le_mul_of_nonneg_left h₆ (by norm_num : (0:ℝ) ≤ 4))) hz
+  have h₈ := mul_le_mul_of_nonneg_right (show s^2+s ≤ 2*s^2 by nlinarith)
     (show 0 ≤ K*j by positivity)
+  have h₉ : 0 ≤ γ^2*s^4*v*o := by positivity
   apply le_of_mul_le_mul_left _ (sq_pos_of_pos hp)
   rw [hy,driftCost]
-  linarith only [hu,ht,hh,hb,hr,show 0 ≤ s^4*v*o by positivity]
+  linarith only [ht,h₂,h₃,h₇,h₈,h₉]
 
 variable {Q : PairSpectrum A B J'} {g : J' → ℤ} {D : ℝ}
   (h₀ : ∀ i, -1 ≤ g i ∧ g i ≤ 1)
@@ -90,29 +109,37 @@ lemma driftConstant_nonneg (S : Setting N d) (hc : 0 ≤ C) (hd : 0 ≤ D) (L : 
 
 include hs hc hgap hr hsep hcard h₀ h₁ h₂ hd hsd
 
-theorem drift_opposite (hb : IsAdjoint B) (hs' : 1 ≤ s) (ha : 0 < N*A.cT)
+theorem drift_opposite (u : ℝ) (hb : IsAdjoint B) (hs' : 1 ≤ s) (ha : 0 < N*A.cT)
     (he : ∀ i X, A.cas (Sec.P i X) = (e i:ℂ) • Sec.P i X)
     (i : Fin (Sec.k+1)) (Y : Matrix α α ℂ) (hy : Sec.P i Y = Y) :
-    s^3*(hn Y^2 * drift (chain (A:=A) Sec (spectralGate h 0)) e i) +
-      4*s^3*S.V.cT*hn (opposite Q g Y)^2 ≤ driftConstant S C L D * (e i * hn Y^2) := by
+    s^3*(hn Y^2 * drift (chain (A:=A) Sec (spectralGate h u)) e i) +
+      4*angle s u^2*s^3*S.V.cT*hn (opposite Q g Y)^2 ≤ driftConstant S C L D * (e i * hn Y^2) := by
   have hd' : 0 < (d:ℝ) := by exact_mod_cast NeZero.pos d
   have he' : A.cas Y = (e i:ℂ) • Y := by simpa only [hy] using he i Y
   have hp := eigen_nonneg he i
   have hw := band_comparison Q g h₀ h₁ h₂ hd hsd (auxHom α _ Y)
-  rw [adjoint_gradient hb A Y he'] at hw
-  have ht := derivative_scaled h hs hc hgap hr hsep hcard hb Y he' hp
-  have hr := spectral_rotates h 0
+  have hm := mixed_energy Q (2*angle s u) (4*u*angle s u) (auxHom α _ Y)
+  rw [adjoint_gradient hb A Y he'] at hw hm
+  have hs₀ : 0 < s := by linarith
+  have ht := derivative_scaled h hs hc hgap hr hsep hcard hs₀ u hb Y he' hp
+  have hr := spectral_rotates h u
   obtain ⟨a,ha'⟩ := simple_coefficient hr Sec (show A.cT ≠ 0 from fun hh => by
     rw [hh,mul_zero] at ha; exact lt_irrefl _ ha)
-  have hx := loss_scaled h hc hgap ha' ha (by linarith)
+  have hx := loss_scaled h hc hgap u ha' ha hs₀
   have hz := drift_contract hr he ha' i Y hy
   let m := (d:ℝ)*hn Y^2
   have hk := drift_arith S.cV_pos.le S.𝔤.Cadj_pos.le hd (derivativeCost_nonneg S C L)
-    hs' (j:=e i*m) (show 0 ≤ e i*m by unfold m; positivity)
-    (o:=d*hn (opposite Q g Y)^2) (by positivity) (w:=d*hn (squareDerivative A B Y)^2)
-    (x:=a.re) (u:=∑ b, hn (change (spectralGate h 0) S.V Y b)^2)
-    (y:=m*drift (chain (A:=A) Sec (spectralGate h 0)) e i)
+    hs' hc hs (j:=e i*m) (show 0 ≤ e i*m by unfold m; positivity)
+    (o:=d*hn (opposite Q g Y)^2) (by positivity) (angle_nonneg s u) (angle_le_one s u)
+    (angle_mul hs₀ u) (w:=d*hn (squareDerivative A B Y)^2)
+    (M:=d*hn (angleDerivative A B s u Y)^2)
+    (x:=a.re) (t:=∑ b, hn (change (spectralGate h u) S.V Y b)^2)
+    (y:=m*drift (chain (A:=A) Sec (spectralGate h u)) e i)
     (by unfold m; rw [hz]; ring) (by unfold m; convert ht using 1; ring)
+    (by
+      unfold angleDerivative squareDerivative m
+      rw [hm]
+      ring)
     (by
       unfold squareDerivative opposite m
       convert mul_le_mul_of_nonneg_left hw hd'.le using 1 <;> ring)

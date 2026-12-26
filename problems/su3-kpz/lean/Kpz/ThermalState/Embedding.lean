@@ -64,16 +64,58 @@ theorem pad_energy (η : Bond d) (h : o + (m+1) ≤ n+1) :
 theorem HZ_all (η : Bond d) (n : ℕ) : η.HZ 0 (n+1) = bondEnergy η univ :=
   HZ_bonds η n
 
+/-- The exponent of the Gibbs weight on all sites, for the full interaction and a field. -/
+def fieldEnergy (η : Bond d) (β : ℝ) (f : One d) (n : ℕ) : Obs d (n+1) := β • η.HZ 0 (n+1) - ∑ i : Fin (n+1), loc i f
+
+theorem fieldEnergy_all (η : Bond d) (β : ℝ) (f : One d) (n : ℕ) : fieldEnergy η β f n = polarized η univ β f 0 (n+1) := by
+  rw [fieldEnergy, polarized, HZ_all, fieldSites_full]
+
+theorem fieldEnergy_herm (η : Bond d) (β : ℝ) {f : One d} (hh : fᴴ = f) (n : ℕ) : (fieldEnergy η β f n)ᴴ = fieldEnergy η β f n := by
+  rw [fieldEnergy_all]
+  exact polarized_herm _ _ _ hh _ _
+
+theorem fieldEnergy_commute (η : Bond d) (β : ℝ) {f : One d} (hf : η.Conserves f) (n : ℕ) : Commute (fieldEnergy η β f n) (η.HZ 0 (n+1)) :=
+  ((Commute.refl _).smul_left β).sub_left (η.HZ_comm_total hf 0 (n+1)).symm
+
+@[simp] theorem fieldEnergy_zero (η : Bond d) (β : ℝ) (n : ℕ) : fieldEnergy η β 0 n = β • η.HZ 0 (n+1) := by
+  rw [fieldEnergy_all, polarized_zero, HZ_all]
+
+theorem pad_field (η : Bond d) (β : ℝ) (f : One d) (h : o + (m+1) ≤ n+1) :
+    padL d 0 (n+1) o (m+1) (fieldEnergy η β f m) = polarized η (untilSite univ o (o+(m+1))) β f o (o+(m+1)) := by
+  rw [fieldEnergy, polarized, map_sub, ← pad_energy η h, map_sum, ← Complex.coe_smul, map_smul, Complex.coe_smul]
+  congr 1
+  rw [fieldSites]
+  refine sum_bij (fun i _ => ⟨o+i.val, by omega⟩) ?_ ?_ ?_ ?_
+  · intro i _
+    simp only [mem_filter, mem_univ, true_and]
+    omega
+  · intro i _ j _ he
+    simp only [Fin.ext_iff] at he
+    omega
+  · intro j hj
+    have hj' := (mem_filter.mp hj).2
+    refine ⟨⟨j.val-o, by omega⟩, mem_univ _, ?_⟩
+    simp only [Fin.ext_iff]
+    omega
+  · exact fun i _ => padL_loc h 0 i _ rfl f
+
+/-- Expectations in two intervals of different lengths, with the same field. -/
+theorem compare_fields (η : Bond d) {f : One d} (hf : η.Conserves f) (hh : fᴴ = f) (B : Buffer M) (hβ : correctionBound η β ≤ M)
+    (h : o + (m+1) ≤ n+1) (A : Obs d (m+1)) (X : Obs d (n+1))
+    (he : padL d 0 (n+1) o (m+1) A = X)
+    (ha : After b X) (ha' : Before a X) (hb : b ≤ n+1)
+    (hl : o + 3*t + 2 ≤ b) (hr : a + 3*t + 1 ≤ o+(m+1)) :
+    ‖gibbs (fieldEnergy η β f m) 1 A - gibbs (fieldEnergy η β f n) 1 X‖ * B.q^t ≤ 2 * B.change * ‖X‖ := by
+  rw [← pad_gibbs h (fieldEnergy_herm η β hh m) A 1, he, pad_field η β f h, fieldEnergy_all η β f n]
+  exact field_interval η univ hf hh B hβ ha ha' (by omega) h hb hl hr
+
 theorem compare_intervals (η : Bond d) (B : Buffer M) (hβ : correctionBound η β ≤ M)
     (h : o + (m+1) ≤ n+1) (A : Obs d (m+1)) (X : Obs d (n+1))
     (he : padL d 0 (n+1) o (m+1) A = X)
     (ha : After b X) (ha' : Before a X) (hb : b ≤ n+1)
     (hl : o + 3*t + 2 ≤ b) (hr : a + 3*t + 1 ≤ o+(m+1)) :
     ‖gibbs (η.HZ 0 (m+1)) β A - gibbs (η.HZ 0 (n+1)) β X‖ * B.q^t ≤ 2 * B.change * ‖X‖ := by
-  have hh : (η.HZ 0 (m+1))ᴴ = η.HZ 0 (m+1) := by
-    rw [HZ_all]
-    exact bondEnergy_herm _ _
-  rw [← pad_gibbs h hh A β, he, pad_energy η h, HZ_all]
-  exact restriction η univ B hβ ha ha' (by omega) h hb hl hr
+  have h' := compare_fields η (conserves_zero η) conjTranspose_zero B hβ h A X he ha ha' hb hl hr
+  rwa [fieldEnergy_zero, fieldEnergy_zero, gibbs_scale, gibbs_scale] at h'
 
 end Kpz.ThermalState

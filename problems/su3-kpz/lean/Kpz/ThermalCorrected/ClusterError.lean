@@ -76,6 +76,21 @@ lemma many (w : Cluster m) (hw : 3 ≤ links w)
       (pow_le_pow_of_le_one (by positivity) hr hw) (by positivity) (envelope_pos R w).le
     _ = _ := by rw [div_pow,mul_div_assoc]
 
+/-- One group of cells is controlled by its envelope. -/
+theorem dominated {z : ℂ} (w : Cluster m) (hC : 0 ≤ C) (hD : 0 ≤ D)
+    (hB : 0 ≤ B) (hs : 0 < s) (hb : B/R.q ≤ s)
+    (hf : links w ≤ 2 → ‖z‖ ≤ 2^links w * (Real.exp (R.c*size w) * (size w:ℝ)^2) * C)
+    (hg : 3 ≤ links w → ‖z‖ ≤ (B/s)^links w * D) :
+    ‖z‖ ≤ envelope R w * ((2/R.q)^2*C + (B/R.q)^3/s^3*D) := by
+  have hq := R.pos
+  rcases le_or_gt (links w) 2 with hw|hw
+  · refine (hf hw).trans ((mul_le_mul_of_nonneg_right (few R w hw) hC).trans ?_)
+    rw [mul_assoc]
+    exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by positivity)) (envelope_pos R w).le
+  · refine (hg hw).trans ((mul_le_mul_of_nonneg_right (many R w hw hB hs hb) hD).trans ?_)
+    rw [mul_div_assoc,mul_assoc]
+    exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (by positivity)) (envelope_pos R w).le
+
 theorem estimate {X : Cluster m → ℂ} (hC : 0 ≤ C) (hD : 0 ≤ D)
     (hB : 0 ≤ B) (hs : 0 < s) (hb : B/R.q ≤ s)
     (hf : ∀ w, links w ≤ 2 → ‖X w‖ ≤
@@ -87,15 +102,8 @@ theorem estimate {X : Cluster m → ℂ} (hC : 0 ≤ C) (hD : 0 ≤ D)
       (∑' w, mass L w * ‖X w‖ * (size w:ℝ)^j) ≤ K := by
   let E := (2/R.q)^2*C + (B/R.q)^3/s^3*D
   have he := (weighted R j).mul_right E
-  have hq := R.pos
-  have h (w : Cluster m) : ‖X w‖ ≤ envelope R w * E := by
-    rcases le_or_gt (links w) 2 with hw|hw
-    · refine (hf w hw).trans ((mul_le_mul_of_nonneg_right (few R w hw) hC).trans ?_)
-      rw [mul_assoc]
-      exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by positivity)) (envelope_pos R w).le
-    · refine (hg w hw).trans ((mul_le_mul_of_nonneg_right (many R w hw hB hs hb) hD).trans ?_)
-      rw [mul_div_assoc,mul_assoc]
-      exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (by positivity)) (envelope_pos R w).le
+  have h (w : Cluster m) : ‖X w‖ ≤ envelope R w * E :=
+    dominated R w hC hD hB hs hb (hf w) (hg w)
   have ht (w : Cluster m) : mass L w * ‖X w‖ * (size w:ℝ)^j ≤
       mass L w * envelope R w * (size w:ℝ)^j * E :=
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (h w) (nonnegative L w))

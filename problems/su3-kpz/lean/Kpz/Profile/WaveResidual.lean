@@ -98,7 +98,7 @@ private lemma norm_difference {v : Hs d} (hv : v ∈ H0) :
   change _ = ‖v‖ ^ 2 - 2 * (⟪v,Sh (L:ℤ) v⟫_ℂ).re + ‖v‖ ^ 2
   rfl
 
-private lemma mixed_difference {v w : Hs d} (hv : v ∈ H0) (hw : w ∈ H0) :
+lemma mixed_difference {v w : Hs d} (hv : v ∈ H0) (hw : w ∈ H0) :
     Tendsto (fun L : ℕ =>
       (⟪v-Sh (L:ℤ) v,w-Sh (L:ℤ) w⟫_ℂ).re) atTop (𝓝 (2*(⟪v,w⟫_ℂ).re)) := by
   have hl := (((norm_difference hv).add (norm_difference hw)).sub

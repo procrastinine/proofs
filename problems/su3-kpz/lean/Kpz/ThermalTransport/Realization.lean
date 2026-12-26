@@ -32,7 +32,7 @@ end InvariantForm
 
 namespace GibbsLimit
 
-variable (G : GibbsLimit η β)
+variable {f : Yangian.One d} (G : GibbsLimit η β f)
 
 /-- The shift eigenvalue for the convention $e^{-ikx}$ in the Fourier series. -/
 theorem momentum_translate (k : ℝ) (m : ℤ) (v : Loc d) :

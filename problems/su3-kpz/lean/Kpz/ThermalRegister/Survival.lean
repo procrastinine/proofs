@@ -21,16 +21,17 @@ variable {ι : Type*} [Fintype ι] {W M t : ℝ} {D : ℕ}
     {G : Grading ι W D} {p : ℕ → ι → ι → ℝ}
 
 /-- Transitions restricted to the nonscalar part. An index j means
-a block of j+1 physical sites. -/
+a block of j+1 physical sites. For a single site the kernel and its
+reversal have a common supersolution. -/
 structure Blocks (G : Grading ι W D) (p : ℕ → ι → ι → ℝ) (M : ℝ) where
   rev : ℕ → ι → ι → ℝ
   admissible : ∀ j, G.Admissible (p j) (rev j)
-  singleton : rev 0 = p 0
   time : ι → ℝ
   lower : ∀ i, 1 ≤ time i
   upper : ∀ i, time i ≤ M
   size : 1 ≤ M
   hit : ∀ i, 1 + ∑ l, p 0 i l * time l ≤ time i
+  revHit : ∀ i, 1 + ∑ l, rev 0 i l * time l ≤ time i
 
 def propagate (p : ℕ → ι → ι → ℝ) (x : ι → ℝ) : List ℕ → ι → ℝ
   | [] => x
@@ -50,13 +51,15 @@ lemma single (ht : 0 < t) (ht' : t ≤ 1) (x : ι → ℝ) :
       (1 - 1/M + t * W * M)^2 * energy (G.weight t) x := by
   have hM := B.size
   have hm : 0 < M := zero_lt_one.trans_le hM
+  have he (i : ι) : 1/M * B.time i ≤ 1 := by
+    rw [one_div, ← div_eq_inv_mul, div_le_one hm]
+    exact B.upper i
   have hr (i : ι) : ∑ l, p 0 i l * B.time l ≤ (1-1/M) * B.time i := by
-    have he : 1/M * B.time i ≤ 1 := by
-      rw [one_div, ← div_eq_inv_mul, div_le_one hm]
-      exact B.upper i
-    linarith [B.hit i]
+    linarith [B.hit i,he i]
+  have hr' (i : ι) : ∑ l, B.rev 0 i l * B.time l ≤ (1-1/M) * B.time i := by
+    linarith [B.revHit i,he i]
   exact (B.admissible 0).estimate ht ht' B.lower B.upper hM
-    (sub_nonneg.mpr (div_le_self (by norm_num) hM)) hr (B.singleton.symm ▸ hr) x
+    (sub_nonneg.mpr (div_le_self (by norm_num) hM)) hr hr' x
 
 theorem step (ht : 0 < t) (ht' : t ≤ 1) (x : ι → ℝ) (j : ℕ) :
     energy (G.weight t) (run (p j) x) ≤

@@ -30,7 +30,7 @@ theorem translate_commutator (x : ℤ) (η : Bond d) (v : Loc d) :
 
 namespace GibbsLimit
 
-variable (G : GibbsLimit η β)
+variable {f : Yangian.One d} (G : GibbsLimit η β f)
 
 /-- Static momentum pairing with the full unnormalized Gibbs covariance. -/
 def pairing (k : ℝ) (v w : Loc d) :=

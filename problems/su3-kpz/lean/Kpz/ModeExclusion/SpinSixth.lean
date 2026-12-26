@@ -55,16 +55,24 @@ lemma degree_three (ht : trace q = 0) (n : ℕ) :
     norm_num [sum_range_succ,Nat.choose,degree_zero,degree_one ht,ih,ht',ntr_one]
     ring
 
-lemma degree_four (hh : qᴴ = q) (ht : trace q = 0) (hn : chi q = 1) (n : ℕ) :
-    moment q n 4 = (n:ℂ)*ntr (q^4) + 3*n*(n-1) := by
-  have ht' : ntr q = 0 := by simp [ntr,ht]
+lemma degree_four_general (hh : qᴴ = q) (ht : ntr q = 0) (n : ℕ) :
+    moment q n 4 = (n:ℂ)*ntr (q^4) + 3*n*(n-1)*(ntr (q^2))^2 := by
+  have h₁ (j : ℕ) : moment q j 1 = 0 := by
+    rw [moment,pow_one,ntr,charge_trace ht,mul_zero]
+  have h₂ (j : ℕ) : moment q j 2 = (j:ℂ)*ntr (q^2) := by
+    have he := charge_square (L:=j) ht
+    rw [star_charge hh,hh] at he
+    rw [moment,sq,sq,he]
   induction n with
   | zero => simp [empty_moment _ (by decide : 4 ≠ 0)]
   | succ n ih =>
     rw [step]
-    norm_num [sum_range_succ,Nat.choose,degree_zero,degree_one ht,degree_two hh ht hn,
-      site_square hh hn,ih,ht',ntr_one]
+    norm_num [sum_range_succ,Nat.choose,degree_zero,h₁,h₂,ih,ht,ntr_one]
     ring
+
+lemma degree_four (hh : qᴴ = q) (ht : trace q = 0) (hn : chi q = 1) (n : ℕ) :
+    moment q n 4 = (n:ℂ)*ntr (q^4) + 3*n*(n-1) := by
+  rw [degree_four_general hh (ntr_eq_zero_of_trace _ ht),site_square hh hn,one_pow,mul_one]
 
 set_option maxHeartbeats 850000 in
 lemma degree_six (hh : qᴴ = q) (ht : trace q = 0) (hn : chi q = 1) (n : ℕ) :

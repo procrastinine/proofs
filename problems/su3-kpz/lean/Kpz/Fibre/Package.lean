@@ -1,9 +1,10 @@
 import Kpz.Fibre.Ward
+import Kpz.LaxChain.SpectralPair
 
 /-!
 # The measure-level fields of `LChain` for a general bond
 
-`GenChainData ι I S ct` lists, with the statements of `Kpz.LaxChain.LChain`
+The structure `GenChainData ι I S ct` of `Kpz/LaxChain/SpectralPair.lean` lists, with the statements of `Kpz.LaxChain.LChain`
 (`Kpz/LaxChain/Interface.lean`), the fields `S_prob`, `I_univ` (`I_k(ℝ) = ι`), `ward`, `extend`,
 `m1_cont`, `ct_summable`, `ct_sum` and `fourier`: the fields that are statements about the
 measures `I_k`, `S_k` and the correlations `c_t(x)` alone.
@@ -19,32 +20,6 @@ noncomputable section
 
 open Matrix MeasureTheory Kpz.Lax
 open scoped ENNReal
-
-namespace Kpz.Fibre
-
-/-- The fields of `Kpz.LaxChain.LChain` that are statements about the measures `I_k`, `S_k`
-and the correlations `c_t(x)` alone, with the field names and statements of
-`Kpz/LaxChain/Interface.lean` (`ι` stands for `c.ι`). -/
-structure GenChainData (ι : ℝ) (I S : ℝ → Measure ℝ) (ct : ℝ → ℤ → ℝ) : Prop where
-  /-- lem:ward: `S_k(ℝ) = 1`. -/
-  S_prob : ∀ k, IsProbabilityMeasure (S k)
-  /-- lem:ward for a Lax family (proof of thm:lax-family): `I_k(ℝ) = ι`. -/
-  I_univ : ∀ k, I k Set.univ = ENNReal.ofReal ι
-  /-- eq:ward: `ω² dS_k = D_k² dI_k` for every `k`. -/
-  ward : ∀ k, (S k).withDensity (fun ω => ENNReal.ofReal (ω ^ 2))
-    = ENNReal.ofReal (Dk k ^ 2) • I k
-  /-- lem:measures-everywhere, last sentence, for `B = 𝗑`. -/
-  extend : ∀ (U : Set ℝ) (g : ℝ≥0∞), IsOpen U → (∀ᵐ k, I k U ≤ g) → ∀ k, I k U ≤ g
-  /-- Proof of thm:floor: `m_1` is continuous in `k`. -/
-  m1_cont : Continuous fun k => m1 (S k)
-  /-- lem:symmetries: `Σ_x (1 + x²)|c_t(x)| < ∞`. -/
-  ct_summable : ∀ t, Summable fun x : ℤ => (1 + (x : ℝ) ^ 2) * |ct t x|
-  /-- lem:symmetries: `Σ_x c_t(x) = 1`. -/
-  ct_sum : ∀ t, ∑' x : ℤ, ct t x = 1
-  /-- lem:ward, real part: `∫ cos(ωt) dS_k = Σ_x cos(kx) c_t(x)`. -/
-  fourier : ∀ k t, ∫ ω, Real.cos (ω * t) ∂(S k) = ∑' x : ℤ, Real.cos (k * x) * ct t x
-
-end Kpz.Fibre
 
 namespace Kpz.Setting
 

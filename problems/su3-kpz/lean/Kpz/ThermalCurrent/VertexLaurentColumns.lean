@@ -36,14 +36,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport Kpz.Setting
@@ -52,20 +51,20 @@ variable {c : Flows} [NeZero m] {η : Bond (d^m)} {R : Gate α (d^m)} {S : Gate 
     {U : Train η R} {U₁ : Train η S}
 
 
-def columns (T : Ladder V h) (s : ℕ) : ∀ n : ℕ, List (Slot T (Regs (T.Carrier s) n))
+def columns {C : ℝ} (F : RowFamily V C) (s : ℕ) : ∀ n : ℕ, List (Slot F (Regs (F.Carrier s) n))
   | 0 => []
-  | n+1 => (columns T s n).map (Slot.map (siteStar _ _)) ++
-    [(bare T s).map (auxStar _ _)]
+  | n+1 => (columns F s n).map (Slot.map (siteStar _ _)) ++
+    [(bare F s).map (auxStar _ _)]
 
-lemma columns_length (T : Ladder V h) (s n : ℕ) : (columns T s n).length = n := by
+lemma columns_length {C : ℝ} (F : RowFamily V C) (s n : ℕ) : (columns F s n).length = n := by
   induction n with
   | zero => rfl
   | succ n ih =>
-    change ((columns T s n).map (Slot.map (siteStar (T.Carrier s) _)) ++
-      [(bare T s).map (auxStar _ _)]).length = _
+    change ((columns F s n).map (Slot.map (siteStar (F.Carrier s) _)) ++
+      [(bare F s).map (auxStar _ _)]).length = _
     rw [List.length_append,List.length_map,ih,List.length_singleton]
 
-lemma columns_level (T : Ladder V h) (s n : ℕ) : AtLevel (columns T s n) s := by
+lemma columns_level {C : ℝ} (F : RowFamily V C) (s n : ℕ) : AtLevel (columns F s n) s := by
   induction n with
   | zero => exact fun i hi => (List.not_mem_nil hi).elim
   | succ n ih =>
@@ -77,9 +76,9 @@ lemma columns_level (T : Ladder V h) (s n : ℕ) : AtLevel (columns T s n) s := 
     · obtain rfl := List.mem_singleton.mp hi
       rfl
 
-lemma Coherent.stackTrain {F : Gate (T.Carrier s) (d^m)} {U : Train η F}
-    (h : W.Coherent [bare T s] c U) (n : ℕ) :
-    W.Coherent (columns T s n) c (U.stackTrain n) := by
+lemma Coherent.stackTrain {F : Gate ((T.rows Q).Carrier s) (d^m)} {U : Train η F}
+    (h : W.Coherent [bare (T.rows Q) s] c U) (n : ℕ) :
+    W.Coherent (columns (T.rows Q) s n) c (U.stackTrain n) := by
   induction n with
   | zero => exact Coherent.empty W η h.width_le
   | succ n ih =>
@@ -94,7 +93,7 @@ lemma product_commute (f : Emb α γ) (g : Emb β γ) (hc : ∀ X Y, Commute (f 
   exact ((h₀ _).mul_left (h₁ _)).smul_left _
 
 lemma realize_level (h : Separated A) (ht : AtLevel A s) (hn : A.length = n) :
-    ∃ f : Emb (Regs (T.Carrier s) n) α, A = (columns T s n).map (Slot.map f) ∧
+    ∃ f : Emb (Regs ((T.rows Q).Carrier s) n) α, A = (columns (T.rows Q) s n).map (Slot.map f) ∧
       ∀ Y : Mat α, (∀ i ∈ A, i.Orthogonal Y) → ∀ X, Commute (f X) Y := by
   induction A using List.reverseRecOn generalizing n with
   | nil =>
@@ -107,7 +106,7 @@ lemma realize_level (h : Separated A) (ht : AtLevel A s) (hn : A.length = n) :
     rcases i with ⟨l,a⟩
     change l = s at ht'
     subst l
-    let j : Slot T α := ⟨s,a⟩
+    let j : Slot (T.rows Q) α := ⟨s,a⟩
     obtain ⟨ha,_,hi⟩ := List.pairwise_append.mp h
     obtain ⟨f,hf,he⟩ := ih ha (fun i hi => ht i (List.mem_append_left _ hi)) rfl
     have hc : ∀ X Y, Commute (a X) (f Y) := fun X Y =>
@@ -115,11 +114,11 @@ lemma realize_level (h : Separated A) (ht : AtLevel A s) (hn : A.length = n) :
     let g := productStar a f hc
     refine ⟨g,?_,?_⟩
     · change A ++ [j] =
-        ((columns T s A.length).map (Slot.map (siteStar (T.Carrier s) _)) ++
-          [(bare T s).map (auxStar _ _)]).map (Slot.map g)
+        ((columns (T.rows Q) s A.length).map (Slot.map (siteStar ((T.rows Q).Carrier s) _)) ++
+          [(bare (T.rows Q) s).map (auxStar _ _)]).map (Slot.map g)
       rw [List.map_append,List.map_map]
       have hs : g.comp (siteStar _ _) = f := StarAlgHom.ext (productStar_site a f hc)
-      have hA : Slot.map (T:=T) g ∘ Slot.map (siteStar _ _) = Slot.map f := by
+      have hA : Slot.map (T:=T.rows Q) g ∘ Slot.map (siteStar _ _) = Slot.map f := by
         funext i
         rw [Function.comp_apply,Slot.map_map,hs]
       rw [hA,←hf,List.map_singleton,Slot.join_aux]
@@ -127,7 +126,7 @@ lemma realize_level (h : Separated A) (ht : AtLevel A s) (hn : A.length = n) :
     intro Y hy X
     have h₀ := he Y (fun i hi => hy i (List.mem_append_left _ hi))
     have h₁ := hy j (by simp [j])
-    change Mat (T.Carrier s × Regs (T.Carrier s) A.length) at X
+    change Mat ((T.rows Q).Carrier s × Regs ((T.rows Q).Carrier s) A.length) at X
     change Commute (productStar a f hc X) Y
     exact product_commute a f hc h₁ h₀ X
 

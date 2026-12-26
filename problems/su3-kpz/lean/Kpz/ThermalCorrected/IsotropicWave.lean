@@ -35,8 +35,8 @@ def component (S : Cartesian (One d)) (v : Fin 3 → ℝ) : One d :=
 
 def lengthSq (v : Fin 3 → ℝ) := ∑ a, v a ^ 2
 
-def mixed (η : Bond d) (β t : ℝ) (i j : Fin n) (p q : One d) :=
-  gibbs (η.HZ 0 n) β (loc i p * evo (η.HZ 0 n) t (loc j q))
+def mixed (η : Bond d) (β t : ℝ) (i j : Fin n) (p q : One d) (D : Obs d n := η.HZ 0 n) :=
+  gibbs D β (loc i p * evo (η.HZ 0 n) t (loc j q))
 
 lemma total_evo (hc : η.Conserves p) (q : One d) (i : Fin n) (t : ℝ) :
     adM (∑ j, loc j p) (evo (η.HZ 0 n) t (loc i q)) =
@@ -44,27 +44,30 @@ lemma total_evo (hc : η.Conserves p) (q : One d) (i : Fin n) (t : ℝ) :
   rw [← total_ad,ad_apply,ad_apply,evo_sub,evo_mul,evo_mul,
     evo_of_commute (η.HZ_comm_total hc 0 n)]
 
-lemma mixed_ward (hc : η.Conserves p) (q z : One d) (i j : Fin n) (β t : ℝ) :
-    mixed η β t i j (adM p q) z + mixed η β t i j q (adM p z) = 0 := by
-  have h := gibbs_total_ad 0 β p hc (loc i q * evo (η.HZ 0 n) t (loc j z))
+variable {D : Obs d n}
+
+lemma mixed_ward (hc : η.Conserves p) (hD : Commute D (∑ j, loc j p)) (q z : One d) (i j : Fin n) (β t : ℝ) :
+    mixed (D:=D) η β t i j (adM p q) z + mixed (D:=D) η β t i j q (adM p z) = 0 := by
+  have h : gibbs D β (adM (∑ j, loc j p) (loc i q * evo (η.HZ 0 n) t (loc j z))) = 0 := by
+    rw [ad_apply,gibbs_sub,gibbs_cycle _ _ _ _ hD,sub_self]
   rw [ad_mul,total_ad,total_evo hc,gibbs_add] at h
   exact h
 
-lemma mixed_equal (hc : η.Conserves p) (h : adM p q = Complex.I • z)
+lemma mixed_equal (hc : η.Conserves p) (hD : Commute D (∑ j, loc j p)) (h : adM p q = Complex.I • z)
     (h' : adM p z = -(Complex.I • q)) (i j : Fin n) (β t : ℝ) :
-    mixed η β t i j q q = mixed η β t i j z z := by
-  have he := mixed_ward hc q z i j β t
+    mixed (D:=D) η β t i j q q = mixed (D:=D) η β t i j z z := by
+  have he := mixed_ward hc hD q z i j β t
   rw [h,h',mixed,mixed,loc_smul,loc_neg,loc_smul,evo_neg,evo_smul,
     smul_mul_assoc,mul_neg,mul_smul_comm,gibbs_smul,gibbs_neg,gibbs_smul,
     ← sub_eq_add_neg,sub_eq_zero] at he
   exact mul_left_cancel₀ Complex.I_ne_zero he.symm
 
-lemma mixed_zero (hc : η.Conserves p) (h : adM p q = Complex.I • z)
+lemma mixed_zero (hc : η.Conserves p) (hD : Commute D (∑ j, loc j p)) (h : adM p q = Complex.I • z)
     (i j : Fin n) (β t : ℝ) :
-    mixed η β t i j p z = 0 ∧ mixed η β t i j z p = 0 := by
+    mixed (D:=D) η β t i j p z = 0 ∧ mixed (D:=D) η β t i j z p = 0 := by
   have hz : adM p p = 0 := by rw [ad_apply,sub_self]
-  have ha := mixed_ward hc p q i j β t
-  have hb := mixed_ward hc q p i j β t
+  have ha := mixed_ward hc hD p q i j β t
+  have hb := mixed_ward hc hD q p i j β t
   rw [h,hz,mixed,mixed,loc_zero,loc_smul,evo_smul,mul_smul_comm,zero_mul,
     gibbs_smul,gibbs_zero_matrix,zero_add] at ha
   rw [h,hz,mixed,mixed,loc_zero,loc_smul,evo_zero_arg,smul_mul_assoc,mul_zero,
@@ -77,25 +80,25 @@ namespace Isotropic
 variable (h : Isotropic η S)
 include h
 
-theorem mixed_table (i j : Fin n) (β t : ℝ) (a b : Fin 3) :
-    mixed η β t i j (S a) (S b) =
-      if a=b then mixed η β t i j (S 2) (S 2) else 0 := by
-  have h₁ := mixed_equal (h.conserves 0) h.vector.xy h.vector.xz i j β t
-  have h₂ := mixed_equal (h.conserves 1) h.vector.yz h.vector.yx i j β t
-  obtain ⟨h₃,h₄⟩ := mixed_zero (h.conserves 0) h.vector.xy i j β t
-  obtain ⟨h₅,h₆⟩ := mixed_zero (h.conserves 1) h.vector.yz i j β t
-  obtain ⟨h₇,h₈⟩ := mixed_zero (h.conserves 2) h.vector.zx i j β t
+theorem mixed_table_of_commute (hD : ∀ a, Commute D (∑ j, loc j (S a))) (i j : Fin n) (β t : ℝ) (a b : Fin 3) :
+    mixed (D:=D) η β t i j (S a) (S b) =
+      if a=b then mixed (D:=D) η β t i j (S 2) (S 2) else 0 := by
+  have h₁ := mixed_equal (h.conserves 0) (hD 0) h.vector.xy h.vector.xz i j β t
+  have h₂ := mixed_equal (h.conserves 1) (hD 1) h.vector.yz h.vector.yx i j β t
+  obtain ⟨h₃,h₄⟩ := mixed_zero (h.conserves 0) (hD 0) h.vector.xy i j β t
+  obtain ⟨h₅,h₆⟩ := mixed_zero (h.conserves 1) (hD 1) h.vector.yz i j β t
+  obtain ⟨h₇,h₈⟩ := mixed_zero (h.conserves 2) (hD 2) h.vector.zx i j β t
   fin_cases a <;> fin_cases b <;> simp [h₁,← h₂,h₃,h₄,h₅,h₆,h₇,h₈]
 
-theorem component_pair (i j : Fin n) (β t : ℝ) (v : Fin 3 → ℝ) :
-    mixed η β t i j (component S v) (component S v) =
-      (lengthSq v:ℂ) * mixed η β t i j (S 2) (S 2) := by
+theorem component_pair_of_commute (hD : ∀ a, Commute D (∑ j, loc j (S a))) (i j : Fin n) (β t : ℝ) (v : Fin 3 → ℝ) :
+    mixed (D:=D) η β t i j (component S v) (component S v) =
+      (lengthSq v:ℂ) * mixed (D:=D) η β t i j (S 2) (S 2) := by
   have he : evo (η.HZ 0 n) t (loc j (component S v)) =
       ∑ a, (v a:ℂ) • evo (η.HZ 0 n) t (loc j (S a)) := by
     simp only [component,evo,loc_sum,loc_smul,Finset.mul_sum,Finset.sum_mul,
       mul_smul_comm,smul_mul_assoc]
   calc
-    _ = ∑ a, ∑ b, (v a:ℂ) * ((v b:ℂ) * mixed η β t i j (S a) (S b)) := by
+    _ = ∑ a, ∑ b, (v a:ℂ) * ((v b:ℂ) * mixed (D:=D) η β t i j (S a) (S b)) := by
       rw [mixed,he,component,loc_sum,Finset.sum_mul,gibbs_sum]
       refine sum_congr rfl fun a _ => ?_
       simp only [Finset.mul_sum,gibbs_sum,loc_smul,smul_mul_assoc,mul_smul_comm,gibbs_smul,mixed]
@@ -104,10 +107,20 @@ theorem component_pair (i j : Fin n) (β t : ℝ) (v : Fin 3 → ℝ) :
       rw [lengthSq,Complex.ofReal_sum,Finset.sum_mul]
       refine sum_congr rfl fun a _ => ?_
       rw [sum_eq_single a]
-      · rw [h.mixed_table,ite_eq_left rfl,Complex.ofReal_pow,sq,mul_assoc]
+      · rw [h.mixed_table_of_commute hD,ite_eq_left rfl,Complex.ofReal_pow,sq,mul_assoc]
       · intro b _ hb
-        rw [h.mixed_table,ite_eq_right hb.symm,mul_zero,mul_zero]
+        rw [h.mixed_table_of_commute hD,ite_eq_right hb.symm,mul_zero,mul_zero]
       · exact fun hf => False.elim (hf (mem_univ _))
+
+theorem mixed_table (i j : Fin n) (β t : ℝ) (a b : Fin 3) :
+    mixed η β t i j (S a) (S b) =
+      if a=b then mixed η β t i j (S 2) (S 2) else 0 :=
+  h.mixed_table_of_commute (fun c => η.HZ_comm_total (h.conserves c) 0 n) i j β t a b
+
+theorem component_pair (i j : Fin n) (β t : ℝ) (v : Fin 3 → ℝ) :
+    mixed η β t i j (component S v) (component S v) =
+      (lengthSq v:ℂ) * mixed η β t i j (S 2) (S 2) :=
+  h.component_pair_of_commute (fun a => η.HZ_comm_total (h.conserves a) 0 n) i j β t v
 
 theorem basis_zero (a : Fin 3) (β : ℝ) : ZeroSpin η β (S a) := by
   fin_cases a

@@ -41,6 +41,35 @@ def IndependentSum (μ : Measure Ω) (Z : ι → Process Ω) (α : ι → ℝ)
 
 variable [Countable ι]
 
+omit [Countable ι] in
+private lemma summable_variances (hs : Summable fun i => α i ^ 2)
+    (hz : ∀ i, Stationary μ (Z i) r) (t x : ℝ) (ht : 0 < t) :
+    Summable fun i => raw μ (α i • change (Z i) t x) 2 := by
+  refine Summable.of_nonneg_of_le (fun _ => raw_nonnegative (by decide : Even 2))
+    (fun i => ?_) (hs.mul_right (4*(r:ℝ)))
+  rw [raw_scale]
+  exact mul_le_mul_of_nonneg_left ((hz i).variance ht x) (sq_nonneg _)
+
+theorem IndependentSum.mean (h : IndependentSum μ Z α ν B)
+    (hs : Summable fun i => α i ^ 2) (hz : ∀ i, Stationary μ (Z i) r)
+    (t x : ℝ) (ht : 0 < t) : ∫ ω, B t x ω ∂ν = 0 := by
+  obtain ⟨hi,G,R,σ,hg,_,hl,he⟩ := h t x ht
+  let D := fun i => change (Z i) t x
+  have hc : ∀ i, Centered μ (D i) := fun i => (hz i).centered ht x
+  have hD : ∀ i, Centered μ (α i • D i) := fun i => (hc i).scale _
+  have hg' := Normal.centered hg
+  have hu := sum_in_second hD (independent_scale hc hi α) (summable_variances hs hz t x ht)
+  have hv : ∀ i, MemLp (α i • D i) 2 μ := fun i =>
+    (hD i).fourth.mono_exponent (by norm_num)
+  have hg₂ : MemLp G 2 μ := hg'.fourth.mono_exponent (by norm_num)
+  obtain ⟨hr,ht'⟩ := lp_series_limit hv hg₂ hu hl
+  have h₁ : MemLp (fun _ : Ω => (1:ℝ)) 2 μ := memLp_const _
+  have hm := ht'.inner (𝕜 := ℝ) (tendsto_const_nhds (x := h₁.toLp _))
+  simp only [inner_cast,mul_one] at hm
+  rw [← he.integral_eq]
+  refine tendsto_nhds_unique hm (tendsto_const_nhds.congr fun s => ?_)
+  exact (hg'.add (centered_sum hD s)).mean.symm
+
 theorem IndependentSum.cumulants (h : IndependentSum μ Z α ν B)
     (hs : Summable fun i => α i ^ 2) (hz : ∀ i, Stationary μ (Z i) r)
     (t x : ℝ) (ht : 0 < t) :
@@ -48,11 +77,8 @@ theorem IndependentSum.cumulants (h : IndependentSum μ Z α ν B)
   obtain ⟨hi,G,R,σ,hg,ho,hl,he⟩ := h t x ht
   let D := fun i => change (Z i) t x
   have hc : ∀ i, Centered μ (D i) := fun i => (hz i).centered ht x
-  have h₂ : Summable fun i => raw μ (α i • D i) 2 := by
-    refine Summable.of_nonneg_of_le (fun _ => raw_nonnegative (by decide : Even 2))
-      (fun i => ?_) (hs.mul_right (4*(r:ℝ)))
-    rw [raw_scale]
-    exact mul_le_mul_of_nonneg_left ((hz i).variance ht x) (sq_nonneg _)
+  have h₂ := summable_variances hs hz t x ht
+
   have h₄ : Summable fun i => cumulant μ (α i • D i) := by
     refine Summable.of_norm_bounded
       ((summable_fourth hs).mul_right (14*budget r + 12*(budget r)^2)) fun i => ?_
@@ -99,5 +125,28 @@ theorem Persistent.no_finite_sum [Fintype ι] {P : Pulse}
   intro he
   exact h.no_independent_sum hr (hasSum_fintype fun i => α i ^ 2).summable hz hd
     (IndependentSum.of_finite hi he)
+
+
+omit [Countable ι] [IsProbabilityMeasure μ] in
+/-- Subtracting the mean of an additional Gaussian gives the
+centered representation, even when that mean depends on the lag
+and displacement. -/
+theorem IndependentSum.of_gaussian_mean {c : ℝ → ℝ → ℝ}
+    (h : ∀ t x : ℝ, 0 < t →
+      iIndepFun (fun i => change (Z i) t x) μ ∧
+      ∃ (G R : Ω → ℝ) (σ : ℝ≥0), HasLaw G (gaussianReal (c t x) σ) μ ∧
+        (∀ s : Finset ι, IndepFun G (modeSum α Z t x s) μ) ∧
+        TendstoInMeasure μ (fun s => G + modeSum α Z t x s) atTop R ∧
+        IdentDistrib R (B t x) μ ν) :
+    IndependentSum μ Z α ν (fun t x ω => B t x ω - c t x) := by
+  intro t x ht
+  obtain ⟨hi,G,R,σ,hg,ho,hl,he⟩ := h t x ht
+  refine ⟨hi,fun ω => G ω - c t x,fun ω => R ω - c t x,σ,?_,?_,?_,
+    he.comp (u := fun a : ℝ => a - c t x) (by fun_prop)⟩
+  · simpa only [sub_self] using gaussianReal_sub_const hg (c t x)
+  · exact fun s => (ho s).comp (φ := fun a : ℝ => a - c t x) (by fun_prop) measurable_id
+  · intro ε hε
+    simpa only [Pi.add_apply,sub_add_eq_add_sub,edist_sub_right] using hl ε hε
+
 
 end Kpz.ModeExclusion

@@ -39,7 +39,7 @@ theorem LeftRows.up (g : LeftRows G F Y C) {D : ℝ} (hd : C ≤ D) : LeftRows G
     mul_le_mul_of_nonneg_right hd (zero_le_one.trans (scale_large i x))
   have price' (i : RowIndex b) (x : ℝ) :
       allowance C (width i+|x|) ≤ allowance D (width i+|x|) :=
-    mul_le_mul_of_nonneg_right hd (by linarith [Real.log_nonneg (scale_large i x)])
+    mul_le_mul_of_nonneg_right hd (sq_nonneg _)
   refine ⟨hc.trans hd,fun i x => (g.single i x).enlarge hc (scale_large _ _) (step _ _),
     fun i x => (g.size i x).trans (mul_le_mul_of_nonneg_right hd (by unfold width; positivity)),
     fun i x => (g.adjacent i x).trans (price' _ _),?_,?_⟩
@@ -62,9 +62,9 @@ lemma enough_resolution {B K δ σ : ℝ} (hk : 1 ≤ K) (hd : 0 < δ)
 factor controls the increments. The same cutoff also supplies the energy
 tail bound needed in the reconstruction of the frequencies. -/
 theorem LeftRows.window (g : LeftRows G F Y C)
-    (A : Model G.equilibrium F.operators ρ) (D : Transform ρ e)
     (he : ‖e‖ = 1) (hc : e ∈ G.equilibrium.core) (hY : F.Paired Y) :
-    ∃ J Z : ℝ, 1 ≤ J ∧ 0 ≤ Z ∧ ∃ p : ℕ, ∀ {s : Set X} {k δ σ T M r L : ℝ},
+    ∃ J Z : ℝ, 1 ≤ J ∧ 0 ≤ Z ∧ ∃ p : ℕ, ∀ (A : Model G.equilibrium F.operators ρ)
+      (D : Transform ρ e) {s : Set X} {k δ σ T M r L : ℝ},
     Arc A s k δ σ → 1 ≤ M → 1/2 ≤ T → T < 1 → 1 ≤ r →
     1 ≤ σ^2*r^2 → 1 ≤ δ*σ^2*r^3 →
     let B := Continuation.apertureCost Z p (3*M) T
@@ -77,9 +77,9 @@ theorem LeftRows.window (g : LeftRows G F Y C)
   have hu : C ≤ J := le_max_left _ _
   have hj : 1+2*waveMass G.equilibrium e ≤ J := le_max_right _ _
   have j₀ := g.large.trans hu
-  obtain ⟨Z,hz,p,hp⟩ := RowFamily.window A D he hc hY
+  obtain ⟨Z,hz,p,hp⟩ := RowFamily.window (X := X) (ρ := ρ) he hc hY
   refine ⟨J,Z,j₀,hz,p,?_⟩
-  intro s k δ σ T M r L I hm ht ht' hr hs hw B P hl h₀ h₁ a
+  intro A D s k δ σ T M r L I hm ht ht' hr hs hw B P hl h₀ h₁ a
   have hL : 1 ≤ L := by nlinarith only [j₀,hr,hl]
   have hB : 1 ≤ B := by
     have h₀ : 0 < 1-T := by linarith
@@ -87,7 +87,7 @@ theorem LeftRows.window (g : LeftRows G F Y C)
     unfold B Continuation.apertureCost
     exact le_add_of_nonneg_right (by positivity)
   obtain ⟨hc₀,hk⟩ := budget_ready hj hL I.pos I.small hB h₀ h₁
-  exact ⟨hp I hm ht ht' hr hs hw hc₀ hk ((g.up hu).increments hL hl M),
+  exact ⟨hp A D I hm ht ht' hr hs hw hc₀ hk ((g.up hu).increments hL hl M),
     enough_resolution hc₀.large I.pos hL ((le_add_of_nonneg_right (mul_nonneg
       (mul_nonneg (by norm_num) I.pos.le) (waveMass_nonneg _ _))).trans h₁)⟩
 

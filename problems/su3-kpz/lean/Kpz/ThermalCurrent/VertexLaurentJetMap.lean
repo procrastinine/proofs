@@ -28,7 +28,6 @@ variable {β γ δ : Type} [Fintype β] [DecidableEq β]
 open Kpz.Yangian.Mixed
 open PowerSeries (coeff)
 
-open ShortRoot
 
 open Kpz.Lax Kpz.Profile.Cut Kpz.Rows.Finite
 
@@ -36,7 +35,7 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+variable {T : RowFamily V h} {u : ℝ}
     {A B D : List (Slot T α)} {i j r : Slot T α}
 
 variable [NeZero d]

@@ -26,18 +26,29 @@ def slotKernel (X W : One d) (t : ℝ) (x : ℤ) (i : Fin m) :=
     (Q.cellLimit hc β).form.T (carry i x) ((Q.cellLimit hc β).form.U t
       ((Q.cellLimit hc β).form.embed (spinDensity (inside (slot i x) W))))⟫_ℂ
 
-theorem site_limit {X W : One d} (hx : Xᴴ = X) (hw : Wᴴ = W) (t : ℝ) (x : ℤ) (i : Fin m) :
-    Tendsto (fun L => Q.siteRing c X W β t x (m*L)) atTop
-      (𝓝 (Q.slotKernel hc β X W t x i)) := by
-  have he := tendsto_ringAt (hh := (Q.localTerm (Nat.le_of_succ_le hc)).bond_herm)
-    (Q.cellLimit hc β) (slotProbe i X) (slotProbe (slot i x) W)
+theorem site_field_limit (q : One d) (μ : ℝ) {f : One (d^m)}
+    (g : GibbsLimit (Q.cellEnergy hc) β f) (hf : f = μ • cellSpin q m)
+    {X W : One d} (hx : Xᴴ = X) (hw : Wᴴ = W) (t : ℝ) (x : ℤ) (i : Fin m) :
+    Tendsto (fun L => Q.siteFieldRing c q X W β μ t x (m*L)) atTop
+      (𝓝 ⟪g.form.embed (spinDensity (inside i X)),
+        g.form.T (carry i x) (g.form.U t
+          (g.form.embed (spinDensity (inside (slot i x) W))))⟫_ℂ) := by
+  subst f
+  have he := tendsto_fieldRingAt (hh := (Q.localTerm (Nat.le_of_succ_le hc)).bond_herm)
+    g (slotProbe i X) (slotProbe (slot i x) W)
     (slotProbe_star _ hx) (slotProbe_star _ hw) t (carry i x)
   simp only [GibbsLimit.bondPair, slotProbe_density] at he
   refine he.congr' ?_
   filter_upwards [eventually_ge_atTop 4, eventually_gt_atTop (2*(carry i x).natAbs)]
     with L hL h
   let _ : NeZero L := ⟨by omega⟩
-  exact (Q.siteRing_cells (Nat.le_of_succ_le hc) hL X W β t x i h).symm
+  exact (Q.siteFieldRing_cells (Nat.le_of_succ_le hc) hL q X W β μ t x i h).symm
+
+theorem site_limit {X W : One d} (hx : Xᴴ = X) (hw : Wᴴ = W) (t : ℝ) (x : ℤ) (i : Fin m) :
+    Tendsto (fun L => Q.siteRing c X W β t x (m*L)) atTop
+      (𝓝 (Q.slotKernel hc β X W t x i)) := by
+  have he := Q.site_field_limit hc β 0 0 (Q.cellLimit hc β) (by rw [zero_smul]) hx hw t x i
+  simpa only [siteFieldRing_zero,slotKernel] using he
 
 theorem origin_independent {X W : One d} (hx : Xᴴ = X) (hw : Wᴴ = W)
     (t : ℝ) (x : ℤ) (i j : Fin m) :

@@ -26,7 +26,6 @@ variable {I : Type u} {α β : I → Type}
 open Kpz.Lax Kpz.ThermalTransport.Auxiliary
 
 open Kpz.ThermalRegister
-open Quadratic
 
 variable {τ ε : Scale I} {B : ∀ i, Series (α i) d} {M : Exchange α β}
     {t : I} {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -34,7 +33,7 @@ variable {τ ε : Scale I} {B : ∀ i, Series (α i) d} {M : Exchange α β}
 open Kpz.Rows.Finite
 
 private lemma scalar_trace {γ : Type} [Fintype γ] [DecidableEq γ]
-    (P : Quadratic V γ k h) (u : ℝ) :
+    (P : ScaledRow V γ k h) (u : ℝ) :
     ∃ z : ℂ, ptrA (P.gate u).R = z • 1 := by
   apply V.irred
   intro a
@@ -88,56 +87,47 @@ lemma rotate (a : Fin N) : Commute (P.gateTable τ) (jointSpin P.spin V.T a) := 
   rw [map_mul,map_mul,jointSpin,map_add,pack_fixed,pack_scalar,gateTable,pack_table]
   exact ((P.gate t).rotate (P.speed τ t) a).eq
 
-def scalarTerm (s : ℕ) (h τ : ℝ) : ℂ :=
-  (τ:ℂ) * Complex.I * ((s:ℂ)⁻¹ * ((h:ℂ)/2))
+def phase (t : I) : ℂ := (τ.value t:ℂ) * ((P.s t:ℂ)⁻¹ * (P.gate t).c)
 
-def phase (t : I) := scalarTerm (P.s t) h (τ.value t)
-
-lemma phase_bound : Bound τ 1 (P.phase τ) := by
-  refine ⟨|h|/2,by positivity,fun t => ?_⟩
-  have hs : 1 ≤ (P.s t:ℝ) := by exact_mod_cast P.pos t
-  simp only [phase,scalarTerm,norm_mul,norm_div,norm_inv,Complex.norm_real,Real.norm_eq_abs,
-    abs_of_pos (τ.pos t),Complex.norm_I,Complex.norm_natCast,mul_one,pow_one]
-  norm_num
-  rw [mul_comm (τ.value t)]
-  exact mul_le_mul_of_nonneg_right
-    (mul_le_of_le_one_left (by positivity) (inv_le_one_of_one_le₀ hs)) (τ.pos t).le
+lemma phase_bound (hh : 0 < h) : Bound τ 1 (P.phase τ) := by
+  refine ⟨h,hh.le,fun t => ?_⟩
+  rw [phase,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos (τ.pos t),pow_one,mul_comm]
+  exact mul_le_mul_of_nonneg_right ((P.gate t).norm_scalar (P.pos t)) (τ.pos t).le
 
 lemma phase_skew : star (P.phase τ) = -P.phase τ := by
   ext1 t
-  simp [phase,scalarTerm]
+  change star ((τ.value t:ℂ) * ((P.s t:ℂ)⁻¹ * (P.gate t).c)) = -((τ.value t:ℂ) * ((P.s t:ℂ)⁻¹ * (P.gate t).c))
+  rw [star_mul',star_mul',(P.gate t).skew]
+  simp
 
-variable [NeZero d] (hv : 0 < V.cT) (hh : 0 < h)
+variable [NeZero d] (hh : 0 < h)
 
 lemma lead_value (t : I) :
-    pack t ((P.noise τ hv hh).lead (-V.T) (P.phase τ)) =
-      (τ.z t) • Response.leading (P.gate t) := by
+    pack t ((P.noise τ hh).lead (-V.T) (P.phase τ)) =
+      (τ.z t) • (P.s t:ℂ)⁻¹ • (P.gate t).lin := by
   have ht (a : Fin N) : pack t (fixed β ((-V.T) a) *
-      Matrix.scalar (Fin d) ((P.noise τ hv hh).F a)) =
+      Matrix.scalar (Fin d) ((P.noise τ hh).F a)) =
       (τ.z t * Complex.I * ((P.s t:ℂ)⁻¹)) • ((P.gate t).T a ⊗ₖ V.T a) := by
-    rw [scalar_fixed (X := (P.noise τ hv hh).F a) ((-V.T) a) |>.symm]
-    change pack t (bead ((P.noise τ hv hh).F a) ((-V.T) a)) = _
+    rw [scalar_fixed (X := (P.noise τ hh).F a) ((-V.T) a) |>.symm]
+    change pack t (bead ((P.noise τ hh).F a) ((-V.T) a)) = _
     rw [pack_bead,Pi.neg_apply,← neg_one_smul ℂ (V.T a)]
-    simp only [noise,fresh,Quadratic.letter,Bool.false_eq_true,ite_false,
-      smul_kronecker,kronecker_smul]
+    simp only [noise,fresh,ScaledRow.letter,smul_kronecker,kronecker_smul]
     module
   rw [Noise.lead,Noise.symbol,map_add,map_sum,pack_scale,map_one]
   simp only [ht,← Finset.smul_sum]
-  unfold Response.leading Quadratic.scaled Quadratic.W Quadratic.shift Quadratic.coupling
-    phase scalarTerm Scale.z
-  simp only [Bool.false_eq_true,ite_false]
+  unfold ScaledRow.lin Mixed.leading phase Scale.z
+  simp only [auxHom_apply,siteHom_apply,← mul_kronecker_mul,mul_one,one_mul]
   module
 
-theorem leading : Leading B (P.noise τ hv hh) (-V.T) (P.gateTable τ) (P.phase τ) := by
-  refine ⟨P.unit_right τ,fun a => by simp [V.herm],P.phase_bound τ,P.phase_skew τ,?_,?_⟩
-  · obtain ⟨C,hC,hX⟩ := Response.expansions hv hh
-    intro i j
-    refine ⟨C,zero_le_one.trans hC,fun t => ?_⟩
-    have he := (hX (P.gate t) (P.pos t) (P.speed τ t) (P.speed_ge τ t)).rest i j
-    rw [← pack_block (P.gateTable τ - 1 - (P.noise τ hv hh).lead (-V.T) (P.phase τ)) t i j,
-      map_sub,map_sub,map_one,P.lead_value τ hv hh,gateTable,pack_table]
+theorem leading : Leading B (P.noise τ hh) (-V.T) (P.gateTable τ) (P.phase τ) := by
+  refine ⟨P.unit_right τ,fun a => by simp [V.herm],P.phase_bound τ hh,P.phase_skew τ,?_,?_⟩
+  · intro i j
+    refine ⟨h*(2+h),by positivity,fun t => ?_⟩
+    have he := (P.gate t).expansion_bound (P.pos t) (P.speed_ge τ t)
+    rw [← pack_block (P.gateTable τ - 1 - (P.noise τ hh).lead (-V.T) (P.phase τ)) t i j,
+      map_sub,map_sub,map_one,P.lead_value τ hh,gateTable,pack_table]
     rw [P.ratio τ t] at he
-    exact he.norm
+    exact (Kpz.ThermalVertex.norm_entry i j _).trans he
   · obtain ⟨z,hz⟩ := avg_fixed (α:=α) (R:=P.gateTable τ)
       (fun t => scalar_trace (P.gate t) (P.speed τ t))
     have hstar : ∀ U : Table (Pair α β) (Fin d), average (star U) = star (average U) := by

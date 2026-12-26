@@ -26,7 +26,6 @@ variable {I : Type u} {α β : I → Type}
 open Kpz.Lax Kpz.ThermalTransport.Auxiliary
 
 open Kpz.ThermalRegister
-open Quadratic
 
 variable {τ ε : Scale I} {B : ∀ i, Series (α i) d} {M : Exchange α β}
     {t : I} {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -57,7 +56,7 @@ lemma slab_commute (m : ℕ) (a : Fin N) :
   have he := congrArg Matrix.conjTranspose (sweep_commutes (R:=P.actual τ t)
     (Q:=P.spin a t) (q:=V.T a) ((P.gate t).rotate _ a) m).eq
   rw [conjTranspose_mul,conjTranspose_mul,conjTranspose_add,conjTranspose_auxHom,
-    conjTranspose_siteHom,show (P.spin a t)ᴴ = P.spin a t from (P.gate t).hermT a] at he
+    conjTranspose_siteHom,show (P.spin a t)ᴴ = P.spin a t from (P.gate t).herm a] at he
   simp only [sumSpin,conjTranspose_sum,conjTranspose_loc,V.herm] at he
   exact he.symm
 
@@ -70,15 +69,15 @@ lemma slab_word (m : ℕ) : P.slab τ m =
 
 variable [NeZero d]
 
-lemma interval (hv : 0 < V.cT) (hh : 0 < h)
+lemma interval (hh : 0 < h)
     (hu : Stable B M (freshTable α (P.gateTable τ))) (m : ℕ) :
-    ∃ e, Sweep B M (P.noise τ hv hh) (generators V m) (P.slab τ m) e := by
-  have hbase : Sweep B M (P.noise τ hv hh) (-V.T) (P.gateTable τ) (P.phase τ) :=
-    ⟨P.leading τ hv hh, hu⟩
+    ∃ e, Sweep B M (P.noise τ hh) (generators V m) (P.slab τ m) e := by
+  have hbase : Sweep B M (P.noise τ hh) (-V.T) (P.gateTable τ) (P.phase τ) :=
+    ⟨P.leading τ hh, hu⟩
   have ha := hbase.adj (P.unit_left τ)
   rw [neg_neg] at ha
   have step (l : List (Fin m)) (hl : l.Nodup) :
-      ∃ e, Sweep B M (P.noise τ hv hh) (fun a => ∑ i ∈ l.toFinset, loc i (V.T a))
+      ∃ e, Sweep B M (P.noise τ hh) (fun a => ∑ i ∈ l.toFinset, loc i (V.T a))
         (star ((l.map fun j => place j (P.gateTable τ)).prod)) e := by
     induction l with
     | nil =>
@@ -110,24 +109,24 @@ lemma interval (hv : 0 < V.cT) (hh : 0 < h)
   rw [P.slab_word τ m]
   exact hs
 
-theorem erase (hv : 0 < V.cT) (hh : 0 < h) (hN : 0 < N)
+theorem erase (hh : 0 < h) (hN : 0 < N)
     {T : Fin N → Family α} (hb : Moments B ε)
-    (hp : Passage B M (P.noise τ hv hh) T V.T (P.gateTable τ) (P.phase τ))
+    (hp : Passage B M (P.noise τ hh) T V.T (P.gateTable τ) (P.phase τ))
     (hu : Stable B M (freshTable α (P.gateTable τ)))
     (hm : ∀ a, Commute M.U (left β (T a)+right α (P.spin a)))
     {χ : ℝ} (hχ : 0 < χ) (hcut : 0 < p) (m : ℕ) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (t : I), C * τ.value t ≤ χ/(4*N)/4 →
-      τ.value t * (generatorCost V h^2 * χ) ≤ 1 →
-      (P.s t:ℝ)^2 ≤ 2*N*Response.variance (P.gate t) →
+      τ.value t * (h^2 * χ) ≤ 1 →
+      (P.s t:ℝ)^2 ≤ 2*N*(P.gate t).variance →
       ∀ X : Mat (Cfg d m), physicalLap (generators V m) X = (χ:ℂ) • X → ∀ n : ℕ,
       normalizedHS (pack t ((advance M (P.slab τ m) ^ n) (fixed α X))) ≤
         coeffCost X * ((C+8*C/(χ/(4*N)*τ.value t^2))^p *
           ((1-χ/(4*N)*τ.value t^2/2)^n + ε.value t^p)) := by
-  obtain ⟨_,hr⟩ := P.interval τ hv hh hu m
+  obtain ⟨_,hr⟩ := P.interval τ hh hu m
   have hc := covariance_of_rotations T P.spin hp.herm P.spin_herm hr.lead.herm hm (P.slab_commute τ m)
   obtain ⟨C,hC,he⟩ := Laurent.erase hb hp hr hc (P.slab_unit τ m) χ hcut
     (by positivity : 0 < χ/(4*N))
-  exact ⟨C,hC,fun t ht hs hvar => he t ht (P.gap τ hN hv hvar hχ hs)⟩
+  exact ⟨C,hC,fun t ht hs hvar => he t ht (P.gap τ hN hvar hχ hs)⟩
 
 end Source
 end Kpz.ThermalCurrent.Laurent

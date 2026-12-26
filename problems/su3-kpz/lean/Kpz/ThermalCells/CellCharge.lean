@@ -34,7 +34,7 @@ def cellFlux (h : Two d) (q : Fin m → One d) :=
 
 namespace GibbsLimit
 
-variable (G : GibbsLimit η β) (he : η.h = toCfg h)
+variable {f : One d} (G : GibbsLimit η β f) (he : η.h = toCfg h)
     (q : Fin m → One d) (hi : Commute h (total (∑ i, q i)))
 
 def components (he : η.h = toCfg h) (q : Fin m → One d) (hi : Commute h (total (∑ i, q i))) :

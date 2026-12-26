@@ -1,4 +1,4 @@
-import Kpz.ThermalCorrected.PlaneView
+import Kpz.ThermalCorrected.StateView
 import Kpz.ThermalCorrected.PairErasure
 
 /-!
@@ -27,17 +27,17 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {q : One d}
 /-- A primitive and a residual current on a physical wave. All
 norms in the transport equation are operator norms. Sizes are
 ordinary Gibbs moments, separately at the two momenta. -/
-def SmallWave (η : Bond d) (q : One d) (β B C ε k : ℝ) (r N : ℕ) : Prop :=
-  ∃ (ι : Type) (_ : Fintype ι) (_ : DecidableEq ι) (_ : Nonempty ι) (H W : M ι)
+def SmallWave (η : Bond d) (q : One d) (β B C ε k : ℝ) (r N : ℕ) (field : Option (One d) := none) : Prop :=
+  ∃ (ι : Type) (_ : Fintype ι) (_ : DecidableEq ι) (_ : Nonempty ι) (H K W : M ι)
       (X Z : Bool → M ι),
-    View η q B r N k H W ∧
+    StateView η q B r N k H K W field ∧
     (∀ b, ‖spinDeriv H (X b) - (Z b-side W b)‖ * r ≤ C*Real.sqrt N) ∧
-    (∀ b, (gibbs H β ((X b)ᴴ * X b)).re ≤ N*(C*(r:ℝ)^(2/3+ε))^2) ∧
-    ∀ b, (gibbs H β ((Z b)ᴴ * Z b)).re ≤ N*(C*(r:ℝ)^(-1/3+ε))^2
+    (∀ b, (gibbs K β ((X b)ᴴ * X b)).re ≤ N*(C*(r:ℝ)^(2/3+ε))^2) ∧
+    ∀ b, (gibbs K β ((Z b)ᴴ * Z b)).re ≤ N*(C*(r:ℝ)^(-1/3+ε))^2
 
-def SmallWaves (η : Bond d) (q : One d) (β : ℝ) : Prop :=
+def SmallWaves (η : Bond d) (q : One d) (β : ℝ) (field : Option (One d) := none) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ (B C : ℝ) (a : ℕ), 0 < C ∧ 4 ≤ a ∧
-    ∀ᶠ r : ℕ in atTop, ∀ k : ℝ, SmallWave η q β B C ε k r (r^a)
+    ∀ᶠ r : ℕ in atTop, ∀ k : ℝ, SmallWave η q β B C ε k r (r^a) field
 
 private theorem rescale_size {T S u p χ C D : ℝ} (hp : 0 < χ) (hc : 0 < C)
     (hu : u ≤ p) (hs : 1 ≤ S) (ht : 1 ≤ T)
@@ -71,12 +71,14 @@ private theorem rescale_error {T y χ C D : ℝ} (hp : 0 < χ)
   rw [mul_comm (Real.sqrt N),← mul_assoc]
   exact mul_le_mul_of_nonneg_right ((div_le_iff₀ (by positivity)).mp hd) (by positivity)
 
-theorem SmallWaves.erasure (h : SmallWaves η q β) (G : GibbsLimit η β)
-    (hc : η.Conserves q) (hp : 0 < G.susceptibility q) (hq : qᴴ = q) :
+theorem SmallWaves.erasure_of_tracks {p : One d} {b : ℝ} {field : Option (One d)}
+    (h : SmallWaves η q β field) (G : GibbsLimit η b p)
+    (hc : η.Conserves q) (hp : 0 < G.susceptibility q)
+    (track : Tracks η q β field (G.charge q hc hp).spectrum.symm (G.susceptibility q)) :
     FiniteErasure (G.charge q hc hp).spectrum.symm := by
   intro ε hε
   obtain ⟨B,C,a,hC,ha,hb⟩ := h ε hε
-  obtain ⟨S,D,hs,hd,hv⟩ := view_signal G hc hp hq B
+  obtain ⟨S,D,hs,hd,hv⟩ := track B
   let A := C/Real.sqrt (G.susceptibility q)
   let b := fun u : ℝ => A * (S+1)^|u|
   let M := max (max D A) (max (b (2/3+ε)) (b (-1/3+ε)))
@@ -97,10 +99,10 @@ theorem SmallWaves.erasure (h : SmallWaves η q β) (G : GibbsLimit η β)
     refine (Nat.ceil_lt_add_one (by positivity : 0 ≤ S*T)).le.trans ?_
     linarith
   have hn : 0 < r^a := pow_pos (Nat.cast_pos.mp (ht₀.trans_le hl')) a
-  obtain ⟨ι,_,_,_,H,W,X,Z,hw,he,hx,hz⟩ := ht₁ k
+  obtain ⟨ι,_,_,_,H,K,W,X,Z,hw,he,hx,hz⟩ := ht₁ k
   have hi := (ht₂ hw ht₀ hl).mono ht₀ hd.le hd'
-  refine ⟨realized G hc hp k, erasure_pair (realized G hc hp k) ε hm.le hw.herm hw.herm
-    (Commute.refl _) (by positivity) hi X Z
+  refine ⟨realized G hc hp k, erasure_pair (realized G hc hp k) ε hm.le hw.physical.herm hw.herm
+    hw.stationary (by positivity) hi X Z
     (fun b => rescale_error hp ht₀ hl' ((le_max_right ..).trans (le_max_left ..))
       (norm_nonneg _) (he b)) ?_ ?_ ht₀⟩
   · intro b
@@ -110,5 +112,9 @@ theorem SmallWaves.erasure (h : SmallWaves η q β) (G : GibbsLimit η β)
     exact (div_le_div_of_nonneg_right (hz b) (by positivity)).trans
       (rescale_size hp hC le_rfl hs ht₃ hl' hr hn ((le_max_right ..).trans (le_max_right ..)))
 
-end Kpz.ThermalTransport.FiniteRow
+theorem SmallWaves.erasure (h : SmallWaves η q β) (G : GibbsLimit η β)
+    (hc : η.Conserves q) (hp : 0 < G.susceptibility q) (hq : qᴴ = q) :
+    FiniteErasure (G.charge q hc hp).spectrum.symm :=
+  h.erasure_of_tracks G hc hp (tracks_thermal G hc hp hq)
 
+end Kpz.ThermalTransport.FiniteRow

@@ -50,6 +50,23 @@ namespace Isotropic
 variable (h : Isotropic η S)
 include h
 
+theorem in_box_direction {n : ℕ} {D : Obs d (edges n+1)}
+    (hD : ∀ a, Commute D (∑ j, loc j (S a))) (β t : ℝ) (x : ℤ)
+    (hn : x.natAbs ≤ n) (v : Fin 3 → ℝ) :
+    let F (q : One d) := (gibbs D β (loc (middle n).castSucc q *
+      evo (chainH η n) t (inBox n 0 (translate x (spinDensity q))))).re
+    lengthSq v * F (S 2) = F (component S v) := by
+  dsimp only
+  obtain ⟨i,hi',hi⟩ := inBox_spin_at (component S v) x n hn
+  obtain ⟨j,hj,hj'⟩ := inBox_spin_at (S 2) x n hn
+  have hij : i = j := by
+    unfold offset at hi' hj
+    omega
+  subst j
+  rw [hi,hj']
+  exact (Complex.re_ofReal_mul _ _).symm.trans
+    (congrArg Complex.re (h.component_pair_of_commute hD (middle n).castSucc i β t v).symm)
+
 theorem component_correlation (hv : component S v ≠ 0) (β t : ℝ) (x : ℤ) :
     let A := thermalCharge η β (component S v) (h.component_conserved v) (h.component_trace v) hv
     let D := thermalCharge η β (S 2) (h.conserves 2) (h.basis_trace 2) (h.basis_nonzero hv)
@@ -63,15 +80,7 @@ theorem component_correlation (hv : component S v ≠ 0) (β t : ℝ) (x : ℤ) 
     (h.herm 2) (fun n => h.basis_zero 2 β _ _) t x
   refine tendsto_nhds_unique h₁ ((h₂.const_mul (lengthSq v)).congr' ?_)
   filter_upwards [eventually_ge_atTop x.natAbs] with n hn
-  obtain ⟨i,hi',hi⟩ := inBox_spin_at (component S v) x n hn
-  obtain ⟨j,hj,hj'⟩ := inBox_spin_at (S 2) x n hn
-  have hij : i = j := by
-    unfold offset at hi' hj
-    omega
-  subst j
-  rw [finiteSpin,finiteSpin,hi,hj']
-  exact (Complex.re_ofReal_mul _ _).symm.trans
-    (congrArg Complex.re (h.component_pair (middle n).castSucc i β t v).symm)
+  exact h.in_box_direction (fun a => η.HZ_comm_total (h.conserves a) 0 _) β t x hn v
 
 theorem component_spectrum (hv : component S v ≠ 0) (β : ℝ) :
     (thermalCharge η β (component S v) (h.component_conserved v) (h.component_trace v) hv).spectrum.symm =

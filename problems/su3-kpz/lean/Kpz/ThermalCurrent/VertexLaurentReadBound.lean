@@ -27,7 +27,6 @@ variable {β γ δ : Type} [Fintype β] [DecidableEq β]
 open Kpz.Yangian.Mixed
 open PowerSeries (coeff)
 
-open ShortRoot
 
 open Kpz.Lax Kpz.Profile.Cut Kpz.Rows.Finite
 
@@ -35,7 +34,7 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+variable {T : RowFamily V h} {u : ℝ}
     {A B D : List (Slot T α)} {i j r : Slot T α}
 
 variable [NeZero d]
@@ -57,18 +56,18 @@ def ReadBound (X : Mat (Cfg d m)) (p : ℕ) (C q : ℝ) :=
 
 open Filter
 
-lemma read_bound (T : Ladder V h) (Q : RationalSquare V)
+lemma read_bound (T : RowFamily V h)
     (hN : 0 < N)
     (hχ : 0 < χ) (hp : 0 < p) (m : ℕ) :
     ∀ᶠ u : ℝ in atTop, ∃ C q : ℝ, 0 < C ∧ 0 < q ∧ q < 1 ∧
-      ∀ W : Network T, W.square = Q → W.u = u →
+      ∀ W : Network T, W.u = u →
       ∀ X : Mat (Cfg d m), physicalLap (generators V m) X = (χ:ℂ) • X →
         W.ReadBound X p (coeffCost X * C) q := by
-  filter_upwards [erasure T Q hN hχ hp m] with u h
+  filter_upwards [erasure T hN hχ hp m] with u h
   obtain ⟨C,q,hC,hq,hq',hr⟩ := h
   refine ⟨C,q,hC,hq,hq',?_⟩
-  intro W hs hu Y hy l hl t ht e he ha hb n
-  rw [read,future_slots,hs,hu,row,hu,mul_assoc]
+  intro W hu Y hy l hl t ht e he ha hb n
+  rw [read,future_slots,hu,row,hu,mul_assoc]
   exact hr l hl t ht e he ha hb Y hy n
 
 lemma mass_map (l : List ℕ) (t : ℕ) :

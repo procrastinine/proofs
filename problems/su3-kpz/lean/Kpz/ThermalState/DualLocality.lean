@@ -32,7 +32,7 @@ theorem dualBound_pos (hq : q ≠ 0) : 0 < dualBound η β q := by
   have hd : 0 < (d:ℝ) := by exact_mod_cast NeZero.pos d
   exact mul_pos (mul_pos (mul_pos (by norm_num) hd) (norm_pos_iff.mpr hq)) hp
 
-private theorem norm_dual_expansion (F : Fin d → Fin d → Matrix (Cfg d (n+1)) (Cfg d (n+1)) ℂ)
+theorem norm_dual_expansion (F : Fin d → Fin d → Matrix (Cfg d (n+1)) (Cfg d (n+1)) ℂ)
     (C : ℝ) (hc : 0 ≤ C) (hf : ∀ a b, ‖F a b‖ ≤ C) :
     ‖(d : ℂ)⁻¹ • ∑ a, ∑ b, F a b * loc i (eu b a) * loc i qᴴ‖ ≤ (d:ℝ) * C * ‖q‖ := by
   have hterm (a b : Fin d) :
@@ -73,36 +73,43 @@ theorem norm_dual_trunc {r : ℕ} (hr : r ≤ n) :
     rw [pow_succ]
     exact le_of_eq (by ring)
 
-/-- Exponential decay follows by truncating one of the two dual spins
-and using exact annihilation of its truncation by the other. -/
-theorem dual_gram (hq : trace q = 0) (j : Fin (n+1)) :
-    ‖gibbs (η.HZ 0 (n+1)) β (dual (η.HZ 0 (n+1)) i β q * (dual (η.HZ 0 (n+1)) j β q)ᴴ)‖ ≤
-      dualBound η β q ^ 2 * (1/2) ^ (offset i j).natAbs := by
-  let H := η.HZ 0 (n+1)
-  have hH : Hᴴ = H := η.HZ_conjTranspose _ _
-  have hc := dualBound_nonneg η β q
-  have hd := norm_dual η i β q
+/-- Dual spins of a state decorrelate exponentially as soon as each of them has local approximations with an exponentially
+small error. One of the two dual spins is truncated, and the other one annihilates this truncation. -/
+theorem gram_of_local {H : Matrix (Cfg d (n+1)) (Cfg d (n+1)) ℂ} (hH : Hᴴ = H) {β : ℝ} {q : One d} (hq : trace q = 0) {C : ℝ} (hc : 0 ≤ C)
+    (hd : ∀ i, ‖dual H i β q‖ ≤ C)
+    (hl : ∀ (j : Fin (n+1)) (r : ℕ), r ≤ n → ∃ D : Matrix (Cfg d (n+1)) (Cfg d (n+1)) ℂ, (∀ i, r < (offset j i).natAbs → (siteMU i).Comm D) ∧
+      ‖dual H j β q - D‖ ≤ C * (1/2)^(r+1)) (i j : Fin (n+1)) :
+    ‖gibbs H β (dual H i β q * (dual H j β q)ᴴ)‖ ≤ C ^ 2 * (1/2) ^ (offset i j).natAbs := by
   rw [sq, mul_assoc]
   by_cases hij : i = j
   · subst j
     rw [offset, sub_self, Int.natAbs_zero, pow_zero, mul_one]
     refine (norm_gibbs_le H _ β hH).trans ((norm_mul_le _ _).trans ?_)
     rw [Matrix.l2_opNorm_conjTranspose]
-    exact mul_le_mul hd hd (norm_nonneg _) hc
+    exact mul_le_mul (hd i) (hd i) (norm_nonneg _) hc
   let r := (offset i j).natAbs - 1
   have hr : r ≤ n := by unfold r offset; omega
   have he : (offset i j).natAbs = r+1 := by unfold r offset; omega
   have hfar : r < (offset j i).natAbs := by unfold r offset; omega
-  let D := dual (nearH η j r) j β q
-  have hD : (siteMU i).Comm D := dual_away _ j β q hij (nearH_away η j hfar)
+  obtain ⟨D,hD,hD'⟩ := hl j r hr
   have hz : gibbs H β (dual H i β q * Dᴴ) = 0 :=
-    gibbs_dual_away H i β q hq (Kpz.Rows.Finite.comm_conjTranspose_of (siteMU_star i) hD)
+    gibbs_dual_away H i β q hq (Kpz.Rows.Finite.comm_conjTranspose_of (siteMU_star i) (hD i hfar))
   have hsub : gibbs H β (dual H i β q * (dual H j β q)ᴴ) =
       gibbs H β (dual H i β q * (dual H j β q - D)ᴴ) := by
     rw [conjTranspose_sub, Matrix.mul_sub, gibbs_sub, hz, sub_zero]
   rw [hsub, he]
   refine (norm_gibbs_le H _ β hH).trans ((norm_mul_le _ _).trans ?_)
   rw [Matrix.l2_opNorm_conjTranspose]
-  exact mul_le_mul hd (norm_dual_trunc η j β q hr) (norm_nonneg _) hc
+  exact mul_le_mul (hd i) hD' (norm_nonneg _) hc
+
+/-- Exponential decay of the pairing of two dual spins, uniformly in the volume. -/
+theorem dual_gram (hq : trace q = 0) (j : Fin (n+1)) :
+    ‖gibbs (η.HZ 0 (n+1)) β (dual (η.HZ 0 (n+1)) i β q * (dual (η.HZ 0 (n+1)) j β q)ᴴ)‖ ≤
+      dualBound η β q ^ 2 * (1/2) ^ (offset i j).natAbs := by
+  refine gram_of_local (η.HZ_conjTranspose _ _) hq (dualBound_nonneg η β q) (fun i => norm_dual η i β q) (fun j r hr => ?_) i j
+  refine ⟨dual (nearH η j r) j β q, fun i hi => ?_, norm_dual_trunc η j β q hr⟩
+  refine dual_away _ j β q ?_ (nearH_away η j hi)
+  rintro rfl
+  simp [offset] at hi
 
 end Kpz.ThermalState

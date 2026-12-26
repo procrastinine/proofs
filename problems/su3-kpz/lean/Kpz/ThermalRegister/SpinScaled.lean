@@ -49,52 +49,61 @@ lemma plus_square (X Y : Matrix ι ι ℂ) :
   ring
 
 lemma scaled_square (s : ℝ) (X Y : Matrix ι ι ℂ) :
-    s^5 * hn X^2 ≤ 4*(s+1) * hn Y^2 +
-      (s^2+s)*hn (((s^2:ℝ):ℂ) • X + (2:ℂ) • Y)^2 := by
+    s^5 * hn X^2 ≤ (s+1) * hn Y^2 +
+      (s^2+s)*hn (((s^2:ℝ):ℂ) • X + Y)^2 := by
   have h (U V : Matrix ι ι ℂ) :
       s*hn (U-V)^2 ≤ (s+1)*hn V^2 + (s^2+s)*hn U^2 := by
     have h₀ := sq_nonneg (hn ((s:ℂ) • U+V))
     rw [plus_square,ip_scale,hn_smul,mul_pow,Complex.norm_real,Real.norm_eq_abs,sq_abs] at h₀
     rw [sq_sub]
     linarith
-  have h₁ := h (((s^2:ℝ):ℂ) • X + (2:ℂ) • Y) ((2:ℂ) • Y)
-  rw [add_sub_cancel_right,hn_smul,hn_smul,Complex.norm_real, Real.norm_eq_abs,
-    abs_of_nonneg (sq_nonneg _),mul_pow,mul_pow,show ‖(2:ℂ)‖^2 = 4 by norm_num] at h₁
+  have h₁ := h (((s^2:ℝ):ℂ) • X + Y) Y
+  rw [add_sub_cancel_right,hn_smul,Complex.norm_real, Real.norm_eq_abs,
+    abs_of_nonneg (sq_nonneg _),mul_pow] at h₁
   linarith
 
 include hs hc hgap hr hsep hcard in
-theorem derivative_scaled (hb : IsAdjoint B) (Y : Matrix α α ℂ)
+theorem derivative_scaled (hs₀ : 0 < s) (u : ℝ) (hb : IsAdjoint B) (Y : Matrix α α ℂ)
     (hy : A.cas Y = (c:ℂ) • Y) (h₀ : 0 ≤ c) :
-    s^5 * (∑ b, hn (change (spectralGate h 0) S.V Y b)^2) ≤
-      4*(s+1) * (d*S.V.cT*hn (squareDerivative A B Y)^2) +
+    s^5 * (∑ b, hn (change (spectralGate h u) S.V Y b)^2) ≤
+      (s+1) * (d*S.V.cT*hn (angleDerivative A B s u Y)^2) +
       (s^2+s) * (derivativeCost S C L * (c*(d*hn Y^2))) := by
   rw [Finset.mul_sum]
-  apply (sum_le_sum fun b _ => scaled_square s (change (spectralGate h 0) S.V Y b)
-    (expand S (squareDerivative A B Y) b)).trans
+  apply (sum_le_sum fun b _ => scaled_square s (change (spectralGate h u) S.V Y b)
+    (expand S (angleDerivative A B s u Y) b)).trans
   rw [sum_add_distrib,← Finset.mul_sum,← Finset.mul_sum,expand_norm]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left
-    (derivative_comparison h hs hc hgap hr hsep hcard hb Y hy h₀)
+    (derivative_comparison h hs hc hgap hr hsep hcard hs₀ u hb Y hy h₀)
     (add_nonneg (sq_nonneg _) (hc.trans hs)))
 
-lemma scaled_floor {a x : ℝ} (ha : 0 ≤ a) (hx : 0 ≤ x) (hs : 0 < s) (hc : 0 ≤ C)
-    (h : a ≤ (s+C)^2*x) : (s^3-2*C*s^2)*a ≤ s^5*x := by
-  by_cases ht : 0 ≤ s^3-2*C*s^2
-  · refine (mul_le_mul_of_nonneg_left h ht).trans ?_
+lemma scaled_floor {a x u : ℝ} (ha : 0 ≤ a) (hx : 0 ≤ x) (hs : 0 < s) (hc : 0 ≤ C)
+    (h : a ≤ ((s+C)^2+4*u^2)*x) :
+    angle s u*(s^2-angle s u*(2*C*s+C^2))*a ≤ s^4*x := by
+  have hγ := angle_nonneg s u
+  obtain ⟨E,hE⟩ : ∃ E, E = angle s u*(2*C*s+C^2) := ⟨_,rfl⟩
+  have h₁ : angle s u*a ≤ (s^2+E)*x := by
+    refine (mul_le_mul_of_nonneg_left h hγ).trans_eq ?_
+    rw [hE]
+    linear_combination x*angle_mul hs u
+  rw [← hE,mul_assoc,mul_left_comm]
+  by_cases ht : 0 ≤ s^2-E
+  · refine (mul_le_mul_of_nonneg_left h₁ ht).trans ?_
     rw [← mul_assoc]
-    exact mul_le_mul_of_nonneg_right
-      (by linarith [show 0 ≤ 3*C^2*s^3+2*C^3*s^2 by positivity]) hx
-  exact (mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge ht) ha).trans (by positivity)
+    exact mul_le_mul_of_nonneg_right (by nlinarith [sq_nonneg E]) hx
+  exact (mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge ht) (mul_nonneg hγ ha)).trans (by positivity)
 
 include hc hgap in
-theorem loss_scaled {z₀ : ℂ} (hz : ∀ b, trR (moved (spectralGate h 0) S.V b) = z₀ • A.T b)
+theorem loss_scaled (u : ℝ) {z₀ : ℂ}
+    (hz : ∀ b, trR (moved (spectralGate h u) S.V b) = z₀ • A.T b)
     (ha : 0 < N*A.cT) (hs' : 0 < s) :
-    (s^3-2*C*s^2)*(2*S.𝔤.Cadj*S.V.cT) ≤ s^5 * z₀.re := by
-  have ht := spin_loss h (W:=s+C) (fun i j hj => by
+    angle s u*(s^2-angle s u*(2*C*s+C^2))*(2*S.𝔤.Cadj*S.V.cT) ≤ s^4 * z₀.re := by
+  have ht := spin_loss h u (W:=s+C) (fun i j hj => by
     linarith [(abs_le.mp (hgap hj)).2]) hz ha
   have hv := S.cV_pos
   have hg := S.𝔤.Cadj_pos
   have hx : 0 ≤ z₀.re := nonneg_of_mul_nonneg_right
-    ((by positivity : (0:ℝ) ≤ 2*S.𝔤.Cadj*S.V.cT).trans ht) (by positivity : 0 < (s+C)^2)
+    ((by positivity : (0:ℝ) ≤ 2*S.𝔤.Cadj*S.V.cT).trans ht)
+      (by positivity : 0 < (s+C)^2+4*u^2)
   exact scaled_floor (by positivity) hx hs' hc ht
 
 end Casimir

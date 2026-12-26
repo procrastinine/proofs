@@ -55,7 +55,7 @@ theorem edge_absorption (S : Setting N d) (B : Rep S.𝔤 (Fin N))
     (ho : ∀ i j, ω ⬝ᵥ μ i = ω ⬝ᵥ μ j → ω ⬝ᵥ μ i ≠ 0 → μ i = μ j)
     (hb : IsAdjoint B) (hw : B.act x*B.act x*B.act x=B.act x)
     (hω : x ⬝ᵥ x = ω ⬝ᵥ ω) :
-    ∃ t : ℝ, 0 < t ∧ ∀ᶠ n : ℕ in atTop,
+    ∃ t T : ℝ, 0 < t ∧ ∀ (n : ℕ) (u : ℝ), T ≤ (n:ℝ)*angle n u^18 →
       ∀ {m : ℕ} [NeZero m]
         {A : Rep S.𝔤 (Fin m)} {M : Type} [Fintype M] {P : PairSpectrum A S.V M}
         {root : M} {z : ℝ → M → ℂ} (h : P.Labels root z)
@@ -64,18 +64,24 @@ theorem edge_absorption (S : Setting N d) (B : Rep S.𝔤 (Fin N))
         PowerRestriction A B x n Γ δ ω ρ ρ₀ μ →
         EdgeGaps P n C L₀ →
         Nonempty (PowerDual (A:=A) Sec n Γ₀ ρ) →
-        Absorbs (A:=A) Sec (spectralGate h 0) (t*(n:ℝ)^2*Real.log (2*n)) := by
+        AbsorbsBoth (A:=A) Sec (spectralGate h u) (spectralGate h (-u))
+          (t*(n:ℝ)^2*Real.log (2*n)/angle n u^18) := by
   let D := PowerSpectrum.weightRadius ρ μ S.𝔤.Cadj
   have hs₀ := zero_lt_one.trans_le (spread_one N)
   have hv := raySize_positive G.ray
-  obtain ⟨F,hf,hF⟩ := width_range S G.ray.nonzero
+  have hD : 0 ≤ D := PowerSpectrum.weightRadius_nonneg _ _ _
+  obtain ⟨F,T₀,hf,hT₀,hF⟩ := width_range S G.ray.nonzero
     (show 0 < (spread N)^4*raySize ω ρ by positivity)
-    C (L₀*spread N) D (leviRank Γ) (orbitCost S Γ δ ω ρ ρ₀ D)
-  have hs : ∀ᶠ n : ℕ in atTop, 4 * leviRadius Γ ρ₀ ≤ (n:ℝ) :=
-    tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop _)
-  refine ⟨time F (jumpFactor S),time_positive S hf,?_⟩
-  filter_upwards [hF,hs] with n hwid hr
-  intro m _ A M _ P root z h Sec hA hR E V
+    C (L₀*spread N) D (leviRank Γ) (orbitCost S Γ δ ω ρ ρ₀ D) (leviRank_pos Γ).le
+    (orbitCost_nonneg S G.ray hD) hC hD
+  refine ⟨time F (jumpFactor S),max T₀ (4 * leviRadius Γ ρ₀),time_positive S hf,?_⟩
+  intro n u hT m _ A M _ P root z h Sec hA hR E V
+  have hn := range_positive (hT₀.trans (le_max_left _ (4 * leviRadius Γ ρ₀))) hT
+  have hγ := angle_pos hn u
+  have hγ₁ := angle_le_one (n:ℝ) u
+  have hwid := hF n _ hn.le hγ hγ₁ ((le_max_left _ _).trans hT)
+  have hr : 4 * leviRadius Γ ρ₀ ≤ (n:ℝ) := (le_max_right _ _).trans (hT.trans
+    (mul_le_of_le_one_right hn.le (pow_le_one₀ hγ.le hγ₁)))
   obtain ⟨⟨H,hH⟩,⟨R,_,⟨T⟩⟩,⟨U,_,Q,⟨W⟩⟩⟩ := hR
   obtain ⟨V⟩ := V
   obtain ⟨g,h₀,h₁,h₂⟩ := W.slopes hm ho
@@ -83,12 +89,14 @@ theorem edge_absorption (S : Setting N d) (B : Rep S.𝔤 (Fin N))
   have ht (Y : One m) (hY : degree A n x * Y = 0) : H*Y=Y :=
     T.degree_zero hω G.long hb hw G.perp hH hY
   have hc := (ray_bounds G.ray hwid.width hA).1
-  have hn : 0 < (n:ℝ) := zero_lt_one.trans_le hwid.width
   have ha := lt_of_lt_of_le (mul_pos G.ray.nonzero (sq_pos_of_pos hn)) hc
   have hg := edge_gradient T hω G.long hb hw G.perp hH P V.casimir ha
     ht hn hr (by rw [hω]; exact hc) he'
-  exact zero_hit h G hC (PowerSpectrum.weightRadius_nonneg _ _ _) hwid
-    (E.controlled hg) (Q:=Q) (g:=g) ⟨h₀,h₁,h₂⟩ hb T hω hH hw hA V.casimir he'
+  refine (real_hit h G hC hD u hwid
+    (E.controlled hg) (Q:=Q) (g:=g) ⟨h₀,h₁,h₂⟩ hb T hω hH hw hA V.casimir he').mono ?_
+  have hl : 0 ≤ Real.log (2*n) := Real.log_nonneg (by linarith [hwid.width])
+  exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (time_angle (by linarith) hγ hγ₁) (sq_nonneg _)) hl).trans_eq (by ring)
 
 end Casimir
 

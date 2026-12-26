@@ -35,14 +35,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport Kpz.Setting
@@ -73,7 +72,7 @@ def WaveEstimate (G' : GibbsLimit η b) (F : ℕ → G'.form.H →L[ℂ] G'.form
       (prodOp F ((List.range M).map (fun i => (r^((a+2)*(i+2)),r^(2*a+1)))) x)‖ ≤
       C * Real.sqrt J / (r:ℝ)^(a*(M-1))
 
-theorem wave_of_raw {H Z : ℝ} {v : One (d^m)} (W : Network T)
+theorem wave_of_raw {H Z : ℝ} {v : One (d^m)} (W : Network (T.rows Q))
     (G' : GibbsLimit η b) (hc : η.Conserves v) (hw : width c ≤ m)
     (ha : 1 ≤ a) (hM : 1 ≤ M) (hh : 0 < H) (hz : 0 < Z)
     (hr : W.RawEstimate a M ((cellMap d m 2).symm (η.jcur2 v)) Z) :

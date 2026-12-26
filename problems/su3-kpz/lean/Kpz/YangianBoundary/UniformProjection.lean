@@ -42,18 +42,27 @@ theorem slope_curvature (c : Flows) (β : ℝ) :
     field_simp
   rw [he,((R.cross (β • c) (shift c) (shift c)).const_mul (-(G.Cadj/2))).deriv,neg_mul,neg_neg]
 
+omit hv in
+theorem slope_uniform_family (p : ι → Fin N → ℝ) (hp : ∀ i, V.act (p i) ≠ 0)
+    (hK : 1 ≤ K) (hb : ∀ i, Q.CellBounds (hw i) (p i) (b i) K) :
+    TendstoUniformlyOn (fun n i => -deriv ((Q.countedRing (hw i) (b i) (p i) n).drift
+      (b i) (m*n : ℕ)) 0)
+      (fun i => G.Cadj/2 * hess (Q.moment (p i)) (b i • f i) (shift (f i)) (shift (f i)))
+      atTop Set.univ := by
+  have hu := (Q.slope_geometric hw p hK hb).uniform
+  refine Metric.tendstoUniformlyOn_iff.mpr fun ε hε => ?_
+  filter_upwards [Metric.tendstoUniformlyOn_iff.mp hu ε hε] with n hn i hi
+  have ht := hn i hi
+  rw [(Q.counted_derivative_limit (p i) (hw i) (b i)).limUnder_eq] at ht
+  rw [← Q.slope_curvature (p i) (hp i),dist_neg_neg]
+  exact ht
+
 theorem slope_uniform (hK : 1 ≤ K) (hb : ∀ i, Q.CellBounds (hw i) v (b i) K) :
     TendstoUniformlyOn (fun n i => -deriv ((Q.countedRing (hw i) (b i) v n).drift
       (b i) (m*n : ℕ)) 0)
       (fun i => G.Cadj/2 * hess (Q.moment v) (b i • f i) (shift (f i)) (shift (f i)))
       atTop Set.univ := by
-  have hu := (Q.slope_geometric v hw hK hb).uniform
-  refine Metric.tendstoUniformlyOn_iff.mpr fun ε hε => ?_
-  filter_upwards [Metric.tendstoUniformlyOn_iff.mp hu ε hε] with n hn i hi
-  have ht := hn i hi
-  rw [(Q.counted_derivative_limit v (hw i) (b i)).limUnder_eq] at ht
-  rw [← Q.slope_curvature v hv,dist_neg_neg]
-  exact ht
+  exact Q.slope_uniform_family hw (fun _ => v) (fun _ => hv) hK hb
 
 theorem ring_curvature_uniform (hK : 1 ≤ K) (hb : ∀ i, Q.CellBounds (hw i) v (b i) K) :
     TendstoUniformlyOn (fun n i =>

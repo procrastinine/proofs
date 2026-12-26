@@ -23,36 +23,61 @@ variable {d : ℕ} [NeZero d] {η : Bond d} {β : ℝ}
 def finiteTransfer (η : Bond d) (β : ℝ) (q : One d) (t : ℝ) (n : ℕ) :=
   transferVariance (chainH η n) (chainQ q n) β t
 
+/-- The same transfer in the equilibrium state with field `f`. -/
+def polarTransfer (η : Bond d) (β : ℝ) (f q : One d) (t : ℝ) (n : ℕ) :=
+  transferVariance (chainH η n) (chainQ q n) 1 t (fieldEnergy η β f (edges n))
+
+theorem polarTransfer_zero (q : One d) (t : ℝ) :
+    polarTransfer η β 0 q t = finiteTransfer η β q t := by
+  funext n
+  rw [polarTransfer,finiteTransfer,transferVariance,transferVariance,fieldEnergy_zero,gibbs_scale]
+  rfl
+
 namespace GibbsLimit
 
-variable (G : GibbsLimit η β)
+
+variable {f : One d} (G : GibbsLimit η β f)
 
 /-- Only a local current enters the time integral. Its finite-volume
 norm is uniformly controlled by the static covariance. -/
-theorem integrated_open_limit (v : Loc d) (t : ℝ) :
-    Tendsto (fun n => squareIntegral (fun u => (openPair η β n v v u).re) t) atTop
+theorem integrated_field_limit (v : Loc d) (t : ℝ) :
+    Tendsto (fun n => squareIntegral (fun u => (fieldPair η β f n v v u).re) t) atTop
       (𝓝 (squareIntegral
         (fun u => (⟪G.form.embed v,G.form.U u (G.form.embed v)⟫_ℂ).re) t)) := by
   refine squareIntegral_tendsto (B := ‖G.form.embed v‖ * ‖G.form.embed v‖ + 1)
     (fun n => ?_) (fun u => (Complex.continuous_re.tendsto _).comp
-      (G.tendsto_open_pair v v u)) ?_ t
-  · have hc : Continuous (openPair η β n v v) := continuous_iff_continuousAt.mpr
-      fun u => (covariance_deriv _ _ _ _ u).continuousAt
+      (G.tendsto_field_pair v v u)) ?_ t
+  · have hc : Continuous (fieldPair η β f n v v) := continuous_iff_continuousAt.mpr
+      fun u => (covariance_deriv _ _ _ _ _ u).continuousAt
     exact Complex.continuous_re.comp hc
-  · filter_upwards [G.eventually_open_bound v v] with n hn u
+  · filter_upwards [G.eventually_field_bound v v] with n hn u
     rw [Real.norm_eq_abs]
     exact (Complex.abs_re_le_norm _).trans (hn u)
 
-theorem finiteTransfer_limit (q : One d) (hc : η.Conserves q) (hp : 0 < G.susceptibility q)
+theorem polarTransfer_limit (q : One d) (hc : η.Conserves q) (hp : 0 < G.susceptibility q)
+    (hj : ∀ n, ThermalState.current (chainH η n) (chainQ q n) = chainJ η q n) (t : ℝ) :
+    Tendsto (polarTransfer η β f q t) atTop (𝓝 (‖(G.charge q hc hp).dynamics.transfer t‖^2)) := by
+  rw [Charge.transfer_integral]
+  apply (G.integrated_field_limit (spinCurrent η q) t).congr'
+  filter_upwards with n
+  rw [polarTransfer,transferVariance_integral_of_commute _ _ _ (chain_Hermitian _ _)
+    (G.field_herm _) (G.field_commute _),hj]
+  simp only [fieldPair,inBox_current hc]
+
+theorem integrated_open_limit (G : GibbsLimit η β) (v : Loc d) (t : ℝ) :
+    Tendsto (fun n => squareIntegral (fun u => (openPair η β n v v u).re) t) atTop
+      (𝓝 (squareIntegral
+        (fun u => (⟪G.form.embed v,G.form.U u (G.form.embed v)⟫_ℂ).re) t)) := by
+  simpa only [fieldPair_zero] using G.integrated_field_limit v t
+
+theorem finiteTransfer_limit (G : GibbsLimit η β) (q : One d) (hc : η.Conserves q) (hp : 0 < G.susceptibility q)
     (hj : ∀ n, ThermalState.current (chainH η n) (chainQ q n) = chainJ η q n) (t : ℝ) :
     Tendsto (finiteTransfer η β q t) atTop (𝓝 (‖(G.charge q hc hp).dynamics.transfer t‖^2)) := by
-  rw [Charge.transfer_integral]
-  apply (G.integrated_open_limit (spinCurrent η q) t).congr'
-  filter_upwards with n
-  rw [finiteTransfer,transferVariance_integral _ _ _ (chain_Hermitian _ _),hj]
-  simp only [openPair,inBox_current hc]
+  rw [← polarTransfer_zero]
+  exact G.polarTransfer_limit q hc hp hj t
 
 end GibbsLimit
+
 
 variable {N : ℕ} {𝔤 : LieAlg N} {V : Rep 𝔤 (Fin d)} {h : Two d}
 

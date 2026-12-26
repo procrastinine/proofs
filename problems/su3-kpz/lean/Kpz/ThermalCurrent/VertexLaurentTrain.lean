@@ -30,7 +30,6 @@ variable {β γ δ : Type} [Fintype β] [DecidableEq β]
 open Kpz.Yangian.Mixed
 open PowerSeries (coeff)
 
-open ShortRoot
 
 open Kpz.Lax Kpz.Profile.Cut Kpz.Rows.Finite
 
@@ -38,7 +37,7 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+variable {T : RowFamily V h} {u : ℝ}
     {A B D : List (Slot T α)} {i j r : Slot T α}
 
 variable [NeZero d]
@@ -105,13 +104,13 @@ lemma rows_map (f : Emb α β) (A : List (Slot T α)) (m : ℕ) :
   simp only [rows,map_list_prod,List.map_map,Function.comp_def,sweep_map]
 
 lemma future_slots (l : List ℕ) (t : ℕ) :
-    W.future t (slots T l) = crossing T W.square W.u l t := by
+    W.future t (slots T l) = crossing T W.u l t := by
   induction l with
   | nil => rfl
   | cons s l ih =>
     change W.future t ((slots T l).map (Slot.map (auxStar _ _)) ++
       [⟨s,siteStar _ _⟩] : List (Slot T (Carrier T l × T.Carrier s))) =
-        join (crossing T W.square W.u l t) (single T W.square W.u s t)
+        join (crossing T W.u l t) (single T W.u s t)
     rw [future_append,← future_map,ih]
     simp only [future,List.map_singleton,List.prod_singleton]
     rfl

@@ -91,9 +91,10 @@ def Scales.blocks (hz : m 0 = 0) (hp : ∀ i, 0 ≤ m i)
     · exact hM
     exact hb i
   exact ⟨reverseKernel (A := A) η β R Sec,
-    fun j => C.admissible (symmetric_state he hr β j), kernel_same η β Sec C.skew,
-    time, fun i => (le_add_of_nonneg_right (sum_nonneg fun j _ =>
-      mul_nonneg (killed_nonneg (state_positive η β 0) i j) (hn j))).trans (h i), hu, hM, h⟩
+    fun j => C.admissible (symmetric_state he hr β j), time, fun i => (le_add_of_nonneg_right (sum_nonneg fun j _ =>
+      mul_nonneg (killed_nonneg (state_positive η β 0) i j) (hn j))).trans (h i), hu, hM, h, by
+    rw [kernel_same η β Sec C.skew]
+    exact h⟩
 
 include he hr C
 

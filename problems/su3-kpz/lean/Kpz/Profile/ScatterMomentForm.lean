@@ -124,7 +124,7 @@ variable (R : RectangleModule ι d a s) (hS : IsDefiningSU S) (ha₁ : 1 ≤ a) 
 
 lemma row_timeInvariant (hP : S.h = swapM) (u k : ℝ) :
     timeInvariant k ((R.realGate S hS ha.le ha₁ u).Tf k) :=
-  Gate.Tf_Uf _ _ (realGate_sutherland R hS hP ha.le ha₁ u) k
+  Gate.Tf_Uf _ _ (realGate_sutherland R hS hP ha.le ha₁ u).telescopes k
 
 theorem derivativePair_row (hP : S.h = swapM) (hs : 1 ≤ s) (hh : qᴴ = q)
     (h₀ : q ≠ 0) (ht : trace q = 0) (u k : ℝ) :

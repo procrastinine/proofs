@@ -1,4 +1,4 @@
-import Kpz.LaxChain.Interface
+import Kpz.LaxChain.SpectralPair
 import Kpz.CurrentBound.Fejer
 
 /-!
@@ -115,19 +115,12 @@ namespace LFibre
 
 variable {c : LConsts} {k : ℝ} {I S : Measure ℝ} (F : LFibre c H k I S)
 
-lemma P_idem (B : Set ℝ) (hB : MeasurableSet B) : F.P B * F.P B = F.P B := by
-  rw [← F.P_inter B B hB hB, inter_self]
+/-- The spectral data of a fibre. -/
+lemma data : Fibre.GenFibreData H I S F.x F.e F.P :=
+  ⟨F.P_adj, F.P_univ, F.P_inter, F.P_union, F.I_eq, F.S_eq⟩
 
-lemma norm_P_apply_le (B : Set ℝ) (hB : MeasurableSet B) (y : H) : ‖F.P B y‖ ≤ ‖y‖ := by
-  have h1 : ⟪F.P B y, F.P B y⟫_ℂ = ⟪F.P B y, y⟫_ℂ := by
-    rw [← ContinuousLinearMap.adjoint_inner_left, F.P_adj B hB, ← ContinuousLinearMap.mul_apply,
-      F.P_idem B hB]
-  have h2 : ‖F.P B y‖ ^ 2 ≤ ‖F.P B y‖ * ‖y‖ := by
-    rw [← @inner_self_eq_norm_sq ℂ, h1]
-    exact (RCLike.re_le_norm _).trans (norm_inner_le_norm _ _)
-  rcases (norm_nonneg (F.P B y)).eq_or_lt with h | h
-  · rw [← h]; exact norm_nonneg _
-  · nlinarith
+lemma norm_P_apply_le (B : Set ℝ) (hB : MeasurableSet B) (y : H) : ‖F.P B y‖ ≤ ‖y‖ :=
+  F.data.norm_P_apply_le B hB y
 
 lemma norm_P_le (B : Set ℝ) (hB : MeasurableSet B) : ‖F.P B‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun y => by
@@ -221,15 +214,12 @@ theorem telescope (v : ℝ) (hv : 0 < v) (G : List (ℕ × ℕ)) (hG : c.LValid 
       _ = _ := by rw [cost_cons]; push_cast; ring
 
 /-- `‖x_k‖² = ι` (from `I_k(ℝ) = ι`). -/
-lemma norm_x_sq (hI : I univ = ENNReal.ofReal c.ι) : ‖F.x‖ ^ 2 = c.ι := by
-  have h := F.I_eq univ MeasurableSet.univ
-  rw [hI, F.P_univ] at h
-  simp only [ContinuousLinearMap.one_apply] at h
-  exact (ENNReal.ofReal_eq_ofReal_iff (by positivity) c.ι_pos.le).mp h.symm
+lemma norm_x_sq (hI : I univ = ENNReal.ofReal c.ι) : ‖F.x‖ ^ 2 = c.ι :=
+  F.data.norm_x_sq c.ι_pos.le hI
 
 /-- `‖x_k‖ = √ι`. -/
-lemma norm_x (hI : I univ = ENNReal.ofReal c.ι) : ‖F.x‖ = Real.sqrt c.ι := by
-  rw [← F.norm_x_sq hI, Real.sqrt_sq (norm_nonneg _)]
+lemma norm_x (hI : I univ = ENNReal.ofReal c.ι) : ‖F.x‖ = Real.sqrt c.ι :=
+  F.data.norm_x c.ι_pos.le hI
 
 /-- `I_k([-v,v]) = ‖E_v x_k‖²`. -/
 lemma I_Icc (v : ℝ) : (I (Icc (-v) v)).toReal = ‖F.E v F.x‖ ^ 2 := by

@@ -37,21 +37,32 @@ variable [Nonempty α] [NeZero d] {s q B : ℝ}
 
 /-- Uniform in the rapidity factor q. For q=1 this is precisely
 the tracial supersolution needed by the two thermal sweeps. -/
+theorem moment_hit_both {R' : Gate α d} (hr : Rotates R A S.V) (hr' : Rotates R' A S.V)
+    (hc : ∀ i X, A.cas (Sec.P i X) = (e i:ℂ) • Sec.P i X)
+    (hB : 1 ≤ B) (hs : 1 ≤ s) (hq : 0 < q) (hq' : q ≤ 1)
+    (hlarge : factor B (jumpFactor S) * B ≤ s)
+    (hsize : 1+4*(N*A.cT) ≤ B*s^2)
+    (hm : ∀ i, i ≠ 0 → MomentBound (chain (A:=A) Sec R) e s q B i)
+    (hm' : ∀ i, i ≠ 0 → MomentBound (chain (A:=A) Sec R') e s q B i) :
+    AbsorbsBoth (A:=A) Sec R R' (time B (jumpFactor S)*s^2*Real.log (2*s) / q) := by
+  have hL : 1 ≤ jumpFactor S := le_trans (by norm_num) (jumpFactor_lower S)
+  have hf := (factor_bounds hB hL).2.2
+  have hmax i : 1 + e i ≤ B*s^2 :=
+    le_trans (add_le_add le_rfl (eigen_upper hc i)) hsize
+  obtain ⟨hM,hu⟩ := time_bounds hB hL hs hq hq'
+  apply absorbs_both (D:=q/(factor B (jumpFactor S)*s^2)) (by positivity) hM hL (eigen_zero hc)
+    (eigen_nonneg hc) (fun i => hu _ (eigen_nonneg hc i) (hmax i)) (jump hr hc) (jump hr' hc)
+  · exact fun i hi => (hm i hi).decrease hB hL hs hlarge hq (eigen_nonneg hc i) (hmax i)
+  exact fun i hi => (hm' i hi).decrease hB hL hs hlarge hq (eigen_nonneg hc i) (hmax i)
+
 theorem moment_hit (hr : Rotates R A S.V)
     (hc : ∀ i X, A.cas (Sec.P i X) = (e i:ℂ) • Sec.P i X)
     (hB : 1 ≤ B) (hs : 1 ≤ s) (hq : 0 < q) (hq' : q ≤ 1)
     (hlarge : factor B (jumpFactor S) * B ≤ s)
     (hsize : 1+4*(N*A.cT) ≤ B*s^2)
     (hm : ∀ i, i ≠ 0 → MomentBound (chain (A:=A) Sec R) e s q B i) :
-    Absorbs (A:=A) Sec R (time B (jumpFactor S)*s^2*Real.log (2*s) / q) := by
-  have hL : 1 ≤ jumpFactor S := le_trans (by norm_num) (jumpFactor_lower S)
-  have hf := (factor_bounds hB hL).2.2
-  have hmax i : 1 + e i ≤ B*s^2 :=
-    le_trans (add_le_add le_rfl (eigen_upper hc i)) hsize
-  obtain ⟨hM,hu⟩ := time_bounds hB hL hs hq hq'
-  apply absorbs (D:=q/(factor B (jumpFactor S)*s^2)) (by positivity) hM hL (eigen_zero hc)
-    (eigen_nonneg hc) (fun i => hu _ (eigen_nonneg hc i) (hmax i)) (jump hr hc)
-  exact fun i hi => (hm i hi).decrease hB hL hs hlarge hq (eigen_nonneg hc i) (hmax i)
+    Absorbs (A:=A) Sec R (time B (jumpFactor S)*s^2*Real.log (2*s) / q) :=
+  (moment_hit_both hr hr hc hB hs hq hq' hlarge hsize hm hm).left
 
 def rapidity (s u : ℝ) := ((1+(u/s)^2)^2)⁻¹
 

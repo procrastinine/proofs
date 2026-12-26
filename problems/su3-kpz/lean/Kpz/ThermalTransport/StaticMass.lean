@@ -1,3 +1,4 @@
+import Kpz.ThermalState.FieldCoercive
 import Kpz.ThermalTransport.Bond
 import Kpz.ThermalTransport.Volume
 import Kpz.ThermalTransport.Realization
@@ -51,31 +52,31 @@ private theorem localized_spin (q : One d) (N : ℕ) (f : ℕ → ℂ) (n : ℕ)
 
 namespace GibbsLimit
 
-variable (G : GibbsLimit η β) (q : One d)
+variable {f : One d} (G : GibbsLimit η β f) (q : One d)
 
 /-- Coercivity for arbitrary finite coefficient sequences in the physical space. -/
-theorem spin_coercive (hq : trace q = 0) (hne : q ≠ 0) (f : ℕ → ℂ) (N : ℕ) :
-    coercivityConstant η β q * ∑ j ∈ Finset.range N, ‖f j‖^2 ≤
-      ‖∑ j ∈ Finset.range N, f j • G.form.T j (G.form.embed (spinDensity q))‖^2 := by
-  let v := ∑ j ∈ Finset.range N, f j • translate j (spinDensity q)
+theorem spin_coercive (hq : trace q = 0) (hne : q ≠ 0) (g : ℕ → ℂ) (N : ℕ) :
+    fieldCoercivity η β q f * ∑ j ∈ Finset.range N, ‖g j‖^2 ≤
+      ‖∑ j ∈ Finset.range N, g j • G.form.T j (G.form.embed (spinDensity q))‖^2 := by
+  let v := ∑ j ∈ Finset.range N, g j • translate j (spinDensity q)
   have he : G.form.embed v =
-      ∑ j ∈ Finset.range N, f j • G.form.T j (G.form.embed (spinDensity q)) := by
+      ∑ j ∈ Finset.range N, g j • G.form.T j (G.form.embed (spinDensity q)) := by
     simp only [v,map_sum,map_smul,G.form.T_embed]
   rw [← he]
-  have ht := (Complex.continuous_re.tendsto _).comp (G.converges v v 0)
+  have ht := (Complex.continuous_re.tendsto _).comp (G.limit v v 0)
   rw [← G.inner_embed,inner_self_eq_norm_sq_to_K] at ht
-  have hlim : Tendsto (fun n => (covariance (chainH η n) (inBox n 0 v) (inBox n 0 v) β).re)
+  have hlim : Tendsto (fun n => (covariance (fieldEnergy η β f (edges n)) (inBox n 0 v) (inBox n 0 v) 1).re)
       atTop (𝓝 (‖G.form.embed v‖^2)) := by
     simpa only [Function.comp_def, RCLike.ofReal_eq_complex_ofReal,← Complex.ofReal_pow,Complex.ofReal_re] using ht
   apply ge_of_tendsto hlim
   filter_upwards [eventually_ge_atTop N] with n hn
-  obtain ⟨s,g,hv,hg⟩ := localized_spin q N f n hn
-  rw [centered_pair _ _ _ _ (chain_Hermitian _ _),← hg,show inBox n 0 v = _ from hv]
-  exact coercive_centered η β q s g hq hne
+  obtain ⟨s,a,hv,ha⟩ := localized_spin q N g n hn
+  rw [centered_pair _ _ _ _ (G.field_herm _),← ha,show inBox n 0 v = _ from hv]
+  exact field_coercive η β q G.conserved G.real s a hq hne
 
 /-- The lower bound is independent of momentum. -/
 theorem spin_mass_lower (hq : trace q = 0) (hne : q ≠ 0) (k : ℝ) :
-    coercivityConstant η β q ≤ ‖(G.momentum k).embed (spinDensity q)‖^2 := by
+    fieldCoercivity η β q f ≤ ‖(G.momentum k).embed (spinDensity q)‖^2 := by
   let u := G.form.embed (spinDensity q)
   have h := G.equilibrium.wave_limit (G.embed_local (spinDensity q))
     (G.embed_local (spinDensity q)) k 0
@@ -106,7 +107,7 @@ a Lie symmetry. -/
 theorem susceptibility_positive (hq : trace q = 0) (hne : q ≠ 0) :
     0 < G.susceptibility q := by
   rw [G.susceptibility_eq_zero_mode]
-  exact (coercivityConstant_pos η β q hne).trans_le (G.spin_mass_lower q hq hne 0)
+  exact (fieldCoercivity_pos η β q f hne).trans_le (G.spin_mass_lower q hq hne 0)
 
 end GibbsLimit
 end Kpz.ThermalTransport

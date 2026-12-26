@@ -57,7 +57,7 @@ theorem InvariantForm.pair_deriv (F : InvariantForm η) (v w : Loc d) (t : ℝ) 
 
 namespace GibbsLimit
 
-variable (G : GibbsLimit η β)
+variable {f : Yangian.One d} (G : GibbsLimit η β f)
 
 theorem dynamic_cauchy (k t : ℝ) (v w : Loc d) :
     ‖G.equilibrium.phi (G.form.embed v) (G.form.embed w) k t‖ ≤

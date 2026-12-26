@@ -80,12 +80,18 @@ theorem finiteCrossing_tsum (η : Bond d) (q : One d) (β : ℝ) (n : ℕ) :
 
 variable {v : Fin N → ℝ} {C : ℝ → ℤ → ℝ} {T K ρ β : ℝ}
 
-theorem LocalEstimates.tendsto_quadrant (E : LocalEstimates V η v C T K ρ)
-    (hβ : |β| ≤ T) (p : ℕ × ℕ) :
-    Tendsto (fun n => quadrant η (V.act v) β n p) atTop (𝓝 (C β (p.1+p.2+1:ℕ):ℂ)) := by
+variable {q : One d}
+
+/-- A crossing pair at fixed distances from the cut has its bulk value
+whenever the pair estimate holds on the inner half of the interval. -/
+theorem tendsto_quadrant_of_pair (hr : 0 ≤ ρ) (hr' : ρ < 1)
+    (hpairs : ∀ n (i j : Fin (edges n+1)), innerLeft n ≤ i → i ≤ innerRight n →
+      ‖gibbs (chainH η n) β (loc i q * loc j q) - (C β (offset i j):ℂ)‖ ≤ K * ρ^n)
+    (p : ℕ × ℕ) :
+    Tendsto (fun n => quadrant η q β n p) atTop (𝓝 (C β (p.1+p.2+1:ℕ):ℂ)) := by
   have hw : Tendsto (fun n : ℕ => K * ρ^n) atTop (𝓝 0) := by
     simpa only [mul_zero] using
-      (tendsto_pow_atTop_nhds_zero_of_lt_one E.rho_nonneg E.rho_lt_one).const_mul K
+      (tendsto_pow_atTop_nhds_zero_of_lt_one hr hr').const_mul K
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hw
   filter_upwards [eventually_ge_atTop (2*p.1 + p.2 + 1)] with n hn
@@ -97,7 +103,12 @@ theorem LocalEstimates.tendsto_quadrant (E : LocalEstimates V η v C T K ρ)
     simp only [Fin.le_def, innerRight, leftSite, margin, edges]
     omega
   rw [quadrant, dite_eq_left hp, ← offset_crossing hp]
-  exact E.pair β hβ n _ _ hl hr
+  exact hpairs n _ _ hl hr
+
+theorem LocalEstimates.tendsto_quadrant (E : LocalEstimates V η v C T K ρ)
+    (hβ : |β| ≤ T) (p : ℕ × ℕ) :
+    Tendsto (fun n => quadrant η (V.act v) β n p) atTop (𝓝 (C β (p.1+p.2+1:ℕ):ℂ)) :=
+  tendsto_quadrant_of_pair E.rho_nonneg E.rho_lt_one (E.pair β hβ) p
 
 open Finset.HasAntidiagonal in
 private theorem sum_diagonals {F : ℕ → ℂ}
@@ -116,36 +127,49 @@ private theorem sum_diagonals {F : ℕ → ℂ}
     (fun _ => (hasSum_fintype _).summable)
 
 /-- For a compact temperature interval the sum is absolutely convergent. -/
-theorem LocalEstimates.summable_crossing (E : LocalEstimates V η v C T K ρ)
-    (hβ : |β| ≤ T) :
+theorem summable_crossing_of_decay (hK : 0 ≤ K) (hr : 0 ≤ ρ) (hr' : ρ < 1)
+    (hbulk : ∀ z : ℤ, |C β z| ≤ K * ρ ^ z.natAbs) :
     Summable (fun p : ℕ × ℕ => (C β (p.1+p.2+1:ℕ):ℂ)) := by
-  have hs := (summable_geometric_of_lt_one E.rho_nonneg E.rho_lt_one).norm
+  have hs := (summable_geometric_of_lt_one hr hr').norm
   refine ((summable_mul_of_summable_norm hs hs).mul_left K).of_norm_bounded fun p => ?_
   rw [Complex.norm_real, Real.norm_eq_abs, ← pow_add]
-  refine (E.majorant hβ _).trans (mul_le_mul_of_nonneg_left ?_ E.K_nonneg)
+  refine (hbulk _).trans (mul_le_mul_of_nonneg_left ?_ hK)
   rw [Int.natAbs_natCast]
-  exact pow_le_pow_of_le_one E.rho_nonneg E.rho_lt_one.le (Nat.le_succ _)
+  exact pow_le_pow_of_le_one hr hr'.le (Nat.le_succ _)
 
-theorem LocalEstimates.tsum_crossing (E : LocalEstimates V η v C T K ρ)
+theorem LocalEstimates.summable_crossing (E : LocalEstimates V η v C T K ρ)
     (hβ : |β| ≤ T) :
+    Summable (fun p : ℕ × ℕ => (C β (p.1+p.2+1:ℕ):ℂ)) :=
+  summable_crossing_of_decay E.K_nonneg E.rho_nonneg E.rho_lt_one (E.majorant hβ)
+
+theorem tsum_crossing_of_summable
+    (hs : Summable (fun p : ℕ × ℕ => (C β (p.1+p.2+1:ℕ):ℂ))) :
     (∑' p : ℕ × ℕ, (C β (p.1+p.2+1:ℕ):ℂ)) = (crossingMoment C β:ℂ) := by
-  have h := sum_diagonals (F := fun m => (C β (m+1:ℕ):ℂ)) (E.summable_crossing hβ)
+  have h := sum_diagonals (F := fun m => (C β (m+1:ℕ):ℂ)) hs
   rw [h, crossingMoment, Complex.ofReal_tsum]
   simp only [Complex.ofReal_mul, Complex.ofReal_natCast]
 
+theorem LocalEstimates.tsum_crossing (E : LocalEstimates V η v C T K ρ)
+    (hβ : |β| ≤ T) :
+    (∑' p : ℕ × ℕ, (C β (p.1+p.2+1:ℕ):ℂ)) = (crossingMoment C β:ℂ) :=
+  tsum_crossing_of_summable (E.summable_crossing hβ)
+
 /-- The extra hypothesis concerns pairs close to opposite free ends,
 which are absent from bulk convergence estimates for an interior site. -/
-theorem LocalEstimates.tendsto_finiteCrossing (E : LocalEstimates V η v C T K ρ)
-    (hβ : |β| ≤ T) {B r : ℝ} (hB : 0 ≤ B) (hr : 0 ≤ r) (hr' : r < 1)
+theorem tendsto_crossing_of_quadrant
+    (hsum : Summable (fun p : ℕ × ℕ => (C β (p.1+p.2+1:ℕ):ℂ)))
+    (hpairs : ∀ p : ℕ × ℕ,
+      Tendsto (fun n => quadrant η q β n p) atTop (𝓝 (C β (p.1+p.2+1:ℕ):ℂ)))
+    {B r : ℝ} (hB : 0 ≤ B) (hr : 0 ≤ r) (hr' : r < 1)
     (hdecay : ∀ n, ∀ i ∈ Iio (cut n), ∀ j ∈ Ici (cut n),
-      ‖gibbs (chainH η n) β (spin V v i * spin V v j)‖ ≤ B * r ^ (offset i j).natAbs) :
-    Tendsto (finiteCrossing η (V.act v) β) atTop (𝓝 (crossingMoment C β:ℂ)) := by
+      ‖gibbs (chainH η n) β (loc i q * loc j q)‖ ≤ B * r ^ (offset i j).natAbs) :
+    Tendsto (finiteCrossing η q β) atTop (𝓝 (crossingMoment C β:ℂ)) := by
   have hs := (summable_geometric_of_lt_one hr hr').norm
   have hb := (summable_mul_of_summable_norm hs hs).mul_left B
-  rw [← E.tsum_crossing hβ]
-  simp_rw [show finiteCrossing η (V.act v) β = fun n =>
-      ∑' p, quadrant η (V.act v) β n p from funext (finiteCrossing_tsum _ _ _)]
-  apply tendsto_tsum_of_dominated_convergence hb (E.tendsto_quadrant hβ)
+  rw [← tsum_crossing_of_summable hsum]
+  simp_rw [show finiteCrossing η q β = fun n =>
+      ∑' p, quadrant η q β n p from funext (finiteCrossing_tsum _ _ _)]
+  apply tendsto_tsum_of_dominated_convergence hb hpairs
   refine Eventually.of_forall fun n p => ?_
   unfold quadrant
   split_ifs with hp
@@ -160,5 +184,12 @@ theorem LocalEstimates.tendsto_finiteCrossing (E : LocalEstimates V η v C T K �
     exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hr hr'.le (Nat.le_succ _)) hB
   · rw [norm_zero]
     positivity
+
+theorem LocalEstimates.tendsto_finiteCrossing (E : LocalEstimates V η v C T K ρ)
+    (hβ : |β| ≤ T) {B r : ℝ} (hB : 0 ≤ B) (hr : 0 ≤ r) (hr' : r < 1)
+    (hdecay : ∀ n, ∀ i ∈ Iio (cut n), ∀ j ∈ Ici (cut n),
+      ‖gibbs (chainH η n) β (spin V v i * spin V v j)‖ ≤ B * r ^ (offset i j).natAbs) :
+    Tendsto (finiteCrossing η (V.act v) β) atTop (𝓝 (crossingMoment C β:ℂ)) :=
+  tendsto_crossing_of_quadrant (E.summable_crossing hβ) (E.tendsto_quadrant hβ) hB hr hr' hdecay
 
 end Kpz.ThermalState

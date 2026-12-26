@@ -37,14 +37,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport Kpz.Setting
@@ -77,28 +76,28 @@ lemma packPair_hs [Nonempty α] (X : Joint α d (m*2)) :
     normalizedHS (packPair α d m X) = normalizedHS X :=
   normalizedHS_hom _ _
 
-def Sweeps (W : Network T) (A : List (Slot T α)) (R : Gate α (d^m)) :=
+def Sweeps (W : Network (T.rows Q)) (A : List (Slot (T.rows Q) α)) (R : Gate α (d^m)) :=
   R.Ug (r:=2) = packPair α d m (W.rows (m*2) A)
 
-lemma Sweeps.single (W : Network T) (s : ℕ) :
-    W.Sweeps [bare T s] (cellGate ((T.register s).gate (W.u*s)) m) := by
+lemma Sweeps.single (W : Network (T.rows Q)) (s : ℕ) :
+    W.Sweeps [bare (T.rows Q) s] (cellGate (((T.rows Q).register s).gate (W.u*s)) m) := by
   rw [Sweeps,ug_cellGate]
   simp only [rows,List.map_singleton,List.prod_singleton]
   rfl
 
-lemma Sweeps.pow (W : Network T) (s n : ℕ) :
-    W.Sweeps (columns T s n) ((cellGate ((T.register s).gate (W.u*s)) m).pow n) := by
+lemma Sweeps.pow (W : Network (T.rows Q)) (s n : ℕ) :
+    W.Sweeps (columns (T.rows Q) s n) ((cellGate (((T.rows Q).register s).gate (W.u*s)) m).pow n) := by
   induction n with
   | zero =>
     change (Gate.unitGate (d^m)).Ug (r:=2) = packPair Unit d m (W.rows _ [])
     rw [Gate.unitGate_Ug,rows,List.map_nil,List.prod_nil,map_one]
   | succ n ih =>
-    let U := cellGate ((T.register s).gate (W.u*s)) m
-    have he : U.Ug (r:=2) = packPair _ d m (W.rows (m*2) [bare T s]) :=
+    let U := cellGate (((T.rows Q).register s).gate (W.u*s)) m
+    have he : U.Ug (r:=2) = packPair _ d m (W.rows (m*2) [bare (T.rows Q) s]) :=
       Sweeps.single W s
-    change (U.stack (U.pow n)).Ug (r:=2) = packPair (T.Carrier s × Regs (T.Carrier s) n) d m
-      (W.rows _ ((columns T s n).map (Slot.map (siteStar (T.Carrier s) _)) ++
-        [bare T s].map (Slot.map (auxStar _ _))))
+    change (U.stack (U.pow n)).Ug (r:=2) = packPair ((T.rows Q).Carrier s × Regs ((T.rows Q).Carrier s) n) d m
+      (W.rows _ ((columns (T.rows Q) s n).map (Slot.map (siteStar ((T.rows Q).Carrier s) _)) ++
+        [bare (T.rows Q) s].map (Slot.map (auxStar _ _))))
     change (U.pow n).Ug (r:=2) = _ at ih
     rw [Gate.stack_Ug,ih,he,←ThermalTransport.Auxiliary.extend_first,←ThermalTransport.Auxiliary.extend_second,packPair_lift,
       packPair_lift,rows_append,←rows_map,←rows_map,map_mul]

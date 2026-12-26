@@ -70,7 +70,8 @@ theorem Tested.controlled (h : F.Tested t r) (hw : F.Windows t L K)
 
 theorem Tested.approximation (h : F.Tested t r) (hw : F.Windows t L K)
     (hR : Ready L K b p s) (hm : m ≤ n) (hn : n-m ≤ L) :
-    ∃ U, Approximation (F.stepSeries t m n (fun _ => 1)) p s (budget L K) U := by
+    Approximation (F.stepSeries t m n (fun _ => 1)) p s (budget L K)
+      (polished (F.stepSeries t m n (fun _ => 1)) p s) := by
   have hs : 0 < s := Nat.zero_lt_one.trans hR.size
   exact approximate (h.solution hm _) (h.compact m n)
     (h.controlled hw hR hm hn fun _ => by

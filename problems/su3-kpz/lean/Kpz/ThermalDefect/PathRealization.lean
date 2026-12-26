@@ -52,7 +52,7 @@ theorem Placement.IsPath.realizes [Nonempty ι] [Nonempty (Fin d)]
     (ht : S.P r *ᵥ (fun p => R.ξ p.1 * v p.2) = (fun p => R.ξ p.1 * v p.2)) :
     P.realizes R (spectralGate S C) := by
   intro z hz
-  obtain ⟨w,he⟩ := (Channel.spectral_exchange hc hp hz).unique
+  obtain ⟨w,he⟩ := (Channel.spectral_exchange hc hp (Or.inl hz)).unique
     (h.exchange hf hv ha hr z) hz (hp.unit S (Or.inl hz))
   have heq : Restricts P.j (orderedSlots (slotGate R z)) (P.gate R z) := h.restricts R z
   have htop := top_line h₀ ht z

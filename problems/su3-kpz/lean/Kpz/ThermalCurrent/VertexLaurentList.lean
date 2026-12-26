@@ -1,5 +1,4 @@
 import Kpz.ThermalCurrent.VertexLaurentCauchy
-import Kpz.Yangian.LadderRigidity
 
 /-!
 # Lists of quadratic registers
@@ -30,7 +29,6 @@ variable {β γ δ : Type} [Fintype β] [DecidableEq β]
 open Kpz.Yangian.Mixed
 open PowerSeries (coeff)
 
-open ShortRoot
 
 
 def Slots (ι : ℕ → Type) : List ℕ → Type
@@ -58,7 +56,7 @@ instance slotsNe (ι : ℕ → Type) [∀ j, Nonempty (ι j)] :
     letI := slotsNe ι l
     inferInstanceAs (Nonempty (Slots ι l × ι s))
 
-variable (T : Ladder V h)
+variable (T : RowFamily V h)
 
 abbrev Carrier : List ℕ → Type := Slots T.Carrier
 
@@ -75,37 +73,36 @@ def rowProduct (L : ∀ s, PairM (T.Carrier s) γ) :
   | [] => 1
   | s::l => join (rowProduct L l) (L s)
 
-variable [NeZero d] (Q : RationalSquare V) (u : ℝ)
+variable [NeZero d] (u : ℝ)
 
 def single (s t : ℕ) : PairM (T.Carrier s) (T.Carrier t) :=
-  (T.interchange Q s t (u*s) (u*t)).choose
+  T.link u s t
 
 def crossing (l : List ℕ) (t : ℕ) : PairM (Carrier T l) (T.Carrier t) :=
-  rowProduct T (fun s => single T Q u s t) l
+  rowProduct T (fun s => single T u s t) l
 
-lemma crossing_nil (t : ℕ) : crossing T Q u [] t = 1 := rfl
+lemma crossing_nil (t : ℕ) : crossing T u [] t = 1 := rfl
 
 lemma crossing_cons (l : List ℕ) (s t : ℕ) :
-    crossing T Q u (s::l) t = join (crossing T Q u l t) (single T Q u s t) := rfl
+    crossing T u (s::l) t = join (crossing T u l t) (single T u s t) := rfl
 
 lemma crossing_unit (l : List ℕ) (t : ℕ) :
-    (crossing T Q u l t)ᴴ * crossing T Q u l t = 1 ∧
-    crossing T Q u l t * (crossing T Q u l t)ᴴ = 1 := by
+    (crossing T u l t)ᴴ * crossing T u l t = 1 ∧
+    crossing T u l t * (crossing T u l t)ᴴ = 1 := by
   induction l with
   | nil => simp [crossing_nil]
   | cons s l ih =>
-    obtain ⟨hm,hn,_⟩ := (T.interchange Q s t (u*s) (u*t)).choose_spec
-    exact ⟨join_unit ih.1 hm,join_unit' ih.2 hn⟩
+    exact ⟨join_unit ih.1 (T.link_left u s t),join_unit' ih.2 (T.link_right u s t)⟩
 
 lemma crossing_commute (l : List ℕ) (t : ℕ) (a : Fin N) :
-    Commute (crossing T Q u l t) (Mixed.pair (oldSpin T a l) ((T.register t).T a)) := by
+    Commute (crossing T u l t) (Mixed.pair (oldSpin T a l) ((T.register t).T a)) := by
   induction l with
   | nil => exact Commute.one_left _
   | cons s l ih =>
-    exact join_rotates ih ((T.interchange Q s t (u*s) (u*t)).choose_spec.2.2.1 a)
+    exact join_rotates ih (T.link_total u s t a)
 
 lemma crossing_formal (l : List ℕ) (hl : ∀ s ∈ l, 1 ≤ s) (ht : 1 ≤ t) (hu : 1 ≤ u) :
-    Crosses (crossing T Q u l t) (oldSeries T u (u*t) l)
+    Crosses (crossing T u l t) (oldSeries T u (u*t) l)
       (numerator (T.register t) u u⁻¹) := by
   induction l with
   | nil => exact Crosses.one _
@@ -114,7 +111,7 @@ lemma crossing_formal (l : List ℕ) (hl : ∀ s ∈ l, 1 ≤ s) (ht : 1 ≤ t) 
     have ha := ih (fun j hj => hl j (List.mem_cons_of_mem _ hj))
     exact ha.fuse (normalized_crosses (hl s (by simp)) ht
       (mul_div_cancel₀ _ hw.ne') (by field_simp : u * (t:ℝ) * u⁻¹ = t)
-      (T.interchange Q s t (u*s) (u*t)).choose_spec.2.2.2)
+      (T.link_cross u s t))
 
 end Laurent
 end Kpz.ThermalCurrent

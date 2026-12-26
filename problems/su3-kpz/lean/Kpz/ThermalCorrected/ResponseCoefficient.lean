@@ -25,11 +25,11 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {q : One d}
 
 /-- Accuracy needed for a spin of size s and rapidity s/a. Only
 the quadratic remainder is required uniformly as a tends to zero. -/
-def LinearResponse (η : Bond d) (q : One d) (β u : ℝ) : Prop :=
+def LinearResponse (η : Bond d) (q : One d) (β u : ℝ) (field : Option (One d) := none) : Prop :=
   ∃ D δ : ℝ, 0 < D ∧ 0 < δ ∧ ∀ a : ℝ, 0 < a → a ≤ δ →
     ∃ B C w : ℝ, 0 < C ∧ 0 < w ∧ ∀ᶠ s : ℕ in atTop, ∀ k : ℝ, |k| *(s:ℝ)^2 ≤ w →
-    ∃ R : SingleRow η q B k s (s^4) ((s^4)^4), R.sizeSq β ≤ (C*(s:ℝ)^2)^2 ∧
-      |(R.pair β).re - ((s:ℝ)+2)*a*u| ≤ D*s*a^2 + C*(1+|k| *(s:ℝ)^3)
+    ∃ R : SingleRow η q B k s (s^4) ((s^4)^4), R.Preserves field ∧ R.sizeSq β field ≤ (C*(s:ℝ)^2)^2 ∧
+      |(R.pair β field).re - ((s:ℝ)+2)*a*u| ≤ D*s*a^2 + C*(1+|k| *(s:ℝ)^3)
 
 private theorem slope {u a D s A C k p : ℝ} (ha : 0 < a)
     (hd : D*a ≤ |u|/4) (he : A = a* |u| /4)
@@ -47,8 +47,8 @@ private theorem slope {u a D s A C k p : ℝ} (ha : 0 < a)
   have h₀ : s*a*|u| = 4*A*s := by rw [he];ring
   linarith [mul_nonneg ha.le (abs_nonneg u)]
 
-theorem LinearResponse.large {u : ℝ} (h : LinearResponse η q β u) (hc : η.Conserves q)
-    (hu : u ≠ 0) : LargeWaves η q β := by
+theorem LinearResponse.large {field : Option (One d)} {u : ℝ} (h : LinearResponse η q β u field) (hc : η.Conserves q)
+    (hu : u ≠ 0) : LargeWaves η q β field := by
   obtain ⟨D,δ,hD,hδ,h⟩ := h
   let a := min δ (|u|/4 / D)
   have ha : 0 < a := lt_min hδ (by positivity)
@@ -62,9 +62,8 @@ theorem LinearResponse.large {u : ℝ} (h : LinearResponse η q β u) (hc : η.C
     (tendsto_natCast_atTop_atTop (R:=ℝ)).eventually (eventually_ge_atTop (C/A))]
       with s hs h₀ hh
   intro k hk
-  obtain ⟨R,hr,hp⟩ := hs k (le_min_iff.mp hk).1
-  exact R.large hc (by positivity) hC hr
+  obtain ⟨R,hv,hr,hp⟩ := hs k (le_min_iff.mp hk).1
+  exact R.large hv hc (by positivity) hC hr
     (slope ha hd rfl (by positivity) hC ((div_le_iff₀' hA).mp hh) (le_min_iff.mp hk).2 hp)
 
 end Kpz.ThermalTransport.FiniteRow
-

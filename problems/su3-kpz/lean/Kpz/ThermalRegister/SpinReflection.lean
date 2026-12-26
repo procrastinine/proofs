@@ -1,12 +1,14 @@
+import Kpz.ThermalRegister.SpinAngle
 import Kpz.ThermalRegister.SpinBlocks
 
 /-!
-# Reflection of the off-diagonal site spins
+# Rotation of the mixed gradient
 
-At zero rapidity, adjacent tensor summands have opposite phases. Every
-off-diagonal site spin changes sign under the gate. The diagonal part
-of the input mixed gradient vanishes, so the error in reflecting the
-gradient consists of commutators with the spectral projections.
+A gate multiplies each off-diagonal block of a site spin by the ratio of
+two phases. The diagonal blocks of the mixed gradient vanish, and the
+blocks which are not joined by an edge are commutators with the spectral
+projections. The rotated gradient is therefore controlled by the phases
+of the edges, at every real rapidity.
 -/
 
 noncomputable section
@@ -69,39 +71,66 @@ lemma moved_block (u : ℝ) (b : Fin N) (i j : I) :
     Matrix.mul_assoc _ (P.op _),P.op_right,smul_mul_assoc,smul_mul_assoc,mul_smul_comm,
     smul_smul]
 
-theorem reflected_site (b : Fin N) (j : I) :
-    (moved (spectralGate h 0) S.V b + siteR S.V b) * P.P j =
-      (2:ℂ) • (P.P j * siteR S.V b * P.P j) := by
-  have he (i : I) :
-      P.P i * ((moved (spectralGate h 0) S.V b + siteR S.V b) * P.P j) =
-        P.P i * ((2:ℂ) • (P.P j * siteR S.V b * P.P j)) := by
-    rw [← Matrix.mul_assoc,mul_add,add_mul,moved_block h,mul_smul_comm,
-      ← Matrix.mul_assoc,← Matrix.mul_assoc]
-    by_cases hij : i = j
-    · subst i
-      rw [P.idem,mul_comm (z 0 j),h.unit,one_smul,two_smul]
-    rw [P.orth _ _ hij,Matrix.zero_mul,Matrix.zero_mul,smul_zero]
-    by_cases hb : P.P i * siteR S.V b * P.P j = 0
-    · rw [hb,smul_zero,add_zero]
-    have ha := site_edge P i j hij b hb
-    rw [h.step ha,phase_zero (sub_ne_zero.mpr (h.gaps ha)),neg_one_mul,neg_mul,
-      mul_comm (z 0 j),h.unit,neg_one_smul,neg_add_cancel]
-  have hh := sum_congr (s₁:=univ) (s₂:=univ) rfl fun i _ => he i
-  simpa only [← Finset.sum_mul,P.complete,Matrix.one_mul] using hh
+include h in
+lemma label_ratio (u : ℝ) {i j : I} (hij : P.graph.Adj i j) :
+    z u i * star (z u j) = phase (P.x i-P.x j) u := by
+  rw [h.step hij u,mul_assoc,mul_comm (z u j),h.unit,mul_one]
 
-theorem reflected_column (Y : Matrix α α ℂ) (j : I) :
-    (rotatedGradient (spectralGate h 0) A Y + adM (Xof A) (auxHom α _ Y)) * P.P j =
-      (-2:ℂ) • (∑ b, adM (P.P j) (current A Y b) * siteR S.V b * P.P j) := by
-  have hz : P.P j * adM (Xof A) (auxHom α _ Y) * P.P j = 0 := by
-    change P.P j * adM (pairX A S.V) _ * P.P j = _
-    rw [x_block,sub_self,Complex.ofReal_zero,zero_smul]
-  rw [← current_gradient,rotatedGradient,← sum_add_distrib,Finset.sum_mul]
-  simp_rw [← Matrix.mul_add,Matrix.mul_assoc _ (_+_),reflected_site h,mul_smul_comm]
-  rw [← Finset.smul_sum]
-  simp only [ad_apply,sub_mul,sum_sub_distrib,Matrix.mul_assoc,← Finset.mul_sum]
-  rw [← current_gradient,Matrix.mul_assoc,Finset.sum_mul] at hz
-  simp only [Matrix.mul_assoc] at hz
-  rw [hz,zero_sub,neg_smul,smul_neg,neg_neg]
+/-- The error in rotating the gradient consists of commutators with the gate. -/
+def rotationTail (A : Rep S.𝔤 α) (Z : PairM α (Fin d)) (Y : Matrix α α ℂ) :=
+  ∑ b, adM (current A Y b) Z * siteR S.V b
+
+theorem rotated_split (u : ℝ) (Y : Matrix α α ℂ) :
+    rotatedGradient (spectralGate h u) A Y =
+      P.op (z u) * adM (Xof A) (auxHom α _ Y) * (P.op (z u))ᴴ +
+        rotationTail A (P.op (z u)) Y * (P.op (z u))ᴴ := by
+  rw [← current_gradient,rotatedGradient,rotationTail,Finset.mul_sum,Finset.sum_mul,
+    Finset.sum_mul,← sum_add_distrib]
+  refine sum_congr rfl fun b _ => ?_
+  rw [moved,spectral_push,ad_apply]
+  simp only [Matrix.sub_mul,Matrix.mul_assoc]
+  abel
+
+/-- Blocks which are not joined by an edge see the gradient only through commutators
+with the spectral projections. -/
+lemma gradient_block (P : PairSpectrum A S.V I) (Y : Matrix α α ℂ) {i j : I} (hij : i ≠ j)
+    (he : ¬P.graph.Adj i j) :
+    P.P i * adM (Xof A) (auxHom α _ Y) * P.P j =
+      (∑ b, adM (P.P i) (current A Y b) * siteR S.V b) * P.P j := by
+  rw [← current_gradient,Finset.mul_sum,Finset.sum_mul,Finset.sum_mul]
+  refine sum_congr rfl fun b _ => ?_
+  have hz : P.P i * siteR S.V b * P.P j = 0 := by
+    by_contra hb
+    exact he (site_edge P i j hij b hb)
+  rw [ad_apply,Matrix.sub_mul,Matrix.sub_mul,Matrix.mul_assoc (current A Y b),
+    Matrix.mul_assoc (current A Y b),hz,Matrix.mul_zero,sub_zero]
+  simp only [Matrix.mul_assoc]
+
+lemma gradient_diagonal (P : PairSpectrum A S.V I) (Y : Matrix α α ℂ) (j : I) :
+    P.P j * adM (Xof A) (auxHom α _ Y) * P.P j = 0 := by
+  change P.P j * adM (pairX A S.V) _ * P.P j = _
+  rw [x_block,sub_self,Complex.ofReal_zero,zero_smul]
+
+lemma ip_double_blocks (P : PairSpectrum A S.V I) (F G : PairM α (Fin d)) :
+    ip F G = ∑ i, ∑ j, ip (P.P i * F * P.P j) (P.P i * G * P.P j) := by
+  have hb (i j : I) : ip (P.P i * F * P.P j) (P.P i * G * P.P j) = ip F (P.P i * G * P.P j) := by
+    rw [ip_right,P.herm,Matrix.mul_assoc _ (P.P j),P.idem,ip_left,P.herm,← Matrix.mul_assoc,
+      ← Matrix.mul_assoc,P.idem]
+  simp_rw [hb,← ip_sum']
+  simp only [← Finset.mul_sum,← Finset.sum_mul,P.complete,Matrix.mul_one,Matrix.one_mul]
+
+/-- The rotated gradient is diagonal in the spectral blocks. -/
+theorem rotated_diagonal (P : PairSpectrum A S.V I) (w : I → ℂ) (G : PairM α (Fin d)) :
+    ip (P.op w * G * (P.op w)ᴴ) G =
+      ∑ i, ∑ j, (w i * star (w j)).re * hn (P.P i * G * P.P j)^2 := by
+  rw [ip_double_blocks P]
+  refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+  have hb : P.P i * (P.op w * G * (P.op w)ᴴ) * P.P j =
+      (w i * star (w j)) • (P.P i * G * P.P j) := by
+    rw [P.op_star,← Matrix.mul_assoc,← Matrix.mul_assoc,P.op_left,
+      Matrix.mul_assoc _ (P.op _),P.op_right,smul_mul_assoc,smul_mul_assoc,mul_smul_comm,
+      smul_smul]
+  rw [hb,ip_comm,ip_complex]
 
 end Casimir
 

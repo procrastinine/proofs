@@ -70,17 +70,15 @@ theorem Supported.op_norm (hv : Supported v r) (n m : ℕ) (h : r + m ≤ n+1) :
 /-- The number of two-sided buffer steps available between two supports. -/
 def steps (m r s : ℕ) := (m - (r+s+2))/2
 
-theorem finite_covariance_bound (B : Buffer M) (hβ : correctionBound η (β/2) ≤ M)
+theorem finite_covariance_bound {f : Yangian.One d} (hf : η.Conserves f) (hh : fᴴ = f) (B : Buffer M) (hβ : correctionBound η (β/2) ≤ M)
     (hv : Supported v r) (hw : Supported w s) (m n : ℕ) (hn : r+s+m ≤ n) :
-    ‖covariance (chainH η n) (inBox n 0 v) (inBox n 0 (translate m w)) β‖ *
+    ‖covariance (fieldEnergy η β f (edges n)) (inBox n 0 v) (inBox n 0 (translate m w)) 1‖ *
         B.q^(steps m r s) ≤
       B.coeff * ((d:ℝ)^(2*r+1) * ‖v‖) * ((d:ℝ)^(2*s+1) * ‖w‖) := by
-  have h := finite_decay η (Finset.univ : Finset (Fin (edges n))) B hβ
+  have h := polarized_decay η (Finset.univ : Finset (Fin (edges n))) hf hh B hβ
     (hv.before n).adjoint (hw.after n m (by omega)) (by unfold edges; omega)
     (t := steps m r s) (by unfold steps; omega)
-  have he : bondEnergy η (Finset.univ : Finset (Fin (edges n))) = chainH η n := by
-    rw [bondEnergy,chainH,Yangian.HZ_bonds]
-  rw [he,Matrix.l2_opNorm_conjTranspose] at h
+  rw [← fieldEnergy_all,Matrix.l2_opNorm_conjTranspose] at h
   have h₁ : ‖inBox n 0 v‖ ≤ (d:ℝ)^(2*r+1) * ‖v‖ := by
     simpa using hv.op_norm n 0 (by omega)
   have h₂ : ‖inBox n 0 (translate m w)‖ ≤ (d:ℝ)^(2*s+1) * ‖w‖ := by

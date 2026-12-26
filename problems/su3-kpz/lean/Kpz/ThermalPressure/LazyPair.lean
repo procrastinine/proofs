@@ -50,11 +50,13 @@ lemma WeakCut.sub (hx : WeakCut G x U C) (hy : WeakCut G y U C)
   exact ((hx.weak hL hm).sub (hy.weak hL hm)).bigger (by positivity)
     (by linarith) hf (by linarith)
 
-def allowance (C L : ℝ) := C*(1+log L)
-def budget (C L : ℝ) := (32+Real.exp 2)*C^2*(1+log L)^3
+/-- The allowed size of an increment of the rows. -/
+def allowance (C L : ℝ) := C*(1+log L)^2
+/-- The price of the cutoff that follows from this size. -/
+def budget (C L : ℝ) := (32+Real.exp 2)*C^2*(1+log L)^5
 
 lemma allowance_large (hC : 1 ≤ C) (hL : 1 ≤ L) : 1 ≤ allowance C L :=
-  one_le_mul_of_one_le_of_one_le hC (by linarith [Real.log_nonneg hL])
+  one_le_mul_of_one_le_of_one_le hC (one_le_pow₀ (by linarith [Real.log_nonneg hL]))
 
 lemma budget_large (C : ℝ) (hL : 1 ≤ L) :
     allowance C L^2 * Real.exp 2 ≤ budget C L ∧
@@ -64,9 +66,9 @@ lemma budget_large (C : ℝ) (hL : 1 ≤ L) :
   unfold allowance budget
   constructor
   · calc
-      _ = Real.exp 2*C^2*(1+log L)^2 := by ring
+      _ = Real.exp 2*C^2*(1+log L)^4 := by ring
       _ ≤ _ := by gcongr <;> linarith
-  · linarith only [show 0 ≤ Real.exp 2*C^2*(1+log L)^3 by positivity]
+  · linarith only [show 0 ≤ Real.exp 2*C^2*(1+log L)^5 by positivity]
 
 lemma WeakCut.scaled (hx : WeakCut G x U C) (hC : 1 ≤ C)
     (hU : 1 ≤ U) (hP : 1 ≤ P) (hL : 1 ≤ L) (hM : C*U ≤ L)
@@ -76,8 +78,11 @@ lemma WeakCut.scaled (hx : WeakCut G x U C) (hC : 1 ≤ C)
   have hc : 0 < C := lt_of_lt_of_le zero_lt_one hC
   have hu : 0 < U := lt_of_lt_of_le zero_lt_one hU
   obtain ⟨h₁,h₂⟩ := budget_large C hL
+  have hl : 1 ≤ 1+log L := by linarith [Real.log_nonneg hL]
   exact ((hx.weak hL hM).smul a).decays ((leftSpace G).smul_mem _ hx.left)
-    (one_le_mul_of_one_le_of_one_le hh hU) hU le_rfl (by positivity) ha hL hP hh hn h₁ h₂
+    (one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hC hl) hU) hU
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (le_self_pow₀ hl two_ne_zero) hc.le) hu.le)
+    (by positivity) ha hL hP hh hn h₁ h₂
 
 lemma WeakCut.decays (hx : WeakCut G x U C) (hC : 1 ≤ C)
     (hU : 1 ≤ U) (hP : 1 ≤ P) (hL : 1 ≤ L) (hM : C*U ≤ L)

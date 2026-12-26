@@ -48,13 +48,14 @@ theorem gibbs_sum_left (hL : Lᴴ = L) (hR : Rᴴ = R) (hl : Before p L)
     ntr_separate ((hl.boltzmann _).mul ha) (hr.boltzmann _),
     ntr_separate (hl.boltzmann _) (hr.boltzmann _), mul_div_mul_right _ _ (ntr_weight_ne hR β)]
 
-variable (η : Bond d) (S : Finset (Fin n)) (B : Buffer M) (hβ : correctionBound η β ≤ M)
-  {A : Obs d (n+1)}
+variable (η : Bond d) (S : Finset (Fin n)) {f : One d} (hf : η.Conserves f) (hh : fᴴ = f)
+  (B : Buffer M) (hβ : correctionBound η β ≤ M) {A : Obs d (n+1)}
 
-include hβ
+section Field
+include hf hh hβ
 
-theorem restriction_left (ha : After b A) (hb : b ≤ n+1) (hg : k + 3*t + 2 ≤ b) :
-    ‖gibbs (bondEnergy η (fromSite S k)) β A - gibbs (bondEnergy η S) β A‖ *
+theorem field_left (ha : After b A) (hb : b ≤ n+1) (hg : k + 3*t + 2 ≤ b) :
+    ‖gibbs (polarized η (fromSite S k) β f k (n+1)) 1 A - gibbs (polarized η S β f 0 (n+1)) 1 A‖ *
       B.q^t ≤ B.change * ‖A‖ := by
   have hc := B.change_pos
   by_cases hz : k = 0
@@ -62,15 +63,25 @@ theorem restriction_left (ha : After b A) (hb : b ≤ n+1) (hg : k + 3*t + 2 ≤
     positivity
   let j : Fin n := ⟨k-1, by omega⟩
   have hj : j.succ.val = k := by simp only [j, Fin.val_succ]; omega
-  have he := cut_partition η S (by omega : 0 < k) j hj
+  have he := polarized_split η S β f (by omega : 0 < k) (by omega) j hj
   rw [fromSite_zero] at he
-  have h := change_left η S B hβ j ha hb (by omega : j.succ.val + 3*t + 2 ≤ b)
-  rwa [he, gibbs_sum_right (bondEnergy_herm _ _) (bondEnergy_herm _ _)
-    (untilSite_before _ _ _ _) (fromSite_after _ _ _) (ha.weaken (by omega))] at h
+  have h := change_left η S hf hh B hβ j ha hb (by omega : j.succ.val + 3*t + 2 ≤ b)
+  rwa [he, gibbs_sum_right (polarized_herm _ _ _ hh _ _) (polarized_herm _ _ _ hh _ _)
+    (polarized_before _ _ _ _ _ _) (polarized_after _ _ _ _ _) (ha.weaken (by omega))] at h
 
-theorem restriction_right (ha : Before a A) (hk : k < p) (hp : p ≤ n+1)
-    (hg : a + 3*t + 1 ≤ p) :
-    ‖gibbs (bondEnergy η (untilSite S k p)) β A - gibbs (bondEnergy η (fromSite S k)) β A‖ *
+omit hf hβ in
+/-- Sites to the left of all bonds and of the observable do not matter. -/
+theorem field_outside (T : Finset (Fin n)) (ht : After k (bondEnergy η T)) (ha : After k A) (hk : k ≤ n+1) :
+    gibbs (polarized η T β f 0 (n+1)) 1 A = gibbs (polarized η T β f k (n+1)) 1 A := by
+  have he : polarized η T β f 0 (n+1) = -fieldSites f n 0 k + polarized η T β f k (n+1) := by
+    rw [polarized, polarized, fieldSites_add f (Nat.zero_le k) hk]
+    abel
+  rw [he]
+  exact gibbs_sum_right (by rw [conjTranspose_neg, fieldSites_herm hh]) (polarized_herm _ _ _ hh _ _)
+    (by simpa only [neg_one_smul] using (fieldSites_before f n 0 k).smul (-1)) ((ht.real β).sub (fieldSites_after f n k (n+1))) ha 1
+
+theorem field_right (ha : After k A) (ha' : Before a A) (hk : k < p) (hp : p ≤ n+1) (hg : a + 3*t + 1 ≤ p) :
+    ‖gibbs (polarized η (untilSite S k p) β f k p) 1 A - gibbs (polarized η (fromSite S k) β f k (n+1)) 1 A‖ *
       B.q^t ≤ B.change * ‖A‖ := by
   have hc := B.change_pos
   by_cases hz : p = n+1
@@ -78,23 +89,43 @@ theorem restriction_right (ha : Before a A) (hk : k < p) (hp : p ≤ n+1)
       ext i
       simp only [untilSite, mem_filter, and_iff_left_iff_imp]
       omega
-    rw [he, sub_self, norm_zero, zero_mul]
+    rw [he, hz, sub_self, norm_zero, zero_mul]
     positivity
   let j : Fin n := ⟨p-1, by omega⟩
   have hj : j.succ.val = p := by simp only [j, Fin.val_succ]; omega
-  have h := change_right η (fromSite S k) B hβ j ha (by omega : a + 3*t + 1 ≤ j.succ.val)
-  rwa [cut_partition η S hk j hj, gibbs_sum_left (bondEnergy_herm _ _) (bondEnergy_herm _ _)
-    (untilSite_before _ _ _ _) (fromSite_after _ _ _) (ha.weaken (by omega))] at h
+  have h := change_right η (fromSite S k) hf hh B hβ j ha' (by omega : a + 3*t + 1 ≤ j.succ.val)
+  have h₁ := (untilSite_after η S k p).add ((fromSite_after η S p).weaken hk.le)
+  rw [← cut_partition η S hk j hj] at h₁
+  rwa [field_outside η hh _ (fromSite_after η S k) ha (by omega), field_outside η hh _ h₁ ha (by omega),
+    polarized_split η S β f hk hp j hj, gibbs_sum_left (polarized_herm _ _ _ hh _ _) (polarized_herm _ _ _ hh _ _)
+    (polarized_before _ _ _ _ _ _) (polarized_after _ _ _ _ _) (ha'.weaken (by omega))] at h
+
+theorem field_interval (ha : After b A) (ha' : Before a A) (hk : k < p) (hp : p ≤ n+1)
+    (hb : b ≤ n+1) (hl : k + 3*t + 2 ≤ b) (hr : a + 3*t + 1 ≤ p) :
+    ‖gibbs (polarized η (untilSite S k p) β f k p) 1 A - gibbs (polarized η S β f 0 (n+1)) 1 A‖ *
+      B.q^t ≤ 2 * B.change * ‖A‖ := by
+  have h₁ := field_left η S hf hh B hβ ha hb hl
+  have h₂ := field_right η S hf hh B hβ (ha.weaken (by omega)) ha' hk hp hr
+  refine (mul_le_mul_of_nonneg_right (norm_sub_le_norm_sub_add_norm_sub _
+    (gibbs (polarized η (fromSite S k) β f k (n+1)) 1 A) _) (pow_nonneg B.qpos.le _)).trans ?_
+  rw [add_mul]
+  exact (add_le_add h₂ h₁).trans_eq (by ring)
+
+end Field
+
+include hβ
+
+theorem restriction_right (ha : Before a A) (hp₀ : 0 < p) (hp : p ≤ n+1) (hg : a + 3*t + 1 ≤ p) :
+    ‖gibbs (bondEnergy η (untilSite S 0 p)) β A - gibbs (bondEnergy η S) β A‖ *
+      B.q^t ≤ B.change * ‖A‖ := by
+  have h := field_right η S (conserves_zero η) conjTranspose_zero B hβ (k := 0) (fun _ hj => absurd hj (Nat.not_lt_zero _)) ha hp₀ hp hg
+  rwa [polarized_zero, polarized_zero, gibbs_scale, gibbs_scale, fromSite_zero] at h
 
 theorem restriction (ha : After b A) (ha' : Before a A) (hk : k < p) (hp : p ≤ n+1)
     (hb : b ≤ n+1) (hl : k + 3*t + 2 ≤ b) (hr : a + 3*t + 1 ≤ p) :
     ‖gibbs (bondEnergy η (untilSite S k p)) β A - gibbs (bondEnergy η S) β A‖ *
       B.q^t ≤ 2 * B.change * ‖A‖ := by
-  have h₁ := restriction_left η S B hβ ha hb hl
-  have h₂ := restriction_right η S B hβ ha' hk hp hr
-  refine (mul_le_mul_of_nonneg_right (norm_sub_le_norm_sub_add_norm_sub _
-    (gibbs (bondEnergy η (fromSite S k)) β A) _) (pow_nonneg B.qpos.le _)).trans ?_
-  rw [add_mul]
-  exact (add_le_add h₂ h₁).trans_eq (by ring)
+  have h := field_interval η S (conserves_zero η) conjTranspose_zero B hβ ha ha' hk hp hb hl hr
+  rwa [polarized_zero, polarized_zero, gibbs_scale, gibbs_scale] at h
 
 end Kpz.ThermalState

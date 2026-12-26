@@ -34,14 +34,13 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
-    {A B D : List (Slot T α)} {i j r : Slot T α}
+variable [NeZero d] {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+    {A B D : List (Slot (T.rows Q) α)} {i j r : Slot (T.rows Q) α}
 
-variable [NeZero d]
 
 namespace Network
 
-variable {W : Network T}
+variable {W : Network (T.rows Q)}
 
 open Dressing Kpz.Yangian.Cells Kpz.Yangian.Periodic Kpz.Yangian.Cells.Displacement
 open Kpz.ThermalHierarchy Kpz.ThermalTransport Kpz.Setting
@@ -59,24 +58,24 @@ variable {a M i r J : ℕ} {b w : ℝ}
 
 /-- A common realization in which to compare the physical product, the
 tracial sweep and the centered approximation at a given depth. -/
-def Realization (W : Network T) (G' : GibbsLimit η b) (F : ℕ → G'.form.H →L[ℂ] G'.form.H)
+def Realization (W : Network (T.rows Q)) (G' : GibbsLimit η b) (F : ℕ → G'.form.H →L[ℂ] G'.form.H)
     (x : G'.form.H) (Y : Mat (Cfg d (m*2))) (c : Flows) (B' : Budget η b)
     (a M i r : ℕ) (w : ℝ) (J : ℕ) : Prop :=
   ∃ (α : Type) (_ : Fintype α) (_ : DecidableEq α) (_ : Nonempty α)
-    (R : Gate α (d^m)) (U : Train η R) (L : List (List (Slot T α)))
+    (R : Gate α (d^m)) (U : Train η R) (L : List (List (Slot (T.rows Q) α)))
     (X : CutSeries α (d^m)),
     W.Coherent L.flatten c U ∧ Ranked a M i r L ∧ U.B ≤ B'.spent i r ∧
     U.Image G' X (rawCut R (W.raw Y L)) (prodOp F (suffix a M i r) x) r (B'.dual r) ∧
     U.Corrected b X r w J (size B'.top a M i r) (B'.dual r) (B'.amount a M i r)
 
-def SmallGate (W : Network T) (G' : GibbsLimit η b) (F : ℕ → G'.form.H →L[ℂ] G'.form.H)
+def SmallGate (W : Network (T.rows Q)) (G' : GibbsLimit η b) (F : ℕ → G'.form.H →L[ℂ] G'.form.H)
     (c : Flows) (H : ℝ) (s : ℕ) : Prop :=
-  ∃ U₀ : Train η (W.single s m), W.Coherent [bare T s] c U₀ ∧
+  ∃ U₀ : Train η (W.single s m), W.Coherent [bare (T.rows Q) s] c U₀ ∧
     U₀.B ≤ H/s ∧ EntryControl (W.single s m) (H/s) ∧ U₀.Compresses G' (F s)
 
-def RawAt (W : Network T) (a M r : ℕ) (Y : Mat (Cfg d m)) (H : ℝ) :=
+def RawAt (W : Network (T.rows Q)) (a M r : ℕ) (Y : Mat (Cfg d m)) (H : ℝ) :=
   ∀ {α : Type} [Fintype α] [DecidableEq α] [Nonempty α]
-    (L : List (List (Slot T α))), Schedule (spacing a r) (copies a r) L →
+    (L : List (List (Slot (T.rows Q) α))), Schedule (spacing a r) (copies a r) L →
       L.length ≤ M → normalizedHS (W.raw Y L) ≤ H / (r:ℝ)^(a*L.length)
 
 lemma Realization.step (h : W.Realization G' F x Y c B' a M i r w J)
@@ -99,7 +98,7 @@ lemma Realization.step (h : W.Realization G' F x Y c B' a M i r w J)
     hp (copies_pos a hR.radius)
   have hh' := hU.addColumns h₀ K
   have hL' := hL.prepend hR.radius hi rfl rfl hh'.split
-  refine ⟨α × Regs (T.Carrier s) K,inferInstance,inferInstance,inferInstance,_,
+  refine ⟨α × Regs ((T.rows Q).Carrier s) K,inferInstance,inferInstance,inferInstance,_,
     U.combine (U₀.stackTrain K),addColumns L s K,X',hh',hL',hg,?_,?_⟩
   · rw [raw_addColumns,suffix_step a r hi,prodOp]
     exact hp'

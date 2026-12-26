@@ -66,12 +66,13 @@ private lemma offset_mean (M : Beam d) (a : ℝ → ℂ) (ha : ContDiff ℝ ∞ 
     rw [ntr_add,ntr_smul,ntr_one,mul_one]
   exact calcMean (M.F t) (a t)
 
-omit [NeZero d] in
-theorem spectrum.beam (h : D.spectrum T) (i : RowIndex k) (u : ℝ) :
-    Beam.TraceDecomposition ((D.rows i).edge u) (D.verticalBeam i u) (D.horizontalBeam i u)
-      (Fusion.base i) := by
-  refine TraceSplit.logarithmic (u:=u) (TraceSplit.displaced (D.decomposition i) u) ?_
-  intro t ht
+omit [NeZero d] [NeZero k] in
+/-- Away from the origin of the slots, the three products of gates have the same logarithmic
+rate, with the entering terms of the edge pair and of its two parts. -/
+theorem spectrum.rates (h : D.spectrum T) (i : RowIndex k) (u : ℝ) {t : ℝ} (ht : t ≠ u) :
+    ∃ a, HasRateAt (displaced (D.same i) u) ((D.rows i).edge u).F a t ∧
+      HasRateAt (displaced (D.verticalPair i) u) (D.verticalBeam i u).F a t ∧
+      HasRateAt (displaced (D.horizontalPair i) u) (D.horizontalBeam i u).F a t := by
   have hz : ((u:ℂ)-t).re ≠ 0 := by simpa using (sub_ne_zero.mpr (Ne.symm ht))
   refine ⟨logs site (i.1.val+1) (i.2+2) (u-t) + logs site (i.1.val+1) i.2 (u-t), ?_,?_,?_⟩
   · have he := h.same_log i hz
@@ -85,6 +86,13 @@ theorem spectrum.beam (h : D.spectrum T) (i : RowIndex k) (u : ℝ) :
     rw [scalar_difference _ _ _ _ hz]
     rfl
   · exact fixed (h.horizontal_log i hz) rfl
+
+omit [NeZero d] in
+theorem spectrum.beam (h : D.spectrum T) (i : RowIndex k) (u : ℝ) :
+    Beam.TraceDecomposition ((D.rows i).edge u) (D.verticalBeam i u) (D.horizontalBeam i u)
+      (Fusion.base i) :=
+  TraceSplit.logarithmic (u:=u) (TraceSplit.displaced (D.decomposition i) u)
+    fun _ ht => h.rates i u ht
 
 omit [NeZero k] in
 lemma spectrum.product_mean (h : D.spectrum T) (a s c r : ℕ) (u t : ℝ) :

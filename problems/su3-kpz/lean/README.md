@@ -20,7 +20,7 @@ For each numbered statement [formalization.yaml](formalization.yaml) gives its s
 
 For the permutation Hamiltonian at infinite temperature, the proof of `pl:thm:profile` starts from the swap bond with no extra phase or localization hypotheses. Some intermediate estimates on rectangular rows use additional logarithms. The current bounds have no logarithmic losses and the curvature estimate has the explicit constants of `pl:eq:positive`. The same frequency law determines all moments below order $4/3$. Lean also proves the expansion with its finite part at $4/3$, the leading term above $4/3$ and the tests of `pf:cor:constraint`.
 
-For every $d\ge2$, the [joint law of two block measurements](Kpz/ModeExclusion/BulkOutcomes.lean) in the tracial permutation chain gives a [positive fourth-cumulant bound](Kpz/ModeExclusion/ExchangeExclusion.lean). For any countable sum of independent modes satisfying the comparison hypotheses, [weak convergence fails](Kpz/ModeExclusion/BulkExclusion.lean) at some fixed lag and displacement. The [statement guide](STATEMENT.md#testing-the-full-field) describes the measurements and the assumptions on the stationary processes.
+For every $d\ge2$, two block measurements in the tracial permutation chain distinguish exchange from any square-summable combination of independent stationary KPZ slopes. The [difference of the readings](Kpz/Fluctuation/BlockLaw.lean) converges in law to a difference of charges in the limiting field. A [positive fourth-cumulant bound](Kpz/Fluctuation/FieldExclusion.lean) rules out the proposed sum even with an additional independent Gaussian field. The [statement guide](STATEMENT.md#testing-the-full-field) describes the measurements and the external inputs on the KPZ process.
 
 For every fixed $d\ge10^{250}$, [`exchange_not_kpz`](Kpz/Headline/TraceStationary.lean) rules out every positive dilation of the stationary KPZ height defined by the Painlevé II formula. In [CheckStationary.lean](CheckStationary.lean) you can read the comparison as a pair of sums of finite spin correlations. The sum of the absolute errors exceeds $0.0001465$ on all sufficiently late open chains of radius at least $128$ times the physical time. The fitted width may depend on both time and radius. The [statement guide](STATEMENT.md#distinguishing-the-stationary-kpz-curve) gives the observable and the exact quantifiers.
 
@@ -48,7 +48,9 @@ For a finite combination of flows from a regular rational square, Lean construct
 
 The [finite-range criterion](Kpz/YangianRange/InteractionClassification.lean) starts from an arbitrary centered Hermitian interaction. One passing spin direction determines a unique uniform field commuting with that spin. Any remaining interaction is a combination of local rational charges, and in this case [the original spin necessarily admits a rational square](Kpz/YangianRange/Original.lean). Lean proves [which sites qualify](Kpz/Yangian/NumberedSites.lean) and [how fast the commutator grows](Kpz/YangianRange/OrderedQuadratic.lean) in a direction that fails the test.
 
-For the limiting spin field, the time evolution on white noise and the lower tail bound for the one-bond measurement are proved in the manuscript. The formal version of `cor:no-BR` uses the two bounds in `lem:BR-tails` as hypotheses.
+The Hubbard interaction requires a [local correction to the conserved spin pairs](Kpz/Hubbard/PhysicalCharge.lean). For every nonzero interaction, the [spin current has positive overlap](Kpz/Hubbard/SpinResponse.lean) with this corrected charge at every finite inverse temperature. This gives [the exponent $3/2$](Kpz/Hubbard/FieldTransport.lean) for spin at zero magnetic field and, after a particle-hole transformation, for charge at half filling. Both results allow the field parameter in the Gibbs weight to vary independently of the inverse temperature, including at infinite temperature. The [limits of the free intervals](Kpz/Hubbard/FreeLimits.lean) identify the spin correlation and the variance transferred across the cut with the quantities in the transport laws.
+
+At the product trace, the [initial Gaussian field](Kpz/Fluctuation/GaussianLaw.lean) determines the [time evolution](Kpz/Fluctuation/RandomAction.lean). Although the field at any one time is Gaussian, [some two-time differences](Kpz/Fluctuation/NonGaussian.lean) are non-Gaussian. The manuscript also gives a lower tail bound for the transfer through a single bond. The formal version of `cor:no-BR` uses the two bounds in `lem:BR-tails` as hypotheses.
 
 For the analytical inputs to the transport proof, the library constructs dynamics on a Hilbert space from the exponential series on local operators and treats the unitary groups of its translation fibres. In [Kpz/Inputs](Kpz/Inputs) the representation-theoretic inputs used for symmetric powers are proved in the form of identities for Casimir operators. The proofs of the spectral results use Bochner's theorem for finite measures from [TauCeti](https://github.com/TauCetiProject/TauCeti) and the Stone reconstruction from [Physlib](https://github.com/leanprover/physlib). TauCeti also supplies the highest-weight theory used to prove the mixture structure of the transferred charge.
 
@@ -90,10 +92,23 @@ There is a separate way of checking the reference integrals directly from the di
 
 | Directory | Content |
 | --- | --- |
+| `Kpz/Fluctuation` | The Gaussian field, its time evolution, integrated currents and limits of block measurements. |
+| `Kpz/ModeExclusion` | Fourth cumulants of measured charges and comparison with independent stationary KPZ slopes. |
 | `Kpz/Yangian` | The local and open-chain tests, restrictions on spin representations, the tensor-product graph and the Yang--Baxter equation. |
 | `Kpz/YangianEnergy` | The periodic transfer matrix, local conserved charges, the boost recurrence and finite-ring thermodynamics. |
 | `Kpz/YangianBoundary` | Boundary pressures, the static overlap, the speed threshold and uniform lower bounds for spreading. |
 | `Kpz/YangianRange` | Classification at arbitrary finite range, including the commuting field, the original symmetry and exact coefficients. |
+| `Kpz/YangianCorrected` | Finite tests for local corrections to the ordered pairs and the construction of the auxiliary spins. |
+| `Kpz/ThermalCorrected` | Thermal transport bounds for corrected charges and the relation between the current overlap and the end susceptibility. |
+| `Kpz/Hubbard` | The spin and charge laws, positivity of the overlap and the free Gibbs state of the Hubbard chain. |
+| `Kpz/ThermalOrder` | Transport from conservation of ordered pairs, residual spin symmetries in a field and the response at one end. |
+| `Kpz/Ballistic` | A test for a positive current weight at zero frequency and the number of independent ballistic directions. |
+| `Kpz/WeakField` | Uniform lower bounds on the response to a weak field and on the second spatial moment. |
+| `Kpz/Graded` | The spin and population currents of graded exchange, including the ballistic population at infinite temperature. |
+| `Kpz/EasyAxis` | Finite-time bounds near the isotropic point of the spin-half XXZ chain. |
+| `Kpz/ThermalDefect` | Thermal scattering estimates for a local change in a transfer row. |
+| `Kpz/ThermalFlow` | Finite-range Gibbs estimates, spin currents of the commuting flows and their transport exponents. |
+| `Kpz/ThermalPressure` | Temperature dependence of the spin profile, the overlap with the current and the time scale of each flow. |
 | `Kpz/ThermalCells` | Grouping sites, comparing currents and lifting row identities from one site to two cells. |
 | `Kpz/ThermalState` | Finite Gibbs traces, clustering, the interval expansion and the static susceptibility identities. |
 | `Kpz/ThermalTransport` | The thermal Hilbert space, spin dynamics, momentum fibres and spatial, spectral and transfer exponents. |

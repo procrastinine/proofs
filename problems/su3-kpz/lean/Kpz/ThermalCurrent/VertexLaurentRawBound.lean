@@ -30,7 +30,6 @@ variable {β γ δ : Type} [Fintype β] [DecidableEq β]
 open Kpz.Yangian.Mixed
 open PowerSeries (coeff)
 
-open ShortRoot
 
 open Kpz.Lax Kpz.Profile.Cut Kpz.Rows.Finite
 
@@ -38,7 +37,7 @@ variable {m n : ℕ}
 
 open Kpz.ThermalTransport.Auxiliary
 
-variable {T : Ladder V h} {Q : RationalSquare V} {u : ℝ}
+variable {T : RowFamily V h} {u : ℝ}
     {A B D : List (Slot T α)} {i j r : Slot T α}
 
 variable [NeZero d]
@@ -98,16 +97,16 @@ lemma ReadBound.raw (hd : W.ReadBound X (precision a M) C q)
   exact (h.energy hr hm hl hd hC hq hq'.le he).trans
     (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) hl) hD)
 
-lemma choose (T : Ladder V h) (Q : RationalSquare V) (P : ℝ → Prop)
+lemma choose (T : RowFamily V h) (P : ℝ → Prop)
     (hP : ∀ᶠ u : ℝ in atTop, P u) :
-    ∃ W : Network T, W.square = Q ∧ P W.u := by
+    ∃ W : Network T, P W.u := by
   obtain ⟨r,hr⟩ := eventually_atTop.1 hP
   let F : ℝ → Prop := fun u => ∀ i j k, i < j → j < k →
-    let M := Mixed.firstTwo _ _ (T.Carrier k) (single T Q u i j)
-    let U := Mixed.left _ (T.Carrier j) _ (single T Q u i k)
-    let L := Mixed.right (T.Carrier i) _ _ (single T Q u j k)
+    let M := Mixed.firstTwo _ _ (T.Carrier k) (single T u i j)
+    let U := Mixed.left _ (T.Carrier j) _ (single T u i k)
+    let L := Mixed.right (T.Carrier i) _ _ (single T u j k)
     Phase (M*U*L) (L*U*M)
-  have hc : ∀ᶠ u : ℝ in cocountable, F u := Laurent.braid T Q
+  have hc : ∀ᶠ u : ℝ in cocountable, F u := Laurent.braid T
   have he : ∃ u ≥ r, F u := by
     by_contra! he
     have hm : (Set.Icc r (r+1)).Countable :=
@@ -115,22 +114,22 @@ lemma choose (T : Ladder V h) (Q : RationalSquare V) (P : ℝ → Prop)
     have := Cardinal.Real.Icc_countable_iff.mp hm
     linarith
   obtain ⟨u,hu,hf⟩ := he
-  exact ⟨⟨Q,u,hf⟩,rfl,hr u hu⟩
+  exact ⟨⟨u,hf⟩,hr u hu⟩
 
 /-- A single slope, which may be required to meet further eventual
 conditions, gives the estimates on every admissible register list. -/
-theorem raw_bound (T : Ladder V h) (Q : RationalSquare V)
+theorem raw_bound (T : RowFamily V h)
     (hN : 0 < N)
     (hχ : 0 < χ) (m a M : ℕ) {P : ℝ → Prop} (hP : ∀ᶠ u : ℝ in atTop, P u) :
-    ∃ W : Network T, W.square = Q ∧ P W.u ∧
+    ∃ W : Network T, P W.u ∧
       ∀ X : Mat (Cfg d m), physicalLap (generators V m) X = (χ:ℂ) • X →
         ∃ C : ℝ, 0 < C ∧ W.RawEstimate a M X C := by
   have hp : 0 < precision a M := Nat.succ_pos _
-  obtain ⟨W,hW,hu,C,q,hC,hq,hq',hd⟩ :=
-    choose T Q _ (hP.and (read_bound T Q hN hχ hp m))
-  refine ⟨W,hW,hu,?_⟩
+  obtain ⟨W,hu,C,q,hC,hq,hq',hd⟩ :=
+    choose T _ (hP.and (read_bound T hN hχ hp m))
+  refine ⟨W,hu,?_⟩
   intro X hX
-  exact (hd W hW rfl X hX).raw
+  exact (hd W rfl X hX).raw
     (mul_nonneg (by unfold coeffCost; positivity) hC.le) hq.le hq'
 
 end Network

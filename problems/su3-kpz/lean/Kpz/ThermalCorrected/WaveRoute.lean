@@ -87,7 +87,8 @@ theorem Sizes.offset_norm (h : R.Sizes β C ε m r N) :
     (one_le_pow₀ (by norm_num))))
 
 omit [Nonempty ι] in
-theorem Sizes.error (h : R.Sizes β C ε m r N) (hc : 1 ≤ C) (hr : r ≤ N)
+theorem error_bound (hcharge : ‖R.B‖ ≤ C*(N:ℝ)^2)
+    (hoff : ‖R.offset β‖ ≤ |β| * (C*N)) (htrain : R.gap*(N:ℝ)^4 ≤ 1) (hc : 1 ≤ C) (hr : r ≤ N)
     (hn : 1 ≤ N) :
     ‖spinDeriv H (R.adjusted β) - (R.image β-J)‖ * r ≤
       (3*C*(|β|+1))*Real.sqrt N := by
@@ -100,15 +101,29 @@ theorem Sizes.error (h : R.Sizes β C ε m r N) (hc : 1 ≤ C) (hr : r ≤ N)
     _ ≤ 2*R.gap*(C*(N:ℝ)^2+|β| * (C*N))*N := by
       gcongr
       exact (R.adjust_error _).trans (mul_le_mul_of_nonneg_left
-        (add_le_add h.charge h.offset_norm) (by positivity))
+        (add_le_add hcharge hoff) (by positivity))
     _ ≤ 2*R.gap*(C*(N:ℝ)^2+|β| * (C*(N:ℝ)^2))*N := by gcongr
     _ = 2*C*(|β|+1)*(R.gap*(N:ℝ)^3) := by ring
     _ ≤ 3*C*(|β|+1)*Real.sqrt N := by
       have he := (mul_le_mul_of_nonneg_left
-        (pow_le_pow_right₀ hn' (by decide : 3 ≤ 4)) ht).trans h.train
+        (pow_le_pow_right₀ hn' (by decide : 3 ≤ 4)) ht).trans htrain
       have he' := he.trans (Real.one_le_sqrt.mpr hn')
       gcongr
       norm_num
+
+omit [Nonempty ι] in
+theorem Sizes.error (h : R.Sizes β C ε m r N) (hc : 1 ≤ C) (hr : r ≤ N)
+    (hn : 1 ≤ N) :
+    ‖spinDeriv H (R.adjusted β) - (R.image β-J)‖ * r ≤
+      (3*C*(|β|+1))*Real.sqrt N := error_bound h.charge h.offset_norm h.train hc hr hn
+
+omit [Nonempty ι] in
+theorem product_error (hcharge : ‖R.B‖ ≤ C*(N:ℝ)^2)
+    (htrain : R.gap*(N:ℝ)^4 ≤ 1) (hc : 1 ≤ C) (hr : r ≤ N) (hn : 1 ≤ N) :
+    ‖spinDeriv H R.spin - (R.image 0-J)‖ * r ≤ 3*C*Real.sqrt N := by
+  have h := error_bound (β:=0) hcharge (by simp [offset,correction]) htrain hc hr hn
+  simpa only [spin,adjusted,offset,correction,Complex.ofReal_zero,mul_zero,zero_smul,sub_zero,
+    abs_zero,zero_add,mul_one] using h
 
 omit [Nonempty ι] in
 theorem Sizes.comparison (h : R.Sizes β C ε m r N) (hc : 1 ≤ C)
@@ -157,4 +172,3 @@ theorem Sizes.adjusted_norm (h : R.Sizes β C ε m r (r^a)) (hh : Hᴴ = H)
 end Route
 end FiniteRow
 end Kpz.ThermalTransport
-

@@ -44,7 +44,8 @@ variable {s : Set X} {k δ σ K L B T M r : ℝ}
 /-- Simultaneous regularity, analytic energy and all real and paired
 increment bounds over an arbitrary event in the momentum interval. -/
 theorem window (he : ‖e‖ = 1) (hc : e ∈ E.core) (hY : F.Paired Y) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∃ p : ℕ, ∀ {s : Set X} {k δ σ K L h T M r : ℝ},
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ p : ℕ, ∀ (A : Model E F.operators ρ) (D : Transform ρ e)
+      {s : Set X} {k δ σ K L h T M r : ℝ},
     Arc A s k δ σ → 1 ≤ M → 1/2 ≤ T → T < 1 → 1 ≤ r →
     1 ≤ σ^2*r^2 → 1 ≤ δ*σ^2*r^3 →
     let B := Continuation.apertureCost C p (3*M) T
@@ -53,7 +54,7 @@ theorem window (he : ‖e‖ = 1) (hc : e ∈ E.core) (hY : F.Paired Y) :
         M r (rate δ σ K) T B := by
   obtain ⟨C,hc₀,p,hp⟩ := F.uniform (ρ:=ρ)
   refine ⟨C,hc₀,p,?_⟩
-  intro s k δ σ K L h T M r I hm ht ht' hr hs hw B hC hK hF
+  intro A D s k δ σ K L h T M r I hm ht ht' hr hs hw B hC hK hF
   obtain ⟨ha,hb⟩ := I.outer he hc hC hK hr hs hw
   obtain ⟨h₁,h₂⟩ := hp A D (Measure.restrict_le_self (s:=s))
   have hreg (i) (hi : i ∈ rowSupport d M) :=

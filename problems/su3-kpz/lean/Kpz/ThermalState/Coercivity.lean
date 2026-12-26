@@ -40,14 +40,13 @@ private theorem cancel_amplitude {a z c e : ℝ} (ha : 0 ≤ a) (hc : 0 < c) (he
 
 variable (s : Finset (Fin (n+1))) (f : Fin (n+1) → ℂ)
 
-/-- Uniform lower bound even after subtraction of an arbitrary
-observable on the complementary sites. -/
-theorem coercive_sub (hq : trace q = 0) (hne : q ≠ 0)
-    {B : Matrix (Cfg d (n+1)) (Cfg d (n+1)) ℂ} (hB : ∀ i ∈ s, (siteMU i).Comm B) :
+/-- A lower bound on spin fluctuations in every state in which the dual spins decorrelate exponentially. It is
+not affected by the subtraction of an arbitrary observable on the complementary sites. -/
+theorem coercive_gram {H : Matrix (Cfg d (n+1)) (Cfg d (n+1)) ℂ} (hH : Hᴴ = H) {C : ℝ} (hC : 0 < C)
+    (hg : ∀ i j, ‖gibbs H β (dual H i β q * (dual H j β q)ᴴ)‖ ≤ C^2 * (1/2) ^ (offset i j).natAbs)
+    (hq : trace q = 0) {B : Matrix (Cfg d (n+1)) (Cfg d (n+1)) ℂ} (hB : ∀ i ∈ s, (siteMU i).Comm B) :
     let Q := weightedSpin s q f - B
-    coercivityConstant η β q * amplitudeSq s f ≤ (gibbs (η.HZ 0 (n+1)) β (Qᴴ * Q)).re := by
-  let H := η.HZ 0 (n+1)
-  have hH : Hᴴ = H := η.HZ_conjTranspose _ _
+    ‖ntr (qᴴ * q)‖^2 / (3 * C^2) * amplitudeSq s f ≤ (gibbs H β (Qᴴ * Q)).re := by
   let D := weightedDual H β s q f
   let Q := weightedSpin s q f - B
   have hQ := gibbs_nonneg H Q β hH
@@ -57,8 +56,16 @@ theorem coercive_sub (hq : trace q = 0) (hne : q ≠ 0)
     weightedDual_pair_sub H β s q f hH hq hB
   have ha := amplitudeSq_nonneg s f
   rw [he, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ha] at h
-  exact cancel_amplitude ha (mul_pos (by norm_num) (sq_pos_of_pos (dualBound_pos η β q hne)))
-    hQ (h.trans (mul_le_mul_of_nonneg_right (weightedDual_bound η β s q f hq) hQ))
+  exact cancel_amplitude ha (mul_pos (by norm_num) (sq_pos_of_pos hC))
+    hQ (h.trans (mul_le_mul_of_nonneg_right (weightedDual_gram β s q f hg) hQ))
+
+/-- Uniform lower bound even after subtraction of an arbitrary
+observable on the complementary sites. -/
+theorem coercive_sub (hq : trace q = 0) (hne : q ≠ 0)
+    {B : Matrix (Cfg d (n+1)) (Cfg d (n+1)) ℂ} (hB : ∀ i ∈ s, (siteMU i).Comm B) :
+    let Q := weightedSpin s q f - B
+    coercivityConstant η β q * amplitudeSq s f ≤ (gibbs (η.HZ 0 (n+1)) β (Qᴴ * Q)).re :=
+  coercive_gram β q s f (η.HZ_conjTranspose _ _) (dualBound_pos η β q hne) (fun i j => dual_gram η i β q hq j) hq hB
 
 /-- The ordinary spin second moment. -/
 theorem coercive (hq : trace q = 0) (hne : q ≠ 0) :

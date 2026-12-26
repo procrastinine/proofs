@@ -23,7 +23,7 @@ variable {d n N r : ℕ} [NeZero d] {α : Type} [Fintype α] [DecidableEq α] [N
 
 open Kpz.Yangian.Periodic
 
-def lag (G : GibbsLimit η β) (J : Two d) (k t : ℝ) (x : ℤ) :=
+def lag {f : Kpz.Yangian.One d} (G : GibbsLimit η β f) (J : Two d) (k t : ℝ) (x : ℤ) :=
   ph k x * G.bondPair J J t x
 
 theorem same_local {ζ : Bond d} (he : η.h = ζ.h) (G : GibbsLimit η β)
@@ -46,22 +46,20 @@ theorem comparison (η : Bond d) (β : ℝ) :
     rw [← toCfg_conjTranspose,he,η.herm]
   exact ⟨h,hh,he.symm,Comparison.exists_comparison hh β⟩
 
-theorem lag_control (G : GibbsLimit η β) (J : Two d) (hj : Jᴴ = J) :
-    ∃ S C ρ : ℝ, 0 < S ∧ 0 < C ∧ 0 < ρ ∧ ρ < 1 ∧
-    ∀ (r N : ℕ), 1 ≤ r → 0 < N → ∀ k t : ℝ, 0 ≤ t → S*t ≤ r →
+/-- The double sum over the positions in a wave of length `N` is close to the correlation of the infinite chain if the
+correlations at distances larger than a multiple of `r` are small. -/
+theorem lag_sum {f : Kpz.Yangian.One d} (G : GibbsLimit η β f) (J : Two d) {S C₁ ρ θ : ℝ} (h₁ : 0 ≤ C₁) (hρ : 0 < ρ)
+    (hθ : 0 ≤ θ) (hθ' : θ < 1) (hp : ∀ r : ℕ, 1 ≤ r → ∀ t : ℝ, 0 ≤ t → S*t ≤ r →
+      ∀ x ∉ univ.map (separation (r*64)), ‖G.bondPair J J t x‖ ≤ C₁*ρ^r*θ^x.natAbs) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (r N : ℕ), 1 ≤ r → 0 < N → ∀ k t : ℝ, 0 ≤ t → S*t ≤ r →
       ‖(∑ i ∈ range N, ∑ j ∈ range N, lag G J k t ((j:ℤ)-i)) / (N:ℂ) -
         G.equilibrium.phi (G.form.embed (bondDensity J)) (G.form.embed (bondDensity J)) k t‖ ≤
         C * ((r:ℝ)^2/N + ρ^r) := by
-  obtain ⟨h,hh,he,⟨D⟩⟩ := comparison η β
-  let G₀ := GibbsLimit.canonical (openBond hh) β
   let B := ‖G.form.embed (bondDensity J)‖^2
-  let C₁ := D.outsideCost J J * geomMass D.rate
-  have h₁ : 0 ≤ C₁ := mul_nonneg (D.outside_nonneg ..) (geomMass_nonneg D.rate_positive.le)
   have h₂ : 0 ≤ B := sq_nonneg _
-  let C := 64^2*B + C₁ + 1
-  have hc : 0 < C := by unfold C; positivity
-  refine ⟨_,C,_,speedFor_pos D.pos,hc,D.rate_pos,D.upper,?_⟩
-  intro r N hr hn k t ht hv
+  have h₃ : 0 ≤ C₁*geomMass θ := mul_nonneg h₁ (geomMass_nonneg hθ)
+  let C := 64^2*B + C₁*geomMass θ + 1
+  refine ⟨C,by positivity,fun r N hr hn k t ht hv => ?_⟩
   let g := lag G J k t
   have hs : Summable g := G.equilibrium.summable_phi
     (G.embed_local (bondDensity J)) (G.embed_local (bondDensity J)) k t
@@ -72,21 +70,32 @@ theorem lag_control (G : GibbsLimit η β) (J : Two d) (hj : Jᴴ = J) :
     change _ * ‖G.equilibrium.T _ (G.equilibrium.U t _)‖ = _
     rw [LinearIsometry.norm_map,G.equilibrium.group.norm_map]
     exact (sq _).symm
-  have hp (x : ℤ) (hx : x ∉ univ.map (separation (r*64))) :
-      ‖g x‖ ≤ D.outsideCost J J * D.ρ^r * D.rate^x.natAbs := by
-    have ho := D.bound_omitted G₀ J J hj (by omega : 64 ≤ r*64) hx ht (by simpa using hv)
+  have hp' (x : ℤ) (hx : x ∉ univ.map (separation (r*64))) : ‖g x‖ ≤ C₁*ρ^r*θ^x.natAbs := by
     unfold g lag
-    rw [norm_mul,norm_ph,one_mul,same_local
-      (ζ:=openBond hh) he G G₀]
-    simpa using ho
-  have hρ := D.rate_pos
-  refine (lag_bound g hn (r*64) hs hb (mul_nonneg (D.outside_nonneg ..) (by positivity))
-    D.rate_positive.le D.rate_lt hp).trans ?_
+    rw [norm_mul,norm_ph,one_mul]
+    exact hp r hr t ht hv x hx
+  refine (lag_bound g hn (r*64) hs hb (mul_nonneg h₁ (by positivity)) hθ hθ' hp').trans ?_
   push_cast
   calc
-    _ = (64^2 * B) * ((r:ℝ)^2/N) + C₁ * D.ρ^r := by unfold C₁; ring
-    _ ≤ C * ((r:ℝ)^2/N + D.ρ^r) := by
+    _ = (64^2 * B) * ((r:ℝ)^2/N) + C₁*geomMass θ * ρ^r := by ring
+    _ ≤ C * ((r:ℝ)^2/N + ρ^r) := by
       rw [mul_add C]
       gcongr <;> unfold C <;> linarith
+
+theorem lag_control (G : GibbsLimit η β) (J : Two d) (hj : Jᴴ = J) :
+    ∃ S C ρ : ℝ, 0 < S ∧ 0 < C ∧ 0 < ρ ∧ ρ < 1 ∧
+    ∀ (r N : ℕ), 1 ≤ r → 0 < N → ∀ k t : ℝ, 0 ≤ t → S*t ≤ r →
+      ‖(∑ i ∈ range N, ∑ j ∈ range N, lag G J k t ((j:ℤ)-i)) / (N:ℂ) -
+        G.equilibrium.phi (G.form.embed (bondDensity J)) (G.form.embed (bondDensity J)) k t‖ ≤
+        C * ((r:ℝ)^2/N + ρ^r) := by
+  obtain ⟨h,hh,he,⟨D⟩⟩ := comparison η β
+  let G₀ := GibbsLimit.canonical (openBond hh) β
+  have hv {r : ℕ} (hr : 1 ≤ r) {t : ℝ} (ht : 0 ≤ t) (hk : speedFor D.K*t ≤ r) (x : ℤ) (hx : x ∉ univ.map (separation (r*64))) :
+      ‖G.bondPair J J t x‖ ≤ D.outsideCost J J * D.ρ^r * D.rate^x.natAbs := by
+    have ho := D.bound_omitted G₀ J J hj (by omega : 64 ≤ r*64) hx ht (by simpa using hk)
+    rw [same_local (ζ:=openBond hh) he G G₀]
+    simpa using ho
+  obtain ⟨C,hC,h⟩ := lag_sum G J (D.outside_nonneg J J) D.rate_pos D.rate_positive.le D.rate_lt fun r hr t ht hk x hx => hv hr ht hk x hx
+  exact ⟨_,C,_,speedFor_pos D.pos,hC,D.rate_pos,D.upper,h⟩
 
 end Kpz.ThermalTransport.FiniteRow

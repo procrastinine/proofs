@@ -7,7 +7,7 @@ import Kpz.ZeroMomentum.TwoSided
 
 Abstract statements used in `Kpz/ZeroMomentum/Swap.lean` to construct `Kpz.ZeroMomentum.ChainZero`.
 
-* `Kpz.Fibre.split`: **kz:lem:split** at a fibre, for a contraction `Φ` commuting
+* `Kpz.Fibre.GenFibreData.split`: **kz:lem:split** at a fibre, for a contraction `Φ` commuting
   with the spectral projections:
   `|⟨x, Φe⟩| ≤ I([-h,h])^{1/2} ‖(1-Φ)e‖ + D ∫_{|ω|>h} dI/|ω|`,
   given the Ward identity `ω² dS = D² dI` and `⟨1_{[-h,h]}(K) x, e⟩ = 0`.  The manuscript proves
@@ -63,34 +63,37 @@ open Kpz.ZeroMomentum
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-namespace Fibre
+namespace Fibre.GenFibreData
 
-variable {c : Consts} {k : ℝ} {I S : Measure ℝ} (F : Fibre c H k I S)
+variable {ι : ℝ} {I S : Measure ℝ} {x e : H} {P : Set ℝ → (H →L[ℂ] H)}
+  (F : GenFibreData H I S x e P)
+
+include F
 
 /-- On a set where `|ω| ≥ M > 0`: `|σ(B)| ≤ D I(B)/M`. -/
-lemma sig_far (hI : I univ = 2) {D : ℝ} (hD : 0 ≤ D)
+lemma sig_far (hι : 0 ≤ ι) (hI : I univ = ENNReal.ofReal ι) {D : ℝ} (hD : 0 ≤ D)
     (hward : S.withDensity (fun ω => ENNReal.ofReal (ω ^ 2)) = ENNReal.ofReal (D ^ 2) • I)
-    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * F.P B = F.P B * Φ)
+    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * P B = P B * Φ)
     (B : Set ℝ) (hB : MeasurableSet B) (M : ℝ) (hM : 0 < M) (hBM : ∀ ω ∈ B, M ≤ |ω|) :
-    ‖F.toL.sig Φ B‖ ≤ D * (I B).toReal / M := by
-  haveI := F.toL.isFiniteMeasure_S
-  have h1 := S_le_of_ward hI hward B hB M hM hBM
-  rw [F.toL.S_toReal B hB, F.toL.I_toReal B hB] at h1
-  have he : ‖F.P B F.e‖ ≤ D * ‖F.P B F.x‖ / M := by
+    ‖sig x e P Φ B‖ ≤ D * (I B).toReal / M := by
+  haveI := F.isFiniteMeasure_S
+  have h1 := LaxChain.S_le_of_ward hI hward B hB M hM hBM
+  rw [F.S_toReal B hB, F.I_toReal B hB] at h1
+  have he : ‖P B e‖ ≤ D * ‖P B x‖ / M := by
     refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp ?_
     rw [div_pow, mul_pow]; exact h1
-  rw [F.toL.I_toReal B hB]
-  calc ‖F.toL.sig Φ B‖ ≤ ‖F.P B F.x‖ * ‖F.P B F.e‖ := F.toL.norm_sig_le Φ hΦ hcomm B hB
-    _ ≤ ‖F.P B F.x‖ * (D * ‖F.P B F.x‖ / M) := by gcongr
-    _ = D * ‖F.P B F.x‖ ^ 2 / M := by ring
+  rw [F.I_toReal B hB]
+  calc ‖sig x e P Φ B‖ ≤ ‖P B x‖ * ‖P B e‖ := F.norm_sig_le Φ hΦ hcomm B hB
+    _ ≤ ‖P B x‖ * (D * ‖P B x‖ / M) := by gcongr
+    _ = D * ‖P B x‖ ^ 2 / M := by ring
 
 /-- `|σ(|ω| > h)| ≤ D ∫_{|ω|>h} dI/|ω|`. -/
-theorem sig_far_le (hI : I univ = 2) {D : ℝ} (hD : 0 ≤ D)
+theorem sig_far_le (hι : 0 ≤ ι) (hI : I univ = ENNReal.ofReal ι) {D : ℝ} (hD : 0 ≤ D)
     (hward : S.withDensity (fun ω => ENNReal.ofReal (ω ^ 2)) = ENNReal.ofReal (D ^ 2) • I)
-    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * F.P B = F.P B * Φ)
+    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * P B = P B * Φ)
     {h : ℝ} (hh : 0 < h) :
-    ‖F.toL.sig Φ {ω : ℝ | h < |ω|}‖ ≤ D * ∫ ω in {ω : ℝ | h < |ω|}, |ω|⁻¹ ∂I := by
-  haveI : IsFiniteMeasure I := ⟨by rw [hI]; simp⟩
+    ‖sig x e P Φ {ω : ℝ | h < |ω|}‖ ≤ D * ∫ ω in {ω : ℝ | h < |ω|}, |ω|⁻¹ ∂I := by
+  haveI : IsFiniteMeasure I := ⟨by rw [hI]; exact ENNReal.ofReal_lt_top⟩
   have hm : Measurable fun ω : ℝ => |ω| := continuous_abs.measurable
   have hBc : MeasurableSet {ω : ℝ | h < |ω|} := measurableSet_lt measurable_const hm
   have hint : IntegrableOn (fun ω : ℝ => |ω|⁻¹) {ω : ℝ | h < |ω|} I :=
@@ -99,12 +102,12 @@ theorem sig_far_le (hI : I univ = 2) {D : ℝ} (hD : 0 ≤ D)
         rw [Real.norm_of_nonneg (inv_nonneg.mpr (abs_nonneg _))]
         exact inv_anti₀ hh (le_of_lt hω)))
   obtain ⟨R, hR⟩ : ∃ R, R = ∫ ω in {ω : ℝ | h < |ω|}, |ω|⁻¹ ∂I := ⟨_, rfl⟩
-  have hIle : ∀ B : Set ℝ, (I B).toReal ≤ 2 := fun B => by
-    have h1 : I B ≤ 2 := hI ▸ measure_mono (subset_univ B)
-    have h2 := ENNReal.toReal_mono (by simp) h1
-    simpa using h2
+  have hIle : ∀ B : Set ℝ, (I B).toReal ≤ ι := fun B => by
+    have h1 : I B ≤ ENNReal.ofReal ι := hI ▸ measure_mono (subset_univ B)
+    have h2 := ENNReal.toReal_mono ENNReal.ofReal_ne_top h1
+    rwa [ENNReal.toReal_ofReal hι] at h2
   have key : ∀ δ : ℝ, 0 < δ → ∀ n : ℕ,
-      ‖F.toL.sig Φ {ω : ℝ | h < |ω|}‖ ≤ D * (R + δ / h ^ 2 * 2) + D * 2 / (h + n * δ) := by
+      ‖sig x e P Φ {ω : ℝ | h < |ω|}‖ ≤ D * (R + δ / h ^ 2 * ι) + D * ι / (h + n * δ) := by
     intro δ hδ n
     let A : ℕ → Set ℝ := fun n => {ω | h < |ω| ∧ |ω| ≤ h + n * δ}
     let Bs : ℕ → Set ℝ := fun n => {ω | h + n * δ < |ω| ∧ |ω| ≤ h + (n + 1) * δ}
@@ -159,20 +162,20 @@ theorem sig_far_le (hI : I univ = 2) {D : ℝ} (hD : 0 ≤ D)
       intro ω h1 h2
       simp only [A, T, mem_setOf_eq] at h1 h2
       linarith [h1.2]
-    have hclaim : ∀ n, ‖F.toL.sig Φ (A n)‖
+    have hclaim : ∀ n, ‖sig x e P Φ (A n)‖
         ≤ D * (∫ ω in A n, |ω|⁻¹ ∂I + δ / h ^ 2 * (I (A n)).toReal) := by
       intro n
       induction n with
       | zero =>
         rw [hA0]
-        simp [LaxChain.LFibre.sig, F.toL.P_empty]
+        simp [sig, F.P_empty]
       | succ n ih =>
-        rw [hAsucc n, F.toL.sig_union Φ (hA n) (hBs n) (hABs n),
+        rw [hAsucc n, F.sig_union Φ (hA n) (hBs n) (hABs n),
           setIntegral_union (hABs n) (hBs n) (hint.mono_set (hAsub n)) (hint.mono_set (hBsub n)),
           measure_union (hABs n) (hBs n), ENNReal.toReal_add (measure_ne_top _ _)
             (measure_ne_top _ _)]
         have ha : 0 < h + n * δ := by linarith [hnδ n]
-        have h1 := F.sig_far hI hD hward Φ hΦ hcomm (Bs n) (hBs n) (h + n * δ) ha
+        have h1 := F.sig_far hι hI hD hward Φ hΦ hcomm (Bs n) (hBs n) (h + n * δ) ha
           (fun ω hω => hω.1.le)
         have h2 : (I (Bs n)).toReal / (h + n * δ)
             ≤ ∫ ω in Bs n, |ω|⁻¹ ∂I + δ / h ^ 2 * (I (Bs n)).toReal := by
@@ -186,25 +189,25 @@ theorem sig_far_le (hI : I univ = 2) {D : ℝ} (hD : 0 ≤ D)
           rw [e] at h3
           rw [div_eq_mul_inv]
           linarith
-        have h3 : ‖F.toL.sig Φ (Bs n)‖
+        have h3 : ‖sig x e P Φ (Bs n)‖
             ≤ D * (∫ ω in Bs n, |ω|⁻¹ ∂I + δ / h ^ 2 * (I (Bs n)).toReal) :=
           h1.trans (by rw [mul_div_assoc]; exact mul_le_mul_of_nonneg_left h2 hD)
-        calc ‖F.toL.sig Φ (A n) + F.toL.sig Φ (Bs n)‖ ≤ ‖F.toL.sig Φ (A n)‖ + ‖F.toL.sig Φ (Bs n)‖ :=
+        calc ‖sig x e P Φ (A n) + sig x e P Φ (Bs n)‖ ≤ ‖sig x e P Φ (A n)‖ + ‖sig x e P Φ (Bs n)‖ :=
               norm_add_le _ _
           _ ≤ D * (∫ ω in A n, |ω|⁻¹ ∂I + δ / h ^ 2 * (I (A n)).toReal)
               + D * (∫ ω in Bs n, |ω|⁻¹ ∂I + δ / h ^ 2 * (I (Bs n)).toReal) := add_le_add ih h3
           _ = _ := by ring
     have ha : 0 < h + n * δ := by linarith [hnδ n]
-    have hsplit : F.toL.sig Φ {ω : ℝ | h < |ω|} = F.toL.sig Φ (A n) + F.toL.sig Φ (T n) := by
-      rw [← hAT n, F.toL.sig_union Φ (hA n) (hT n) (hATd n)]
-    have htail : ‖F.toL.sig Φ (T n)‖ ≤ D * 2 / (h + n * δ) :=
-      (F.sig_far hI hD hward Φ hΦ hcomm (T n) (hT n) (h + n * δ) ha (fun ω hω => le_of_lt hω)).trans
+    have hsplit : sig x e P Φ {ω : ℝ | h < |ω|} = sig x e P Φ (A n) + sig x e P Φ (T n) := by
+      rw [← hAT n, F.sig_union Φ (hA n) (hT n) (hATd n)]
+    have htail : ‖sig x e P Φ (T n)‖ ≤ D * ι / (h + n * δ) :=
+      (F.sig_far hι hI hD hward Φ hΦ hcomm (T n) (hT n) (h + n * δ) ha (fun ω hω => le_of_lt hω)).trans
         (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (hIle _) hD) ha.le)
     have hAn : ∫ ω in A n, |ω|⁻¹ ∂I ≤ R := by
       rw [hR]
       exact setIntegral_mono_set hint
         (ae_of_all _ fun ω => inv_nonneg.mpr (abs_nonneg ω)) (hAsub n).eventuallySubset
-    have hmain : ‖F.toL.sig Φ (A n)‖ ≤ D * (R + δ / h ^ 2 * 2) :=
+    have hmain : ‖sig x e P Φ (A n)‖ ≤ D * (R + δ / h ^ 2 * ι) :=
       (hclaim n).trans (mul_le_mul_of_nonneg_left (add_le_add hAn
         (mul_le_mul_of_nonneg_left (hIle _) (by positivity))) hD)
     rw [hsplit]
@@ -212,15 +215,18 @@ theorem sig_far_le (hI : I univ = 2) {D : ℝ} (hD : 0 ≤ D)
   rw [← hR]
   refine le_of_forall_pos_lt_add (fun ε hε => ?_)
   have hD1 : 0 < D + 1 := by linarith
-  obtain ⟨δ, hδdef⟩ : ∃ δ : ℝ, δ = ε * h ^ 2 / (4 * (D + 1)) := ⟨_, rfl⟩
-  have hδ : 0 < δ := by rw [hδdef]; exact div_pos (by positivity) (mul_pos (by norm_num) hD1)
-  have e1 : D * (δ / h ^ 2 * 2) < ε / 2 := by
-    have e : δ / h ^ 2 * 2 = ε / (2 * (D + 1)) := by rw [hδdef]; field_simp; ring
-    rw [e, ← mul_div_assoc, div_lt_div_iff₀ (mul_pos (by norm_num) hD1) (by norm_num)]
+  have hι1 : 0 < ι + 1 := by linarith
+  obtain ⟨δ, hδdef⟩ : ∃ δ : ℝ, δ = ε * h ^ 2 / (2 * ((D + 1) * (ι + 1))) := ⟨_, rfl⟩
+  have hδ : 0 < δ := by rw [hδdef]; positivity
+  have e1 : D * (δ / h ^ 2 * ι) < ε / 2 := by
+    have e : D * (δ / h ^ 2 * ι) = ε / 2 * (D * ι / ((D + 1) * (ι + 1))) := by
+      rw [hδdef]; field_simp
+    rw [e]
+    refine mul_lt_of_lt_one_right (by positivity) ((div_lt_one (by positivity)).mpr ?_)
     nlinarith
-  obtain ⟨n, hn⟩ := exists_nat_gt (4 * D / (ε * δ))
-  have hn0 : (0 : ℝ) < n := lt_of_le_of_lt (div_nonneg (by linarith) (mul_pos hε hδ).le) hn
-  have e2 : D * 2 / (h + n * δ) < ε / 2 := by
+  obtain ⟨n, hn⟩ := exists_nat_gt (2 * (D * ι) / (ε * δ))
+  have hn0 : (0 : ℝ) < n := lt_of_le_of_lt (by positivity) hn
+  have e2 : D * ι / (h + n * δ) < ε / 2 := by
     have hpos : 0 < h + n * δ := by nlinarith [mul_pos hn0 hδ]
     rw [div_lt_div_iff₀ hpos (by norm_num)]
     have h4 := (div_lt_iff₀ (mul_pos hε hδ)).1 hn
@@ -232,11 +238,11 @@ theorem sig_far_le (hI : I univ = 2) {D : ℝ} (hD : 0 ≤ D)
 /-- **kz:lem:split** at a fibre: for a contraction `Φ` commuting with the spectral
 projections, with the Ward identity `ω² dS = D² dI` and `⟨1_{[-h,h]}(K) x, e⟩ = 0`,
 `|⟨x, Φe⟩| ≤ I([-h,h])^{1/2} ‖(1-Φ)e‖ + D ∫_{|ω|>h} dI/|ω|`. -/
-theorem split (hI : I univ = 2) {D : ℝ} (hD : 0 ≤ D)
+theorem split (hι : 0 ≤ ι) (hI : I univ = ENNReal.ofReal ι) {D : ℝ} (hD : 0 ≤ D)
     (hward : S.withDensity (fun ω => ENNReal.ofReal (ω ^ 2)) = ENNReal.ofReal (D ^ 2) • I)
-    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * F.P B = F.P B * Φ)
-    {h : ℝ} (hh : 0 < h) (h0 : ⟪F.P (Icc (-h) h) F.x, F.e⟫_ℂ = 0) :
-    ‖⟪F.x, Φ F.e⟫_ℂ‖ ≤ Real.sqrt ((I (Icc (-h) h)).toReal) * ‖F.e - Φ F.e‖
+    (Φ : H →L[ℂ] H) (hΦ : ‖Φ‖ ≤ 1) (hcomm : ∀ B, MeasurableSet B → Φ * P B = P B * Φ)
+    {h : ℝ} (hh : 0 < h) (h0 : ⟪P (Icc (-h) h) x, e⟫_ℂ = 0) :
+    ‖⟪x, Φ e⟫_ℂ‖ ≤ Real.sqrt ((I (Icc (-h) h)).toReal) * ‖e - Φ e‖
       + D * ∫ ω in {ω : ℝ | h < |ω|}, |ω|⁻¹ ∂I := by
   have hE : MeasurableSet (Icc (-h) h) := measurableSet_Icc
   have hBc : MeasurableSet {ω : ℝ | h < |ω|} :=
@@ -251,24 +257,24 @@ theorem split (hI : I univ = 2) {D : ℝ} (hD : 0 ≤ D)
     rw [Set.disjoint_left]
     intro ω h1 h2
     exact absurd (abs_le.2 h1) (not_le.2 h2)
-  have hsplit : ⟪F.x, Φ F.e⟫_ℂ = F.toL.sig Φ (Icc (-h) h) + F.toL.sig Φ {ω : ℝ | h < |ω|} := by
-    show ⟪F.toL.x, Φ F.toL.e⟫_ℂ = _
-    rw [← F.toL.sig_univ, ← hU, F.toL.sig_union Φ hE hBc hd]
-  have h1 : F.toL.sig Φ (Icc (-h) h) = ⟪F.P (Icc (-h) h) F.x, Φ F.e - F.e⟫_ℂ := by
-    have e1 : Φ (F.P (Icc (-h) h) F.e) = F.P (Icc (-h) h) (Φ F.e) := by
+  have hsplit : ⟪x, Φ e⟫_ℂ = sig x e P Φ (Icc (-h) h) + sig x e P Φ {ω : ℝ | h < |ω|} := by
+    show ⟪x, Φ e⟫_ℂ = _
+    rw [← F.sig_univ, ← hU, F.sig_union Φ hE hBc hd]
+  have h1 : sig x e P Φ (Icc (-h) h) = ⟪P (Icc (-h) h) x, Φ e - e⟫_ℂ := by
+    have e1 : Φ (P (Icc (-h) h) e) = P (Icc (-h) h) (Φ e) := by
       rw [← ContinuousLinearMap.mul_apply, hcomm _ hE, ContinuousLinearMap.mul_apply]
-    have e2 : ⟪F.x, F.P (Icc (-h) h) (Φ F.e)⟫_ℂ = ⟪F.P (Icc (-h) h) F.x, Φ F.e⟫_ℂ := by
+    have e2 : ⟪x, P (Icc (-h) h) (Φ e)⟫_ℂ = ⟪P (Icc (-h) h) x, Φ e⟫_ℂ := by
       rw [← ContinuousLinearMap.adjoint_inner_left, F.P_adj _ hE]
-    show ⟪F.x, Φ (F.P (Icc (-h) h) F.e)⟫_ℂ = _
+    show ⟪x, Φ (P (Icc (-h) h) e)⟫_ℂ = _
     rw [e1, e2, inner_sub_right, h0, sub_zero]
-  have h2 : ‖F.toL.sig Φ (Icc (-h) h)‖ ≤ Real.sqrt ((I (Icc (-h) h)).toReal) * ‖F.e - Φ F.e‖ := by
-    rw [h1, F.toL.I_toReal _ hE, Real.sqrt_sq (norm_nonneg _), norm_sub_rev F.e]
+  have h2 : ‖sig x e P Φ (Icc (-h) h)‖ ≤ Real.sqrt ((I (Icc (-h) h)).toReal) * ‖e - Φ e‖ := by
+    rw [h1, F.I_toReal _ hE, Real.sqrt_sq (norm_nonneg _), norm_sub_rev e]
     exact norm_inner_le_norm _ _
-  have h3 := F.sig_far_le hI hD hward Φ hΦ hcomm hh
+  have h3 := F.sig_far_le hι hI hD hward Φ hΦ hcomm hh
   rw [hsplit]
   exact (norm_add_le _ _).trans (add_le_add h2 h3)
 
-end Fibre
+end Fibre.GenFibreData
 
 end Kpz
 
@@ -312,20 +318,22 @@ lemma one_sub_cos_eq (t ω : ℝ) : 1 - Real.cos (ω * t) = ω ^ 2 / 2 * kernT t
 
 end Kpz.ZeroMomentum
 
-namespace Kpz.LaxChain
+namespace Kpz.Fibre.GenChainData
 
 open Kpz.ZeroMomentum
 
-variable {c : LConsts} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+variable {ι : ℝ} {I S : ℝ → Measure ℝ} {ct : ℝ → ℤ → ℝ} (X : GenChainData ι I S ct)
+
+include X
 
 /-- lem:current-moments(v) in the form quoted in the introduction of kz:sec:
 `2(1 - C(k,t)) = D_k² ∫ κ_t dI_k`. -/
-theorem LChain.one_sub_Ckt_eq_kern (X : LChain c H) (k t : ℝ) :
-    1 - Ckt X k t = Dk k ^ 2 / 2 * ∫ ω, kernT t ω ∂(X.I k) := by
+theorem one_sub_eq_kern (k t : ℝ) :
+    1 - ∑' x : ℤ, Real.cos (k * x) * ct t x = Dk k ^ 2 / 2 * ∫ ω, kernT t ω ∂(I k) := by
   haveI := X.S_prob k
-  rw [one_sub_Ckt_eq]
-  have h1 : ∫ ω, kernT t ω ∂((X.S k).withDensity fun ω => ENNReal.ofReal (ω ^ 2))
-      = ∫ ω, ω ^ 2 * kernT t ω ∂(X.S k) := by
+  rw [X.one_sub_cos_sum_eq]
+  have h1 : ∫ ω, kernT t ω ∂((S k).withDensity fun ω => ENNReal.ofReal (ω ^ 2))
+      = ∫ ω, ω ^ 2 * kernT t ω ∂(S k) := by
     rw [integral_withDensity_eq_integral_toReal_smul
       (show Measurable fun ω : ℝ => ENNReal.ofReal (ω ^ 2) from
         ENNReal.measurable_ofReal.comp (by fun_prop))
@@ -334,11 +342,40 @@ theorem LChain.one_sub_Ckt_eq_kern (X : LChain c H) (k t : ℝ) :
     simp only [smul_eq_mul]
     rw [ENNReal.toReal_ofReal (sq_nonneg ω)]
   rw [X.ward k, integral_smul_measure, ENNReal.toReal_ofReal (sq_nonneg _), smul_eq_mul] at h1
-  calc ∫ ω, (1 - Real.cos (ω * t)) ∂(X.S k)
-      = ∫ ω, 2⁻¹ * (ω ^ 2 * kernT t ω) ∂(X.S k) :=
+  calc ∫ ω, (1 - Real.cos (ω * t)) ∂(S k)
+      = ∫ ω, 2⁻¹ * (ω ^ 2 * kernT t ω) ∂(S k) :=
         integral_congr_ae (ae_of_all _ fun ω => by simp only; rw [one_sub_cos_eq]; ring)
-    _ = 2⁻¹ * ∫ ω, ω ^ 2 * kernT t ω ∂(X.S k) := integral_const_mul _ _
+    _ = 2⁻¹ * ∫ ω, ω ^ 2 * kernT t ω ∂(S k) := integral_const_mul _ _
     _ = _ := by rw [← h1]; ring
+
+/-- **eq:X2-current-measure**: `X₂(t) = ∫ κ_t dI_0`, from `tendsto_second`,
+`one_sub_eq_kern` and the convergence `∫ κ_t dI_k → ∫ κ_t dI_0` as `k → 0`. -/
+theorem second_eq (t : ℝ)
+    (hcont : Tendsto (fun k => ∫ ω, kernT t ω ∂(I k)) (𝓝[≠] 0) (𝓝 (∫ ω, kernT t ω ∂(I 0)))) :
+    ∑' x : ℤ, (x : ℝ) ^ 2 * ct t x = ∫ ω, kernT t ω ∂(I 0) := by
+  have h1 := X.tendsto_second t
+  have hD : Tendsto (fun k : ℝ => Dk k ^ 2 / k ^ 2) (𝓝[≠] 0) (𝓝 1) := by
+    have h := (tendsto_one_sub_cos_div 1).const_mul 2
+    rw [show (2 : ℝ) * (1 ^ 2 / 2) = 1 by norm_num] at h
+    refine h.congr fun k => ?_
+    rw [Dk_sq, mul_one]; ring
+  have h2 : Tendsto (fun k : ℝ => (1 - ∑' x : ℤ, Real.cos (k * x) * ct t x) / k ^ 2) (𝓝[≠] 0)
+      (𝓝 (1 / 2 * (1 * ∫ ω, kernT t ω ∂(I 0)))) := by
+    refine ((hD.mul hcont).const_mul (1 / 2 : ℝ)).congr fun k => ?_
+    rw [X.one_sub_eq_kern]; ring
+  have h3 := tendsto_nhds_unique h1 h2
+  linarith
+
+end Kpz.Fibre.GenChainData
+
+namespace Kpz.LaxChain
+
+open Kpz.ZeroMomentum
+
+variable {c : LConsts} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+theorem LChain.one_sub_Ckt_eq_kern (X : LChain c H) (k t : ℝ) :
+    1 - Ckt X k t = Dk k ^ 2 / 2 * ∫ ω, kernT t ω ∂(X.I k) := X.data.one_sub_eq_kern k t
 
 end Kpz.LaxChain
 
@@ -360,19 +397,7 @@ theorem Chain.one_sub_Ckt_eq_kern (X : Chain c H) (k t : ℝ) :
 theorem Chain.X2_eq_of_tendsto (X : Chain c H) (t : ℝ)
     (hcont : Tendsto (fun k => ∫ ω, kernT t ω ∂(X.I k)) (𝓝[≠] 0)
       (𝓝 (∫ ω, kernT t ω ∂(X.I 0)))) :
-    X2 X t = ∫ ω, kernT t ω ∂(X.I 0) := by
-  have h1 := tendsto_X2 X t
-  have hD : Tendsto (fun k : ℝ => Dk k ^ 2 / k ^ 2) (𝓝[≠] 0) (𝓝 1) := by
-    have h := (tendsto_one_sub_cos_div 1).const_mul 2
-    rw [show (2 : ℝ) * (1 ^ 2 / 2) = 1 by norm_num] at h
-    refine h.congr fun k => ?_
-    rw [Dk_sq, mul_one]; ring
-  have h2 : Tendsto (fun k : ℝ => (1 - Ckt X k t) / k ^ 2) (𝓝[≠] 0)
-      (𝓝 (1 / 2 * (1 * ∫ ω, kernT t ω ∂(X.I 0)))) := by
-    refine ((hD.mul hcont).const_mul (1 / 2 : ℝ)).congr fun k => ?_
-    rw [X.one_sub_Ckt_eq_kern]; ring
-  have h3 := tendsto_nhds_unique h1 h2
-  linarith
+    X2 X t = ∫ ω, kernT t ω ∂(X.I 0) := X.toL.data.second_eq t hcont
 
 end Chain
 

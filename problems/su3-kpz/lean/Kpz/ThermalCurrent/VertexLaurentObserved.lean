@@ -27,7 +27,6 @@ variable {I : Type u} {α β : I → Type}
 open Kpz.Lax Kpz.ThermalTransport.Auxiliary
 
 open Kpz.ThermalRegister
-open Quadratic
 
 variable {τ ε : Scale I} {B : ∀ i, Series (α i) d} {M : Exchange α β}
     {t : I} {ι : Type} [Fintype ι] [DecidableEq ι]

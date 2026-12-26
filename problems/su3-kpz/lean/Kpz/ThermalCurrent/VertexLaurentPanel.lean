@@ -29,18 +29,17 @@ variable {β γ δ : Type} [Fintype β] [DecidableEq β]
 open Kpz.Yangian.Mixed
 open PowerSeries (coeff)
 
-open ShortRoot
 
 open Kpz.Lax Kpz.Profile.Cut Kpz.Rows.Finite
 
 variable {m n : ℕ}
 
 
-structure Slot (T : Ladder V h) (A : Type) [Fintype A] [DecidableEq A] where
+structure Slot (T : RowFamily V h) (A : Type) [Fintype A] [DecidableEq A] where
   level : ℕ
   put : Emb (T.Carrier level) A
 
-variable {T : Ladder V h}
+variable {T : RowFamily V h}
 
 namespace Slot
 
@@ -74,11 +73,11 @@ lemma Separated.map {A : List (Slot T α)} (h : Separated A) (f : Emb α β) :
   apply List.pairwise_map.mpr
   exact List.Pairwise.imp (fun ha => ha.map f) h
 
-def slots (T : Ladder V h) : ∀ l : List ℕ, List (Slot T (Carrier T l))
+def slots (T : RowFamily V h) : ∀ l : List ℕ, List (Slot T (Carrier T l))
   | [] => []
   | s::l => (slots T l).map (Slot.map (auxStar _ _)) ++ [⟨s,siteStar _ _⟩]
 
-lemma slots_separated (T : Ladder V h) (l : List ℕ) : Separated (slots T l) := by
+lemma slots_separated (T : RowFamily V h) (l : List ℕ) : Separated (slots T l) := by
   induction l with
   | nil => exact List.Pairwise.nil
   | cons s l ih =>
@@ -95,7 +94,7 @@ def labels (A : List (Slot T α)) := A.map Slot.level
 lemma labels_map (A : List (Slot T α)) (f : Emb α β) :
     labels (A.map (Slot.map f)) = labels A := by rw [labels,List.map_map]; rfl
 
-lemma slots_labels (T : Ladder V h) (l : List ℕ) : labels (slots T l) = l.reverse := by
+lemma slots_labels (T : RowFamily V h) (l : List ℕ) : labels (slots T l) = l.reverse := by
   induction l with
   | nil => rfl
   | cons s l ih =>

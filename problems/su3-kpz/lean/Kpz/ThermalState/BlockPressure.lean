@@ -43,7 +43,7 @@ theorem boundary_change (hg : 4*t+2 ≤ k) (hk : k ≤ n) :
     omega
   have h := restriction_right η univ B (β := β) le_rfl ht
     (by omega : 0 < k+1) (by omega) (t := t) (by omega)
-  rw [he, fromSite_zero] at h
+  rw [he] at h
   rw [bonds_full]
   exact h.trans (mul_le_mul_of_nonneg_left (boundaryRatio_norm _ _ _ _) B.change_pos.le)
 

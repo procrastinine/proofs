@@ -82,7 +82,7 @@ lemma RealSpins.sum (h : RealSpins S F A) (a : Fin 3) :
   rw [h.site,dite_eq_left i.isLt]
 
 omit [NeZero d] in
-lemma spin_away {i : ℕ} (ho : i < l ∨ j ≤ i) (a : Fin 3) :
+lemma spin_away {n : ℕ} {F : Family ω (Obs d n)} {i : ℕ} (ho : i < l ∨ j ≤ i) (a : Fin 3) :
     F.Away A l j (F.S i a) where
   site y hy hy' k := by
     rcases ho with he|he

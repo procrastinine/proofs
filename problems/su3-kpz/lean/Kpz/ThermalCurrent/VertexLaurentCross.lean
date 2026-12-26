@@ -52,7 +52,7 @@ private lemma evaluate {α β : Type} [Fintype α] [DecidableEq α] [Fintype β]
     Formal.atShift (f D) (f Z) y = f (Formal.atShift D Z y) := by
   simp only [Formal.atShift,map_add,map_smul,map_one]
 
-variable {P : Quadratic V α s h} {Q : Quadratic V β t h} {M : PairM α β}
+variable {P : ScaledRow V α s h} {Q : ScaledRow V β t h} {M : PairM α β}
     {u w x y : ℝ}
 
 lemma numerator_crosses (hs : 1 ≤ s) (ht : 1 ≤ t)
@@ -80,7 +80,7 @@ lemma normalized_crosses (hs : 1 ≤ s) (ht : 1 ≤ t)
   unfold Crosses liftL at he ⊢
   simp only [map_mul,Formal.map_linear,AlgHom.toRingHom_eq_coe,AlgHom.coe_toRingHom,
     map_smul,map_one] at he
-  exact Formal.remove_linear ((x:ℂ)*offset s h u) he
+  exact Formal.remove_linear ((x:ℂ)*offset P u) he
 
 end Laurent
 end Kpz.ThermalCurrent

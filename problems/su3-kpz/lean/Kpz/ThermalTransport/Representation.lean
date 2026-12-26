@@ -39,7 +39,7 @@ theorem summable_exp_weight {c D : ℝ} (hc : 0 < c) (hD : 0 ≤ D) :
 
 namespace GibbsLimit
 
-variable {d : ℕ} [NeZero d] {η : Bond d} {β : ℝ} (G : GibbsLimit η β)
+variable {d : ℕ} [NeZero d] {η : Bond d} {β : ℝ} {f : Yangian.One d} (G : GibbsLimit η β f)
 
 /-- A thermal equilibrium representation constructed without postulating
 a time evolution or any frequency-domain regularity. -/

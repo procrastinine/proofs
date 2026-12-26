@@ -71,13 +71,18 @@ private lemma halves (hu : ∀ a, |a| = (1:ℝ) → Half μ F a C) : Envelope μ
       exact hb.trans (le_add_of_nonneg_left hu)
 
 omit [IsProbabilityMeasure μ] in
+lemma UnitControl.envelope (hu : UnitControl μ F C) (hc : 0 ≤ C) :
+    Envelope μ F (2*C) := by
+  refine halves fun a ha j => ?_
+  obtain ⟨M,hm,hi,hv,hp⟩ := hu j a ha
+  exact ⟨M,hm,hi,hv.trans (le_mul_of_one_le_right hc
+    (one_le_pow₀ (by simp))),hp⟩
+
+omit [IsProbabilityMeasure μ] in
 lemma UnitControl.centered (hu : UnitControl μ F C) (hc : 0 ≤ C) :
     Envelope μ (fun ω s => F ω s - F ω 0) (2^9*(2*C+C)) := by
-  have he : Envelope μ F (2*C) := by
-    refine halves fun a ha j => ?_
-    obtain ⟨M,hm,hi,hv,hp⟩ := hu j a ha
-    exact ⟨M,hm,hi,hv.trans (le_mul_of_one_le_right hc
-      (one_le_pow₀ (by simp))),hp⟩
+  have he := hu.envelope hc
+
   have h0 : Envelope μ (fun ω _ => F ω 0) C := by
     intro j
     obtain ⟨M,hm,hi,hv,hp⟩ := hu 0 1 (by simp)

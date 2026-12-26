@@ -1,6 +1,4 @@
 import Kpz.ThermalCurrent.VertexLaurentErase
-import Kpz.ThermalRegister.CurrentDirection
-import Kpz.ThermalRegister.CurrentQuadratic
 
 /-!
 # The fresh fluctuations of a quadratic register
@@ -28,7 +26,6 @@ variable {I : Type u} {α β : I → Type}
 open Kpz.Lax Kpz.ThermalTransport.Auxiliary
 
 open Kpz.ThermalRegister
-open Quadratic
 
 variable {τ ε : Scale I} {B : ∀ i, Series (α i) d} {M : Exchange α β}
     {t : I} {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -37,7 +34,7 @@ structure Source (V : Rep G (Fin d)) (β : I → Type)
     [∀ i, Fintype (β i)] [∀ i, DecidableEq (β i)] (h : ℝ) where
   s : I → ℕ
   pos : ∀ t, 1 ≤ s t
-  gate : ∀ t, Quadratic V (β t) (s t) h
+  gate : ∀ t, ScaledRow V (β t) (s t) h
 
 namespace Source
 
@@ -62,25 +59,25 @@ lemma ratio (t : I) : (P.s t:ℝ) / P.speed τ t = τ.value t := by
 def spin (a : Fin N) : Family β := fun t => (P.gate t).T a
 
 def fresh (a : Fin N) : Family β :=
-  fun t => (-Complex.I * τ.z t) • (P.gate t).letter false a
+  fun t => (-Complex.I * τ.z t) • (P.gate t).letter a
 
-def variance (t : I) := Response.variance (P.gate t) / (P.s t:ℝ)^2
+def variance (t : I) := (P.gate t).variance / (P.s t:ℝ)^2
 
 def mu (t : I) : ℂ := -((τ.value t)^2 * P.variance t / 2 : ℝ)
 
 lemma spin_herm (a : Fin N) : dagger (P.spin a) = P.spin a :=
-  funext fun t => (P.gate t).hermT a
+  funext fun t => (P.gate t).herm a
 
 lemma fresh_mean (a : Fin N) : mean (P.fresh τ a) = 0 := by
   ext1 t
-  simp only [mean,fresh,Quadratic.letter,Bool.false_eq_true,ite_false,ntr_smul,spin_trace,
+  simp only [mean,fresh,ScaledRow.letter,ntr_smul,spin_trace,
     mul_zero,Pi.zero_apply]
 
 lemma letter_pair (t : I) (a b : Fin N) :
-    ntr ((P.gate t).letter false a * (P.gate t).letter false b) =
+    ntr ((P.gate t).letter a * (P.gate t).letter b) =
       if a=b then (P.variance t : ℂ) else 0 := by
-  simp only [Quadratic.letter,Bool.false_eq_true,ite_false,smul_mul_smul_comm,ntr_smul,
-    Response.trace_orth,variance]
+  simp only [ScaledRow.letter,smul_mul_smul_comm,ntr_smul,
+    ScaledRow.trace_orth,variance]
   split
   · push_cast
     rw [← sq,inv_pow,div_eq_mul_inv,mul_comm]
@@ -99,56 +96,53 @@ lemma fresh_pair (a b : Fin N) :
 
 lemma fresh_skew (a : Fin N) : dagger (P.fresh τ a) = -P.fresh τ a := by
   ext1 t
-  simp only [dagger,fresh,Scale.z,Quadratic.letter,Bool.false_eq_true,ite_false,Pi.neg_apply,
+  simp only [dagger,fresh,Scale.z,ScaledRow.letter,Pi.neg_apply,
     conjTranspose_neg,conjTranspose_smul,Complex.star_def,map_mul,Complex.conj_I,Complex.conj_ofReal,
-    neg_neg,map_inv₀,map_natCast,(P.gate t).hermT,neg_mul,neg_smul]
-
-def generatorCost (V : Rep G (Fin d)) (h : ℝ) := ‖V.T‖ / V.cT * size h
+    neg_neg,map_inv₀,map_natCast,(P.gate t).herm,neg_mul,neg_smul]
 
 variable [NeZero d]
 
-lemma fresh_size (hv : 0 < V.cT) (hh : 0 < h) (a : Fin N) : Bound τ 1 (P.fresh τ a) := by
-  have := size_pos hh
-  refine ⟨generatorCost V h,by unfold generatorCost; positivity,fun t => ?_⟩
+lemma fresh_size (hh : 0 < h) (a : Fin N) : Bound τ 1 (P.fresh τ a) := by
+  refine ⟨h,hh.le,fun t => ?_⟩
   rw [fresh,norm_smul,norm_mul,norm_neg,Complex.norm_I,one_mul,Scale.z,Complex.norm_real,
     Real.norm_eq_abs,abs_of_pos (τ.pos t),pow_one,mul_comm]
-  exact mul_le_mul_of_nonneg_right ((P.gate t).norm_letter hv (P.pos t) _ _) (τ.pos t).le
+  exact mul_le_mul_of_nonneg_right ((P.gate t).norm_letter (P.pos t) _) (τ.pos t).le
 
-def noise (hv : 0 < V.cT) (hh : 0 < h) : Noise τ β N where
+def noise (hh : 0 < h) : Noise τ β N where
   F := P.fresh τ
   μ := P.mu τ
-  size := P.fresh_size τ hv hh
+  size := P.fresh_size τ hh
   center := P.fresh_mean τ
   covariance := P.fresh_pair τ
   skew := P.fresh_skew τ
   real t := by rw [mu,map_neg,Complex.conj_ofReal]
 
 lemma variance_nonneg (t : I) : 0 ≤ P.variance t :=
-  div_nonneg (Response.variance_nonneg _) (sq_nonneg _)
+  div_nonneg ((P.gate t).variance_nonneg) (sq_nonneg _)
 
-lemma variance_upper (hN : 0 < N) (hv : 0 < V.cT) (t : I) :
-    P.variance t ≤ generatorCost V h ^ 2 := by
+lemma variance_upper (hN : 0 < N) (t : I) :
+    P.variance t ≤ h ^ 2 := by
   let a : Fin N := ⟨0,hN⟩
   have hx := P.letter_pair t a a
   rw [ite_eq_left rfl] at hx
-  let Z := (P.gate t).letter false a
+  let Z := (P.gate t).letter a
   have hu : ‖ntr (Z*Z)‖ ≤ ‖Z*Z‖ := by
     rw [ntr,mul_comm,← div_eq_mul_inv]
     exact Kpz.Experiment.norm_trace_div_card_le _
-  have hm : ‖Z‖ ≤ generatorCost V h := (P.gate t).norm_letter hv (P.pos t) false a
+  have hm : ‖Z‖ ≤ h := (P.gate t).norm_letter (P.pos t) a
   have he : ‖ntr (Z*Z)‖ = P.variance t := by
     rw [show ntr (Z*Z) = _ from hx,Complex.norm_real,Real.norm_eq_abs,
       abs_of_nonneg (P.variance_nonneg t)]
   rw [← he]
   exact hu.trans ((norm_mul_le ..).trans (by rw [← sq]; gcongr))
 
-lemma gap (hN : 0 < N) (hv : 0 < V.cT)
-    (hm : (P.s t:ℝ)^2 ≤ 2*N*Response.variance (P.gate t))
+lemma gap (hN : 0 < N)
+    (hm : (P.s t:ℝ)^2 ≤ 2*N*(P.gate t).variance)
     {χ : ℝ} (hχ : 0 < χ)
-    (hs : τ.value t * (generatorCost V h^2 * χ) ≤ 1) :
+    (hs : τ.value t * (h^2 * χ) ≤ 1) :
     ‖1 + P.mu τ t*(χ:ℂ)‖ ≤ 1 - (χ/(4*N))*τ.value t^2 := by
   have hn : 0 < (N:ℝ) := by exact_mod_cast hN
-  have hu := P.variance_upper hN hv t
+  have hu := P.variance_upper hN t
   have hl : 1/(2*(N:ℝ)) ≤ P.variance t := by
     rw [variance,div_le_div_iff₀ (by positivity) (by have := P.pos_real t; positivity),one_mul,
       mul_comm _ (2*(N:ℝ))]
@@ -158,7 +152,7 @@ lemma gap (hN : 0 < N) (hv : 0 < V.cT)
   have hvar := P.variance_nonneg t
   have h₁ : τ.value t ^ 2 * P.variance t * χ ≤ 1 := by
     calc
-      _ ≤ τ.value t * generatorCost V h^2 * χ := by
+      _ ≤ τ.value t * h^2 * χ := by
         gcongr
         nlinarith
       _ ≤ 1 := by rwa [mul_assoc]

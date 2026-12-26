@@ -1,3 +1,4 @@
+import Kpz.ThermalTransport.SweepPairing
 import Kpz.ThermalFlow.StackEntry
 
 /-!

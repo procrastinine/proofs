@@ -23,7 +23,7 @@ variable {d n m o r : ℕ} [NeZero d] {h : Two d} {hh : hᴴ = h} {β t : ℝ}
 
 namespace Comparison
 
-variable (D : Comparison hh β) (G : GibbsLimit (openBond hh) β)
+variable (D : Comparison hh β) {f : One d} (G : GibbsLimit (openBond hh) β f)
 
 def rate := Real.exp (Real.log D.ρ / 64)
 
